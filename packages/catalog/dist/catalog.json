@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "generatedFrom": "@caustic/react 1.0.0, @caustic/tokens 1.0.0",
+  "version": "0.1.0",
+  "generatedFrom": "@caustic/react 0.1.0, @caustic/tokens 0.1.0",
   "roles": {
     "action.primary": {
       "description": "The main thing to do in a region: submit, run, create, apply.",

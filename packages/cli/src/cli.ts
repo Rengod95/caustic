@@ -10,6 +10,7 @@ import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
 import { promptCommand } from './prompt.ts';
 import { valuesCommand } from './values.ts';
+import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './registry/commands.ts';
 
 class CatalogError extends Error {}
 
@@ -52,7 +53,12 @@ usage
   caustic prompt <id|recipe> [--no-source]   one prompt that installs and fits a component or a screen
   caustic info                              installed versions, catalog digest, tokens and skill
   caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
-  caustic init [--dir path] [--force]     install the caustic skill (default .claude/skills/caustic)
+  caustic init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]
+                                            install the caustic skill (default .claude/skills/caustic) and write caustic.json
+  caustic add <id…> [--force] [--install]   copy components (and what they use) from the registry into the app
+  caustic diff [id…]                        show how the app's copies differ from the registry
+  caustic update [id…] [--force] [--dry-run] [--install]
+                                            bring copies up to date; files you edited are not overwritten without --force
 
 Every command takes --json. A role filter also takes a family (--role choice).
 find never drops a component for its role; --role and --placement only raise matching ones.
@@ -410,12 +416,21 @@ function skillSource(): string {
   }
 }
 
-function init(p: Parsed, asJson: boolean) {
+async function init(p: Parsed, asJson: boolean) {
   const target = resolve(str(p.flags.dir) ?? '.claude/skills/caustic');
-  if (existsSync(target) && !p.flags.force) throw new UsageError(`${relative('.', target) || '.'} already exists; pass --force to replace it`);
-  cpSync(skillSource(), target, { recursive: true, force: true });
-  if (asJson) return json({ installed: target });
-  out([`installed the caustic skill in ${relative('.', target)}`, 'next: caustic   (status and the commands to run)']);
+  const skill = !p.flags['no-skill'];
+  if (skill) {
+    if (existsSync(target) && !p.flags.force) throw new UsageError(`${relative('.', target) || '.'} already exists; pass --force to replace it (or --no-skill to write only caustic.json)`);
+    cpSync(skillSource(), target, { recursive: true, force: true });
+  }
+  const project = await initProject(p, resolve(str(p.flags.cwd) ?? '.'));
+  const { dir, alias, css, registry } = project.config;
+  if (asJson) return json({ installed: skill ? target : undefined, file: project.path, config: project.config });
+  out([
+    ...(skill ? [`installed the caustic skill in ${relative('.', target)}`] : []),
+    `wrote caustic.json (folder ${dir}, ${alias ? `alias ${alias}` : 'relative imports'}, css ${css}, registry ${registry})`,
+    'next: caustic add <id…>   (copy components into the app)   or   caustic   (status and the commands to run)',
+  ]);
 }
 
 const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
@@ -428,7 +443,10 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   prompt: { bools: ['no-source'], values: [] },
   info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
-  init: { bools: ['force'], values: ['dir'] },
+  init: { bools: ['force', ...INIT_FLAGS.bools], values: ['dir', ...INIT_FLAGS.values] },
+  add: { bools: [...REGISTRY_COMMANDS.add.bools], values: [...REGISTRY_COMMANDS.add.values] },
+  diff: { bools: [...REGISTRY_COMMANDS.diff.bools], values: [...REGISTRY_COMMANDS.diff.values] },
+  update: { bools: [...REGISTRY_COMMANDS.update.bools], values: [...REGISTRY_COMMANDS.update.values] },
   help: { bools: [], values: [] },
 };
 
@@ -443,7 +461,8 @@ export async function main(argv: string[]): Promise<number> {
     const p = parseArgs(isCommand ? argv.slice(1) : argv, ['json', 'help', ...spec.bools], spec.values);
     asJson = Boolean(p.flags.json);
     if (p.flags.help || name === 'help') { out([HELP]); return 0; }
-    if (name === 'init') { init(p, asJson); return 0; }
+    if (name === 'init') { await init(p, asJson); return 0; }
+    if (name === 'add' || name === 'diff' || name === 'update') return await registryCommand(name, p);
     const catalog = loadCatalog();
     switch (name) {
       case '': if (p.positionals.length) throw new UsageError(`unexpected "${p.positionals[0]}"`); status(catalog, asJson); return 0;

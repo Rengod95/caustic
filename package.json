@@ -7,6 +7,8 @@
     "tokens": "node packages/tokens/src/build.mjs",
     "tokens:check": "node packages/tokens/src/build.mjs --check",
     "registry": "tsx packages/gateway/src/registry.ts",
+    "registry:build": "tsx packages/gateway/src/registry-build.ts",
+    "registry:check": "tsx packages/gateway/src/registry-build.ts --check",
     "check": "tsx packages/gateway/src/check.ts && pnpm -s test",
     "check:static": "tsx packages/gateway/src/check.ts",
     "check:selftest": "tsx packages/gateway/src/selftest.ts",
@@ -17,15 +19,22 @@
     "catalog:check": "tsx packages/catalog/src/build.ts --check",
     "caustic": "tsx packages/cli/src/bin.ts",
     "test": "tsx --test packages/react/tests/*.test.ts packages/react/tests/*.test.tsx packages/cli/tests/check/check.test.ts",
-    "test:check": "tsx --test packages/cli/tests/check/check.test.ts packages/cli/tests/agentctx.test.ts",
+    "test:check": "tsx --test packages/cli/tests/check/check.test.ts packages/cli/tests/registry/registry.test.ts packages/cli/tests/agentctx.test.ts",
+    "test:install": "tsx --test packages/cli/tests/install/vite.test.ts",
+    "test:install:next": "CAUSTIC_INSTALL_NEXT=1 tsx --test packages/cli/tests/install/next.test.ts",
     "lint": "oxlint -c .oxlintrc.json packages apps",
     "lint:strict": "oxlint --deny-warnings -c .oxlintrc.json packages apps",
     "fmt": "oxfmt -c .oxfmtrc.json .",
     "fmt:check": "oxfmt --check -c .oxfmtrc.json .",
     "knip": "knip",
-    "depcruise": "depcruise packages apps --config .dependency-cruiser.cjs"
+    "depcruise": "depcruise packages apps --config .dependency-cruiser.cjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "build": "pnpm -r --filter @caustic/tokens --filter @caustic/react --filter @caustic/catalog --filter @caustic/cli run build",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.0.3",
     "@tailwindcss/node": "4.3.3",
     "@tailwindcss/vite": "4.3.3",
     "@types/node": "26.6.3",
@@ -49,5 +58,6 @@
   "engines": {
     "node": ">=24.19.0",
     "pnpm": ">=11.19.0"
-  }
+  },
+  "license": "MIT"
 }

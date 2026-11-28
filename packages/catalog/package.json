@@ -1,30 +1,52 @@
 {
   "name": "@caustic/catalog",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "type": "module",
   "description": "Routing catalog of the Caustic components for agents: roles, intent, placement and the derived API.",
   "exports": {
     ".": "./src/index.ts",
     "./catalog.json": "./dist/catalog.json",
-    "./llms.txt": "./dist/llms.txt"
+    "./llms.txt": "./dist/llms.txt",
+    "./llms-full.txt": "./dist/llms-full.txt",
+    "./DESIGN.md": "./dist/DESIGN.md",
+    "./guide.md": "./dist/guide.md",
+    "./tokens.md": "./dist/tokens.md",
+    "./components/*": "./dist/components/*",
+    "./roles/*": "./dist/roles/*",
+    "./recipes/*": "./dist/recipes/*"
   },
   "publishConfig": {
     "exports": {
-      ".": { "types": "./dist/lib/index.d.ts", "default": "./dist/lib/index.js" },
+      ".": {
+        "types": "./dist/lib/index.d.ts",
+        "default": "./dist/lib/index.js"
+      },
       "./catalog.json": "./dist/catalog.json",
-      "./llms.txt": "./dist/llms.txt"
-    }
+      "./llms.txt": "./dist/llms.txt",
+      "./llms-full.txt": "./dist/llms-full.txt",
+      "./DESIGN.md": "./dist/DESIGN.md",
+      "./guide.md": "./dist/guide.md",
+      "./tokens.md": "./dist/tokens.md",
+      "./components/*": "./dist/components/*",
+      "./roles/*": "./dist/roles/*",
+      "./recipes/*": "./dist/recipes/*"
+    },
+    "access": "public"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "catalog": "tsx src/build.ts",
     "catalog:check": "tsx src/build.ts --check",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
   },
   "dependencies": {
     "zod": "4.6.5"
   },
   "devDependencies": {
     "typescript": "5.9.3"
-  }
+  },
+  "license": "MIT"
 }

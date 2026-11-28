@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "lib-color-specimen",
+  "kind": "lib",
+  "title": "lib/color-specimen.ts",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "lib/color-specimen.ts",
+      "content": "/** The nine page swatches of the specimen color picker (fixture data used by the color-picker fixture). */\nexport const specimenSwatches: { id: string; color: string; label: string; token?: boolean }[] = [\n  { id: 'orange', color: '#e2763f', label: 'Orange' },\n  { id: 'brown', color: '#2b1d14', label: 'Brown' },\n  { id: 'accent', color: 'var(--cs-blue-600)', label: 'accent token', token: true },\n  { id: 'mint', color: 'var(--cs-green-600)', label: 'mint token', token: true },\n  { id: 'paper', color: '#f4ede4', label: 'Paper' },\n  { id: 'iris', color: '#5f4994', label: 'Iris' },\n  { id: 'sun', color: '#ffcf5a', label: 'Sun' },\n  { id: 'ink', color: '#111317', label: 'Ink' },\n  { id: 'coral', color: 'var(--cs-coral-600)', label: 'coral token', token: true },\n];\n",
+      "sha256": "597a337a1bf10e8d2a229b5c5bd01aedff3b6b12bf758b5f6a1a8683acb270e8"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": []
+}

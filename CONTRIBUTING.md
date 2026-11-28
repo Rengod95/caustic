@@ -170,3 +170,31 @@ Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `
 - **Before a PR:** `pnpm check` (G0, G2 and the unit tests; the unit tests take a few minutes because they render every fixture).
 - **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). `lint` and `depcruise` run in warn mode; `fmt:check` and `knip` still fail on existing code until the cleanup in PLAN-release.md stage 3. None of them is required yet.
 - **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `test:check` and `lint`.
+
+## Registry
+
+`pnpm registry:build` writes the registry the docs site serves at `/registry/`: `apps/docs/public/registry/index.json` and one `<id>.json` per item. The files are committed; `pnpm registry:check` fails when they are stale, so run the build after you change a component, a lib, a hook, an icon, the tokens or the package version. The builder is `packages/gateway/src/registry-build.ts`.
+
+Items: one per component (`<id>`), one per shared file (`lib-<name>`, `hook-<name>`, `effect-<name>`), `icons`, `tokens`, `tokens-fonts` and `styles` (the stylesheet entry). Fixtures are not part of any item.
+
+### Item format (`formatVersion: 1`)
+
+The type and the reader are in `packages/cli/src/registry/item.ts`. An item is one JSON object:
+
+| Field | Meaning |
+|---|---|
+| `formatVersion` | `1`. A reader refuses a version it does not know. |
+| `id`, `kind`, `title` | `kind` is `component`, `lib` or `tokens`. |
+| `version` | The `@caustic/react` version the item was built from. |
+| `files` | `{ path, content, encoding?, sha256 }`. `path` is relative to the app's Caustic folder, and the relative imports inside the sources follow that layout. `encoding: "base64"` marks binary files (fonts). |
+| `dependencies` | npm packages the files import, name to exact version. |
+| `registryDependencies` | Ids of other items the files import; `caustic add` copies them too. |
+
+`index.json` lists `{ id, kind, title, files, dependencies, registryDependencies }` for every item plus the version. Every bare import in a copied file must be a dependency of `@caustic/react`, and every relative import must land in some item; the build fails otherwise. The app side (`caustic add`) drops `.ts` endings from imports and points imports that cross folders at the alias in `caustic.json`.
+
+## Packaging and releasing
+
+`@caustic/react`, `@caustic/tokens`, `@caustic/catalog` and `@caustic/cli` are published; `@caustic/gateway` is private. In the workspace the packages export their TypeScript sources; `publishConfig.exports` swaps in the built files when you run `pnpm pack` or `pnpm publish`, so publish with pnpm, not npm. `pnpm build` builds all four (`dist/`).
+
+- `pnpm test:install` installs the packed packages and the registry copies into an empty Vite + React + Tailwind 4 app (offline, from the pnpm store) and checks type-check, build, server render and the generated CSS. `pnpm test:install:next` does the same for Next.js and needs the network.
+- Versions are managed with changesets and move together: `pnpm changeset`, then `pnpm version-packages`, `pnpm registry:build`, commit, and `pnpm release`.

@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "id": "system-row",
+  "kind": "component",
+  "title": "system-row",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "components/system-row/index.ts",
+      "content": "export { SystemRow, type SystemRowProps } from './system-row.tsx';\n",
+      "sha256": "5a23246dd80a86bcf945003c5a7e25c89be15f95e041a5613be4f23b58605b70"
+    },
+    {
+      "path": "components/system-row/system-row.tsx",
+      "content": "'use client';\nimport type { ComponentProps, ReactNode } from 'react';\nimport { IconEmphasisProvider } from '../../icons/index.ts';\nimport { cn } from '../../lib/cn.ts';\nimport { Button } from '../button/button.tsx';\nimport { systemRowIconVariants, systemRowTextVariants, systemRowVariants } from './system-row.variants.ts';\n\nexport interface SystemRowProps extends ComponentProps<'div'> {\n  /** The glyph before the text (an icon element); drawn muted. */\n  icon?: ReactNode;\n  /** Label of the single action. Unset renders no action. */\n  actionLabel?: ReactNode;\n  /** Called when the action is pressed. */\n  onAction?: () => void;\n}\n\n/** A quiet transcript row for what the system did: a muted icon, one secondary line, at most one action. */\nexport function SystemRow({ icon, actionLabel, onAction, className, children, ...props }: SystemRowProps) {\n  return (\n    <div data-slot=\"system-row\" className={cn(systemRowVariants(), className)} {...props}>\n      {icon != null && <span data-slot=\"system-row-icon\" aria-hidden className={systemRowIconVariants()}><IconEmphasisProvider value=\"muted\">{icon}</IconEmphasisProvider></span>}\n      <span data-slot=\"system-row-text\" className={systemRowTextVariants()}>{children}</span>\n      {actionLabel != null && (\n        <Button data-slot=\"system-row-action\" size=\"xs\" tone=\"neutral\" variant=\"ghost\" onClick={() => onAction?.()}>{actionLabel}</Button>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "729c16c86cd819f8bf05d3a335da2e5e1a403cd72108d7015cd46b7169102399"
+    },
+    {
+      "path": "components/system-row/system-row.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\n\n// SystemRow (C-25): a muted icon, one secondary line, at most one action.\nexport const systemRowVariants = cva('flex min-w-0 items-center gap-10 font-ui text-small font-medium');\nexport const systemRowIconVariants = cva('inline-flex shrink-0 items-center text-text-tertiary [&_svg]:size-icon-sm');\nexport const systemRowTextVariants = cva('min-w-0 flex-1 truncate text-text-secondary');\n",
+      "sha256": "74cd3946578f95a854bff0b82ebed84a4966adec4b19e4163ff5fafa9415f57a"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "button",
+    "icons",
+    "lib-cn"
+  ]
+}

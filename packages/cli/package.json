@@ -1,6 +1,6 @@
 {
   "name": "@caustic/cli",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "type": "module",
   "description": "caustic: query the Caustic component catalog (list, find, show, roles, recipes, tokens) and check code against it.",
   "bin": {
@@ -33,5 +33,9 @@
     "@caustic/react": {
       "optional": true
     }
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
   }
 }

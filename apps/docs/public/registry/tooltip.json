@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "id": "tooltip",
+  "kind": "component",
+  "title": "tooltip",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "components/tooltip/index.ts",
+      "content": "export { Tooltip, type TooltipProps } from './tooltip.tsx';\nexport { tooltipVariants } from './tooltip.variants.ts';\n",
+      "sha256": "e87c7e6ac6a80ecfe6dcd3a50a99ab7a4c116055ed99664827cf6dca3b9ef021"
+    },
+    {
+      "path": "components/tooltip/tooltip.tsx",
+      "content": "'use client';\nimport * as T from '@radix-ui/react-tooltip';\nimport type { ComponentProps, ReactElement, ReactNode } from 'react';\nimport { cn } from '../../lib/cn.ts';\nimport type { Size } from '../../lib/common-props.ts';\nimport { defined } from '../../lib/defined.ts';\nimport { Kbd } from '../kbd/kbd.tsx';\nimport { tooltipArrow, tooltipVariants } from './tooltip.variants.ts';\n\nexport interface TooltipProps extends Omit<ComponentProps<typeof T.Content>, 'content' | 'children'> {\n  /** The text. */\n  content: ReactNode;\n  /** Chord shown in a Kbd after the text, e.g. ⌘Z. */\n  shortcut?: string;\n  side?: 'top' | 'right' | 'bottom' | 'left';\n  align?: 'start' | 'center' | 'end';\n  /** Show the 8px arrow (off by default: the bubble sits close to its trigger instead). */\n  arrow?: boolean;\n  /** Distance between trigger and bubble in px: 6 without the arrow, 10 with it (includes the 4px arrow). */\n  sideOffset?: number;\n  /** Hover delay in ms before opening (250; was 400). Moving to a neighbouring tooltip within skipDelayDuration opens it at once. */\n  delayDuration?: number;\n  /** After one tooltip closes, ms during which the next tooltip opens with no delay. */\n  skipDelayDuration?: number;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** Render the bubble in place without a portal (docs, previews). */\n  inline?: boolean;\n  /** Height and type of the bubble: xs and sm 24, md 28, lg 32. */\n  size?: Exclude<Size, 'xl'>;\n  /** The trigger element. */\n  children: ReactElement;\n}\n\n/** Inverse ink bubble that names an icon-only control. Wraps its trigger; never interactive. */\nexport function Tooltip({\n  content, shortcut, side = 'top', align = 'center', arrow = false, sideOffset = arrow ? 10 : 6, delayDuration = 250, skipDelayDuration = 300,\n  open, defaultOpen = false, onOpenChange, inline = false, size,\n  className, children, ...props\n}: TooltipProps) {\n  const bubble = (\n    <T.Content\n      data-slot=\"tooltip\"\n      side={side}\n      align={align}\n      sideOffset={sideOffset}\n      className={cn(tooltipVariants({ size }), className)}\n      {...props}\n    >\n      {content}\n      {/* The chord steps down to the caption role so the name leads (owner 2026-10-28). The 2.0 palette has no inverse plate, so it sits as text. */}\n      {shortcut ? <Kbd data-slot=\"tooltip-shortcut\" className=\"bg-transparent text-caption font-semibold text-text-inverse shadow-none\">{shortcut}</Kbd> : null}\n      {arrow ? <T.Arrow asChild width={8} height={8}><span data-slot=\"tooltip-arrow\" className={tooltipArrow()} /></T.Arrow> : null}\n    </T.Content>\n  );\n  return (\n    <T.Provider delayDuration={delayDuration} skipDelayDuration={skipDelayDuration}>\n      <T.Root {...defined({ open, defaultOpen, onOpenChange })} delayDuration={delayDuration}>\n        <T.Trigger asChild data-slot=\"tooltip-trigger\">{children}</T.Trigger>\n        {inline ? bubble : <T.Portal>{bubble}</T.Portal>}\n      </T.Root>\n    </T.Provider>\n  );\n}\n",
+      "sha256": "1d461387e112e7cb433ce28a164ae0760d071421ea7ff14b7c9a77d6fe1d329a"
+    },
+    {
+      "path": "components/tooltip/tooltip.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\n\n// The bubble is the inverse surface (FOUNDATION 정책 1: emphasis is ink): surface-inverse fill, text-inverse text and one\n// elevation (md). Size sets the minimum height (control-sm 24 for xs and sm, control-md 28, control-lg 32) and the type.\n// The text and the shortcut sit 12px apart (8px at xs) so \"Undo ⌘Z\" does not read as one word (owner 2026-10-28).\nexport const tooltipVariants = cva(\n  // The tooltip state is delayed-open (a first open after the hover delay), instant-open (moving between tooltips, not animated)\n  // or closed. Only the delayed open enters; the exit runs on closed.\n  'group z-90 inline-flex items-center gap-12 whitespace-nowrap rounded-sm bg-surface-inverse font-ui text-text-inverse shadow-md select-none data-[state=delayed-open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side origin-(--radix-tooltip-content-transform-origin)',\n  {\n    variants: {\n      size: {\n        xs: 'min-h-control-sm gap-8 px-6 py-2 text-caption',\n        sm: 'min-h-control-sm px-8 py-4 text-small font-medium',\n        md: 'min-h-control-md px-8 py-6 text-small font-medium',\n        lg: 'min-h-control-lg px-10 py-6 text-body',\n      },\n    },\n    defaultVariants: { size: 'md' },\n  },\n);\n\n// The arrow is the bubble fill (surface-inverse), turned 45deg, with the xs corner on the tip.\nexport const tooltipArrow = cva(\n  'block size-8 rotate-45 rounded-br-xs bg-surface-inverse group-data-[side=top]:-translate-y-1/2 group-data-[side=bottom]:translate-y-1/2 group-data-[side=left]:-translate-x-1/2 group-data-[side=right]:translate-x-1/2',\n);\n",
+      "sha256": "f732aef512e7a9c68a670bd1f14e4aa3b7ccc43de3be827bed8a2eccc3e3478b"
+    }
+  ],
+  "dependencies": {
+    "@radix-ui/react-tooltip": "1.2.16",
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "kbd",
+    "lib-cn",
+    "lib-common-props",
+    "lib-defined"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "lib-overlay-rect",
+  "kind": "lib",
+  "title": "lib/overlay-rect.ts",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "lib/overlay-rect.ts",
+      "content": "import type { CSSProperties } from 'react';\n\n/** Position and size of a canvas overlay in px from the canvas host origin. */\nexport interface OverlayRect {\n  left?: number;\n  top?: number;\n  right?: number;\n  bottom?: number;\n  width?: number;\n  height?: number;\n}\n\nconst keys = { left: '--rect-l', top: '--rect-t', right: '--rect-r', bottom: '--rect-b', width: '--rect-w', height: '--rect-h' } as const;\n\n/** Maps a rect to custom properties (--rect-l/t/r/b/w/h) that utilities such as left-(--rect-l) read back. Merge with any caller style. */\nexport function overlayRectStyle(rect: OverlayRect | undefined, style?: CSSProperties): CSSProperties | undefined {\n  if (!rect) return style;\n  const out: Record<`--${string}`, string> = {};\n  for (const k of Object.keys(keys) as (keyof typeof keys)[]) {\n    const v = rect[k];\n    if (v !== undefined) out[keys[k]] = `${v}px`;\n  }\n  return { ...out, ...style };\n}\n",
+      "sha256": "8ad364fd543d128471f50cafb94d53c2d1d938a0928cf617f49682f649bc6585"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": []
+}

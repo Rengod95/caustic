@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "thinking",
+  "kind": "component",
+  "title": "thinking",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "components/thinking/index.ts",
+      "content": "export { Thinking, type ThinkingProps } from './thinking.tsx';\n",
+      "sha256": "35dbd0b3219d7000a1aa16100c6bd648dddbb443e303264933f2add7c5052a56"
+    },
+    {
+      "path": "components/thinking/thinking.tsx",
+      "content": "'use client';\nimport { ChevronRight } from '../../icons/index.ts';\nimport { useId, type ComponentProps } from 'react';\nimport { DotOrb } from '../../icons/dot-orb.tsx';\nimport { ShimmerText } from '../../effects/shimmer-text.tsx';\nimport { cn } from '../../lib/cn.ts';\nimport { useControllableState } from '../../hooks/use-controllable-state.ts';\nimport { thinkingBodyVariants, thinkingGlyphVariants, thinkingHeadVariants, thinkingPreviewVariants, thinkingVariants, thinkingVerbVariants } from './thinking.variants.ts';\n\nexport interface ThinkingProps extends Omit<ComponentProps<'div'>, 'children'> {\n  /** Controlled open state. */\n  open?: boolean;\n  /** Uncontrolled initial state. */\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** thinking = the agent is still reasoning (the orb moves, the word shimmers); done = the thought is finished. */\n  status?: 'thinking' | 'done';\n  /** The word of the head. */\n  label?: string;\n  /** The thought text. Without it the line is only the waiting indicator and cannot be opened. */\n  children?: string;\n}\n\n/** The first non-blank line of the thought, cut at 160 characters. */\nfunction previewLine(text: string): string {\n  const line = text.trim().split('\\n').find(l => l.trim() !== '') ?? '';\n  return line.length > 160 ? `${line.slice(0, 160)}…` : line;\n}\n\n/** The agent reasoning as one quiet line that opens into the thought. While the agent thinks, a small orb moves and the word shimmers. */\nexport function Thinking({ open, defaultOpen = false, onOpenChange, status = 'done', label = 'Thinking', className, children, ...props }: ThinkingProps) {\n  const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });\n  const bodyId = useId();\n  const live = status === 'thinking';\n  const openable = children !== undefined && children !== '';\n  const head = (\n    <>\n      <span data-slot=\"thinking-glyph\" aria-hidden className={thinkingGlyphVariants()}>\n        {live\n          ? <DotOrb state=\"connecting\" tone=\"ink\" size={20} kind=\"progress\" live className=\"absolute left-1/2 top-1/2 block -translate-x-1/2 -translate-y-1/2\" />\n          : <ChevronRight className={cn('transition-[rotate] duration-quick ease-out', isOpen && 'rotate-90')} />}\n      </span>\n      {live\n        ? <ShimmerText className=\"shrink-0 font-medium\">{label}</ShimmerText>\n        : <span data-slot=\"thinking-label\" className={thinkingVerbVariants()}>{label}</span>}\n      {!live && !isOpen && openable && <span data-slot=\"thinking-preview\" className={thinkingPreviewVariants()}>{previewLine(children)}</span>}\n    </>\n  );\n  return (\n    <div data-slot=\"thinking\" data-state={isOpen ? 'open' : 'closed'} data-status={status} className={cn(thinkingVariants(), className)} {...props}>\n      {openable\n        ? <button type=\"button\" data-slot=\"thinking-head\" aria-expanded={isOpen} aria-controls={isOpen ? bodyId : undefined} onClick={() => setOpen(!isOpen)} className={thinkingHeadVariants()}>{head}</button>\n        : <div data-slot=\"thinking-head\" role={live ? 'status' : undefined} className={thinkingHeadVariants()}>{head}</div>}\n      {openable && (\n        // Kept mounted and opened by reveal; the clip has no margin or padding, so a closed body takes no height.\n        <div data-state={isOpen ? 'open' : 'closed'} inert={!isOpen || undefined} aria-hidden={!isOpen || undefined} className=\"reveal\">\n          <div>\n            <div id={bodyId} data-slot=\"thinking-body\" className={thinkingBodyVariants()}>{children}</div>\n          </div>\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "e7a23930b37261852d43566e4fe223de5a45742532e7af9c484eb9cc9d3246cf"
+    },
+    {
+      "path": "components/thinking/thinking.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\n\n// The thinking block: a quiet 28px line, no card. The head is chevron (or the thinking orb\n// while the agent thinks), the word \"Thinking\", and, while folded, the first line of the thought as a tertiary preview.\n// Opened, the thought sits indented under a 2px rule in a scroll box 240px high at most, a step back from the answer (tertiary).\nexport const thinkingVariants = cva('grid min-w-0');\n\n/** The head: 28px, 13/18, a 6px inset that the row pulls back out of with the same negative margin so the glyph lines up with the text above. Hover fills; focus rings inside. */\nexport const thinkingHeadVariants = cva(\n  'relative -mx-6 flex min-h-28 w-[calc(100%+var(--spacing)*12)] min-w-0 items-center gap-6 rounded-sm px-6 text-left text-body text-text-secondary outline-none transition-control enabled:cursor-pointer enabled:hover:bg-fill-hover focus-visible:shadow-focus',\n);\n\n/** A 14px glyph box; the 20px orb sits inside it centred with a 3px overhang on every side so the line height and the text start do not move. */\nexport const thinkingGlyphVariants = cva('relative inline-grid size-icon-sm shrink-0 place-items-center text-text-tertiary [&_svg]:size-icon-sm');\n\nexport const thinkingVerbVariants = cva('shrink-0 font-medium text-text-secondary');\nexport const thinkingPreviewVariants = cva('min-w-0 truncate text-text-tertiary');\n\n/** The thought: the rule's centre lines up with the glyph column (6px in), the text starts where the verb does (20px). */\nexport const thinkingBodyVariants = cva('ml-6 mt-2 max-h-thinking-max-h min-w-0 overflow-y-auto whitespace-pre-wrap border-l-2 border-border-subtle py-2 pl-12 text-body text-text-tertiary [overflow-wrap:anywhere]');\n",
+      "sha256": "eced5b1a98c76b2692b499b4e885ead4d28482c99d26ccb5c869a931f7af59db"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "effect-shimmer-text",
+    "hook-use-controllable-state",
+    "icons",
+    "lib-cn"
+  ]
+}

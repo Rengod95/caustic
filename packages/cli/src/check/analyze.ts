@@ -63,7 +63,8 @@ type Opening = ts.JsxOpeningElement | ts.JsxSelfClosingElement;
 type Step = 'yes' | 'unknown' | 'nested' | 'skip';
 type Ctx = 'yes' | 'no' | 'unknown';
 
-export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, theme: Theme | undefined, enabled: Set<RuleId>): RawFinding[] {
+/** `copied` matches the module specifiers of components copied into the app by `caustic add` (see check/index.ts). */
+export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, theme: Theme | undefined, enabled: Set<RuleId>, copied?: RegExp): RawFinding[] {
   const kind = /\.[jt]sx$/.test(fileName) ? ts.ScriptKind.TSX : /\.jsx?$|\.[mc]js$/.test(fileName) ? ts.ScriptKind.JSX : ts.ScriptKind.TS;
   const sf = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true, kind === ts.ScriptKind.JSX ? ts.ScriptKind.TSX : kind);
   const findings: RawFinding[] = [];
@@ -78,7 +79,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
   const namespaces = new Set<string>();
   let usesCaustic = false;
   for (const st of sf.statements) {
-    if (!ts.isImportDeclaration(st) || !ts.isStringLiteral(st.moduleSpecifier) || st.moduleSpecifier.text !== PACKAGE) continue;
+    if (!ts.isImportDeclaration(st) || !ts.isStringLiteral(st.moduleSpecifier) || st.moduleSpecifier.text !== PACKAGE && !copied?.test(st.moduleSpecifier.text)) continue;
     const clause = st.importClause;
     if (!clause || clause.isTypeOnly) continue;
     if (clause.namedBindings && ts.isNamespaceImport(clause.namedBindings)) { namespaces.add(clause.namedBindings.name.text); usesCaustic = true; }

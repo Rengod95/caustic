@@ -1,0 +1,2539 @@
+{
+  "formatVersion": 1,
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "accordion",
+      "kind": "component",
+      "title": "accordion",
+      "files": [
+        "components/accordion/accordion.tsx",
+        "components/accordion/accordion.variants.ts",
+        "components/accordion/disclosure.tsx",
+        "components/accordion/index.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-accordion": "1.2.20",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-motion-presets"
+      ]
+    },
+    {
+      "id": "activity-tree",
+      "kind": "component",
+      "title": "activity-tree",
+      "files": [
+        "components/activity-tree/activity-tree.tsx",
+        "components/activity-tree/activity-tree.variants.ts",
+        "components/activity-tree/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-flip",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "agent-request",
+      "kind": "component",
+      "title": "agent-request",
+      "files": [
+        "components/agent-request/agent-request.tsx",
+        "components/agent-request/agent-request.variants.ts",
+        "components/agent-request/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "alert",
+      "kind": "component",
+      "title": "alert",
+      "files": [
+        "components/alert/alert.tsx",
+        "components/alert/alert.variants.ts",
+        "components/alert/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-tone-scope"
+      ]
+    },
+    {
+      "id": "alias-chain",
+      "kind": "component",
+      "title": "alias-chain",
+      "files": [
+        "components/alias-chain/alias-chain.tsx",
+        "components/alias-chain/alias-chain.variants.ts",
+        "components/alias-chain/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "badge",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "alignment-pad",
+      "kind": "component",
+      "title": "alignment-pad",
+      "files": [
+        "components/alignment-pad/alignment-pad.tsx",
+        "components/alignment-pad/alignment-pad.variants.ts",
+        "components/alignment-pad/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "angle-dial",
+      "kind": "component",
+      "title": "angle-dial",
+      "files": [
+        "components/angle-dial/angle-dial.tsx",
+        "components/angle-dial/angle-dial.variants.ts",
+        "components/angle-dial/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "app-tile",
+      "kind": "component",
+      "title": "app-tile",
+      "files": [
+        "components/app-tile/app-tile.tsx",
+        "components/app-tile/app-tile.variants.ts",
+        "components/app-tile/index.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-slot": "1.3.3",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "auto-layout",
+      "kind": "component",
+      "title": "auto-layout",
+      "files": [
+        "components/auto-layout/auto-layout.tsx",
+        "components/auto-layout/auto-layout.variants.ts",
+        "components/auto-layout/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "alignment-pad",
+        "button",
+        "grid-tracks",
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "hook-use-presence",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "number-field",
+        "picker-trigger",
+        "segmented-control",
+        "switch"
+      ]
+    },
+    {
+      "id": "avatar",
+      "kind": "component",
+      "title": "avatar",
+      "files": [
+        "components/avatar/avatar.tsx",
+        "components/avatar/avatar.variants.ts",
+        "components/avatar/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "badge",
+      "kind": "component",
+      "title": "badge",
+      "files": [
+        "components/badge/badge.tsx",
+        "components/badge/badge.variants.ts",
+        "components/badge/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-category",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "breadcrumb",
+      "kind": "component",
+      "title": "breadcrumb",
+      "files": [
+        "components/breadcrumb/breadcrumb.tsx",
+        "components/breadcrumb/breadcrumb.variants.ts",
+        "components/breadcrumb/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "button",
+      "kind": "component",
+      "title": "button",
+      "files": [
+        "components/button/button.tsx",
+        "components/button/button.variants.ts",
+        "components/button/index.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-slot": "1.3.3",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-tone-scope"
+      ]
+    },
+    {
+      "id": "button-group",
+      "kind": "component",
+      "title": "button-group",
+      "files": [
+        "components/button-group/button-group.tsx",
+        "components/button-group/button-group.variants.ts",
+        "components/button-group/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "icon-button",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "calendar",
+      "kind": "component",
+      "title": "calendar",
+      "files": [
+        "components/calendar/calendar.tsx",
+        "components/calendar/calendar.variants.ts",
+        "components/calendar/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "chip",
+        "hook-use-controllable-state",
+        "icon-button",
+        "icons",
+        "lib-calendar-date",
+        "lib-cn",
+        "lib-common-props",
+        "popover"
+      ]
+    },
+    {
+      "id": "canvas-comment",
+      "kind": "component",
+      "title": "canvas-comment",
+      "files": [
+        "components/canvas-comment/canvas-comment.tsx",
+        "components/canvas-comment/canvas-comment.variants.ts",
+        "components/canvas-comment/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-presence",
+        "lib-cn",
+        "lib-common-props",
+        "lib-overlay-rect"
+      ]
+    },
+    {
+      "id": "canvas-guide",
+      "kind": "component",
+      "title": "canvas-guide",
+      "files": [
+        "components/canvas-guide/canvas-guide.tsx",
+        "components/canvas-guide/canvas-guide.variants.ts",
+        "components/canvas-guide/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props",
+        "lib-overlay-rect"
+      ]
+    },
+    {
+      "id": "canvas-ruler",
+      "kind": "component",
+      "title": "canvas-ruler",
+      "files": [
+        "components/canvas-ruler/canvas-ruler.tsx",
+        "components/canvas-ruler/canvas-ruler.variants.ts",
+        "components/canvas-ruler/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "canvas-selection",
+      "kind": "component",
+      "title": "canvas-selection",
+      "files": [
+        "components/canvas-selection/canvas-selection.tsx",
+        "components/canvas-selection/canvas-selection.variants.ts",
+        "components/canvas-selection/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "lib-overlay-rect"
+      ]
+    },
+    {
+      "id": "caption",
+      "kind": "component",
+      "title": "caption",
+      "files": [
+        "components/caption/caption.tsx",
+        "components/caption/caption.variants.ts",
+        "components/caption/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "card",
+      "kind": "component",
+      "title": "card",
+      "files": [
+        "components/card/card.tsx",
+        "components/card/card.variants.ts",
+        "components/card/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "change-detail",
+      "kind": "component",
+      "title": "change-detail",
+      "files": [
+        "components/change-detail/change-detail.tsx",
+        "components/change-detail/change-detail.variants.ts",
+        "components/change-detail/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "channel-slider",
+      "kind": "component",
+      "title": "channel-slider",
+      "files": [
+        "components/channel-slider/channel-slider.tsx",
+        "components/channel-slider/channel-slider.variants.ts",
+        "components/channel-slider/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-hex-input",
+        "input",
+        "lib-cn",
+        "lib-color-math",
+        "lib-common-props",
+        "lib-css-vars",
+        "segmented-control",
+        "slider"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "kind": "component",
+      "title": "checkbox",
+      "files": [
+        "components/checkbox/checkbox.tsx",
+        "components/checkbox/checkbox.variants.ts",
+        "components/checkbox/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "chip",
+      "kind": "component",
+      "title": "chip",
+      "files": [
+        "components/chip/chip.tsx",
+        "components/chip/chip.variants.ts",
+        "components/chip/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-category",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "choice-group",
+      "kind": "component",
+      "title": "choice-group",
+      "files": [
+        "components/choice-group/choice-group.tsx",
+        "components/choice-group/choice-group.variants.ts",
+        "components/choice-group/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "choice-tiles",
+      "kind": "component",
+      "title": "choice-tiles",
+      "files": [
+        "components/choice-tiles/choice-tiles.tsx",
+        "components/choice-tiles/choice-tiles.variants.ts",
+        "components/choice-tiles/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "code-diff",
+      "kind": "component",
+      "title": "code-diff",
+      "files": [
+        "components/code-diff/code-diff.tsx",
+        "components/code-diff/code-diff.variants.ts",
+        "components/code-diff/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "color-picker",
+      "kind": "component",
+      "title": "color-picker",
+      "files": [
+        "components/color-picker/color-picker-plane.tsx",
+        "components/color-picker/color-picker-plane.variants.ts",
+        "components/color-picker/color-picker-swatches.tsx",
+        "components/color-picker/color-picker-swatches.variants.ts",
+        "components/color-picker/color-picker.tsx",
+        "components/color-picker/color-picker.variants.ts",
+        "components/color-picker/index.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-popover": "1.1.23",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "hook-use-hex-input",
+        "icon-button",
+        "icons",
+        "input",
+        "lib-cn",
+        "lib-color-math",
+        "lib-color-resolve",
+        "lib-common-props",
+        "lib-css-vars",
+        "lib-defined",
+        "number-field",
+        "segmented-control",
+        "slider"
+      ]
+    },
+    {
+      "id": "color-tile",
+      "kind": "component",
+      "title": "color-tile",
+      "files": [
+        "components/color-tile/color-tile.tsx",
+        "components/color-tile/color-tile.variants.ts",
+        "components/color-tile/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-color-math",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "color-well",
+      "kind": "component",
+      "title": "color-well",
+      "files": [
+        "components/color-well/color-well.tsx",
+        "components/color-well/color-well.variants.ts",
+        "components/color-well/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "combobox",
+      "kind": "component",
+      "title": "combobox",
+      "files": [
+        "components/combobox/combobox-in-place.ts",
+        "components/combobox/combobox.tsx",
+        "components/combobox/combobox.variants.ts",
+        "components/combobox/index.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-popover": "1.1.23",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "field",
+        "hook-use-controllable-state",
+        "icons",
+        "input",
+        "lib-cn",
+        "lib-common-props",
+        "menu",
+        "picker-trigger",
+        "select"
+      ]
+    },
+    {
+      "id": "command-palette",
+      "kind": "component",
+      "title": "command-palette",
+      "files": [
+        "components/command-palette/command-palette.tsx",
+        "components/command-palette/index.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "combobox",
+        "dialog",
+        "hook-use-controllable-state",
+        "kbd",
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "composer",
+      "kind": "component",
+      "title": "composer",
+      "files": [
+        "components/composer/composer.tsx",
+        "components/composer/composer.variants.ts",
+        "components/composer/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "hook-use-controllable-state",
+        "icon-button",
+        "icons",
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "constraints-control",
+      "kind": "component",
+      "title": "constraints-control",
+      "files": [
+        "components/constraints-control/constraints-control.tsx",
+        "components/constraints-control/constraints-control.variants.ts",
+        "components/constraints-control/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-presence",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "picker-trigger"
+      ]
+    },
+    {
+      "id": "context-analytics",
+      "kind": "component",
+      "title": "context-analytics",
+      "files": [
+        "components/context-analytics/context-analytics.tsx",
+        "components/context-analytics/context-analytics.variants.ts",
+        "components/context-analytics/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "copy-line",
+      "kind": "component",
+      "title": "copy-line",
+      "files": [
+        "components/copy-line/copy-line.tsx",
+        "components/copy-line/copy-line.variants.ts",
+        "components/copy-line/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "corner-radius",
+      "kind": "component",
+      "title": "corner-radius",
+      "files": [
+        "components/corner-radius/corner-radius.tsx",
+        "components/corner-radius/corner-radius.variants.ts",
+        "components/corner-radius/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "number-field"
+      ]
+    },
+    {
+      "id": "date-picker",
+      "kind": "component",
+      "title": "date-picker",
+      "files": [
+        "components/date-picker/date-picker.tsx",
+        "components/date-picker/date-picker.variants.ts",
+        "components/date-picker/index.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-popover": "1.1.23",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "calendar",
+        "field",
+        "hook-use-controllable-state",
+        "hook-use-presence",
+        "icons",
+        "lib-calendar-date",
+        "lib-cn",
+        "lib-common-props",
+        "picker-trigger"
+      ]
+    },
+    {
+      "id": "dialog",
+      "kind": "component",
+      "title": "dialog",
+      "files": [
+        "components/dialog/dialog.tsx",
+        "components/dialog/dialog.variants.ts",
+        "components/dialog/index.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-dialog": "1.1.23",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-defined",
+        "lib-tone-scope"
+      ]
+    },
+    {
+      "id": "easing-curve",
+      "kind": "component",
+      "title": "easing-curve",
+      "files": [
+        "components/easing-curve/easing-curve.tsx",
+        "components/easing-curve/easing-curve.variants.ts",
+        "components/easing-curve/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "lib-cn",
+        "lib-common-props",
+        "number-field"
+      ]
+    },
+    {
+      "id": "effect-attention-budget",
+      "kind": "lib",
+      "title": "effects/attention-budget.ts",
+      "files": [
+        "effects/attention-budget.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "lib-motion-presets"
+      ]
+    },
+    {
+      "id": "effect-shimmer-text",
+      "kind": "lib",
+      "title": "effects/shimmer-text.tsx",
+      "files": [
+        "effects/shimmer-text.tsx"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "lib-cn",
+        "lib-motion",
+        "lib-motion-presets"
+      ]
+    },
+    {
+      "id": "empty-state",
+      "kind": "component",
+      "title": "empty-state",
+      "files": [
+        "components/empty-state/empty-state.tsx",
+        "components/empty-state/empty-state.variants.ts",
+        "components/empty-state/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "field",
+      "kind": "component",
+      "title": "field",
+      "files": [
+        "components/field/field-context.ts",
+        "components/field/field.tsx",
+        "components/field/field.variants.ts",
+        "components/field/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "file-upload",
+      "kind": "component",
+      "title": "file-upload",
+      "files": [
+        "components/file-upload/file-upload.tsx",
+        "components/file-upload/file-upload.variants.ts",
+        "components/file-upload/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "hook-use-flip",
+        "hook-use-presence",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "loading-indicator",
+        "progress"
+      ]
+    },
+    {
+      "id": "floating-bar",
+      "kind": "component",
+      "title": "floating-bar",
+      "files": [
+        "components/floating-bar/floating-bar.tsx",
+        "components/floating-bar/floating-bar.variants.ts",
+        "components/floating-bar/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "font-options",
+      "kind": "component",
+      "title": "font-options",
+      "files": [
+        "components/font-options/font-options.tsx",
+        "components/font-options/font-options.variants.ts",
+        "components/font-options/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "number-field",
+        "slider"
+      ]
+    },
+    {
+      "id": "frame-label",
+      "kind": "component",
+      "title": "frame-label",
+      "files": [
+        "components/frame-label/frame-label.tsx",
+        "components/frame-label/frame-label.variants.ts",
+        "components/frame-label/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-overlay-rect"
+      ]
+    },
+    {
+      "id": "gradient-editor",
+      "kind": "component",
+      "title": "gradient-editor",
+      "files": [
+        "components/gradient-editor/gradient-editor-strip.tsx",
+        "components/gradient-editor/gradient-editor-strip.variants.ts",
+        "components/gradient-editor/gradient-editor.tsx",
+        "components/gradient-editor/gradient-editor.variants.ts",
+        "components/gradient-editor/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "angle-dial",
+        "color-well",
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "hook-use-flip",
+        "hook-use-hex-input",
+        "hook-use-presence",
+        "icon-button",
+        "icons",
+        "input",
+        "lib-cn",
+        "lib-color-math",
+        "lib-common-props",
+        "lib-css-vars",
+        "lib-gradient-math",
+        "number-field",
+        "segmented-control"
+      ]
+    },
+    {
+      "id": "grid-tracks",
+      "kind": "component",
+      "title": "grid-tracks",
+      "files": [
+        "components/grid-tracks/grid-tracks.tsx",
+        "components/grid-tracks/grid-tracks.variants.ts",
+        "components/grid-tracks/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "number-field"
+      ]
+    },
+    {
+      "id": "hook-use-committed-value",
+      "kind": "lib",
+      "title": "hooks/use-committed-value.ts",
+      "files": [
+        "hooks/use-committed-value.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "hook-use-controllable-state"
+      ]
+    },
+    {
+      "id": "hook-use-controllable-state",
+      "kind": "lib",
+      "title": "hooks/use-controllable-state.ts",
+      "files": [
+        "hooks/use-controllable-state.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "hook-use-field-contract",
+      "kind": "lib",
+      "title": "hooks/use-field-contract.ts",
+      "files": [
+        "hooks/use-field-contract.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "hook-use-flip",
+      "kind": "lib",
+      "title": "hooks/use-flip.ts",
+      "files": [
+        "hooks/use-flip.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "hook-use-hex-input",
+      "kind": "lib",
+      "title": "hooks/use-hex-input.ts",
+      "files": [
+        "hooks/use-hex-input.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "hook-use-committed-value"
+      ]
+    },
+    {
+      "id": "hook-use-indicator",
+      "kind": "lib",
+      "title": "hooks/use-indicator.ts",
+      "files": [
+        "hooks/use-indicator.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "hook-use-numeric-field",
+      "kind": "lib",
+      "title": "hooks/use-numeric-field.ts",
+      "files": [
+        "hooks/use-numeric-field.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "hook-use-committed-value"
+      ]
+    },
+    {
+      "id": "hook-use-presence",
+      "kind": "lib",
+      "title": "hooks/use-presence.ts",
+      "files": [
+        "hooks/use-presence.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "hook-use-roving-items",
+      "kind": "lib",
+      "title": "hooks/use-roving-items.ts",
+      "files": [
+        "hooks/use-roving-items.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "hook-use-scrub",
+      "kind": "lib",
+      "title": "hooks/use-scrub.ts",
+      "files": [
+        "hooks/use-scrub.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "icon-button",
+      "kind": "component",
+      "title": "icon-button",
+      "files": [
+        "components/icon-button/icon-button.tsx",
+        "components/icon-button/icon-button.variants.ts",
+        "components/icon-button/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-category",
+        "lib-cn",
+        "lib-common-props",
+        "lib-tone-scope"
+      ]
+    },
+    {
+      "id": "icons",
+      "kind": "lib",
+      "title": "icons (Solar set with Caustic gaps, dot orb, drawn check, kind glyph)",
+      "files": [
+        "icons/custom.tsx",
+        "icons/dot-orb.tsx",
+        "icons/drawn-check.css",
+        "icons/drawn-check.tsx",
+        "icons/gaps.tsx",
+        "icons/index.ts",
+        "icons/kind-glyph.tsx",
+        "icons/kind-glyph.variants.ts",
+        "icons/lib/custom.tsx",
+        "icons/lib/emphasis.tsx",
+        "icons/lib/solar.tsx",
+        "icons/lib/types.ts",
+        "icons/sets/solar.ts",
+        "icons/status-tone.ts",
+        "icons/ICONS-NOTICE.md"
+      ],
+      "dependencies": {
+        "@solar-icons/react": "2.3.2",
+        "class-variance-authority": "0.7.1",
+        "thinking-orbs": "0.3.2"
+      },
+      "registryDependencies": [
+        "effect-attention-budget",
+        "lib-category",
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "input",
+      "kind": "component",
+      "title": "input",
+      "files": [
+        "components/input/index.ts",
+        "components/input/input.tsx",
+        "components/input/input.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "field",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-field-face"
+      ]
+    },
+    {
+      "id": "inspector-bindings",
+      "kind": "component",
+      "title": "inspector-bindings",
+      "files": [
+        "components/inspector-bindings/index.ts",
+        "components/inspector-bindings/inspector-bindings.tsx",
+        "components/inspector-bindings/inspector-bindings.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "badge",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "select"
+      ]
+    },
+    {
+      "id": "kbd",
+      "kind": "component",
+      "title": "kbd",
+      "files": [
+        "components/kbd/index.ts",
+        "components/kbd/kbd.tsx",
+        "components/kbd/kbd.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "layer-tree",
+      "kind": "component",
+      "title": "layer-tree",
+      "files": [
+        "components/layer-tree/index.ts",
+        "components/layer-tree/layer-tree.tsx",
+        "components/layer-tree/layer-tree.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-flip",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "lib-calendar-date",
+      "kind": "lib",
+      "title": "lib/calendar-date.ts",
+      "files": [
+        "lib/calendar-date.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-category",
+      "kind": "lib",
+      "title": "lib/category.ts",
+      "files": [
+        "lib/category.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-cn",
+      "kind": "lib",
+      "title": "lib/cn.ts",
+      "files": [
+        "lib/cn.ts"
+      ],
+      "dependencies": {
+        "tailwind-merge": "3.7.0"
+      },
+      "registryDependencies": [
+        "lib-react-svg-compat",
+        "tokens"
+      ]
+    },
+    {
+      "id": "lib-color-math",
+      "kind": "lib",
+      "title": "lib/color-math.ts",
+      "files": [
+        "lib/color-math.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-color-resolve",
+      "kind": "lib",
+      "title": "lib/color-resolve.ts",
+      "files": [
+        "lib/color-resolve.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "lib-color-math"
+      ]
+    },
+    {
+      "id": "lib-color-specimen",
+      "kind": "lib",
+      "title": "lib/color-specimen.ts",
+      "files": [
+        "lib/color-specimen.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-common-props",
+      "kind": "lib",
+      "title": "lib/common-props.ts",
+      "files": [
+        "lib/common-props.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-css-vars",
+      "kind": "lib",
+      "title": "lib/css-vars.ts",
+      "files": [
+        "lib/css-vars.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-defined",
+      "kind": "lib",
+      "title": "lib/defined.ts",
+      "files": [
+        "lib/defined.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-field-face",
+      "kind": "lib",
+      "title": "lib/field-face.ts",
+      "files": [
+        "lib/field-face.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "lib-gradient-math",
+      "kind": "lib",
+      "title": "lib/gradient-math.ts",
+      "files": [
+        "lib/gradient-math.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-motion",
+      "kind": "lib",
+      "title": "lib/motion.ts",
+      "files": [
+        "lib/motion.ts"
+      ],
+      "dependencies": {
+        "motion": "14.12.0"
+      },
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-motion-presets",
+      "kind": "lib",
+      "title": "lib/motion-presets.tsx",
+      "files": [
+        "lib/motion-presets.tsx"
+      ],
+      "dependencies": {
+        "motion": "14.12.0"
+      },
+      "registryDependencies": [
+        "lib-motion"
+      ]
+    },
+    {
+      "id": "lib-overlay-rect",
+      "kind": "lib",
+      "title": "lib/overlay-rect.ts",
+      "files": [
+        "lib/overlay-rect.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-react-svg-compat",
+      "kind": "lib",
+      "title": "lib/react-svg-compat.ts",
+      "files": [
+        "lib/react-svg-compat.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "lib-tone-scope",
+      "kind": "lib",
+      "title": "lib/tone-scope.ts",
+      "files": [
+        "lib/tone-scope.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "list",
+      "kind": "component",
+      "title": "list",
+      "files": [
+        "components/list/index.ts",
+        "components/list/list.tsx",
+        "components/list/list.variants.ts",
+        "components/list/use-list-reorder.ts",
+        "components/list/use-list-selection.ts",
+        "components/list/use-row-actions.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-flip",
+        "hook-use-presence",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "lib-motion-presets"
+      ]
+    },
+    {
+      "id": "list-description",
+      "kind": "component",
+      "title": "list-description",
+      "files": [
+        "components/list-description/index.ts",
+        "components/list-description/list-description.tsx",
+        "components/list-description/list-description.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "list-row-button",
+      "kind": "component",
+      "title": "list-row-button",
+      "files": [
+        "components/list-row-button/index.ts",
+        "components/list-row-button/list-row-button.tsx",
+        "components/list-row-button/list-row-button.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-slot": "1.3.3",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "menu"
+      ]
+    },
+    {
+      "id": "loading-indicator",
+      "kind": "component",
+      "title": "loading-indicator",
+      "files": [
+        "components/loading-indicator/index.ts",
+        "components/loading-indicator/loading-indicator.tsx",
+        "components/loading-indicator/loading-indicator.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "menu",
+      "kind": "component",
+      "title": "menu",
+      "files": [
+        "components/menu/index.ts",
+        "components/menu/menu.tsx",
+        "components/menu/menu.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-dropdown-menu": "2.1.24",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-roving-items",
+        "lib-cn",
+        "lib-common-props",
+        "lib-defined",
+        "lib-motion",
+        "lib-motion-presets",
+        "lib-tone-scope"
+      ]
+    },
+    {
+      "id": "message",
+      "kind": "component",
+      "title": "message",
+      "files": [
+        "components/message/index.ts",
+        "components/message/message.tsx",
+        "components/message/message.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "nav-list",
+      "kind": "component",
+      "title": "nav-list",
+      "files": [
+        "components/nav-list/index.ts",
+        "components/nav-list/nav-list.tsx",
+        "components/nav-list/nav-list.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "menu"
+      ]
+    },
+    {
+      "id": "number-field",
+      "kind": "component",
+      "title": "number-field",
+      "files": [
+        "components/number-field/index.ts",
+        "components/number-field/number-field.tsx",
+        "components/number-field/number-field.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "field",
+        "hook-use-committed-value",
+        "hook-use-numeric-field",
+        "hook-use-scrub",
+        "input",
+        "lib-cn",
+        "lib-field-face"
+      ]
+    },
+    {
+      "id": "number-stepper",
+      "kind": "component",
+      "title": "number-stepper",
+      "files": [
+        "components/number-stepper/index.ts",
+        "components/number-stepper/number-stepper.tsx",
+        "components/number-stepper/number-stepper.variants.ts",
+        "components/number-stepper/percent-format.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "field",
+        "hook-use-committed-value",
+        "hook-use-numeric-field",
+        "icons",
+        "input",
+        "lib-cn",
+        "lib-common-props",
+        "lib-field-face"
+      ]
+    },
+    {
+      "id": "otp-input",
+      "kind": "component",
+      "title": "otp-input",
+      "files": [
+        "components/otp-input/index.ts",
+        "components/otp-input/otp-input.tsx",
+        "components/otp-input/otp-input.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "field",
+        "hook-use-controllable-state",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "pagination",
+      "kind": "component",
+      "title": "pagination",
+      "files": [
+        "components/pagination/index.ts",
+        "components/pagination/pagination.tsx",
+        "components/pagination/pagination.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "paint-well",
+      "kind": "component",
+      "title": "paint-well",
+      "files": [
+        "components/paint-well/index.ts",
+        "components/paint-well/paint-well.tsx",
+        "components/paint-well/paint-well.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "badge",
+        "color-well",
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "hook-use-hex-input",
+        "icon-button",
+        "icons",
+        "input",
+        "lib-cn",
+        "lib-common-props",
+        "number-field"
+      ]
+    },
+    {
+      "id": "picker-trigger",
+      "kind": "component",
+      "title": "picker-trigger",
+      "files": [
+        "components/picker-trigger/index.ts",
+        "components/picker-trigger/picker-trigger.tsx",
+        "components/picker-trigger/picker-trigger.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-slot": "1.3.3",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-field-face"
+      ]
+    },
+    {
+      "id": "policy-findings",
+      "kind": "component",
+      "title": "policy-findings",
+      "files": [
+        "components/policy-findings/index.ts",
+        "components/policy-findings/policy-findings.tsx",
+        "components/policy-findings/policy-findings.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "chip",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "popover",
+      "kind": "component",
+      "title": "popover",
+      "files": [
+        "components/popover/index.ts",
+        "components/popover/popover.tsx",
+        "components/popover/popover.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-popover": "1.1.23",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-presence",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-defined",
+        "lib-tone-scope"
+      ]
+    },
+    {
+      "id": "position-size",
+      "kind": "component",
+      "title": "position-size",
+      "files": [
+        "components/position-size/index.ts",
+        "components/position-size/position-size.tsx",
+        "components/position-size/position-size.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "chip",
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "menu",
+        "number-field",
+        "select"
+      ]
+    },
+    {
+      "id": "progress",
+      "kind": "component",
+      "title": "progress",
+      "files": [
+        "components/progress/index.ts",
+        "components/progress/progress.tsx",
+        "components/progress/progress.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "property-stack",
+      "kind": "component",
+      "title": "property-stack",
+      "files": [
+        "components/property-stack/index.ts",
+        "components/property-stack/property-stack.tsx",
+        "components/property-stack/property-stack.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "color-well",
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "hook-use-flip",
+        "hook-use-presence",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "number-field",
+        "popover",
+        "stack-row"
+      ]
+    },
+    {
+      "id": "radio-group",
+      "kind": "component",
+      "title": "radio-group",
+      "files": [
+        "components/radio-group/index.ts",
+        "components/radio-group/radio-group.tsx",
+        "components/radio-group/radio-group.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "reading-order",
+      "kind": "component",
+      "title": "reading-order",
+      "files": [
+        "components/reading-order/index.ts",
+        "components/reading-order/reading-order.tsx",
+        "components/reading-order/reading-order.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "badge",
+        "hook-use-controllable-state",
+        "hook-use-flip",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "resize-handle",
+      "kind": "component",
+      "title": "resize-handle",
+      "files": [
+        "components/resize-handle/index.ts",
+        "components/resize-handle/resize-handle.tsx",
+        "components/resize-handle/resize-handle.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "scroll-area",
+      "kind": "component",
+      "title": "scroll-area",
+      "files": [
+        "components/scroll-area/index.ts",
+        "components/scroll-area/scroll-area.tsx",
+        "components/scroll-area/scroll-area.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "section-header",
+      "kind": "component",
+      "title": "section-header",
+      "files": [
+        "components/section-header/index.ts",
+        "components/section-header/section-header.tsx",
+        "components/section-header/section-header.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "segmented-control",
+      "kind": "component",
+      "title": "segmented-control",
+      "files": [
+        "components/segmented-control/index.ts",
+        "components/segmented-control/segmented-control.tsx",
+        "components/segmented-control/segmented-control.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-radio-group": "1.4.7",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-indicator",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "select",
+      "kind": "component",
+      "title": "select",
+      "files": [
+        "components/select/index.ts",
+        "components/select/select.tsx",
+        "components/select/select.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-select": "2.3.7",
+        "class-variance-authority": "0.7.1",
+        "motion": "14.12.0"
+      },
+      "registryDependencies": [
+        "field",
+        "hook-use-controllable-state",
+        "hook-use-roving-items",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-defined",
+        "lib-field-face",
+        "lib-motion",
+        "lib-motion-presets",
+        "menu",
+        "picker-trigger"
+      ]
+    },
+    {
+      "id": "separator",
+      "kind": "component",
+      "title": "separator",
+      "files": [
+        "components/separator/index.ts",
+        "components/separator/separator.tsx",
+        "components/separator/separator.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "settings-list",
+      "kind": "component",
+      "title": "settings-list",
+      "files": [
+        "components/settings-list/index.ts",
+        "components/settings-list/settings-list.tsx",
+        "components/settings-list/settings-list.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "sheet",
+      "kind": "component",
+      "title": "sheet",
+      "files": [
+        "components/sheet/index.ts",
+        "components/sheet/sheet.tsx"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "dialog"
+      ]
+    },
+    {
+      "id": "shimmer-text",
+      "kind": "component",
+      "title": "shimmer-text",
+      "files": [
+        "components/shimmer-text/index.ts"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "effect-shimmer-text"
+      ]
+    },
+    {
+      "id": "side-panel",
+      "kind": "component",
+      "title": "side-panel",
+      "files": [
+        "components/side-panel/index.ts",
+        "components/side-panel/side-panel.tsx",
+        "components/side-panel/side-panel.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "resize-handle",
+        "scroll-area"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "kind": "component",
+      "title": "skeleton",
+      "files": [
+        "components/skeleton/index.ts",
+        "components/skeleton/skeleton.tsx",
+        "components/skeleton/skeleton.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "slider",
+      "kind": "component",
+      "title": "slider",
+      "files": [
+        "components/slider/index.ts",
+        "components/slider/slider.tsx",
+        "components/slider/slider.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-slider": "1.4.7",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "number-field"
+      ]
+    },
+    {
+      "id": "stack-row",
+      "kind": "component",
+      "title": "stack-row",
+      "files": [
+        "components/stack-row/index.ts",
+        "components/stack-row/stack-row.tsx",
+        "components/stack-row/stack-row.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "stepper",
+      "kind": "component",
+      "title": "stepper",
+      "files": [
+        "components/stepper/index.ts",
+        "components/stepper/live-mark.tsx",
+        "components/stepper/stepper.tsx",
+        "components/stepper/stepper.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "stroke-editor",
+      "kind": "component",
+      "title": "stroke-editor",
+      "files": [
+        "components/stroke-editor/index.ts",
+        "components/stroke-editor/stroke-editor.tsx",
+        "components/stroke-editor/stroke-editor.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "icon-button",
+        "icons",
+        "input",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "number-field",
+        "paint-well",
+        "segmented-control",
+        "switch"
+      ]
+    },
+    {
+      "id": "styles",
+      "kind": "tokens",
+      "title": "stylesheet entry: imports Tailwind, the token CSS and scans the copied files",
+      "files": [
+        "styles.css"
+      ],
+      "dependencies": {},
+      "registryDependencies": [
+        "icons",
+        "tokens"
+      ]
+    },
+    {
+      "id": "switch",
+      "kind": "component",
+      "title": "switch",
+      "files": [
+        "components/switch/index.ts",
+        "components/switch/switch.tsx",
+        "components/switch/switch.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "system-row",
+      "kind": "component",
+      "title": "system-row",
+      "files": [
+        "components/system-row/index.ts",
+        "components/system-row/system-row.tsx",
+        "components/system-row/system-row.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "icons",
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "table",
+      "kind": "component",
+      "title": "table",
+      "files": [
+        "components/table/index.ts",
+        "components/table/table.tsx",
+        "components/table/table.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "checkbox",
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "tabs",
+      "kind": "component",
+      "title": "tabs",
+      "files": [
+        "components/tabs/index.ts",
+        "components/tabs/tabs.tsx",
+        "components/tabs/tabs.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-tabs": "1.1.21",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-indicator",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "tag-input",
+      "kind": "component",
+      "title": "tag-input",
+      "files": [
+        "components/tag-input/index.ts",
+        "components/tag-input/tag-input.tsx",
+        "components/tag-input/tag-input.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "chip",
+        "field",
+        "hook-use-controllable-state",
+        "hook-use-flip",
+        "hook-use-presence",
+        "lib-cn",
+        "lib-common-props",
+        "lib-field-face"
+      ]
+    },
+    {
+      "id": "text-properties",
+      "kind": "component",
+      "title": "text-properties",
+      "files": [
+        "components/text-properties/index.ts",
+        "components/text-properties/text-properties.tsx",
+        "components/text-properties/text-properties.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "hook-use-controllable-state",
+        "hook-use-field-contract",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "number-field",
+        "picker-trigger",
+        "segmented-control",
+        "select"
+      ]
+    },
+    {
+      "id": "textarea",
+      "kind": "component",
+      "title": "textarea",
+      "files": [
+        "components/textarea/index.ts",
+        "components/textarea/textarea.tsx",
+        "components/textarea/textarea.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "field",
+        "input",
+        "lib-cn",
+        "lib-field-face"
+      ]
+    },
+    {
+      "id": "theme-gallery",
+      "kind": "component",
+      "title": "theme-gallery",
+      "files": [
+        "components/theme-gallery/index.ts",
+        "components/theme-gallery/theme-gallery.tsx",
+        "components/theme-gallery/theme-gallery.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "thinking",
+      "kind": "component",
+      "title": "thinking",
+      "files": [
+        "components/thinking/index.ts",
+        "components/thinking/thinking.tsx",
+        "components/thinking/thinking.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "effect-shimmer-text",
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "timeline",
+      "kind": "component",
+      "title": "timeline",
+      "files": [
+        "components/timeline/index.ts",
+        "components/timeline/timeline.tsx",
+        "components/timeline/timeline.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-flip",
+        "icons",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars"
+      ]
+    },
+    {
+      "id": "toast",
+      "kind": "component",
+      "title": "toast",
+      "files": [
+        "components/toast/index.ts",
+        "components/toast/toast.store.ts",
+        "components/toast/toast.timer.ts",
+        "components/toast/toast.tsx",
+        "components/toast/toast.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "hook-use-flip",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "toggle-group",
+      "kind": "component",
+      "title": "toggle-group",
+      "files": [
+        "components/toggle-group/index.ts",
+        "components/toggle-group/toggle-group.tsx",
+        "components/toggle-group/toggle-group.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-toggle-group": "1.1.19",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "hook-use-indicator",
+        "lib-cn",
+        "lib-common-props",
+        "lib-css-vars",
+        "lib-defined",
+        "tooltip"
+      ]
+    },
+    {
+      "id": "token-diff",
+      "kind": "component",
+      "title": "token-diff",
+      "files": [
+        "components/token-diff/index.ts",
+        "components/token-diff/token-diff.tsx",
+        "components/token-diff/token-diff.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props"
+      ]
+    },
+    {
+      "id": "tokens",
+      "kind": "tokens",
+      "title": "token CSS (variables, Tailwind 4 theme) and the tailwind-merge scales",
+      "files": [
+        "tokens/caustic.css",
+        "tokens/theme.css",
+        "tokens/tw-merge.json"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "tokens-fonts",
+      "kind": "tokens",
+      "title": "self-hosted web fonts and fonts.css",
+      "files": [
+        "tokens/fonts.css",
+        "fonts/suit/OFL.txt",
+        "fonts/suit/SUIT-Variable.woff2"
+      ],
+      "dependencies": {},
+      "registryDependencies": []
+    },
+    {
+      "id": "tool-call",
+      "kind": "component",
+      "title": "tool-call",
+      "files": [
+        "components/tool-call/index.ts",
+        "components/tool-call/tool-call.tsx",
+        "components/tool-call/tool-call.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "effect-shimmer-text",
+        "hook-use-controllable-state",
+        "icons",
+        "lib-cn",
+        "lib-motion-presets"
+      ]
+    },
+    {
+      "id": "tooltip",
+      "kind": "component",
+      "title": "tooltip",
+      "files": [
+        "components/tooltip/index.ts",
+        "components/tooltip/tooltip.tsx",
+        "components/tooltip/tooltip.variants.ts"
+      ],
+      "dependencies": {
+        "@radix-ui/react-tooltip": "1.2.16",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "kbd",
+        "lib-cn",
+        "lib-common-props",
+        "lib-defined"
+      ]
+    },
+    {
+      "id": "well-card",
+      "kind": "component",
+      "title": "well-card",
+      "files": [
+        "components/well-card/index.ts",
+        "components/well-card/well-card.tsx",
+        "components/well-card/well-card.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-common-props"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Checks: install, typecheck, tokens, catalog, unit tests, lint. Run by hand (workflow_dispatch) until the check rework lands.
+# Checks: install, typecheck, tokens, catalog, registry, check tests, install tests, lint. Run by hand (workflow_dispatch) for now.
 # Node and pnpm versions come from package.json (engines, packageManager).
 name: verify
 on:
@@ -22,7 +22,11 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm tokens:check
       - run: pnpm catalog:check
+      - run: pnpm registry:check
       - run: pnpm test:check
+      - run: pnpm test:install
+      # TODO: add `pnpm check` (G0, G2 and unit tests) here once it passes.
+      - run: pnpm test:install:next
       # Warn mode while the codebase is being cleaned up; remove continue-on-error once lint is clean.
       - run: pnpm lint
         continue-on-error: true
