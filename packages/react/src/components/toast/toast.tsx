@@ -1,7 +1,7 @@
 'use client';
 import { Check, CircleAlert, Info, TriangleAlert, X } from '../../icons/index.ts';
 import {
-  useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode,
+  useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode,
   type JSX,
 } from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
@@ -67,27 +67,28 @@ export function Toast({
   const z = size ?? 'md';
   const hasAction = (actionLabel !== null && actionLabel !== undefined) || (action !== null && action !== undefined);
   const duration = durationProp ?? toastDuration(t, hasAction);
-  const [paused, setPaused] = useState(false);
   // The countdown calls the latest onDismiss; a parent that re-renders with a new function does not restart it.
   const dismissRef = useRef(onDismiss);
   useLayoutEffect(() => { dismissRef.current = onDismiss; });
   const timer = useRef<DismissTimer | null>(null);
+  // Whether the pointer or focus holds the countdown. A countdown that starts while it is held stays paused until release.
+  const holdRef = useRef(false);
   const armed = !inline && t !== 'danger' && duration > 0;
   useEffect(() => {
     if (!armed) return undefined;
     const clock = new DismissTimer(duration, () => dismissRef.current?.());
     timer.current = clock;
+    if (!holdRef.current) clock.start();
     return () => { clock.stop(); timer.current = null; };
   }, [armed, duration]);
   // Pointer movement over the toast or focus inside pauses the countdown; leaving resumes it with the time that was left.
   // Only real movement counts: a toast that appears under a resting pointer gets a pointerenter (and Chrome may send a
   // synthetic move with no movement) from the layout change alone, and pausing on that kept it open for as long as the
   // pointer did not move.
-  useEffect(() => {
-    const clock = timer.current;
-    if (!clock) return;
-    if (paused) clock.pause(); else clock.start();
-  }, [armed, duration, paused]);
+  const setHold = (on: boolean) => {
+    holdRef.current = on;
+    if (on) timer.current?.pause(); else timer.current?.start();
+  };
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
     if (!e.defaultPrevented && e.key === 'Escape') onDismiss?.();
@@ -96,9 +97,9 @@ export function Toast({
     <div
       role={t === 'danger' ? 'alert' : 'status'} tabIndex={-1} data-slot="toast" data-tone={t}
       className={cn(toastVariants({ variant, tone: t, action: hasAction || (dismissLabel !== null && dismissLabel !== undefined), size: z, radius, shadow }), className)}
-      onPointerMove={(e: PointerEvent<HTMLDivElement>) => { onPointerMove?.(e); if (e.movementX !== 0 || e.movementY !== 0) setPaused(true); }}
-      onPointerLeave={(e: PointerEvent<HTMLDivElement>) => { onPointerLeave?.(e); setPaused(false); }}
-      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
+      onPointerMove={(e: PointerEvent<HTMLDivElement>) => { onPointerMove?.(e); if (e.movementX !== 0 || e.movementY !== 0) setHold(true); }}
+      onPointerLeave={(e: PointerEvent<HTMLDivElement>) => { onPointerLeave?.(e); setHold(false); }}
+      onFocus={() => setHold(true)} onBlur={() => setHold(false)}
       onKeyDown={handleKeyDown} {...props}
     >
       <div data-slot="toast-main" className={toastMain({ size: z })}>

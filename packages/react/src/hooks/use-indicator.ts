@@ -5,10 +5,13 @@ export interface IndicatorBox { x: number; y: number; w: number; h: number; r: s
 /**
  * The box of the selected child in the container's padding-box coordinates (physical, so RTL needs nothing extra),
  * in whole pixels to match how the browser snaps the painted edge. Null until the first measure: render the thumb
- * only when it is not null, so it never slides in on mount. `key` is the selection; a change re-measures.
+ * only when it is not null, so it never slides in on mount. `_key` is the selection. The hook does not read it: the owner
+ * re-renders when the selection changes, and the layout pass after that commit measures the new box.
  */
-export function useIndicator(root: RefObject<HTMLElement | null>, items: string, selected: string, key: unknown): IndicatorBox | null {
+export function useIndicator(root: RefObject<HTMLElement | null>, items: string, selected: string, _key: unknown): IndicatorBox | null {
   const [box, setBox] = useState<IndicatorBox | null>(null);
+  // No dependency list: this runs after every commit of the owner, so the box follows a new selection in the same layout
+  // pass that renders it. The observer is rebuilt on each pass, which also observes items mounted since the last one.
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return undefined;
@@ -29,6 +32,6 @@ export function useIndicator(root: RefObject<HTMLElement | null>, items: string,
     ro.observe(el);
     el.querySelectorAll(items).forEach(n => ro.observe(n));
     return () => ro.disconnect();
-  }, [root, items, selected, key]);
+  });
   return box;
 }

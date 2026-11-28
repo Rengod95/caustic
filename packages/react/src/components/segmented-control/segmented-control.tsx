@@ -50,7 +50,11 @@ export function SegmentedControl({
   // keyboard press clears the flag, so keyboard selections stay as they are.
   const pointer = useRef(false);
   const [moves, setMoves] = useState(0);
+  // The selection this effect handled last. Comparing with it makes the effect read the value it is keyed on.
+  const handled = useRef(current);
   useLayoutEffect(() => {
+    if (handled.current === current) return;
+    handled.current = current;
     if (!pointer.current) return;
     pointer.current = false;
     setMoves(n => n + 1);

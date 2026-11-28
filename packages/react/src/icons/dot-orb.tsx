@@ -69,6 +69,8 @@ interface Entry {
   /** The single hue for the tones other than ink, read from CSS. Null means grey. */
   hue: Rgb | null;
   plan: Plan;
+  /** Re-reads the hue when the canvas class changes, since the colour class sets the hue. */
+  readonly classWatch: MutationObserver;
 }
 
 const entries = new Set<Entry>();
@@ -251,6 +253,15 @@ function intersection(): IntersectionObserver {
   return observer;
 }
 
+/** Re-reads the hue of the orb on a canvas and redraws it. Runs on mount, on a prop change and on a class change. */
+function refreshHue(canvas: HTMLCanvasElement): void {
+  const entry = byCanvas.get(canvas);
+  if (entry === undefined) return;
+  entry.hue = hueOf(canvas, entry.tone);
+  draw(entry, performance.now() / 1000, isDark());
+  wake();
+}
+
 /**
  * A dotted orb. The meaning goes in text the caller provides (sr-only or a tooltip). The canvas is aria-hidden.
  */
@@ -265,6 +276,7 @@ export function DotOrb(props: DotOrbProps): ReactNode {
       const entry = entryRef.current;
       if (entry === null) return;
       observer?.unobserve(entry.canvas);
+      entry.classWatch.disconnect();
       entries.delete(entry);
       byCanvas.delete(entry.canvas);
       entryRef.current = null;
@@ -272,13 +284,14 @@ export function DotOrb(props: DotOrbProps): ReactNode {
     [],
   );
 
-  // On mount, register the canvas. On change, update it. Then draw once and start the clock if the orb moves.
+  // On mount, register the canvas. On change, update it. Then read the hue and draw once. The clock starts if the orb moves.
   useEffect(() => {
     const canvas = ref.current;
     if (canvas === null) return;
     let entry = entryRef.current;
     if (entry === null) {
       bindEnv();
+      const classWatch = new MutationObserver(() => refreshHue(canvas));
       entry = {
         canvas,
         state: props.state,
@@ -288,11 +301,13 @@ export function DotOrb(props: DotOrbProps): ReactNode {
         visible: true,
         hue: null,
         plan: planOf(props.state, props.size),
+        classWatch,
       };
       entries.add(entry);
       byCanvas.set(canvas, entry);
       entryRef.current = entry;
       intersection().observe(canvas);
+      classWatch.observe(canvas, { attributes: true, attributeFilter: ['class'] });
     } else {
       if (entry.state !== props.state || entry.size !== props.size) {
         entry.plan = planOf(props.state, props.size);
@@ -302,10 +317,8 @@ export function DotOrb(props: DotOrbProps): ReactNode {
       entry.size = props.size;
       entry.live = live;
     }
-    entry.hue = hueOf(canvas, entry.tone);
-    draw(entry, performance.now() / 1000, isDark());
-    wake();
-  }, [props.state, props.tone, props.size, props.className, live]);
+    refreshHue(canvas);
+  }, [props.state, props.tone, props.size, live]);
 
   return (
     <canvas
