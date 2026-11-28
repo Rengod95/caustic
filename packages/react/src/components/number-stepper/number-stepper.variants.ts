@@ -1,6 +1,9 @@
 import { cva } from 'class-variance-authority';
 import { fieldDisabledClass, fieldFaceVarClass, fieldHeightClass, fieldInvalidClass } from '../../lib/field-face.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+import type { Variant } from '../../lib/common-props.ts';
+
+type NumberStepperVariantAxes = { variant?: Variant; size?: 'md' | 'sm' | 'lg' | 'xs' };
 
 // The form quantity field (− value +).
 // The field family (stepper, tag-input, textarea): variant picks the face, and the --field-* slots hold its edge and fill.
@@ -10,7 +13,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 //   solid    raised face + border edge: surface-raised with a border
 //   ghost    no face, no edge until focus
 // Focus, invalid and disabled are drawn on top of every variant and never change with it.
-export const numberStepperVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const numberStepperVariants: VariantFn<NumberStepperVariantAxes> = cva(
   [
     'inline-flex items-stretch overflow-hidden rounded-md text-body transition-control',
     '[--field-edge:var(--cs-color-border)] [--field-fill:var(--cs-color-fill-pressed)] [--field-raised:var(--cs-color-surface-raised)] [--field-raised-edge:var(--cs-color-border)]',
@@ -34,8 +37,10 @@ export const numberStepperVariants: (props?: ({ variant?: "outline" | "soft" | "
   },
 );
 
+type NumberStepperButtonVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** − and +: full height, as wide as the field is tall (32 to 44). */
-export const numberStepperButtonVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const numberStepperButtonVariants: VariantFn<NumberStepperButtonVariantAxes> = cva(
   'grid h-full shrink-0 place-items-center text-text-secondary transition-control hover:bg-fill-hover hover:text-text disabled:pointer-events-none disabled:text-text-disabled [&_svg]:size-icon-sm',
   {
     // Press: every size presses to 0.98 (press-sm and press are both 0.98).
@@ -44,9 +49,11 @@ export const numberStepperButtonVariants: (props?: ({ size?: "md" | "sm" | "lg" 
   },
 );
 
+type NumberStepperControlVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** The bare numeric input between the buttons, with a quiet border hairline on each side, so the field reads as one
  *  control with the number in the middle rather than three boxes. */
-export const numberStepperControlVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const numberStepperControlVariants: VariantFn<NumberStepperControlVariantAxes> = cva(
   'h-full min-w-0 border-0 border-x border-border bg-transparent text-center tabular-nums text-text outline-none disabled:text-text-disabled in-data-[disabled]:border-border-subtle',
   {
     variants: {

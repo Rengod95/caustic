@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, subtleEdgeClass, type Radius } from '../../lib/common-props.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
 
 // Axes (FOUNDATION D8). Shadow is not an axis: a table rests on its edge, and only floating things take a height shadow.
 // Row heights follow the row scale: md is row-md (32), the default.
@@ -10,6 +10,8 @@ export type TableVariant = (typeof TABLE_VARIANTS)[number];
 const TABLE_SIZES = ['sm', 'md', 'lg', 'xl'] as const;
 export type TableSize = (typeof TABLE_SIZES)[number];
 
+type TableVariantAxes = { variant?: 'outline' | 'subtle' | 'soft' | 'ghost'; radius?: Radius };
+
 // The container. variant picks the face:
 //   outline  surface fill + 1px inset edge (border-subtle)
 //   subtle   the sunken fill + a 1px inset edge (border)
@@ -17,7 +19,7 @@ export type TableSize = (typeof TABLE_SIZES)[number];
 //   ghost    no fill, no edge: the grid sits on the page
 // A table is a layout component: it has no tone. Selected rows take fill-selected and the hover overlay is fill-hover,
 // both translucent, so they stack.
-export const tableVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva('w-full overflow-hidden font-ui text-text', {
+export const tableVariants: VariantFn<TableVariantAxes> = cva('w-full overflow-hidden font-ui text-text', {
   variants: {
     variant: {
       outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -30,10 +32,16 @@ export const tableVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" 
   defaultVariants: { variant: 'outline', radius: 'md' },
 });
 
+type TableHeadingVariantAxes = {
+  variant?: 'outline' | 'subtle' | 'soft' | 'ghost';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  dividers?: boolean;
+};
+
 /** Column header cell, the height of a row of the same size. Sticky at the top of the scroll area with its opaque
  *  raised fill, so rows pass under it. The divider is an inset shadow, not a border: a collapsed border stays in the
  *  grid and would not travel with the sticky cell. */
-export const tableHeadingVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xl" | null | undefined; dividers?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('sticky top-0 z-10 whitespace-nowrap text-small font-medium text-text-tertiary', {
+export const tableHeadingVariants: VariantFn<TableHeadingVariantAxes> = cva('sticky top-0 z-10 whitespace-nowrap text-small font-medium text-text-tertiary', {
   variants: {
     // The header reflects the face: outline = raised fill, set off by a line; subtle = muted fill and a line;
     // soft = a darker tint of the sunken fill, no line; ghost = no fill (page colour so rows pass under it), a hairline only.
@@ -52,9 +60,16 @@ export const tableHeadingVariants: (props?: ({ variant?: "outline" | "soft" | "s
   defaultVariants: { variant: 'outline', size: 'md', dividers: true },
 });
 
+type TableRowVariantAxes = {
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  selection?: 'multiple' | 'single';
+  dividers?: boolean;
+  pickable?: boolean;
+};
+
 /** Body row: the row scale (row-sm 28, row-md 32, row-lg 36, row-xl 40). A hairline sits between rows (border, one step
  *  above border-subtle). Hover is fill-hover; a selected row is fill-selected. */
-export const tableRowVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xl" | null | undefined; selection?: "multiple" | "single" | null | undefined; dividers?: boolean | null | undefined; pickable?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('transition-colors duration-quick ease-standard', {
+export const tableRowVariants: VariantFn<TableRowVariantAxes> = cva('transition-colors duration-quick ease-standard', {
   variants: {
     size: { sm: 'h-row-sm', md: 'h-row-md', lg: 'h-row-lg', xl: 'h-row-xl' },
     // multiple (default, with or without checkboxes): the selected row takes fill-selected on the row itself.
@@ -77,11 +92,13 @@ export const tableRowVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xl" | nu
   defaultVariants: { size: 'md', selection: 'multiple', dividers: true, pickable: false },
 });
 
+type TableCellVariantAxes = { size?: 'sm' | 'md' | 'lg' | 'xl' };
+
 /** Data cell. The row height is a minimum (a table cell grows with its content); the block padding leaves the same 20px
  *  content box in every size (28 − 2 × 4, 32 − 2 × 6, 36 − 2 × 8, 40 − 2 × 10), so a one-line cell sits centred and a
  *  two-line cell (name over email, avatar beside) keeps the same space above and below instead of touching the hairlines.
  *  Cells are vertically centred; regular weight in every size (emphasis belongs to the content, not the size). */
-export const tableCellVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva('align-middle text-text transition-colors duration-quick ease-standard', {
+export const tableCellVariants: VariantFn<TableCellVariantAxes> = cva('align-middle text-text transition-colors duration-quick ease-standard', {
   variants: {
     size: {
       sm: 'h-row-sm px-8 py-4 text-small',

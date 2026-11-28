@@ -1,22 +1,30 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, shadowFlatClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { blockRadiusClass, shadowFlatClass, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type ThemeGalleryVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // variant, radius and shadow are set on ThemeGallery and reach every card; size steps the grid gap. The check on the
 // checked card and the selection outline are always the ink (selection.fill): the preview is the content and cannot invert.
-export const themeGalleryVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid grid-cols-[repeat(auto-fill,minmax(var(--cs-size-theme-card-min),1fr))] gap-16', {
+export const themeGalleryVariants: VariantFn<ThemeGalleryVariantAxes> = cva('grid grid-cols-[repeat(auto-fill,minmax(var(--cs-size-theme-card-min),1fr))] gap-16', {
   variants: {
     size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-20' },
   },
   defaultVariants: { size: 'md' },
 });
 
+type ThemeGalleryItemVariantAxes = {
+  variant?: 'outline' | 'solid' | 'soft' | 'ghost';
+  radius?: BlockRadius;
+  shadow?: Shadow;
+};
+
 /**
  * One theme card. At rest a hairline, no elevation (one depth cue); hover raises it to elevation 3 and presses to 0.98.
  * The checked card keeps its hairline and draws a 2px ink outline set 2px off the card (the outline follows the corner and
  * leaves the gap transparent, so it reads on any page colour) with a check badge on the preview corner; never the focus ring.
  */
-export const themeGalleryItemVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva([
+export const themeGalleryItemVariants: VariantFn<ThemeGalleryItemVariantAxes> = cva([
   'relative grid content-start overflow-hidden rounded-md bg-surface text-left font-ui text-body text-text outline-2 outline-offset-2 outline-transparent',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   // Position and size on the spring; the ring and the elevation (box-shadow) run on quick / out.

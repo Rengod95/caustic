@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { subtleEdgeClass, type Variant } from '../../lib/common-props.ts';
 import { fieldHeightClass } from '../../lib/field-face.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // The trigger wears the Input's faces, state for state (input.variants.ts), so a Select beside an Input in a Field reads as
 // one family: no hover step on an edge or a fill, focus and an open list add the focus ring and keep the face.
@@ -26,6 +26,8 @@ export const selectOptionVariants: (props?: ClassProp | undefined) => string = c
 /** Trailing check of the chosen option, at the menu end position. Secondary text; disabled colour. */
 export const selectCheckVariants: (props?: ClassProp | undefined) => string = cva('ml-auto inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled animate-pop [&_svg]:size-icon-sm');
 
+type SelectTriggerVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /**
  * The select trigger is the field family, as Input. variant outline (default) is a field with a 1px border edge; soft is a
  * grey well with no edge, filled with surface-muted; subtle is soft with a 1px border edge.
@@ -34,7 +36,7 @@ export const selectCheckVariants: (props?: ClassProp | undefined) => string = cv
  * Invalid is the danger edge. Disabled is a colour (surface-muted fill, disabled text, subtle edge), not opacity.
  * size keeps the field heights: xs 32, sm 36, md 40 (default), lg 44.
  */
-export const selectTriggerVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva([
+export const selectTriggerVariants: VariantFn<SelectTriggerVariantAxes> = cva([
   'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none transition-control',
   // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
   'data-[invalid]:inset-ring-0 disabled:inset-ring-0',

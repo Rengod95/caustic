@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
-import { gapClass, radiusClass, sizeNoneClass, subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { gapClass, radiusClass, sizeNoneClass, subtleEdgeClass, type Variant, type Radius, type Gap, type Size } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // Settings list. A section is a header over a surface; the surface holds rows (label on the left, control on the right)
 // and notes. Axes on the list:
@@ -37,12 +37,14 @@ export const settingsListEndVariants: (props?: ClassProp | undefined) => string 
 
 export const settingsListDescriptionVariants: (props?: ClassProp | undefined) => string = cva('m-0 min-w-0 font-ui text-body text-text-tertiary');
 
+type SettingsListSurfaceVariantAxes = { variant?: Variant; radius?: Radius; gap?: Gap; size?: Size };
+
 /**
  * The surface (rows container). Its face and edge come from variant, as ListDescription's faces do; the radius
  * clips the rows and the hover band; the gap sets the dividers or the space between the rows. Children that are not rows
  * (a list, an empty state, a note) take the row inset of the size, so they line up with the row text.
  */
-export const settingsListSurfaceVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva('grid min-w-0 w-full overflow-hidden font-ui text-text', {
+export const settingsListSurfaceVariants: VariantFn<SettingsListSurfaceVariantAxes> = cva('grid min-w-0 w-full overflow-hidden font-ui text-text', {
   variants: {
     variant: {
       solid: 'bg-surface',
@@ -67,12 +69,18 @@ export const settingsListSurfaceVariants: (props?: ({ variant?: "outline" | "sof
   defaultVariants: { variant: 'outline', radius: 'md', gap: 'auto', size: 'md' },
 });
 
+type SettingsRowVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  layout?: 'inline' | 'stacked';
+  interactive?: boolean;
+};
+
 /**
  * One row. The minimum height is the ListDescription step (32, 36, 44, 48); the inline inset is 12, 12, 16, 16 and the
  * vertical inset 4, 6, 8, 8, or 8, 10, 12, 12 when stacked. The hover and focus-within overlay is off on a disabled
  * row (interactive false).
  */
-export const settingsRowVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; layout?: "inline" | "stacked" | null | undefined; interactive?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('group/settings-list-row grid min-w-0 gap-8 font-ui text-text transition-colors duration-quick ease-standard', {
+export const settingsRowVariants: VariantFn<SettingsRowVariantAxes> = cva('group/settings-list-row grid min-w-0 gap-8 font-ui text-text transition-colors duration-quick ease-standard', {
   variants: {
     size: {
       xs: 'min-h-control-lg px-12',
@@ -96,11 +104,13 @@ export const settingsRowVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" |
   defaultVariants: { size: 'md', layout: 'inline', interactive: true },
 });
 
+type SettingsRowMainVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /**
  * The top line: label block and control. Its minimum height is the row's inner height (row minimum minus the vertical inset),
  * so a 28 to 32 high control centres on the one-line label. The gap is 12, 16, 24, 24.
  */
-export const settingsRowMainVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('flex min-w-0 items-center', {
+export const settingsRowMainVariants: VariantFn<SettingsRowMainVariantAxes> = cva('flex min-w-0 items-center', {
   variants: {
     size: {
       xs: 'min-h-24 gap-12',
@@ -121,7 +131,9 @@ export const settingsRowLineVariants: (props?: ClassProp | undefined) => string 
 /** The label and its info mark, as one pair (4px apart). */
 export const settingsRowLabelGroupVariants: (props?: ClassProp | undefined) => string = cva('inline-flex min-w-0 items-center gap-4');
 
-export const settingsRowLabelTextVariants: (props?: ({ disabled?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('min-w-0 font-medium text-body', {
+type SettingsRowLabelTextVariantAxes = { disabled?: boolean };
+
+export const settingsRowLabelTextVariants: VariantFn<SettingsRowLabelTextVariantAxes> = cva('min-w-0 font-medium text-body', {
   variants: {
     disabled: { true: 'text-text-disabled', false: 'text-text' },
   },
@@ -132,7 +144,9 @@ export const settingsRowInfoVariants: (props?: ClassProp | undefined) => string 
 
 export const settingsRowBadgesVariants: (props?: ClassProp | undefined) => string = cva('inline-flex min-w-0 flex-wrap items-center gap-6');
 
-export const settingsRowDescriptionVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; disabled?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('min-w-0', {
+type SettingsRowDescriptionVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; disabled?: boolean };
+
+export const settingsRowDescriptionVariants: VariantFn<SettingsRowDescriptionVariantAxes> = cva('min-w-0', {
   variants: {
     size: { xs: 'text-small', sm: 'text-body', md: 'text-body', lg: 'text-body' },
     disabled: { true: 'text-text-disabled', false: 'text-text-tertiary' },
@@ -145,8 +159,10 @@ export const settingsRowEndVariants: (props?: ClassProp | undefined) => string =
 
 export const settingsRowLeadVariants: (props?: ClassProp | undefined) => string = cva('flex flex-none items-center');
 
+type SettingsRowControlVariantAxes = { layout?: 'inline' | 'stacked' };
+
 /** The control: fixed height and centred on the label (inline); full width under the label (stacked). */
-export const settingsRowControlVariants: (props?: ({ layout?: "inline" | "stacked" | null | undefined } & ClassProp) | undefined) => string = cva('min-w-0', {
+export const settingsRowControlVariants: VariantFn<SettingsRowControlVariantAxes> = cva('min-w-0', {
   variants: {
     layout: { inline: 'flex flex-none items-center', stacked: 'min-w-0' },
   },
@@ -165,7 +181,9 @@ export const settingsNoteVariants: (props?: ClassProp | undefined) => string = c
  */
 export const settingsNoteTextVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 items-start gap-6 text-body');
 
-export const settingsNoteIconVariants: (props?: ({ status?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex h-lh w-icon-sm flex-none items-center justify-center [&_svg]:size-icon-sm', {
+type SettingsNoteIconVariantAxes = { status?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+
+export const settingsNoteIconVariants: VariantFn<SettingsNoteIconVariantAxes> = cva('inline-flex h-lh w-icon-sm flex-none items-center justify-center [&_svg]:size-icon-sm', {
   variants: {
     status: {
       neutral: 'text-text-tertiary',

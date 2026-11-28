@@ -1,6 +1,15 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, shadowClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, shadowClass, type Radius, type Shadow } from '../../lib/common-props.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+
+type DialogVariantAxes = {
+  placement?: 'center' | 'right' | 'left' | 'bottom';
+  frame?: 'compact' | 'sectioned';
+  pad?: '10' | '12' | '14' | '16' | '20';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  radius?: Radius;
+  shadow?: Shadow;
+};
 
 // One surface, shared by Dialog (centre only) and Sheet (right, left, bottom), and two frames. The placement axis is internal:
 // Dialog has no placement prop (round 3), Sheet passes it through DialogSurface.
@@ -12,7 +21,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 // lg default). Axes: placement, size, radius, shadow, pad. radius unset keeps the placement radius (centre and right: lg
 // on every corner; bottom: xl top corners, lg bottom corners); another key rounds every corner with that token.
 // The radius variant comes after placement so an explicit key wins (tailwind-merge in cn).
-export const dialogVariants: (props?: ({ placement?: "right" | "bottom" | "left" | "center" | null | undefined; frame?: "compact" | "sectioned" | null | undefined; pad?: "10" | "12" | "14" | "16" | "20" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const dialogVariants: VariantFn<DialogVariantAxes> = cva(
   'bg-surface-raised text-text outline-none',
   {
     variants: {
@@ -57,7 +66,14 @@ export type DialogVariantProps = VariantProps<typeof dialogVariants>;
 export type EdgePad = '10' | '12' | '14' | '16' | '20';
 const edge: ('right' | 'left' | 'bottom')[] = ['right', 'left', 'bottom'];
 const edgeHeader = 'items-center gap-10 border-b has-data-[slot=dialog-description]:items-start has-data-[slot=dialog-description]:[&>[data-slot=dialog-close]]:-mt-1';
-export const dialogHeaderVariants: (props?: ({ placement?: "right" | "bottom" | "left" | "center" | null | undefined; dividers?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; pad?: "10" | "12" | "14" | "16" | "20" | null | undefined } & ClassProp) | undefined) => string = cva('flex shrink-0', {
+type DialogHeaderVariantAxes = {
+  placement?: 'center' | 'right' | 'left' | 'bottom';
+  dividers?: boolean;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  pad?: '10' | '12' | '14' | '16' | '20';
+};
+
+export const dialogHeaderVariants: VariantFn<DialogHeaderVariantAxes> = cva('flex shrink-0', {
   variants: {
     placement: { center: 'items-start gap-12 px-16 pt-16', right: edgeHeader, left: edgeHeader, bottom: 'items-center gap-10 border-b has-data-[slot=dialog-description]:items-start has-data-[slot=dialog-description]:[&>[data-slot=dialog-close]]:-mt-2' },
     dividers: { true: 'border-border-subtle', false: 'border-transparent' },
@@ -88,11 +104,17 @@ export const dialogHeaderVariants: (props?: ({ placement?: "right" | "bottom" | 
   defaultVariants: { placement: 'center', dividers: false, size: 'md', pad: '14' },
 });
 
+type DialogTitleVariantAxes = {
+  placement?: 'center' | 'right' | 'left' | 'bottom';
+  frame?: 'compact' | 'sectioned';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
+
 /**
  * Title. Compact frame: title-3. Sectioned centre: title-2. Edge: steps with size; a bottom sheet takes one step up
  * (title-2 at md) next to its 28px top corners.
  */
-export const dialogTitleVariants: (props?: ({ placement?: "right" | "bottom" | "left" | "center" | null | undefined; frame?: "compact" | "sectioned" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('text-text', {
+export const dialogTitleVariants: VariantFn<DialogTitleVariantAxes> = cva('text-text', {
   variants: {
     placement: { center: '', right: '', left: '', bottom: '' },
     frame: { compact: 'text-title-sm', sectioned: '' },
@@ -112,8 +134,13 @@ export const dialogTitleVariants: (props?: ({ placement?: "right" | "bottom" | "
   defaultVariants: { placement: 'center', frame: 'compact', size: 'md' },
 });
 
+type DialogDescriptionVariantAxes = {
+  placement?: 'center' | 'right' | 'left' | 'bottom';
+  frame?: 'compact' | 'sectioned';
+};
+
 /** Description: compact and edge ui-dense; the sectioned centre ui-relaxed (13px / 19). */
-export const dialogDescriptionVariants: (props?: ({ placement?: "right" | "bottom" | "left" | "center" | null | undefined; frame?: "compact" | "sectioned" | null | undefined } & ClassProp) | undefined) => string = cva('text-text-secondary', {
+export const dialogDescriptionVariants: VariantFn<DialogDescriptionVariantAxes> = cva('text-text-secondary', {
   variants: {
     placement: { center: '', right: 'text-body', left: 'text-body', bottom: 'text-body' },
     frame: { compact: 'text-body', sectioned: '' },
@@ -122,11 +149,19 @@ export const dialogDescriptionVariants: (props?: ({ placement?: "right" | "botto
   defaultVariants: { placement: 'center', frame: 'compact' },
 });
 
+type DialogBodyVariantAxes = {
+  placement?: 'center' | 'right' | 'left' | 'bottom';
+  frame?: 'compact' | 'sectioned';
+  dividers?: boolean;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  pad?: '10' | '12' | '14' | '16' | '20';
+};
+
 /**
  * Body: scrolls. Compact: a plain stack inside the padded surface. Sectioned centre: 24px under the heading (owner
  * 2026-10-28; 16 with dividers). Edge: fills the height; 4px under the header without dividers (6 at padding 20).
  */
-export const dialogBodyVariants: (props?: ({ placement?: "right" | "bottom" | "left" | "center" | null | undefined; frame?: "compact" | "sectioned" | null | undefined; dividers?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; pad?: "10" | "12" | "14" | "16" | "20" | null | undefined } & ClassProp) | undefined) => string = cva('grid min-h-0 overflow-y-auto', {
+export const dialogBodyVariants: VariantFn<DialogBodyVariantAxes> = cva('grid min-h-0 overflow-y-auto', {
   variants: {
     placement: { center: '', right: 'flex-1 content-start', left: 'flex-1 content-start', bottom: 'flex-1 content-start' },
     frame: { compact: 'gap-10', sectioned: '' },
@@ -159,12 +194,20 @@ export const dialogBodyVariants: (props?: ({ placement?: "right" | "bottom" | "l
   defaultVariants: { placement: 'center', frame: 'compact', dividers: false, size: 'md', pad: '14' },
 });
 
+type DialogFooterVariantAxes = {
+  placement?: 'center' | 'right' | 'left' | 'bottom';
+  frame?: 'compact' | 'sectioned';
+  dividers?: boolean;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  pad?: '10' | '12' | '14' | '16' | '20';
+};
+
 /**
  * Footer. Compact: a 4px top margin puts the actions 16px below the body (12px stack gap + 4; owner 2026-10-27).
  * Sectioned centre: 36px from the body content (body 16 + footer 20; owner 2026-10-28); a hairline only with dividers.
  * Edge: the former Sheet band with a transparent hairline that shows with dividers.
  */
-export const dialogFooterVariants: (props?: ({ placement?: "right" | "bottom" | "left" | "center" | null | undefined; frame?: "compact" | "sectioned" | null | undefined; dividers?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; pad?: "10" | "12" | "14" | "16" | "20" | null | undefined } & ClassProp) | undefined) => string = cva('flex items-center justify-end gap-8 [&>[data-slot=button]]:h-control-md', {
+export const dialogFooterVariants: VariantFn<DialogFooterVariantAxes> = cva('flex items-center justify-end gap-8 [&>[data-slot=button]]:h-control-md', {
   variants: {
     placement: { center: '', right: 'shrink-0 border-t', left: 'shrink-0 border-t', bottom: 'shrink-0 border-t' },
     frame: { compact: 'mt-4 flex-wrap', sectioned: '' },

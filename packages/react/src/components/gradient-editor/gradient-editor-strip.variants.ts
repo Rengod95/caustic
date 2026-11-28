@@ -1,12 +1,14 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, subtleEdgeClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // GradientEditor.Strip. The part's common props map onto axes with their own names (barSize, stripRadius, barVariant)
 // so they do not shadow the GradientEditor root axes.
 
+type GradientStripVariantAxes = { barSize?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** The strip; size steps the bar height (md = 26px, today). */
-export const gradientStripVariants: (props?: ({ barSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const gradientStripVariants: VariantFn<GradientStripVariantAxes> = cva(
   'relative mx-10 mt-6 mb-20 touch-none select-none rounded-sm data-[disabled]:pointer-events-none',
   {
     variants: { barSize: { xs: 'h-20', sm: 'h-24', md: 'h-gradient-track-md', lg: 'h-32' } },
@@ -14,19 +16,23 @@ export const gradientStripVariants: (props?: ({ barSize?: "md" | "sm" | "lg" | "
   },
 );
 
+type GradientStripFrameVariantAxes = { stripRadius?: BlockRadius };
+
 /** Common radius (lib/common-props) of the strip; the bar follows the radius. */
-export const gradientStripFrameVariants: (props?: ({ stripRadius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const gradientStripFrameVariants: VariantFn<GradientStripFrameVariantAxes> = cva('', {
   variants: {
     stripRadius: blockRadiusClass,
   },
   defaultVariants: { stripRadius: 'sm' },
 });
 
+type GradientStripBarVariantAxes = { barVariant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' };
+
 /**
  * The ramp over a checkerboard. The variant is the emphasis of its edge: outline is the 1px swatch.edge hairline (today);
  * soft = a 2px soft 3 ring outside; subtle = that ring plus a 1px border edge inside; solid = a 1.5px solid 9 edge; ghost = no edge. Disabled takes the disabled.border edge.
  */
-export const gradientStripBarVariants: (props?: ({ barVariant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const gradientStripBarVariants: VariantFn<GradientStripBarVariantAxes> = cva(
   [
     'absolute inset-0 rounded-[inherit] in-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
     'bg-[image:var(--gradient),conic-gradient(var(--cs-color-surface-muted)_25%,var(--cs-color-surface)_0_50%,var(--cs-color-surface-muted)_0_75%,var(--cs-color-surface)_0)]',

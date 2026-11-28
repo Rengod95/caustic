@@ -1,11 +1,17 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type TextPropertiesVariantAxes = {
+  variant?: 'ghost' | 'soft' | 'outline' | 'solid';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  radius?: BlockRadius;
+};
 
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
 // outline = border.subtle hairline; solid = surface.raised fill; the three containers pad 12px. size steps the row gap;
 // the composed controls stay xs. The style-runs notice (textPropertiesNoticeVariants) is warning by default; its `noticeStatus` prop sets a neutral look instead.
-export const textPropertiesVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('flex min-w-0 flex-col gap-8 font-ui', {
+export const textPropertiesVariants: VariantFn<TextPropertiesVariantAxes> = cva('flex min-w-0 flex-col gap-8 font-ui', {
   variants: {
     variant: {
       ghost: '',
@@ -24,12 +30,16 @@ export const textPropertiesTwoColumnVariants: (props?: ClassProp | undefined) =>
 
 export const textPropertiesRowVariants: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between gap-8');
 
-export const textPropertiesNoticeVariants: (props?: ({ status?: "warning" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text', {
+type TextPropertiesNoticeVariantAxes = { status?: 'warning' | 'neutral' };
+
+export const textPropertiesNoticeVariants: VariantFn<TextPropertiesNoticeVariantAxes> = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text', {
   variants: { status: { warning: 'bg-warning-wash', neutral: 'bg-surface-muted' } },
   defaultVariants: { status: 'warning' },
 });
 
-export const textPropertiesNoticeIconVariants: (props?: ({ status?: "warning" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('mt-2 inline-flex size-icon-sm [&_svg]:size-full', {
+type TextPropertiesNoticeIconVariantAxes = { status?: 'warning' | 'neutral' };
+
+export const textPropertiesNoticeIconVariants: VariantFn<TextPropertiesNoticeIconVariantAxes> = cva('mt-2 inline-flex size-icon-sm [&_svg]:size-full', {
   variants: { status: { warning: 'text-warning-text', neutral: 'text-text' } },
   defaultVariants: { status: 'warning' },
 });

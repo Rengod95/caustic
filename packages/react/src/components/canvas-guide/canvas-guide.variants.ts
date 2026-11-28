@@ -1,6 +1,14 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, type Radius } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type CanvasGuideVariantAxes = {
+  kind?: 'smart' | 'user' | 'measure' | 'snap';
+  orientation?: 'horizontal' | 'vertical';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  radius?: Radius;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
 
 /**
  * Alignment aids: smart guide and measurement are the canvas guide magenta (canvas.guide), a user-placed guide is info blue (canvas.guide-user).
@@ -10,7 +18,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
  *                   the line (a measure keeps its label).
  *   radius          the line box (full: round line ends, owner B). size: the stroke, 1px up to md, 2px at lg.
  */
-export const canvasGuideVariants: (props?: ({ kind?: "measure" | "user" | "smart" | "snap" | null | undefined; orientation?: "horizontal" | "vertical" | null | undefined; variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('pointer-events-none absolute top-(--rect-t) right-(--rect-r) bottom-(--rect-b) left-(--rect-l) z-10', {
+export const canvasGuideVariants: VariantFn<CanvasGuideVariantAxes> = cva('pointer-events-none absolute top-(--rect-t) right-(--rect-r) bottom-(--rect-b) left-(--rect-l) z-10', {
   variants: {
     kind: {
       smart: 'bg-category-pink',

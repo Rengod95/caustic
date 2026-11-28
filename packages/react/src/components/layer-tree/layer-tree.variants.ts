@@ -1,11 +1,13 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { blockRadiusClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type LayerTreeVariantAxes = { indent?: 'sm' | 'md' | 'lg' };
 
 /** The tree: a grid with a 4px row gap (owner 2026-10-27: 1px was too tight; filled rows now read apart). Relative, because
  *  the drag ghost is positioned inside it. Container-level props live here: indent (the depth step of every row). Row-level
  *  state (selected, hidden, locked, agent, component) is carried by the rows. */
-export const layerTreeVariants: (props?: ({ indent?: "md" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva('relative grid gap-4 font-ui text-body text-text', {
+export const layerTreeVariants: VariantFn<LayerTreeVariantAxes> = cva('relative grid gap-4 font-ui text-body text-text', {
   variants: {
     // The depth step of the nested rows: sm 10px, md 14px (the tree-indent token, own), lg 18px.
     indent: { sm: '[--cs-size-tree-indent:calc(var(--spacing)*10)]', md: '', lg: '[--cs-size-tree-indent:calc(var(--spacing)*18)]' },
@@ -13,13 +15,17 @@ export const layerTreeVariants: (props?: ({ indent?: "md" | "sm" | "lg" | null |
   defaultVariants: { indent: 'md' },
 });
 
+type LayerTreeRowRadiusVariantAxes = { radius?: BlockRadius };
+
 /** Common radius (lib/common-props): the tree is frameless, so the rows (hover, selection, drop shapes) take it. Unset keeps sm, the rows' own corner. */
-export const layerTreeRowRadiusVariants: (props?: ({ radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const layerTreeRowRadiusVariants: VariantFn<LayerTreeRowRadiusVariantAxes> = cva('', {
   variants: {
     radius: blockRadiusClass,
   },
   defaultVariants: { radius: 'sm' },
 });
+
+type LayerTreeRowVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg'; enter?: boolean };
 
 /**
  * One layer row. 28px, 6px inline padding; the depth indent is a margin on the twisty (--depth x tree indent).
@@ -32,7 +38,7 @@ export const layerTreeRowRadiusVariants: (props?: ({ radius?: BlockRadius | null
  * size steps the row height and type (md = 28px / ui-dense, today).
  * A main component reads in one category hue (info text) on the row, its glyph, its label and its tag.
  */
-export const layerTreeRowVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; enter?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const layerTreeRowVariants: VariantFn<LayerTreeRowVariantAxes> = cva(
   [
     'group relative flex cursor-default select-none items-center gap-6 rounded-sm px-6 text-text-secondary outline-none',
     'transition-control hover:bg-fill-hover focus-visible:shadow-focus',
@@ -66,9 +72,11 @@ export const layerTreeRowVariants: (props?: ({ variant?: "outline" | "soft" | "s
 /** Chevron box: 12px; a leaf renders it empty so labels align. */
 export const layerTreeTwistyVariants: (props?: ClassProp | undefined) => string = cva('ms-[calc(var(--depth)*var(--cs-size-tree-indent))] inline-flex size-icon-xs flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
 
+type LayerTreeChevronVariantAxes = { open?: boolean; instant?: boolean };
+
 /** Branch chevron: one right-pointing glyph that turns 90 degrees when the branch opens (the same shape as the down chevron it replaces).
  *  A keyboard expand or collapse (instant) turns it at once. */
-export const layerTreeChevronVariants: (props?: ({ open?: boolean | null | undefined; instant?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('size-full', {
+export const layerTreeChevronVariants: VariantFn<LayerTreeChevronVariantAxes> = cva('size-full', {
   variants: {
     open: { true: 'rotate-90', false: '' },
     instant: { true: 'transition-none', false: 'transition-[rotate] duration-base ease-out' },
@@ -104,11 +112,13 @@ export const layerTreeCaptionVariants: (props?: ClassProp | undefined) => string
 /** Agent mark: a 6px spinning spectrum dot. */
 export const layerTreeMarkVariants: (props?: ClassProp | undefined) => string = cva('size-6 flex-none rounded-full spectrum-fill');
 
+type LayerTreeToggleVariantAxes = { kind?: 'visibility' | 'lock' };
+
 /**
  * Visibility and lock toggles: a 14px glyph in a 24px hit area (pseudo-element), fading in on row hover and focus-within.
  * A hidden row always shows the eye, a locked row the lock.
  */
-export const layerTreeToggleVariants: (props?: ({ kind?: "visibility" | "lock" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const layerTreeToggleVariants: VariantFn<LayerTreeToggleVariantAxes> = cva(
   [
     'relative inline-flex size-icon-sm flex-none cursor-default items-center justify-center rounded-xs text-text-tertiary opacity-0 outline-none',
     'transition-control before:absolute before:-inset-6 [&_svg]:size-full',
@@ -145,8 +155,10 @@ export const layerTreeDropVariants: (props?: ClassProp | undefined) => string = 
   ],
 );
 
+type LayerTreeGhostVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** The dragged layer under the pointer: a thick glass chip, tilted, ignoring the pointer. */
-export const layerTreeGhostVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const layerTreeGhostVariants: VariantFn<LayerTreeGhostVariantAxes> = cva(
   'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-6 rounded-sm px-10 text-text',
   {
     variants: { size: { xs: 'h-control-sm text-caption', sm: 'h-tree-row-sm text-small font-medium', md: 'h-control-md text-body', lg: 'h-control-lg text-body' } },

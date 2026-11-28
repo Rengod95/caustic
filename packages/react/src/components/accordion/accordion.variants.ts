@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass, gapClass, shadowFlatClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { blockRadiusClass, gapClass, shadowFlatClass, type BlockRadius, type Gap, type Shadow } from '../../lib/common-props.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
 
 // Foundation 2.0 (D8). Axes: variant (flush, separated, or a card emphasis solid / subtle / soft / outline / ghost),
 // radius (BlockRadius: items are containers, no full), shadow (floating only, a card may lift), size
@@ -20,8 +20,13 @@ const CARD_HEAD = 'rounded-[inherit] px-inset-regular-x focus-visible:rounded-[i
 
 const CARD_VARIANTS = ['separated', 'solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
 
+type AccordionVariantAxes = {
+  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  gap?: Gap;
+};
+
 /** The list. Gap: auto gives the cards 8 between items; flush rows share their hairlines and take no gap. */
-export const accordionVariants: (props?: ({ variant?: "flush" | "outline" | "soft" | "solid" | "subtle" | "ghost" | "separated" | null | undefined; gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva('grid w-full', {
+export const accordionVariants: VariantFn<AccordionVariantAxes> = cva('grid w-full', {
   variants: {
     variant: { flush: '', separated: '', solid: '', subtle: '', soft: '', outline: '', ghost: '' },
     gap: gapClass,
@@ -30,12 +35,18 @@ export const accordionVariants: (props?: ({ variant?: "flush" | "outline" | "sof
   defaultVariants: { variant: 'flush', gap: 'auto' },
 });
 
+type AccordionItemVariantAxes = {
+  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  radius?: BlockRadius;
+  shadow?: Shadow;
+};
+
 /**
  * One item. flush: a bottom hairline. separated: the surface card with a shadow-edge hairline; open, a 1px border ring
  * (only without an elevation). Each card emphasis takes its own face and text (see the faces above). The card carries no
  * rounding of its own here: the radius comes from the item prop (md on cards, none on flush rows, unless set).
  */
-export const accordionItemVariants: (props?: ({ variant?: "flush" | "outline" | "soft" | "solid" | "subtle" | "ghost" | "separated" | null | undefined; radius?: BlockRadius | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva('transition-control', {
+export const accordionItemVariants: VariantFn<AccordionItemVariantAxes> = cva('transition-control', {
   variants: {
     variant: {
       flush: 'border-b border-border-subtle text-text',
@@ -56,10 +67,15 @@ export const accordionItemVariants: (props?: ({ variant?: "flush" | "outline" | 
   defaultVariants: { variant: 'flush', shadow: 'none' },
 });
 
+type AccordionTriggerVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+};
+
 /** Header row; size steps its height and type. Hover fills the row with fill-hover (an overlay; the solid card has none) and
  *  lifts the chevron to text-secondary (not on solid). On a card the row carries the card inset (CARD_HEAD), so the header text
  *  starts on the same line as the content. The corners come from the item through the header. */
-export const accordionTriggerVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; variant?: "flush" | "outline" | "soft" | "solid" | "subtle" | "ghost" | "separated" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const accordionTriggerVariants: VariantFn<AccordionTriggerVariantAxes> = cva(
   [
     'group flex w-full cursor-pointer items-center gap-10 rounded-sm text-start font-ui',
     'outline-none focus-visible:rounded-sm focus-visible:shadow-focus disabled:pointer-events-none disabled:text-text-disabled transition-control',
@@ -89,9 +105,13 @@ export const accordionTriggerVariants: (props?: ({ size?: "md" | "sm" | "lg" | "
 /** Leading icon and trailing chevron: tertiary, and disabled with the trigger. */
 export const accordionGlyphClass = 'shrink-0 text-text-tertiary group-disabled:text-text-disabled';
 
+type AccordionHeaderVariantAxes = {
+  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+};
+
 /** h3 header around the trigger: on a card it passes the item's corners down to the trigger, square at the bottom while
  *  the item is open (the content continues below). */
-export const accordionHeaderVariants: (props?: ({ variant?: "flush" | "outline" | "soft" | "solid" | "subtle" | "ghost" | "separated" | null | undefined } & ClassProp) | undefined) => string = cva('m-0', {
+export const accordionHeaderVariants: VariantFn<AccordionHeaderVariantAxes> = cva('m-0', {
   variants: {
     variant: {
       flush: '',
@@ -106,9 +126,13 @@ export const accordionHeaderVariants: (props?: ({ variant?: "flush" | "outline" 
   defaultVariants: { variant: 'flush' },
 });
 
+type AccordionContentVariantAxes = {
+  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+};
+
 /** The body. Its height animates in the motion Collapse (accordion.tsx), so the padding sits here, inside the animated
  *  box, and the card inset lives here too (moved off the item with the trigger's). */
-export const accordionContentVariants: (props?: ({ variant?: "flush" | "outline" | "soft" | "solid" | "subtle" | "ghost" | "separated" | null | undefined } & ClassProp) | undefined) => string = cva('max-w-[64ch] pb-14 text-body text-text-secondary', {
+export const accordionContentVariants: VariantFn<AccordionContentVariantAxes> = cva('max-w-[64ch] pb-14 text-body text-text-secondary', {
   variants: {
     variant: {
       flush: 'px-2',

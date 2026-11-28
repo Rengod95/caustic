@@ -1,9 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+
+type ScrollAreaVariantAxes = { scrollbar?: 'hover' | 'always' };
 
 // Layout primitive: structure only. The root fills the space the parent gives it and clips to the parent's corner;
 // it carries no surface, tone or radius of its own. The thumb is always border-strong. The edge-fade band is 24px.
-export const scrollAreaVariants: (props?: ({ scrollbar?: "hover" | "always" | null | undefined } & ClassProp) | undefined) => string = cva('relative grid size-full min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-[inherit] [--scroll-area-fade:var(--cs-space-24)] [--scroll-area-thumb:var(--cs-color-border-strong)]', {
+export const scrollAreaVariants: VariantFn<ScrollAreaVariantAxes> = cva('relative grid size-full min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-[inherit] [--scroll-area-fade:var(--cs-space-24)] [--scroll-area-thumb:var(--cs-color-border-strong)]', {
   variants: {
     scrollbar: { hover: '', always: '' },
   },
@@ -16,7 +18,13 @@ export const scrollAreaVariants: (props?: ({ scrollbar?: "hover" | "always" | nu
 const WIDEN = 'group-hover/scroll-area:[scrollbar-width:auto]';
 const THUMB = '[scrollbar-color:var(--scroll-area-thumb)_transparent]';
 
-export const scrollAreaViewportVariants: (props?: ({ scrollbar?: "hover" | "always" | null | undefined; orientation?: "both" | "horizontal" | "vertical" | null | undefined; fade?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+type ScrollAreaViewportVariantAxes = {
+  scrollbar?: 'hover' | 'always';
+  orientation?: 'vertical' | 'horizontal' | 'both';
+  fade?: boolean;
+};
+
+export const scrollAreaViewportVariants: VariantFn<ScrollAreaViewportVariantAxes> = cva(
   ['min-h-0 min-w-0 overscroll-contain scroll-auto rounded-[inherit] outline-none transition-[scrollbar-color] duration-quick ease-standard focus-visible:shadow-[var(--cs-focus-field),var(--cs-focus)]', WIDEN],
   {
     variants: {
@@ -60,7 +68,9 @@ export const scrollAreaViewportVariants: (props?: ({ scrollbar?: "hover" | "alwa
   },
 );
 
-export const scrollAreaContentVariants: (props?: ({ orientation?: "both" | "horizontal" | "vertical" | null | undefined } & ClassProp) | undefined) => string = cva('min-w-0', {
+type ScrollAreaContentVariantAxes = { orientation?: 'vertical' | 'horizontal' | 'both' };
+
+export const scrollAreaContentVariants: VariantFn<ScrollAreaContentVariantAxes> = cva('min-w-0', {
   variants: {
     orientation: { vertical: '', horizontal: 'w-max', both: 'w-max' },
   },

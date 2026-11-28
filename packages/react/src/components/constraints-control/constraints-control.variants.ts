@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, sizeNoneClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { blockRadiusClass, sizeNoneClass, type BlockRadius, type Size } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // Disabled is a colour, not opacity: the selects and pins draw their own disabled colours, the box takes the disabled fill
 // and the drawn child frame's edge takes disabled-border.
@@ -8,9 +8,15 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 // up with the top of the box, the note runs under the selects.
 export const constraintsControlVariants: (props?: ClassProp | undefined) => string = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
 
+type ConstraintsBoxVariantAxes = {
+  variant?: 'soft' | 'outline' | 'solid' | 'ghost';
+  size?: Size;
+  radius?: BlockRadius;
+};
+
 // Common props (lib/common-props.ts): variant = the box emphasis (soft, the default, is the sunken well with the subtle
 // hairline), size = the pin stroke; radius is the blockRadiusClass token of the box (default md).
-export const constraintsBoxVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('relative size-pad-box group-aria-disabled/constraints:bg-surface-muted', {
+export const constraintsBoxVariants: VariantFn<ConstraintsBoxVariantAxes> = cva('relative size-pad-box group-aria-disabled/constraints:bg-surface-muted', {
   variants: {
     variant: {
       soft: 'bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -28,10 +34,15 @@ export const constraintsFrameVariants: (props?: ClassProp | undefined) => string
   'absolute top-1/2 left-1/2 size-card-tile -translate-x-1/2 -translate-y-1/2 rounded-xs bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-aria-disabled/constraints:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
 );
 
+type ConstraintsPinVariantAxes = {
+  pin?: 'top' | 'bottom' | 'left' | 'right' | 'center-x' | 'center-y';
+  stroke?: 'md' | 'sm' | 'lg' | 'xs' | 'xl';
+};
+
 // Pins are 2 to 4px wide (the edge pins step with the size: 2, 3, 4 and 5px): the ::before extends the pointer target to
 // 24px without moving the drawn bar. On is a solid neutral ink with no edge (owner 2026-10-27, B): a soft 4px bar did not
 // read as on. Hover steps to text-secondary; focus adds the ring. Disabled drops the on colour.
-export const constraintsPinVariants: (props?: ({ pin?: "top" | "right" | "bottom" | "left" | "center-x" | "center-y" | null | undefined; stroke?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const constraintsPinVariants: VariantFn<ConstraintsPinVariantAxes> = cva(
   [
     'absolute cursor-pointer rounded-xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus aria-pressed:bg-surface-inverse aria-pressed:hover:bg-surface-inverse',
     'disabled:pointer-events-none disabled:bg-border-subtle disabled:aria-pressed:bg-text-disabled',

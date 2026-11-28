@@ -1,12 +1,19 @@
 import { cva } from 'class-variance-authority';
-import { shadowFlatClass, subtleEdgeClass, type Size } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { shadowFlatClass, subtleEdgeClass, type Size, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 /** WellCard size: the bezel, the paddings and the type steps move together. No xl. */
 export type WellCardSize = Exclude<Size, 'xl'>;
 
 /** The look of the two surfaces: the shell (outer) and the panel (inner) take opposite faces. */
 export type WellCardVariant = 'surface' | 'soft' | 'outline';
+
+type WellCardVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  variant?: 'surface' | 'soft' | 'outline';
+  radius?: BlockRadius;
+  shadow?: Shadow;
+};
 
 /**
  * The shell of the double bezel: a bezel (xs 2, sm 3, md 4, lg 6) around the inner panel, no gap, so the header, the
@@ -16,7 +23,7 @@ export type WellCardVariant = 'surface' | 'soft' | 'outline';
  * - soft: the shell is the sunken face (surface-muted) without an edge, the panel is the surface.
  * - outline: no shell fill, a 1px edge (border) on the shell; the panel is the sunken face.
  */
-export const wellCardVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; variant?: "surface" | "outline" | "soft" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const wellCardVariants: VariantFn<WellCardVariantAxes> = cva(
   'group/well relative flex min-w-0 flex-col font-ui text-text',
   {
     variants: {
@@ -62,12 +69,14 @@ export const wellCardHeaderVariants: (props?: ClassProp | undefined) => string =
   'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-14 group-data-[size=lg]/well:pt-8 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20',
 ]);
 
+type WellCardPanelVariantAxes = { flush?: boolean };
+
 /**
  * Inset panel holding the content (a body grid). Its padding is the same on every side and steps with the size (xs 8,
  * sm 10, md 12, lg 16), with the body gap (6, 8, 10, 12) and the text (xs 11, sm 12, md 13, lg 15). Its radius is the
  * shell radius less the bezel. flush: no padding and no gap, the rows run to the 1px line and the panel clips them.
  */
-export const wellCardPanelVariants: (props?: ({ flush?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const wellCardPanelVariants: VariantFn<WellCardPanelVariantAxes> = cva(
   [
     'grid min-w-0 rounded-[max(0px,calc(var(--well-r)-var(--well-b)))] bg-surface-muted font-ui text-body text-text-secondary [&_p]:m-0',
     'group-data-[variant=soft]/well:bg-surface',

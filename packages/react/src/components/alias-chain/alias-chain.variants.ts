@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
-import { gapClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { gapClass, type Gap } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // AliasChain has no colour, variant, radius or elevation prop: it is a read-only path of token chips (the token Badge) joined by
 // an arrow (the ArrowRight icon, text.tertiary). size is passed to the chips; gap spaces chip and arrow.
@@ -10,8 +10,10 @@ const GAP_AUTO = 'gap-6';
 /** The chain: a wrapping line. Its own gap is fixed at 6px (between a chip and the next segment, and between wrapped lines); the gap prop only spaces an arrow from its chip. */
 export const aliasChainVariants: (props?: ClassProp | undefined) => string = cva('m-0 flex list-none flex-wrap items-center gap-6 p-0');
 
+type AliasChainItemVariantAxes = { gap?: Gap };
+
 /** A chip with the arrow that leads into it (every item but the first), so a wrapped line starts with its arrow and the arrow never dangles at a line end. The arrow lives inside the li: an ol holds only list items. */
-export const aliasChainItemVariants: (props?: ({ gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex items-center', {
+export const aliasChainItemVariants: VariantFn<AliasChainItemVariantAxes> = cva('inline-flex items-center', {
   variants: { gap: gapClass },
   defaultVariants: { gap: 'auto' },
   compoundVariants: [{ gap: 'auto', className: GAP_AUTO }],

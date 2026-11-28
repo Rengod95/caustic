@@ -1,11 +1,13 @@
 import { cva } from 'class-variance-authority';
-import type { Size } from '../../lib/common-props.ts';
+import type { Size, Variant } from '../../lib/common-props.ts';
 import { fieldDisabledClass, fieldFaceClass, fieldHeightClass, fieldInvalidClass, fieldPadXClass } from '../../lib/field-face.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
 
 /** Field sizes (height 32, 36, 40, 44). The field family has no xl. */
 export type FieldSize = Exclude<Size, 'xl'>;
 
+
+type InputVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg'; addons?: boolean };
 
 // One focus ring (P9): the container shows the ring; the inner input draws nothing. No black edge.
 // Invalid is the danger edge; invalid + focus keeps it and adds the focus ring (both visible).
@@ -13,7 +15,7 @@ export type FieldSize = Exclude<Size, 'xl'>;
 // field is enabled, so a disabled field drops them.
 // The variant is the field emphasis: outline is the default field, a surface with a 1px border edge; soft is a filled face
 // with no edge; subtle is soft with a 1px border edge.
-export const inputVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; addons?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const inputVariants: VariantFn<InputVariantAxes> = cva(
   [
     'flex min-w-0 cursor-text items-center gap-8 text-text-tertiary transition-control',
     // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
@@ -54,17 +56,21 @@ export const inputVariants: (props?: ({ variant?: "outline" | "soft" | "solid" |
   },
 );
 
+type InputPrefixVariantAxes = { variant?: Variant };
+
 // Icons size to 16 unless the icon sets its own size (:where keeps this default weaker than any class on the svg).
-export const inputPrefixVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex shrink-0 items-center text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md', {
+export const inputPrefixVariants: VariantFn<InputPrefixVariantAxes> = cva('inline-flex shrink-0 items-center text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md', {
   variants: { variant: { outline: '', solid: '', subtle: '', soft: '', ghost: '' } },
   defaultVariants: { variant: 'outline' },
 });
 // An IconButton in the suffix sits 6px closer to the edge so its hit area balances the padding.
 export const inputSuffixClass = 'inline-flex shrink-0 items-center gap-8 text-body text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md [&_[data-slot=icon-button]]:-me-6';
 
+type InputAddonVariantAxes = { side?: 'start' | 'end'; size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 // Add-ons (addons) share the field fill (no fill of their own: the scheme is part of the value, not a button), tertiary
 // text, set off by a subtle divider. In a disabled field the text and divider take the disabled axis.
-export const inputAddonVariants: (props?: ({ side?: "start" | "end" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const inputAddonVariants: VariantFn<InputAddonVariantAxes> = cva(
   'flex shrink-0 items-center whitespace-nowrap border-border-subtle bg-transparent px-12 text-text-tertiary in-data-[disabled]:border-border-subtle in-data-[disabled]:text-text-disabled',
   {
     variants: {

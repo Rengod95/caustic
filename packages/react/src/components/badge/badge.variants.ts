@@ -1,7 +1,15 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass, type Variant, type Radius, type Tone } from '../../lib/common-props.ts';
 import type { CategoryHue } from '../../lib/category.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+
+type BadgeVariantAxes = {
+  tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category';
+  variant?: Variant;
+  radius?: Radius;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  lead?: boolean;
+};
 
 // Badge (2.0). tone is the colour family, variant the emphasis. Neutral is ink: its solid is surface-inverse with
 // text-inverse, its soft is fill-pressed with text-secondary. A status tone takes its own wash (soft), solid, edge
@@ -11,7 +19,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 // radius: full (pill) by default; xs is the square tag. size is the tag scale shared with Chip: height 20 / 24 / 28 / 32,
 // text caption / small / body / body, padding 6 / 8 / 10 / 12, icon 12 / 12 / 14 / 16. Default xs (a badge sits beside text).
 // lead adds its padding in compounds, so ps/pe never stack with px.
-export const badgeVariants: (props?: ({ tone?: "success" | "category" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; lead?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const badgeVariants: VariantFn<BadgeVariantAxes> = cva(
   'inline-flex shrink-0 items-center gap-4 whitespace-nowrap font-ui font-medium',
   {
     variants: {
@@ -64,8 +72,10 @@ export const badgeVariants: (props?: ({ tone?: "success" | "category" | "warning
 
 export type BadgeVariantProps = VariantProps<typeof badgeVariants>;
 
+type BadgeIconVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; token?: boolean };
+
 /** Leading icon: 12px (14px at lg). In the token form it is the token kind icon: 12px at every size, text.tertiary. */
-export const badgeIconVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; token?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
+export const badgeIconVariants: VariantFn<BadgeIconVariantAxes> = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
   variants: {
     size: { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' },
     token: { false: '', true: 'text-text-tertiary' },
@@ -77,13 +87,20 @@ export const badgeIconVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | n
 // The token form's soft already draws its tone edge, so subtle is the same face.
 const MONO_SOFT = 'bg-(--tone-fill) text-text shadow-[inset_0_0_0_1px_var(--chip-edge)]';
 
+type BadgeTokenVariantAxes = {
+  tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category';
+  variant?: Variant;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  radius?: Radius;
+};
+
 /**
  * The token name form (the token prop): names a design token. The root is the token name in the UI font, with the sm corner
  * (Badge passes it unless a radius is given), 4px start / 8px end padding at md. tone sets the --tone-* slots: neutral is
  * the sunken well with the border edge; each status tone takes its wash and its edge (neutral solid = ink).
  * variant: soft = fill + edge (default); subtle = the same as soft (the edge is already drawn); outline = edge only; solid = tone solid with on text; ghost = text only.
  */
-export const badgeTokenVariants: (props?: ({ tone?: "success" | "category" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const badgeTokenVariants: VariantFn<BadgeTokenVariantAxes> = cva(
   'inline-flex shrink-0 items-center gap-6 whitespace-nowrap',
   {
     variants: {
@@ -130,8 +147,10 @@ export const badgeCategoryTokenClass: Record<CategoryHue, string> = {
   pink: '[--tone-fill:var(--cs-color-category-pink-face)] [--chip-edge:var(--cs-color-category-pink-edge)] [--tone-solid:var(--cs-color-category-pink)] [--tone-on:var(--cs-color-category-pink-ink)]',
 };
 
+type BadgeSwatchVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** The colour swatch: 12 / 14 / 16 / 20px, xs radius. The ring is border (not a swatch edge): white and paper swatches vanished on the sunken well. The fill is --swatch, set by Badge. */
-export const badgeSwatchVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const badgeSwatchVariants: VariantFn<BadgeSwatchVariantAxes> = cva(
   'inline-flex shrink-0 overflow-hidden rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
   {
     variants: { size: { xs: 'size-icon-xs', sm: 'size-icon-sm', md: 'size-icon-md', lg: 'size-icon-lg' } },
@@ -142,12 +161,18 @@ export const badgeSwatchVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" |
 /** The token label truncates from the front (rtl box, ellipsis at the start), capped at size-graph-node-w (150px). */
 export const badgeTokenLabelClass = 'min-w-0 max-w-(--cs-size-graph-node-w) overflow-hidden text-ellipsis whitespace-nowrap [direction:rtl]';
 
+type BadgeLeadVariantAxes = {
+  tone?: Tone;
+  on?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
+
 /**
  * The lead badge: the tone's solid with its on colour, no edge, so the grade reads as a badge and not
  * as part of the label. On a solid badge it turns the other way (wash, tone text) so it still stands out. Neutral uses ink.
  * 14 / 16 / 20 / 24px tall: the badge height minus 6 (xs) or 8.
  */
-export const badgeLeadVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; on?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex items-center rounded-xs px-4 text-caption font-semibold', {
+export const badgeLeadVariants: VariantFn<BadgeLeadVariantAxes> = cva('inline-flex items-center rounded-xs px-4 text-caption font-semibold', {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     on: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },

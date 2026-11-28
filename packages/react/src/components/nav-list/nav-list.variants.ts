@@ -1,11 +1,13 @@
 import { cva } from 'class-variance-authority';
-import { gapClass, radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import { gapClass, radiusClass, subtleEdgeClass, type Radius, type Gap, type Variant } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // Rows take the option row scale (optionRowSize, shared with Menu and Select): xs 32, sm 36, md 40,
 // lg 44. The landmark publishes the row's inline padding, gap and icon width per size (--nav-pad, --nav-gap, --nav-icon), so
 // a nested list indents to the parent label and its guide sits under the parent icon at every size.
+
+type NavListVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions'; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /**
  * The landmark. kind names what the column holds and sets the row metrics of its parts (read from context): navigation
@@ -13,7 +15,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
  * session-list). size sets the row scale and publishes the item icon width and inline padding (--nav-icon, --nav-pad,
  * --nav-gap), which place the nesting guides.
  */
-export const navListVariants: (props?: ({ kind?: "navigation" | "pages" | "sessions" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid w-full gap-2', {
+export const navListVariants: VariantFn<NavListVariantAxes> = cva('grid w-full gap-2', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },
     size: {
@@ -26,18 +28,22 @@ export const navListVariants: (props?: ({ kind?: "navigation" | "pages" | "sessi
   defaultVariants: { kind: 'navigation', size: 'md' },
 });
 
+type NavListFrameVariantAxes = { radius?: Radius };
+
 /** Radius of the landmark (BlockRadius); unset = none: the items sit on the sidebar. */
-export const navListFrameVariants: (props?: ({ radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const navListFrameVariants: VariantFn<NavListFrameVariantAxes> = cva('', {
   variants: { radius: radiusClass },
   defaultVariants: { radius: 'none' },
 });
+
+type NavListHeadingVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions' };
 
 /**
  * Section heading. navigation and sessions: it starts 2px before the rows' icons and ends on the row's end padding, so the
  * rows read as sitting one step inside the heading. pages (was page-list): the small "Pages" title row,
  * 11px / 600 tertiary, no padding, the add button at the end with an 8px gap.
  */
-export const navListHeading: (props?: ({ kind?: "navigation" | "pages" | "sessions" | null | undefined } & ClassProp) | undefined) => string = cva('flex items-center justify-between', {
+export const navListHeading: VariantFn<NavListHeadingVariantAxes> = cva('flex items-center justify-between', {
   variants: {
     kind: {
       navigation: 'pb-4 pt-12 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase text-text-tertiary',
@@ -48,13 +54,15 @@ export const navListHeading: (props?: ({ kind?: "navigation" | "pages" | "sessio
   defaultVariants: { kind: 'navigation' },
 });
 
+type NavListHeadingActionVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions' };
+
 /**
  * The heading action wrapper. The IconButton xs box is 24 around a 14 glyph, so with the box on the row's end padding the
  * glyph would sit 5px inside the counts and chevrons. The wrapper pulls the box out by that 5px,
  * (control-sm − icon-sm) / 2, so the glyph's end edge lands on the item column; the hit area is unchanged.
  * pages keeps page-list's header: the button box ends on the column edge.
  */
-export const navListHeadingAction: (props?: ({ kind?: "navigation" | "pages" | "sessions" | null | undefined } & ClassProp) | undefined) => string = cva('flex items-center', {
+export const navListHeadingAction: VariantFn<NavListHeadingActionVariantAxes> = cva('flex items-center', {
   variants: {
     kind: {
       navigation: '-me-[calc((var(--cs-control-sm)-var(--cs-icon-sm))/2)]',
@@ -65,8 +73,10 @@ export const navListHeadingAction: (props?: ({ kind?: "navigation" | "pages" | "
   defaultVariants: { kind: 'navigation' },
 });
 
+type NavListGroupVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions'; gap?: Gap };
+
 /** A run of items. gap sets the space between them; auto keeps the default spacing for each kind (2px; sessions 1px). */
-export const navListGroup: (props?: ({ kind?: "navigation" | "pages" | "sessions" | null | undefined; gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva('m-0 grid list-none p-0', {
+export const navListGroup: VariantFn<NavListGroupVariantAxes> = cva('m-0 grid list-none p-0', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },
     gap: gapClass,
@@ -78,12 +88,17 @@ export const navListGroup: (props?: ({ kind?: "navigation" | "pages" | "sessions
   defaultVariants: { kind: 'navigation', gap: 'auto' },
 });
 
+type NavListLinkVariantAxes = {
+  kind?: 'navigation' | 'pages' | 'sessions';
+  size?: 'md' | 'sm' | 'lg' | 'xs';
+};
+
 /**
  * One link. The row scale (optionRowSize) gives its height, inline padding and gap; kind sets the corner and the colour.
  * The current page is the segment thumb (surface-raised with a 1px border edge, as the selected segment of a segmented
  * control). Under the pointer the thumb keeps its face and takes the fill-hover overlay; focus keeps the edge.
  */
-export const navListLink: (props?: ({ kind?: "navigation" | "pages" | "sessions" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const navListLink: VariantFn<NavListLinkVariantAxes> = cva(
   [
     'group flex w-full cursor-pointer items-center text-start font-ui no-underline outline-none ease-out',
     'hover:bg-fill-hover',
@@ -119,8 +134,13 @@ export const navListLink: (props?: ({ kind?: "navigation" | "pages" | "sessions"
   },
 );
 
+type NavListIconVariantAxes = {
+  kind?: 'navigation' | 'pages' | 'sessions';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
+
 /** Leading glyph: 14 (xs), 16 (sm, md), 20 (lg) in the row colour. pages: the 14px file icon in text-tertiary at every size. */
-export const navListIcon: (props?: ({ kind?: "navigation" | "pages" | "sessions" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('inline-grid shrink-0 place-items-center [&_svg]:size-full', {
+export const navListIcon: VariantFn<NavListIconVariantAxes> = cva('inline-grid shrink-0 place-items-center [&_svg]:size-full', {
   variants: {
     kind: { navigation: '', pages: 'size-icon-sm text-text-tertiary', sessions: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
@@ -136,28 +156,40 @@ export const navListIcon: (props?: ({ kind?: "navigation" | "pages" | "sessions"
 /** Any leading node (an avatar, a custom mark): centred, never shrinks, sized by its content. */
 export const navListLeading: (props?: ClassProp | undefined) => string = cva('inline-grid shrink-0 place-items-center');
 
+type NavListLabelVariantAxes = { status?: 'running' | 'review' | 'failed' | 'done' };
+
 /** Item text; fills the row so the meta and count sit at the end. The running session reads first (medium weight). */
-export const navListLabel: (props?: ({ status?: "running" | "review" | "done" | "failed" | null | undefined } & ClassProp) | undefined) => string = cva('min-w-0 flex-1 truncate', {
+export const navListLabel: VariantFn<NavListLabelVariantAxes> = cva('min-w-0 flex-1 truncate', {
   variants: { status: { running: 'font-medium', review: '', failed: '', done: '' } },
 });
 
 /** Meta: trailing time or status word (session "now", "2h"), caption tertiary. */
 export const navListMeta: (props?: ClassProp | undefined) => string = cva('shrink-0 text-caption text-text-tertiary');
 
+type NavListStatusVariantAxes = { status?: 'running' | 'review' | 'failed' | 'done' };
+
 /** Status column (was session-list): a 16px box; colour carries the status (the small dot is a graphic mark, filled in the status colour). */
-export const navListStatus: (props?: ({ status?: "running" | "review" | "done" | "failed" | null | undefined } & ClassProp) | undefined) => string = cva('grid size-icon-md shrink-0 place-items-center', {
+export const navListStatus: VariantFn<NavListStatusVariantAxes> = cva('grid size-icon-md shrink-0 place-items-center', {
   variants: {
     status: { running: 'text-text-tertiary', review: 'text-info', failed: 'text-danger', done: 'text-text-tertiary' },
   },
 });
 
+type NavListOrbVariantAxes = { status?: 'running' | 'review' | 'failed' | 'done' };
+
 /** The spectrum orb exists only while the agent works on the row (status running). */
-export const navListOrb: (props?: ({ status?: "running" | "review" | "done" | "failed" | null | undefined } & ClassProp) | undefined) => string = cva('', { variants: { status: { running: 'orb orb-sm', review: '', failed: '', done: '' } } });
+export const navListOrb: VariantFn<NavListOrbVariantAxes> = cva('', { variants: { status: { running: 'orb orb-sm', review: '', failed: '', done: '' } } });
 
 export const navListDot: (props?: ClassProp | undefined) => string = cva('size-radio-dot rounded-full bg-current');
 
 /** Done check: icon-sm with a heavier stroke (2.5) so it holds its own next to the dots and the orb. */
 export const navListCheck: (props?: ClassProp | undefined) => string = cva('size-icon-sm animate-pop stroke-[2.5]');
+
+type NavListCountVariantAxes = {
+  hot?: boolean;
+  kind?: 'navigation' | 'pages' | 'sessions';
+  variant?: Variant;
+};
 
 /**
  * The count. A hot count is a pill whose emphasis is the variant, in ink: solid = surface-inverse with text-inverse; subtle =
@@ -167,7 +199,7 @@ export const navListCheck: (props?: ClassProp | undefined) => string = cva('size
  * pointer and while the row has keyboard focus; on devices without hover it stays visible. Hidden by opacity, so it stays
  * in the row's accessible name.
  */
-export const navListCount: (props?: ({ hot?: boolean | null | undefined; kind?: "navigation" | "pages" | "sessions" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva('ms-auto shrink-0 font-ui', {
+export const navListCount: VariantFn<NavListCountVariantAxes> = cva('ms-auto shrink-0 font-ui', {
   variants: {
     hot: { true: 'grid h-control-compact-xs min-w-control-compact-xs place-items-center rounded-full px-6 font-semibold', false: '' },
     kind: {
@@ -198,13 +230,15 @@ export const navListCount: (props?: ({ hot?: boolean | null | undefined; kind?: 
 
 export const navListChevron: (props?: ClassProp | undefined) => string = cva('ms-auto size-icon-sm shrink-0 text-text-tertiary transition-[rotate] duration-base ease-out data-[expanded=true]:rotate-90');
 
+type NavListSubVariantAxes = { depth?: 2 | 3 };
+
 /**
  * A nested list. Up to three levels: depth 2 under a top-level item, depth 3 under a sub-item. Each draws
  * a 1px guide down its whole height in text-secondary. Depth 2 starts one tree indent before the parent label (the row's
  * padding + gap + icon, less the tree indent), so its rows' text lands under the parent label; its guide sits under the
  * centre of the parent icon. Depth 3 rows start one tree indent further, and its guide 4px before them.
  */
-export const navListSub: (props?: ({ depth?: 2 | 3 | null | undefined } & ClassProp) | undefined) => string = cva(
+export const navListSub: VariantFn<NavListSubVariantAxes> = cva(
   'relative mx-0 mb-0 mt-2 grid list-none gap-2 py-0 pe-0 before:pointer-events-none before:absolute before:inset-y-0 before:w-px before:bg-text-secondary',
   {
     variants: {
@@ -217,11 +251,13 @@ export const navListSub: (props?: ({ depth?: 2 | 3 | null | undefined } & ClassP
   },
 );
 
+type NavListSubLinkVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; depth?: 2 | 3 };
+
 /**
  * A nested link keeps its own scale (24, 28, 30, 32, not the option row scale): text-secondary, the same current thumb
  * and fill-hover as a top-level link. The row begins at its list's start padding, right of the guides.
  */
-export const navListSubLink: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; depth?: 2 | 3 | null | undefined } & ClassProp) | undefined) => string = cva(
+export const navListSubLink: VariantFn<NavListSubLinkVariantAxes> = cva(
   [
     'flex w-full cursor-pointer items-center gap-10 rounded-md pe-10 text-start font-ui text-text-secondary no-underline outline-none',
     'transition-control',

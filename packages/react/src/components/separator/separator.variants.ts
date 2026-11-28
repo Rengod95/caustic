@@ -1,6 +1,14 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { sizeNoneClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { sizeNoneClass, type Size } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type SeparatorVariantAxes = {
+  orientation?: 'horizontal' | 'vertical';
+  labeled?: boolean;
+  variant?: 'solid' | 'soft' | 'outline';
+  size?: Size;
+  spacing?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+};
 
 // A layout primitive: it always stretches to its container (horizontal = the full width, vertical = the full height of the
 // flex or grid row it sits in). The look axes are only the line strength and thickness; there is no tone, radius or shadow.
@@ -9,7 +17,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 //   size     line thickness (xs 0.5px, sm and md 1px, lg 2px) and the label type and gap
 //   spacing  the space kept on both sides across the line (above and below a horizontal rule, left and right of a vertical one):
 //            none 0, xs 4, sm 8, md 12, lg 16, xl 24
-export const separatorVariants: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined; labeled?: boolean | null | undefined; variant?: "outline" | "soft" | "solid" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined; spacing?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva('shrink-0', {
+export const separatorVariants: VariantFn<SeparatorVariantAxes> = cva('shrink-0', {
   variants: {
     orientation: {
       horizontal: 'w-full',
@@ -51,8 +59,10 @@ export const separatorVariants: (props?: ({ orientation?: "horizontal" | "vertic
   defaultVariants: { orientation: 'horizontal', labeled: false, variant: 'solid', size: 'md', spacing: 'none' },
 });
 
+type SeparatorLineVariantAxes = { variant?: 'solid' | 'soft' | 'outline'; size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** The two flexible lines either side of a label: the same colour and thickness as a plain rule. */
-export const separatorLineVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('flex-1', {
+export const separatorLineVariants: VariantFn<SeparatorLineVariantAxes> = cva('flex-1', {
   variants: {
     variant: { solid: 'bg-border', soft: 'bg-border-subtle', outline: 'bg-border-strong' },
     size: { xs: 'h-[0.5px]', sm: 'h-px', md: 'h-px', lg: 'h-2' },

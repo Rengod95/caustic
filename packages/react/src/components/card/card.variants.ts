@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass, shadowFlatClass, subtleEdgeClass, type Size, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { blockRadiusClass, shadowFlatClass, subtleEdgeClass, type Size, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 /** Card size: the common scale (xs, sm, md, lg). */
 export type CardSize = Exclude<Size, 'xl'>;
@@ -14,6 +14,15 @@ const SOLID_PARTS = [
   '[&_[data-slot=card-body]]:text-(--card-on)', '[&_[data-slot=card-meta]]:text-(--card-on)',
 ].join(' ');
 
+type CardVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  variant?: 'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  radius?: BlockRadius;
+  shadow?: Shadow;
+  flush?: boolean;
+  divided?: boolean;
+};
+
 /**
  * The card root: the one inset and the one gap, stepped by size (xs 8 / 6, sm 12 / 8, md 16 / 10, lg 20 / 12), its
  * radius, its elevation and its emphasis (variant). The edge is a 1px inside line (box-shadow inset), so nothing that
@@ -25,7 +34,7 @@ const SOLID_PARTS = [
  * - outline: no fill, a 1px edge (border; border-strong on hover). The text keeps the same steps as every other variant.
  * - ghost: transparent, no edge.
  */
-export const cardVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; variant?: "surface" | "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined; flush?: boolean | null | undefined; divided?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const cardVariants: VariantFn<CardVariantAxes> = cva(
   [
     'group/card relative flex min-w-0 flex-col font-ui text-text',
   ],
@@ -62,7 +71,9 @@ export const cardVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null |
 /** The static surface card is for reading: its body reads in text. Every other skin keeps text-secondary. */
 export const cardReadingVariants: (props?: ClassProp | undefined) => string = cva('[&_[data-slot=card-body]]:text-text');
 
-export const cardHeaderVariants: (props?: ({ headerAlign?: "start" | "center" | null | undefined } & ClassProp) | undefined) => string = cva('flex gap-12', {
+type CardHeaderVariantAxes = { headerAlign?: 'start' | 'center' };
+
+export const cardHeaderVariants: VariantFn<CardHeaderVariantAxes> = cva('flex gap-12', {
   variants: { headerAlign: { start: 'items-start', center: 'items-center' } },
   defaultVariants: { headerAlign: 'start' },
 });
@@ -72,12 +83,14 @@ export const cardIconVariants: (props?: ClassProp | undefined) => string = cva('
 
 export const cardTitleVariants: (props?: ClassProp | undefined) => string = cva('block font-ui text-title-sm text-text');
 
+type CardFooterVariantAxes = { footer?: 'start' | 'end' | 'divided' | 'block' };
+
 /**
  * The footer sits one spacing step further from the content than the section gap (mt-4 on top of the gap, mt-8 when divided). A divided
  * footer bleeds to the card edge with a negative margin equal to the inset of the card size less the 1px edge, so its
  * hairline stops at the inside line and never crosses it.
  */
-export const cardFooterVariants: (props?: ({ footer?: "start" | "end" | "divided" | "block" | null | undefined } & ClassProp) | undefined) => string = cva('flex flex-wrap items-center gap-8', {
+export const cardFooterVariants: VariantFn<CardFooterVariantAxes> = cva('flex flex-wrap items-center gap-8', {
   variants: {
     footer: {
       start: 'mt-4',

@@ -1,6 +1,12 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, shadowClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { blockRadiusClass, shadowClass, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type CalendarVariantAxes = {
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  radius?: BlockRadius;
+  shadow?: Shadow;
+};
 
 /**
  * Floating thick-glass panel. The glass utility gives its days' focus gap the panel material, not surface.base.
@@ -10,7 +16,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
  *   radius / shadow the panel (md, elevation lg). The glass shadow sets the material's shadow with the box shadow beside it.
  *            size: the day cells, xs 28, sm 32, md 36 (own), lg 40.
  */
-export const calendarVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva('relative grid w-calendar max-w-full gap-8 p-12 text-text', {
+export const calendarVariants: VariantFn<CalendarVariantAxes> = cva('relative grid w-calendar max-w-full gap-8 p-12 text-text', {
   variants: {
     // The own look is the thick glass; every other variant is a plain opaque fill (no glass, so no ordering fight
     // between the glass utility and the fill or edge utilities). Ghost has neither a fill nor an edge.
@@ -43,6 +49,8 @@ export const calendarGridVariants: (props?: ClassProp | undefined) => string = c
 
 export const calendarWeekdayVariants: (props?: ClassProp | undefined) => string = cva('grid h-control-sm place-items-center text-caption font-medium text-text-tertiary');
 
+type CalendarDayVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /**
  * A day cell. Selected endpoints fill with the ink solid (surface-inverse with text-inverse, hover included); the days
  * between invert (selected utility: ink fill, paper text, no edge; hover selection.fill-hover). The span (endpoints and
@@ -52,7 +60,7 @@ export const calendarWeekdayVariants: (props?: ClassProp | undefined) => string 
  * Focus is the focus-ring utility, raised above the neighbours, so its gap follows the panel or, on an in-range day, the
  * ink fill (--cs-focus-offset).
  */
-export const calendarDayVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const calendarDayVariants: VariantFn<CalendarDayVariantAxes> = cva(
   [
     'group relative rounded-sm tabular-nums text-text outline-none transition-control',
     'not-data-[today]:hover:bg-fill-hover focus-visible:z-10 focus-visible:focus-ring',

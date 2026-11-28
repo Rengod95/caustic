@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // App tile: the plugin tile of a launcher grid. One tile is one target; the trailing slot (a Menu, a badge) sits beside it, not inside it.
 // The face is the card surface with the 1px inside line (shadow-edge); hover and press lay the fill overlays over it.
@@ -20,8 +20,10 @@ export const appTileFace: (props?: ClassProp | undefined) => string = cva([
 /** The glyph row: the glyph at the start. */
 export const appTileHead = 'flex min-w-0 items-center gap-12';
 
+type AppTileGlyphVariantAxes = { muted?: boolean };
+
 /** The glyph box: a 36px rounded square, the glyph 18px centred in it. A muted tile dims the ink. */
-export const appTileGlyph: (props?: ({ muted?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted [&_svg]:size-card-glyph', {
+export const appTileGlyph: VariantFn<AppTileGlyphVariantAxes> = cva('inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted [&_svg]:size-card-glyph', {
   variants: { muted: { true: 'text-text-tertiary', false: 'text-text' } },
   defaultVariants: { muted: false },
 });
@@ -32,7 +34,9 @@ export const appTileTrailing = 'pointer-events-none absolute right-12 top-16 fle
 /** Title and description: a tight 2px stack (CardHeading's gap), well apart from the glyph row above. */
 export const appTileText = 'grid min-w-0 gap-2';
 
-export const appTileTitle: (props?: ({ muted?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('block truncate font-ui text-title-sm', {
+type AppTileTitleVariantAxes = { muted?: boolean };
+
+export const appTileTitle: VariantFn<AppTileTitleVariantAxes> = cva('block truncate font-ui text-title-sm', {
   variants: { muted: { true: 'text-text-secondary', false: 'text-text' } },
   defaultVariants: { muted: false },
 });

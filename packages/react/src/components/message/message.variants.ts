@@ -1,12 +1,18 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, subtleEdgeClass, type Radius } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type MessageVariantAxes = {
+  variant?: 'solid' | 'soft' | 'subtle' | 'outline';
+  radius?: Radius;
+  size?: 'sm' | 'md' | 'lg';
+};
 
 // One turn: a single bubble. There is no author or colour style: who is speaking is the parent's business (alignment, a name row),
 // not a style of the bubble. variant is the look: soft (default) = fill-pressed face, no edge; subtle = soft plus
 // a 1px inside border edge; outline = the surface with a strong 1px edge; solid = the ink face with inverse text. size steps
 // the inset and the type; radius is a block radius (no full). Motion: animate-rise on mount.
-export const messageVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; size?: "md" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva('grid animate-rise gap-8', {
+export const messageVariants: VariantFn<MessageVariantAxes> = cva('grid animate-rise gap-8', {
   variants: {
     variant: {
       solid: 'bg-surface-inverse text-text-inverse',
@@ -26,9 +32,11 @@ export const messageVariants: (props?: ({ variant?: "outline" | "soft" | "solid"
 
 export type MessageVariantProps = VariantProps<typeof messageVariants>;
 
+type MessageBodyVariantAxes = { streaming?: boolean };
+
 /** The message body: paragraphs and inline code, 8px apart. The writing cursor is a still bar after the last paragraph, in
  *  the text colour, never blinking and gone when the turn is done. */
-export const messageBodyVariants: (props?: ({ streaming?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('grid gap-8', {
+export const messageBodyVariants: VariantFn<MessageBodyVariantAxes> = cva('grid gap-8', {
   variants: {
     streaming: { true: '[&>p:last-of-type]:after:ml-2 [&>p:last-of-type]:after:inline-block [&>p:last-of-type]:after:h-16 [&>p:last-of-type]:after:w-2 [&>p:last-of-type]:after:translate-y-2 [&>p:last-of-type]:after:rounded-full [&>p:last-of-type]:after:bg-current [&>p:last-of-type]:after:content-[""]', false: '' },
   },

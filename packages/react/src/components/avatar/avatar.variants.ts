@@ -1,13 +1,22 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, type Radius } from '../../lib/common-props.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+
+type AvatarVariantAxes = {
+  kind?: 'person' | 'agent';
+  color?: 'coral' | 'iris' | 'mint' | 'amber' | 'slate';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent';
+  radius?: Radius;
+};
 
 // Common props (lib/common-props.ts); each axis' default is the avatar's own look and adds no class:
 //   variant / tone  solid with tone neutral = the identity colour (own: color picks the hue). Any other tone, or the soft /
 //                   outline / ghost variants, replace the identity fill: solid = tone solid with on initials, soft = tone soft,
 //                   outline = a 1px tone border on no fill, ghost = the initials alone in the tone text.
 //   radius   full (the circle, the default), a token for a rounded square, none for a square.
-export const avatarVariants: (props?: ({ kind?: "agent" | "person" | null | undefined; color?: "amber" | "slate" | "coral" | "iris" | "mint" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; tone?: "agent" | "success" | "warning" | "info" | "accent" | "danger" | "neutral" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva('relative inline-grid shrink-0 select-none place-items-center font-ui', {
+export const avatarVariants: VariantFn<AvatarVariantAxes> = cva('relative inline-grid shrink-0 select-none place-items-center font-ui', {
   variants: {
     kind: { person: '', agent: 'bg-surface' },
     // Identity family: each hue's solid 9 per mode with its own on colour for the initials.
@@ -57,8 +66,10 @@ export const avatarVariants: (props?: ({ kind?: "agent" | "person" | null | unde
   defaultVariants: { kind: 'person', color: 'coral', size: 'sm', variant: 'solid', tone: 'neutral', radius: 'full' },
 });
 
+type AvatarCoreVariantAxes = { kind?: 'person' | 'agent' };
+
 /** The agent's spectrum core; only the agent kind renders it. It follows the root radius. */
-export const avatarCore: (props?: ({ kind?: "agent" | "person" | null | undefined } & ClassProp) | undefined) => string = cva('absolute inset-4 rounded-[inherit]', {
+export const avatarCore: VariantFn<AvatarCoreVariantAxes> = cva('absolute inset-4 rounded-[inherit]', {
   variants: { kind: { person: 'hidden', agent: 'spectrum-fill' } },
   defaultVariants: { kind: 'person' },
 });

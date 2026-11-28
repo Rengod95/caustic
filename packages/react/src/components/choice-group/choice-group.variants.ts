@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
-import { gapClass, radiusClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { gapClass, radiusClass, type Gap, type Variant, type Radius } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // Choice group. A bare grid: the items are the visible boxes. layout (answer, card) sets the item skin, the gap and the
 // default columns. Every item reads the common props:
@@ -21,8 +21,14 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 /** How a chosen item is marked: ink (invert, the default) or a wash with a stronger edge (tint). */
 export type ChoiceSelection = 'invert' | 'tint';
 
+type ChoiceGroupVariantAxes = {
+  layout?: 'card' | 'answer';
+  columns?: 'auto' | '1' | '2' | '3' | '4' | '5';
+  gap?: Gap;
+};
+
 /** Root: the grid and its gap. auto keeps the gap of the layout (card 10, answer 6). */
-export const choiceGroupVariants: (props?: ({ layout?: "card" | "answer" | null | undefined; columns?: "1" | "2" | "3" | "4" | "5" | "auto" | null | undefined; gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva('grid w-full', {
+export const choiceGroupVariants: VariantFn<ChoiceGroupVariantAxes> = cva('grid w-full', {
   variants: {
     layout: {
       card: 'grid-cols-[repeat(auto-fit,minmax(min(100%,calc(var(--spacing)*180)),1fr))]',
@@ -43,10 +49,17 @@ export const choiceGroupVariants: (props?: ({ layout?: "card" | "answer" | null 
 // to the first answer against 6px between answers). It spans every column.
 export const choiceGroupQuestionVariants: (props?: ClassProp | undefined) => string = cva('col-span-full mb-4 font-voice text-prose text-text');
 
+type ChoiceGroupCardVariantAxes = {
+  variant?: Variant;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  radius?: Radius;
+  selection?: 'invert' | 'tint';
+};
+
 // ---- layout card ----------------------------------------------------------------------------------------------------
 // The card item is a button with its own look: a two-column grid (content | indicator), the face of the variant, the
 // padding of the size, the hover and pressed overlays, the focus ring and the chosen marking (selection invert or tint).
-export const choiceGroupCardVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const choiceGroupCardVariants: VariantFn<ChoiceGroupCardVariantAxes> = cva(
   [
     'group/choice relative grid min-w-0 grid-cols-[1fr_auto] content-start items-start font-ui text-text',
     'cursor-pointer text-left no-underline outline-none transition-[box-shadow,background-color,color] duration-quick ease-out',
@@ -88,7 +101,9 @@ export const choiceGroupCardVariants: (props?: ({ variant?: "outline" | "soft" |
   },
 );
 
-export const choiceGroupCardTitleVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva('col-start-1 row-start-1 font-semibold text-text', {
+type ChoiceGroupCardTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; selection?: 'invert' | 'tint' };
+
+export const choiceGroupCardTitleVariants: VariantFn<ChoiceGroupCardTitleVariantAxes> = cva('col-start-1 row-start-1 font-semibold text-text', {
   variants: {
     size: { xs: 'text-small font-medium', sm: 'text-body', md: 'text-body font-medium', lg: 'text-title-sm' },
     selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse', tint: '' },
@@ -96,12 +111,14 @@ export const choiceGroupCardTitleVariants: (props?: ({ size?: "md" | "sm" | "lg"
   defaultVariants: { size: 'md', selection: 'invert' },
 });
 
+type ChoiceGroupCardIndicatorVariantAxes = { selection?: 'invert' | 'tint' };
+
 /**
  * The indicator of a card, top-right: a disc with a dot (single) or a check (multiple). Unchosen it is the surface with a
  * strong edge. Chosen, it is paper with an ink dot under invert, and an ink disc with a paper dot under tint. A disabled
  * indicator drops the marking: disabled face and edge, the dot or check in disabled text.
  */
-export const choiceGroupCardIndicatorVariants: (props?: ({ selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const choiceGroupCardIndicatorVariants: VariantFn<ChoiceGroupCardIndicatorVariantAxes> = cva(
   [
     'pointer-events-none inline-grid size-check flex-none place-items-center rounded-full transition-control [&_svg]:size-icon-sm',
     'col-start-2 row-start-1 bg-surface text-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
@@ -121,24 +138,33 @@ export const choiceGroupCardIndicatorVariants: (props?: ({ selection?: "tint" | 
   },
 );
 
+type ChoiceGroupCardDescriptionVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  selection?: 'invert' | 'tint';
+};
+
 // Description one short line under the title, tertiary; price a large figure on its own row in tabular figures, its unit
 // 4px after it, so the digits line up from card to card and the unit stays attached to the number. Under invert the
 // chosen text is the inverted paper (the secondary lines at 75%); under tint it keeps its colour.
 // The description is text-small (12px), text-body (13px) on the large card.
-export const choiceGroupCardDescriptionVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva('col-start-1 font-normal text-text-tertiary', {
+export const choiceGroupCardDescriptionVariants: VariantFn<ChoiceGroupCardDescriptionVariantAxes> = cva('col-start-1 font-normal text-text-tertiary', {
   variants: {
     size: { xs: 'text-small', sm: 'text-small', md: 'text-small', lg: 'text-body' },
     selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse-secondary', tint: '' },
   },
   defaultVariants: { size: 'md', selection: 'invert' },
 });
-export const choiceGroupPriceVariants: (props?: ({ selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva('col-span-full mt-6 text-title-lg tabular-nums text-text', {
+type ChoiceGroupPriceVariantAxes = { selection?: 'invert' | 'tint' };
+
+export const choiceGroupPriceVariants: VariantFn<ChoiceGroupPriceVariantAxes> = cva('col-span-full mt-6 text-title-lg tabular-nums text-text', {
   variants: {
     selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse', tint: '' },
   },
   defaultVariants: { selection: 'invert' },
 });
-export const choiceGroupPriceUnitVariants: (props?: ({ selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva('ms-4 text-caption text-text-tertiary', {
+type ChoiceGroupPriceUnitVariantAxes = { selection?: 'invert' | 'tint' };
+
+export const choiceGroupPriceUnitVariants: VariantFn<ChoiceGroupPriceUnitVariantAxes> = cva('ms-4 text-caption text-text-tertiary', {
   variants: {
     selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse-secondary', tint: '' },
   },
@@ -148,9 +174,16 @@ export const choiceGroupPriceUnitVariants: (props?: ({ selection?: "tint" | "inv
 /** Decorative glyph beside a card title. */
 export const choiceGroupIconVariants: (props?: ClassProp | undefined) => string = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
 
+type ChoiceGroupAnswerVariantAxes = {
+  variant?: Variant;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  radius?: Radius;
+  selection?: 'invert' | 'tint';
+};
+
 // ---- layout answer --------------------------------------------------------------------------------------------------
 // Rows of an indicator column and the text. variant is the row face, size the padding and type, radius by token.
-export const choiceGroupAnswerVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const choiceGroupAnswerVariants: VariantFn<ChoiceGroupAnswerVariantAxes> = cva(
   [
     'group grid grid-cols-[var(--cs-icon-lg)_1fr] gap-8 text-left font-ui text-text',
     'outline-none transition-control focus-visible:shadow-focus',
@@ -187,9 +220,11 @@ export const choiceGroupAnswerVariants: (props?: ({ variant?: "outline" | "soft"
   },
 );
 
+type ChoiceGroupAnswerIndicatorVariantAxes = { type?: 'single' | 'multiple'; selection?: 'invert' | 'tint' };
+
 // The mark of a row: a disc (single) or a rounded square (multiple) with its dot or check in currentColor. Chosen, it is
 // paper with an ink dot under invert, and an ink disc with a paper dot under tint.
-export const choiceGroupAnswerIndicatorVariants: (props?: ({ type?: "multiple" | "single" | null | undefined; selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const choiceGroupAnswerIndicatorVariants: VariantFn<ChoiceGroupAnswerIndicatorVariantAxes> = cva(
   [
     'pointer-events-none inline-grid size-check shrink-0 place-items-center bg-surface text-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-data-[state=checked]:shadow-none transition-control',
     'group-disabled:bg-surface-muted group-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] group-disabled:text-text-disabled',
@@ -207,9 +242,14 @@ export const choiceGroupAnswerIndicatorVariants: (props?: ({ type?: "multiple" |
   },
 );
 
+type ChoiceGroupAnswerDescriptionVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  selection?: 'invert' | 'tint';
+};
+
 // The description sits inside the title block, 4px under the label, so it aligns with the label. Under invert a chosen
 // description is the inverted paper at 75%; under tint it keeps its colour. xs and sm are caption, md and lg are small.
-export const choiceGroupAnswerDescriptionVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const choiceGroupAnswerDescriptionVariants: VariantFn<ChoiceGroupAnswerDescriptionVariantAxes> = cva(
   'block pt-4 font-normal text-text-tertiary group-disabled:text-text-disabled group-data-[state=checked]:group-disabled:text-text-disabled',
   {
     variants: {

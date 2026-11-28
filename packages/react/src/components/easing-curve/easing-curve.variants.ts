@@ -1,9 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type EasingCurveVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // size steps the stack gap (8, 12, 14, 16). The part is the graph and one duration field, so it takes none of the other
 // common props. The root is the curve width (size-curve-w, at most its column), so the graph and the field share one width.
-export const easingCurveVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid w-curve-w max-w-full min-w-0 gap-14 font-ui', {
+export const easingCurveVariants: VariantFn<EasingCurveVariantAxes> = cva('grid w-curve-w max-w-full min-w-0 gap-14 font-ui', {
   variants: { size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' } },
   defaultVariants: { size: 'md' },
 });

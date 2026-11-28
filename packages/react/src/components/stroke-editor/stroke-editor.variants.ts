@@ -1,6 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type StrokeEditorVariantAxes = {
+  variant?: 'ghost' | 'soft' | 'outline' | 'solid';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  radius?: BlockRadius;
+};
 
 // --stroke-ink is the ink of the dash preview and the side-width box (text tertiary).
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
@@ -8,7 +14,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 // between the three sections (fields, preview, side widths).
 // Sections (owner 2026-10-28): the fields are one group (paint, then a three-column grid of weight / dash / corner rows
 // whose columns line up), the preview line sits in its own well, and the side widths start under a divider line.
-export const strokeEditorVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('flex min-w-0 flex-col gap-12 font-ui [--stroke-ink:var(--cs-color-text-tertiary)]', {
+export const strokeEditorVariants: VariantFn<StrokeEditorVariantAxes> = cva('flex min-w-0 flex-col gap-12 font-ui [--stroke-ink:var(--cs-color-text-tertiary)]', {
   variants: {
     variant: {
       ghost: '',
@@ -54,14 +60,18 @@ export const strokeEditorPreviewLineVariants: (props?: ClassProp | undefined) =>
 
 export const strokeEditorIndependentVariants: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between gap-8 text-small text-text');
 
+type StrokeEditorSidesVariantAxes = { enter?: boolean };
+
 // 3 x 3: 36px middle column and row (the box); the side fields hug the box, centred as one group.
 // It rises when the switch turns it on (enter); a group present at the first paint stays still.
-export const strokeEditorSidesVariants: (props?: ({ enter?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('grid grid-cols-[auto_var(--cs-field-compact-md)_auto] justify-center grid-rows-[auto_var(--cs-field-compact-md)_auto] items-center justify-items-center gap-4', {
+export const strokeEditorSidesVariants: VariantFn<StrokeEditorSidesVariantAxes> = cva('grid grid-cols-[auto_var(--cs-field-compact-md)_auto] justify-center grid-rows-[auto_var(--cs-field-compact-md)_auto] items-center justify-items-center gap-4', {
   variants: { enter: { true: 'animate-rise', false: '' } },
   defaultVariants: { enter: false },
 });
 
-export const strokeEditorSideVariants: (props?: ({ side?: "t" | "b" | "r" | "l" | null | undefined } & ClassProp) | undefined) => string = cva('flex w-64', {
+type StrokeEditorSideVariantAxes = { side?: 't' | 'l' | 'r' | 'b' };
+
+export const strokeEditorSideVariants: VariantFn<StrokeEditorSideVariantAxes> = cva('flex w-64', {
   variants: {
     side: {
       t: 'col-start-2 row-start-1',

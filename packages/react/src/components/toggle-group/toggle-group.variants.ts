@@ -1,11 +1,17 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type ToggleGroupVariantAxes = {
+  variant?: 'soft' | 'outline' | 'solid' | 'ghost';
+  orientation?: 'horizontal' | 'vertical';
+  radius?: BlockRadius;
+};
 
 // variant is the track: soft = inset fill + border-subtle hairline; outline = transparent + border hairline; solid = fill-pressed
 // track, no edge; ghost = no fill, no edge. The track is inset, not floating: no shadow axis.
 // relative and group: a single group draws its sliding thumb in the track (toggleGroupThumb), under the items.
-export const toggleGroupVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; orientation?: "horizontal" | "vertical" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva(
+export const toggleGroupVariants: VariantFn<ToggleGroupVariantAxes> = cva(
   'relative group/toggle-group inline-flex gap-2 p-4',
   {
     variants: {
@@ -22,7 +28,9 @@ export const toggleGroupVariants: (props?: ({ variant?: "outline" | "soft" | "so
   },
 );
 
-export const toggleGroupItem: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+type ToggleGroupItemVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
+export const toggleGroupItem: VariantFn<ToggleGroupItemVariantAxes> = cva(
   [
     // relative: the sliding thumb sits under the items (single groups).
     'relative inline-grid shrink-0 place-items-center rounded-sm bg-transparent text-text-secondary',

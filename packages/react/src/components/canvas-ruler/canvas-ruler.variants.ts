@@ -1,13 +1,19 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, sizeNoneClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, sizeNoneClass, type Radius, type Size } from '../../lib/common-props.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+
+type CanvasRulerVariantAxes = {
+  orientation?: 'horizontal' | 'vertical' | 'corner';
+  radius?: Radius;
+  size?: Size;
+};
 
 /**
  * Measuring strip: thick-material fill over the canvas, a hairline on the inner edge and drawn ticks (5px every 10,
  * 9px every 100). size steps the strip thickness (xs 16, sm 18, md 20, lg 24) and the offset of the strips past the
  * corner block with it.
  */
-export const canvasRulerVariants: (props?: ({ orientation?: "horizontal" | "vertical" | "corner" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const canvasRulerVariants: VariantFn<CanvasRulerVariantAxes> = cva(
   'pointer-events-none absolute overflow-hidden bg-surface-raised tabular-nums text-code-sm text-text-tertiary backdrop-blur-ultrathin',
   {
     variants: {
@@ -38,8 +44,10 @@ export const canvasRulerVariants: (props?: ({ orientation?: "horizontal" | "vert
 
 export type CanvasRulerVariantProps = VariantProps<typeof canvasRulerVariants>;
 
+type CanvasRulerMarkVariantAxes = { orientation?: 'horizontal' | 'vertical' | 'corner' };
+
 /** Number label at a position along the strip; vertical labels read bottom-to-top. */
-export const canvasRulerMarkVariants: (props?: ({ orientation?: "horizontal" | "vertical" | "corner" | null | undefined } & ClassProp) | undefined) => string = cva('absolute', {
+export const canvasRulerMarkVariants: VariantFn<CanvasRulerMarkVariantAxes> = cva('absolute', {
   variants: {
     orientation: {
       horizontal: 'top-2 left-(--at)',
@@ -50,11 +58,16 @@ export const canvasRulerMarkVariants: (props?: ({ orientation?: "horizontal" | "
   defaultVariants: { orientation: 'horizontal' },
 });
 
+type CanvasRulerBandVariantAxes = {
+  orientation?: 'horizontal' | 'vertical' | 'corner';
+  variant?: 'soft' | 'outline' | 'ghost' | 'solid';
+};
+
 /**
  * Selection range: the canvas marquee tint bounded by two lines in currentColor (info, the selection colour).
  * variant: soft = tint + lines (default), outline = lines only, ghost = tint only, solid = 2px lines.
  */
-export const canvasRulerBandVariants: (props?: ({ orientation?: "horizontal" | "vertical" | "corner" | null | undefined; variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva('absolute bg-canvas-marquee text-info', {
+export const canvasRulerBandVariants: VariantFn<CanvasRulerBandVariantAxes> = cva('absolute bg-canvas-marquee text-info', {
   variants: {
     orientation: {
       horizontal: 'inset-y-0 left-(--at) w-(--size) shadow-[inset_1px_0_currentColor,inset_-1px_0_currentColor]',
@@ -70,11 +83,16 @@ export const canvasRulerBandVariants: (props?: ({ orientation?: "horizontal" | "
   defaultVariants: { orientation: 'horizontal', variant: 'soft' },
 });
 
+type CanvasRulerBandLabelVariantAxes = {
+  orientation?: 'horizontal' | 'vertical' | 'corner';
+  edge?: 'start' | 'end';
+};
+
 /**
  * Range end values (owner B): the selection's start and end in the info text colour (text-info-text), set just outside each
  * end on the strip fill so the regular numbers under them drop out. Vertical labels read bottom-to-top like the marks.
  */
-export const canvasRulerBandLabelVariants: (props?: ({ orientation?: "horizontal" | "vertical" | "corner" | null | undefined; edge?: "start" | "end" | null | undefined } & ClassProp) | undefined) => string = cva('absolute bg-surface-raised tabular-nums text-code-sm whitespace-nowrap text-info-text', {
+export const canvasRulerBandLabelVariants: VariantFn<CanvasRulerBandLabelVariantAxes> = cva('absolute bg-surface-raised tabular-nums text-code-sm whitespace-nowrap text-info-text', {
   variants: {
     orientation: {
       horizontal: 'top-2 px-2',

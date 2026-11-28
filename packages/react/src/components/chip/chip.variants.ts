@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 import { categoryInkClass, categoryTagClass, type CategoryHue } from '../../lib/category.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // Chip (2.0). Emphasis (variant) and status hue (tone) share one matrix; the state layers come last.
 // Rest: solid = ink (surface-inverse, text-inverse); subtle = soft (surface-muted) plus a 1px inside edge in the tone
@@ -21,7 +21,16 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 // Neutral on: the ink inversion. The count inherits the on text colour.
 const inverted = 'aria-pressed:not-disabled:bg-surface-inverse aria-pressed:not-disabled:text-text-inverse aria-pressed:not-disabled:shadow-none aria-pressed:not-disabled:outline-transparent aria-pressed:not-disabled:[&_[data-slot=chip-count]]:text-inherit aria-pressed:not-disabled:focus-visible:shadow-focus';
 
-export const chipVariants: (props?: ({ variant?: "surface" | "outline" | "soft" | "solid" | "dashed" | "subtle" | "ghost" | null | undefined; tone?: "success" | "category" | "warning" | "info" | "danger" | "neutral" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; removable?: boolean | null | undefined; token?: boolean | null | undefined; interactive?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+type ChipVariantAxes = {
+  variant?: 'subtle' | 'soft' | 'outline' | 'solid' | 'ghost' | 'dashed' | 'surface';
+  tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  removable?: boolean;
+  token?: boolean;
+  interactive?: boolean;
+};
+
+export const chipVariants: VariantFn<ChipVariantAxes> = cva(
   [
     'inline-flex shrink-0 items-center justify-center whitespace-nowrap align-middle select-none font-ui transition-control',
     'outline-none focus-visible:shadow-focus disabled:pointer-events-none disabled:text-text-disabled',
@@ -124,25 +133,33 @@ export const chipVariants: (props?: ({ variant?: "surface" | "outline" | "soft" 
 const iconSize = { xs: 'size-icon-xs', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } as const;
 const dimmedIcon = 'text-text-tertiary in-disabled:text-text-disabled';
 
-export const chipIconVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; token?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
+type ChipIconVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; token?: boolean };
+
+export const chipIconVariants: VariantFn<ChipIconVariantAxes> = cva('inline-flex shrink-0 items-center justify-center [&_svg]:size-full', {
   variants: { size: iconSize, token: { true: dimmedIcon, false: '' } },
   defaultVariants: { size: 'sm', token: false },
 });
+
+type ChipLabelVariantAxes = { live?: boolean };
 
 /**
  * The label span. live shimmers the label while the item runs: the shimmer utility sweeps a gradient through the text, and
  * the global reduced-motion rule keeps it still.
  */
-export const chipLabelVariants: (props?: ({ live?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const chipLabelVariants: VariantFn<ChipLabelVariantAxes> = cva('', {
   variants: { live: { true: 'shimmer', false: '' } },
   defaultVariants: { live: false },
 });
 
+type ChipCheckVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** Leading check of an on toggle chip: sized like the icon, in the chip's own text colour (currentColor). */
-export const chipCheckVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex shrink-0 items-center justify-center animate-pop [&_svg]:size-full', {
+export const chipCheckVariants: VariantFn<ChipCheckVariantAxes> = cva('inline-flex shrink-0 items-center justify-center animate-pop [&_svg]:size-full', {
   variants: { size: iconSize },
   defaultVariants: { size: 'sm' },
 });
+
+type ChipRemoveVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; token?: boolean };
 
 /**
  * The × target. It takes the chip's own text colour (currentColor), so it follows variant and tone: the tone's -text on
@@ -151,7 +168,7 @@ export const chipCheckVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | n
  * dark, wash and solid faces alike. Fully round on the pill, xs radius on the token form; the box is the chip height
  * minus 4px (xs, sm) or 8px (md, lg), the glyph 10 / 12 / 12 / 14.
  */
-export const chipRemoveVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; token?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const chipRemoveVariants: VariantFn<ChipRemoveVariantAxes> = cva(
   [
     'inline-grid shrink-0 place-items-center text-current opacity-64 outline-none transition-control press-sm',
     'hover:opacity-100 hover:bg-tint-hover active:bg-tint-pressed',

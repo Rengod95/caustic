@@ -1,12 +1,18 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 /** The sequence: an ordered list with a 2px gap and no list styling. */
 export const readingOrderVariants: (props?: ClassProp | undefined) => string = cva('m-0 grid list-none gap-2 p-0 font-ui');
 
 /** The li wrapper carries no styling. */
 export const readingOrderItemVariants: (props?: ClassProp | undefined) => string = cva('');
+
+type ReadingOrderRowVariantAxes = {
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  radius?: BlockRadius;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
 
 /**
  * The control: a row of 20px / 1fr / auto with an 8px gap, a grab cursor and no text selection.
@@ -18,7 +24,7 @@ export const readingOrderItemVariants: (props?: ClassProp | undefined) => string
  * rows (null when unset keeps rounded-sm); size steps the row height and type (md = menu-item 30 / ui-dense, today).
  * The warning state belongs to one row (ReadingOrderItem warning), not to the list.
  */
-export const readingOrderRowVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const readingOrderRowVariants: VariantFn<ReadingOrderRowVariantAxes> = cva(
   [
     'group grid w-full cursor-grab touch-none select-none grid-cols-[var(--cs-icon-lg)_1fr_auto] items-center gap-8 rounded-sm border-0 px-8 text-left font-ui text-text outline-none',
     'transition-[background-color,opacity] duration-quick ease-out focus-visible:shadow-focus',

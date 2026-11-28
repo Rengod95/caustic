@@ -1,20 +1,24 @@
 import { cva } from 'class-variance-authority';
 import type { Size } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 /** The field sizes: the gap and the label type step. The control inside keeps its own height. */
 export type FieldSize = Exclude<Size, 'xl'>;
 
+type FieldVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 // Gap per size: xs 4, sm 6, md 6 (the root gap), lg 8. The control inside keeps its own size.
-export const fieldVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid min-w-0 gap-6', {
+export const fieldVariants: VariantFn<FieldVariantAxes> = cva('grid min-w-0 gap-6', {
   variants: {
     size: { xs: 'gap-4', sm: 'gap-6', md: '', lg: 'gap-8' },
   },
   defaultVariants: { size: 'md' },
 });
 
+type FieldLabelVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 // The label is body 13 / 500 for md and lg, caption for xs and sm (dense rows).
-export const fieldLabelVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex items-center gap-4 text-body font-medium text-text-secondary', {
+export const fieldLabelVariants: VariantFn<FieldLabelVariantAxes> = cva('inline-flex items-center gap-4 text-body font-medium text-text-secondary', {
   variants: { size: { xs: 'text-caption', sm: 'text-caption', md: '', lg: 'text-body font-medium' } },
   defaultVariants: { size: 'md' },
 });

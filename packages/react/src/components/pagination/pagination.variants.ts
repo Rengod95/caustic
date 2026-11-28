@@ -1,8 +1,10 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, subtleEdgeClass, type Variant, type Radius } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 export const paginationVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-center gap-4 font-ui');
+
+type PaginationButtonVariantAxes = { variant?: Variant; radius?: Radius; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /**
  * Prev, Next and page-number buttons share one flat control look. The current page is the segment thumb (PROPOSAL §4 B2):
@@ -12,7 +14,7 @@ export const paginationVariants: (props?: ClassProp | undefined) => string = cva
  *   The current page keeps the
  *   thumb in every variant: its aria-current rules are (0,2,0) and win. size: xs 22, sm 24, md 28, lg 36.
  */
-export const paginationButton: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva([
+export const paginationButton: VariantFn<PaginationButtonVariantAxes> = cva([
   'inline-flex items-center justify-center gap-4 px-8',
   'font-ui tabular-nums text-text-secondary outline-none select-none',
   'transition-control press',
@@ -40,9 +42,11 @@ export const paginationButton: (props?: ({ variant?: "outline" | "soft" | "solid
   defaultVariants: { variant: 'ghost', radius: 'sm', size: 'md' },
 });
 
+type PaginationStepVariantAxes = { stepLabel?: 'text' | 'icon' };
+
 /** Prev and Next (owner 2026-10-28, proposal A as an option): text (default) = chevron and word; icon = the chevron alone in a
  *  square button as tall as the page buttons (the aria-label keeps the name). */
-export const paginationStepVariants: (props?: ({ stepLabel?: "text" | "icon" | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const paginationStepVariants: VariantFn<PaginationStepVariantAxes> = cva('', {
   variants: { stepLabel: { text: '', icon: 'aspect-square px-0' } },
   defaultVariants: { stepLabel: 'text' },
 });

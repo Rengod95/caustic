@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { blockRadiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour, not the page colour.
 const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)]';
@@ -49,13 +49,15 @@ export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
   return menuSurfaceCva({ enter: props.enter, variant: props.variant, radius: props.radius, shadow: props.shadow });
 }
 
+type MenuHeadingVariantAxes = { caps?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /**
  * Group heading: non-interactive label. The 3px / 1px margins bring the block to the specimen height (28px) while the
  * padding stays 5px. caps (Menu and the Combobox groups) is the uppercase tracked caption, as the List
  * heading, so the groups read at a glance; caps false is the earlier sentence-case label role, kept as the default for the
  * importers that have not moved yet (Select).
  */
-export const menuHeadingVariants: (props?: ({ caps?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('mb-2 mt-4 py-6 text-text-tertiary', {
+export const menuHeadingVariants: VariantFn<MenuHeadingVariantAxes> = cva('mb-2 mt-4 py-6 text-text-tertiary', {
   variants: {
     caps: { false: 'text-caption font-medium', true: 'text-caption font-medium uppercase' },
     // The heading starts where the item label starts (the item's inline padding, optionRowSize).
@@ -79,13 +81,15 @@ export const optionRowSize = {
 } as const;
 export type OptionRowSize = keyof typeof optionRowSize;
 
+type MenuItemVariantAxes = { danger?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /**
  * One action or choice. The item corner is sm, concentric inside the md surface. Rows are 4px apart, the same as the
  * surface padding. Hover and the keyboard highlight share fill-hover; a destructive item uses danger-wash
  * under the pointer and the highlight. The selected item takes fill-selected and keeps its text colours;
  * the trailing check marks the choice. Disabled is colour: a disabled selected item is surface-muted with disabled text.
  */
-export const menuItemVariants: (props?: ({ danger?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva([
+export const menuItemVariants: VariantFn<MenuItemVariantAxes> = cva([
   // Item corner sm (8): concentric inside the md (14) surface with its 4px padding.
   'flex w-full min-w-0 cursor-pointer items-center rounded-sm text-left text-body outline-none transition-control',
   'hover:bg-fill-hover data-[highlighted]:bg-fill-hover',
@@ -105,12 +109,14 @@ export const menuItemVariants: (props?: ({ danger?: boolean | null | undefined; 
   defaultVariants: { danger: false, size: 'xs' },
 });
 
+type MenuIconVariantAxes = { danger?: boolean };
+
 /**
  * Leading icon / swatch: 16px, tertiary; the danger text colour on a destructive item; primary
  * on the selected item (it reads at full strength on the selected fill). Disabled is colour and the danger colour drops: the group-data
  * rules (0,2,0) beat the danger class, and the stacked disabled + selected rule (0,3,0) beats the selected one whatever their CSS order.
  */
-export const menuIconVariants: (props?: ({ danger?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const menuIconVariants: VariantFn<MenuIconVariantAxes> = cva(
   'inline-flex shrink-0 items-center [&_svg]:size-icon-md group-data-[selected]:text-text group-data-[disabled]:text-text-disabled group-data-[disabled]:group-data-[selected]:text-text-disabled',
   {
     variants: {

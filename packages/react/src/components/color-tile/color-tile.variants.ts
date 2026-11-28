@@ -1,12 +1,14 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type ColorTileVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; radius?: BlockRadius };
 
 // The colour is the whole tile; the text overlays it like an image card (owner 2026-11-28). The paint never changes:
 // --tile-bg is the colour, --tile-fg the text colour (light or dark, chosen from the colour). size steps the width (the tile
 // is portrait, 3:4, at every size: the height follows) and the type; radius is the corner. The tile has one design with no
 // emphasis or elevation axis: the swatch hairline is its one depth cue.
-export const colorTileVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva(
+export const colorTileVariants: VariantFn<ColorTileVariantAxes> = cva(
   'relative flex aspect-3/4 max-w-full flex-col justify-between overflow-hidden bg-(--tile-bg) text-(--tile-fg) inset-ring inset-ring-swatch-edge',
   {
     variants: {
@@ -17,8 +19,10 @@ export const colorTileVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | n
   },
 );
 
+type ColorTileNameVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** The token name: the display line, in the serif face. */
-export const colorTileNameVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('m-0 font-serif font-medium [text-wrap:balance]', {
+export const colorTileNameVariants: VariantFn<ColorTileNameVariantAxes> = cva('m-0 font-serif font-medium [text-wrap:balance]', {
   variants: { size: { xs: 'text-title-sm', sm: 'text-title', md: 'text-title-lg', lg: 'text-stat' } },
   defaultVariants: { size: 'md' },
 });
@@ -31,7 +35,9 @@ export const colorTileValueVariants: (props?: ClassProp | undefined) => string =
 
 export const colorTileAuditVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-baseline gap-x-10 gap-y-2 font-serif text-small tabular-nums');
 
-export const colorTileMarkVariants: (props?: ({ result?: "pass" | "fail" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex items-baseline gap-4', {
+type ColorTileMarkVariantAxes = { result?: 'pass' | 'fail' };
+
+export const colorTileMarkVariants: VariantFn<ColorTileMarkVariantAxes> = cva('inline-flex items-baseline gap-4', {
   variants: { result: { pass: 'font-semibold', fail: 'font-normal line-through decoration-1' } },
   defaultVariants: { result: 'pass' },
 });

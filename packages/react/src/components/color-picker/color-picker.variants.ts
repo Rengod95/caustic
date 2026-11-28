@@ -1,6 +1,13 @@
 import { cva } from 'class-variance-authority';
-import { sizeNoneClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { sizeNoneClass, type Shadow, type Size } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+
+type ColorPickerVariantAxes = {
+  embedded?: boolean;
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  shadow?: Shadow;
+  size?: Size;
+};
 
 // Common props this popup supports (lib/common-props.ts): variant = the surface (solid, the default dialog, is the thick
 // floating material; embedded pickers default to ghost: no surface), shadow = the material elevation (glass-shadow;
@@ -8,7 +15,7 @@ import type { ClassProp } from '../../lib/cva-types.ts';
 // width stays size-color-picker-w); radius is applied by ColorPicker with radiusClass after these classes.
 // The motion is the popover's (ColorPickerPopover is a Radix content that passes its state and origin to this root); a
 // picker that is not a Radix content has no data-state and does not animate.
-export const colorPickerVariants: (props?: ({ embedded?: boolean | null | undefined; variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva('relative grid max-w-full text-body text-text outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side', {
+export const colorPickerVariants: VariantFn<ColorPickerVariantAxes> = cva('relative grid max-w-full text-body text-text outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side', {
   variants: {
     embedded: {
       false: 'z-40 w-color-picker-w overflow-hidden rounded-md',
@@ -43,7 +50,9 @@ export const colorPickerTypeVariants: (props?: ClassProp | undefined) => string 
   '[&_svg]:size-icon-sm',
 ]);
 
-export const colorPickerGlyphVariants: (props?: ({ kind?: "angular" | "linear" | "solid" | "radial" | "diamond" | null | undefined } & ClassProp) | undefined) => string = cva('block size-icon-sm rounded-xs inset-ring-[1.5px] inset-ring-current', {
+type ColorPickerGlyphVariantAxes = { kind?: 'solid' | 'linear' | 'radial' | 'angular' | 'diamond' };
+
+export const colorPickerGlyphVariants: VariantFn<ColorPickerGlyphVariantAxes> = cva('block size-icon-sm rounded-xs inset-ring-[1.5px] inset-ring-current', {
   variants: {
     kind: {
       solid: 'bg-current',
@@ -56,7 +65,9 @@ export const colorPickerGlyphVariants: (props?: ({ kind?: "angular" | "linear" |
   defaultVariants: { kind: 'solid' },
 });
 
-export const colorPickerBodyVariants: (props?: ({ embedded?: boolean | null | undefined; bodySize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(['grid', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]'], {
+type ColorPickerBodyVariantAxes = { embedded?: boolean; bodySize?: 'xs' | 'sm' | 'md' | 'lg' };
+
+export const colorPickerBodyVariants: VariantFn<ColorPickerBodyVariantAxes> = cva(['grid', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]'], {
   variants: {
     embedded: { false: '', true: '' },
     bodySize: { xs: 'gap-6', sm: 'gap-8', md: 'gap-10', lg: 'gap-12' },
@@ -71,7 +82,9 @@ export const colorPickerBodyVariants: (props?: ({ embedded?: boolean | null | un
   defaultVariants: { embedded: false, bodySize: 'md' },
 });
 
-export const colorPickerSlidersVariants: (props?: ({ picker?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('grid items-center gap-8', {
+type ColorPickerSlidersVariantAxes = { picker?: boolean };
+
+export const colorPickerSlidersVariants: VariantFn<ColorPickerSlidersVariantAxes> = cva('grid items-center gap-8', {
   variants: { picker: { true: 'grid-cols-[auto_1fr_auto]', false: 'grid-cols-[1fr_auto]' } },
   defaultVariants: { picker: true },
 });
@@ -97,8 +110,10 @@ export const colorPickerFormatVariants: (props?: ClassProp | undefined) => strin
 
 export const colorPickerFootVariants: (props?: ClassProp | undefined) => string = cva(['grid gap-6 border-t border-border-subtle px-10 py-8', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]']);
 
+type ColorPickerPreviewFillVariantAxes = { mixed?: boolean };
+
 /** The painted layer of the preview: the picked color, or the hatch of a mixed selection. */
-export const colorPickerPreviewFillVariants: (props?: ({ mixed?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('absolute inset-0', {
+export const colorPickerPreviewFillVariants: VariantFn<ColorPickerPreviewFillVariantAxes> = cva('absolute inset-0', {
   variants: {
     mixed: {
       true: 'bg-[repeating-linear-gradient(135deg,var(--cs-color-fill-selected)_0_calc(var(--spacing)*3),transparent_calc(var(--spacing)*3)_calc(var(--spacing)*6))]',

@@ -1,9 +1,11 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+
+type ColorWellVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; interactive?: boolean };
 
 // Common props this swatch supports (lib/common-props.ts): size sets the box, variant draws the edge on the paint layer
 // (colorWellPaintVariants), and radius is applied by ColorWell with radiusClass after these classes.
-export const colorWellVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; interactive?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const colorWellVariants: VariantFn<ColorWellVariantAxes> = cva(
   [
     'relative inline-block shrink-0 overflow-hidden align-middle transition-[box-shadow,scale,outline-color] duration-quick ease-standard',
     'inset-ring inset-ring-swatch-edge',
@@ -24,11 +26,13 @@ export const colorWellVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | n
   },
 );
 
+type ColorWellPaintVariantAxes = { mixed?: boolean; edge?: 'solid' | 'soft' | 'outline' | 'ghost' };
+
 /**
  * The paint layer carries the visible edge: outline (default) = 1px in the swatch edge, solid = 2px in the tertiary text
  * (graphic step), soft = a 3px mat in fill.pressed, ghost = none. Disabled always draws the 1px subtle border hairline.
  */
-export const colorWellPaintVariants: (props?: ({ mixed?: boolean | null | undefined; edge?: "outline" | "soft" | "solid" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const colorWellPaintVariants: VariantFn<ColorWellPaintVariantAxes> = cva(
   'absolute inset-0 rounded-[inherit] transition-colors duration-quick ease-standard in-aria-disabled:inset-ring in-aria-disabled:inset-ring-border-subtle',
   {
     variants: {

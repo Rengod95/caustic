@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
-import { gapClass, radiusClass, type Size } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { gapClass, radiusClass, type Size, type Gap, type Radius } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // Axes (FOUNDATION D8). Tabs are not floating, so they take no elevation.
 // variant underline is component-specific: text tabs on a hairline, one 2px bar under the selected tab. subtle, soft and ghost are
@@ -16,8 +16,10 @@ export type TabsSize = Extract<Size, 'sm' | 'md' | 'lg'>;
 // the edge border. Tabs carry no status colour.
 export const tabsRootClass = 'flex flex-col [--tab-bar:var(--cs-color-surface-inverse)] [--tab-soft:var(--cs-color-surface-muted)] [--tab-text:var(--cs-color-text)] [--tab-edge:var(--cs-color-border)]';
 
+type TabsListVariantAxes = { variant?: 'underline' | 'subtle' | 'soft' | 'ghost'; gap?: Gap };
+
 // relative: the sliding thumb is drawn in the list, under the triggers. group/tabs-list: the moving state (data-moving).
-export const tabsListVariants: (props?: ({ variant?: "soft" | "underline" | "subtle" | "ghost" | null | undefined; gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva('relative group/tabs-list flex', {
+export const tabsListVariants: VariantFn<TabsListVariantAxes> = cva('relative group/tabs-list flex', {
   variants: {
     variant: {
       // The track line is a half-pixel hairline: one device pixel on a 2x screen, so it reads thinner than the 2px bar.
@@ -36,7 +38,13 @@ export const tabsListVariants: (props?: ({ variant?: "soft" | "underline" | "sub
   defaultVariants: { variant: 'underline', gap: 'auto' },
 });
 
-export const tabsTriggerVariants: (props?: ({ variant?: "soft" | "underline" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva(
+type TabsTriggerVariantAxes = {
+  variant?: 'underline' | 'subtle' | 'soft' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  radius?: Radius;
+};
+
+export const tabsTriggerVariants: VariantFn<TabsTriggerVariantAxes> = cva(
   [
     'group relative inline-flex items-center gap-4 whitespace-nowrap font-ui text-text-tertiary',
     'transition-control outline-none hover:text-text focus-visible:shadow-focus',
@@ -70,10 +78,12 @@ export const tabsTriggerVariants: (props?: ({ variant?: "soft" | "underline" | "
  *  part of the name. Tertiary numerals; text.disabled when the tab is disabled. */
 export const tabsCountVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center rounded-full bg-fill-pressed px-6 text-caption tabular-nums text-text-secondary group-disabled:text-text-disabled');
 
+type TabsIndicatorVariantAxes = { variant?: 'underline' | 'subtle' | 'soft' | 'ghost' };
+
 /** The 2px bar under each underline tab, on the list hairline. The selected tab shows it; hovering an unselected tab shows
  *  it in border.strong as a hint that it is clickable. While the list slides its thumb, no bar of its own is shown, so the
  *  thumb is the only bar. */
-export const tabsIndicatorVariants: (props?: ({ variant?: "soft" | "underline" | "subtle" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const tabsIndicatorVariants: VariantFn<TabsIndicatorVariantAxes> = cva(
   'absolute inset-x-0 -bottom-[0.5px] h-2 rounded-xs bg-(--tab-bar) opacity-0 transition-[opacity,background-color] duration-base ease-out group-data-[state=active]:opacity-100 group-data-[state=inactive]:group-hover:bg-border-strong group-data-[state=inactive]:group-hover:opacity-100 group-disabled:bg-text-disabled group-data-[moving]/tabs-list:transition-none group-data-[moving]/tabs-list:group-data-[state=active]:opacity-0',
   {
     variants: { variant: { underline: '', subtle: 'hidden', soft: 'hidden', ghost: 'hidden' } },
@@ -81,13 +91,15 @@ export const tabsIndicatorVariants: (props?: ({ variant?: "soft" | "underline" |
   },
 );
 
+type TabsThumbVariantAxes = { look?: 'underline' | 'subtle' | 'soft' };
+
 /**
  * The sliding thumb of the list: the bar of an underline list, or the fill of a selected pill, drawn once under the
  * triggers at the selected tab's box (--thumb-* from useIndicator). Invisible at rest, where the tab draws its own look.
  * While the list has data-moving it is opaque and slides; after the move it stays opaque until the tab's own look is back
  * (the opacity delay), so nothing flickers. A disabled selected tab takes the disabled look.
  */
-export const tabsThumbVariants: (props?: ({ look?: "soft" | "underline" | "subtle" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const tabsThumbVariants: VariantFn<TabsThumbVariantAxes> = cva(
   [
     'pointer-events-none absolute opacity-0',
     '[transition-property:translate,width,height,opacity] ease-snappy',

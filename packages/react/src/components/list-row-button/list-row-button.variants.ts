@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass, type Radius } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
 
 // ListRowButton: one list line that is a whole button. It takes the option-row scale (optionRowSize: xs 32, sm 36,
 // md 40, lg 44) and stays one line: the title truncates and the row never wraps. Emphasis is the face, the Button values
@@ -23,8 +23,15 @@ const HOVER_IMAGE = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),
 const SELECTED = 'data-[selected]:bg-fill-selected data-[selected]:hover:bg-fill-selected data-[selected]:active:bg-fill-selected';
 const SELECTED_IMAGE = 'data-[selected]:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))] data-[selected]:hover:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))] data-[selected]:active:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))]';
 
+type ListRowButtonVariantAxes = {
+  danger?: boolean;
+  variant?: 'subtle' | 'soft' | 'outline' | 'ghost';
+  size?: 'md' | 'sm' | 'lg' | 'xs';
+  radius?: Radius;
+};
+
 /** The row: one line, the option-row height and padding by size, the face and edge by variant and danger, and the state layers. */
-export const listRowButtonVariants: (props?: ({ danger?: boolean | null | undefined; variant?: "outline" | "soft" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const listRowButtonVariants: VariantFn<ListRowButtonVariantAxes> = cva(
   [
     'group flex w-full min-w-0 cursor-pointer items-center text-start text-body outline-none transition-control',
     'focus-visible:shadow-focus',
@@ -53,8 +60,10 @@ export const listRowButtonVariants: (props?: ({ danger?: boolean | null | undefi
   },
 );
 
+type ListRowIconVariantAxes = { danger?: boolean };
+
 /** Leading icon box: 16px and centred. Tertiary; a danger row takes danger-text. Disabled drops to text-disabled. */
-export const listRowIconVariants: (props?: ({ danger?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const listRowIconVariants: VariantFn<ListRowIconVariantAxes> = cva(
   'inline-flex size-icon-md shrink-0 items-center justify-center group-data-[disabled]:text-text-disabled [&_svg]:size-icon-md',
   {
     variants: {

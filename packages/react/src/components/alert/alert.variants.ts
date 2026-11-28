@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { subtleEdgeClass, type Tone } from '../../lib/common-props.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
 
 // Foundation 2.0 (D6): Alert is the only inline notice. Axes: tone (status), variant, size. One layout: the card / form notice
 // (rounded box, grid of icon, body, action and dismiss columns). The page strip (Banner) and the box-less line were removed:
@@ -36,7 +36,15 @@ const GHOST = {
   info: 'text-info-text',
 } as const;
 
-export const alertVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" | "ghost" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; trailing?: boolean | null | undefined; both?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+type AlertVariantAxes = {
+  variant?: 'outline' | 'subtle' | 'soft' | 'ghost';
+  tone?: Tone;
+  trailing?: boolean;
+  both?: boolean;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
+
+export const alertVariants: VariantFn<AlertVariantAxes> = cva(
   // Icon, message and actions align on the first text baseline (D8 §6): a wrapped message keeps the icon on its first
   // line. content-center centres that first line in the min-height, so a one-line alert stays centred.
   'animate-enter grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline content-center rounded-md font-ui',
@@ -66,10 +74,16 @@ export const alertVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" 
   },
 );
 
+type AlertIconVariantAxes = {
+  variant?: 'outline' | 'subtle' | 'soft' | 'ghost';
+  tone?: Tone;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
+
 /** The status icon: the status mark colour on outline and ghost; on soft it takes the -text ink with the message. */
 // The icon box carries a zero-width space (alert.tsx) so it has a text baseline: it joins the row's baseline alignment and
 // sits centred on the first line of the message.
-export const alertIcon: (props?: ({ variant?: "outline" | "soft" | "subtle" | "ghost" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex flex-none items-center justify-center', {
+export const alertIcon: VariantFn<AlertIconVariantAxes> = cva('inline-flex flex-none items-center justify-center', {
   variants: {
     variant: { outline: '', subtle: 'text-current', soft: 'text-current', ghost: '' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },

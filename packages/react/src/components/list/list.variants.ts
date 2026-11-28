@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, subtleEdgeClass, type Radius } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 /** Outer wrapper: stacks an outside heading, lists and a footer note. */
 export const listGroupVariants: (props?: ClassProp | undefined) => string = cva('grid w-full gap-6');
@@ -11,6 +11,11 @@ export const listGroupHeadingVariants: (props?: ClassProp | undefined) => string
 /** Note below a list, outside the surface. */
 export const listGroupFooterVariants: (props?: ClassProp | undefined) => string = cva('px-14 pb-2 font-ui text-small text-text-tertiary');
 
+type ListVariantAxes = {
+  variant?: 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  radius?: Radius;
+};
+
 /**
  * The inline surface: one depth cue, the 1px inner line (shadow-edge, no elevation). Opaque pixels, never glass.
  * variant: grouped (default) is the inset-grouped surface (surface fill, hairline edge); opaque is the inspector collection
@@ -20,7 +25,7 @@ export const listGroupFooterVariants: (props?: ClassProp | undefined) => string 
  * Where the surface has no fill of its own (outline, subtle, soft, ghost) the heading does not redraw the edge (--list-edge
  * transparent), so the edge and the heading never stack into a double line.
  */
-export const listVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" | "ghost" | "grouped" | "opaque" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const listVariants: VariantFn<ListVariantAxes> = cva(
   [
     // overflow clip (not hidden) clips the corners without making the list a scroll container, so the heading can stick
     // inside a scrolling parent. --list-edge is the hairline colour, redrawn by the heading band over its own fill.
@@ -49,24 +54,34 @@ export const listVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" |
   },
 );
 
+type ListDividersVariantAxes = { dividers?: boolean };
+
 /** dividers={false}: no separator between rows (the top-edge pseudo-element, or the opaque border-top) and each row takes lg corners so its hover fill reads as a pill. */
-export const listDividersVariants: (props?: ({ dividers?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const listDividersVariants: VariantFn<ListDividersVariantAxes> = cva('', {
   variants: { dividers: { true: '', false: '[&_[data-slot=list-row]]:rounded-md [&_[data-slot=list-row]]:border-t-0 [&_[data-slot=list-row]]:before:hidden' } },
   defaultVariants: { dividers: true },
 });
 
+type ListOpaqueVariantAxes = { rowSize?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** The opaque surface steps its type with the list size (md = ui-dense, the former AppendList). */
-export const listOpaqueVariants: (props?: ({ rowSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const listOpaqueVariants: VariantFn<ListOpaqueVariantAxes> = cva('', {
   variants: { rowSize: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body', lg: 'text-body' } },
   defaultVariants: { rowSize: 'md' },
 });
+
+type ListHeadingVariantAxes = {
+  surface?: 'grouped' | 'opaque';
+  rowSize?: 'xs' | 'sm' | 'md' | 'lg';
+  band?: boolean;
+};
 
 /** Caption inside the surface. grouped: a sticky band that keeps the list's own fill, a hairline below,
  *  and sticks to the top of a scrolling parent so long lists keep their context; it redraws the list edge on its top and
  *  sides (its fill would cover the inset hairline) and inherits the top corners. opaque: the collection title row (the
  *  former AppendList heading), semibold primary, no hairline (the first row draws its own top edge). band (headingBand,
  *  default off): the heading sits on a bg.inset strip so it reads apart from the first row. */
-export const listHeadingVariants: (props?: ({ surface?: "grouped" | "opaque" | null | undefined; rowSize?: "md" | "sm" | "lg" | "xs" | null | undefined; band?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('flex items-center justify-between font-ui', {
+export const listHeadingVariants: VariantFn<ListHeadingVariantAxes> = cva('flex items-center justify-between font-ui', {
   variants: {
     surface: {
       grouped: [
@@ -92,16 +107,20 @@ export const listHeadingVariants: (props?: ({ surface?: "grouped" | "opaque" | n
 /** The heading text; truncates so a long title never pushes the end content out. */
 export const listHeadingTitleVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate');
 
-export const listHeadingEndVariants: (props?: ({ surface?: "grouped" | "opaque" | null | undefined } & ClassProp) | undefined) => string = cva('', {
+type ListHeadingEndVariantAxes = { surface?: 'grouped' | 'opaque' };
+
+export const listHeadingEndVariants: VariantFn<ListHeadingEndVariantAxes> = cva('', {
   variants: { surface: { grouped: '', opaque: 'flex flex-none items-center' } },
   defaultVariants: { surface: 'grouped' },
 });
+
+type ListItemsVariantAxes = { dividers?: boolean; rowSize?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /**
  * The ul: list style removed, explicit role on the element. With dividers the rows touch and hairlines separate them; without
  * dividers the rows are pills and the gap between them steps with the row size (xs 2, sm 4, md 4, lg 8), like the row height.
  */
-export const listItemsVariants: (props?: ({ dividers?: boolean | null | undefined; rowSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('m-0 list-none p-0', {
+export const listItemsVariants: VariantFn<ListItemsVariantAxes> = cva('m-0 list-none p-0', {
   variants: {
     dividers: { true: '', false: 'grid' },
     rowSize: { xs: '', sm: '', md: '', lg: '' },
@@ -114,6 +133,13 @@ export const listItemsVariants: (props?: ({ dividers?: boolean | null | undefine
   ],
   defaultVariants: { dividers: true, rowSize: 'md' },
 });
+
+type ListRowVariantAxes = {
+  rowSize?: 'xs' | 'sm' | 'md' | 'lg';
+  enter?: boolean;
+  reorder?: boolean;
+  actions?: 'none' | 'hover' | 'swipe';
+};
 
 /**
  * One row (the li). The separator is the top edge pseudo-element. Every separator of a list starts at the same inset: 14 +
@@ -129,7 +155,7 @@ export const listItemsVariants: (props?: ({ dividers?: boolean | null | undefine
  * - actions hover: the row fills on hover (its tools fade in); swipe: the li clips the sliding body and the tray, and the
  *   separator paints above the opaque body.
  */
-export const listRowVariants: (props?: ({ rowSize?: "md" | "sm" | "lg" | "xs" | null | undefined; enter?: boolean | null | undefined; reorder?: boolean | null | undefined; actions?: "none" | "hover" | "swipe" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const listRowVariants: VariantFn<ListRowVariantAxes> = cva(
   [
     'group/row relative text-body text-text',
     'before:absolute before:end-0 before:top-0 before:h-px before:bg-border-subtle',
@@ -158,8 +184,10 @@ export const listRowVariants: (props?: ({ rowSize?: "md" | "sm" | "lg" | "xs" | 
   },
 );
 
+type ListRowBoxVariantAxes = { rowSize?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /** The row box: flex, 12 gap, 14 / 8 padding, minimum height by size. On the li, or on the sliding body of a swipe row. */
-export const listRowBoxVariants: (props?: ({ rowSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('flex items-center gap-12 px-14 py-8', {
+export const listRowBoxVariants: VariantFn<ListRowBoxVariantAxes> = cva('flex items-center gap-12 px-14 py-8', {
   variants: { rowSize: { xs: 'min-h-row-xl', sm: 'min-h-control-2xl', md: 'min-h-list-row', lg: 'min-h-64' } },
   defaultVariants: { rowSize: 'md' },
 });
@@ -172,9 +200,11 @@ export const listBodyVariants: (props?: ClassProp | undefined) => string = cva(
   'relative z-10 translate-x-[var(--row-x,0px)] cursor-grab touch-pan-y rounded-[inherit] bg-surface font-ui text-body text-text outline-none transition-[translate] ease-spring duration-spring data-[dragging]:cursor-grabbing data-[dragging]:transition-none',
 );
 
+type ListOpaqueRowVariantAxes = { rowSize?: 'xs' | 'sm' | 'md' | 'lg'; enter?: boolean };
+
 /** The opaque row (variant opaque, the former AppendList row): auto / 1fr / auto with a full-width 1px subtle top edge.
  *  Hover fills it with neutral.hover: rows are usually summaries the consumer opens, so they answer the pointer. */
-export const listOpaqueRowVariants: (props?: ({ rowSize?: "md" | "sm" | "lg" | "xs" | null | undefined; enter?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const listOpaqueRowVariants: VariantFn<ListOpaqueRowVariantAxes> = cva(
   'relative grid grid-cols-[auto_1fr_auto] items-center gap-8 border-t border-border-subtle px-12 text-text transition-[background-color] duration-quick ease-standard hover:bg-fill-hover data-[state=closed]:pointer-events-none',
   {
     variants: {
@@ -193,8 +223,10 @@ export const listInlineTextVariants: (props?: ClassProp | undefined) => string =
 export const listInlineDescriptionVariants: (props?: ClassProp | undefined) => string = cva('text-text-tertiary');
 export const listInlineEndVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center');
 
+type ListLeadVariantAxes = { lead?: 'none' | 'tile' | 'avatar' | 'thumb' | 'check' | 'grip' | 'grip-index' };
+
 /** Leading width per kind, for a row outside a List (inside one, the list's widest leading wins). */
-export const listLeadVariants: (props?: ({ lead?: "check" | "none" | "avatar" | "tile" | "thumb" | "grip" | "grip-index" | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const listLeadVariants: VariantFn<ListLeadVariantAxes> = cva('', {
   variants: {
     lead: {
       none: '',
@@ -216,8 +248,10 @@ export const listTriggerVariants: (props?: ClassProp | undefined) => string = cv
 
 export const listLeadWrapVariants: (props?: ClassProp | undefined) => string = cva('flex flex-none items-center');
 
+type ListTileVariantAxes = { tint?: 'coral' | 'iris' | 'mint' | 'amber' | 'slate' };
+
 /** Icon tile: an identity colour (solid 9 per mode) with its own on colour for the glyph. */
-export const listTileVariants: (props?: ({ tint?: "amber" | "slate" | "coral" | "iris" | "mint" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const listTileVariants: VariantFn<ListTileVariantAxes> = cva(
   'grid size-list-tile flex-none place-items-center rounded-sm [&_svg]:size-icon-md',
   {
     variants: {
@@ -240,14 +274,18 @@ export const listDurationVariants: (props?: ClassProp | undefined) => string = c
 
 export const listTextVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 flex-1 gap-2');
 
+type ListTitleVariantAxes = { off?: boolean };
+
 /** Title > value > meta: the title is ui-md medium, the value and the end cluster drop to ui-sm. A disabled
  *  choice drops to disabled.text. */
-export const listTitleVariants: (props?: ({ off?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('truncate text-body font-medium', {
+export const listTitleVariants: VariantFn<ListTitleVariantAxes> = cva('truncate text-body font-medium', {
   variants: { off: { true: 'text-text-disabled', false: 'text-text' } },
   defaultVariants: { off: false },
 });
 
-export const listDescriptionVariants: (props?: ({ off?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('truncate text-small font-normal', {
+type ListDescriptionVariantAxes = { off?: boolean };
+
+export const listDescriptionVariants: VariantFn<ListDescriptionVariantAxes> = cva('truncate text-small font-normal', {
   variants: { off: { true: 'text-text-disabled', false: 'text-text-tertiary' } },
   defaultVariants: { off: false },
 });
@@ -259,13 +297,15 @@ export const listEndVariants: (props?: ClassProp | undefined) => string = cva('r
 
 export const listChevronVariants: (props?: ClassProp | undefined) => string = cva('size-icon-md flex-none text-text-tertiary');
 
+type ListIndicatorVariantAxes = { shape?: 'box' | 'radio' };
+
 /**
  * Selection mark at the start of a row (ListRowIndicator; decorative, the trigger carries aria-checked): 18px. box
  * (multiple) is the Checkbox box; radio (single, indicator radio) is the RadioGroup circle with a 7px dot.
  * Checked: surface-inverse with a text-inverse glyph or dot (ink).
  * Disabled: surface-muted fill and subtle border.
  */
-export const listIndicatorVariants: (props?: ({ shape?: "box" | "radio" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const listIndicatorVariants: VariantFn<ListIndicatorVariantAxes> = cva(
   [
     'relative grid size-check flex-none place-items-center bg-surface text-text-inverse shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] transition-[background-color] duration-quick ease-standard',
     'data-[state=checked]:bg-surface-inverse data-[state=checked]:shadow-none',
@@ -324,11 +364,13 @@ export const listToolsVariants: (props?: ClassProp | undefined) => string = cva(
   'relative flex flex-none items-center gap-2 opacity-0 transition-control group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:opacity-100',
 );
 
+type ListAddVariantAxes = { surface?: 'grouped' | 'opaque'; rowSize?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /**
  * The add row (ListAddRow, from the former AppendList): full width, dashed strong top edge, plus glyph and label in
  * text (the list's one action). opaque steps padding and type with the list size; grouped uses the row inset.
  */
-export const listAddVariants: (props?: ({ surface?: "grouped" | "opaque" | null | undefined; rowSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const listAddVariants: VariantFn<ListAddVariantAxes> = cva(
   [
     'flex w-full cursor-pointer items-center gap-6 border-0 border-t border-dashed border-border-strong bg-transparent text-start font-ui text-text outline-none',
     'transition-control hover:bg-fill-hover focus-visible:shadow-focus',

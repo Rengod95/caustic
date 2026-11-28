@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, shadowClass, subtleEdgeClass, type Size } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, shadowClass, subtleEdgeClass, type Size, type Variant, type Radius, type Shadow } from '../../lib/common-props.ts';
+import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 
 // The toolbar is one opaque capsule (FOUNDATION elevation: no glass, no translucent fill). Each variant value is one class set,
 // so no two classes set the same property. The capsule has no status colour.
@@ -18,8 +18,16 @@ export type FloatingBarSize = Exclude<Size, 'xl'>;
 const raised = 'bg-surface-raised [--cs-color-surface:var(--color-surface-raised)]';
 const face = 'bg-surface-muted [--cs-color-surface:var(--color-surface-muted)]';
 
+type FloatingBarVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  orientation?: 'horizontal' | 'vertical';
+  variant?: Variant;
+  radius?: Radius;
+  shadow?: Shadow;
+};
+
 // Common props: size, variant, radius, shadow, orientation. The elevation is one class from the shadow axis.
-export const floatingBarVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; orientation?: "horizontal" | "vertical" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const floatingBarVariants: VariantFn<FloatingBarVariantAxes> = cva(
   'animate-enter enter-scale inline-flex items-center gap-2',
   {
     variants: {
@@ -43,21 +51,27 @@ export const floatingBarVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" |
   },
 );
 
-export const floatingBarGroupVariants: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex items-center gap-2', {
+type FloatingBarGroupVariantAxes = { orientation?: 'horizontal' | 'vertical' };
+
+export const floatingBarGroupVariants: VariantFn<FloatingBarGroupVariantAxes> = cva('inline-flex items-center gap-2', {
   variants: { orientation: { horizontal: '', vertical: 'flex-col' } },
   defaultVariants: { orientation: 'horizontal' },
 });
 
+type FloatingBarSeparatorVariantAxes = { orientation?: 'horizontal' | 'vertical' };
+
 // The divider role (PROPOSAL E15): the border token, short (16px across the bar) with 8px either side along the bar, so it
 // groups the tools without cutting the capsule.
-export const floatingBarSeparatorVariants: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined } & ClassProp) | undefined) => string = cva('shrink-0 bg-border', {
+export const floatingBarSeparatorVariants: VariantFn<FloatingBarSeparatorVariantAxes> = cva('shrink-0 bg-border', {
   variants: { orientation: { horizontal: 'mx-8 h-16 w-px', vertical: 'my-8 h-px w-16' } },
   defaultVariants: { orientation: 'horizontal' },
 });
 
+type FloatingBarItemVariantAxes = { size?: 'lg' | 'md' | 'sm' | 'xs' };
+
 // Hover and press are overlays (a background image over the item, as on Button), so an item keeps its own fill. A toggled-on
 // or current item keeps its own fill and takes no overlay. Disabled is a colour, not opacity.
-export const floatingBarItemVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const floatingBarItemVariants: VariantFn<FloatingBarItemVariantAxes> = cva(
   [
     'group/item relative inline-flex shrink-0 select-none items-center justify-center rounded-toolbar-item font-ui',
     'bg-transparent text-text-secondary transition-control outline-none focus-visible:shadow-focus',
@@ -84,13 +98,17 @@ export const floatingBarItemVariants: (props?: ({ size?: "md" | "sm" | "lg" | "x
   },
 );
 
-export const floatingBarIconVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex items-center justify-center [&_svg]:size-full', {
+type FloatingBarIconVariantAxes = { size?: 'lg' | 'md' | 'sm' | 'xs' };
+
+export const floatingBarIconVariants: VariantFn<FloatingBarIconVariantAxes> = cva('inline-flex items-center justify-center [&_svg]:size-full', {
   variants: { size: { lg: 'size-icon-md', md: 'size-icon-sm', sm: 'size-icon-sm', xs: 'size-icon-xs' } },
   defaultVariants: { size: 'lg' },
 });
 
+type FloatingBarShortcutVariantAxes = { disabled?: boolean };
+
 // The shortcut hint shows only on demand (owner 2026-10-27, A): hover or keyboard focus on its item. It stays in the aria-label.
-export const floatingBarShortcutVariants: (props?: ({ disabled?: boolean | null | undefined } & ClassProp) | undefined) => string = cva(
+export const floatingBarShortcutVariants: VariantFn<FloatingBarShortcutVariantAxes> = cva(
   'pointer-events-none absolute right-4 bottom-2 text-code-sm transition-control opacity-0 group-hover/item:opacity-100 group-focus-visible/item:opacity-100',
   {
     variants: { disabled: { true: 'text-text-disabled', false: 'text-text-tertiary' } },

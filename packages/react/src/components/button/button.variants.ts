@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import { radiusClass, subtleEdgeClass, type Tone, type Variant, type Radius } from '../../lib/common-props.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
 
 // Emphasis is ink, so neutral solid (surface-inverse, text-inverse) is the primary
 // button. Hover and pressed are a translucent overlay (fill-hover, fill-pressed) over the face, never a separate colour:
@@ -11,7 +11,14 @@ const OVERLAY_PRESSED = 'active:bg-[image:linear-gradient(var(--cs-color-fill-pr
 const OVERLAY = `${OVERLAY_HOVER} ${OVERLAY_PRESSED}`;
 const CLEAR = 'disabled:bg-transparent aria-disabled:bg-transparent';
 
-export const buttonVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; fieldHeight?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+type ButtonVariantAxes = {
+  tone?: Tone;
+  variant?: Variant;
+  fieldHeight?: boolean;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
+
+export const buttonVariants: VariantFn<ButtonVariantAxes> = cva(
   [
     'relative inline-flex items-center justify-center whitespace-nowrap select-none',
     'font-ui transition-control press',
@@ -75,8 +82,10 @@ export const buttonVariants: (props?: ({ tone?: "success" | "warning" | "info" |
   },
 );
 
+type ButtonFrameVariantAxes = { radius?: Radius };
+
 /** Radius token, applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
-export const buttonFrameVariants: (props?: ({ radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const buttonFrameVariants: VariantFn<ButtonFrameVariantAxes> = cva('', {
   variants: {
     radius: radiusClass,
   },

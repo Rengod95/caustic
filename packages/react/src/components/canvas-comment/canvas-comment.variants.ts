@@ -1,11 +1,21 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp } from '../../lib/cva-types.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+import type { Shadow } from '../../lib/common-props.ts';
+
+type CanvasCommentVariantAxes = { placed?: boolean };
 
 /** The comment on the canvas: the pin with, when open, the bubble 6px to its right. The root carries the position. */
-export const canvasCommentVariants: (props?: ({ placed?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('relative inline-flex items-start gap-6', {
+export const canvasCommentVariants: VariantFn<CanvasCommentVariantAxes> = cva('relative inline-flex items-start gap-6', {
   variants: { placed: { true: 'absolute top-(--rect-t) left-(--rect-l)', false: '' } },
   defaultVariants: { placed: false },
 });
+
+type CanvasCommentPinVariantAxes = {
+  author?: 'human' | 'agent';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  shadow?: Shadow;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+};
 
 /**
  * Speech-bubble pin: 14 radius on three corners, 4 at the bottom-left (the tail); a 2px ring under the elevation, both
@@ -13,7 +23,7 @@ export const canvasCommentVariants: (props?: ({ placed?: boolean | null | undefi
  * variant = the fill of a human pin (solid, the default, is the author's identity colour; the agent pin stays ink),
  * size = the pin size. radius is applied by CanvasComment with radiusClass (the tail corner stays xs).
  */
-export const canvasCommentPinVariants: (props?: ({ author?: "agent" | "human" | null | undefined; variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
+export const canvasCommentPinVariants: VariantFn<CanvasCommentPinVariantAxes> = cva(
   [
     'inline-grid shrink-0 cursor-pointer place-items-center rounded-toolbar rounded-bl-xs font-ui font-semibold select-none transition-[scale] duration-quick ease-out',
     'shadow-[0_0_0_2px_var(--pin-ring),var(--pin-elev)] [--pin-ring:var(--cs-color-canvas-handle)]',
@@ -50,11 +60,20 @@ export const canvasCommentPinVariants: (props?: ({ author?: "agent" | "human" | 
   },
 );
 
+type CanvasCommentOrbVariantAxes = { author?: 'human' | 'agent' };
+
 /** 10px spectrum orb of the agent pin. */
-export const canvasCommentOrbVariants: (props?: ({ author?: "agent" | "human" | null | undefined } & ClassProp) | undefined) => string = cva('', {
+export const canvasCommentOrbVariants: VariantFn<CanvasCommentOrbVariantAxes> = cva('', {
   variants: { author: { human: '', agent: 'orb [--orb:var(--cs-size-orb-xs)]' } },
   defaultVariants: { author: 'human' },
 });
+
+type CanvasCommentBubbleVariantAxes = {
+  placed?: boolean;
+  surface?: 'solid' | 'soft' | 'outline' | 'ghost';
+  elevation?: 'none' | 'sm' | 'md' | 'lg';
+  bubbleSize?: 'xs' | 'sm' | 'md' | 'lg';
+};
 
 /**
  * The bubble part: 14 radius (toolbar) on three corners, square (none) at the bottom-left where
@@ -64,7 +83,7 @@ export const canvasCommentOrbVariants: (props?: ({ author?: "agent" | "human" | 
  * part with radiusClass (the tail corner stays square).
  * placed = a rect relative to the comment root replaces the place beside the pin.
  */
-export const canvasCommentBubbleVariants: (props?: ({ placed?: boolean | null | undefined; surface?: "outline" | "soft" | "solid" | "ghost" | null | undefined; elevation?: "md" | "none" | "sm" | "lg" | null | undefined; bubbleSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('animate-enter data-[state=closed]:animate-exit enter-scale origin-bottom-left -mt-2 max-w-comment-max rounded-toolbar rounded-bl-none font-ui text-text', {
+export const canvasCommentBubbleVariants: VariantFn<CanvasCommentBubbleVariantAxes> = cva('animate-enter data-[state=closed]:animate-exit enter-scale origin-bottom-left -mt-2 max-w-comment-max rounded-toolbar rounded-bl-none font-ui text-text', {
   variants: {
     placed: { true: 'absolute top-(--rect-t) left-(--rect-l) mt-0', false: '' },
     surface: {
@@ -84,11 +103,13 @@ export const canvasCommentBubbleVariants: (props?: ({ placed?: boolean | null | 
   defaultVariants: { placed: false, surface: 'solid', elevation: 'md', bubbleSize: 'md' },
 });
 
+type CanvasCommentAuthorVariantAxes = { bubbleSize?: 'xs' | 'sm' | 'md' | 'lg' };
+
 /**
  * The author name on its own line above the message (owner 2026-10-27): a small 600 line in the bubble text colour
  * (text.primary), with a little more room before the message than the line gap.
  */
-export const canvasCommentAuthorVariants: (props?: ({ bubbleSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('block font-semibold', {
+export const canvasCommentAuthorVariants: VariantFn<CanvasCommentAuthorVariantAxes> = cva('block font-semibold', {
   variants: {
     bubbleSize: { xs: 'mb-2 text-caption font-semibold', sm: 'mb-2 text-caption font-semibold', md: 'mb-4 text-caption font-semibold', lg: 'mb-4 text-small font-medium' },
   },
