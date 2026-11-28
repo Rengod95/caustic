@@ -107,13 +107,15 @@
 ### 5단계: 패키징
 
 - `@caustic/react`, `@caustic/tokens`를 빌드해 `dist`(ESM과 `.d.ts`)로 내보낸다. `files`, `exports`, `sideEffects`를 정리하고 버전을 매긴다.
-- CSS 배포 방식을 정한다(아래 결정 1).
+- CSS는 쓰는 쪽이 Tailwind 4로 컴파일한다(결정 2). `@source`가 `dist`를 읽게 한다.
+- 레지스트리를 만든다(결정 6). 106개 컴포넌트와 lib, hooks, 토큰 CSS, recipes를 항목 JSON으로 빌드하고, 문서 사이트의 `/r/`에서 내보낸다. 빈 Next.js 앱과 빈 Vite 앱에 아무 컴포넌트나 골라 설치해 타입 검사와 렌더가 되는지 확인하는 시험을 CI에 넣는다.
+- `caustic diff <id>`를 CLI에 더하고, `caustic check`가 앱에 복사된 Caustic 파일도 검사하게 한다.
 - `lucide-react`를 devDependencies로 옮긴다. `react`, `react-dom`은 peer로 둔다.
 - Fresnel의 TS 7 설정(`exactOptionalPropertyTypes`, `isolatedDeclarations`)으로 Caustic을 검사해 통과시킨다. Caustic도 같은 설정으로 올린다.
 - LICENSE, 루트 README(설치, 쓰는 법, 패키지 구성), CHANGELOG를 쓰고 changesets를 들인다.
 - CI를 개인 도구 없이 돌게 바꾼다: PR마다 typecheck, lint, 개편한 검사(G0, G2, 단위 시험), catalog:check. 수동으로 남는 것은 릴리즈 직전 시각 보고서뿐이다.
 - 문서 사이트를 정적 배포한다.
-- 끝 상태: 빈 프로젝트에서 패키지를 설치해 README대로 컴포넌트 하나를 그릴 수 있다.
+- 끝 상태: 빈 프로젝트에서 npm 패키지로도, `npx shadcn add`로도 README대로 컴포넌트 하나를 그릴 수 있다.
 
 ### 6단계: 문서 정리
 
@@ -153,7 +155,7 @@
 
 ## 3. 오너가 정할 것
 
-1. **배포 방식.**
+1. **배포 방식.** 결정(11-28): npm으로 빌드 결과를 배포하고, Fresnel은 submodule 대신 버전으로 받는다. 레지스트리도 함께 낸다(결정 6).
    - 권장: npm(또는 GitHub Packages)으로 빌드 결과를 배포하고, Fresnel은 submodule 대신 버전으로 받는다.
    - 다른 길: 지금처럼 submodule로 소스를 받고, 태그만 매긴다.
 2. **CSS.** 결정(11-28): 쓰는 쪽이 Tailwind 4로 컴파일하고, `@source`가 `dist`를 읽게 한다.
@@ -162,11 +164,14 @@
 3. **tone 범위.** 결정(11-28): 상태 컴포넌트와 button, icon-button, chip, checkbox, switch, slider, radio-group은 tone을 남긴다. segmented-control, toggle-group을 포함한 나머지에서는 지운다.
 4. **탄성 모션.** 결정(11-28): 받아들인다. `ease-spring-soft` 같은 이징 토큰을 만들고, 직접 조작하는 입력(slider, switch 등)에만 쓴다.
 5. **이름.** 결정(11-28): screen-header는 지운다. list-navigation은 nav-list로 바꾼다. settings-list는 아직 정하지 않았다(지금 쓰는 곳이 없다).
-6. **배포 모델.**
-   - 권장: 완전한 라이브러리(npm 패키지)를 기본으로 하고, 화면 구성(recipes)과 바꿔 써야 하는 복합 컴포넌트만 shadcn 호환 레지스트리로 함께 낸다. 레지스트리 항목은 `@caustic/react`를 의존성으로 두고, 앱 쪽에 조립 코드만 복사한다.
-   - 근거: 컴포넌트 106개 가운데 54개가 다른 컴포넌트를 import한다(icon-button 38곳, button 32곳, field 19곳). 복사해 쓰면 의존 트리를 통째로 가져가고, 이후 고친 것이 앱에 흘러가지 않는다. Fresnel이 11-17 커밋에 고정돼 검토 8차까지의 수정을 받지 못한 것이 같은 문제다. 또 카탈로그, 정적 검사, `caustic check`가 정본 소스를 기준으로 하므로 복사본은 검사 밖으로 벗어난다.
-   - 다른 길 1: shadcn처럼 전부 복사해 쓰게 한다. 에이전트가 소스를 직접 고치기 쉽지만, 업데이트와 검사가 끊긴다.
-   - 다른 길 2: 라이브러리만 낸다. 가장 단순하지만, 화면 구성 예를 앱에 바로 넣는 경로가 없다.
+6. **배포 모델.** 결정(11-28): 106개 컴포넌트 전부를 npm 라이브러리와 shadcn 호환 레지스트리 두 길로 낸다. 쓰는 쪽이 컴포넌트마다 고른다.
+   - npm: `@caustic/react`를 버전으로 받아 import한다. Fresnel도 submodule 대신 이 길로 받는다.
+   - 레지스트리: `npx shadcn add <주소>/r/<id>.json`으로 소스를 앱에 복사한다. 항목 종류는 컴포넌트(`registry:ui`), 공용 `lib/`와 `hooks/`(`registry:lib`, `registry:hook`), 토큰 CSS(`registry:style`), 화면 구성(`registry:block`)이다.
+   - 레지스트리 항목이 다른 Caustic 컴포넌트를 쓰면 `registryDependencies`로 함께 복사한다(composer를 받으면 button, icon-button 등도 같이 온다). 외부 패키지(Radix, cva)는 `dependencies`에 적는다.
+   - 두 길의 소스는 하나다. 레지스트리 JSON은 `packages/react/src/components/`에서 빌드 때 만든다. 손으로 쓰는 레지스트리 소스는 없다.
+   - import 경로: 패키지 소스는 상대 경로와 `@caustic/react` 내부 경로를 쓰므로, 레지스트리 빌드가 이를 shadcn 별칭(`@/components/ui`, `@/lib`, `@/hooks`)으로 바꾼다. 바꾼 결과가 타입 검사를 통과하는지 빈 앱에 설치해 확인한다.
+   - 복사본이 검사에서 벗어나는 문제: `caustic check`는 복사된 파일도 G2 정적 규칙으로 검사하고, `caustic diff <id>`로 원본과 달라진 곳을 보여 준다. 원본을 고친 뒤에는 `npx shadcn add`를 다시 불러 덮어쓴다.
+   - 카탈로그와 llms.txt는 항목마다 두 설치 방법(npm import, 레지스트리 주소)을 함께 적는다.
 
 ## 4. 진행 방식
 
@@ -187,7 +192,7 @@
 | `@caustic/react` | 공개 | 앱 | `dist/index.js`와 `.d.ts`(ESM), `dist/icons`, `styles.css`(`@source`가 `dist`를 읽음), `ICONS-NOTICE.md`. 픽스처는 싣지 않는다. |
 | `@caustic/catalog` | 공개 | 에이전트, CLI | `dist/catalog.json`, `dist/llms.txt`, `dist/llms-full.txt`, `dist/components/<id>.md`, `dist/roles/<role>.md`, `dist/recipes/<id>.md`, `dist/DESIGN.md`, `dist/tokens.md`, 타입이 있는 조회 API |
 | `@caustic/cli` | 공개 | 에이전트, 개발자 | `caustic` 명령: `find`, `show`, `roles`, `recipes`, `tokens --values`, `check`, `prompt`, `plan`, `info`, `init --client`, `mcp`(로컬 MCP 서버). 에이전트 스킬 `skills/caustic`을 함께 싣는다. |
-| `@caustic/gateway` | 비공개 | 저장소 안 | 검사 도구(G0 기반, G2 정적 소스, 릴리즈 시각 보고서), 레지스트리 생성 |
+| `@caustic/gateway` | 비공개 | 저장소 안 | 검사 도구(G0 기반, G2 정적 소스, 릴리즈 시각 보고서), shadcn 레지스트리 JSON 생성 |
 
 - MCP 서버는 따로 패키지를 만들지 않고 `caustic mcp`로 띄운다. 설정은 `caustic init --client`가 써 준다.
 - 버전은 changesets로 관리하고, 패키지마다 `CHANGELOG.md`를 둔다. 네 공개 패키지는 같은 버전으로 함께 올린다.
