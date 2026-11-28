@@ -3,7 +3,7 @@
 // pure functions of (id, filename, text) and return hits; g2() reports them.
 import ts from 'typescript';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { Collector } from '../report.ts';
 import { componentsDir, root, tokensDist } from '../paths.ts';
 import { tokenIndex } from '../tokens.ts';
@@ -156,6 +156,92 @@ function emit(c: Collector, hits: Hit[]) {
   }
 }
 
+// ── Static string evaluation ─────────────────────────────────────────────────────────────────
+// A template literal is "dynamic" only when a part depends on runtime. Parts that are module-level `const` strings,
+// templates of such, or members of module-level const objects (also imported from a relative module) are static.
+
+interface Ctx { rel: string; sf: ts.SourceFile }
+const importedFiles = new Map<string, Ctx | null>();
+
+/** The source file a relative import points at, or null (not relative, not found). */
+function importedCtx(from: Ctx, spec: string): Ctx | null {
+  if (!spec.startsWith('.')) return null;
+  const base = join(dirname(join(root, from.rel)), spec);
+  for (const cand of [base, `${base}.ts`, `${base}.tsx`, join(base, 'index.ts')]) {
+    if (!existsSync(cand) || !statSync(cand).isFile()) continue;
+    const rel = relative(root, cand).replace(/\\/g, '/');
+    if (!importedFiles.has(rel)) importedFiles.set(rel, { rel, sf: sourceFile(rel, readFileSync(cand, 'utf8')) });
+    return importedFiles.get(rel) ?? null;
+  }
+  return null;
+}
+
+/** The initializer of a top-level `const name = …` in a file, with the file it lives in; follows named imports. */
+function topLevelConst(ctx: Ctx, name: string, seen: Set<string>): { init: ts.Expression; ctx: Ctx } | undefined {
+  const key = `${ctx.rel}#${name}`;
+  if (seen.has(key)) return undefined;
+  seen.add(key);
+  for (const st of ctx.sf.statements) {
+    if (ts.isVariableStatement(st) && st.declarationList.flags & ts.NodeFlags.Const) {
+      for (const d of st.declarationList.declarations) if (ts.isIdentifier(d.name) && d.name.text === name && d.initializer) return { init: d.initializer, ctx };
+    }
+    if (ts.isImportDeclaration(st) && st.importClause?.namedBindings && ts.isNamedImports(st.importClause.namedBindings) && ts.isStringLiteral(st.moduleSpecifier)) {
+      for (const el of st.importClause.namedBindings.elements) {
+        if (el.name.text !== name) continue;
+        const target = importedCtx(ctx, st.moduleSpecifier.text);
+        return target ? topLevelConst(target, (el.propertyName ?? el.name).text, seen) : undefined;
+      }
+    }
+  }
+  return undefined;
+}
+
+const unwrap = (e: ts.Expression): ts.Expression => ts.isParenthesizedExpression(e) || ts.isAsExpression(e) || ts.isSatisfiesExpression(e) ? unwrap(e.expression) : e;
+
+/** The constant string an expression evaluates to, or undefined when any part is not a constant. */
+function staticString(e0: ts.Expression, ctx: Ctx, seen: Set<string>): string | undefined {
+  const e = unwrap(e0);
+  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return e.text;
+  if (ts.isTemplateExpression(e)) {
+    let out = e.head.text;
+    for (const span of e.templateSpans) {
+      const part = staticString(span.expression, ctx, seen);
+      if (part === undefined) return undefined;
+      out += part + span.literal.text;
+    }
+    return out;
+  }
+  if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+    const a = staticString(e.left, ctx, seen), b = staticString(e.right, ctx, seen);
+    return a !== undefined && b !== undefined ? a + b : undefined;
+  }
+  if (ts.isIdentifier(e)) {
+    const found = topLevelConst(ctx, e.text, new Set(seen));
+    return found ? staticString(found.init, found.ctx, seen) : undefined;
+  }
+  if (ts.isPropertyAccessExpression(e) || ts.isElementAccessExpression(e)) {
+    const key = ts.isPropertyAccessExpression(e) ? e.name.text : ts.isStringLiteral(e.argumentExpression) ? e.argumentExpression.text : undefined;
+    if (key === undefined) return undefined;
+    const base = staticObject(e.expression, ctx, seen);
+    if (!base) return undefined;
+    for (const p of base.obj.properties) {
+      if (ts.isPropertyAssignment(p) && p.name.getText(base.ctx.sf).replace(/^['"]|['"]$/g, '') === key) return staticString(p.initializer, base.ctx, seen);
+    }
+  }
+  return undefined;
+}
+
+/** The object literal an expression names (a module-level const object, possibly imported), with its file. */
+function staticObject(e0: ts.Expression, ctx: Ctx, seen: Set<string>): { obj: ts.ObjectLiteralExpression; ctx: Ctx } | undefined {
+  const e = unwrap(e0);
+  if (ts.isObjectLiteralExpression(e)) return { obj: e, ctx };
+  if (ts.isIdentifier(e)) {
+    const found = topLevelConst(ctx, e.text, new Set(seen));
+    return found ? staticObject(found.init, found.ctx, seen) : undefined;
+  }
+  return undefined;
+}
+
 // ── Source scan (classes, literal colours, inline styles, imports, slots) ────────────────────
 
 const COMPARE = [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken];
@@ -178,7 +264,13 @@ export function scanSource(rel: string, text: string): Scan {
         if (ts.isCaseClause(m.parent)) return;
         for (const cls of m.text.split(/\s+/).filter(Boolean)) scan.uses.push({ cls, where: where(m) });
       } else if (ts.isTemplateExpression(m)) {
-        scan.hits.push({ check: 'dynamic-class', where: where(m), message: 'Template-literal class names cannot be verified.', fix: 'Use cva variants or cn() with static strings.' });
+        // A template whose parts are all constants (module-level consts, imported class maps) is a static string; check its classes.
+        const value = staticString(m, { rel, sf }, new Set());
+        if (value !== undefined) {
+          for (const cls of value.split(/\s+/).filter(Boolean)) scan.uses.push({ cls, where: where(m) });
+          return;
+        }
+        scan.hits.push({ check: 'dynamic-class', where: where(m), message: 'Template-literal class names cannot be verified: a part is not a constant string.', fix: 'Use cva variants or cn() with static strings; module-level constants and imported class maps are fine.' });
       }
       ts.forEachChild(m, visit);
     };
