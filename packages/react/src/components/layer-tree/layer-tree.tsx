@@ -7,7 +7,7 @@ import {
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import {
   layerTreeCaptionVariants, layerTreeChevronVariants, layerTreeCheckVariants, layerTreeDropVariants, layerTreeEndVariants, layerTreeGhostIconVariants, layerTreeGhostVariants,
   layerTreeIconVariants, layerTreeLabelVariants, layerTreeMarkVariants, layerTreeRowRadiusVariants, layerTreeRowVariants, layerTreeTagVariants, layerTreeLockVariants,
@@ -71,7 +71,7 @@ export interface LayerTreeProps extends Omit<ComponentProps<'div'>, 'defaultValu
   /** Emphasis of the drop-inside row: soft (default), solid, subtle, outline or ghost. */
   variant?: Variant | undefined;
   /** Corner radius of the rows (hover, selection and drop shapes). Unset keeps sm. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Row height and type step: xs, sm, md (default) and lg. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** Depth step of the nested rows: sm 10px, md 14px (default), lg 18px. */
@@ -131,7 +131,7 @@ interface Ctx {
   /** Common props the rows read: drop emphasis, row size and radius. */
   variant: Variant | undefined;
   size: Exclude<Size, 'xl'> | undefined;
-  radius: Radius | undefined;
+  radius: BlockRadius | undefined;
   /** False until the tree's first commit: rows that mount later are new and rise. */
   settled: RefObject<boolean>;
   /** True for the commit of a keyboard expand or collapse: no slide and no chevron turn. */

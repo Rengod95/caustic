@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass } from '../../lib/common-props.ts';
 
 // FontOptions has no variant or size: a column of the sample stage and the axis rows,
 // 16px apart. radius shapes the stage.
@@ -8,7 +8,7 @@ export const fontOptionsVariants = cva('flex min-w-0 flex-col gap-16 font-ui');
 // The stage is a surface with a 1px border edge so it reads as a specimen card on any page background.
 export const fontOptionsStageVariants = cva('grid place-items-center bg-surface px-16 py-24 shadow-[inset_0_0_0_1px_var(--cs-color-border)]', {
   variants: {
-    radius: { ...radiusClass, full: 'rounded-xl' },
+    radius: blockRadiusClass,
   },
   defaultVariants: { radius: 'lg' },
 });

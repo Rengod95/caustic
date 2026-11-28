@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, sizeNoneClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, sizeNoneClass } from '../../lib/common-props.ts';
 
 // Disabled is a colour, not opacity: the selects and pins draw their own disabled colours, the box takes the disabled fill
 // and the drawn child frame's edge takes disabled-border.
@@ -8,7 +8,7 @@ import { radiusClass, sizeNoneClass } from '../../lib/common-props.ts';
 export const constraintsControlVariants = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
 
 // Common props (lib/common-props.ts): variant = the box emphasis (soft, the default, is the sunken well with the subtle
-// hairline), size = the pin stroke; radius is the radiusClass token of the box (default md).
+// hairline), size = the pin stroke; radius is the blockRadiusClass token of the box (default md).
 export const constraintsBoxVariants = cva('relative size-pad-box group-aria-disabled/constraints:bg-surface-muted', {
   variants: {
     variant: {
@@ -18,7 +18,7 @@ export const constraintsBoxVariants = cva('relative size-pad-box group-aria-disa
       ghost: 'bg-transparent',
     },
     size: sizeNoneClass,
-    radius: radiusClass,
+    radius: blockRadiusClass,
   },
   defaultVariants: { variant: 'soft', size: 'md', radius: 'md' },
 });

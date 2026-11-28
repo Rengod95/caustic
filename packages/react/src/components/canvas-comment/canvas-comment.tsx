@@ -3,7 +3,7 @@ import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type Radius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowClass, type BlockRadius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
 import {
   canvasCommentAuthorVariants, canvasCommentBubbleVariants, canvasCommentOrbVariants, canvasCommentPinVariants, canvasCommentVariants,
@@ -20,7 +20,7 @@ export interface CanvasCommentProps extends Omit<ComponentProps<'div'>, 'childre
   /** Pin size: xs 20, sm 24, md 28 (default), lg 32. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** Corner of the pin. Unset keeps md. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Elevation of the pin. Unset keeps md. */
   shadow?: Shadow | undefined;
   /** human = coral pin with initials; agent = ink pin with the orb. */
@@ -71,7 +71,7 @@ export function CanvasComment({
         aria-expanded={thread ? open : undefined}
         className={cn(
           canvasCommentPinVariants({ author, variant, shadow, size }),
-          radius && radius !== 'md' && radiusClass[radius], radius && radius !== 'md' && radius !== 'none' && 'rounded-bl-xs',
+          radius && radius !== 'md' && blockRadiusClass[radius], radius && radius !== 'md' && radius !== 'none' && 'rounded-bl-xs',
         )}
         onClick={event => { onClick?.(event); if (!event.defaultPrevented) setOpen(o => !o); }}
       >
@@ -101,7 +101,7 @@ export interface CanvasCommentBubbleProps extends ComponentProps<'div'> {
   /** Padding and type: xs, sm, md (default), lg. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** Corner of the bubble. Unset keeps md. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Elevation of the bubble. Unset keeps md. */
   shadow?: Shadow | undefined;
   /** Author name, on its own line above the message. */
@@ -119,7 +119,7 @@ export function CanvasCommentBubble({ authorName, rect, variant, radius, shadow,
     canvasCommentBubbleVariants({ placed: rect !== undefined, surface, elevation: shadow, bubbleSize: size }),
     surface !== 'solid' && shadow && shadow !== 'md' && shadowClass[shadow],
     // An explicit radius replaces the bubble radius; the tail corner stays square.
-    radius && radius !== 'md' && radiusClass[radius], radius && radius !== 'md' && 'rounded-bl-none',
+    radius && radius !== 'md' && blockRadiusClass[radius], radius && radius !== 'md' && 'rounded-bl-none',
     className,
   );
   return (

@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn.ts';
 import { Badge } from '../badge/badge.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Select, SelectHeading, SelectOption } from '../select/select.tsx';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import {
   inspectorBindingsActionVariants, inspectorBindingsAddVariants, inspectorBindingsContextVariants, inspectorBindingsFrameVariants, inspectorBindingsGlyphVariants,
   inspectorBindingsNameVariants, inspectorBindingsPropertyIconVariants, inspectorBindingsPropertyVariants, inspectorBindingsRowVariants, inspectorBindingsSelectorVariants,
@@ -14,7 +14,7 @@ import {
 import { cssVars } from '../../lib/css-vars.ts';
 
 /** The stack's common props, read by its rows. */
-interface BindingsStyle { variant?: Variant | undefined; radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined }
+interface BindingsStyle { variant?: Variant | undefined; radius?: BlockRadius | undefined; size?: Exclude<Size, 'xl'> | undefined }
 const BindingsContext = createContext<BindingsStyle>({});
 
 export interface BindingOption { value: string; label: ReactNode; disabled?: boolean | undefined; group?: string | undefined }
@@ -65,7 +65,7 @@ export interface InspectorBindingsProps extends ComponentProps<'div'> {
   /** Emphasis of the bound-token selectors: soft (default), solid, subtle, outline or ghost. */
   variant?: Variant | undefined;
   /** Corner radius of the cards: every row and the add row. Unset keeps md. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Row height and type step: xs, sm, md (default) and lg. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** Label of the add row ("Bind a property"). Required; no built-in default. */
