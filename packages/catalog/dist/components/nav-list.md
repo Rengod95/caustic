@@ -48,7 +48,7 @@ On `NavListItem`:
 On `NavListGroup`:
 - `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add button of a group is activated (NavListGroup prop, with addLabel)
 
-On `NavListSubItem`:
+On `NavListItem`:
 - `onExpandedChange(boolean)`: a disclosure item or sub-item is activated; the argument is the new expanded state (NavListItem / NavListSubItem prop)
 
 ## Parts

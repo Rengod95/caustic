@@ -26077,9 +26077,9 @@
       ],
       "events": {
         "onSelect": {
-          "payload": "SyntheticEvent<HTMLDivElement, Event>",
+          "payload": "Event",
           "when": "an item is activated by pointer, Enter or Space (MenuItem prop)",
-          "owner": "MenuSeparator"
+          "owner": "MenuItem"
         },
         "onOpenChange": {
           "payload": "boolean",
@@ -27137,7 +27137,7 @@
         "onExpandedChange": {
           "payload": "boolean",
           "when": "a disclosure item or sub-item is activated; the argument is the new expanded state (NavListItem / NavListSubItem prop)",
-          "owner": "NavListSubItem"
+          "owner": "NavListItem"
         }
       },
       "keyboard": {

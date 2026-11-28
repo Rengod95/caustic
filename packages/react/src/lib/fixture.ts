@@ -8,11 +8,15 @@ import type { ReactNode } from 'react';
  */
 export interface Fixture {
   id: string;
-  render: (props: Record<string, unknown>) => ReactNode;
+  /** `props` holds what the root takes; `parts` holds the event recorders of its parts (the catalog's non-root owners), for a fixture that routes them to one part. */
+  render: (props: Record<string, unknown>, parts?: Record<string, unknown>) => ReactNode;
   examples: Record<string, () => ReactNode>;
   /** Optional wrapper for cases (e.g. a fixed-width column or an open overlay container). */
   frame?: (children: ReactNode) => ReactNode;
 }
+
+/** A render that also wants the part events: they are merged under the root props. */
+export const withParts = (render: (props: Record<string, unknown>) => ReactNode): Fixture['render'] => (props, parts = {}) => render({ ...parts, ...props });
 
 export const defineFixture = (f: Fixture) => f;
 

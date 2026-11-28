@@ -56,10 +56,11 @@ function catalogDefaults(id: string): Json {
   return props;
 }
 
-function catalogEvents(id: string): string[] {
+/** The event names of the catalog entry, those the root owns or those its parts own. */
+function catalogEvents(id: string, owner: 'root' | 'parts'): string[] {
   const events = catalogEntry(id).events;
-  // An event a part owns must not reach the root.
-  return isRecord(events) ? Object.entries(events).filter(([, spec]) => isRecord(spec) && spec.owner === 'root').map(([name]) => name) : [];
+  if (!isRecord(events)) return [];
+  return Object.entries(events).filter(([, spec]) => isRecord(spec) && (spec.owner === 'root') === (owner === 'root')).map(([name]) => name);
 }
 
 // Event objects keep only their type; everything else goes through JSON, so recorded payloads compare as plain data.
@@ -75,18 +76,18 @@ function serialize(value: unknown): unknown {
   }
 }
 
-/** One recorder per event prop of the component; each call lands in window.__EVENTS__. */
-function recorders(id: string): Record<string, (...args: unknown[]) => void> {
-  return Object.fromEntries(catalogEvents(id).map(name => [name, (...args: unknown[]) => {
+/** One recorder per event prop of the component or of its parts; each call lands in window.__EVENTS__. */
+function recorders(id: string, owner: 'root' | 'parts'): Record<string, (...args: unknown[]) => void> {
+  return Object.fromEntries(catalogEvents(id, owner).map(name => [name, (...args: unknown[]) => {
     const event: RecordedEvent = { name, args: args.map(serialize) };
     window.__EVENTS__.push(event);
   }]));
 }
 
 function defaultCase(id: string, fixture: Fixture, props: Json): ReactNode {
-  const merged: Json = { ...recorders(id), ...catalogDefaults(id), ...(window.__PROPS__ ?? {}), ...props };
+  const merged: Json = { ...recorders(id, 'root'), ...catalogDefaults(id), ...(window.__PROPS__ ?? {}), ...props };
   const frame = fixture.frame ?? ((node: ReactNode) => node);
-  return <div className="cases"><div className="case" data-case="default">{frame(fixture.render(merged))}</div></div>;
+  return <div className="cases"><div className="case" data-case="default">{frame(fixture.render(merged, recorders(id, 'parts')))}</div></div>;
 }
 
 function exampleFrame(fixture: Fixture, key: string): ReactNode {

@@ -1,5 +1,5 @@
 import { Check, Moon, Palette, Trash2, WandSparkles } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, withParts } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
@@ -8,7 +8,7 @@ import { Menu, MenuGroup, MenuHeading, MenuItem, MenuSeparator } from './menu.ts
 export default defineFixture({
   id: 'menu',
   // Item-level props (selected, danger, disabled, onSelect) apply to the first MenuItem.
-  render: ({ selected, danger, disabled, onSelect, icon: _i, end: _e, ...menu }) => (
+  render: withParts(({ selected, danger, disabled, onSelect, icon: _i, end: _e, ...menu }) => (
     <Menu aria-label="Themes" {...menu} inline defaultOpen>
       <MenuGroup>
         <MenuHeading>Themes</MenuHeading>
@@ -20,7 +20,7 @@ export default defineFixture({
       <MenuItem icon={<WandSparkles />}>Generate from prompt…</MenuItem>
       <MenuItem danger icon={<Trash2 />}>Delete theme</MenuItem>
     </Menu>
-  ),
+  )),
   examples: {
     'select-and-menu': () => (
       <>

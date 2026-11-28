@@ -821,7 +821,10 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, Expor
   for (const [exp, { props: raw }] of [...api.entries()].sort(([a], [b]) => Number(a === name) - Number(b === name))) {
     for (const p of raw) {
       if (!isEvent(p) || (p.html && eventNote(p) === undefined)) continue;
-      events[p.name] = { payload: p.payload ?? '', when: eventNote(p) ?? '', owner: exp === name ? 'root' : exp };
+      // The main export wins; among parts the first export that declares the event owns it.
+      const taken = events[p.name];
+      if (taken && exp !== name && taken.owner !== 'root') continue;
+      events[p.name] = { payload: p.payload ?? '', when: eventNote(p) ?? '', owner: exp === name ? 'root' : taken && taken.owner !== 'root' ? taken.owner : exp };
     }
   }
 

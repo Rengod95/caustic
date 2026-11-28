@@ -1,5 +1,5 @@
 import { PaintBucket, Scan, Type } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, withParts } from '../../lib/fixture.ts';
 import { InspectorBindings, InspectorBindingsRow, type InspectorBindingsProps, type InspectorBindingsRowProps } from './inspector-bindings.tsx';
 
 const rows = (first: Partial<InspectorBindingsRowProps> = {}) => (
@@ -18,11 +18,11 @@ const rows = (first: Partial<InspectorBindingsRowProps> = {}) => (
 
 export default defineFixture({
   id: 'inspector-bindings',
-  render: (props: Partial<InspectorBindingsProps> & Partial<Pick<InspectorBindingsRowProps, 'binding' | 'onUnbind' | 'onPick' | 'disabled' | 'readOnly' | 'options' | 'value' | 'placeholder' | 'onValueChange' | 'unbindDisabled'>>) => {
+  render: withParts((props: Partial<InspectorBindingsProps> & Partial<Pick<InspectorBindingsRowProps, 'binding' | 'onUnbind' | 'onPick' | 'disabled' | 'readOnly' | 'options' | 'value' | 'placeholder' | 'onValueChange' | 'unbindDisabled'>>) => {
     // Row-level props (binding, disabled, readOnly, onUnbind, onPick) apply to the first row; the rest go to the stack.
     const { binding, onUnbind, onPick, disabled, readOnly, options, value, placeholder, onValueChange, unbindDisabled, ...rest } = props;
     return <InspectorBindings addLabel="Bind a property" {...rest}>{rows({ binding, onUnbind, onPick, disabled, readOnly, options, value, placeholder, onValueChange, unbindDisabled })}</InspectorBindings>;
-  },
+  }),
   frame: children => <div className="w-360">{children}</div>,
   examples: {
     'foundation-bindings': () => <InspectorBindings addLabel="Bind a property">{rows()}</InspectorBindings>,

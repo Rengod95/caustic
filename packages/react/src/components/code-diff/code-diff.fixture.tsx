@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, withParts } from '../../lib/fixture.ts';
 import { CodeDiff, CodeDiffComment, CodeDiffHunk, CodeDiffLine, CodeDiffToken as T, type CodeDiffDecision, type CodeDiffKind, type CodeDiffSyntax } from './code-diff.tsx';
 
 const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (
@@ -17,7 +17,7 @@ export default defineFixture({
   id: 'code-diff',
   // Line and token props (kind, syntax) apply to the first line / token.
   // Hunk review: a decision (or a hunk header) renders the lines as one hunk with a comment after the first added line; onComment and onDecide go to the first line and the hunk.
-  render: ({ kind, syntax, number: _n, decision, header, onDecide, onComment, ...props }) => (
+  render: withParts(({ kind, syntax, number: _n, decision, header, onDecide, onComment, ...props }) => (
     <CodeDiff aria-label="Changes to PricingCard.tsx" filename="PricingCard.tsx" added={3} removed={2} {...props}>
       {decision !== undefined || header !== undefined
         ? (
@@ -29,7 +29,7 @@ export default defineFixture({
         )
         : lines(kind as CodeDiffKind | undefined, syntax as CodeDiffSyntax | undefined)}
     </CodeDiff>
-  ),
+  )),
   examples: {
     'realization-review': () => (
       <CodeDiff aria-label="Changes to PricingCard.tsx" filename="PricingCard.tsx">{lines()}</CodeDiff>

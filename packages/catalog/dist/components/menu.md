@@ -43,8 +43,8 @@ The default value is marked with *.
 
 - `onOpenChange(boolean)`: Escape, selecting an item or an outside press closes it; the trigger opens it
 
-On `MenuSeparator`:
-- `onSelect(SyntheticEvent<HTMLDivElement, Event>)`: an item is activated by pointer, Enter or Space (MenuItem prop)
+On `MenuItem`:
+- `onSelect(Event)`: an item is activated by pointer, Enter or Space (MenuItem prop)
 
 ## Parts
 
