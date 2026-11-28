@@ -16,4 +16,37 @@ export default defineEntry({
   guidance: [
     'Label the set with a Field with multiControl so the question reads above the radios.',
   ],
+  category: 'form',
+  keyboard: {
+    Tab: 'enters the group once: on the checked item, or on the first enabled item while nothing is checked (one Tab stop, WAI-ARIA radio group); Tab again leaves the group',
+    ArrowDown: 'select next',
+    ArrowUp: 'select previous',
+    ArrowRight: 'select next',
+    ArrowLeft: 'select previous',
+  },
+  a11y: {
+    labelRequired: true,
+    notes: [
+      'Roving tabindex with one Tab stop (owner 2026-10-28, proposal C): only the checked enabled item, or the first enabled item while nothing is checked, has tabindex 0; arrow keys move focus and the selection.',
+    ],
+  },
+  props: {
+    gap: 'Space between items: auto or a gap token.',
+    description: 'RadioGroupItem: quiet second line under the label. The label then wraps over several lines with the circle aligned to the first line, and the chosen item adds weight to its name. Absent keeps the single-line label.',
+    tone: 'Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.',
+    variant: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); subtle = soft plus a 1px tone edge (neutral: border), tone text dot; soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.',
+    size: 'Steps the circle (14, 16, size-check 18, 20), the dot (6, 6, 8, 10; md is space-2 8, owner 2026-10-28), the label type (xs caption, sm and md body, lg body medium) and the gaps.',
+    value: 'Controlled value.',
+    defaultValue: 'Uncontrolled initial value.',
+    disabled: 'Disables every item.',
+    orientation: 'Arrow-key axis and layout.',
+  },
+  events: {
+    onValueChange: 'an item is selected by click or arrow key',
+  },
+  variants: {
+    gap: 'Space between items (D8). auto keeps the gap of the size and orientation (vertical 4 / 6 / 8 / 10, horizontal 8 / 10 / 12 / 16); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
+    tone: 'Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.',
+    variant: 'Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); subtle = soft plus a 1px tone edge (neutral: border), tone text dot; soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.',
+  },
 });

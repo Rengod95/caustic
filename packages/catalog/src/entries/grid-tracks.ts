@@ -10,4 +10,36 @@ export default defineEntry({
   consider: [
     { id: 'auto-layout', when: 'the whole layout section is needed, not only the tracks' },
   ],
+  category: 'inspector',
+  keyboard: {
+    Tab: 'field, unit switch, remove, then the next row, then the footer content',
+    ArrowRight: 'in the unit switch: next unit (ArrowDown too)',
+    ArrowLeft: 'in the unit switch: previous unit (ArrowUp too)',
+    Enter: 'commit a typed size / activate remove',
+  },
+  pointer: [
+    'pressing a unit selects it; choosing Auto clears the number',
+    'the remove button deletes its track',
+  ],
+  a11y: {
+    labelRequired: true,
+    notes: [
+      'Fields are labelled "Track 1", "Track 2"…; unit switches "Track 1 unit"; remove buttons "Remove track 1".',
+      'The index is decorative text; the field label carries the number.',
+    ],
+  },
+  props: {
+    tracks: 'Controlled tracks. size is null for auto. Default is the specimen list: 1fr, 240px, Auto.',
+    heading: 'Optional heading above the list.',
+    footer: 'Layout space under the list for the caller\'s own action (a Button "Add column"); the component draws no add action.',
+    trackLabel: 'aria-label of the size field of track index (1-based), e.g. n => "Track " + n. Required; no built-in default.',
+    unitLabel: 'aria-label of the unit switch of track index (1-based), e.g. "Track 1 unit". Required; no built-in default.',
+    removeLabel: 'aria-label of the remove button of track index (1-based), e.g. "Remove track 1". Required; no built-in default.',
+    autoLabel: 'Text of the Auto unit item and the placeholder of an auto track (e.g. "Auto"). Required; no built-in default.',
+    disabled: 'Disables the list (the frame is not a grid).',
+    size: 'Row, field and unit switch height 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), the field and item type, the insets and the gaps step together; remove IconButton xs (sm at lg).',
+  },
+  events: {
+    onTracksChange: 'a size is committed, a unit is chosen or a track is removed (an added track comes from the caller footer Button)',
+  },
 });

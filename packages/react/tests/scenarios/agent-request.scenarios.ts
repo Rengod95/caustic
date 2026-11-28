@@ -1,0 +1,212 @@
+import type { Scenario } from '../scenario-types.ts';
+
+export default [
+  {
+    name: 'Build it',
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'build',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Edit plan',
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+        nth: 1,
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'edit',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'review: Approve all',
+    props: {
+      kind: 'review',
+    },
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+        nth: -1,
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'approve',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'review: Reject',
+    props: {
+      kind: 'review',
+    },
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'reject',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'review is a non-modal dialog',
+    props: {
+      kind: 'review',
+    },
+    steps: [],
+    expect: [
+      {
+        slot: 'root',
+        attr: {
+          role: 'dialog',
+          'aria-modal': 'false',
+        },
+      },
+    ],
+  },
+  {
+    name: 'permission: Deny first',
+    props: {
+      kind: 'permission',
+    },
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'deny',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'permission: Always for this project',
+    props: {
+      kind: 'permission',
+    },
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+        nth: 1,
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'always',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'permission: Allow once last',
+    props: {
+      kind: 'permission',
+    },
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+        nth: -1,
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'once',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'question: Deny first',
+    props: {
+      kind: 'question',
+    },
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'deny',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'question: Answer last',
+    props: {
+      kind: 'question',
+    },
+    steps: [
+      {
+        do: 'click',
+        slot: 'action',
+        nth: -1,
+      },
+    ],
+    expect: [
+      {
+        event: 'onAction',
+        args: [
+          'answer',
+        ],
+      },
+    ],
+  },
+  {
+    name: 'the record has no actions',
+    props: {
+      kind: 'permission',
+      status: 'allowed',
+    },
+    steps: [],
+    expect: [
+      {
+        hidden: 'footer',
+      },
+    ],
+  },
+] satisfies Scenario[];

@@ -15,4 +15,20 @@ export default defineEntry({
     'Match the shape and size of the content it replaces: lines for text, tiles for avatars and thumbnails.',
     'Keep one loading signal per region; a skeleton and a spinner read as two.',
   ],
+  category: 'primitive',
+  a11y: {
+    labelRequired: false,
+    notes: [
+      'Decorative: aria-hidden="true". The loading region around skeletons carries aria-busy="true" or a visible status; skeletons never announce.',
+      'Under prefers-reduced-motion the shimmer stops and the block stays at fill-pressed.',
+    ],
+  },
+  props: {
+    radius: 'Corner token: full (text lines, so the placeholder reads as text) by default, md for tiles.',
+    width: 'Pixels or any CSS length such as "70%"; applied through a CSS variable.',
+    height: 'Pixels or any CSS length. Without it the block is a 10px line.',
+  },
+  variants: {
+    radius: 'Corner token: full (text lines, so the placeholder reads as text) by default, md for tiles.',
+  },
 });

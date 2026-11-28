@@ -1,9 +1,13 @@
-// Catalog entry: the routing data an agent needs that the code cannot say. Everything derivable (props, variants,
-// slots, parts, examples, a11y) is generated from the spec and the source by build.ts and never written here.
+// Catalog entry: the text an agent needs that the code cannot say (intent, routing, guidance, keyboard and accessibility
+// notes, a note per prop, event and variant axis). Everything derivable (props and events from the TS types, variants,
+// sizes and defaults from the cva config, slots from data-slot, examples from the fixture) is generated from the source by
+// build.ts and never written here. A note whose prop, event or axis no longer exists in the code makes catalog:check fail.
 // Wording: entries describe fit, not prohibition. `consider` points to a sibling that may fit a nearby need better;
 // it never says "do not use", so applied design can still stretch a component past its first role.
 import { z } from 'zod';
 import { placementIds, roleIds } from './roles.ts';
+
+export const categories = ['primitive', 'form', 'overlay', 'navigation', 'data', 'card', 'list', 'agent', 'canvas', 'inspector', 'structure'] as const;
 
 const sentence = z.string().min(8).max(160);
 
@@ -18,6 +22,13 @@ export const CatalogEntry = z.object({
   consider: z.array(z.object({ id: z.string(), when: sentence })).max(4).default([]).describe('a sibling that may fit better, and when'),
   guidance: z.array(sentence).max(3).default([]).describe('consumer notes the props do not show'),
   detail: z.string().max(1500).optional().describe('optional markdown shown only at --depth full'),
+  category: z.enum(categories).describe('grouping in the docs navigation and the CLI list'),
+  keyboard: z.record(z.string(), z.string()).default({}).describe('key or key combination -> what it does'),
+  pointer: z.array(z.string()).default([]).describe('pointer and motion behaviour in one line each'),
+  a11y: z.object({ labelRequired: z.boolean().default(false), notes: z.array(z.string()).default([]) }).default({ labelRequired: false, notes: [] }),
+  props: z.record(z.string(), z.string().max(800)).default({}).describe('prop name -> note; the prop must exist in the code'),
+  events: z.record(z.string(), z.string().max(800)).default({}).describe('event prop name -> when it fires; the prop must exist in the code'),
+  variants: z.record(z.string(), z.string().max(800)).default({}).describe('cva axis name -> note; the axis must exist in the code'),
 });
 export type CatalogEntry = z.infer<typeof CatalogEntry>;
 export const defineEntry = (entry: z.input<typeof CatalogEntry>) => entry;
@@ -40,29 +51,34 @@ export const defineRecipe = (recipe: z.input<typeof Recipe>) => recipe;
 
 // ---- Generated catalog (dist/catalog.json). The CLI and the skill read only this file. ----
 
-/** `values`: the string literals the type accepts (deprecated aliases included); `deprecated`: the spec says so;
- *  `deprecatedValues`: values the code accepts that the spec no longer lists. */
+/** `values`: the string literals the type accepts; `deprecated`: the TSDoc has @deprecated or the entry note starts with
+ *  "Deprecated"; `deprecatedValues`: literal values whose entry note or TSDoc says deprecated (optional). */
 export type CatalogProp = { type: string; default?: unknown; required: boolean; description: string; values?: string[]; deprecated?: boolean; deprecatedValues?: string[] };
 /** `el`: the slot's element ('any' when the part renders what it is given; '' for an export that matches no slot). */
 export type CatalogPart = { name: string; slot: string; el: string; parent?: string; required: boolean; description: string };
-export type CatalogComponent = CatalogEntry & {
+/** `slot`: the part name ('root' or e.g. 'title'); `dataSlot`: the data-slot attribute value; `el`: the tag the element renders
+ *  ('any' when it renders what it is given); `parent`: the nearest enclosing slot; `optional`: rendered conditionally. */
+export type CatalogSlot = { slot: string; dataSlot: string; el: string; parent?: string; optional: boolean };
+export type CatalogComponent = Omit<CatalogEntry, 'props' | 'events' | 'variants' | 'a11y' | 'keyboard' | 'pointer' | 'category'> & {
   name: string;
   category: string;
-  status: string;
   import: string;
   exports: string[];
   /** The root slot's element. */
   el: string;
-  /** The documented props of the component (from the spec). */
+  /** Props of the main export, read from its TS type; notes from the entry. */
   props: Record<string, CatalogProp>;
   /** Every prop each component export accepts, read from its Props type (HTML and React props left out), keyed by
-   *  export name. Description, default and deprecation come from the spec where it documents the prop. */
+   *  export name. Description comes from the entry note, default from the destructuring default or cva default. */
   exportProps: Record<string, Record<string, CatalogProp>>;
   variants: Record<string, { values: string[]; default: string; description?: string }>;
   sizes?: { values: string[]; default: string };
   parts: CatalogPart[];
+  /** Every data-slot found in the component's source files, in source order. */
+  slots: CatalogSlot[];
   events: Record<string, { payload: string; when: string }>;
   keyboard: Record<string, string>;
+  pointer: string[];
   a11y: { labelRequired: boolean; notes: string[] };
   flags: { agent: boolean; floating: boolean; field: boolean };
   uses: string[];

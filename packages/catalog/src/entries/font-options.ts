@@ -14,4 +14,34 @@ export default defineEntry({
   guidance: [
     'Axes come from your font data; list only those the face actually supports. OpenType feature toggles are not part of it: compose Switch yourself.',
   ],
+  category: 'inspector',
+  keyboard: {
+    Tab: 'slider, then field, per axis',
+    'Arrow keys': 'on an axis slider: ± one step (Shift: ten)',
+  },
+  pointer: [
+    'dragging an axis slider updates the field and the sample live; typing a value in the field moves the slider',
+  ],
+  a11y: {
+    labelRequired: true,
+    notes: [
+      'Each axis slider has an aria-label ("Weight axis") shared with its field.',
+      'The sample is decorative: it repeats text that already exists in the preview; mark it aria-hidden or give it a role="img" label.',
+    ],
+  },
+  props: {
+    radius: 'Corner radius of the sample stage.',
+    sample: 'Sample text.',
+    cssFamily: 'font-family of the sample (data), e.g. "Newsreader, serif".',
+    axes: 'Variable axes of the font. label names the axis for assistive tech ("Weight", "Optical size").',
+    value: 'Controlled axis values.',
+    defaultValue: 'Uncontrolled initial value: the specimen axes.',
+    disabled: 'Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look). Colour, not opacity.',
+  },
+  events: {
+    onValueChange: 'an axis changes',
+  },
+  variants: {
+    radius: 'Corner radius of the sample stage.',
+  },
 });
