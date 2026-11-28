@@ -2976,7 +2976,7 @@ export default {
           0.096
         ],
         "800": [
-          0.27,
+          0.24,
           0.06
         ]
       }
@@ -3017,7 +3017,7 @@ export default {
           0.072
         ],
         "800": [
-          0.27,
+          0.24,
           0.05
         ]
       }
@@ -3058,7 +3058,7 @@ export default {
           0.129
         ],
         "800": [
-          0.27,
+          0.2,
           0.07
         ]
       }
@@ -3099,7 +3099,7 @@ export default {
           0.074
         ],
         "800": [
-          0.27,
+          0.24,
           0.045
         ]
       }
@@ -3326,7 +3326,7 @@ export default {
       150
     ],
     "green-800": [
-      0.27,
+      0.24,
       0.06,
       150
     ],
@@ -3371,7 +3371,7 @@ export default {
       88
     ],
     "yellow-800": [
-      0.27,
+      0.24,
       0.05,
       88
     ],
@@ -3416,7 +3416,7 @@ export default {
       33
     ],
     "coral-800": [
-      0.27,
+      0.2,
       0.07,
       33
     ],
@@ -3461,7 +3461,7 @@ export default {
       235
     ],
     "blue-800": [
-      0.27,
+      0.24,
       0.045,
       235
     ],
@@ -4681,7 +4681,7 @@ export default {
         "alpha": 1
       },
       "success-wash": {
-        "hex": "#0c2e16",
+        "hex": "#04270f",
         "alpha": 1
       },
       "success-edge": {
@@ -4705,7 +4705,7 @@ export default {
         "alpha": 1
       },
       "warning-wash": {
-        "hex": "#312504",
+        "hex": "#291d00",
         "alpha": 1
       },
       "warning-edge": {
@@ -4729,7 +4729,7 @@ export default {
         "alpha": 1
       },
       "danger-wash": {
-        "hex": "#42170e",
+        "hex": "#2f0501",
         "alpha": 1
       },
       "danger-edge": {
@@ -4753,7 +4753,7 @@ export default {
         "alpha": 1
       },
       "info-wash": {
-        "hex": "#0c2a39",
+        "hex": "#052231",
         "alpha": 1
       },
       "info-edge": {

@@ -32,11 +32,13 @@ Naming rules:
 
 ### Raw values
 
-**12-step gray scale.** Lightness is in OKLCH, and chroma is 0.
+**14-step gray scale.** Lightness is in OKLCH, and chroma is 0.
 
-| Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 750 | 800 | 900 | 950 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| L | .995 | .975 | .945 | .72 | .64 | .52 | .46 | .29 | .225 | .18 | .13 | .09 |
+| Step | 50 | 100 | 200 | 300 | 350 | 400 | 500 | 550 | 600 | 700 | 750 | 800 | 900 | 950 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L | .995 | .975 | .945 | .72 | .68 | .64 | .52 | .50 | .46 | .29 | .225 | .18 | .13 | .09 |
+
+Step 350 is the dark-theme ink of `text-tertiary` and `syntax-comment`. Step 550 is the light-theme ink of the same two tokens.
 
 The large gaps between 200 and 300, and between 600 and 700, are intentional. No role uses those lightness levels. Add a step only when a role needs one.
 
@@ -54,9 +56,9 @@ The large gaps between 200 and 300, and between 600 and 700, are intentional. No
 | 500 | Text on light backgrounds |
 | 600 | Edge in the dark theme |
 | 700 | Ink on surfaces |
-| 800 | Pale wash in the dark theme |
+| 800 | Wash in the dark theme |
 
-State colors have all nine steps: green 150°, yellow 88°, coral 33°, blue 235°. Colors used only for categories have just the steps they need: purple 288°, cobalt 260°, teal 210°, orange 58°, pink 345°.
+State colors have all nine steps: green 150°, yellow 88°, coral 33°, blue 235°. Colors used only for categories have just the steps they need: purple 288° (100, 300, 500, 700), cobalt 260° (100, 300, 500, 700), teal 210° (100, 300, 500, 700), orange 58° (100, 300, 500, 700), and pink 345° (100, 200, 300, 500, 700).
 
 ### Semantic tokens
 
@@ -78,19 +80,40 @@ There are no translucent surfaces, no per-surface `--on-*` variants (state layer
 
 ## Contrast
 
-The build blocks only the pairs that must pass, and reports the rest.
+The build checks every pair in `contrastRules` (`packages/tokens/src/tokens.mjs`) in both themes. A pair in the first table fails the build when it misses its minimum. A pair in the second table is reported as a warning, and warnings do not stop the build.
 
-| Pair | Threshold | Handling |
-|---|---|---|
-| `text` and `text-secondary` on `bg` and `surface` | 4.5 : 1 | Build fails |
-| `-on` text on `-solid` fills | 4.5 : 1 | Build fails |
-| `text-tertiary`, state `-text`, category `-ink` | 4.5 : 1 recommended | Report warning |
-| State and category marks | 3 : 1 recommended | Report warning |
-| Syntax highlight colors | 4.5 : 1 recommended | Report warning |
-| `text-disabled` | No threshold | Not measured |
+**Build fails.**
 
+| Text or mark | On | Minimum | Used for |
+|---|---|---|---|
+| `text` | `bg`, `surface`, `surface-raised` | 4.5 : 1 | Primary text |
+| `text-secondary` | `bg`, `surface`, `surface-raised` | 4.5 : 1 | Secondary text |
+| `text-secondary` | `fill-selected` over `surface-raised` | 4.5 : 1 | Text in a selected row over a raised surface |
+| `text-tertiary` | `bg`, `surface`, `surface-raised`, `surface-muted`, `fill-pressed` over `bg`, `fill-pressed` over `surface`, `fill-selected` over `surface` | 4.5 : 1 | Metadata text |
+| `text-inverse` | `surface-inverse` | 4.5 : 1 | Label on the primary button |
+| `success-on`, `warning-on`, `danger-on`, `info-on` | Their `-solid` fill | 4.5 : 1 | Label on a status fill, including the canvas selection label |
+| `info-text` | `surface`, `surface-raised` | 4.5 : 1 | Canvas ruler band label |
+| `syntax-comment`, `syntax-keyword` | `success-wash`, `danger-wash` | 4.5 : 1 | Code on a diff line |
+| `category-<color>-ink` (nine category colors) | `category-<color>` | 4.5 : 1 | Initials on a category mark |
+| `canvas-guide-on` | `category-pink` | 4.5 : 1 | Canvas smart guide label |
+
+**Warnings.** These are reported and do not stop the build.
+
+| Text or mark | On | Minimum | Used for |
+|---|---|---|---|
+| `text`, `text-secondary` | `bg-sunken` | 4.5 : 1 | Text on a sunken area |
+| `text` | `fill-selected` over `surface` | 4.5 : 1 | Text in a selected row |
+| `success-text`, `warning-text`, `danger-text` | `bg`, `surface` | 4.5 : 1 | Status text |
+| `info-text` | `bg` | 4.5 : 1 | Status text |
+| `success-text`, `warning-text`, `danger-text`, `info-text` | Their own `-wash` | 4.5 : 1 | Status text on a wash |
+| `success`, `warning`, `danger`, `info` | `surface` | 3 : 1 | Status marks |
+| `category-<color>` | `surface` | 3 : 1 | Category marks |
+| `category-<color>-ink` | `category-<color>-face` | 4.5 : 1 | Ink on a category face |
+| `syntax-keyword`, `syntax-string`, `syntax-property`, `syntax-number`, `syntax-function`, `syntax-type`, `syntax-comment` | `surface` | 4.5 : 1 | Syntax highlighting on the code surface |
+| `focus-ring` | `surface` | 3 : 1 | Focus indicator |
+
+- `text-disabled` has no threshold and is not measured.
 - Measure alpha tokens after they are composited over the actual background.
-- This table lives in `contrastRules` in `packages/tokens/src/tokens.mjs`. Warnings do not stop the build.
 
 ## Typography
 

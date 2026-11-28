@@ -70,7 +70,7 @@ export const canvasRulerBandVariants = cva('absolute bg-canvas-marquee text-info
 });
 
 /**
- * Range end values (owner B): the selection's start and end in the band colour (currentColor), set just outside each
+ * Range end values (owner B): the selection's start and end in the info text colour (text-info-text), set just outside each
  * end on the strip fill so the regular numbers under them drop out. Vertical labels read bottom-to-top like the marks.
  */
 export const canvasRulerBandLabelVariants = cva('absolute bg-surface-raised tabular-nums text-code-sm whitespace-nowrap text-info-text', {
