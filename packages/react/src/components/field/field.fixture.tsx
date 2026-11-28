@@ -11,24 +11,24 @@ const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-cont
 
 export default defineFixture({
   id: 'field',
-  render: props => <Field label="Project name" hint="Shown in the share link and the browser tab." {...props}><Input defaultValue="Orbit Pay" /></Field>,
+  render: props => <Field label="Project name" hint="Shown in the share link and the browser tab." {...props}><Input defaultValue="Quarterly plan" /></Field>,
   examples: {
     anatomy: () => (
       <div className={col}>
         <Field label="Project name" necessity="required" count="9 / 40" hint="Shown in the share link and the browser tab.">
-          <Input defaultValue="Orbit Pay" maxLength={40} />
+          <Input defaultValue="Quarterly plan" maxLength={40} />
         </Field>
         <Field label="Website" necessity="optional" optionalLabel="Optional">
           <Input prefix={<Globe className="size-icon-sm" />} placeholder="https://" />
         </Field>
         <Field label="Workspace URL" error="Use lowercase letters, numbers and dashes.">
-          <Input defaultValue="orbit pay" />
+          <Input defaultValue="quarterly plan" />
         </Field>
         <Field label="Workspace URL" warning="Uppercase letters are lowered in the link.">
-          <Input defaultValue="Orbit-Pay" />
+          <Input defaultValue="Quarterly-Plan" />
         </Field>
-        <Field label="Workspace URL" success="orbit-pay is available.">
-          <Input defaultValue="orbit-pay" suffix={<CircleCheck className="size-icon-sm text-success-text" />} />
+        <Field label="Workspace URL" success="quarterly-plan is available.">
+          <Input defaultValue="quarterly-plan" suffix={<CircleCheck className="size-icon-sm text-success-text" />} />
         </Field>
       </div>
     ),
@@ -37,7 +37,7 @@ export default defineFixture({
       <div className={col}>
         {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map(v => (
           <Field key={v} variant={v} label={v} hint="The hint stays the same in every variant.">
-            <Input defaultValue="Orbit Pay" />
+            <Input defaultValue="Quarterly plan" />
           </Field>
         ))}
         <Field variant="soft" label="Description" hint="Textarea takes the Field variant too.">

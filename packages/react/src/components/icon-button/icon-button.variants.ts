@@ -2,9 +2,9 @@ import { cva } from 'class-variance-authority';
 import { categoryEdgeClass, categoryFaceClass, categoryInkClass, categorySolidClass, categoryOnSolidClass } from '../../lib/category.ts';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// Foundation 2.0. The variant is the emphasis and the tone its status colour (lib/common-props). ghost neutral is the quiet
+// The variant is the emphasis and the tone its status colour (lib/common-props). ghost neutral is the quiet
 // default; solid neutral is the ink action (surface-inverse, text-inverse). Hover and pressed are the fill-hover and
-// fill-pressed overlays (FOUNDATION 상태): a filled face takes them as a background image over its colour, a transparent
+// fill-pressed overlays: a filled face takes them as a background image over its colour, a transparent
 // face as its colour. A toggle that is on inverts (selected utility: ink fill, paper icon, no edge); disabled drops the
 // inversion and the tone (disabled is a colour, not opacity).
 const OVERLAY = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] active:bg-[image:linear-gradient(var(--cs-color-fill-pressed),var(--cs-color-fill-pressed))]';
@@ -31,7 +31,7 @@ export const iconButtonVariants = cva(
       },
       size: {
         // xs is the minimum target (24px): an invisible ::after widens the hit area 2px on every side without moving the
-        // layout (owner 2026-10-27, B), so a pointer that lands just outside a dense row's button still hits it.
+        // layout, so a pointer that lands just outside a dense row's button still hits it.
         // Press: the small icon targets (24 and 28px) press to 0.94, the larger ones to 0.97.
         xs: 'size-control-sm rounded-sm press-sm after:absolute after:-inset-2 after:content-[""]',
         sm: 'size-control-md rounded-md press-sm',
@@ -40,7 +40,7 @@ export const iconButtonVariants = cva(
       },
     },
     compoundVariants: [
-      // The solid, soft and subtle faces take the kind tile's colour feel (owner 2026-11-27): the category face with its ink, the
+      // The solid, soft and subtle faces take the category colour feel: the category face with its ink, the
       // category fill with its on colour. Status tones map onto hues: success green, warning yellow, danger coral, info blue.
       // Neutral soft and subtle use the block face (surface-muted, text-secondary); neutral solid stays the ink action above.
       // outline and ghost sit on the plain surface, so they keep the status text colour (the 700 ink would not read on dark).
@@ -85,7 +85,7 @@ export const iconButtonIconVariants = cva('inline-grid place-items-center [&_svg
 });
 
 /** A toggle (pressed or defaultPressed set) in the ghost variant rests on a faint sunken well, so the off state reads as
- *  a two-state control and not as a plain action (owner 2026-10-27, A; from icon-toggle). Hover still takes
+ *  a two-state control and not as a plain action. Hover still takes
  *  fill-hover (or the tone text), on still inverts (selected), disabled drops the well. */
 export const iconButtonToggleVariants = cva('', {
   variants: { variant: { solid: '', subtle: '', soft: '', outline: '', ghost: 'bg-bg-sunken disabled:bg-transparent' } },

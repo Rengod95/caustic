@@ -17,7 +17,7 @@ export interface BadgeProps extends ComponentProps<'span'> {
   variant?: Variant2;
   /** Corner radius: full (pill) by default, xs is the square tag. Mono and lead default to sm. */
   radius?: Radius2;
-  /** Height and type: xs 18 · sm 20 (default) · md 24 · lg 28. */
+  /** Height and type: xs 18, sm 20 (default), md 24, lg 28. */
   size?: Exclude<Size2, 'xl'>;
   /** Leading icon (with mono: the token kind icon, 12px tertiary). */
   icon?: ReactNode;
@@ -25,7 +25,7 @@ export interface BadgeProps extends ComponentProps<'span'> {
   dot?: boolean;
   /** Leading colour square: a CSS colour string, or an element rendered inside it. Ringed in border. */
   swatch?: ReactNode;
-  /** Token name form: mono type on the sunken well (or the tone wash) with an edge; the label truncates from the start. */
+  /** Token name form: the label sits on the sunken well (or the tone wash) with an edge; the label truncates from the start. */
   mono?: boolean;
   /** Leading grade ("AA"): the tone solid with its on colour, inverted on a solid badge. Gives the contrast shape. */
   lead?: ReactNode;
@@ -61,7 +61,7 @@ export function Badge({
         </span>
       ) : null}
       {icon ? <span data-slot="badge-icon" aria-hidden className={badgeIconVariants({ size: sz, mono })}>{icon}</span> : null}
-      {/* The status mark is the still DotOrb (D6) in the badge text colour, so it follows tone and variant. */}
+      {/* The status mark is the still DotOrb in the badge text colour, so it follows tone and variant. */}
       {dot ? <span data-slot="badge-dot" aria-hidden className="inline-flex size-icon-xs shrink-0 items-center justify-center"><DotOrb state="listening" tone="current" kind="mark" size={12} live={false} /></span> : null}
       {/* The lead pill is neutral for a category badge: the grade reads as ink, and the hue stays on the root. */}
       {hasLead ? <span data-slot="badge-lead" className={badgeLeadVariants({ tone: tone === 'category' ? 'neutral' : tone, on: variant, size: sz })}>{lead}</span> : null}

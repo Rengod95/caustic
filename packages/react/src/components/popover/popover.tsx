@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useId, useState, type ComponentPr
 import { X } from '../../icons/index.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -15,8 +15,6 @@ type Side = 'top' | 'bottom' | 'left' | 'right';
 type Align = 'start' | 'center' | 'end';
 
 export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
-  /** Status colour: the rim (solid, outline, ghost) or the wash (soft). Default neutral. */
-  tone?: Tone2;
   /** Panel emphasis: solid (default), subtle, soft, outline or ghost. */
   variant?: Variant2;
   /** Corner radius of the panel. Default md. */
@@ -51,7 +49,7 @@ const TitleContext = createContext<TitleCtx | null>(null);
 const GAP = 10;
 
 /** Non-modal floating panel anchored to an element; opens on press. Hover previews belong to Tooltip. */
-export function Popover({ size, tone, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', title, showClose = false, closeLabel, arrow = false, inline = false, className, children, onKeyDown, ...props }: PopoverProps) {
+export function Popover({ size, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', title, showClose = false, closeLabel, arrow = false, inline = false, className, children, onKeyDown, ...props }: PopoverProps) {
   const id = useId();
   const [titled, setTitled] = useState(false);
   const ctx: TitleCtx = { id, register: setTitled };
@@ -60,7 +58,7 @@ export function Popover({ size, tone, variant, radius, shadow, open, defaultOpen
   const presence = usePresence(inline && shown ? ['popover'] : [], key => key);
   const entry = presence.entries[0];
   // A ghost panel sits flat: unless a shadow is given, the elevation drops with the variant.
-  const classes = cn(popoverVariants({ size, tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }), popoverPanelBound, className);
+  const classes = cn(popoverVariants({ size, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined) }), popoverPanelBound, className);
   const withContent = (close: ReactNode) => (
     <TitleContext.Provider value={ctx}>
       {(title != null || close != null) && (

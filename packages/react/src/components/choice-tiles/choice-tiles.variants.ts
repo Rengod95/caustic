@@ -1,8 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { gap2Class, radius2Class } from '../../lib/common-props.ts';
 
-// Choice tiles (Foundation 2.0, FOUNDATION D8; was the tile layout of ChoiceGroup). A bare grid of equal tiles that invert when
-// chosen. Every tile reads the common props:
+// Choice tiles. A bare grid of equal tiles that invert when chosen. Every tile reads the common props:
 //   solid   the raised face (surface-raised; an ink face would look chosen)
 //   subtle  the soft face plus a 1px inside edge (border)
 //   soft    the soft face (surface-muted), no edge
@@ -26,7 +25,7 @@ export const choiceTilesVariants = cva('grid w-full', {
 
 /**
  * One tile: flat, a face or an inside edge by variant. A tile with an icon (glyph) is laid out glyph over title, a tile
- * without one title over description; the title is the strong line and the description the quiet one (D8 §4).
+ * without one title over description; the title is the strong line and the description the quiet one.
  * The chosen tile inverts (ink face, paper text, no edge) and the inversion alone marks it. Under tint it takes the
  * wash and a stronger edge and keeps its text. A chosen disabled tile drops the marking and keeps the check as its mark.
  * Disabled is a colour. Focus draws the ring only.

@@ -7,9 +7,9 @@ import type { CategoryHue } from '../../lib/category.ts';
 // (outline) and text. Colour is set per tone and variant in compounds, so no two colour classes meet on one element.
 // tone category has no compounds of its own: Badge adds the category classes (categoryTagClass, or the mono slots of
 // badgeCategoryMonoClass) after these, so the neutral and status compounds never apply to a category badge.
-// radius: full (pill) by default; xs is the square tag. size is the tag scale shared with Chip (D8): height 20 / 24 / 28 / 32,
+// radius: full (pill) by default; xs is the square tag. size is the tag scale shared with Chip: height 20 / 24 / 28 / 32,
 // text caption / small / body / body, padding 6 / 8 / 10 / 12, icon 12 / 12 / 14 / 16. Default xs (a badge sits beside text).
-// lead (the folded ContrastChip) adds its padding in compounds, so ps/pe never stack with px.
+// lead adds its padding in compounds, so ps/pe never stack with px.
 export const badgeVariants = cva(
   'inline-flex shrink-0 items-center gap-4 whitespace-nowrap font-ui font-medium',
   {
@@ -79,13 +79,13 @@ export const badgeIconVariants = cva('inline-flex shrink-0 items-center justify-
 const MONO_SOFT = 'bg-(--tone-fill) text-text shadow-[inset_0_0_0_1px_var(--tone-edge)]';
 
 /**
- * The mono form (the folded TokenChip): names a design token. The root is the token name: mono type, the sm corner
+ * The token name form (the mono prop): names a design token. The root is the token name in the UI font, with the sm corner
  * (Badge passes it unless a radius is given), 4px start / 8px end padding at md. tone sets the --tone-* slots: neutral is
  * the sunken well with the border edge; each status tone takes its wash and its edge (neutral solid = ink).
  * variant: soft = fill + edge (default); subtle = the same as soft (the edge is already drawn); outline = edge only; solid = tone solid with on text; ghost = text only.
  */
 export const badgeMonoVariants = cva(
-  'inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-mono',
+  'inline-flex shrink-0 items-center gap-6 whitespace-nowrap',
   {
     variants: {
       tone: {
@@ -133,7 +133,7 @@ export const badgeCategoryMonoClass: Record<CategoryHue, string> = {
   pink: '[--tone-fill:var(--cs-color-category-pink-face)] [--tone-edge:color-mix(in_oklab,var(--cs-color-category-pink)_40%,transparent)] [--tone-solid:var(--cs-color-category-pink)] [--tone-on:var(--cs-color-category-pink-ink)]',
 };
 
-/** The colour swatch (from TokenChip): 12 / 14 / 16 / 20px, xs radius. The ring is border (not a swatch edge): white and paper swatches vanished on the sunken well. The fill is --swatch, set by Badge. */
+/** The colour swatch: 12 / 14 / 16 / 20px, xs radius. The ring is border (not a swatch edge): white and paper swatches vanished on the sunken well. The fill is --swatch, set by Badge. */
 export const badgeSwatchVariants = cva(
   'inline-flex shrink-0 overflow-hidden rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
   {
@@ -146,7 +146,7 @@ export const badgeSwatchVariants = cva(
 export const badgeMonoLabelClass = 'min-w-0 max-w-(--cs-size-graph-node-w) overflow-hidden text-ellipsis whitespace-nowrap [direction:rtl]';
 
 /**
- * The lead badge (from ContrastChip): the tone's solid with its on colour, no edge, so the grade reads as a badge and not
+ * The lead badge: the tone's solid with its on colour, no edge, so the grade reads as a badge and not
  * as part of the label. On a solid badge it turns the other way (wash, tone text) so it still stands out. Neutral uses ink.
  * 14 / 16 / 20 / 24px tall: the badge height minus 6 (xs) or 8.
  */

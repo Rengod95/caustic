@@ -225,7 +225,7 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 - Stagger list items in sequence at 40ms intervals, for up to 8 items.
 - Motion must have a job. Don't repeat it as decoration. Repeating motion is allowed only for agents and loading indicators.
 - With `prefers-reduced-motion`, stop both repeating motion and transitions.
-- **No overshoot.** The current rule is "no motion may pass its target." The exception is `slider`. `slider.variants.ts` says the thumb grows up to 1.5x on press and uses a gentle overshoot, "where the spring peak exceeds the travel distance by 15%," with `ease-spring`. This conflicts with the rule. Overshoot is accepted only through an easing token such as `ease-spring-soft` (in `tokens.mjs`) and only on directly manipulated inputs such as `slider`.
+- **No overshoot.** Nothing passes its target. The only exception is directly manipulated inputs (`slider`, `switch`), which may overshoot softly through the `ease-spring-soft` easing token and never through any other curve. `slider` uses that token for its thumb press.
 
 ## Stacking order
 

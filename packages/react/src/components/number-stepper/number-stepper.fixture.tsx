@@ -9,7 +9,7 @@ export default defineFixture({
   id: 'number-stepper',
   render: props => <NumberStepper aria-label="Seats" defaultValue={8} {...props} />,
   examples: {
-    // The form quantity field in each size, a bounded value at its limit, invalid and disabled.
+    // The form quantity field in each size, a bounded value at its limit, mixed, read-only, invalid and disabled.
     'sizes-and-states': () => (
       <div className="grid gap-16">
         <div className="flex flex-wrap items-end gap-16">
@@ -19,6 +19,8 @@ export default defineFixture({
         </div>
         <div className="flex flex-wrap items-end gap-16">
           <Field label="Retries" error="Use 5 or fewer."><NumberStepper defaultValue={9} /></Field>
+          <Field label="Rooms"><NumberStepper value={null} placeholder="Mixed" /></Field>
+          <Field label="Locked"><NumberStepper readOnly defaultValue={3} /></Field>
           <Field label="Licenses"><NumberStepper disabled defaultValue={4} /></Field>
         </div>
       </div>

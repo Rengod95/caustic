@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
 
 /**
- * Each cell is its own field box (P9 per cell): the native input draws the fill, edge and focus ring. OtpInput has no tone
- * and no shadow. Every state is one box-shadow built from two slots, so the variants compose with focus and invalid:
+ * Each cell is its own field box: the native input draws the fill, edge and focus ring. OtpInput draws no shadow of its own.
+ * Every state is one box-shadow built from two slots, so the variants compose with focus and invalid:
  * --otp-edge is the edge the variant rests on, --otp-ring the focus ring (none at rest).
  *   variant outline (default): the surface fill, a 1px border edge. soft: surface.muted, no edge. solid: the surface fill with
  *   a 1.5px border-strong edge. ghost: no fill, a 1px bottom rule.
@@ -12,7 +12,7 @@ import { cva } from 'class-variance-authority';
  * The next-character caret is a separate bar (OtpInput draws it), not part of this file.
  */
 export const otpCellVariants = cva([
-  'peer min-w-0 border-0 bg-surface p-0 text-center font-mono text-text outline-none caret-surface-inverse',
+  'peer min-w-0 border-0 bg-surface p-0 text-center tabular-nums text-text outline-none caret-surface-inverse',
   'transition-[background-color,box-shadow,color] duration-150 ease-out motion-reduce:transition-none',
   '[--otp-ring:0_0_0_0_transparent]',
   '[box-shadow:var(--otp-edge),var(--otp-ring)] focus:[--otp-ring:var(--cs-focus)]',

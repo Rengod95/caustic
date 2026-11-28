@@ -1,19 +1,16 @@
 'use client';
 import { type ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Tone2 } from '../../lib/common-props.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
 import { textareaControlVariants, textareaVariants } from './textarea.variants.ts';
 
-/** Field emphasis (2.0): outline (default), solid, subtle (soft with a tone edge), soft or ghost. */
+/** Field emphasis (2.0): outline (default), solid, subtle (soft with a 1px edge), soft or ghost. */
 export type TextareaVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
 export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' | 'value' | 'defaultValue'> {
   /** Field size: md and lg are form fields, sm and xs the inspector size. */
   size?: FieldSize;
-  /** Status colour: the edge of outline, the wash of soft. Neutral is the default. */
-  tone?: Tone2;
   /** Field emphasis: outline (default), solid, subtle, soft or ghost. */
   variant?: TextareaVariant;
   value?: string;
@@ -26,7 +23,7 @@ export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' |
 }
 
 /** Multi-line text entry for forms. The container owns the fill, edge and focus ring. Enter inserts a line break. A chat prompt box with send, attach and mode controls is Composer. */
-export function Textarea({ tone, variant: variantProp, size: sizeProp, rows = 3, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: TextareaProps) {
+export function Textarea({ variant: variantProp, size: sizeProp, rows = 3, invalid, disabled, readOnly, id, onChange, onValueChange, className, containerClassName, ...props }: TextareaProps) {
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
   const size = sizeProp ?? field?.size;
@@ -39,7 +36,7 @@ export function Textarea({ tone, variant: variantProp, size: sizeProp, rows = 3,
       data-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
       data-readonly={readOnly || undefined}
-      className={cn(textareaVariants({ tone, variant, size }), containerClassName)}
+      className={cn(textareaVariants({ variant, size }), containerClassName)}
     >
       <textarea
         data-slot="textarea-control"

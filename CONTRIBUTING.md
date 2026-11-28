@@ -62,7 +62,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
   - Use `font-mono` only where the component shows code. Everything else inherits the parent font.
   - Never put a middle dot in rendered text as a separator. Join pieces with layout (gap) or with a slot such as `trailing`.
   - Put an icon next to text in a box as tall as the text's line height (PRINCIPLES B17 and section 5.2). Do not centre an icon on a multi-line block.
-  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target. Whether overshoot is allowed at all is undecided (PLAN-release.md, decision 4).
+  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target. The only exception is directly manipulated inputs (`slider`, `switch`), through the `ease-spring-soft` token.
 - **Materials:** FOUNDATION says surfaces are opaque and depth is one mark: `shadow-edge` for a surface that sits, one height shadow for a surface that floats. Do not add new uses of `glass`, `glass-thin`, `glass-thick`, `frost`, `agent-rim`, `agent-glow` or `spectrum-*`. `focus-ring` and `focus-field` stay. The policies below still constrain whatever uses remain.
 - **Behavior:**
   - Use `useControllableState` for value, open and checked props: `value` / `defaultValue` / `onValueChange`, and the same pattern for `open` and `checked`.

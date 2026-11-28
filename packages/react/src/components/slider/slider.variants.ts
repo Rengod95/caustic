@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// Common props (owner 2026-10-26). variant is the track:
+// Common props. variant is the track:
 //   solid   neutral.track bar with the tone solid range (the default)
 //   soft    the tone soft 3 bar with the tone solid range
 //   outline a 1px tone border edge, no bar fill, the tone solid range
@@ -8,15 +8,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //   gradient / alpha / ruler  the slider's own tracks (user paint, checkerboard, ticks), unchanged
 // tone colours the range, and the ruler line and knob (neutral, the ink, by default). The thumb stays the control thumb.
 // radius: xs (the default) keeps the track's own corner (xs bar, sm gradient / alpha, lg at lg, none ruler); another
-// value sets it. The track is not floating, so it has no shadow axis. size steps the root, bar (2 · 4 · 4 · 6 px) and thumb (xs is new).
-// Round 3 (owner 2026-10-28, A): slider-field and step-slider folded in. label + field make the inspector row (label
+// value sets it. The track is not floating, so it has no shadow axis. size steps the root, bar (2, 4, 4 and 6 px) and thumb (xs is new).
+// label + field make the inspector row (label
 // column, the slider as `control`, a synced NumberField); levels make the discrete track (header, marks, end captions);
 // dots and bars are the two compact discrete forms. Those forms reuse the track and range below; the classes for their
 // own parts follow at the end of this file.
 export const sliderVariants = cva(
   [
     'group relative flex min-w-0 flex-1 touch-none select-none items-center data-[disabled]:pointer-events-none',
-    // The thumb and the range follow the pointer with a short ease (fleet-ui lags its thumb about 300ms; 120ms here keeps the value honest).
+    // The thumb and the range follow the pointer with a short ease-out, so the value stays in step with the pointer.
     '[&>span[style*=left]]:transition-[left] [&>span[style*=left]]:duration-quick [&>span[style*=left]]:ease-out',
     '[&_[data-slot=slider-range]]:transition-[right] [&_[data-slot=slider-range]]:duration-quick [&_[data-slot=slider-range]]:ease-out',
     'motion-reduce:[&>span[style*=left]]:transition-none motion-reduce:[&_[data-slot=slider-range]]:transition-none',
@@ -67,7 +67,7 @@ export const sliderTrack = cva('relative grow', {
   compoundVariants: [
     { variant: ['gradient', 'alpha'], size: 'lg', className: 'h-18 rounded-md' },
     { variant: ['solid', 'soft', 'outline', 'ghost'], size: 'xs', className: 'h-2' },
-    // lg: a 6px bar so the 26px control does not look empty around a 4px line (owner 2026-10-28, B).
+    // lg: a 6px bar so the 26px control does not look empty around a 4px line.
     { variant: ['solid', 'soft', 'outline', 'ghost'], size: 'lg', className: 'h-6' },
     { variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
     { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
@@ -94,7 +94,7 @@ export const sliderRange = cva('absolute inset-y-0 data-[disabled]:bg-text-disab
   defaultVariants: { tone: 'neutral' },
 });
 
-/** Ruler only: the 12px dot above the line thumb, in the tone solid with the thumb shadow, no ring (owner 2026-10-27). */
+/** Ruler only: the 12px dot above the line thumb, in the tone solid with the thumb shadow, no ring. */
 export const sliderKnob = cva('absolute -top-5 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled', {
   variants: {
     tone: {
@@ -140,16 +140,16 @@ export const sliderThumb = cva(
 );
 
 /**
- * The thumb face: a clean white disc with the thumb shadow. Motion follows the fleet-ui slider (observed 2026-11-28): no
- * hover change; pressing grows the disc to 1.5 with a soft overshoot (a spring peak about 15 % past the travel, settling in about 280ms) and
- * releasing returns to 1 at once (120ms, ease out). The takes-the-ring focus is kept. No motion under prefers-reduced-motion.
+ * The thumb face: a clean white disc with the thumb shadow. No hover change. Pressing grows the disc to 1.5 with a soft
+ * overshoot (a spring peak about 15% past the travel, settling in about 280ms), and releasing returns it to 1 on the quick
+ * ease-out. Focus shows the focus ring. No motion under prefers-reduced-motion.
  * gradient and alpha paint the colour at the value into it (--swatch).
  */
 export const sliderFace = cva(
   [
     'pointer-events-none absolute inset-0 rounded-full shadow-thumb',
     'transition-[scale,box-shadow] duration-quick ease-out motion-reduce:transition-none',
-    'group-active:scale-150 group-active:duration-gentle group-active:ease-[cubic-bezier(0.34,1.9,0.64,1)] group-focus-visible/thumb:shadow-focus',
+    'group-active:scale-150 group-active:duration-gentle group-active:ease-spring-soft group-focus-visible/thumb:shadow-focus',
   ],
   {
     variants: {
@@ -168,14 +168,14 @@ export const sliderFace = cva(
 export const sliderBubble = cva([
   'pointer-events-none absolute bottom-full left-1/2 mb-12 grid h-20 min-w-28 -translate-x-1/2 translate-y-4 scale-90 place-items-center whitespace-nowrap rounded-sm bg-surface-inverse px-6',
   'text-caption font-medium tabular-nums text-text-inverse opacity-0 shadow-thumb-sm',
-  'transition-[opacity,translate,scale] duration-[var(--cs-duration-quick)] ease-[var(--cs-ease-spring)] motion-reduce:transition-none',
+  'transition-[opacity,translate,scale] duration-quick ease-spring motion-reduce:transition-none',
   'group-active:translate-y-0 group-active:scale-100 group-active:opacity-100 group-focus-visible/thumb:translate-y-0 group-focus-visible/thumb:scale-100 group-focus-visible/thumb:opacity-100',
   'group-data-[disabled]:hidden',
 ]);
 
-// ── Row: label + slider + field (was SliderField) ──────────────────────────────────────────────────────────────────
+// ── Row: label + slider + field ──────────────────────────────────────────────────────────────────
 
-/** The row: size steps the gap (8 · 10 · 10 · 12). flex-1 so it fills a flex parent as the bare slider does. */
+/** The row: size steps the gap (8, 10, 10 and 12). flex-1 so it fills a flex parent as the bare slider does. */
 export const sliderRowVariants = cva('flex min-w-0 flex-1 items-center', {
   variants: { size: { xs: 'gap-8', sm: 'gap-10', md: 'gap-10', lg: 'gap-12' } },
   defaultVariants: { size: 'md' },
@@ -187,11 +187,11 @@ export const sliderLabelVariants = cva('w-slider-label-w shrink-0 text-text-seco
   defaultVariants: { size: 'md' },
 });
 
-/** Field column: size-slider-field-w (64px): narrow, so the slider keeps its length in a 240px inspector (owner 2026-10-28, B),
- *  and just wide enough for the italic "Mixed" placeholder next to a % unit (58px clipped it; owner 2026-10-28, round 4). */
+/** Field column: size-slider-field-w (64px): narrow, so the slider keeps its length in a 240px inspector,
+ *  and just wide enough for the italic "Mixed" placeholder next to a % unit (a 58px column clipped it). */
 export const sliderFieldVariants = cva('w-slider-field-w shrink-0');
 
-// ── Discrete forms: levels track, dots and bars (was StepSlider) ──────────────────────────────────────────────────
+// ── Discrete forms: levels track, dots and bars ──────────────────────────────────────────────────
 
 /** Sets --tone-solid, the chosen amount of the discrete forms (filled marks, the current mark ring, the current dot, lit bars). */
 export const sliderToneVars = cva('', {
@@ -225,7 +225,7 @@ export const sliderControlVariants = cva(
 export const sliderLevelsRange = cva('left-0 w-(--fill) transition-[width] duration-snappy ease-snappy');
 
 /** One level mark: 8px hollow dot; filled in the tone up to the current level; the current level is a 16px white thumb
- *  with a 2px tone ring and the small thumb shadow, so it closes the fill (owner 2026-10-28, A). */
+ *  with a 2px tone ring and the small thumb shadow, so it closes the fill. */
 export const sliderMarkVariants = cva([
   'size-8 rounded-full bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] transition-[width,height,background-color,box-shadow] duration-swift ease-standard',
   'data-[state=on]:bg-(--tone-solid) data-[state=on]:shadow-none group-aria-disabled:data-[state=on]:bg-text-disabled data-[state=current]:size-16 data-[state=current]:bg-control-thumb',
@@ -277,7 +277,7 @@ export const sliderBarVariants = cva(
   },
 );
 
-/** Bars only: the level name in text.primary, so the lit glyph and the word read as one value (owner 2026-10-28, C). */
+/** Bars only: the level name in text.primary, so the lit glyph and the word read as one value. */
 export const sliderTextVariants = cva('text-text group-disabled:text-text-disabled');
 
 /** Bars only: the trailing chevron stays quiet (text.tertiary). */

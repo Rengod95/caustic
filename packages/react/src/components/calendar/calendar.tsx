@@ -18,8 +18,8 @@ import {
 
 export interface CalendarShortcut { label: string; value: DateValue }
 
-/** Common props: variant / radius / shadow style the panel, tone the selected endpoints and today mark (and the panel colour), size the day cells. */
-export interface CalendarProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+/** Common props: variant, radius and shadow style the panel; size sets the day cells. */
+export interface CalendarProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'shadow' | 'size'> {
   /** One date or a start–end range. */
   mode?: 'single' | 'range';
   /** Controlled selection: an ISO date in single mode, { from, to } in range mode. */
@@ -48,7 +48,7 @@ const asRange = (v: DateValue | null): DateRange | null => (v == null ? null : t
 /** Month grid for one date or a date range. Dates are ISO strings; no Date objects cross the API. */
 export function Calendar({
   mode = 'range', value, defaultValue, month: monthProp, defaultMonth, today: todayProp, shortcuts = true, inline: _inline, yearRange, defaultMonthPickerOpen,
-  onValueChange, onMonthChange, tone, variant, radius, shadow, size, className, ...props
+  onValueChange, onMonthChange, variant, radius, shadow, size, className, ...props
 }: CalendarProps) {
   const today = todayProp ?? todayIso();
   const [selection, setSelection] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v != null) onValueChange?.(v); } });
@@ -80,7 +80,7 @@ export function Calendar({
   // The range span (endpoints and the days between, also while previewing): one continuous box per week. Corners round
   // only where a week's run of span days starts or ends (week edge, month edge or the range end).
   const spanning = mode === 'range' && lo != null && hi != null && lo !== hi;
-  const inSpan = (d: string) => spanning && monthOf(d) === month && d >= lo! && d <= hi!;
+  const inSpan = (d: string) => spanning && lo != null && hi != null && monthOf(d) === month && d >= lo && d <= hi;
 
   const tabDate = (() => {
     const inMonth = (d: string | null | undefined) => (d && monthOf(d) === month ? d : null);
@@ -110,7 +110,8 @@ export function Calendar({
     if (monthOf(to) !== month) setMonth(monthOf(to)); else setFocused(to);
   };
   const onGridKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const d = (e.target as HTMLElement).closest<HTMLElement>('[data-date]')?.dataset.date;
+    const el = e.target instanceof Element ? e.target : null;
+    const d = el?.closest<HTMLElement>('[data-date]')?.dataset.date;
     if (!d) return;
     const w = weekday(d);
     const target: Record<string, string> = {
@@ -123,7 +124,7 @@ export function Calendar({
   };
 
   return (
-    <div ref={root} data-slot="calendar" data-mode={mode} className={cn(calendarVariants({ tone, variant, radius, shadow }), className)} {...props}>
+    <div ref={root} data-slot="calendar" data-mode={mode} className={cn(calendarVariants({ variant, radius, shadow }), className)} {...props}>
       <div data-slot="calendar-header" className={calendarHeaderVariants()}>
         <IconButton data-slot="calendar-prev" size="xs" label="Previous month" onClick={() => setMonth(addMonths(month, -1))}><ChevronLeft /></IconButton>
         <MonthYearPicker defaultOpen={defaultMonthPickerOpen ?? false} month={month} today={today} yearRange={yearRange} titleId={titleId} onMonth={setMonth} />
@@ -140,7 +141,7 @@ export function Calendar({
             {row.map(d => {
               const outside = monthOf(d) !== month;
               if (outside) {
-                return <button key={d} type="button" role="gridcell" disabled tabIndex={-1} data-slot="calendar-outside-day" data-date={d} aria-label={formatLongDate(d)} className={cn(calendarDayVariants({ tone, size }))}><span>{Number(d.slice(8))}</span></button>;
+                return <button key={d} type="button" role="gridcell" disabled tabIndex={-1} data-slot="calendar-outside-day" data-date={d} aria-label={formatLongDate(d)} className={cn(calendarDayVariants({ size }))}><span>{Number(d.slice(8))}</span></button>;
               }
               const isEnd = sel != null && (d === sel.from || d === sel.to);
               const selected = mode === 'single' ? d === sel?.from : isEnd;
@@ -158,7 +159,7 @@ export function Calendar({
                   data-segment-start={span && (w === 0 || !inSpan(addDays(d, -1))) ? '' : undefined}
                   data-segment-end={span && (w === 6 || !inSpan(addDays(d, 1))) ? '' : undefined}
                   data-today={d === today ? '' : undefined}
-                  className={cn(calendarDayVariants({ tone, size }))}
+                  className={cn(calendarDayVariants({ size }))}
                   onClick={() => pick(d)}
                   onFocus={() => setFocused(d)}
                   onMouseEnter={() => { if (pending) setHover(d); }}
@@ -246,10 +247,16 @@ function PickerColumn({ label, items, value, onChange, onCommit, commitOnClick =
   useEffect(() => reveal(true), []);
 
   const index = Math.max(0, items.findIndex(i => i.key === value));
-  const go = (i: number) => { focusNext.current = true; onChange(items[Math.min(items.length - 1, Math.max(0, i))]!.key); };
+  const go = (i: number) => {
+    const item = items[Math.min(items.length - 1, Math.max(0, i))];
+    if (!item) return;
+    focusNext.current = true;
+    onChange(item.key);
+  };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const steps: Record<string, number> = { ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: items.length - 1, PageUp: index - 5, PageDown: index + 5 };
-    if (e.key in steps) { e.preventDefault(); go(steps[e.key]!); }
+    const to = steps[e.key];
+    if (typeof to === 'number') { e.preventDefault(); go(to); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onCommit(); }
   };
 

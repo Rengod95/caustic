@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Gap2, Radius2, Tone2 } from '../../lib/common-props.ts';
+import type { Gap2, Radius2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -28,8 +28,6 @@ export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | '
   onValueChange?: (value: string[]) => void;
   /** Class names for the outer container. */
   containerClassName?: string;
-  /** Colour family of the field: the edge (outline, subtle) or the fill (subtle, soft). neutral is the border and the grey. */
-  tone?: Tone2;
   /** Field face: outline (default), subtle or soft. */
   variant?: TagInputVariant;
   /** Field corner by radius token. */
@@ -49,7 +47,7 @@ const keyOf = (list: string[], i: number) => JSON.stringify([list[i], list.slice
 
 /** Enters a list of short strings as removable tags (Chips). */
 export function TagInput({
-  value, defaultValue, delimiters = DEFAULT_DELIMITERS, allowDuplicates = false, invalid, disabled, tone, variant, radius, gap, size: sizeProp, id, onValueChange,
+  value, defaultValue, delimiters = DEFAULT_DELIMITERS, allowDuplicates = false, invalid, disabled, variant, radius, gap, size: sizeProp, id, onValueChange,
   onKeyDown, className, containerClassName, ...props
 }: TagInputProps) {
   const field = useFieldContext();
@@ -99,7 +97,7 @@ export function TagInput({
       data-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
       data-size={size ?? 'md'}
-      className={cn(tagInputVariants({ tone, variant, size, radius, gap }), containerClassName)}
+      className={cn(tagInputVariants({ variant, size, radius, gap }), containerClassName)}
       onMouseDown={e => { if (e.target !== control.current && !(e.target as HTMLElement).closest('button')) { e.preventDefault(); control.current?.focus(); } }}
     >
       {/* Tags are Chips on the tag scale (sm) with the remove button. Radius sm, one step under the token chip, so they sit concentric in the field. */}
