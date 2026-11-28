@@ -32,6 +32,9 @@ The default value is marked with *.
 - `variant`: solid*, subtle, soft, outline, ghost. Emphasis of the hot counts (strongest first). solid (default) = the tone solid pill with the on text (neutral: surface-inverse, ink); subtle = soft pill with a 1px inside tone edge (neutral: border); soft = wash pill with the tone text; outline = 1px tone edge; ghost = the tone text alone.
 - `size`: xs, sm, md*, lg.
 
+On `NavListItem`:
+- `status`: done, review, running, failed.
+
 ## Props of `NavList`
 
 - `aria-label`: `string`, required. Accessible name of the landmark ("Workspace").
@@ -39,9 +42,13 @@ The default value is marked with *.
 
 ## Events
 
-- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add button of a group is activated (NavListGroup prop, with addLabel)
 - `onClick(MouseEvent<HTMLElement, MouseEvent>)`: an item is activated (NavListItem prop)
 - `onSelect(SyntheticEvent<HTMLElement, Event>)`: an item is activated by pointer, Enter or Space (NavListItem prop; for rows that switch a view in place, such as pages and sessions)
+
+On `NavListGroup`:
+- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add button of a group is activated (NavListGroup prop, with addLabel)
+
+On `NavListItem`:
 - `onExpandedChange(boolean)`: a disclosure item or sub-item is activated; the argument is the new expanded state (NavListItem / NavListSubItem prop)
 
 ## Parts

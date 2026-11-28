@@ -1737,8 +1737,10 @@ The default value is marked with *.
 
 ## Events
 
-- `onOpenChange(boolean)`: 
 - `onValueChange(string | string[])`: an item is opened or closed
+
+On `Disclosure`:
+- `onOpenChange(boolean)`: 
 
 ## Parts
 
@@ -2688,6 +2690,7 @@ The default value is marked with *.
 
 ## Events
 
+On `BreadcrumbEllipsis`:
 - `onPressedChange(boolean)`: 
 
 ## Parts
@@ -3458,6 +3461,12 @@ The default value is marked with *.
 - `divided`: true, false*.
 - `size`: xs, sm, md*, lg.
 
+On `CardHeader`:
+- `headerAlign`: center, start*.
+
+On `CardFooter`:
+- `footer`: start*, end, block, divided.
+
 ## Props of `Card`
 
 - `children`: `ReactNode`. Parts: header, body, footer, or any other section.
@@ -3569,6 +3578,9 @@ The default value is marked with *.
 - `variant`: solid, soft*, outline, ghost. Emphasis of the kind tags, in their kind colour: soft (default), solid, outline (border ring, no fill) or ghost (text only).
 - `radius`: none*, xs, sm, md, lg, xl. Corner radius of the list; none is its own (the list has no fill, so it shows only with an elevation).
 - `size`: xs, sm, md*, lg.
+
+On `ChangeDetailItem`:
+- `kind`: del, mod*, add. Kind of change: modified, added, deleted.
 
 ## Props of `ChangeDetail`
 
@@ -4163,6 +4175,12 @@ The default value is marked with *.
 - `radius`: none, xs, sm, md*, lg, xl. Card corner radius (BlockRadius2: a container takes no full). Default md.
 - `size`: xs, sm, md*, lg.
 
+On `CodeDiffLine`:
+- `kind`: add, context*, remove. CodeDiffLine kind. add = success wash with a + sign; remove = danger wash with a − sign.
+
+On `CodeDiffToken`:
+- `syntax`: string, property, keyword*, comment. CodeDiffToken kind.
+
 ## Props of `CodeDiff`
 
 - `actions`: `boolean`, default `true`. CodeDiff: show Reject and Accept in the header. CodeDiffHunk: show them in the hunk header.
@@ -4174,10 +4192,14 @@ The default value is marked with *.
 
 ## Events
 
-- `onDecide("accepted" | "rejected")`: a hunk Reject or Accept is activated
-- `onComment()`: the add-comment button of a line is activated
 - `onAccept(MouseEvent<HTMLButtonElement, MouseEvent>)`: Accept is activated
 - `onReject(MouseEvent<HTMLButtonElement, MouseEvent>)`: Reject is activated
+
+On `CodeDiffHunk`:
+- `onDecide("accepted" | "rejected")`: a hunk Reject or Accept is activated
+
+On `CodeDiffLine`:
+- `onComment()`: the add-comment button of a line is activated
 
 ## Parts
 
@@ -4294,10 +4316,14 @@ The default value is marked with *.
 - `onFieldCommit(ColorPickerChange)`: Exactly one field commits: a valid Enter or blur, the release of a scrub, an arrow step, or a discrete choice. Raised before onValueChange. The handler may return false to reject. The part then keeps the draft, marks that field invalid until the next edit, Escape, or a new value prop, shows the value prop again for a discrete control, and does not raise onValueChange.
 - `onFieldFocus({ field: "hex" | "alphaField" | "hsvH" | "hsvS" | "hsvV"; })`: Focus enters a field, or a scrub or drag starts on its label (NumberField onScrubStart). Your code takes the reservation for that field here. Not raised while the field is reserved or disabled.
 - `onModeChange(PickerMode)`: a header tab is chosen
-- `onOpenChange(boolean)`: 
 - `onPaintTypeChange(PaintType)`: a paint type is chosen
 - `onPreviewChange(ColorValue | null)`: Only with commitMode "release": a drag is in progress, and the value previews without a commit. The payload is null when the drag ends or Escape cancels it. onValueChange follows once on release. Applies to plane, hue, and alpha drags and the eyedropper pick.
 - `onValueChange(ColorValue)`: the plane, a slider, the hex field, the alpha field, a swatch or the eyedropper changes the color
+
+On `ColorPickerPopover`:
+- `onOpenChange(boolean)`: 
+
+On `ColorPickerPlane`:
 - `onValueCommit(PlaneValue)`: 
 
 ## Parts
@@ -4779,6 +4805,13 @@ Built from [combobox](combobox.md), [dialog](dialog.md), [kbd](kbd.md).
 - Use [input](input.md) instead when a single-line question or search is enough.
 - If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
 
+## Variants
+
+The default value is marked with *.
+
+On `ComposerChip`:
+- `radius`: none, xs, sm, md, lg, xl, full.
+
 ## Props of `Composer`
 
 - `actions`: `ReactNode`. Footer chips at the start, after the attach button.
@@ -4801,10 +4834,12 @@ Built from [combobox](combobox.md), [dialog](dialog.md), [kbd](kbd.md).
 ## Events
 
 - `onSubmit(string)`: Enter (without Shift, not while composing an IME) or send is pressed with non-blank text; the text is passed trimmed
-- `onRemove(MouseEvent<HTMLButtonElement, MouseEvent>)`: 
 - `onAttach()`: the attach button is pressed
 - `onStop()`: the stop control is pressed
 - `onValueChange(string)`: the text changes
+
+On `ComposerImage`:
+- `onRemove(MouseEvent<HTMLButtonElement, MouseEvent>)`: 
 
 ## Parts
 
@@ -5917,6 +5952,8 @@ The default value is marked with *.
 ## Events
 
 - `onClick(MouseEvent<HTMLDivElement, MouseEvent>)`: FloatingBarItem prop: an item is activated by pointer, Enter or Space and is not disabled
+
+On `FloatingBarItem`:
 - `onPressedChange(boolean)`: FloatingBarItem prop: a toggle item is activated; the argument is the new on state
 
 ## Parts
@@ -6177,13 +6214,15 @@ The default value is marked with *.
 ## Events
 
 - `onSelectedChange(number)`: A stop is selected by its dot, strip handle, or row, or after an add.
-- `onStopsChange(GradientStop[])`: 
 - `onDraftChange(GradientEditorDraft)`: The text of a numeric field changes. error is empty, syntax, or range. dirty is true while the text differs from the committed value. field names the field. For a stop row, the payload also carries index. The hex draft of a stop uses field stopColor, and value is the uppercase digits (a string).
 - `onFieldBlur({ field: GradientEditorField; index?: number | undefined; dirty: boolean; })`: Focus leaves a field after its commit decision. dirty is true while an invalid or uncommitted draft stays in it, so your code keeps the reservation and the selection guard.
 - `onFieldCommit(GradientChange)`: Exactly one field commits: a valid Enter or blur, the release of a scrub, an arrow step, or a discrete choice. Raised before onValueChange. The handler may return false to reject. The part then keeps the draft, marks that field invalid until the next edit, Escape, or a new value prop, shows the value prop again for a discrete control, and does not raise onValueChange.
 - `onFieldFocus({ field: GradientEditorField; index?: number | undefined; })`: Focus enters a field, or a scrub or drag starts on its label (NumberField onScrubStart). Your code takes the reservation for that field here. Not raised while the field is reserved or disabled.
 - `onPreviewChange(GradientEditorValue | null)`: Only with commitMode "release": a scrub or drag is in progress, and the value previews without a commit. The payload is null when the gesture ends or Escape cancels it. onValueChange follows once on release. Applies to handle, dot, strip, and dial drags.
 - `onValueChange(GradientEditorValue)`: A handle, a dot, the strip, the type switch, the angle controls, a stop row, or a Start & end field changes the gradient.
+
+On `GradientEditorStrip`:
+- `onStopsChange(GradientStop[])`: 
 
 ## Keyboard
 
@@ -6575,6 +6614,9 @@ The default value is marked with *.
 - `variant`: solid, subtle, soft*, outline, ghost. Emphasis of the bound selectors. soft: soft 3 fill (default). solid: solid 9 fill, with the on text and glyphs (neutral uses ink). outline: border 6 edge, no fill. ghost: no fill or edge, tone glyphs only.
 - `size`: xs, sm, md*, lg.
 
+On `InspectorBindingsRow`:
+- `binding`: mixed, bound*. mixed: the selection uses several values. The selector gets a warning tint, and a count badge replaces Unbind.
+
 ## Props of `InspectorBindings`
 
 - `addDisabled`: `boolean`, default `false`. Disables the add row.
@@ -6583,10 +6625,12 @@ The default value is marked with *.
 
 ## Events
 
+- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: Fires when the add row is activated.
+
+On `InspectorBindingsRow`:
 - `onPick(MouseEvent<HTMLButtonElement, MouseEvent>)`: InspectorBindingsRow prop. Fires when the selector is activated, so your code can open the token picker.
 - `onUnbind(MouseEvent<HTMLButtonElement, MouseEvent>)`: InspectorBindingsRow prop. Fires when Unbind is activated.
 - `onValueChange(string)`: InspectorBindingsRow event. Fires when an option of the options selector is chosen. It does not fire while the row is disabled or read-only.
-- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: Fires when the add row is activated.
 
 ## Keyboard
 
@@ -6893,6 +6937,9 @@ The default value is marked with *.
 - `dividers`: true*, false.
 - `reorder`: true, false*.
 
+On `ListRow`:
+- `tint`: coral, iris*, mint, amber, slate.
+
 ## Props of `List`
 
 - `announce`: `((event: ListReorderAnnouncement) => string) | ((event: ListReorderAnnouncement) => string)`. List prop, required when reorderable. Builds the text of the polite live region from { type: "picked" | "moved" | "dropped" | "cancelled"; title; position; size } (position is 1-based; for "cancelled" the original position). No built-in default.
@@ -6917,12 +6964,16 @@ The default value is marked with *.
 
 ## Events
 
-- `onAction({ id: string; })`: a row action is activated (ListRow prop); a swipe row closes afterwards
 - `onClick(MouseEvent<HTMLDivElement, MouseEvent>)`: the row trigger is activated by pointer, Enter or Space (ListRow prop)
-- `onOpenChange(boolean)`: swipe actions: the row opens or closes by swipe, tap, Escape, outside press or focus entering the tray (ListRow prop)
-- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add row is activated (ListAddRow prop)
 - `onReorder(ListReorderEvent)`: a row is dropped at a new position, by pointer or keyboard (List prop). from and to are zero-based; order is the full new order. Not called for a drop in place or a cancel.
 - `onValueChange(string | string[])`: the selection changes (List prop): single mode reports the chosen value, multiple mode the full new array in row order
+
+On `ListRow`:
+- `onAction({ id: string; })`: a row action is activated (ListRow prop); a swipe row closes afterwards
+- `onOpenChange(boolean)`: swipe actions: the row opens or closes by swipe, tap, Escape, outside press or focus entering the tray (ListRow prop)
+
+On `ListAddRow`:
+- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add row is activated (ListAddRow prop)
 
 ## Parts
 
@@ -7294,8 +7345,10 @@ The default value is marked with *.
 
 ## Events
 
-- `onSelect(SyntheticEvent<HTMLDivElement, Event>)`: an item is activated by pointer, Enter or Space (MenuItem prop)
 - `onOpenChange(boolean)`: Escape, selecting an item or an outside press closes it; the trigger opens it
+
+On `MenuItem`:
+- `onSelect(Event)`: an item is activated by pointer, Enter or Space (MenuItem prop)
 
 ## Parts
 
@@ -7482,6 +7535,9 @@ The default value is marked with *.
 - `variant`: solid*, subtle, soft, outline, ghost. Emphasis of the hot counts (strongest first). solid (default) = the tone solid pill with the on text (neutral: surface-inverse, ink); subtle = soft pill with a 1px inside tone edge (neutral: border); soft = wash pill with the tone text; outline = 1px tone edge; ghost = the tone text alone.
 - `size`: xs, sm, md*, lg.
 
+On `NavListItem`:
+- `status`: done, review, running, failed.
+
 ## Props of `NavList`
 
 - `aria-label`: `string`, required. Accessible name of the landmark ("Workspace").
@@ -7489,9 +7545,13 @@ The default value is marked with *.
 
 ## Events
 
-- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add button of a group is activated (NavListGroup prop, with addLabel)
 - `onClick(MouseEvent<HTMLElement, MouseEvent>)`: an item is activated (NavListItem prop)
 - `onSelect(SyntheticEvent<HTMLElement, Event>)`: an item is activated by pointer, Enter or Space (NavListItem prop; for rows that switch a view in place, such as pages and sessions)
+
+On `NavListGroup`:
+- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: the add button of a group is activated (NavListGroup prop, with addLabel)
+
+On `NavListItem`:
 - `onExpandedChange(boolean)`: a disclosure item or sub-item is activated; the argument is the new expanded state (NavListItem / NavListSubItem prop)
 
 ## Parts
@@ -8185,6 +8245,13 @@ Used by [auto-layout](auto-layout.md), [combobox](combobox.md), [constraints-con
 
 - Use [alert](alert.md) instead when there is a single message rather than a list of findings.
 - If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+On `PolicyFindingsItem`:
+- `severity`: warning, error*, pass. Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.
 
 ## Props of `PolicyFindings`
 
@@ -9560,6 +9627,12 @@ The default value is marked with *.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface (a container takes no full corner). Unset keeps md, the List corner.
 - `gap`: none, xs, sm, md, lg, xl, auto*. Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `size`: xs, sm, md*, lg.
+
+On `SettingsRow`:
+- `layout`: inline*, stacked. Row layout. inline (default): label block on the left, control on the right, for short controls such as a switch, select or number field. stacked: control full width under the label, for paths, lists, tables and code.
+
+On `SettingsNote`:
+- `status`: neutral, success, warning*, danger, info.
 
 ## Props of `SettingsList`
 

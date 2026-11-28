@@ -41,8 +41,10 @@ The default value is marked with *.
 
 ## Events
 
-- `onOpenChange(boolean)`: 
 - `onValueChange(string | string[])`: an item is opened or closed
+
+On `Disclosure`:
+- `onOpenChange(boolean)`: 
 
 ## Parts
 

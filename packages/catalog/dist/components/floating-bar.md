@@ -38,6 +38,8 @@ The default value is marked with *.
 ## Events
 
 - `onClick(MouseEvent<HTMLDivElement, MouseEvent>)`: FloatingBarItem prop: an item is activated by pointer, Enter or Space and is not disabled
+
+On `FloatingBarItem`:
 - `onPressedChange(boolean)`: FloatingBarItem prop: a toggle item is activated; the argument is the new on state
 
 ## Parts

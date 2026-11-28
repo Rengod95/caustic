@@ -8,15 +8,19 @@ import type { ReactNode } from 'react';
  */
 export interface Fixture {
   id: string;
-  render: (props: Record<string, unknown>) => ReactNode;
+  /** `props` holds what the root takes; `parts` holds the event recorders of its parts (the catalog's non-root owners), for a fixture that routes them to one part. */
+  render: (props: Record<string, unknown>, parts?: Record<string, unknown>) => ReactNode;
   examples: Record<string, () => ReactNode>;
   /** Optional wrapper for cases (e.g. a fixed-width column or an open overlay container). */
   frame?: (children: ReactNode) => ReactNode;
 }
 
+/** A render that also wants the part events: they are merged under the root props. */
+export const withParts = (render: (props: Record<string, unknown>) => ReactNode): Fixture['render'] => (props, parts = {}) => render({ ...parts, ...props });
+
 export const defineFixture = (f: Fixture) => f;
 
-/** The props without the given keys: the harness injects a recorder for every event of the catalog entry, including events of parts, which the root must not receive. */
+/** The props without the given keys, for a fixture that leaves one of the harness-injected props unset. */
 export function without(props: Record<string, unknown>, ...keys: string[]): Record<string, unknown> {
   return Object.fromEntries(Object.entries(props).filter(([key]) => !keys.includes(key)));
 }

@@ -36,13 +36,10 @@ function switchesOf(entry: CatalogComponent): { name: string; default: boolean }
     p.type.trim() === 'boolean' && name !== 'asChild' && playable(p) ? [{ name, default: p.default === true }] : []);
 }
 
-/** Events the playground records on the main export. The catalog lists the events of every export of the component, so an
- *  event that only a sub-part declares (Accordion's onOpenChange belongs to Disclosure) is left out: the root would hand it
- *  to a DOM element. Its own handlers, and the DOM handlers no export declares (onClick), stay. */
+/** Events the playground records on the main export: the ones the catalog marks as owned by the root. Events of a part
+ *  (Accordion's onOpenChange belongs to Disclosure) are left out, since the root would hand them to a DOM element. */
 function rootEventsOf(entry: CatalogComponent): string[] {
-  const own = entry.exportProps[entry.name] ?? {};
-  const subparts = new Set(Object.entries(entry.exportProps).flatMap(([name, props]) => (name === entry.name ? [] : Object.keys(props))));
-  return Object.keys(entry.events).filter(name => Object.hasOwn(own, name) || !subparts.has(name));
+  return Object.entries(entry.events).filter(([, e]) => e.owner === 'root').map(([name]) => name);
 }
 
 // ───────────────────────── Playground

@@ -28,6 +28,9 @@ The default value is marked with *.
 - `radius`: none*, xs, sm, md, lg, xl. Corner radius of the list; none is its own (the list has no fill, so it shows only with an elevation).
 - `size`: xs, sm, md*, lg.
 
+On `ChangeDetailItem`:
+- `kind`: del, mod*, add. Kind of change: modified, added, deleted.
+
 ## Props of `ChangeDetail`
 
 - `aria-label`: `string`. Accessible name of the list.

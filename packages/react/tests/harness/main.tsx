@@ -47,9 +47,8 @@ function catalogDefaults(id: string): Json {
   if (isRecord(entry.variants)) {
     for (const [axis, spec] of Object.entries(entry.variants)) {
       if (!isRecord(spec) || spec.default === undefined || spec.default === 'true' || spec.default === 'false') continue;
-      // A compound axis name (barSize, chipVariant) belongs to a part of the component, not to its root: on the root it
-      // would reach the DOM as an unknown attribute. The root's own axes are single words (size, variant, radius, stepGap is a documented prop).
-      if (/[A-Z]/.test(axis) && !(isRecord(entry.props) && axis in entry.props)) continue;
+      // An axis a part owns would reach the DOM as an unknown attribute on the root.
+      if (spec.owner !== 'root') continue;
       props[axis] = spec.default;
     }
   }
@@ -57,9 +56,11 @@ function catalogDefaults(id: string): Json {
   return props;
 }
 
-function catalogEvents(id: string): string[] {
+/** The event names of the catalog entry, those the root owns or those its parts own. */
+function catalogEvents(id: string, owner: 'root' | 'parts'): string[] {
   const events = catalogEntry(id).events;
-  return isRecord(events) ? Object.keys(events) : [];
+  if (!isRecord(events)) return [];
+  return Object.entries(events).filter(([, spec]) => isRecord(spec) && (spec.owner === 'root') === (owner === 'root')).map(([name]) => name);
 }
 
 // Event objects keep only their type; everything else goes through JSON, so recorded payloads compare as plain data.
@@ -75,18 +76,18 @@ function serialize(value: unknown): unknown {
   }
 }
 
-/** One recorder per event prop of the component; each call lands in window.__EVENTS__. */
-function recorders(id: string): Record<string, (...args: unknown[]) => void> {
-  return Object.fromEntries(catalogEvents(id).map(name => [name, (...args: unknown[]) => {
+/** One recorder per event prop of the component or of its parts; each call lands in window.__EVENTS__. */
+function recorders(id: string, owner: 'root' | 'parts'): Record<string, (...args: unknown[]) => void> {
+  return Object.fromEntries(catalogEvents(id, owner).map(name => [name, (...args: unknown[]) => {
     const event: RecordedEvent = { name, args: args.map(serialize) };
     window.__EVENTS__.push(event);
   }]));
 }
 
 function defaultCase(id: string, fixture: Fixture, props: Json): ReactNode {
-  const merged: Json = { ...recorders(id), ...catalogDefaults(id), ...(window.__PROPS__ ?? {}), ...props };
+  const merged: Json = { ...recorders(id, 'root'), ...catalogDefaults(id), ...(window.__PROPS__ ?? {}), ...props };
   const frame = fixture.frame ?? ((node: ReactNode) => node);
-  return <div className="cases"><div className="case" data-case="default">{frame(fixture.render(merged))}</div></div>;
+  return <div className="cases"><div className="case" data-case="default">{frame(fixture.render(merged, recorders(id, 'parts')))}</div></div>;
 }
 
 function exampleFrame(fixture: Fixture, key: string): ReactNode {

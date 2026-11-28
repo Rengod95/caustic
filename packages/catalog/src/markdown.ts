@@ -5,6 +5,14 @@ import type { Catalog, CatalogComponent, CatalogProp, SemanticValue } from './sc
 
 const link = (label: string, path: string) => `[${label}](${path})`;
 const code = (s: string) => `\`${s}\``;
+/** The part exports that own some of the items, in first-seen order ('root' is not a part). */
+const owners = (items: { owner: string }[]): string[] => [...new Set(items.map(i => i.owner))].filter(o => o !== 'root');
+/** Root lines first, then one `On <Part>:` block per owning part. */
+function grouped<T extends { owner: string }>(entries: [string, T][], line: (e: [string, T]) => string, rootExtra: string[] = []): string[] {
+  const out = [...entries.filter(([, v]) => v.owner === 'root').map(line), ...rootExtra];
+  for (const owner of owners(entries.map(([, v]) => v))) out.push(...(out.length ? [''] : []), `On ${code(owner)}:`, ...entries.filter(([, v]) => v.owner === owner).map(line));
+  return out;
+}
 const fmtDefault = (v: unknown) => (typeof v === 'string' ? v : JSON.stringify(v));
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
 const MAX_EXAMPLES = 2;
@@ -113,12 +121,12 @@ export function componentMd(catalog: Catalog, c: CatalogComponent, maxExamples =
   }
   L.push(`- If nothing here fits your situation, see ${link('When no component fits', '../guide.md#when-no-component-fits')} and do not force this component in.`, '');
 
-  const variantKeys = new Set([...Object.keys(c.variants), ...(c.sizes ? ['size'] : [])]);
+  const variantKeys = new Set([...Object.entries(c.variants).filter(([, v]) => v.owner === 'root').map(([k]) => k), ...(c.sizes ? ['size'] : [])]);
   if (Object.keys(c.variants).length || c.sizes) {
     L.push('## Variants', '', 'The default value is marked with *.', '');
     const fmt = (values: string[], dflt?: string) => values.map(v => (v === dflt ? `${v}*` : v)).join(', ');
-    for (const [k, v] of Object.entries(c.variants)) L.push(`- ${code(k)}: ${fmt(v.values, v.default)}.${v.description ? ` ${oneLine(v.description)}` : ''}`);
-    if (c.sizes && !c.variants.size) L.push(`- ${code('size')}: ${fmt(c.sizes.values, c.sizes.default)}.`);
+    const variantLine = ([k, v]: [string, CatalogComponent['variants'][string]]) => `- ${code(k)}: ${fmt(v.values, v.default)}.${v.description ? ` ${oneLine(v.description)}` : ''}`;
+    L.push(...grouped(Object.entries(c.variants), variantLine, c.sizes && !c.variants.size ? [`- ${code('size')}: ${fmt(c.sizes.values, c.sizes.default)}.`] : []));
     L.push('');
   }
 
@@ -127,7 +135,11 @@ export function componentMd(catalog: Catalog, c: CatalogComponent, maxExamples =
     L.push(`## Props of ${code(c.name)}`, '', ...props.map(([k, p]) => propLine(k, p)), '');
   }
   const events = Object.entries(c.events);
-  if (events.length) L.push('## Events', '', ...events.map(([k, e]) => `- ${code(`${k}(${e.payload})`)}: ${oneLine(e.when)}`), '');
+  if (events.length) {
+    const eventLine = ([k, e]: [string, CatalogComponent['events'][string]]) => `- ${code(`${k}(${e.payload})`)}: ${oneLine(e.when)}`;
+    L.push('## Events', '', ...grouped(events, eventLine));
+    L.push('');
+  }
 
   const named = c.parts.filter(p => p.slot);
   if (c.parts.length > 1 || named.some(p => p.parent)) {

@@ -21,7 +21,7 @@ const isProp = (v: unknown): v is CatalogProp =>
 const isSlot = (v: unknown): v is CatalogSlot =>
   isRecord(v) && typeof v.slot === 'string' && typeof v.dataSlot === 'string' && typeof v.el === 'string'
   && typeof v.optional === 'boolean' && (v.parent === undefined || typeof v.parent === 'string');
-const isEvent = (v: unknown): v is CatalogEvent => isRecord(v) && typeof v.payload === 'string' && typeof v.when === 'string';
+const isEvent = (v: unknown): v is CatalogEvent => isRecord(v) && typeof v.payload === 'string' && typeof v.when === 'string' && typeof v.owner === 'string';
 const isExample = (v: unknown): v is CatalogExample =>
   isRecord(v) && typeof v.id === 'string' && typeof v.title === 'string' && (v.code === undefined || typeof v.code === 'string');
 const isEntry = (v: unknown): v is CatalogComponent =>

@@ -1,6 +1,6 @@
 import { Component, File, Folder, House, Image, Maximize, MessageSquare, Plus, Scan, SquareDashed, SwatchBook, ZoomIn, ZoomOut } from '../../icons/index.ts';
 import { useId, type ReactNode } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, withParts } from '../../lib/fixture.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 import { Menu, MenuItem } from '../menu/menu.tsx';
@@ -48,7 +48,7 @@ function Cases(raw: Partial<NavListProps> & Partial<ItemCaseProps> & Pick<NavLis
 export default defineFixture({
   id: 'nav-list',
   frame,
-  render: raw => <Cases {...(raw as Parameters<typeof Cases>[0])} />,
+  render: withParts(raw => <Cases {...(raw as Parameters<typeof Cases>[0])} />),
   examples: {
     'navigation-list': () => (
       <div className="mx-auto w-full max-w-[calc(var(--spacing)*260)]">

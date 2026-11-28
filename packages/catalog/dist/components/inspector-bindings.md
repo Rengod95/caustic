@@ -27,6 +27,9 @@ The default value is marked with *.
 - `variant`: solid, subtle, soft*, outline, ghost. Emphasis of the bound selectors. soft: soft 3 fill (default). solid: solid 9 fill, with the on text and glyphs (neutral uses ink). outline: border 6 edge, no fill. ghost: no fill or edge, tone glyphs only.
 - `size`: xs, sm, md*, lg.
 
+On `InspectorBindingsRow`:
+- `binding`: mixed, bound*. mixed: the selection uses several values. The selector gets a warning tint, and a count badge replaces Unbind.
+
 ## Props of `InspectorBindings`
 
 - `addDisabled`: `boolean`, default `false`. Disables the add row.
@@ -35,10 +38,12 @@ The default value is marked with *.
 
 ## Events
 
+- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: Fires when the add row is activated.
+
+On `InspectorBindingsRow`:
 - `onPick(MouseEvent<HTMLButtonElement, MouseEvent>)`: InspectorBindingsRow prop. Fires when the selector is activated, so your code can open the token picker.
 - `onUnbind(MouseEvent<HTMLButtonElement, MouseEvent>)`: InspectorBindingsRow prop. Fires when Unbind is activated.
 - `onValueChange(string)`: InspectorBindingsRow event. Fires when an option of the options selector is chosen. It does not fire while the row is disabled or read-only.
-- `onAdd(MouseEvent<HTMLButtonElement, MouseEvent>)`: Fires when the add row is activated.
 
 ## Keyboard
 

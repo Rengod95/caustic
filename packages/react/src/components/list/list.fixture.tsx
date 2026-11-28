@@ -1,5 +1,5 @@
 import { Archive, Bell, Component, Copy, Diamond, Download, Ellipsis, Flag, Frame, KeyRound, Trash2, User, WandSparkles } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, withParts } from '../../lib/fixture.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -61,7 +61,7 @@ type Props = Record<string, unknown> & {
 
 export default defineFixture({
   id: 'list',
-  render: props => {
+  render: withParts(props => {
     const {
       selectionMode = 'none', reorderable = false, rowActions = 'none', tint, dragging, defaultValue, defaultOpen,
       onClick, onAction, onOpenChange, onAdd, onValueChange, onReorder, ...rest
@@ -135,7 +135,7 @@ export default defineFixture({
         <ListGroupFooter>Changes apply to the whole workspace.</ListGroupFooter>
       </ListGroup>
     );
-  },
+  }),
   frame: children => <div className="w-440">{children}</div>,
   examples: {
     'grouped-list': () => (

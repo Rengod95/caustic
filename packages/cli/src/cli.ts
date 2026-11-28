@@ -248,7 +248,7 @@ function docs(p: Parsed, asJson: boolean) {
 export function showData(c: CatalogComponent, depth: Depth) {
   const brief = { id: c.id, name: c.name, category: c.category, intent: c.intent, roles: c.roles, alsoFits: c.alsoFits, placement: c.placement, import: c.import, parts: c.parts.map(p => ({ name: p.name, slot: p.slot, el: p.el, ...(p.parent ? { parent: p.parent } : {}) })) };
   if (depth === 'brief') return brief;
-  const api = { ...brief, exports: c.exports, exportProps: c.exportProps, props: Object.fromEntries(Object.entries(c.props).map(([k, v]) => [k, { type: v.type, ...(v.default !== undefined ? { default: v.default } : {}), required: v.required, ...(v.values ? { values: v.values } : {}), ...(v.deprecated ? { deprecated: true } : {}) }])), variants: Object.fromEntries(Object.entries(c.variants).map(([k, v]) => [k, { values: v.values, default: v.default }])), ...(c.sizes ? { sizes: c.sizes } : {}), events: c.events, a11y: { labelRequired: c.a11y.labelRequired }, flags: c.flags };
+  const api = { ...brief, exports: c.exports, exportProps: c.exportProps, props: Object.fromEntries(Object.entries(c.props).map(([k, v]) => [k, { type: v.type, ...(v.default !== undefined ? { default: v.default } : {}), required: v.required, ...(v.values ? { values: v.values } : {}), ...(v.deprecated ? { deprecated: true } : {}) }])), variants: Object.fromEntries(Object.entries(c.variants).map(([k, v]) => [k, { values: v.values, default: v.default, owner: v.owner }])), ...(c.sizes ? { sizes: c.sizes } : {}), events: c.events, a11y: { labelRequired: c.a11y.labelRequired }, flags: c.flags };
   if (depth === 'api') return api;
   return c;
 }
@@ -268,11 +268,11 @@ function showText(c: CatalogComponent, depth: Depth): string[] {
   if (depth === 'brief') return lines;
 
   const full = depth === 'full';
-  const variantKeys = new Set([...Object.keys(c.variants), ...(c.sizes ? ['size'] : [])]);
+  const variantKeys = new Set([...Object.entries(c.variants).filter(([, v]) => v.owner === 'root').map(([k]) => k), ...(c.sizes ? ['size'] : [])]);
   if (Object.keys(c.variants).length || c.sizes) {
     lines.push('variants (* = default):');
     for (const [k, v] of Object.entries(c.variants)) {
-      lines.push(`  ${k}: ${valueList(v.values, v.default)}`);
+      lines.push(`  ${k}: ${valueList(v.values, v.default)}${v.owner !== 'root' ? `  (on ${v.owner})` : ''}`);
       if (full && v.description) lines.push(`      ${v.description}`);
     }
     if (c.sizes) lines.push(`  size: ${valueList(c.sizes.values, c.sizes.default)}`);
@@ -301,7 +301,7 @@ function showText(c: CatalogComponent, depth: Depth): string[] {
   const events = Object.entries(c.events);
   if (events.length) {
     lines.push('events:');
-    for (const [k, e] of events) lines.push(`  ${k}(${e.payload}): ${e.when}`);
+    for (const [k, e] of events) lines.push(`  ${k}(${e.payload})${e.owner !== 'root' ? ` [on ${e.owner}]` : ''}: ${e.when}`);
   }
   if (c.a11y.labelRequired) lines.push('a11y: needs an accessible name (aria-label, aria-labelledby or label)');
   const flags = [c.flags.floating && 'floating (may use glass)', c.flags.agent && 'agent (may use the spectrum)', c.flags.field && 'field (owns its focus)'].filter(Boolean);

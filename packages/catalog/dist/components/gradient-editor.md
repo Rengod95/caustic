@@ -47,13 +47,15 @@ The default value is marked with *.
 ## Events
 
 - `onSelectedChange(number)`: A stop is selected by its dot, strip handle, or row, or after an add.
-- `onStopsChange(GradientStop[])`: 
 - `onDraftChange(GradientEditorDraft)`: The text of a numeric field changes. error is empty, syntax, or range. dirty is true while the text differs from the committed value. field names the field. For a stop row, the payload also carries index. The hex draft of a stop uses field stopColor, and value is the uppercase digits (a string).
 - `onFieldBlur({ field: GradientEditorField; index?: number | undefined; dirty: boolean; })`: Focus leaves a field after its commit decision. dirty is true while an invalid or uncommitted draft stays in it, so your code keeps the reservation and the selection guard.
 - `onFieldCommit(GradientChange)`: Exactly one field commits: a valid Enter or blur, the release of a scrub, an arrow step, or a discrete choice. Raised before onValueChange. The handler may return false to reject. The part then keeps the draft, marks that field invalid until the next edit, Escape, or a new value prop, shows the value prop again for a discrete control, and does not raise onValueChange.
 - `onFieldFocus({ field: GradientEditorField; index?: number | undefined; })`: Focus enters a field, or a scrub or drag starts on its label (NumberField onScrubStart). Your code takes the reservation for that field here. Not raised while the field is reserved or disabled.
 - `onPreviewChange(GradientEditorValue | null)`: Only with commitMode "release": a scrub or drag is in progress, and the value previews without a commit. The payload is null when the gesture ends or Escape cancels it. onValueChange follows once on release. Applies to handle, dot, strip, and dial drags.
 - `onValueChange(GradientEditorValue)`: A handle, a dot, the strip, the type switch, the angle controls, a stop row, or a Start & end field changes the gradient.
+
+On `GradientEditorStrip`:
+- `onStopsChange(GradientStop[])`: 
 
 ## Keyboard
 

@@ -22,6 +22,13 @@
 - Use [input](input.md) instead when a single-line question or search is enough.
 - If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
 
+## Variants
+
+The default value is marked with *.
+
+On `ComposerChip`:
+- `radius`: none, xs, sm, md, lg, xl, full.
+
 ## Props of `Composer`
 
 - `actions`: `ReactNode`. Footer chips at the start, after the attach button.
@@ -44,10 +51,12 @@
 ## Events
 
 - `onSubmit(string)`: Enter (without Shift, not while composing an IME) or send is pressed with non-blank text; the text is passed trimmed
-- `onRemove(MouseEvent<HTMLButtonElement, MouseEvent>)`: 
 - `onAttach()`: the attach button is pressed
 - `onStop()`: the stop control is pressed
 - `onValueChange(string)`: the text changes
+
+On `ComposerImage`:
+- `onRemove(MouseEvent<HTMLButtonElement, MouseEvent>)`: 
 
 ## Parts
 
