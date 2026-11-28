@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Badge, Button, Kbd, Select, SelectOption, SegmentedControl, SegmentedControlItem, Switch } from '@caustic/react';
 import type { Fixture } from '../../../../packages/react/src/lib/fixture.ts';
-import { components, groupOf, loadFixture, type CatalogComponent, type CatalogProp, type CatalogSlot } from '../data.ts';
+import { promptFor } from '../../../../packages/catalog/src/prompt.ts';
+import { catalog, components, groupOf, loadFixture, loadSource, type CatalogComponent, type CatalogProp, type CatalogSlot } from '../data.ts';
 import { hrefFor } from '../router.ts';
 import { Boundary, Bullets, Chip, Mono, Page, PageHeader, Section, Specimen } from '../ui.tsx';
 
@@ -186,6 +187,31 @@ function Examples({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
   );
 }
 
+// ───────────────────────── Agent context: the prompt and the markdown file
+
+/** Builds the same prompt as `caustic prompt <id>` (with the component source) and copies it. */
+function CopyPrompt({ id }: { id: string }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const copy = async () => {
+    try {
+      const prompt = promptFor(catalog, id, { source: await loadSource(id) });
+      if (!prompt) throw new Error(`no prompt for ${id}`);
+      await navigator.clipboard.writeText(prompt.text);
+      setState('copied');
+    } catch (e) {
+      console.error(`[docs] copying the prompt for ${id} failed:`, e);
+      setState('failed');
+    }
+    window.setTimeout(() => setState('idle'), 2000);
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-8">
+      <Button variant="outline" size="sm" onClick={() => { void copy(); }}>{state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy prompt'}</Button>
+      <a href={`/components/${id}.md`} className="font-mono text-code-sm text-text-secondary hover:text-text">components/{id}.md</a>
+    </div>
+  );
+}
+
 // ───────────────────────── Page
 // Kept small on purpose: the playground and the live variants show the component; anatomy, keyboard and accessibility
 // come from the catalog. "For agents" is the LLM context: when and how to apply the component.
@@ -280,6 +306,8 @@ export function ComponentPage({ id }: { id: string }) {
       ) : null}
 
       <Section id="agents" title="For agents" description="When to use it, which variant fits which situation, and what to use instead. Injected into agent context.">
+        <CopyPrompt id={id} />
+        <p className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">Install it with <Mono>{entry.import}</Mono> or copy the source with <Mono>{`caustic add ${id}`}</Mono>. The prompt holds both paths, the rules for fitting it in, what not to change, the checks and the source.</p>
         {entry.guidance.length > 0 ? <Bullets items={entry.guidance} /> : <p className="m-0 font-ui text-body text-text-tertiary">No guidance written yet.</p>}
         {details.map((p, i) => <p key={i} className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">{p}</p>)}
         {entry.keywords.length > 0 ? (

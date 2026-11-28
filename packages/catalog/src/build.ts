@@ -1,4 +1,5 @@
-// Generates dist/catalog.json and dist/llms.txt from the component sources (packages/react/src/components), their fixtures,
+// Generates dist/catalog.json, the markdown for agents (llms.txt, llms-full.txt, guide.md, tokens.md, DESIGN.md, components/, roles/,
+// recipes/) from the component sources (packages/react/src/components), their fixtures,
 // the tokens, the gateway principles and the authored entries and recipes. Everything the code can say is read from it:
 // exports, props with defaults and TSDoc (TypeScript checker), variant axes and defaults (cva), data-slot elements (JSX),
 // examples (fixtures), sibling imports and the flags. An entry adds routing data and one note per prop, event or variant;
@@ -6,14 +7,17 @@
 //   pnpm catalog          write dist (missing entries are listed, not fatal)
 //   pnpm catalog:check    write nothing; exit 1 when dist is stale, an entry or recipe is invalid, a component folder has
 //                         no entry, an entry has no folder, or a note names a prop, event or variant the code does not have
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { z } from 'zod';
 import { wordingProblems, wordingSelfCheck } from './wording.ts';
+import { designMd } from './design-md.ts';
+import { extractGuide } from './guide.ts';
+import { markdownFiles } from './markdown.ts';
 import { placements, roles, type Placement, type Role } from './roles.ts';
-import { CatalogEntry, Recipe, type Catalog, type CatalogComponent, type CatalogPart, type CatalogProp, type CatalogSlot } from './schema.ts';
+import { CatalogEntry, Recipe, type Catalog, type CatalogSemantic, type CatalogComponent, type CatalogPart, type CatalogProp, type CatalogSlot } from './schema.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkgDir = join(here, '..');
@@ -21,6 +25,7 @@ const root = join(pkgDir, '..', '..');
 const componentsDir = join(root, 'packages/react/src/components');
 const tokensDist = join(root, 'packages/tokens/dist');
 const principlesFile = join(root, 'packages/gateway/src/principles.json');
+const principlesDoc = join(root, 'PRINCIPLES.md');
 const distDir = join(pkgDir, 'dist');
 const EXAMPLE_MAX_LINES = 60;
 
@@ -924,6 +929,51 @@ function deriveTokens(): Record<string, string[]> {
   };
 }
 
+// ---- semantic tokens ----
+
+const Resolved = z.object({ hex: z.string(), alpha: z.number() });
+const TokensSource = z.object({
+  meta: z.object({ name: z.string(), version: z.string() }),
+  font: z.record(z.string(), z.string()),
+  type: z.record(z.string(), z.tuple([z.string(), z.number(), z.number(), z.number(), z.number()])),
+  radius: z.record(z.string(), z.number()),
+  spaceSemantic: z.record(z.string(), z.number()),
+  size: z.object({ control: z.record(z.string(), z.number()), icon: z.record(z.string(), z.number()) }),
+  elevation: z.object({ light: z.record(z.string(), z.string()), dark: z.record(z.string(), z.string()) }),
+  motion: z.object({ duration: z.record(z.string(), z.number()), easing: z.record(z.string(), z.string()), scale: z.record(z.string(), z.number()), shift: z.object({ enter: z.number() }), stagger: z.object({ step: z.number(), max: z.number() }) }),
+  z: z.record(z.string(), z.number()),
+  contrastRules: z.array(z.tuple([z.string(), z.string(), z.number()]).rest(z.unknown())),
+  resolved: z.object({ light: z.record(z.string(), Resolved), dark: z.record(z.string(), Resolved) }),
+  semanticUse: z.record(z.string(), z.string()),
+  semanticGroups: z.record(z.string(), z.string()),
+  semanticGroupOf: z.record(z.string(), z.string()),
+});
+type TokensSource = z.infer<typeof TokensSource>;
+
+async function loadTokensSource(): Promise<TokensSource> {
+  const mod: unknown = await import(pathToFileURL(join(tokensDist, 'tokens.mjs')).href);
+  const def = typeof mod === 'object' && mod !== null && 'default' in mod ? mod.default : undefined;
+  return TokensSource.parse(def);
+}
+
+const css = (v: { hex: string; alpha: number }) => (v.alpha < 1 ? `${v.hex}${Math.round(v.alpha * 255).toString(16).padStart(2, '0')}` : v.hex);
+
+function deriveSemantic(src: TokensSource): CatalogSemantic {
+  const tokens: CatalogSemantic['tokens'] = {};
+  for (const name of Object.keys(src.resolved.light)) {
+    const light = src.resolved.light[name];
+    const dark = src.resolved.dark[name];
+    const use = src.semanticUse[name];
+    const group = src.semanticGroupOf[name];
+    if (!light || !dark || !use || !group) {
+      problems.invalid.push(`semantic token ${name}: missing a value, a group or a usage note (run pnpm tokens)`);
+      continue;
+    }
+    tokens[name] = { group, use, light: { ...light, css: css(light) }, dark: { ...dark, css: css(dark) } };
+  }
+  return { name: src.meta.name, version: src.meta.version, groups: src.semanticGroups, tokens };
+}
+
 // ---- assembly ----
 
 async function build() {
@@ -951,6 +1001,10 @@ async function build() {
 
   problems.invalid.push(...wordingProblems('roles', roles), ...wordingProblems('placements', placements));
   const principles = PrinciplesFile.parse(readJsonFile(principlesFile));
+  const tokensSource = await loadTokensSource();
+  const extracted = extractGuide(readFileSync(principlesDoc, 'utf8'));
+  problems.invalid.push(...extracted.problems);
+  const guide = extracted.guide;
   const ids = [...entries.keys()].filter(id => folders.includes(id) && hasIndex(id)).sort();
   const program = makeProgram(ids.flatMap(id => [join(componentsDir, id, 'index.ts'), ...sourceFilesOf(id)]).filter(existsSync));
   const apis = readExportProps(program, ids);
@@ -987,43 +1041,32 @@ async function build() {
     // `reference` is a repo-internal path: validated above, never shipped.
     recipes: Object.fromEntries([...recipes].sort(([a], [b]) => a.localeCompare(b)).map(([id, { reference: _reference, ...r }]): [string, Omit<Recipe, 'reference'>] => [id, r])),
     tokens: deriveTokens(),
+    semantic: deriveSemantic(tokensSource),
+    guide,
   };
-  return { catalog, llms: llmsText(catalog) };
-}
-
-function llmsText(catalog: Catalog): string {
-  const lines = [
-    '# Caustic components',
-    '',
-    `> ${Object.keys(catalog.components).length} React components for agent-native design tools, imported from '@caustic/react'.`,
-    '',
-    'Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:',
-    '- `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.',
-    '- `caustic show <id> --depth api` gives props, variants and events; `--depth full` adds example code.',
-    '- `caustic tokens [group]` lists the token utilities; `caustic recipes` lists screen layouts.',
-    '- `caustic check <files>` checks code against the tokens and the component API.',
-    'Every command takes `--json`. Full data: @caustic/catalog/catalog.json.',
-    '',
-  ];
-  for (const [role, { description }] of Object.entries(catalog.roles)) {
-    const members = Object.values(catalog.components).filter(c => c.roles[0] === role);
-    if (!members.length) continue;
-    lines.push(`## ${role}: ${description}`, '');
-    for (const c of members) lines.push(`- ${c.name} (${c.id}): ${c.intent}`);
-    lines.push('');
-  }
-  return lines.join('\n');
+  problems.invalid.push(...wordingProblems('guide', guide), ...wordingProblems('semantic', Object.fromEntries(Object.entries(catalog.semantic.tokens).map(([k, v]) => [k, v.use]))));
+  const files = markdownFiles(catalog);
+  const design = designMd(catalog, tokensSource);
+  problems.invalid.push(...design.problems);
+  files.set('DESIGN.md', design.text);
+  // The text the generators add (headers, guide, token tables, DESIGN.md prose) follows the same wording rules as the entries.
+  problems.invalid.push(...wordingProblems('markdown', Object.fromEntries([...files].filter(([f]) => !f.startsWith('components/') && f !== 'llms-full.txt'))));
+  return { catalog, files };
 }
 
 // ---- main ----
 
-const { catalog, llms } = await build();
+const { catalog, files } = await build();
 const json = `${JSON.stringify(catalog, null, 2)}\n`;
-const outputs: [string, string][] = [[join(distDir, 'catalog.json'), json], [join(distDir, 'llms.txt'), llms]];
-const stale = outputs.filter(([f, text]) => !existsSync(f) || readFileSync(f, 'utf8') !== text).map(([f]) => rel(f));
+const outputs = new Map<string, string>([['catalog.json', json], ...files]);
+const generatedDirs = ['components', 'roles', 'recipes'];
+const onDisk = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.md')).map(f => `${relative(distDir, dir)}/${f}`) : []);
+const leftover = generatedDirs.flatMap(d => onDisk(join(distDir, d))).filter(f => !outputs.has(f));
+const stale = [...outputs].filter(([f, text]) => !existsSync(join(distDir, f)) || readFileSync(join(distDir, f), 'utf8') !== text).map(([f]) => f);
+const staleLabel = [...stale.map(f => rel(join(distDir, f))), ...leftover.map(f => `${rel(join(distDir, f))} (no longer generated)`)];
 
 const report = (label: string, items: string[]) => {
-  if (items.length) console.error(`${label} (${items.length}):\n${items.map(i => `  - ${i}`).join('\n')}`);
+  if (items.length) console.error(`${label} (${items.length}):\n${items.slice(0, 40).map(i => `  - ${i}`).join('\n')}${items.length > 40 ? `\n  ... and ${items.length - 40} more` : ''}`);
 };
 report('invalid', problems.invalid);
 report('component folders without an entry (add packages/catalog/src/entries/<id>.ts)', problems.missing);
@@ -1031,12 +1074,15 @@ report('entries without a component folder', problems.orphan);
 
 const count = Object.keys(catalog.components).length;
 if (checkMode) {
-  report('stale (run pnpm catalog)', stale);
-  const failed = problems.invalid.length + problems.missing.length + problems.orphan.length + stale.length > 0;
-  console.error(failed ? 'catalog:check failed' : `catalog:check ok (${count} components)`);
+  report('stale (run pnpm catalog)', staleLabel);
+  const failed = problems.invalid.length + problems.missing.length + problems.orphan.length + staleLabel.length > 0;
+  console.error(failed ? 'catalog:check failed' : `catalog:check ok (${count} components, ${outputs.size} generated files)`);
   process.exit(failed ? 1 : 0);
 }
-mkdirSync(distDir, { recursive: true });
-for (const [f, text] of outputs) if (stale.includes(rel(f))) writeFileSync(f, text);
-console.error(`catalog: ${count} components, ${Object.keys(catalog.recipes).length} recipes${stale.length ? `; wrote ${stale.join(', ')}` : '; up to date'}`);
+for (const f of leftover) rmSync(join(distDir, f));
+for (const f of stale) {
+  mkdirSync(dirname(join(distDir, f)), { recursive: true });
+  writeFileSync(join(distDir, f), outputs.get(f) ?? '');
+}
+console.error(`catalog: ${count} components, ${Object.keys(catalog.recipes).length} recipes, ${outputs.size} files${stale.length ? `; wrote ${stale.length}` : '; up to date'}${leftover.length ? `; removed ${leftover.length}` : ''}`);
 process.exit(problems.invalid.length + problems.orphan.length ? 1 : 0);

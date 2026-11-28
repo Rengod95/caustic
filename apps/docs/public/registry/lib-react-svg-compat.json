@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "lib-react-svg-compat",
+  "kind": "lib",
+  "title": "lib/react-svg-compat.ts",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "lib/react-svg-compat.ts",
+      "content": "// lucide-react 0.468 declares `import { ReactSVG } from 'react'`, a type @types/react 19 no longer exports. Compilers that check\n// declaration files (skipLibCheck: false, as Axiom's root profile does) report TS2305 for it. This declaration restores the\n// name with an open tag map; it is type-only, emits no runtime code and is loaded through lib/cn.ts, which every component imports.\n// Remove it once lucide-react is upgraded to a release with React 19 typings.\nimport 'react';\n\ndeclare module 'react' {\n  interface ReactSVG {\n    [tag: string]: unknown;\n  }\n}\n",
+      "sha256": "b28db99fc8264f4d2d843ecdad3d0dd2229a54169744add99160482997c0c712"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": []
+}

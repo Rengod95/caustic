@@ -1,5 +1,6 @@
 ---
 name: caustic
+version: 1.1.0
 description: "Use when building or editing UI with the Caustic design system (@caustic/react): app screens, agent sessions, design editors, dashboards, settings, forms, or design mockups. Finds the right Caustic components for each region with the `caustic` CLI, expands their API only as needed, styles with Caustic tokens, and checks the result with `caustic check`. Not for UI that does not use Caustic."
 ---
 
@@ -18,8 +19,14 @@ You never need the Caustic source. Everything you need comes from the `caustic` 
 
 ## Setup
 
-Run `caustic` once per session. It prints the catalog version, the component count, the roles and the next commands
-to run. It never changes anything. If it exits with 2, the catalog could not be read: report that, do not guess the API.
+Before you write any code, run `caustic info` (add `--json` to parse it). It lists the installed Caustic packages and
+their versions, the catalog version and digest, the tokens version and whether this skill is up to date. Use it to
+learn what is installed instead of guessing, and stop to tell the user when `@caustic/react` or `@caustic/tokens` is
+missing. Then run `caustic` once for the component count, the roles and the next commands. Neither changes anything.
+If a command exits with 2, the catalog could not be read: report that, do not guess the API.
+
+The catalog is also written as plain markdown: `llms.txt` (index), `components/<id>.md`, `recipes/<id>.md`,
+`guide.md`, `tokens.md` and `DESIGN.md` in `@caustic/catalog`. Read those when you cannot run the CLI.
 
 Read a reference only when the step below sends you to it.
 
@@ -48,6 +55,7 @@ Keep the loop small: route and expand only what the current region needs, and ch
 
 | Command | What it gives | Read |
 |---|---|---|
+| `caustic info [--json]` | Installed packages and versions, catalog digest, tokens version, skill version. Run it first | this file |
 | `caustic` | Status: catalog version, component count, roles, next steps | this file |
 | `caustic list [--tree] [--role r] [--category c] [--placement p]` | Every component, one line each (id, roles, intent) | [routing](reference/routing.md) |
 | `caustic find "<need>"` | Ranked fits for a need, plus "also consider" siblings | [routing](reference/routing.md) |
@@ -55,6 +63,8 @@ Keep the loop small: route and expand only what the current region needs, and ch
 | `caustic roles [role]` | The role taxonomy, or the components that serve one role | [routing](reference/routing.md) |
 | `caustic recipes [id]` | Screen recipes: regions, roles and suggested components | [recipes](reference/recipes.md) |
 | `caustic tokens [group]` | The token utilities you may use, by group | [tokens](reference/tokens.md) |
+| `caustic tokens --values [group]` | Semantic colors with light and dark values and where to use each | [tokens](reference/tokens.md) |
+| `caustic prompt <id\|recipe>` | A ready prompt: install paths, fit rules, what not to change, checks and the source | this file |
 | `caustic check <files…> [--json] [--rules a,b]` | Static check of your code against tokens and component APIs | [check](reference/check.md) |
 
 Every command takes `--json` when you want to parse the output. The catalog is also shipped as plain text in

@@ -1,238 +1,271 @@
-# Caustic components
+# Caustic
 
-> 105 React components for agent-native design tools, imported from '@caustic/react'.
+> 105 React components and a token set for product screens and agent tools, imported from '@caustic/react'. Styles come from Tailwind 4 and the semantic tokens of '@caustic/tokens'.
 
-Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
-- `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
-- `caustic show <id> --depth api` gives props, variants and events; `--depth full` adds example code.
-- `caustic tokens [group]` lists the token utilities; `caustic recipes` lists screen layouts.
-- `caustic check <files>` checks code against the tokens and the component API.
-Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
+## For agents
 
-## action.primary: The main thing to do in a region: submit, run, create, apply.
+Read this before you write code with Caustic.
 
-- Button (button): Run one action with a text label, from the main submit of a form to quiet commands in a row.
+1. **Read in this order.** This index first. Then `components/<id>.md` for every candidate you consider, and `recipes/<id>.md` when you build a whole screen. Run `caustic info` once at the start of a session for the installed versions.
+2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with `caustic find "<need>"`, `caustic show <id> --depth api` and `caustic tokens`.
+3. **Describe the need as a task, not as a widget name**, then compare the candidates. Each component file has a "When not to use" list. If one line describes your situation, switch to that component.
+4. **Do not force a component into a place it does not fit.** If nothing fits, compose existing components or build the smallest part from tokens. See [Choosing](guide.md#choosing).
+5. **Style with token utilities only.** No literal colors or lengths and no `dark:` variant. The values are in [tokens.md](tokens.md) and [DESIGN.md](DESIGN.md).
+6. **Check your work.** Run `caustic check <files>` and fix every error. Then check alignment, spacing, states and both themes by eye against [Checking](guide.md#checking).
 
-## action.icon: A command shown as an icon only, in toolbars, rows and panel headers.
+## Guide and design
 
-- IconButton (icon-button): Run one action, or flip one option on and off, from an icon alone in toolbars, headers and rows.
+- [Guide](guide.md): how to choose, adapt and check.
+- [DESIGN.md](DESIGN.md): the design language with token values, usage, do and don't.
+- [Tokens](tokens.md): every semantic color with its light and dark value and where to use it.
+- [Everything in one file](llms-full.txt): all of the files below, for an agent with a large context.
 
-## action.group: A set of related commands kept together (toolbars, split and attached buttons).
+## Commands
 
-- ButtonGroup (button-group): Keep a row of related plain actions together on a small inset track, like the align bar of an inspector.
+- `caustic find "<need>"`: route a need to fitting components. `caustic list --tree` shows the whole set.
+- `caustic show <id> --depth api`: props, variants and events. `--depth full` adds example code.
+- `caustic prompt <id|recipe>`: a ready prompt that installs and fits a component or a screen.
+- `caustic tokens [group]`: token utilities. `caustic tokens --values`: semantic colors with values.
+- `caustic check <files>`: check code against the tokens and the component API.
+- `caustic info`: installed versions, catalog digest and skill.
+Every command takes `--json`.
 
-## choice.single: Pick exactly one of a few options.
+## Components by role
 
-- ChoiceGroup (choice-group): Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.
-- ChoiceTiles (choice-tiles): Pick one or several options from a short set shown at once as a grid of equal tiles, such as an export format or an import source.
-- RadioGroup (radio-group): Pick exactly one option from a short list that stays visible, as plain form radios.
-- SegmentedControl (segmented-control): Switch between two to five short, mutually exclusive views or modes in place.
-- ThemeGallery (theme-gallery): A grid of theme cards, each a miniature app in the theme's own colours and radius, to pick a theme to preview.
+### [action.primary](roles/action.primary.md): The main thing to do in a region: submit, run, create, apply.
 
-## choice.multi: Pick any number of options.
+- [Button](components/button.md): Run one action with a text label, from the main submit of a form to quiet commands in a row.
 
-- Checkbox (checkbox): Mark options on or off in a form that is saved, with a mixed state for a partly checked set.
-- Chip (chip): A compact token for a filter, a quick option, a toggle or a removable reference to a frame or file.
-- ToggleGroup (toggle-group): A row of icon toggles that keep state: several on at once, like formatting, or one of a few, like alignment.
+### [action.icon](roles/action.icon.md): A command shown as an icon only, in toolbars, rows and panel headers.
 
-## choice.toggle: Turn one setting on or off.
+- [IconButton](components/icon-button.md): Run one action, or flip one option on and off, from an icon alone in toolbars, headers and rows.
 
-- Switch (switch): Turn a setting on or off with an effect that applies at once, with no save step.
+### [action.group](roles/action.group.md): A set of related commands kept together (toolbars, split and attached buttons).
 
-## input.text: Enter or edit free text.
+- [ButtonGroup](components/button-group.md): Keep a row of related plain actions together on a small inset track, like the align bar of an inspector.
 
-- Input (input): Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.
-- OtpInput (otp-input): Enter a short verification code one character per cell; pasting fills every cell.
-- TagInput (tag-input): Enter a list of short free values as removable tags, such as keywords or email addresses.
-- Textarea (textarea): Enter free text longer than one line in a form, such as a description or a note.
+### [choice.single](roles/choice.single.md): Pick exactly one of a few options.
 
-## input.number: Enter or scrub a number, a dimension or an angle.
+- [ChoiceGroup](components/choice-group.md): Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.
+- [ChoiceTiles](components/choice-tiles.md): Pick one or several options from a short set shown at once as a grid of equal tiles, such as an export format or an import source.
+- [RadioGroup](components/radio-group.md): Pick exactly one option from a short list that stays visible, as plain form radios.
+- [SegmentedControl](components/segmented-control.md): Switch between two to five short, mutually exclusive views or modes in place.
+- [ThemeGallery](components/theme-gallery.md): A grid of theme cards, each a miniature app in the theme's own colours and radius, to pick a theme to preview.
 
-- AngleDial (angle-dial): Set a direction or rotation by dragging a needle around a small dial, next to an angle field.
-- NumberField (number-field): The value field for numbers: scrub the label, step with arrows, commit on Enter, with empty, locked, read-only and invalid states.
-- NumberStepper (number-stepper): A numeric field with − and + buttons around a centred value, such as a form quantity or a zoom level. step sets what each press changes.
-- Slider (slider): Set a number on a range by dragging, or step through a few named levels.
+### [choice.multi](roles/choice.multi.md): Pick any number of options.
 
-## input.pick: Choose a value from a list or menu that is not all visible at once.
+- [Checkbox](components/checkbox.md): Mark options on or off in a form that is saved, with a mixed state for a partly checked set.
+- [Chip](components/chip.md): A compact token for a filter, a quick option, a toggle or a removable reference to a frame or file.
+- [ToggleGroup](components/toggle-group.md): A row of icon toggles that keep state: several on at once, like formatting, or one of a few, like alignment.
 
-- Combobox (combobox): Choose from a long list by typing to filter it, inline in a form or from a compact trigger.
-- PickerTrigger (picker-trigger): A field-looking button that shows the current value and opens a picker, menu or popover.
-- Select (select): Choose one value from a short list, about seven options or fewer, from a field that opens a listbox.
+### [choice.toggle](roles/choice.toggle.md): Turn one setting on or off.
 
-## input.date: Choose a date or a range.
+- [Switch](components/switch.md): Turn a setting on or off with an effect that applies at once, with no save step.
 
-- Calendar (calendar): Pick a date or a date range on a month grid that is shown open, with quick-pick shortcuts.
-- DatePicker (date-picker): Choose a date or a date range in a form, from a field that opens a calendar panel.
+### [input.text](roles/input.text.md): Enter or edit free text.
 
-## input.color: Choose or edit a colour, a gradient or a paint.
+- [Input](components/input.md): Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.
+- [OtpInput](components/otp-input.md): Enter a short verification code one character per cell; pasting fills every cell.
+- [TagInput](components/tag-input.md): Enter a list of short free values as removable tags, such as keywords or email addresses.
+- [Textarea](components/textarea.md): Enter free text longer than one line in a form, such as a description or a note.
 
-- ChannelSlider (channel-slider): Edit a colour channel by channel in OKLCH, HSL or hex, each track painting the real range of its channel.
-- ColorPicker (color-picker): Pick one paint in a popover: a saturation and brightness plane, hue and alpha, eyedropper, hex fields and page swatches.
-- ColorWell (color-well): A swatch of the current paint: flat colour, gradient or translucent colour, with a mixed look for multi-selections.
-- GradientEditor (gradient-editor): Edit a gradient on its preview: drag handles and stops, switch linear, radial or angular, set the angle, tune each stop.
-- PaintWell (paint-well): One solid paint in a row: a color swatch, its hex digits and alpha, with token-bound, mixed and invalid looks.
+### [input.number](roles/input.number.md): Enter or scrub a number, a dimension or an angle.
 
-## input.file: Add files or images.
+- [AngleDial](components/angle-dial.md): Set a direction or rotation by dragging a needle around a small dial, next to an angle field.
+- [NumberField](components/number-field.md): The value field for numbers: scrub the label, step with arrows, commit on Enter, with empty, locked, read-only and invalid states.
+- [NumberStepper](components/number-stepper.md): A numeric field with − and + buttons around a centred value, such as a form quantity or a zoom level. step sets what each press changes.
+- [Slider](components/slider.md): Set a number on a range by dragging, or step through a few named levels.
 
-- FileUpload (file-upload): Collect files through a drop zone and list each one with its upload progress, completion or failure.
+### [input.pick](roles/input.pick.md): Choose a value from a list or menu that is not all visible at once.
 
-## display.status: Show a short state, label, count or tag.
+- [Combobox](components/combobox.md): Choose from a long list by typing to filter it, inline in a form or from a compact trigger.
+- [PickerTrigger](components/picker-trigger.md): A field-looking button that shows the current value and opens a picker, menu or popover.
+- [Select](components/select.md): Choose one value from a short list, about seven options or fewer, from a field that opens a listbox.
 
-- Badge (badge): A small read-only label for a status, a count, a design token name or a contrast result.
-- Kbd (kbd): Show a keyboard key or shortcut chord inline with text, menus or tooltips.
+### [input.date](roles/input.date.md): Choose a date or a range.
 
-## display.identity: Show who: a person, an agent, a team.
+- [Calendar](components/calendar.md): Pick a date or a date range on a month grid that is shown open, with quick-pick shortcuts.
+- [DatePicker](components/date-picker.md): Choose a date or a date range in a form, from a field that opens a calendar panel.
 
-- Avatar (avatar): Show who someone is with an identity colour and initials, or mark the agent with its spectrum core.
+### [input.color](roles/input.color.md): Choose or edit a colour, a gradient or a paint.
 
-## display.metric: Show a number that matters, with its trend or context.
+- [ChannelSlider](components/channel-slider.md): Edit a colour channel by channel in OKLCH, HSL or hex, each track painting the real range of its channel.
+- [ColorPicker](components/color-picker.md): Pick one paint in a popover: a saturation and brightness plane, hue and alpha, eyedropper, hex fields and page swatches.
+- [ColorWell](components/color-well.md): A swatch of the current paint: flat colour, gradient or translucent colour, with a mixed look for multi-selections.
+- [GradientEditor](components/gradient-editor.md): Edit a gradient on its preview: drag handles and stops, switch linear, radial or angular, set the angle, tune each stop.
+- [PaintWell](components/paint-well.md): One solid paint in a row: a color swatch, its hex digits and alpha, with token-bound, mixed and invalid looks.
 
-- ContextAnalytics (context-analytics): Show how much of the model context window a session uses, per round and by what fills it.
+### [input.file](roles/input.file.md): Add files or images.
 
-## display.data: Show structured data: tables, token values, graphs, diffs.
+- [FileUpload](components/file-upload.md): Collect files through a drop zone and list each one with its upload progress, completion or failure.
 
-- ListDescription (list-description): Show facts about one object as label and value pairs, with an optional copy button.
-- Table (table): A data table with sortable columns, row selection, row actions, a toolbar and a pager.
+### [display.status](roles/display.status.md): Show a short state, label, count or tag.
 
-## display.code: Show code, a code change or a generated result.
+- [Badge](components/badge.md): A small read-only label for a status, a count, a design token name or a contrast result.
+- [Kbd](components/kbd.md): Show a keyboard key or shortcut chord inline with text, menus or tooltips.
 
-- CopyLine (copy-line): Text the person copies in one go: a command, a URL or a key name on one line, or a block of code.
+### [display.identity](roles/display.identity.md): Show who: a person, an agent, a team.
 
-## display.token: Show a design token: its value, alias chain, swatch or dependency graph.
+- [Avatar](components/avatar.md): Show who someone is with an identity colour and initials, or mark the agent with its spectrum core.
 
-- AliasChain (alias-chain): Show how a design token resolves, step by step, down to the primitive it reads from.
-- ColorTile (color-tile): Show a colour token as a swatch with its value and its contrast against white and black.
+### [display.metric](roles/display.metric.md): Show a number that matters, with its trend or context.
 
-## display.change: Show what changed: diffs, before and after, revisions and checkpoints.
+- [ContextAnalytics](components/context-analytics.md): Show how much of the model context window a session uses, per round and by what fills it.
 
-- ChangeDetail (change-detail): List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.
-- CodeDiff (code-diff): Let a person review code the agent wrote as a unified diff with line numbers and Accept or Reject.
-- TokenDiff (token-diff): A compact before and after list of token changes: the name, the old value and the new value.
+### [display.data](roles/display.data.md): Show structured data: tables, token values, graphs, diffs.
 
-## feedback.inline: A message about the current context that stays on the page.
+- [ListDescription](components/list-description.md): Show facts about one object as label and value pairs, with an optional copy button.
+- [Table](components/table.md): A data table with sortable columns, row selection, row actions, a toolbar and a pager.
 
-- Alert (alert): A message about the current context that stays on the page, inline in a card, panel or form.
+### [display.code](roles/display.code.md): Show code, a code change or a generated result.
 
-## feedback.transient: A short confirmation or error that comes and goes.
+- [CopyLine](components/copy-line.md): Text the person copies in one go: a command, a URL or a key name on one line, or a block of code.
 
-- Toast (toast): A short confirmation or error that floats in at the bottom end of the screen and leaves on its own.
+### [display.token](roles/display.token.md): Show a design token: its value, alias chain, swatch or dependency graph.
 
-## feedback.progress: Show that something is loading, running or partly done.
+- [AliasChain](components/alias-chain.md): Show how a design token resolves, step by step, down to the primitive it reads from.
+- [ColorTile](components/color-tile.md): Show a colour token as a swatch with its value and its contrast against white and black.
 
-- LoadingIndicator (loading-indicator): Show that work is running when the amount is unknown: a bar with a sliding fill, or a small ring.
-- Progress (progress): Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.
-- ShimmerText (shimmer-text): Quiet text with a light band sweeping across it, for the live verb beside a working indicator.
-- Skeleton (skeleton): Hold the place of loading content with a soft shimmering block of the same shape.
+### [display.change](roles/display.change.md): Show what changed: diffs, before and after, revisions and checkpoints.
 
-## feedback.empty: What a region shows when it has nothing yet, with the way forward.
+- [ChangeDetail](components/change-detail.md): List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.
+- [CodeDiff](components/code-diff.md): Let a person review code the agent wrote as a unified diff with line numbers and Accept or Reject.
+- [TokenDiff](components/token-diff.md): A compact before and after list of token changes: the name, the old value and the new value.
 
-- EmptyState (empty-state): What a region shows when it has nothing yet or no results: why it is empty and what to do next.
+### [feedback.inline](roles/feedback.inline.md): A message about the current context that stays on the page.
 
-## feedback.findings: Results of a check (contrast, policy, lint) with their severity and the fix.
+- [Alert](components/alert.md): A message about the current context that stays on the page, inline in a card, panel or form.
 
-- PolicyFindings (policy-findings): The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.
+### [feedback.transient](roles/feedback.transient.md): A short confirmation or error that comes and goes.
 
-## navigation.local: Move between views, pages or sections inside one area.
+- [Toast](components/toast.md): A short confirmation or error that floats in at the bottom end of the screen and leaves on its own.
 
-- AppTile (app-tile): A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.
-- Breadcrumb (breadcrumb): Show where the current page sits in a hierarchy, with links back up to its ancestors.
-- ListRowButton (list-row-button): One list row that is a whole button, for opening a view or selecting an item, with an optional value and chevron.
-- NavList (nav-list): A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
-- Pagination (pagination): Move between pages of a long result, with page numbers and Prev and Next.
-- Tabs (tabs): Switch between sibling panels of content under the same heading.
+### [feedback.progress](roles/feedback.progress.md): Show that something is loading, running or partly done.
 
-## navigation.steps: Show and move through the steps of a sequence.
+- [LoadingIndicator](components/loading-indicator.md): Show that work is running when the amount is unknown: a bar with a sliding fill, or a small ring.
+- [Progress](components/progress.md): Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.
+- [ShimmerText](components/shimmer-text.md): Quiet text with a light band sweeping across it, for the live verb beside a working indicator.
+- [Skeleton](components/skeleton.md): Hold the place of loading content with a soft shimmering block of the same shape.
 
-- Stepper (stepper): Show progress through a sequence of steps, such as a wizard or onboarding.
+### [feedback.empty](roles/feedback.empty.md): What a region shows when it has nothing yet, with the way forward.
 
-## overlay.modal: Take over the screen for a focused task or a decision.
+- [EmptyState](components/empty-state.md): What a region shows when it has nothing yet or no results: why it is empty and what to do next.
 
-- CommandPalette (command-palette): Let the person run any command or jump anywhere by typing, from a global shortcut, with commands in groups and their shortcuts shown.
-- Dialog (dialog): Ask for a decision, a short input or a form on top of the page, centred.
-- Sheet (sheet): A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.
+### [feedback.findings](roles/feedback.findings.md): Results of a check (contrast, policy, lint) with their severity and the fix.
 
-## overlay.anchored: Interactive surfaces that open next to a trigger: menus, popovers, pickers.
+- [PolicyFindings](components/policy-findings.md): The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.
 
-- Menu (menu): A floating list of actions and choices opened from a button, with icons, shortcuts and groups.
-- Popover (popover): A floating panel anchored to an element, with an optional title and close button: compact controls on press.
+### [navigation.local](roles/navigation.local.md): Move between views, pages or sections inside one area.
 
-## overlay.hint: Read-only help that appears next to a trigger: tooltips and hints.
+- [AppTile](components/app-tile.md): A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.
+- [Breadcrumb](components/breadcrumb.md): Show where the current page sits in a hierarchy, with links back up to its ancestors.
+- [ListRowButton](components/list-row-button.md): One list row that is a whole button, for opening a view or selecting an item, with an optional value and chevron.
+- [NavList](components/nav-list.md): A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
+- [Pagination](components/pagination.md): Move between pages of a long result, with page numbers and Prev and Next.
+- [Tabs](components/tabs.md): Switch between sibling panels of content under the same heading.
 
-- Tooltip (tooltip): Name an icon-only control and show its keyboard shortcut on hover or focus.
+### [navigation.steps](roles/navigation.steps.md): Show and move through the steps of a sequence.
 
-## layout.container: Group content into a surface: cards, panels, collapsible sections, scroll areas.
+- [Stepper](components/stepper.md): Show progress through a sequence of steps, such as a wizard or onboarding.
 
-- Accordion (accordion): Fold a long page, FAQ or settings group into titled sections that open in place.
-- Card (card): Group related content into one static surface with a header, a body and a footer.
-- ScrollArea (scroll-area): A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.
-- SidePanel (side-panel): The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.
-- WellCard (well-card): The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.
+### [overlay.modal](roles/overlay.modal.md): Take over the screen for a focused task or a decision.
 
-## layout.structure: Arrange a page or a form: regions, headers, separators, resize handles.
+- [CommandPalette](components/command-palette.md): Let the person run any command or jump anywhere by typing, from a global shortcut, with commands in groups and their shortcuts shown.
+- [Dialog](components/dialog.md): Ask for a decision, a short input or a form on top of the page, centred.
+- [Sheet](components/sheet.md): A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.
 
-- ResizeHandle (resize-handle): A draggable, keyboard-operable divider that sets the size of the panel next to it.
-- SectionHeader (section-header): Open a page, section or grouped list with a title, one sentence of description and one action.
-- Separator (separator): A thin rule that divides rows, toolbar groups or inline items, optionally with a centred label.
+### [overlay.anchored](roles/overlay.anchored.md): Interactive surfaces that open next to a trigger: menus, popovers, pickers.
 
-## layout.form: Label, describe and arrange form controls: fields, form layouts.
+- [Menu](components/menu.md): A floating list of actions and choices opened from a button, with icons, shortcuts and groups.
+- [Popover](components/popover.md): A floating panel anchored to an element, with an optional title and close button: compact controls on press.
 
-- Caption (caption): One or two sentences of description under a section title or beside a control, muted for hints and meta.
-- Field (field): Wrap a form control with its label, hint, error or success message, required mark and character count.
-- SettingsList (settings-list): A settings section: a title over a surface of rows, each pairing a label with its control.
+### [overlay.hint](roles/overlay.hint.md): Read-only help that appears next to a trigger: tooltips and hints.
 
-## collection.list: A list of items that can be scanned, selected or reordered.
+- [Tooltip](components/tooltip.md): Name an icon-only control and show its keyboard shortcut on hover or focus.
 
-- List (list): Rows in a rounded container for settings, people, media or collections, with selection, reorder and row actions.
-- ReadingOrder (reading-order): Show and reorder the order a screen reader reads the elements of a frame, flagging items read out of visual order.
-- StackRow (stack-row): One line of a paint or effect stack: a swatch or icon, a name and detail, an optional opacity field, show and remove.
+### [layout.container](roles/layout.container.md): Group content into a surface: cards, panels, collapsible sections, scroll areas.
 
-## collection.tree: A nested hierarchy: layers, files, activity.
+- [Accordion](components/accordion.md): Fold a long page, FAQ or settings group into titled sections that open in place.
+- [Card](components/card.md): Group related content into one static surface with a header, a body and a footer.
+- [ScrollArea](components/scroll-area.md): A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.
+- [SidePanel](components/side-panel.md): The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.
+- [WellCard](components/well-card.md): The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.
 
-- LayerTree (layer-tree): The layers panel: a keyboard tree of canvas objects with selection, visibility, lock and drag to reorder.
+### [layout.structure](roles/layout.structure.md): Arrange a page or a form: regions, headers, separators, resize handles.
 
-## property.editor: Edit one property of a selected object (inspector controls).
+- [ResizeHandle](components/resize-handle.md): A draggable, keyboard-operable divider that sets the size of the panel next to it.
+- [SectionHeader](components/section-header.md): Open a page, section or grouped list with a title, one sentence of description and one action.
+- [Separator](components/separator.md): A thin rule that divides rows, toolbar groups or inline items, optionally with a centred label.
 
-- AlignmentPad (alignment-pad): Pick where children sit inside an auto-layout frame on a 3×3 grid; the chosen cell also shows the flow direction.
-- ConstraintsControl (constraints-control): Pin a frame to its parent with a box of pins and two matching selects, plus a note on what resizing will do.
-- CornerRadius (corner-radius): Edit the corner radius of a shape: one value, corner smoothing, and four independent corners behind a toggle.
-- EasingCurve (easing-curve): Edit a cubic-bezier easing by dragging handles on a graph, with the four cubic-bezier control point fields and the duration below it.
-- FontOptions (font-options): Tune a font's variable axes, with a live sample set in the current face.
-- GridTracks (grid-tracks): Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus remove and a footer slot for an add Button.
-- InspectorBindings (inspector-bindings): Show and edit which design tokens the selected properties are bound to, with unbind, a mixed state and a bind row.
-- PositionSize (position-size): The geometry block of an inspector: X and Y, width and height with Fixed, Hug or Fill, ratio lock, rotation and flips.
-- StrokeEditor (stroke-editor): Edit a stroke: its paint, weight and position, dash pattern and line cap, and independent widths per side.
-- TextProperties (text-properties): The text section of an inspector: weight and size, line height, letter spacing, alignment, resizing and case.
+### [layout.form](roles/layout.form.md): Label, describe and arrange form controls: fields, form layouts.
 
-## property.panel: Hold and organise many property editors (inspector sections and stacks).
+- [Caption](components/caption.md): One or two sentences of description under a section title or beside a control, muted for hints and meta.
+- [Field](components/field.md): Wrap a form control with its label, hint, error or success message, required mark and character count.
+- [SettingsList](components/settings-list.md): A settings section: a title over a surface of rows, each pairing a label with its control.
 
-- AutoLayout (auto-layout): The auto-layout section of an inspector: flow, alignment, gap, distribution, wrap, padding, clip and grid tracks of a frame.
-- PropertyStack (property-stack): A stack of fills or effects on a layer: paints with opacity and visibility, or effects to pick for editing.
+### [collection.list](roles/collection.list.md): A list of items that can be scanned, selected or reordered.
 
-## agent.conversation: The exchange with an agent: messages, the composer, thinking, tool calls.
+- [List](components/list.md): Rows in a rounded container for settings, people, media or collections, with selection, reorder and row actions.
+- [ReadingOrder](components/reading-order.md): Show and reorder the order a screen reader reads the elements of a frame, flagging items read out of visual order.
+- [StackRow](components/stack-row.md): One line of a paint or effect stack: a swatch or icon, a name and detail, an optional opacity field, show and remove.
 
-- Composer (composer): The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.
-- Message (message): One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.
-- SystemRow (system-row): Show something the system did in a chat transcript as one quiet line with a muted icon and at most one action.
-- Thinking (thinking): Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.
-- ToolCall (tool-call): One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.
+### [collection.tree](roles/collection.tree.md): A nested hierarchy: layers, files, activity.
 
-## agent.plan: What an agent intends or did: plans, timelines, activity, checkpoints.
+- [LayerTree](components/layer-tree.md): The layers panel: a keyboard tree of canvas objects with selection, visibility, lock and drag to reorder.
 
-- ActivityTree (activity-tree): Show an agent run as its plan steps with each tool call nested under the step that made it.
-- Timeline (timeline): A newest-first history on one spine: checkpoints, a revision to pick, or a feed of who did what.
+### [property.editor](roles/property.editor.md): Edit one property of a selected object (inspector controls).
 
-## agent.request: An agent asking for approval or a decision before it continues.
+- [AlignmentPad](components/alignment-pad.md): Pick where children sit inside an auto-layout frame on a 3×3 grid; the chosen cell also shows the flow direction.
+- [ConstraintsControl](components/constraints-control.md): Pin a frame to its parent with a box of pins and two matching selects, plus a note on what resizing will do.
+- [CornerRadius](components/corner-radius.md): Edit the corner radius of a shape: one value, corner smoothing, and four independent corners behind a toggle.
+- [EasingCurve](components/easing-curve.md): Edit a cubic-bezier easing by dragging handles on a graph, with the four cubic-bezier control point fields and the duration below it.
+- [FontOptions](components/font-options.md): Tune a font's variable axes, with a live sample set in the current face.
+- [GridTracks](components/grid-tracks.md): Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus remove and a footer slot for an add Button.
+- [InspectorBindings](components/inspector-bindings.md): Show and edit which design tokens the selected properties are bound to, with unbind, a mixed state and a bind row.
+- [PositionSize](components/position-size.md): The geometry block of an inspector: X and Y, width and height with Fixed, Hug or Fill, ratio lock, rotation and flips.
+- [StrokeEditor](components/stroke-editor.md): Edit a stroke: its paint, weight and position, dash pattern and line cap, and independent widths per side.
+- [TextProperties](components/text-properties.md): The text section of an inspector: weight and size, line height, letter spacing, alignment, resizing and case.
 
-- AgentRequest (agent-request): Let the agent ask the person to decide inline: build a proposed plan, review a batch of changes, or allow an action.
+### [property.panel](roles/property.panel.md): Hold and organise many property editors (inspector sections and stacks).
 
-## canvas.annotation: Marks drawn over the canvas: selection, guides, rulers, comments, labels, hints.
+- [AutoLayout](components/auto-layout.md): The auto-layout section of an inspector: flow, alignment, gap, distribution, wrap, padding, clip and grid tracks of a frame.
+- [PropertyStack](components/property-stack.md): A stack of fills or effects on a layer: paints with opacity and visibility, or effects to pick for editing.
 
-- CanvasComment (canvas-comment): A comment pinned to a spot on the canvas, by a person or the agent, that opens into a speech bubble.
-- CanvasGuide (canvas-guide): Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.
-- CanvasRuler (canvas-ruler): The measuring strips along the top and left of the canvas, with the range of the current selection.
-- CanvasSelection (canvas-selection): The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.
-- FrameLabel (frame-label): Write a frame name and its dimensions just above the frame on the canvas.
+### [agent.conversation](roles/agent.conversation.md): The exchange with an agent: messages, the composer, thinking, tool calls.
 
-## canvas.control: Controls floating over the canvas: zoom, floating bars.
+- [Composer](components/composer.md): The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.
+- [Message](components/message.md): One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.
+- [SystemRow](components/system-row.md): Show something the system did in a chat transcript as one quiet line with a muted icon and at most one action.
+- [Thinking](components/thinking.md): Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.
+- [ToolCall](components/tool-call.md): One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.
 
-- FloatingBar (floating-bar): A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.
+### [agent.plan](roles/agent.plan.md): What an agent intends or did: plans, timelines, activity, checkpoints.
+
+- [ActivityTree](components/activity-tree.md): Show an agent run as its plan steps with each tool call nested under the step that made it.
+- [Timeline](components/timeline.md): A newest-first history on one spine: checkpoints, a revision to pick, or a feed of who did what.
+
+### [agent.request](roles/agent.request.md): An agent asking for approval or a decision before it continues.
+
+- [AgentRequest](components/agent-request.md): Let the agent ask the person to decide inline: build a proposed plan, review a batch of changes, or allow an action.
+
+### [canvas.annotation](roles/canvas.annotation.md): Marks drawn over the canvas: selection, guides, rulers, comments, labels, hints.
+
+- [CanvasComment](components/canvas-comment.md): A comment pinned to a spot on the canvas, by a person or the agent, that opens into a speech bubble.
+- [CanvasGuide](components/canvas-guide.md): Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.
+- [CanvasRuler](components/canvas-ruler.md): The measuring strips along the top and left of the canvas, with the range of the current selection.
+- [CanvasSelection](components/canvas-selection.md): The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.
+- [FrameLabel](components/frame-label.md): Write a frame name and its dimensions just above the frame on the canvas.
+
+### [canvas.control](roles/canvas.control.md): Controls floating over the canvas: zoom, floating bars.
+
+- [FloatingBar](components/floating-bar.md): A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.
+
+## Screen recipes
+
+- [Agent session](recipes/agent-session.md): A coding or design session with an agent: past sessions, the live transcript and a review pane for what changed.
+- [Analytics dashboard](recipes/analytics-dashboard.md): An admin analytics page: filters, headline metrics, charts, a sortable account table and an activity feed.
+- [Canvas review](recipes/canvas-review.md): Review a design change on the canvas: before and after, comments, where the agent worked, and the findings.
+- [Design editor](recipes/design-editor.md): A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.
+- [Design to code](recipes/design-to-code.md): An agent turns a frame into code: its phases, the rendered result against the design, and the code it wrote.
+- [Theme and token editor](recipes/theme-editor.md): Pick a theme, inspect how tokens resolve, edit colours and bindings, and review the change.
+- [Workspace settings](recipes/workspace-settings.md): A settings page for a team: section navigation, forms, members, plan and billing, notifications and a danger zone.

@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "hook-use-hex-input",
+  "kind": "lib",
+  "title": "hooks/use-hex-input.ts",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "hooks/use-hex-input.ts",
+      "content": "import type { ChangeEvent, KeyboardEvent } from 'react';\nimport { useCommittedValue } from './use-committed-value.ts';\n\n/** Hex digits as the field takes them: 3, 4, 6 or 8 digits, uppercase; null for anything else. */\nexport const parseHexDigits = (text: string): string | null => (/^[0-9a-fA-F]+$/.test(text) && [3, 4, 6, 8].includes(text.length) ? text.toUpperCase() : null);\n\n/** Typed text as the field keeps it: no leading #, only hex digits, at most 8. */\nexport const sanitizeHexDigits = (text: string): string => text.replace(/^#/, '').replace(/[^0-9a-fA-F]/g, '').slice(0, 8);\n\n/** The class that sets a field's text in the mono hex look; put it on the Input (its control). */\nexport const hexInputClass = 'uppercase tabular-nums';\n\n/** What the owner is told about the text of a hex field. */\nexport interface HexInputDraft {\n  text: string;\n  /** Normalized uppercase digits, or null when the text is not valid. */\n  value: string | null;\n  /** empty: blank on a field that is not mixed; syntax: not 3, 4, 6 or 8 hex digits. */\n  error: 'empty' | 'syntax' | null;\n  dirty: boolean;\n}\n\nexport interface HexInputOptions {\n  /** Hex digits without #, uppercase (\"E2763F\"). */\n  value?: string | undefined;\n  defaultValue?: string | undefined;\n  /** Committed with Enter or blur when the text is 3, 4, 6 or 8 hex digits (uppercase). */\n  onValueChange?: ((value: string) => void) | undefined;\n  /** The text changed (typing, paste, Escape) or a commit cleared it. */\n  onDraftChange?: ((draft: HexInputDraft) => void) | undefined;\n  /** Differing values in a selection: the field is blank (the caller shows its own placeholder). */\n  mixed?: boolean | undefined;\n  /** Another window holds the value: read-only, no commit. */\n  readOnly?: boolean | undefined;\n  disabled?: boolean | undefined;\n  invalid?: boolean | undefined;\n  /** live (default): an invalid text is reverted on Enter or blur. release: it stays, is marked invalid and reported. */\n  commitMode?: 'live' | 'release' | undefined;\n}\n\n/**\n * The hex digits model of a colour field: the draft and commit model of the numeric fields (useCommittedValue) with the\n * hex parser and sanitizer. It is not a component: spread `inputProps` on an Input with prefix=\"#\" and add `hexInputClass`.\n * `invalid` is the Input's invalid flag (the passed flag or an invalid draft in release mode).\n */\nexport function useHexInput(o: HexInputOptions) {\n  const { onDraftChange } = o;\n  const cv = useCommittedValue<string>({\n    value: o.value, defaultValue: o.defaultValue ?? '', onValueChange: o.onValueChange,\n    onDraftChange: onDraftChange && (d => onDraftChange({ ...d, error: d.error === 'range' ? null : d.error })),\n    parse: parseHexDigits, format: String, sanitize: sanitizeHexDigits,\n    commitMode: o.commitMode, mixed: o.mixed ?? false, readOnly: o.readOnly ?? false, disabled: o.disabled ?? false, invalid: o.invalid ?? false,\n  });\n  return {\n    invalid: cv.invalid,\n    dirty: cv.dirty,\n    inputProps: {\n      value: cv.text,\n      readOnly: o.readOnly ?? false,\n      spellCheck: false,\n      autoComplete: 'off',\n      onChange: (e: ChangeEvent<HTMLInputElement>) => cv.change(e.target.value),\n      onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => cv.keyDown(e),\n      onBlur: () => cv.blur(),\n    },\n  };\n}\n",
+      "sha256": "36e990bfb4de2c76c176f7110d608e87254589b93d793b90f4b493d20331694e"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": [
+    "hook-use-committed-value"
+  ]
+}

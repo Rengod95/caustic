@@ -27,6 +27,9 @@ const commandRows: TableRow[] = [
   { id: 'roles', command: 'caustic roles [role]', gives: 'The role taxonomy, or the components that serve one role.' },
   { id: 'recipes', command: 'caustic recipes [id]', gives: 'Screen recipes: regions, roles and the components that usually fill them.' },
   { id: 'tokens', command: 'caustic tokens [group]', gives: 'The token utilities you may use, by group.' },
+  { id: 'prompt', command: 'caustic prompt <id|recipe>', gives: 'One prompt that installs and fits a component or a screen: both install paths, fit rules, what not to change, checks and the source.' },
+  { id: 'info', command: 'caustic info', gives: 'Installed Caustic packages and versions, catalog digest, tokens version and skill. Run it before writing code.' },
+  { id: 'values', command: 'caustic tokens --values', gives: 'Semantic colors with light and dark values and where to use each.' },
   { id: 'check', command: 'caustic check <files>', gives: 'Static check against the tokens and the component APIs. Exit 0 clean, 1 errors to fix, 2 could not read the input.' },
 ];
 
@@ -34,7 +37,7 @@ const renderCommand = (row: TableRow, column: TableColumn): ReactNode =>
   column.key === 'command' ? <Mono>{String(row.command)}</Mono> : <span className="text-text-secondary">{String(row.gives)}</span>;
 
 const session = `$ caustic
-Caustic catalog ${catalog.version} · ${componentIds.length} components · ${Object.keys(catalog.roles).length} roles · ${Object.keys(catalog.recipes).length} recipes · ${categoryNames.length} categories
+Caustic catalog ${catalog.version}, ${componentIds.length} components, ${Object.keys(catalog.roles).length} roles, ${Object.keys(catalog.recipes).length} recipes, ${categoryNames.length} categories
 next:
   caustic list --tree               the whole component set by category and role
   caustic find "<need>"             route a need to fitting components
@@ -86,7 +89,7 @@ npx caustic        # status and the next commands`}</Code>
         <Bullets items={[
           <>The skill lives in <Mono>skills/caustic/</Mono>: a short <Mono>SKILL.md</Mono> with the workflow and the command map, and references the agent loads only when a step needs them (routing, composition, tokens, check rules, critique, recipes).</>,
           <>Copy that folder into your agent's skills directory (for example <Mono>.claude/skills/caustic/</Mono>), or point the agent at it. <Mono>@caustic/react</Mono> also ships an <Mono>AGENTS.md</Mono> that points agents to the skill and the CLI.</>,
-          <>For tools that read plain text, the catalog is shipped as <Mono>@caustic/catalog/llms.txt</Mono>, and as data in <Mono>@caustic/catalog/catalog.json</Mono>.</>,
+          <>For tools that read plain text, this site serves <a href="/llms.txt"><Mono>/llms.txt</Mono></a> (index and agent guide), <a href="/llms-full.txt"><Mono>/llms-full.txt</Mono></a> (everything in one file), <a href="/guide.md"><Mono>/guide.md</Mono></a>, <a href="/tokens.md"><Mono>/tokens.md</Mono></a>, <a href="/DESIGN.md"><Mono>/DESIGN.md</Mono></a> and one file per component, role and recipe (<Mono>/components/&lt;id&gt;.md</Mono>). A request with <Mono>Accept: text/markdown</Mono> to <Mono>/components/&lt;id&gt;</Mono> gets the markdown when the server supports it; a static copy has only the <Mono>.md</Mono> URLs. The same files are in <Mono>@caustic/catalog</Mono>, and the data is in <Mono>catalog.json</Mono>.</>,
         ]} />
       </Section>
 

@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "generatedFrom": "@caustic/react 1.0.0, @caustic/tokens 1.0.0",
+  "version": "0.1.0",
+  "generatedFrom": "@caustic/react 0.1.0, @caustic/tokens 0.1.0",
   "roles": {
     "action.primary": {
       "description": "The main thing to do in a region: submit, run, create, apply.",
@@ -45552,5 +45552,1425 @@
       "canvas-grid",
       "scrollbar-none"
     ]
+  },
+  "semantic": {
+    "name": "Caustic",
+    "version": "2.0.0-draft",
+    "groups": {
+      "surface": "Backgrounds and surfaces",
+      "text": "Text",
+      "line": "Lines and state layers",
+      "status": "Status",
+      "category": "Category",
+      "syntax": "Syntax highlighting",
+      "fixed": "Fixed colors for media, swatches and the canvas"
+    },
+    "tokens": {
+      "bg": {
+        "group": "surface",
+        "use": "Page background behind every other surface. Use as `bg-bg`.",
+        "light": {
+          "hex": "#f7f7f7",
+          "alpha": 1,
+          "css": "#f7f7f7"
+        },
+        "dark": {
+          "hex": "#070707",
+          "alpha": 1,
+          "css": "#070707"
+        }
+      },
+      "bg-sunken": {
+        "group": "surface",
+        "use": "Recessed area below the page level: wells, code blocks, track backgrounds. Use as `bg-bg-sunken`.",
+        "light": {
+          "hex": "#ededed",
+          "alpha": 1,
+          "css": "#ededed"
+        },
+        "dark": {
+          "hex": "#020202",
+          "alpha": 1,
+          "css": "#020202"
+        }
+      },
+      "surface": {
+        "group": "surface",
+        "use": "Resting card, panel, field and dialog surface. Use as `bg-surface`.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        },
+        "dark": {
+          "hex": "#121212",
+          "alpha": 1,
+          "css": "#121212"
+        }
+      },
+      "surface-raised": {
+        "group": "surface",
+        "use": "Surface that floats above other surfaces, such as a popover, menu or toast. Use as `bg-surface-raised` together with one elevation shadow.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        },
+        "dark": {
+          "hex": "#1c1c1c",
+          "alpha": 1,
+          "css": "#1c1c1c"
+        }
+      },
+      "surface-muted": {
+        "group": "surface",
+        "use": "Pale fill for a quiet control, tag or track on a surface. Use as `bg-surface-muted`.",
+        "light": {
+          "hex": "#ededed",
+          "alpha": 1,
+          "css": "#ededed"
+        },
+        "dark": {
+          "hex": "#2b2b2b",
+          "alpha": 1,
+          "css": "#2b2b2b"
+        }
+      },
+      "surface-inverse": {
+        "group": "surface",
+        "use": "Deep fill for the primary button and for emphasis. Pair with `text-inverse`. Use as `bg-surface-inverse`.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 1,
+          "css": "#070707"
+        },
+        "dark": {
+          "hex": "#f7f7f7",
+          "alpha": 1,
+          "css": "#f7f7f7"
+        }
+      },
+      "scrim": {
+        "group": "surface",
+        "use": "Dim layer behind a modal dialog or sheet. Translucent, so the page stays visible.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 0.24,
+          "css": "#0707073d"
+        },
+        "dark": {
+          "hex": "#000000",
+          "alpha": 0.5,
+          "css": "#00000080"
+        }
+      },
+      "text": {
+        "group": "text",
+        "use": "Primary text and icons. Use as `text-text`.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 1,
+          "css": "#070707"
+        },
+        "dark": {
+          "hex": "#f7f7f7",
+          "alpha": 1,
+          "css": "#f7f7f7"
+        }
+      },
+      "text-secondary": {
+        "group": "text",
+        "use": "Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`.",
+        "light": {
+          "hex": "#585858",
+          "alpha": 1,
+          "css": "#585858"
+        },
+        "dark": {
+          "hex": "#a4a4a4",
+          "alpha": 1,
+          "css": "#a4a4a4"
+        }
+      },
+      "text-tertiary": {
+        "group": "text",
+        "use": "Metadata, placeholders and hints. Use as `text-text-tertiary`.",
+        "light": {
+          "hex": "#696969",
+          "alpha": 1,
+          "css": "#696969"
+        },
+        "dark": {
+          "hex": "#8c8c8c",
+          "alpha": 1,
+          "css": "#8c8c8c"
+        }
+      },
+      "text-disabled": {
+        "group": "text",
+        "use": "Text and icons of a disabled control. It is not measured for contrast.",
+        "light": {
+          "hex": "#8c8c8c",
+          "alpha": 1,
+          "css": "#8c8c8c"
+        },
+        "dark": {
+          "hex": "#696969",
+          "alpha": 1,
+          "css": "#696969"
+        }
+      },
+      "text-inverse": {
+        "group": "text",
+        "use": "Text and icons on `surface-inverse` and other deep fills.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        },
+        "dark": {
+          "hex": "#070707",
+          "alpha": 1,
+          "css": "#070707"
+        }
+      },
+      "text-inverse-secondary": {
+        "group": "text",
+        "use": "Secondary text and icons on `surface-inverse` and other deep fills.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 0.75,
+          "css": "#fdfdfdbf"
+        },
+        "dark": {
+          "hex": "#070707",
+          "alpha": 0.75,
+          "css": "#070707bf"
+        }
+      },
+      "fill-inverse": {
+        "group": "line",
+        "use": "Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 0.15,
+          "css": "#fdfdfd26"
+        },
+        "dark": {
+          "hex": "#070707",
+          "alpha": 0.15,
+          "css": "#07070726"
+        }
+      },
+      "track-off": {
+        "group": "line",
+        "use": "Track of a switch that is off.",
+        "light": {
+          "hex": "#696969",
+          "alpha": 1,
+          "css": "#696969"
+        },
+        "dark": {
+          "hex": "#585858",
+          "alpha": 1,
+          "css": "#585858"
+        }
+      },
+      "border-subtle": {
+        "group": "line",
+        "use": "Faintest line: dividers inside a surface and the resting edge of a card.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 0.05,
+          "css": "#0707070d"
+        },
+        "dark": {
+          "hex": "#ffffff",
+          "alpha": 0.05,
+          "css": "#ffffff0d"
+        }
+      },
+      "border": {
+        "group": "line",
+        "use": "Default line: field outlines, table rules and separators.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 0.08,
+          "css": "#07070714"
+        },
+        "dark": {
+          "hex": "#ffffff",
+          "alpha": 0.08,
+          "css": "#ffffff14"
+        }
+      },
+      "border-strong": {
+        "group": "line",
+        "use": "Emphasized line: a focused edge, a selected outline or a divider that must stay visible.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 0.12,
+          "css": "#0707071f"
+        },
+        "dark": {
+          "hex": "#ffffff",
+          "alpha": 0.12,
+          "css": "#ffffff1f"
+        }
+      },
+      "fill-hover": {
+        "group": "line",
+        "use": "Translucent layer over any surface while the pointer is over it. Never define a separate hover color.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 0.05,
+          "css": "#0707070d"
+        },
+        "dark": {
+          "hex": "#ffffff",
+          "alpha": 0.05,
+          "css": "#ffffff0d"
+        }
+      },
+      "fill-pressed": {
+        "group": "line",
+        "use": "Translucent layer over any surface while it is pressed.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 0.08,
+          "css": "#07070714"
+        },
+        "dark": {
+          "hex": "#ffffff",
+          "alpha": 0.08,
+          "css": "#ffffff14"
+        }
+      },
+      "fill-selected": {
+        "group": "line",
+        "use": "Translucent layer over a selected row, item or tab.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 0.12,
+          "css": "#0707071f"
+        },
+        "dark": {
+          "hex": "#ffffff",
+          "alpha": 0.12,
+          "css": "#ffffff1f"
+        }
+      },
+      "focus-ring": {
+        "group": "line",
+        "use": "Outer ring of a keyboard-focused control.",
+        "light": {
+          "hex": "#070707",
+          "alpha": 1,
+          "css": "#070707"
+        },
+        "dark": {
+          "hex": "#f7f7f7",
+          "alpha": 1,
+          "css": "#f7f7f7"
+        }
+      },
+      "success": {
+        "group": "status",
+        "use": "Mark for success: a completed action, an added line, an enabled state. Draws dots, icons and chart marks, never body text.",
+        "light": {
+          "hex": "#00a149",
+          "alpha": 1,
+          "css": "#00a149"
+        },
+        "dark": {
+          "hex": "#25d367",
+          "alpha": 1,
+          "css": "#25d367"
+        }
+      },
+      "success-text": {
+        "group": "status",
+        "use": "Text and icon ink for success on `bg`, `surface` or the success wash.",
+        "light": {
+          "hex": "#027835",
+          "alpha": 1,
+          "css": "#027835"
+        },
+        "dark": {
+          "hex": "#45e77a",
+          "alpha": 1,
+          "css": "#45e77a"
+        }
+      },
+      "success-wash": {
+        "group": "status",
+        "use": "Pale fill behind success content: an alert, a badge or a diff line.",
+        "light": {
+          "hex": "#dcf7e1",
+          "alpha": 1,
+          "css": "#dcf7e1"
+        },
+        "dark": {
+          "hex": "#0c2e16",
+          "alpha": 1,
+          "css": "#0c2e16"
+        }
+      },
+      "success-edge": {
+        "group": "status",
+        "use": "Border of a success alert, badge or field.",
+        "light": {
+          "hex": "#7bee98",
+          "alpha": 1,
+          "css": "#7bee98"
+        },
+        "dark": {
+          "hex": "#005e28",
+          "alpha": 1,
+          "css": "#005e28"
+        }
+      },
+      "success-solid": {
+        "group": "status",
+        "use": "Strong fill of a success button or badge. Pair the label with `success-on`.",
+        "light": {
+          "hex": "#25d367",
+          "alpha": 1,
+          "css": "#25d367"
+        },
+        "dark": {
+          "hex": "#25d367",
+          "alpha": 1,
+          "css": "#25d367"
+        }
+      },
+      "success-on": {
+        "group": "status",
+        "use": "Label and icon color on `success-solid`.",
+        "light": {
+          "hex": "#054a20",
+          "alpha": 1,
+          "css": "#054a20"
+        },
+        "dark": {
+          "hex": "#054a20",
+          "alpha": 1,
+          "css": "#054a20"
+        }
+      },
+      "warning": {
+        "group": "status",
+        "use": "Mark for warning: something that needs attention before it goes wrong. Draws dots, icons and chart marks, never body text.",
+        "light": {
+          "hex": "#ad8604",
+          "alpha": 1,
+          "css": "#ad8604"
+        },
+        "dark": {
+          "hex": "#d9aa17",
+          "alpha": 1,
+          "css": "#d9aa17"
+        }
+      },
+      "warning-text": {
+        "group": "status",
+        "use": "Text and icon ink for warning on `bg`, `surface` or the warning wash.",
+        "light": {
+          "hex": "#826404",
+          "alpha": 1,
+          "css": "#826404"
+        },
+        "dark": {
+          "hex": "#f8c20d",
+          "alpha": 1,
+          "css": "#f8c20d"
+        }
+      },
+      "warning-wash": {
+        "group": "status",
+        "use": "Pale fill behind warning content: an alert, a badge or a diff line.",
+        "light": {
+          "hex": "#fbedcd",
+          "alpha": 1,
+          "css": "#fbedcd"
+        },
+        "dark": {
+          "hex": "#312504",
+          "alpha": 1,
+          "css": "#312504"
+        }
+      },
+      "warning-edge": {
+        "group": "status",
+        "use": "Border of a warning alert, badge or field.",
+        "light": {
+          "hex": "#fdca3a",
+          "alpha": 1,
+          "css": "#fdca3a"
+        },
+        "dark": {
+          "hex": "#614900",
+          "alpha": 1,
+          "css": "#614900"
+        }
+      },
+      "warning-solid": {
+        "group": "status",
+        "use": "Strong fill of a warning button or badge. Pair the label with `warning-on`.",
+        "light": {
+          "hex": "#d9aa17",
+          "alpha": 1,
+          "css": "#d9aa17"
+        },
+        "dark": {
+          "hex": "#d9aa17",
+          "alpha": 1,
+          "css": "#d9aa17"
+        }
+      },
+      "warning-on": {
+        "group": "status",
+        "use": "Label and icon color on `warning-solid`.",
+        "light": {
+          "hex": "#4d3a02",
+          "alpha": 1,
+          "css": "#4d3a02"
+        },
+        "dark": {
+          "hex": "#4d3a02",
+          "alpha": 1,
+          "css": "#4d3a02"
+        }
+      },
+      "danger": {
+        "group": "status",
+        "use": "Mark for danger: an error, a failure, a removed line or a destructive action. Draws dots, icons and chart marks, never body text.",
+        "light": {
+          "hex": "#d73817",
+          "alpha": 1,
+          "css": "#d73817"
+        },
+        "dark": {
+          "hex": "#ec4e2f",
+          "alpha": 1,
+          "css": "#ec4e2f"
+        }
+      },
+      "danger-text": {
+        "group": "status",
+        "use": "Text and icon ink for danger on `bg`, `surface` or the danger wash.",
+        "light": {
+          "hex": "#c52f0f",
+          "alpha": 1,
+          "css": "#c52f0f"
+        },
+        "dark": {
+          "hex": "#fe6749",
+          "alpha": 1,
+          "css": "#fe6749"
+        }
+      },
+      "danger-wash": {
+        "group": "status",
+        "use": "Pale fill behind danger content: an alert, a badge or a diff line.",
+        "light": {
+          "hex": "#ffe9e4",
+          "alpha": 1,
+          "css": "#ffe9e4"
+        },
+        "dark": {
+          "hex": "#42170e",
+          "alpha": 1,
+          "css": "#42170e"
+        }
+      },
+      "danger-edge": {
+        "group": "status",
+        "use": "Border of a danger alert, badge or field.",
+        "light": {
+          "hex": "#ffa28d",
+          "alpha": 1,
+          "css": "#ffa28d"
+        },
+        "dark": {
+          "hex": "#8c1f07",
+          "alpha": 1,
+          "css": "#8c1f07"
+        }
+      },
+      "danger-solid": {
+        "group": "status",
+        "use": "Strong fill of a danger button or badge. Pair the label with `danger-on`.",
+        "light": {
+          "hex": "#d73817",
+          "alpha": 1,
+          "css": "#d73817"
+        },
+        "dark": {
+          "hex": "#d73817",
+          "alpha": 1,
+          "css": "#d73817"
+        }
+      },
+      "danger-on": {
+        "group": "status",
+        "use": "Label and icon color on `danger-solid`.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        },
+        "dark": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        }
+      },
+      "info": {
+        "group": "status",
+        "use": "Mark for info: neutral information and guidance. Draws dots, icons and chart marks, never body text.",
+        "light": {
+          "hex": "#0094ce",
+          "alpha": 1,
+          "css": "#0094ce"
+        },
+        "dark": {
+          "hex": "#1cb8fc",
+          "alpha": 1,
+          "css": "#1cb8fc"
+        }
+      },
+      "info-text": {
+        "group": "status",
+        "use": "Text and icon ink for info on `bg`, `surface` or the info wash.",
+        "light": {
+          "hex": "#016f9b",
+          "alpha": 1,
+          "css": "#016f9b"
+        },
+        "dark": {
+          "hex": "#4bc1fd",
+          "alpha": 1,
+          "css": "#4bc1fd"
+        }
+      },
+      "info-wash": {
+        "group": "status",
+        "use": "Pale fill behind info content: an alert, a badge or a diff line.",
+        "light": {
+          "hex": "#dff2fd",
+          "alpha": 1,
+          "css": "#dff2fd"
+        },
+        "dark": {
+          "hex": "#0c2a39",
+          "alpha": 1,
+          "css": "#0c2a39"
+        }
+      },
+      "info-edge": {
+        "group": "status",
+        "use": "Border of a info alert, badge or field.",
+        "light": {
+          "hex": "#9edafe",
+          "alpha": 1,
+          "css": "#9edafe"
+        },
+        "dark": {
+          "hex": "#135372",
+          "alpha": 1,
+          "css": "#135372"
+        }
+      },
+      "info-solid": {
+        "group": "status",
+        "use": "Strong fill of a info button or badge. Pair the label with `info-on`.",
+        "light": {
+          "hex": "#1cb8fc",
+          "alpha": 1,
+          "css": "#1cb8fc"
+        },
+        "dark": {
+          "hex": "#1cb8fc",
+          "alpha": 1,
+          "css": "#1cb8fc"
+        }
+      },
+      "info-on": {
+        "group": "status",
+        "use": "Label and icon color on `info-solid`.",
+        "light": {
+          "hex": "#04435e",
+          "alpha": 1,
+          "css": "#04435e"
+        },
+        "dark": {
+          "hex": "#04435e",
+          "alpha": 1,
+          "css": "#04435e"
+        }
+      },
+      "category-green": {
+        "group": "category",
+        "use": "Mark for the green category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#25d367",
+          "alpha": 1,
+          "css": "#25d367"
+        },
+        "dark": {
+          "hex": "#25d367",
+          "alpha": 1,
+          "css": "#25d367"
+        }
+      },
+      "category-green-face": {
+        "group": "category",
+        "use": "Pale face of a green category chip or tile.",
+        "light": {
+          "hex": "#7bee98",
+          "alpha": 1,
+          "css": "#7bee98"
+        },
+        "dark": {
+          "hex": "#7bee98",
+          "alpha": 1,
+          "css": "#7bee98"
+        }
+      },
+      "category-green-edge": {
+        "group": "category",
+        "use": "Border of a green category chip or tile.",
+        "light": {
+          "hex": "#25d367",
+          "alpha": 0.4,
+          "css": "#25d36766"
+        },
+        "dark": {
+          "hex": "#25d367",
+          "alpha": 0.4,
+          "css": "#25d36766"
+        }
+      },
+      "category-green-ink": {
+        "group": "category",
+        "use": "Ink on `category-green-face`.",
+        "light": {
+          "hex": "#054a20",
+          "alpha": 1,
+          "css": "#054a20"
+        },
+        "dark": {
+          "hex": "#054a20",
+          "alpha": 1,
+          "css": "#054a20"
+        }
+      },
+      "category-yellow": {
+        "group": "category",
+        "use": "Mark for the yellow category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#d9aa17",
+          "alpha": 1,
+          "css": "#d9aa17"
+        },
+        "dark": {
+          "hex": "#d9aa17",
+          "alpha": 1,
+          "css": "#d9aa17"
+        }
+      },
+      "category-yellow-face": {
+        "group": "category",
+        "use": "Pale face of a yellow category chip or tile.",
+        "light": {
+          "hex": "#fdca3a",
+          "alpha": 1,
+          "css": "#fdca3a"
+        },
+        "dark": {
+          "hex": "#fdca3a",
+          "alpha": 1,
+          "css": "#fdca3a"
+        }
+      },
+      "category-yellow-edge": {
+        "group": "category",
+        "use": "Border of a yellow category chip or tile.",
+        "light": {
+          "hex": "#d9aa17",
+          "alpha": 0.4,
+          "css": "#d9aa1766"
+        },
+        "dark": {
+          "hex": "#d9aa17",
+          "alpha": 0.4,
+          "css": "#d9aa1766"
+        }
+      },
+      "category-yellow-ink": {
+        "group": "category",
+        "use": "Ink on `category-yellow-face`.",
+        "light": {
+          "hex": "#4d3a02",
+          "alpha": 1,
+          "css": "#4d3a02"
+        },
+        "dark": {
+          "hex": "#4d3a02",
+          "alpha": 1,
+          "css": "#4d3a02"
+        }
+      },
+      "category-coral": {
+        "group": "category",
+        "use": "Mark for the coral category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#ec4e2f",
+          "alpha": 1,
+          "css": "#ec4e2f"
+        },
+        "dark": {
+          "hex": "#ec4e2f",
+          "alpha": 1,
+          "css": "#ec4e2f"
+        }
+      },
+      "category-coral-face": {
+        "group": "category",
+        "use": "Pale face of a coral category chip or tile.",
+        "light": {
+          "hex": "#ffa28d",
+          "alpha": 1,
+          "css": "#ffa28d"
+        },
+        "dark": {
+          "hex": "#ffa28d",
+          "alpha": 1,
+          "css": "#ffa28d"
+        }
+      },
+      "category-coral-edge": {
+        "group": "category",
+        "use": "Border of a coral category chip or tile.",
+        "light": {
+          "hex": "#ec4e2f",
+          "alpha": 0.4,
+          "css": "#ec4e2f66"
+        },
+        "dark": {
+          "hex": "#ec4e2f",
+          "alpha": 0.4,
+          "css": "#ec4e2f66"
+        }
+      },
+      "category-coral-ink": {
+        "group": "category",
+        "use": "Ink on `category-coral-face`.",
+        "light": {
+          "hex": "#721503",
+          "alpha": 1,
+          "css": "#721503"
+        },
+        "dark": {
+          "hex": "#721503",
+          "alpha": 1,
+          "css": "#721503"
+        }
+      },
+      "category-blue": {
+        "group": "category",
+        "use": "Mark for the blue category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#1cb8fc",
+          "alpha": 1,
+          "css": "#1cb8fc"
+        },
+        "dark": {
+          "hex": "#1cb8fc",
+          "alpha": 1,
+          "css": "#1cb8fc"
+        }
+      },
+      "category-blue-face": {
+        "group": "category",
+        "use": "Pale face of a blue category chip or tile.",
+        "light": {
+          "hex": "#9edafe",
+          "alpha": 1,
+          "css": "#9edafe"
+        },
+        "dark": {
+          "hex": "#9edafe",
+          "alpha": 1,
+          "css": "#9edafe"
+        }
+      },
+      "category-blue-edge": {
+        "group": "category",
+        "use": "Border of a blue category chip or tile.",
+        "light": {
+          "hex": "#1cb8fc",
+          "alpha": 0.4,
+          "css": "#1cb8fc66"
+        },
+        "dark": {
+          "hex": "#1cb8fc",
+          "alpha": 0.4,
+          "css": "#1cb8fc66"
+        }
+      },
+      "category-blue-ink": {
+        "group": "category",
+        "use": "Ink on `category-blue-face`.",
+        "light": {
+          "hex": "#04435e",
+          "alpha": 1,
+          "css": "#04435e"
+        },
+        "dark": {
+          "hex": "#04435e",
+          "alpha": 1,
+          "css": "#04435e"
+        }
+      },
+      "category-purple": {
+        "group": "category",
+        "use": "Mark for the purple category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#8a70fc",
+          "alpha": 1,
+          "css": "#8a70fc"
+        },
+        "dark": {
+          "hex": "#8a70fc",
+          "alpha": 1,
+          "css": "#8a70fc"
+        }
+      },
+      "category-purple-face": {
+        "group": "category",
+        "use": "Pale face of a purple category chip or tile.",
+        "light": {
+          "hex": "#b4abfd",
+          "alpha": 1,
+          "css": "#b4abfd"
+        },
+        "dark": {
+          "hex": "#b4abfd",
+          "alpha": 1,
+          "css": "#b4abfd"
+        }
+      },
+      "category-purple-edge": {
+        "group": "category",
+        "use": "Border of a purple category chip or tile.",
+        "light": {
+          "hex": "#8a70fc",
+          "alpha": 0.4,
+          "css": "#8a70fc66"
+        },
+        "dark": {
+          "hex": "#8a70fc",
+          "alpha": 0.4,
+          "css": "#8a70fc66"
+        }
+      },
+      "category-purple-ink": {
+        "group": "category",
+        "use": "Ink on `category-purple-face`.",
+        "light": {
+          "hex": "#3d2b7c",
+          "alpha": 1,
+          "css": "#3d2b7c"
+        },
+        "dark": {
+          "hex": "#3d2b7c",
+          "alpha": 1,
+          "css": "#3d2b7c"
+        }
+      },
+      "category-cobalt": {
+        "group": "category",
+        "use": "Mark for the cobalt category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#4187fc",
+          "alpha": 1,
+          "css": "#4187fc"
+        },
+        "dark": {
+          "hex": "#4187fc",
+          "alpha": 1,
+          "css": "#4187fc"
+        }
+      },
+      "category-cobalt-face": {
+        "group": "category",
+        "use": "Pale face of a cobalt category chip or tile.",
+        "light": {
+          "hex": "#8eb8fd",
+          "alpha": 1,
+          "css": "#8eb8fd"
+        },
+        "dark": {
+          "hex": "#8eb8fd",
+          "alpha": 1,
+          "css": "#8eb8fd"
+        }
+      },
+      "category-cobalt-edge": {
+        "group": "category",
+        "use": "Border of a cobalt category chip or tile.",
+        "light": {
+          "hex": "#4187fc",
+          "alpha": 0.4,
+          "css": "#4187fc66"
+        },
+        "dark": {
+          "hex": "#4187fc",
+          "alpha": 0.4,
+          "css": "#4187fc66"
+        }
+      },
+      "category-cobalt-ink": {
+        "group": "category",
+        "use": "Ink on `category-cobalt-face`.",
+        "light": {
+          "hex": "#0b3880",
+          "alpha": 1,
+          "css": "#0b3880"
+        },
+        "dark": {
+          "hex": "#0b3880",
+          "alpha": 1,
+          "css": "#0b3880"
+        }
+      },
+      "category-teal": {
+        "group": "category",
+        "use": "Mark for the teal category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#1ac6de",
+          "alpha": 1,
+          "css": "#1ac6de"
+        },
+        "dark": {
+          "hex": "#1ac6de",
+          "alpha": 1,
+          "css": "#1ac6de"
+        }
+      },
+      "category-teal-face": {
+        "group": "category",
+        "use": "Pale face of a teal category chip or tile.",
+        "light": {
+          "hex": "#59e7fe",
+          "alpha": 1,
+          "css": "#59e7fe"
+        },
+        "dark": {
+          "hex": "#59e7fe",
+          "alpha": 1,
+          "css": "#59e7fe"
+        }
+      },
+      "category-teal-edge": {
+        "group": "category",
+        "use": "Border of a teal category chip or tile.",
+        "light": {
+          "hex": "#1ac6de",
+          "alpha": 0.4,
+          "css": "#1ac6de66"
+        },
+        "dark": {
+          "hex": "#1ac6de",
+          "alpha": 0.4,
+          "css": "#1ac6de66"
+        }
+      },
+      "category-teal-ink": {
+        "group": "category",
+        "use": "Ink on `category-teal-face`.",
+        "light": {
+          "hex": "#05454e",
+          "alpha": 1,
+          "css": "#05454e"
+        },
+        "dark": {
+          "hex": "#05454e",
+          "alpha": 1,
+          "css": "#05454e"
+        }
+      },
+      "category-orange": {
+        "group": "category",
+        "use": "Mark for the orange category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#fd8d18",
+          "alpha": 1,
+          "css": "#fd8d18"
+        },
+        "dark": {
+          "hex": "#fd8d18",
+          "alpha": 1,
+          "css": "#fd8d18"
+        }
+      },
+      "category-orange-face": {
+        "group": "category",
+        "use": "Pale face of a orange category chip or tile.",
+        "light": {
+          "hex": "#fec397",
+          "alpha": 1,
+          "css": "#fec397"
+        },
+        "dark": {
+          "hex": "#fec397",
+          "alpha": 1,
+          "css": "#fec397"
+        }
+      },
+      "category-orange-edge": {
+        "group": "category",
+        "use": "Border of a orange category chip or tile.",
+        "light": {
+          "hex": "#fd8d18",
+          "alpha": 0.4,
+          "css": "#fd8d1866"
+        },
+        "dark": {
+          "hex": "#fd8d18",
+          "alpha": 0.4,
+          "css": "#fd8d1866"
+        }
+      },
+      "category-orange-ink": {
+        "group": "category",
+        "use": "Ink on `category-orange-face`.",
+        "light": {
+          "hex": "#5d3003",
+          "alpha": 1,
+          "css": "#5d3003"
+        },
+        "dark": {
+          "hex": "#5d3003",
+          "alpha": 1,
+          "css": "#5d3003"
+        }
+      },
+      "category-pink": {
+        "group": "category",
+        "use": "Mark for the pink category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
+        "light": {
+          "hex": "#e253ae",
+          "alpha": 1,
+          "css": "#e253ae"
+        },
+        "dark": {
+          "hex": "#e253ae",
+          "alpha": 1,
+          "css": "#e253ae"
+        }
+      },
+      "category-pink-face": {
+        "group": "category",
+        "use": "Pale face of a pink category chip or tile.",
+        "light": {
+          "hex": "#ffa2d7",
+          "alpha": 1,
+          "css": "#ffa2d7"
+        },
+        "dark": {
+          "hex": "#ffa2d7",
+          "alpha": 1,
+          "css": "#ffa2d7"
+        }
+      },
+      "category-pink-edge": {
+        "group": "category",
+        "use": "Border of a pink category chip or tile.",
+        "light": {
+          "hex": "#e253ae",
+          "alpha": 0.4,
+          "css": "#e253ae66"
+        },
+        "dark": {
+          "hex": "#e253ae",
+          "alpha": 0.4,
+          "css": "#e253ae66"
+        }
+      },
+      "category-pink-ink": {
+        "group": "category",
+        "use": "Ink on `category-pink-face`.",
+        "light": {
+          "hex": "#68154c",
+          "alpha": 1,
+          "css": "#68154c"
+        },
+        "dark": {
+          "hex": "#68154c",
+          "alpha": 1,
+          "css": "#68154c"
+        }
+      },
+      "syntax-keyword": {
+        "group": "syntax",
+        "use": "Language keywords in code, such as `if` and `return`.",
+        "light": {
+          "hex": "#b82989",
+          "alpha": 1,
+          "css": "#b82989"
+        },
+        "dark": {
+          "hex": "#e253ae",
+          "alpha": 1,
+          "css": "#e253ae"
+        }
+      },
+      "syntax-string": {
+        "group": "syntax",
+        "use": "String and template literals in code.",
+        "light": {
+          "hex": "#027835",
+          "alpha": 1,
+          "css": "#027835"
+        },
+        "dark": {
+          "hex": "#45e77a",
+          "alpha": 1,
+          "css": "#45e77a"
+        }
+      },
+      "syntax-property": {
+        "group": "syntax",
+        "use": "Property names and attributes in code.",
+        "light": {
+          "hex": "#016f9b",
+          "alpha": 1,
+          "css": "#016f9b"
+        },
+        "dark": {
+          "hex": "#4bc1fd",
+          "alpha": 1,
+          "css": "#4bc1fd"
+        }
+      },
+      "syntax-number": {
+        "group": "syntax",
+        "use": "Numbers and constants in code.",
+        "light": {
+          "hex": "#9b540c",
+          "alpha": 1,
+          "css": "#9b540c"
+        },
+        "dark": {
+          "hex": "#fd8d18",
+          "alpha": 1,
+          "css": "#fd8d18"
+        }
+      },
+      "syntax-function": {
+        "group": "syntax",
+        "use": "Function and method names in code.",
+        "light": {
+          "hex": "#105fd9",
+          "alpha": 1,
+          "css": "#105fd9"
+        },
+        "dark": {
+          "hex": "#4187fc",
+          "alpha": 1,
+          "css": "#4187fc"
+        }
+      },
+      "syntax-type": {
+        "group": "syntax",
+        "use": "Type and class names in code.",
+        "light": {
+          "hex": "#0a7381",
+          "alpha": 1,
+          "css": "#0a7381"
+        },
+        "dark": {
+          "hex": "#1ac6de",
+          "alpha": 1,
+          "css": "#1ac6de"
+        }
+      },
+      "syntax-comment": {
+        "group": "syntax",
+        "use": "Comments in code.",
+        "light": {
+          "hex": "#696969",
+          "alpha": 1,
+          "css": "#696969"
+        },
+        "dark": {
+          "hex": "#8c8c8c",
+          "alpha": 1,
+          "css": "#8c8c8c"
+        }
+      },
+      "media-on": {
+        "group": "fixed",
+        "use": "Text and icons drawn over a photo or video. Fixed white in both themes.",
+        "light": {
+          "hex": "#ffffff",
+          "alpha": 1,
+          "css": "#ffffff"
+        },
+        "dark": {
+          "hex": "#ffffff",
+          "alpha": 1,
+          "css": "#ffffff"
+        }
+      },
+      "media-on-muted": {
+        "group": "fixed",
+        "use": "Secondary text and icons drawn over a photo or video. Fixed in both themes.",
+        "light": {
+          "hex": "#ffffff",
+          "alpha": 0.82,
+          "css": "#ffffffd1"
+        },
+        "dark": {
+          "hex": "#ffffff",
+          "alpha": 0.82,
+          "css": "#ffffffd1"
+        }
+      },
+      "media-scrim": {
+        "group": "fixed",
+        "use": "Darkening gradient behind text that sits on a photo or video. Fixed in both themes.",
+        "light": {
+          "hex": "#000000",
+          "alpha": 0.55,
+          "css": "#0000008c"
+        },
+        "dark": {
+          "hex": "#000000",
+          "alpha": 0.55,
+          "css": "#0000008c"
+        }
+      },
+      "media-shade": {
+        "group": "fixed",
+        "use": "Solid black shade for media letterboxing. Fixed in both themes.",
+        "light": {
+          "hex": "#000000",
+          "alpha": 1,
+          "css": "#000000"
+        },
+        "dark": {
+          "hex": "#000000",
+          "alpha": 1,
+          "css": "#000000"
+        }
+      },
+      "swatch-edge": {
+        "group": "fixed",
+        "use": "Hairline around a color swatch so a light swatch stays visible on a light surface. Fixed in both themes.",
+        "light": {
+          "hex": "#000000",
+          "alpha": 0.1,
+          "css": "#0000001a"
+        },
+        "dark": {
+          "hex": "#000000",
+          "alpha": 0.1,
+          "css": "#0000001a"
+        }
+      },
+      "control-thumb": {
+        "group": "fixed",
+        "use": "Thumb of a switch or slider. Stays light in both themes.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        },
+        "dark": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        }
+      },
+      "canvas-handle": {
+        "group": "fixed",
+        "use": "Fill of a selection handle on a design canvas. Fixed in both themes.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        },
+        "dark": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        }
+      },
+      "canvas-guide-on": {
+        "group": "fixed",
+        "use": "Label color on a canvas smart guide. Fixed in both themes.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        },
+        "dark": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        }
+      },
+      "canvas-hover": {
+        "group": "fixed",
+        "use": "Outline of the element under the pointer on a design canvas.",
+        "light": {
+          "hex": "#0094ce",
+          "alpha": 0.6,
+          "css": "#0094ce99"
+        },
+        "dark": {
+          "hex": "#0094ce",
+          "alpha": 0.6,
+          "css": "#0094ce99"
+        }
+      },
+      "canvas-marquee": {
+        "group": "fixed",
+        "use": "Fill of the drag-selection rectangle on a design canvas.",
+        "light": {
+          "hex": "#0094ce",
+          "alpha": 0.14,
+          "css": "#0094ce24"
+        },
+        "dark": {
+          "hex": "#0094ce",
+          "alpha": 0.14,
+          "css": "#0094ce24"
+        }
+      },
+      "canvas-artboard": {
+        "group": "fixed",
+        "use": "Fill of an artboard or frame on a design canvas. Paper in both themes.",
+        "light": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        },
+        "dark": {
+          "hex": "#fdfdfd",
+          "alpha": 1,
+          "css": "#fdfdfd"
+        }
+      }
+    }
+  },
+  "guide": {
+    "choosing": "1. **Describe the need as a task, not as a widget name.** A task such as \"choose one of three views\" finds better matches than \"pill-shaped button.\" Pass the task to `caustic find \"<task>\"` as written.\n2. **Match the task first, then the placement.** Components that do the same task can still belong in different places. In a form, `select` fits. In a toolbar, `segmented-control` fits.\n3. **Read every `when` in `consider`.** If a line describes your situation, switch to that component. If none does, use the one you picked first. `consider` is not a prohibition. It is a note asking you to compare the options.\n4. **Consider tailored components before general ones.** If a composite was built for your situation, do not assemble primitives by hand. For check results, use `policy-findings` rather than building rows with `list`.\n5. **If nothing fits, do not force one in.** See \"When no component fits\" below.\n\n### When no component fits\n\n- **Several existing components can be placed together**: Compose them. Do not create a new component.\n- **A composite is nearly right, but the design must differ**: Do not bend the composite. Drop down to the primitives it uses and assemble them directly.\n- **No suitable primitive exists**: Build the smallest possible part directly with tokens and flex or grid. Record in one line what you looked for and why it did not fit.\n- **The same composition repeats across several screens**: Wrap it in a component inside the product code.\n- **A general-purpose part that other products could also use, and that has its own behavior or accessibility contract**: Propose a new component to Caustic.\n\nBuilding something small from scratch is better than using a component against its intended meaning. Conversely, do not hand-build a component that already exists.",
+    "adapting": "- **Place parts inside their parent.** A part's name starts with its parent's name (`Card` and `CardHeader`, `Tabs` and `TabsList`). Pass each part its own props.\n- **Put content in slots.** Pass other Caustic components to slot props such as `leading`, `trailing`, and `footer`. For a menu in a card corner, pass `trailing={<Menu … />}`; `Menu` manages its open state.\n- **Let the component that owns a behavior handle it.** Use `Button` for buttons and `Menu` for menus. Do not draw a `<button>` directly inside a container.\n- **Do not reassemble what is already assembled.** Parts listed under `uses` in `caustic show --depth full` are already built into that component.\n- **Pass state in one way only.** Use `value`, `defaultValue`, and `onValueChange` for values; `open`, `defaultOpen`, and `onOpenChange` for open state; and `checked`, `defaultChecked`, and `onCheckedChange` for checked state. Do not use a controlled prop and its default-value prop on the same instance.\n- **Give icon-only controls a label.** Keyboard behavior is built into the component, so do not add the same key handling again.\n\n### Adapting a component\n\nStart with the least invasive option.\n\n1. **Choose an axis.** First check whether `variant`, `size`, and `radius` produce the shape you want.\n2. **Change the content with slots and parts.**\n3. **Apply class names only for outer placement.** Use `className` on a component only to control how it is positioned: width, outer placement, or grid placement. Use token utilities only.\n4. **Do not override the inner shape.** Overriding color, padding, typography step, or radius with classes breaks state, contrast, and size steps. If the shape you need is not on an axis, see \"When no component fits\".",
+    "checking": "After you draw the screen, zoom in and check the following.\n\n- **An icon and one line of text**: The icon center and the text center line up. The icon box is as tall as the line height of the adjacent text.\n- **An icon beside text that may wrap to several lines**: The icon lines up with the first line. It is not centered against the whole block of text.\n- **Text inside a control with a fixed height**: The text is centered within the control's height, and the line height does not push the control to grow.\n- **Text of different sizes on one line**: The baselines line up.\n- **Rows of the same kind**: Start edges, baselines, and end edges line up with each other.\n- **Spacing between siblings**: Siblings are spaced with `gap`, and no margin is added to each element.\n- **Spacing between areas**: Spacing between areas uses one step of the spacing token across the screen.\n- **Text and icon size**: No icon is taller than the line height of the adjacent text. Functional text is not smaller than 11px.\n- **Depth**: A surface that sits flat has only a single 1px line, and a floating surface has only a single shadow. Do not use both together.\n- **Radius**: The inner radius is not larger than the outer radius.\n- **Primary action**: Each area has one primary `solid` button.\n- **Empty, loading, and error states**: Each area that may lack data has these states.\n- **Light and dark themes**: Readable in both themes. Changes with tokens alone, without a `dark:` variant.\n\n### `caustic check`\n\nAfter you write code, run `caustic check <files…>`. Fix every error. Read each warning, and either fix it or state why you keep it. Every problem reported comes with its rule name and a way to fix it.\n\nExit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2 is an environment problem: the catalog or input could not be read. The check reads only code. Check alignment and spacing by eye, as the list above describes.\n\n- `token-unknown-class`: A utility class that is not in the tokens\n- `token-literal`: Hard-coded color or length values\n- `token-dark-variant`: A `dark:` variant\n- `component-unknown`: A component that does not exist\n- `prop-unknown`, `prop-invalid-value`, `prop-deprecated`: A prop that does not exist, a value that is not accepted, a prop being removed\n- `prop-missing-label`: A component that needs a label but has none\n- `compose-outside-parent`: A part placed outside its parent\n- `compose-reinvented`: A component that already exists but was rebuilt by hand"
   }
 }
