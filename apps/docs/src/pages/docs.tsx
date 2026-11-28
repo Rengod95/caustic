@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import type { MouseEvent, ReactNode, JSX } from 'react';
 import principlesSource from '../../../../PRINCIPLES.md?raw';
 import foundationSource from '../../../../FOUNDATION.md?raw';
 import readmeSource from '../../../../README.md?raw';
@@ -56,11 +56,11 @@ function MarkdownPage({ source, title, eyebrow, children }: { source: string; ti
   );
 }
 
-export function PrinciplesPage() {
+export function PrinciplesPage(): JSX.Element {
   return <MarkdownPage source={principlesSource} title="Principles" />;
 }
 
-export function DesignLanguagePage() {
+export function DesignLanguagePage(): JSX.Element {
   return (
     <MarkdownPage source={foundationSource} title="Design language">
       <Section id="specimens" title="Live specimens" description="The same values, drawn from the generated tokens.">
@@ -77,7 +77,7 @@ const installSections = ['Requirements', 'Install from npm', 'Install with the r
 const kindLabels: Record<string, string> = { component: 'components', recipe: 'screen recipes', lib: 'shared helpers', tokens: 'style and token files' };
 const kindCounts = registryIndex.items.reduce<Record<string, number>>((acc, item) => ({ ...acc, [item.kind]: (acc[item.kind] ?? 0) + 1 }), {});
 
-export function InstallPage() {
+export function InstallPage(): JSX.Element {
   const doc = splitIntro(readmeSource);
   const sections = splitSections(doc.rest).filter(s => installSections.includes(s.title));
   return (
@@ -96,6 +96,6 @@ export function InstallPage() {
   );
 }
 
-export function ChangelogPage() {
+export function ChangelogPage(): JSX.Element {
   return <MarkdownPage source={changelogSource} title="Changelog" />;
 }

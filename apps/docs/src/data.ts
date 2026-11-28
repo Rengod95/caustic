@@ -47,24 +47,24 @@ export const catalog: Catalog = raw;
 
 // ───────────────────────── Components
 
-export const components = catalog.components;
+export const components: Record<string, CatalogComponent> = catalog.components;
 
 const entries = Object.values(components).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-export const componentIds = entries.map(e => e.id);
-export const categoryNames = [...new Set(entries.map(e => e.category))];
+export const componentIds: string[] = entries.map(e => e.id);
+export const categoryNames: string[] = [...new Set(entries.map(e => e.category))];
 
 export const categoryGroup: Record<string, string> = {
   primitive: 'Components', form: 'Forms', overlay: 'Overlays', navigation: 'Navigation', data: 'Data & feedback',
   card: 'Cards', list: 'Lists', agent: 'Agent', canvas: 'Canvas', inspector: 'Inspector', structure: 'Structure & tokens',
 };
-export const groupOrder = ['Components', 'Cards', 'Lists', 'Forms', 'Overlays', 'Navigation', 'Data & feedback', 'Agent', 'Canvas', 'Inspector', 'Structure & tokens'];
+export const groupOrder: string[] = ['Components', 'Cards', 'Lists', 'Forms', 'Overlays', 'Navigation', 'Data & feedback', 'Agent', 'Canvas', 'Inspector', 'Structure & tokens'];
 
 /** Nav group of a component: its catalog category. */
 export function groupOf(entry: CatalogComponent): string {
   return categoryGroup[entry.category] ?? 'Components';
 }
 
-export const componentGroups = groupOrder.map(title => ({
+export const componentGroups: { title: string; items: CatalogComponent[] }[] = groupOrder.map(title => ({
   title,
   items: entries.filter(e => groupOf(e) === title),
 })).filter(g => g.items.length > 0);
@@ -86,7 +86,7 @@ export function loadFixture(id: string): Promise<Fixture | undefined> {
   return p;
 }
 
-export const foundationPages = [
+export const foundationPages: readonly [{ readonly slug: "color"; readonly title: "Color ramps" }, { readonly slug: "semantic"; readonly title: "Semantic colors" }, { readonly slug: "contrast"; readonly title: "Contrast" }, { readonly slug: "typography"; readonly title: "Typography" }, { readonly slug: "space"; readonly title: "Space" }, { readonly slug: "radius"; readonly title: "Radius" }, { readonly slug: "sizes"; readonly title: "Sizes" }, { readonly slug: "elevation"; readonly title: "Elevation" }, { readonly slug: "materials"; readonly title: "Materials" }, { readonly slug: "motion"; readonly title: "Motion" }, { readonly slug: "icons"; readonly title: "Icons" }] = [
   { slug: 'color', title: 'Color ramps' },
   { slug: 'semantic', title: 'Semantic colors' },
   { slug: 'contrast', title: 'Contrast' },

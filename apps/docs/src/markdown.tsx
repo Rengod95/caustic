@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type JSX } from 'react';
 import { Marked, type Tokens } from 'marked';
 import { hrefFor } from './router.ts';
 
@@ -13,7 +13,7 @@ const internal: Record<string, string> = {
   'CHANGELOG.md': hrefFor.changelog,
 };
 
-export const slugify = (text: string) =>
+export const slugify = (text: string): string =>
   text.toLowerCase().replace(/`/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 const marked = new Marked({
@@ -58,7 +58,7 @@ export function splitSections(source: string): { title: string; body: string }[]
   return out;
 }
 
-export function Markdown({ source, inline = false }: { source: string; inline?: boolean }) {
+export function Markdown({ source, inline = false }: { source: string; inline?: boolean }): JSX.Element {
   const html = useMemo(() => renderMarkdown(source, inline), [source, inline]);
   if (inline) return <span className="md-inline" dangerouslySetInnerHTML={{ __html: html }} />;
   return <div className="md" dangerouslySetInnerHTML={{ __html: html }} />;

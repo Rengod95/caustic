@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode, type JSX } from 'react';
 import { BookOpen, Download, History, House, Menu, Palette, Scale, Search, Terminal, X } from 'lucide-react';
 import { IconButton, Input, NavList, NavListGroup, NavListItem } from '@caustic/react';
 import { componentGroups, componentIds, foundationPages } from './data.ts';
@@ -51,7 +51,7 @@ function Nav({ route, query }: { route: Route; query: string }) {
   );
 }
 
-export function Shell({ route, children }: { route: Route; children: ReactNode }) {
+export function Shell({ route, children }: { route: Route; children: ReactNode }): JSX.Element {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   useEffect(() => { setOpen(false); }, [route]);

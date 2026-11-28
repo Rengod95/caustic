@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode, type JSX } from 'react';
 import { SegmentedControl, SegmentedControlItem, Switch } from '@caustic/react';
 
 // Global display controls: theme and density. They write to <html> so every
@@ -26,7 +26,7 @@ function initial(): Settings {
 
 const SettingsContext = createContext<Ctx | null>(null);
 
-export function SettingsProvider({ children }: { children: ReactNode }) {
+export function SettingsProvider({ children }: { children: ReactNode }): JSX.Element {
   const [s, setS] = useState<Settings>(initial);
   useEffect(() => {
     const root = document.documentElement;
@@ -45,7 +45,7 @@ export function useSettings(): Ctx {
 }
 
 /** Theme and density in one row (or stacked in the mobile drawer). */
-export function Controls({ stacked = false }: { stacked?: boolean }) {
+export function Controls({ stacked = false }: { stacked?: boolean }): JSX.Element {
   const { theme, compact, set } = useSettings();
   const row = stacked ? 'grid gap-6' : 'flex items-center gap-8';
   const label = 'text-caption font-medium uppercase text-text-tertiary';

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, JSX } from 'react';
 import { Badge, Table, type TableColumn, type TableRow } from '@caustic/react';
 import { catalog, categoryNames, componentIds } from '../data.ts';
 import { Bullets, Mono, Page, PageHeader, Section } from '../ui.tsx';
@@ -85,7 +85,7 @@ const workflow: { name: string; text: ReactNode }[] = [
   { name: 'Critique', text: 'One pass against the principles: hierarchy, density, one accent, depth, agent light, focus.' },
 ];
 
-export function AgentsPage() {
+export function AgentsPage(): JSX.Element {
   return (
     <Page>
       <PageHeader

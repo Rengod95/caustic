@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode, type JSX } from 'react';
 import { Badge, Button, Kbd, Select, SelectOption, SegmentedControl, SegmentedControlItem, Switch } from '@caustic/react';
 import type { Fixture } from '../../../../packages/react/src/lib/fixture.ts';
 import { promptFor } from '../../../../packages/catalog/src/prompt.ts';
@@ -213,7 +213,7 @@ function CopyPrompt({ id }: { id: string }) {
 // Kept small on purpose: the playground and the live variants show the component; anatomy, keyboard and accessibility
 // come from the catalog. "For agents" is the LLM context: when and how to apply the component.
 
-export function ComponentPage({ id }: { id: string }) {
+export function ComponentPage({ id }: { id: string }): JSX.Element {
   const entry = components[id];
   const [fx, setFx] = useState<Fixture | undefined | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);

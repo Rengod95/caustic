@@ -1,12 +1,12 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Component, type ErrorInfo, type ReactNode, type JSX } from 'react';
 import { Badge, SectionHeader } from '@caustic/react';
 
 /** Catches a failing live example so one broken specimen never blanks the page. */
 export class Boundary extends Component<{ label: string; children: ReactNode }, { error: Error | null }> {
   override state = { error: null as Error | null };
-  static getDerivedStateFromError(error: Error) { return { error }; }
-  override componentDidCatch(error: Error, info: ErrorInfo) { console.error(`[docs] ${this.props.label} failed to render:`, error.message, info.componentStack?.split('\n')[1] ?? ''); }
-  override render() {
+  static getDerivedStateFromError(error: Error): { error: Error } { return { error }; }
+  override componentDidCatch(error: Error, info: ErrorInfo): void { console.error(`[docs] ${this.props.label} failed to render:`, error.message, info.componentStack?.split('\n')[1] ?? ''); }
+  override render(): ReactNode {
     if (this.state.error) {
       return (
         <div role="alert" className="rounded-md bg-danger-wash p-12 font-mono text-code text-danger-text">
@@ -18,11 +18,11 @@ export class Boundary extends Component<{ label: string; children: ReactNode }, 
   }
 }
 
-export function Page({ children }: { children: ReactNode }) {
+export function Page({ children }: { children: ReactNode }): JSX.Element {
   return <article className="mx-auto grid w-full min-w-0 max-w-[60rem] grid-cols-[minmax(0,1fr)] content-start gap-40 px-16 py-32 min-[900px]:px-40 min-[900px]:py-40">{children}</article>;
 }
 
-export function PageHeader({ eyebrow, title, lead, badges }: { eyebrow?: ReactNode; title: string; lead?: ReactNode; badges?: ReactNode }) {
+export function PageHeader({ eyebrow, title, lead, badges }: { eyebrow?: ReactNode; title: string; lead?: ReactNode; badges?: ReactNode }): JSX.Element {
   return (
     <header className="grid gap-12">
       {eyebrow ? <div className="flex flex-wrap items-center gap-6 text-small font-medium text-text-tertiary">{eyebrow}</div> : null}
@@ -33,7 +33,7 @@ export function PageHeader({ eyebrow, title, lead, badges }: { eyebrow?: ReactNo
   );
 }
 
-export function Section({ id, title, description, children }: { id?: string; title: string; description?: ReactNode; children: ReactNode }) {
+export function Section({ id, title, description, children }: { id?: string; title: string; description?: ReactNode; children: ReactNode }): JSX.Element {
   return (
     <section id={id} data-section={id} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-16">
       <SectionHeader title={title} description={description} divided />
@@ -43,7 +43,7 @@ export function Section({ id, title, description, children }: { id?: string; tit
 }
 
 /** A framed live specimen: title bar over a dot-grid canvas. */
-export function Specimen({ title, meta, children, flush = false }: { title: string; meta?: ReactNode; children: ReactNode; flush?: boolean }) {
+export function Specimen({ title, meta, children, flush = false }: { title: string; meta?: ReactNode; children: ReactNode; flush?: boolean }): JSX.Element {
   return (
     <figure className="m-0 min-w-0 overflow-hidden rounded-lg bg-surface shadow-[0_0_0_1px_var(--cs-color-border-subtle)]">
       <figcaption className="flex items-center justify-between gap-12 border-b border-border-subtle bg-surface-raised px-14 py-8">
@@ -55,15 +55,15 @@ export function Specimen({ title, meta, children, flush = false }: { title: stri
   );
 }
 
-export function Mono({ children }: { children: ReactNode }) {
+export function Mono({ children }: { children: ReactNode }): JSX.Element {
   return <code className="font-mono text-code text-text">{children}</code>;
 }
 
-export function Chip({ children }: { children: ReactNode }) {
+export function Chip({ children }: { children: ReactNode }): JSX.Element {
   return <Badge radius="xs" className="font-mono">{children}</Badge>;
 }
 
-export function Bullets({ items }: { items: ReactNode[] }) {
+export function Bullets({ items }: { items: ReactNode[] }): JSX.Element {
   return (
     <ul className="m-0 grid list-none gap-8 p-0">
       {items.map((t, i) => (

@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode, type JSX } from 'react';
 import tokens from '@caustic/tokens/tokens';
 import contrast from '@caustic/tokens/contrast';
 import { Badge, Button, Input, SegmentedControl, SegmentedControlItem, Table, type TableColumn, type TableRow } from '@caustic/react';
@@ -494,7 +494,7 @@ const bodies: Record<string, { lead: string; view: () => ReactNode }> = {
   motion: { lead: 'Durations, curves and springs, with a demo that honors reduced motion.', view: MotionPage },
 };
 
-export function FoundationPage({ slug }: { slug: string }) {
+export function FoundationPage({ slug }: { slug: string }): JSX.Element {
   const meta = foundationPages.find(p => p.slug === slug);
   const body = bodies[slug];
   if (!meta || !body) return <Page><PageHeader title="Not found" lead={`There is no foundation page “${slug}”.`} /></Page>;

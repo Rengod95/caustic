@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type JSX } from 'react';
 import { SettingsProvider } from './settings.tsx';
 import { useRoute } from './router.ts';
 import { Shell } from './shell.tsx';
@@ -9,7 +9,7 @@ import { ChangelogPage, DesignLanguagePage, InstallPage, PrinciplesPage } from '
 import { ComponentPage } from './pages/component.tsx';
 import { components } from './data.ts';
 
-export function App() {
+export function App(): JSX.Element {
   const route = useRoute();
   useEffect(() => {
     const titles: Record<string, string> = { agents: 'For agents', install: 'Install', principles: 'Principles', 'design-language': 'Design language', changelog: 'Changelog' };

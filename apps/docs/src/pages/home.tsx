@@ -3,6 +3,7 @@ import { componentGroups, componentIds, foundationPages } from '../data.ts';
 import { policies } from '../policies.ts';
 import { hrefFor } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';
+import type { JSX } from 'react';
 
 const grid = 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] gap-14';
 
@@ -18,7 +19,7 @@ function Stat({ label, value, unit }: { label: string; value: string; unit?: str
   );
 }
 
-export function Home() {
+export function Home(): JSX.Element {
   return (
     <Page>
       <PageHeader
