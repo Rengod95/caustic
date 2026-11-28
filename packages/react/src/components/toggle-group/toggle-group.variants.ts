@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -68,5 +68,3 @@ export const toggleGroupThumb: StaticVariantFn = cva([
   'group-data-[moving]/toggle-group:opacity-100 group-data-[moving]/toggle-group:[transition-delay:var(--cs-duration-instant)]',
   'group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:bg-surface-muted group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:shadow-none',
 ]);
-
-export type ToggleGroupVariantProps = VariantProps<typeof toggleGroupVariants>;

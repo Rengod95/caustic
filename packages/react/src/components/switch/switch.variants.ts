@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import type { VariantFn } from '../../lib/cva-types.ts';
 import type { Tone } from '../../lib/common-props.ts';
 
@@ -73,4 +73,3 @@ export const switchThumb: VariantFn<SwitchThumbVariantAxes> = cva(
     defaultVariants: { variant: 'solid', size: 'md' },
   },
 );
-export type SwitchVariantProps = VariantProps<typeof switchVariants>;

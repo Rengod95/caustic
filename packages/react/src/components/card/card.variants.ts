@@ -109,6 +109,5 @@ export const cardFooterVariants: VariantFn<CardFooterVariantAxes> = cva('flex fl
   defaultVariants: { footer: 'start' },
 });
 
-export type CardVariantProps = VariantProps<typeof cardVariants>;
 export type CardHeaderVariantProps = VariantProps<typeof cardHeaderVariants>;
 export type CardFooterVariantProps = VariantProps<typeof cardFooterVariants>;

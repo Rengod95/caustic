@@ -12,7 +12,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { menuEndVariants, menuHeadingVariants, menuIconVariants, menuItemVariants, menuSeparatorVariants, menuSurfaceVariants } from './menu.variants.ts';
 
 /** Item height and type of every MenuItem: xs, sm, md, lg. */
-export type MenuSize = 'xs' | 'sm' | 'md' | 'lg';
+type MenuSize = 'xs' | 'sm' | 'md' | 'lg';
 
 interface MenuContextValue { inline: boolean; close: () => void; size: MenuSize; reduced: boolean }
 const MenuContext = createContext<MenuContextValue>({ inline: false, close: () => {}, size: 'xs', reduced: false });

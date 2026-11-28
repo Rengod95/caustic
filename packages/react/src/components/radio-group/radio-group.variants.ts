@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { gapClass, type Gap, type Tone, type Variant } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -116,5 +116,3 @@ export const radioNameVariants: VariantFn<RadioNameVariantAxes> = cva('', {
   variants: { checked: { true: 'font-medium', false: '' } },
   defaultVariants: { checked: false },
 });
-
-export type RadioItemVariantProps = VariantProps<typeof radioItemVariants>;

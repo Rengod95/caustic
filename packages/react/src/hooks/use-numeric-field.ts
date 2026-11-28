@@ -30,14 +30,14 @@ const decimalsOf = (n: number): number => {
   return Math.max(0, (mantissa.split('.')[1]?.length ?? 0) - Number(exponent));
 };
 /** `a + b` without float noise (0.1 + 0.2 is 0.3): rounded to the finer of the two decimal counts. */
-export const addExact = (a: number, b: number): number => {
+const addExact = (a: number, b: number): number => {
   const places = Math.min(12, Math.max(decimalsOf(a), decimalsOf(b)));
   return Number((a + b).toFixed(places));
 };
 export const parseNumber = (text: string): number | null => { const n = Number(text); return Number.isFinite(n) ? n : null; };
 
 /** The props the numeric fields spread on their input. */
-export interface NumericInputProps {
+interface NumericInputProps {
   'aria-invalid': 'true' | 'false';
   readOnly: boolean;
   'aria-readonly': true | undefined;

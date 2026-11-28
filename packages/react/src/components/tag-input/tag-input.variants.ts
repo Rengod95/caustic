@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { gapClass, radiusClass, type Radius, type Gap } from '../../lib/common-props.ts';
 import { fieldFaceVarClass, fieldMinHeightClass } from '../../lib/field-face.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
@@ -51,8 +51,6 @@ export const tagInputVariants: VariantFn<TagInputVariantAxes> = cva(
     defaultVariants: { variant: 'outline', size: 'md', radius: 'md', gap: 'auto' },
   },
 );
-
-export type TagInputVariantProps = VariantProps<typeof tagInputVariants>;
 
 /** The field faces of the field family. */
 export type TagInputVariant = 'outline' | 'subtle' | 'soft';

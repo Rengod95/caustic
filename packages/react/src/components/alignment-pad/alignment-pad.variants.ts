@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -59,5 +59,3 @@ export const alignmentPadMark: VariantFn<AlignmentPadMarkVariantAxes> = cva('rel
   ],
   defaultVariants: { checked: false, orientation: 'row' },
 });
-
-export type AlignmentPadVariantProps = VariantProps<typeof alignmentPadVariants>;

@@ -16,7 +16,7 @@ import { cssVars } from '../../lib/css-vars.ts';
 
 export interface OklchValue { l: number; c: number; h: number }
 /** The rows the editor shows: OKLCH channels, HSL channels, or one hex field. The value is OKLCH in every space. */
-export type ChannelSpace = 'oklch' | 'hsl' | 'hex';
+type ChannelSpace = 'oklch' | 'hsl' | 'hex';
 
 export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
   /** Controlled color: l 0–1, c 0–0.37, h 0–360. */

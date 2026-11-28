@@ -1,7 +1,7 @@
 // Wording rules for the text authors write into entries and recipes, and for the descriptions the build takes from component
 // TSDoc. Everything written there reaches catalog.json and `caustic show`, so it has to read to a stranger who uses the
 // library: no process notes, no internal codes, no product names, no non-English text. `pnpm catalog:check` fails on a match.
-export const wordingRules: { pattern: RegExp; message: string }[] = [
+const wordingRules: { pattern: RegExp; message: string }[] = [
   { pattern: /\bK\d+[a-z]?\b/, message: 'internal step code such as "K2e"' },
   // Old decision codes D1 to D12 as standalone tokens (D65 and D50 are illuminants), and the phrase "decision D<n>".
   { pattern: /\bD(?:1[0-2]|[1-9])(?!\d)/, message: 'internal decision number such as "D8"' },

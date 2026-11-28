@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, type Radius } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -23,4 +23,3 @@ export const skeletonVariants: VariantFn<SkeletonVariantAxes> = cva(
     defaultVariants: { radius: 'full' },
   },
 );
-export type SkeletonVariantProps = VariantProps<typeof skeletonVariants>;

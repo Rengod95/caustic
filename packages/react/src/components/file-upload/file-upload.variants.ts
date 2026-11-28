@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { gapClass, type Gap } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -51,7 +51,6 @@ export const fileItemVariants: VariantFn<FileItemVariantAxes> = cva(
     defaultVariants: { status: 'done', enter: false },
   },
 );
-export type FileItemVariantProps = VariantProps<typeof fileItemVariants>;
 
 type FileItemIconVariantAxes = { status?: 'done' | 'uploading' | 'warning' | 'error' };
 

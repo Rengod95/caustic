@@ -2,7 +2,7 @@
 // extension kinds (inject, hook, drive, tool, block). A kind is a preset onto a hue; block is neutral.
 // Class strings are written out in full so Tailwind sees them.
 
-export const CATEGORY_HUES = ['green', 'yellow', 'coral', 'blue', 'purple', 'cobalt', 'teal', 'orange', 'pink'] as const;
+const CATEGORY_HUES = ['green', 'yellow', 'coral', 'blue', 'purple', 'cobalt', 'teal', 'orange', 'pink'] as const;
 export type CategoryHue = (typeof CATEGORY_HUES)[number];
 
 export const CATEGORY_KINDS = ['inject', 'hook', 'drive', 'tool', 'block'] as const;

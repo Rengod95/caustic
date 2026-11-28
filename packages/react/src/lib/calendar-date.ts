@@ -12,7 +12,7 @@ export function parseIso(iso: IsoDate): Date {
   return new Date(Date.UTC(y, m - 1, d));
 }
 
-export function toIso(d: Date): IsoDate {
+function toIso(d: Date): IsoDate {
   return `${pad(d.getUTCFullYear(), 4)}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 }
 
@@ -56,7 +56,7 @@ export function normalizeRange(a: IsoDate, b: IsoDate): DateRange {
 const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...opts });
 export const formatMonthTitle = (month: string): string => fmt({ month: 'long', year: 'numeric' }).format(parseIso(firstOfMonth(month)));
 export const formatLongDate = (iso: IsoDate): string => fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(parseIso(iso));
-export const formatShort = (iso: IsoDate, year = true): string =>
+const formatShort = (iso: IsoDate, year = true): string =>
   fmt(year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }).format(parseIso(iso));
 export const weekdayNames = (): string[] => [0, 1, 2, 3, 4, 5, 6].map(i => fmt({ weekday: 'long' }).format(new Date(Date.UTC(2026, 0, 4 + i))));
 

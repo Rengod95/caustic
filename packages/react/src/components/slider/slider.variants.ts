@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius, type Tone } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -319,5 +319,3 @@ export const sliderTextVariants: StaticVariantFn = cva('text-text group-disabled
 
 /** Bars only: the trailing chevron stays quiet (text.tertiary). */
 export const sliderChevronVariants: StaticVariantFn = cva('size-icon-sm text-text-tertiary group-disabled:text-text-disabled');
-
-export type SliderVariantProps = VariantProps<typeof sliderVariants>;

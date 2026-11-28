@@ -49,7 +49,7 @@ function leaves(tree: Tree, prefix = ''): [string, string | number][] {
 }
 
 /** Every `{path}` reference must name a leaf; a reference to a group, or to nothing, is an error. */
-export function designTokenProblems(tree: Tree): string[] {
+function designTokenProblems(tree: Tree): string[] {
   const all = leaves(tree);
   const paths = new Set(all.map(([p]) => p));
   const groups = new Set(all.flatMap(([p]) => p.split('.').slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join('.'))));
@@ -77,7 +77,7 @@ const motionPurposes: Record<string, { duration: string; easing: string }> = {
   'panel-enter': { duration: 'gentle', easing: 'drawer' },
 };
 
-export function designTree(catalog: Catalog, t: TokensSource): Tree {
+function designTree(catalog: Catalog, t: TokensSource): Tree {
   const light: Tree = {};
   const dark: Tree = {};
   for (const [name, tok] of Object.entries(catalog.semantic.tokens)) {

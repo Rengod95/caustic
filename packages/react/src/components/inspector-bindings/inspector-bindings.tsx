@@ -20,7 +20,7 @@ import { cssVars } from '../../lib/css-vars.ts';
 interface BindingsStyle { variant?: Variant | undefined; radius?: BlockRadius | undefined; size?: Exclude<Size, 'xl'> | undefined }
 const BindingsContext = createContext<BindingsStyle>({});
 
-export interface BindingOption { value: string; label: ReactNode; disabled?: boolean | undefined; group?: string | undefined }
+interface BindingOption { value: string; label: ReactNode; disabled?: boolean | undefined; group?: string | undefined }
 export interface InspectorBindingsRowProps extends Omit<ComponentProps<'div'>, 'property'>, InspectorBindingsVariantProps {
   /** Property label ("Fill"). */
   property: ReactNode;

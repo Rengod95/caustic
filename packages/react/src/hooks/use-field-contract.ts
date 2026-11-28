@@ -35,7 +35,7 @@ interface FieldLive {
 }
 
 /** The data attributes every element of a field carries. */
-export interface FieldAttrs {
+interface FieldAttrs {
   'data-field': string;
   'data-invalid': true | undefined;
   'data-dirty': true | undefined;
@@ -43,7 +43,7 @@ export interface FieldAttrs {
 }
 
 /** The attributes of a field's slot wrapper: the field state without aria-describedby, plus focus reporting. */
-export interface FieldWrapAttrs {
+interface FieldWrapAttrs {
   'data-field': string;
   'data-invalid': true | undefined;
   'data-dirty': true | undefined;
@@ -53,7 +53,7 @@ export interface FieldWrapAttrs {
 }
 
 /** The props `inputProps` returns for an input based field. */
-export interface FieldInputProps extends FieldAttrs {
+interface FieldInputProps extends FieldAttrs {
   invalid: boolean;
   onFocus: () => void;
   onBlur: () => void;

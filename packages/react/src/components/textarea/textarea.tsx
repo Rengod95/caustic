@@ -6,7 +6,7 @@ import type { FieldSize } from '../input/input.variants.ts';
 import { textareaControlVariants, textareaVariants } from './textarea.variants.ts';
 
 /** Field emphasis (2.0): outline (default), solid, subtle (soft with a 1px edge), soft or ghost. */
-export type TextareaVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+type TextareaVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
 export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'size' | 'value' | 'defaultValue'> {
   /** Field size: md and lg are form fields, sm and xs the inspector size. */

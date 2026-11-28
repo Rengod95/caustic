@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Variant, type Radius, type Tone } from '../../lib/common-props.ts';
 import type { CategoryHue } from '../../lib/category.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
@@ -69,8 +69,6 @@ export const badgeVariants: VariantFn<BadgeVariantAxes> = cva(
     defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'full', size: 'xs', lead: false },
   },
 );
-
-export type BadgeVariantProps = VariantProps<typeof badgeVariants>;
 
 type BadgeIconVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; token?: boolean };
 

@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -44,5 +44,3 @@ export const textPropertiesNoticeIconVariants: VariantFn<TextPropertiesNoticeIco
   variants: { status: { warning: 'text-warning-text', neutral: 'text-text' } },
   defaultVariants: { status: 'warning' },
 });
-
-export type TextPropertiesVariantProps = VariantProps<typeof textPropertiesVariants>;

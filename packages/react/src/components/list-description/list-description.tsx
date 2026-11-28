@@ -9,7 +9,7 @@ import {
 } from './list-description.variants.ts';
 
 /** Row scale: minimum height 32, 36, 44, 52 (xs, sm, md, lg). */
-export type ListDescriptionSize = 'xs' | 'sm' | 'md' | 'lg';
+type ListDescriptionSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** The list size, read by its rows. */
 const SizeContext = createContext<ListDescriptionSize | undefined>(undefined);

@@ -10,7 +10,7 @@ import { useMotionReduced } from '../lib/motion-presets.tsx';
 export type AttentionLiveKind = 'mark' | 'progress';
 
 /** Moving orbs allowed at once, per kind */
-export const ATTENTION_LIVE_LIMIT: Readonly<Record<AttentionLiveKind, number>> = {
+const ATTENTION_LIVE_LIMIT: Readonly<Record<AttentionLiveKind, number>> = {
   mark: 3,
   progress: 8,
 };
@@ -33,7 +33,7 @@ function subscribe(listener: () => void): () => void {
 }
 
 /** Puts a token in line for a kind. A token already in line stays where it is. */
-export function joinAttentionLive(kind: AttentionLiveKind, token: string): void {
+function joinAttentionLive(kind: AttentionLiveKind, token: string): void {
   const queue = queues[kind];
   if (queue.includes(token)) return;
   queue.push(token);
@@ -41,7 +41,7 @@ export function joinAttentionLive(kind: AttentionLiveKind, token: string): void 
 }
 
 /** Takes a token out of line. The one behind it moves up. */
-export function leaveAttentionLive(kind: AttentionLiveKind, token: string): void {
+function leaveAttentionLive(kind: AttentionLiveKind, token: string): void {
   const queue = queues[kind];
   const at = queue.indexOf(token);
   if (at < 0) return;
@@ -50,7 +50,7 @@ export function leaveAttentionLive(kind: AttentionLiveKind, token: string): void
 }
 
 /** Whether a token holds one of the moving slots for its kind */
-export function isAttentionLive(kind: AttentionLiveKind, token: string): boolean {
+function isAttentionLive(kind: AttentionLiveKind, token: string): boolean {
   const at = queues[kind].indexOf(token);
   return at >= 0 && at < ATTENTION_LIVE_LIMIT[kind];
 }

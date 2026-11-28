@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Radius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -29,8 +29,6 @@ export const messageVariants: VariantFn<MessageVariantAxes> = cva('grid animate-
   },
   defaultVariants: { variant: 'soft', radius: 'md', size: 'md' },
 });
-
-export type MessageVariantProps = VariantProps<typeof messageVariants>;
 
 type MessageBodyVariantAxes = { streaming?: boolean };
 

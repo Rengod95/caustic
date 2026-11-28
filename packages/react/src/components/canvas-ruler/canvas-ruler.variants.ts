@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, sizeNoneClass, type Radius, type Size } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -41,8 +41,6 @@ export const canvasRulerVariants: VariantFn<CanvasRulerVariantAxes> = cva(
     defaultVariants: { orientation: 'horizontal', radius: 'none', size: 'md' },
   },
 );
-
-export type CanvasRulerVariantProps = VariantProps<typeof canvasRulerVariants>;
 
 type CanvasRulerMarkVariantAxes = { orientation?: 'horizontal' | 'vertical' | 'corner' };
 

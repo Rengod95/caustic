@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, gapClass, shadowFlatClass, type BlockRadius, type Gap, type Shadow } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -146,5 +146,3 @@ export const accordionContentVariants: VariantFn<AccordionContentVariantAxes> = 
   },
   defaultVariants: { variant: 'flush' },
 });
-
-export type AccordionVariantProps = VariantProps<typeof accordionVariants>;

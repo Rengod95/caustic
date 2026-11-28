@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Tone, type Variant, type Radius } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
@@ -90,5 +90,3 @@ export const buttonFrameVariants: VariantFn<ButtonFrameVariantAxes> = cva('', {
     radius: radiusClass,
   },
 });
-
-export type ButtonVariantProps = VariantProps<typeof buttonVariants>;

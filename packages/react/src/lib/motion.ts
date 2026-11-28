@@ -7,12 +7,12 @@ import type { CSSProperties } from 'react';
 
 export {
   AnimatePresence,
-  LayoutGroup,
+  
   MotionConfig,
   motion,
-  useInView,
+  
   useIsPresent,
-  useReducedMotion,
+  
 } from 'motion/react';
 
 /** Cubic-bezier control points [x1, y1, x2, y2] */

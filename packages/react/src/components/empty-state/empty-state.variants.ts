@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, type Radius, type Tone } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -92,5 +92,3 @@ export const emptyStateMedia: VariantFn<EmptyStateMediaVariantAxes> = cva('flex 
 
 /** One to three buttons, centred, wrapping, 8px gap. */
 export const emptyStateActions: StaticVariantFn = cva('flex flex-wrap items-center justify-center gap-8');
-
-export type EmptyStateVariantProps = VariantProps<typeof emptyStateVariants>;

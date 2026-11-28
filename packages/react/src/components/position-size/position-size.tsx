@@ -22,13 +22,13 @@ export type SizingMode = 'fixed' | 'hug' | 'fill';
 export type SizeAxis = 'width' | 'height';
 export type PositionSizeField = 'x' | 'y' | 'width' | 'height' | 'rotation' | 'widthMode' | 'heightMode' | 'lockRatio' | 'flipX' | 'flipY' | 'constraints';
 export type PositionSizeFieldFlags = Partial<Record<PositionSizeField, boolean>>;
-export type PositionSizeDraftField = 'x' | 'y' | 'width' | 'height' | 'rotation';
+type PositionSizeDraftField = 'x' | 'y' | 'width' | 'height' | 'rotation';
 export interface PositionSizeDraft extends NumberFieldDraft { field: PositionSizeDraftField }
-export type PositionSizeChange =
+type PositionSizeChange =
   | { field: PositionSizeDraftField; value: number }
   | { field: 'widthMode' | 'heightMode'; value: SizingMode }
   | { field: 'lockRatio' | 'flipX' | 'flipY'; value: boolean };
-export interface PositionSizeLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+interface PositionSizeLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
 export interface PositionSizeLabels {
   x: string;
   y: string;

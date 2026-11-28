@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type EasingCurveVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
@@ -33,5 +33,3 @@ export const easingCurveBezierInputVariants: StaticVariantFn = cva('text-small')
 
 /** The duration field takes the full width under the graph. */
 export const easingCurveFieldVariants: StaticVariantFn = cva('flex min-w-0');
-
-export type EasingCurveVariantProps = VariantProps<typeof easingCurveVariants>;

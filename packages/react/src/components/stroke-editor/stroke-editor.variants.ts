@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -87,5 +87,3 @@ export const strokeEditorSideVariants: VariantFn<StrokeEditorSideVariantAxes> = 
 export const strokeEditorBoxVariants: StaticVariantFn = cva(
   'col-start-2 row-start-2 block size-field-sm rounded-xs shadow-[inset_var(--l)_0_0_var(--stroke-ink),inset_0_var(--t)_0_var(--stroke-ink),inset_var(--rn)_0_0_var(--stroke-ink),inset_0_var(--bn)_0_var(--stroke-ink)]',
 );
-
-export type StrokeEditorVariantProps = VariantProps<typeof strokeEditorVariants>;

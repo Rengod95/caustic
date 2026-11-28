@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 
 // Hash router: #/ (home), #/install, #/principles, #/design-language, #/changelog, #/agents, #/foundation/<slug>, #/c/<component-id>.
-export type DocPage = 'install' | 'principles' | 'design-language' | 'changelog';
-export const docPages: readonly DocPage[] = ['install', 'principles', 'design-language', 'changelog'];
+type DocPage = 'install' | 'principles' | 'design-language' | 'changelog';
+const docPages: readonly DocPage[] = ['install', 'principles', 'design-language', 'changelog'];
 export type Route = { page: 'home' } | { page: 'install' } | { page: 'principles' } | { page: 'design-language' } | { page: 'changelog' } | { page: 'agents' } | { page: 'foundation'; slug: string } | { page: 'component'; id: string };
 
-export function parseRoute(hash: string): Route {
+function parseRoute(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts[0] === 'agents') return { page: 'agents' };
   const doc = docPages.find(p => p === parts[0]);

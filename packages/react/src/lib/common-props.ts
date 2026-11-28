@@ -8,7 +8,7 @@ export const TONES = ['neutral', 'success', 'warning', 'danger', 'info'] as cons
 export type Tone = (typeof TONES)[number];
 
 /** Radius token names. */
-export const RADII = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'] as const;
+const RADII = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full'] as const;
 export type Radius = (typeof RADII)[number];
 
 /** Containers and composites take no full corner: full is for single-piece components only. */
@@ -17,7 +17,7 @@ export type BlockRadius = Exclude<Radius, 'full'>;
 export const BLOCK_RADII: readonly ["none", "xs", "sm", "md", "lg", "xl"] = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly BlockRadius[];
 
 /** Height shadows. Floating and card components only. */
-export const SHADOWS = ['none', 'sm', 'md', 'lg'] as const;
+const SHADOWS = ['none', 'sm', 'md', 'lg'] as const;
 export type Shadow = (typeof SHADOWS)[number];
 
 /** Control heights 20 / 24 / 28 / 32 / 40 (control-xs ... control-xl). */
@@ -57,16 +57,6 @@ export const gapClass: Record<Gap, string> = {
 
 /** A size axis that only carries the value (the component reads it elsewhere) and adds no class. */
 export const sizeNoneClass: Record<Size, string> = { xs: '', sm: '', md: '', lg: '', xl: '' };
-
-/** Control height by size. */
-export const controlHeightClass: Record<Size, string> = {
-  xs: 'h-control-xs', sm: 'h-control-sm', md: 'h-control-md', lg: 'h-control-lg', xl: 'h-control-xl',
-};
-
-/** Square control box by size. */
-export const controlBoxClass: Record<Size, string> = {
-  xs: 'size-control-xs', sm: 'size-control-sm', md: 'size-control-md', lg: 'size-control-lg', xl: 'size-control-xl',
-};
 
 /** subtle = the soft face plus a 1px inside edge in the tone (neutral = border). Drawn with inset-ring so it composes with
  *  a component's elevation shadow and never changes its size. Put it next to the component's own soft classes. */

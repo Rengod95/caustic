@@ -20,7 +20,7 @@ import { cssVars } from '../../lib/css-vars.ts';
 
 export type StrokePosition = 'inside' | 'center' | 'outside';
 export type StrokeCap = 'butt' | 'round' | 'square' | 'arrow' | 'arrow-filled';
-export type StrokeJoin = 'miter' | 'round' | 'bevel';
+type StrokeJoin = 'miter' | 'round' | 'bevel';
 export interface StrokeSides { top: number; right: number; bottom: number; left: number }
 export interface StrokeValue {
   color: { hex: string; alpha: number };
@@ -83,13 +83,13 @@ export interface StrokeEditorLabels {
   /** Placeholder of a mixed numeric field. */
   mixed: string;
 }
-export type StrokeChange =
+type StrokeChange =
   | { field: 'weight' | 'dash' | 'gap' | 'miterLimit' | 'opacity' | 'top' | 'right' | 'bottom' | 'left'; value: number }
   | { field: 'position' | 'cap' | 'join'; value: string }
   | { field: 'independent'; value: boolean }
   | { field: 'dashPattern'; value: number[] }
   | { field: 'color'; value: { hex: string; alpha: number } };
-export interface StrokeEditorLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
+interface StrokeEditorLimit { min?: number | undefined; max?: number | undefined; step?: number | undefined }
 
 /** A numeric field draft, or the draft of the color paint well forwarded with field color. */
 export type StrokeEditorDraft =

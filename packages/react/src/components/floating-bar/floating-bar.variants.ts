@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, shadowClass, subtleEdgeClass, type Size, type Variant, type Radius, type Shadow } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -115,8 +115,6 @@ export const floatingBarShortcutVariants: VariantFn<FloatingBarShortcutVariantAx
     defaultVariants: { disabled: false },
   },
 );
-
-export type FloatingBarVariantProps = VariantProps<typeof floatingBarVariants>;
 
 /** The count on an item: a small pill on the top end corner, above the icon, in the ink fill (inverse), with no ring. */
 export const floatingBarBadgeVariants: StaticVariantFn = cva(

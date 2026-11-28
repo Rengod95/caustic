@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 type ResizeHandleVariantAxes = { orientation?: 'vertical' | 'horizontal' };
@@ -41,5 +41,3 @@ export const resizeHandleLineVariants: VariantFn<ResizeHandleLineVariantAxes> = 
     defaultVariants: { orientation: 'vertical', disabled: false },
   },
 );
-
-export type ResizeHandleVariantProps = VariantProps<typeof resizeHandleVariants>;

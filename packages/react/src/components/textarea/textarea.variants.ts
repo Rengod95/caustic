@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { fieldDisabledClass, fieldFaceClass, fieldInvalidClass } from '../../lib/field-face.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 import type { Variant } from '../../lib/common-props.ts';
@@ -57,4 +57,3 @@ export const textareaControlVariants: VariantFn<TextareaControlVariantAxes> = cv
     defaultVariants: { size: 'md' },
   },
 );
-export type TextareaVariantProps = VariantProps<typeof textareaVariants>;

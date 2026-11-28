@@ -11,9 +11,9 @@ import {
 } from './accordion.variants.ts';
 
 /** flush = hairline rows; separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
-export type AccordionVariant = 'flush' | 'separated' | Variant;
+type AccordionVariant = 'flush' | 'separated' | Variant;
 /** Header row sizes: xs 28, sm 32, md 44, lg 48 with larger type. */
-export type AccordionSize = Exclude<Size, 'xl'>;
+type AccordionSize = Exclude<Size, 'xl'>;
 
 interface AccordionLook {
   variant: AccordionVariant;

@@ -53,11 +53,11 @@ const entries = Object.values(components).toSorted((a, b) => (a.id < b.id ? -1 :
 export const componentIds: string[] = entries.map(e => e.id);
 export const categoryNames: string[] = [...new Set(entries.map(e => e.category))];
 
-export const categoryGroup: Record<string, string> = {
+const categoryGroup: Record<string, string> = {
   primitive: 'Components', form: 'Forms', overlay: 'Overlays', navigation: 'Navigation', data: 'Data & feedback',
   card: 'Cards', list: 'Lists', agent: 'Agent', canvas: 'Canvas', inspector: 'Inspector', structure: 'Structure & tokens',
 };
-export const groupOrder: string[] = [
+const groupOrder: string[] = [
   'Components', 'Cards', 'Lists', 'Forms', 'Overlays', 'Navigation', 'Data & feedback', 'Agent', 'Canvas', 'Inspector', 'Structure & tokens',
 ];
 
@@ -70,9 +70,6 @@ export const componentGroups: { title: string; items: CatalogComponent[] }[] = g
   title,
   items: entries.filter(e => groupOf(e) === title),
 })).filter(g => g.items.length > 0);
-
-/** Reverse composition: which components render this one (each entry's usedBy). */
-export const usedBy: Record<string, string[]> = Object.fromEntries(entries.map(e => [e.id, e.usedBy]));
 
 // ───────────────────────── Fixtures (lazy)
 
@@ -101,7 +98,6 @@ export const foundationPages = [
   { slug: 'motion', title: 'Motion' },
   { slug: 'icons', title: 'Icons' },
 ] as const;
-export type FoundationSlug = (typeof foundationPages)[number]['slug'];
 
 // ───────────────────────── Component source (lazy), for the prompt
 

@@ -13,7 +13,7 @@ import {
 type ChoiceType = 'single' | 'multiple';
 type Columns = 'auto' | '1' | '2' | '3' | '4' | '5';
 /** The item sizes: the padding and type steps of a card, tile or answer. */
-export type ChoiceSize = 'xs' | 'sm' | 'md' | 'lg';
+type ChoiceSize = 'xs' | 'sm' | 'md' | 'lg';
 
 interface Ctx {
   layout: ChoiceLayout;

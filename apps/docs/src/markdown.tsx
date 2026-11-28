@@ -37,7 +37,7 @@ const marked = new Marked({
   },
 });
 
-export function renderMarkdown(source: string, inline = false): string {
+function renderMarkdown(source: string, inline = false): string {
   return inline ? marked.parseInline(source, { async: false }) : marked.parse(source, { async: false });
 }
 

@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import type { VariantFn } from '../../lib/cva-types.ts';
 import type { Tone } from '../../lib/common-props.ts';
 
@@ -39,5 +39,3 @@ export const loadingIndicatorFill: VariantFn<LoadingIndicatorFillVariantAxes> = 
   },
   defaultVariants: { tone: 'neutral' },
 });
-
-export type LoadingIndicatorVariantProps = VariantProps<typeof loadingIndicatorVariants>;

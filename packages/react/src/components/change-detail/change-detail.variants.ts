@@ -1,4 +1,4 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 import { radiusClass, type Radius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
@@ -70,7 +70,6 @@ export const changeDetailKindVariants: VariantFn<ChangeDetailKindVariantAxes> =
   ],
   defaultVariants: { kind: 'mod', variant: 'soft', size: 'md' },
 });
-export type ChangeDetailKindProps = VariantProps<typeof changeDetailKindVariants>;
 
 type ChangeDetailPathVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 

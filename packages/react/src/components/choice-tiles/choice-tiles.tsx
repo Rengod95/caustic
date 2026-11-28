@@ -9,7 +9,7 @@ import { choiceTilesCheckVariants, choiceTilesDescriptionVariants, choiceTilesIc
 type TilesType = 'single' | 'multiple';
 type Columns = '1' | '2' | '3' | '4' | '5';
 /** The tile sizes: height and type steps. */
-export type ChoiceTilesSize = 'xs' | 'sm' | 'md' | 'lg';
+type ChoiceTilesSize = 'xs' | 'sm' | 'md' | 'lg';
 
 interface Ctx {
   type: TilesType;
