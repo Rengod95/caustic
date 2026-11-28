@@ -487,7 +487,8 @@ function mergeCva(config: ts.ObjectLiteralExpression, axes: Map<string, Axis>, t
     const options = objectLiteralOf(expr, tc);
     const values = options ? keysOf(options) : [];
     // The default is the one of the first config that has the axis: a later config that declares one does not give it.
-    const axis = axes.get(name) ?? { values: [], ...(declared.has(name) ? { default: declared.get(name) } : {}) };
+    const declaredDefault = declared.get(name);
+    const axis: Axis = axes.get(name) ?? { values: [], ...(declaredDefault === undefined ? {} : { default: declaredDefault }) };
     axes.set(name, { ...axis, values: [...axis.values, ...values.filter(v => !axis.values.includes(v))] });
   }
 }
