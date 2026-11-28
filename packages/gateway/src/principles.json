@@ -1,0 +1,138 @@
+{
+  "$comment": "Allowlists for the G2 principle rules. One file: a rule reads only from here. Ids are component folder names.",
+  "tone": {
+    "$comment": "tone (prop, cva axis, compound key) exists only on these components.",
+    "allow": [
+      "alert",
+      "toast",
+      "badge",
+      "progress",
+      "empty-state",
+      "loading-indicator",
+      "agent-request",
+      "avatar",
+      "kbd",
+      "button",
+      "icon-button",
+      "chip",
+      "checkbox",
+      "switch",
+      "slider",
+      "radio-group"
+    ]
+  },
+  "shadow": {
+    "$comment": "shadow prop exists only on floating things and on card or surface components.",
+    "floating": [
+      "dialog",
+      "popover",
+      "menu",
+      "toast",
+      "floating-bar",
+      "date-picker",
+      "side-panel",
+      "canvas-comment",
+      "color-picker",
+      "combobox"
+    ],
+    "surface": [
+      "card",
+      "well-card",
+      "choice-tiles",
+      "theme-gallery",
+      "property-stack",
+      "stack-row",
+      "calendar",
+      "agent-request",
+      "accordion"
+    ]
+  },
+  "fontMono": {
+    "$comment": "font-mono (the monospace family) only for real code.",
+    "allow": [
+      "code-diff",
+      "copy-line",
+      "message",
+      "tool-call"
+    ]
+  },
+  "floating": {
+    "calendar": true,
+    "canvas-comment": true,
+    "canvas-ruler": true,
+    "color-picker": true,
+    "combobox": true,
+    "command-palette": true,
+    "date-picker": true,
+    "dialog": true,
+    "floating-bar": true,
+    "gradient-editor": true,
+    "layer-tree": true,
+    "menu": true,
+    "popover": true,
+    "select": true,
+    "sheet": true,
+    "side-panel": true,
+    "toast": true,
+    "tooltip": true
+  },
+  "agent": {
+    "activity-tree": true,
+    "avatar": {
+      "kind": [
+        "agent"
+      ]
+    },
+    "canvas-comment": {
+      "author": [
+        "agent"
+      ]
+    },
+    "combobox": {
+      "shimmer": [
+        "true"
+      ]
+    },
+    "layer-tree": true,
+    "list-navigation": {
+      "status": [
+        "running"
+      ]
+    },
+    "policy-findings": true,
+    "timeline": {
+      "cva": [
+        "timelineDotVariants"
+      ]
+    }
+  },
+  "motionLoop": [
+    "activity-tree",
+    "canvas-comment",
+    "combobox",
+    "layer-tree",
+    "list-navigation",
+    "loading-indicator",
+    "message",
+    "shimmer-text",
+    "skeleton",
+    "stepper",
+    "thinking",
+    "timeline",
+    "tool-call"
+  ],
+  "field": [
+    "composer",
+    "input",
+    "number-field",
+    "number-stepper",
+    "tag-input",
+    "textarea"
+  ],
+  "frost": {},
+  "gradient": [
+    "app-tile",
+    "card",
+    "well-card"
+  ]
+}
