@@ -438,8 +438,8 @@ export function ColorPicker({
 }
 
 export declare namespace ColorPicker {
-  var Plane: typeof ColorPickerPlane;
-  var Swatches: typeof ColorPickerSwatches;
+  export var Plane: typeof ColorPickerPlane;
+  export var Swatches: typeof ColorPickerSwatches;
 }
 
 ColorPicker.Plane = ColorPickerPlane;

@@ -23,20 +23,35 @@ export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label
   children?: ReactNode;
 }
 
+/**
+ * Keys for the trail entries. An element keeps the key Children.toArray gave it; a text entry takes its own text. An entry
+ * whose base key repeats an earlier one gets the next occurrence number, so every key is unique.
+ */
+function trailKeys(entries: ReactNode[]): { key: string; entry: ReactNode }[] {
+  const seen = new Map<string, number>();
+  return entries.map(entry => {
+    const base = isValidElement(entry) ? (entry.key ?? '') : typeof entry === 'string' || typeof entry === 'number' ? String(entry) : '';
+    const occurrence = seen.get(base) ?? 0;
+    seen.set(base, occurrence + 1);
+    return { key: `${base}#${occurrence}`, entry };
+  });
+}
+
 /** Where the current page sits in a hierarchy. Separators are inserted between entries. */
 export function Breadcrumb({ 'aria-label': ariaLabel, variant, radius, size, className, children, ...props }: BreadcrumbProps): JSX.Element {
   const entries = Children.toArray(children);
+  const keyed = trailKeys(entries);
   const trail = useMemo<TrailProps>(() => ({ radius, size }), [radius, size]);
   return (
     <TrailCtx.Provider value={trail}>
       <nav data-slot="breadcrumb" aria-label={ariaLabel} className={cn(breadcrumbVariants({ variant, size, radius }), className)} {...props}>
         <ol data-slot="breadcrumb-list" className="contents">
-          {entries.map((entry, i) => {
+          {keyed.map(({ key, entry }, i) => {
             const next = entries[i + 1];
             // The ancestor right before the current page is the likeliest way back: it reads one step stronger (data-parent).
             const parent = isValidElement(next) && next.type === BreadcrumbCurrent;
             return (
-              <li key={i} className="group/crumb contents" data-parent={parent ? true : undefined}>
+              <li key={key} className="group/crumb contents" data-parent={parent ? true : undefined}>
                 {i > 0 && (
                   <span data-slot="breadcrumb-separator" aria-hidden="true" className={breadcrumbSeparator()}><ChevronRight /></span>
                 )}

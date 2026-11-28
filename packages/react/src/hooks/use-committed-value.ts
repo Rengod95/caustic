@@ -78,6 +78,9 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>): Committ
   const [draft, setDraft] = useState(() => show(current));
   const [error, setError] = useState<CommittedValueError | null>(null);
   const editing = useRef(false);
+  // The render reads this copy, since a ref is not read during render. Both change only in setEditing.
+  const [editingNow, setEditingNow] = useState(false);
+  const setEditing = (on: boolean) => { editing.current = on; setEditingNow(on); };
   const committedText = mixed ? '' : show(current);
   // The draft follows the value. The effect reads the latest format through a ref, so only a value change runs it.
   const formatRef = useRef(format);
@@ -96,7 +99,7 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>): Committ
   const inert = disabled || readOnly;
 
   /** Ends the edit and reports the clean state. */
-  const clear = () => { editing.current = false; setError(null); onDraftChange?.({ text: committedText, value: mixed ? null : current, error: null, dirty: false }); };
+  const clear = () => { setEditing(false); setError(null); onDraftChange?.({ text: committedText, value: mixed ? null : current, error: null, dirty: false }); };
   /** A discrete commit (a step, a button): sets the value and its text and ends the edit. */
   const commitValue = (v: T) => { setCurrent(v); setDraft(format(v)); clear(); };
   const commit = (raw: string = draft) => {
@@ -113,7 +116,7 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>): Committ
   const revert = () => { setDraft(show(current)); clear(); };
   const change = (raw: string) => {
     if (inert) return;
-    editing.current = true;
+    setEditing(true);
     const text = sanitize ? sanitize(raw) : raw;
     setDraft(text);
     const r = read(text);
@@ -134,9 +137,9 @@ export function useCommittedValue<T>(options: CommittedValueOptions<T>): Committ
     /** True while the text is an invalid draft or `invalid` is set. */
     invalid: invalid || error !== null,
     /** True while an edit differs from the committed value (data-dirty). */
-    dirty: editing.current && dirtyText(draft),
+    dirty: editingNow && dirtyText(draft),
     /** The text to show: blank while mixed and not edited (the placeholder shows the mixed label). */
-    text: mixed && !editing.current ? '' : draft,
+    text: mixed && !editingNow ? '' : draft,
     read, commit, commitValue, revert, change, keyDown, blur, clear,
   };
 }

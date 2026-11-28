@@ -180,7 +180,10 @@ export function List(props: ListProps): JSX.Element {
   });
   const items = rows.map(({ entry, id, row }) => ({ id, title: rowText(row.title), disabled: !!row.disabled || !entry.present, exiting: !entry.present }));
   // The first row that can be chosen: present, and not disabled (the same test as its item's `disabled`).
-  const firstValue = rows.find(r => !r.row.disabled && r.entry.present)?.id;
+  // Read from the entries, not from `rows`: rows also reach useListReorder, and that keeps the memo below from holding.
+  const firstValue = entries
+    .map(e => (e.present && isRow(e.item) && !e.item.props.disabled ? rowValue(e.item) : undefined))
+    .find(v => v !== undefined && v !== null);
   // A controlled order does not list a leaving row: it goes back among the others, where the children still have it.
   const controlled = order && [...order];
   if (controlled) live.forEach((e, i) => {
@@ -199,18 +202,19 @@ export function List(props: ListProps): JSX.Element {
   // Layout motion (useFlip): rows glide when rows are inserted, removed or reordered. A pointer drag, a keyboard pick-up and its
   // drop or cancel keep it off, so they stay instant. The pointer release is not off: its glide is the one useFlip plays.
   const seen = useRef(new Set(nodes.map(nodeKey)));
-  const animating = entries.some(e => !e.present) || nodes.some(n => !seen.current.has(nodeKey(n)));
+  const closing = entries.some(e => !e.present);
   useEffect(() => { seen.current = new Set(nodes.map(nodeKey)); });
   useFlip(
     rootRef, ':scope > [data-slot="list-items"] > [data-flip-id]', 'flipId',
     // Rows opening or closing glide through their own height (playRowPresence), so the rows after them must not also be moved.
-    !animating && (reorder === null || (!reorder.drag && (reorder.picked === null || reorder.picked === undefined) && !reorder.keyboardCommit)),
+    // Whether a row is new is read at commit time (inside the layout effect), against the rows the previous commit drew.
+    () => !closing && !nodes.some(n => !seen.current.has(nodeKey(n))) && (reorder === null || (!reorder.drag && (reorder.picked === null || reorder.picked === undefined) && !reorder.keyboardCommit)),
   );
 
   const setRoot = (el: HTMLDivElement | null) => {
     rootRef.current = el;
-    if (selection) selection.rootRef.current = el;
-    if (reorder) reorder.rootRef.current = el;
+    selection?.setRoot(el);
+    reorder?.setRoot(el);
     setRef(ref, el);
   };
 
@@ -371,7 +375,7 @@ export function ListRow({
   const choice = selection && selection.mode !== 'none' && rowId !== null ? selection : null;
   const moving = reorder && reorder.enabled && rowId !== null ? reorder : null;
   const actionsMode: ListRowActionsMode = actions?.length ? list.rowActions : 'none';
-  const ra = useRowActions({ mode: actionsMode === 'none' ? 'hover' : actionsMode, actions, onAction, open, defaultOpen, onOpenChange });
+  const ra = useRowActions({ mode: actionsMode === 'none' ? 'hover' : actionsMode, actions, onAction, open, defaultOpen, onOpenChange, rowRef: rowEl });
   const swipe = actionsMode === 'swipe';
 
   const checked = choice !== null && rowId !== null && choice.isSelected(rowId);
@@ -411,7 +415,7 @@ export function ListRow({
   }
   const rowDisabled = off || (choice?.disabled ?? false) || (moving !== null && rowId !== null ? moving.isDisabled(rowId) : false);
   const rowCtx = useMemo<RowCtx>(() => ({ itemValue, disabled: rowDisabled, lifted, actions: actionsMode === 'none' ? null : ra }), [itemValue, rowDisabled, lifted, actionsMode, ra]);
-  const setRow = (el: HTMLLIElement | null) => { rowEl.current = el; ra.rowProps.ref.current = el; setRef(ref, el); };
+  const setRow = (el: HTMLLIElement | null) => { rowEl.current = el; setRef(ref, el); };
   const keyDown = (e: KeyboardEvent<HTMLLIElement>) => { onKeyDown?.(e); ra.rowProps.onKeyDown(e); };
   const common = {
     'data-size': rowSize,

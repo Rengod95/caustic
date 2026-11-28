@@ -31,6 +31,8 @@ export interface ListSelection {
   select: (value: string) => void;
   /** The element that holds the rows; multiple mode reports values in its row order, single mode roves focus in it. */
   rootRef: RefObject<HTMLElement | null>;
+  /** Called by List with the element that holds the rows (null when it unmounts); the hook keeps it in rootRef. */
+  setRoot: (el: HTMLElement | null) => void;
   /** Root keyboard: single mode moves the choice with the arrow keys, Home and End. */
   onKeyDown: (e: KeyboardEvent<HTMLElement>) => void;
 }
@@ -104,8 +106,9 @@ export function useListSelection({
     if (v !== undefined) select(v);
   };
 
+  const setRoot = (el: HTMLElement | null) => { rootRef.current = el; };
   const state: ListSelection = {
-    mode, indicator, selected, disabled, isSelected: v => selected.includes(v), select, rootRef, onKeyDown,
+    mode, indicator, selected, disabled, isSelected: v => selected.includes(v), select, rootRef, setRoot, onKeyDown,
   };
   return {
     ...state,

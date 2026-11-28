@@ -36,6 +36,12 @@ const RoundCtx = createContext<{ variant?: Variant | undefined; radius?: BlockRa
 
 const COLUMNS = 12;
 
+/**
+ * Keys of the round columns. The columns are fixed slots: slot n always holds round n and never reorders, and a focused
+ * column must keep its DOM node while the round data changes, so the key is the round number rather than the data.
+ */
+const COLUMN_KEYS: readonly string[] = Array.from({ length: COLUMNS }, (_, slot) => `round-${slot + 1}`);
+
 /** The default aria-label of one round: its 1-based number and its share of the window. */
 const defaultRoundLabel = (round: number, percent: number): string => `Round ${round}, ${percent}% of window`;
 
@@ -118,8 +124,8 @@ export function ContextAnalytics({
   variant, radius, size, className, 'aria-label': ariaLabel, ...props
 }: ContextAnalyticsProps): JSX.Element {
   const [selected, setSelected] = useControllableState<number | undefined>({ value: selectedRound, defaultValue: defaultSelectedRound, onChange: v => { if (v !== undefined) onSelectedRoundChange?.(v); } });
-  const columns = Array.from({ length: COLUMNS }, (_, i) => rounds[i] ?? { total: 0, out: 0 });
-  const withData = columns.map((r, i) => (r.total > 0 ? i : -1)).filter(i => i >= 0);
+  const columns = COLUMN_KEYS.map((key, i) => ({ key, round: rounds[i] ?? { total: 0, out: 0 } }));
+  const withData = columns.map(({ round }, i) => (round.total > 0 ? i : -1)).filter(i => i >= 0);
   const tabbable = selected !== undefined && withData.includes(selected) ? selected : withData[0];
 
   const parts = segments.map((s, i) => ({ label: s.label, value: s.value, series: (i === 0 && series) || s.series || 'scene' }));
@@ -147,9 +153,9 @@ export function ContextAnalytics({
       className={cn(contextAnalyticsVariants(), className)} {...props}
     >
       <div data-slot="context-analytics-rounds" role="group" aria-label={roundsLabel} onKeyDown={move} className={contextAnalyticsRounds({ roundsSize: size })}>
-        {columns.map((r, i) => r.total > 0 ? (
+        {columns.map(({ key, round: r }, i) => r.total > 0 ? (
           <button
-            key={i} type="button" data-index={i} aria-pressed={selected === i}
+            key={key} type="button" data-index={i} aria-pressed={selected === i}
             aria-label={roundLabel(i + 1, r.total)}
             tabIndex={tabbable === i ? 0 : -1}
             onClick={() => setSelected(i)}
@@ -158,7 +164,7 @@ export function ContextAnalytics({
             <ContextAnalyticsRound total={r.total} out={r.out} selected={selected === i} />
           </button>
         ) : (
-          <ContextAnalyticsRound key={i} aria-hidden="true" total={0} out={0} />
+          <ContextAnalyticsRound key={key} aria-hidden="true" total={0} out={0} />
         ))}
       </div>
       <div data-slot="context-analytics-summary" className={contextAnalyticsSummary()}>

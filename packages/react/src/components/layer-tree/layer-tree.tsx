@@ -1,9 +1,10 @@
 'use client';
 import { Check, ChevronRight, Eye, EyeOff, Lock, LockOpen } from '../../icons/index.ts';
 import {
-  Children, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState,
+  Children, createContext, isValidElement, useContext, useId, useLayoutEffect, useMemo, useRef, useState,
   type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactElement, type ReactNode, type RefObject, type JSX,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
@@ -148,6 +149,8 @@ interface Ctx {
   pointerUp: (e: PointerEvent<HTMLElement>) => void;
   pointerCancel: (e: PointerEvent<HTMLElement>) => void;
 }
+/** The handlers the context carries. Their identity never changes: each calls the handler of the latest commit (see LayerTree). */
+type Handlers = Pick<Ctx, 'click' | 'toggleExpanded' | 'toggleVisibility' | 'toggleLock' | 'pointerDown' | 'pointerMove' | 'pointerUp' | 'pointerCancel'>;
 const TreeContext = createContext<Ctx | null>(null);
 
 const textOf = (label: ReactNode, id: string) => (typeof label === 'string' ? label : id);
@@ -172,7 +175,7 @@ export function LayerTree({
   variant, radius, size, indent, className, style, children, onKeyDown, ...props
 }: LayerTreeProps): JSX.Element {
   const root = useRef<HTMLDivElement>(null);
-  const nodes = Children.toArray(children).filter((c): c is ReactElement<LayerTreeItemProps> => isValidElement(c));
+  const nodes = useMemo(() => Children.toArray(children).filter((c): c is ReactElement<LayerTreeItemProps> => isValidElement(c)), [children]);
 
   const [sel, setSel] = useControllableState<string[]>({ value, defaultValue: defaultValue ?? [], onChange: onValueChange });
   const [open, setOpen] = useControllableState<string[]>({
@@ -184,16 +187,18 @@ export function LayerTree({
   const anchor = useRef<string | undefined>(undefined);
   const toggleMode = useRef(false);
   const typed = useRef({ text: '', timer: 0 });
-  // Keyboard expand and collapse are instant (no slide, no chevron turn): the keyboard path sets `keys`, and the commit clears it.
+  // Keyboard expand and collapse are instant (no slide, no chevron turn): `keys` is set for the one commit the keyboard makes.
   const [keys, setKeys] = useState(false);
   const settled = useRef(false);
   // Rows below an expanded or collapsed branch slide to their new place. Off while a drag is in progress and for keyboard moves.
   useFlip(root, '[data-slot="layer-tree-row"]', 'itemId', !drag && !keys);
-  useLayoutEffect(() => { settled.current = true; if (keys) setKeys(false); }, [keys]);
+  useLayoutEffect(() => { settled.current = true; }, []);
+  // Runs a keyboard change in a commit of its own: flushSync commits it with `keys` set, then `keys` is cleared before the paint.
+  const instantly = (change: () => void) => { flushSync(() => { setKeys(true); change(); }); setKeys(false); };
 
-  // Row model: depth, siblings, parent.
-  const rows: RowInfo[] = [];
-  {
+  // Row model: depth, siblings, parent. Memoized on the children, so the context value keeps its identity between renders.
+  const rows = useMemo(() => {
+    const out: RowInfo[] = [];
     // Open ancestors, innermost last: the row index and its depth.
     const parents: { index: number; depth: number }[] = [];
     const counts = new Map<string, number>();
@@ -204,22 +209,23 @@ export function LayerTree({
       const parent = top ? top.index : -1;
       const key = `${parent}:${depth}`;
       const pos = (counts.get(key) ?? 0) + 1; counts.set(key, pos);
-      rows.push({ id: p.itemId, depth, text: textOf(p.label, p.itemId), expandable: !!p.expandable, invisible: !!p.invisible, locked: !!p.locked, icon: p.icon, pos, size: 0, parent });
+      out.push({ id: p.itemId, depth, text: textOf(p.label, p.itemId), expandable: !!p.expandable, invisible: !!p.invisible, locked: !!p.locked, icon: p.icon, pos, size: 0, parent });
       parents.push({ index: i, depth });
     });
     const sizes = new Map<string, number>();
-    for (const r of rows) { const key = `${r.parent}:${r.depth}`; sizes.set(key, (sizes.get(key) ?? 0) + 1); }
-    for (const r of rows) {
+    for (const r of out) { const key = `${r.parent}:${r.depth}`; sizes.set(key, (sizes.get(key) ?? 0) + 1); }
+    for (const r of out) {
       const siblings = sizes.get(`${r.parent}:${r.depth}`);
       if (siblings === undefined) throw new Error('LayerTree: a row has no sibling count');
       r.size = siblings;
     }
-  }
-  const info = new Map(rows.map(r => [r.id, r]));
+    return out;
+  }, [nodes]);
+  const info = useMemo(() => new Map(rows.map(r => [r.id, r])), [rows]);
   const indexOf = (id: string) => rows.findIndex(r => r.id === id);
-  const selected = new Set(sel);
+  const selected = useMemo(() => new Set(sel), [sel]);
   const primary = sel.length ? sel[sel.length - 1] : undefined;
-  const expanded = new Set(open);
+  const expanded = useMemo(() => new Set(open), [open]);
   const tabId = [focusId, primary, rows[0]?.id].find(id => id !== undefined && info.has(id));
 
   const orderedSelection = () => rows.filter(r => selected.has(r.id)).map(r => r.id);
@@ -354,14 +360,14 @@ export function LayerTree({
     if (key === 'ArrowRight') {
       consume();
       const next = rows[i + 1];
-      if (row.expandable && !expanded.has(id)) { setKeys(true); toggleExpanded(id); }
+      if (row.expandable && !expanded.has(id)) { instantly(() => toggleExpanded(id)); }
       else if (row.expandable && next && next.depth > row.depth) focusRow(next.id);
       return;
     }
     if (key === 'ArrowLeft') {
       consume();
       const parentRow = rows[row.parent];
-      if (row.expandable && expanded.has(id)) { setKeys(true); toggleExpanded(id); }
+      if (row.expandable && expanded.has(id)) { instantly(() => toggleExpanded(id)); }
       else if (parentRow) focusRow(parentRow.id);
       return;
     }
@@ -374,7 +380,7 @@ export function LayerTree({
     if (key === '*') {
       consume();
       const siblings = rows.filter(r => r.parent === row.parent && r.depth === row.depth && r.expandable && !expanded.has(r.id)).map(r => r.id);
-      if (siblings.length) { setKeys(true); setExpandedIds([...open, ...siblings]); say({ type: 'expanded', names: siblings.map(label) }); }
+      if (siblings.length) instantly(() => { setExpandedIds([...open, ...siblings]); say({ type: 'expanded', names: siblings.map(label) }); });
       return;
     }
     if (key.length === 1 && !mod && !e.altKey) {
@@ -489,12 +495,30 @@ export function LayerTree({
     say({ type: 'cancelled' });
   };
 
-  const ctx: Ctx = {
-    info, selected, primary, expanded, tabId, drop: drag?.drop ?? null,
-    hasVisibility: !!onVisibilityChange, hasLock: !!onLockChange, statusHost: rows[0]?.id, message, visibilityLabel, lockLabel, stateLabels,
-    variant, size, radius, settled, keys, dragging: drag !== null,
-    setFocus: setFocusId, click, toggleExpanded, toggleVisibility, toggleLock, pointerDown, pointerMove, pointerUp, pointerCancel,
-  };
+  // The handlers are read from the latest commit through a ref, so their identity stays the same and the context value can be
+  // memoized. The ref is written after each commit and read only inside the handlers, which run after a commit.
+  const handlers: Handlers = { click, toggleExpanded, toggleVisibility, toggleLock, pointerDown, pointerMove, pointerUp, pointerCancel };
+  const latest = useRef(handlers);
+  useLayoutEffect(() => { latest.current = handlers; });
+  const [stable] = useState<Handlers>(() => ({
+    click: (e, id) => latest.current.click(e, id),
+    toggleExpanded: id => latest.current.toggleExpanded(id),
+    toggleVisibility: id => latest.current.toggleVisibility(id),
+    toggleLock: id => latest.current.toggleLock(id),
+    pointerDown: (e, id) => latest.current.pointerDown(e, id),
+    pointerMove: e => latest.current.pointerMove(e),
+    pointerUp: e => latest.current.pointerUp(e),
+    pointerCancel: e => latest.current.pointerCancel(e),
+  }));
+  const activeDrop = drag?.drop ?? null;
+  const dragging = drag !== null;
+  const hasVisibility = !!onVisibilityChange;
+  const hasLock = !!onLockChange;
+  const statusHost = rows[0]?.id;
+  const ctx = useMemo<Ctx>(() => ({
+    info, selected, primary, expanded, tabId, drop: activeDrop, hasVisibility, hasLock, statusHost, message, visibilityLabel, lockLabel, stateLabels,
+    variant, size, radius, settled, keys, dragging, setFocus: setFocusId, ...stable,
+  }), [info, selected, primary, expanded, tabId, activeDrop, hasVisibility, hasLock, statusHost, message, visibilityLabel, lockLabel, stateLabels, variant, size, radius, keys, dragging, stable]);
 
   const ghostLabel = dragLabel ?? drag?.label;
   const ghostIcon = drag ? drag.icon : dragIcon;

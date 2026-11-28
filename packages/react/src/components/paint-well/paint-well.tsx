@@ -108,8 +108,11 @@ export function PaintWell({
 }: PaintWellProps): React.JSX.Element {
   const invalid = invalidProp === true || (typeof invalidProp === 'object' && invalidProp.hex === true);
   const contract = useFieldContract<PaintWellChange, PaintWellField>({ invalid: typeof invalidProp === 'object' ? invalidProp : undefined, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
-  // As a Popover anchor the Radix trigger props belong to the well button, not to the row.
-  const { ref: anchorRef, onClick: anchorClick, onKeyDown: anchorKeyDown, onPointerDown: anchorPointerDown, id: anchorId, 'aria-expanded': anchorExpanded, 'aria-haspopup': anchorHaspopup, 'aria-controls': anchorControls, 'data-state': anchorState, ...rest } = allProps as typeof allProps & { ref?: React.Ref<HTMLButtonElement>; 'data-state'?: string };
+  // As a Popover anchor the Radix trigger props belong to the well button, not to the row. The Popover also merges a data-state,
+  // which the annotation names so that it is taken out of the row props.
+  const { ref: anchorRef, onClick: anchorClick, onKeyDown: anchorKeyDown, onPointerDown: anchorPointerDown, id: anchorId, 'aria-expanded': anchorExpanded, 'aria-haspopup': anchorHaspopup, 'aria-controls': anchorControls, 'data-state': anchorState, ...rest }: typeof allProps & { 'data-state'?: unknown } = allProps;
+  // The well is a button, so the trigger's click is typed for any HTMLElement rather than the row's div.
+  const wellClick: React.MouseEventHandler<HTMLElement> | undefined = anchorClick;
   const props = anchor === 'well' ? rest : allProps;
   const wellProps = anchor === 'well' ? { ref: anchorRef, id: anchorId, onKeyDown: anchorKeyDown, onPointerDown: anchorPointerDown, 'aria-expanded': anchorExpanded, 'aria-haspopup': anchorHaspopup, 'aria-controls': anchorControls, 'data-state': anchorState } : {};
   const [paint, setPaint] = useControllableState<PaintValue>({ value, defaultValue, onChange: v => onValueChange?.(v) });
@@ -158,7 +161,7 @@ export function PaintWell({
             aria-disabled={isDisabled('well') || undefined} aria-busy={isReadOnly('well') || undefined}
             color={wellMixed ? null : wellColor}
             {...wellProps}
-            onClick={(e: React.MouseEvent<HTMLButtonElement>) => { if (!wellInert) { anchorClick?.(e as unknown as React.MouseEvent<HTMLDivElement>); onWellClick?.(); } }}
+            onClick={(e: React.MouseEvent<HTMLButtonElement>) => { if (!wellInert) { wellClick?.(e); onWellClick?.(); } }}
           />
         </div>
         {bound ? (

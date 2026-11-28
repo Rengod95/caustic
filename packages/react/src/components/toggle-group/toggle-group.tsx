@@ -1,6 +1,6 @@
 'use client';
 import * as G from '@radix-ui/react-toggle-group';
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -57,13 +57,18 @@ export function ToggleGroup({
   const box = useIndicator(ref, '[data-slot="toggle-group-item"]', '[data-slot="toggle-group-item"][data-state="on"]', current);
   // A pointer press flags the next change as a pointer move, which slides the thumb (data-moving on the group). A keyboard
   // press (arrows only move focus here; Space and Enter toggle) clears the flag. Multiple groups have no thumb: no moves.
-  const pointer = useRef(false);
+  const [picked, setPicked] = useState(false);
   const [moves, setMoves] = useState(0);
-  useLayoutEffect(() => {
-    if (!pointer.current) return;
-    pointer.current = false;
-    if (single) setMoves(n => n + 1);
-  }, [current, single]);
+  // The selection and the type the last render drew. A change of either while a press is waiting counts as the pointer move,
+  // in the render where it happens (the press and this copy are state, so no effect is needed).
+  const [seen, setSeen] = useState({ current, single });
+  if (seen.current !== current || seen.single !== single) {
+    setSeen({ current, single });
+    if (picked) {
+      setPicked(false);
+      if (single) setMoves(n => n + 1);
+    }
+  }
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
   useEffect(() => {
     if (!moves) return undefined;
@@ -74,7 +79,7 @@ export function ToggleGroup({
   const root = cn(toggleGroupVariants({ variant: look, orientation, radius }), className);
   const common = {
     'data-variant': look, orientation, ...defined({ disabled }), className: root, ref,
-    onPointerDownCapture: () => { pointer.current = true; }, onKeyDownCapture: () => { pointer.current = false; },
+    onPointerDownCapture: () => setPicked(true), onKeyDownCapture: () => setPicked(false),
     'data-moving': moves ? '' : undefined, ...props,
   };
   const thumb = single && box && (

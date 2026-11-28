@@ -1,6 +1,7 @@
 'use client';
 import { Grid2x2, Plus, X } from '../../icons/index.ts';
-import { Fragment, useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode, type JSX } from 'react';
+import { Fragment, useId, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref, type JSX } from 'react';
+import { flushSync } from 'react-dom';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -148,12 +149,19 @@ function InlineDetail({ id, label, instant, children }: { id: string; label?: st
   );
 }
 
+/** The caller's ref for the bare list, which renders a div. A callback ref takes the div as it is; an object ref is filled with it. */
+function divRef(ref: Ref<HTMLElement> | undefined): Ref<HTMLDivElement> | undefined {
+  if (ref === undefined || ref === null) return undefined;
+  if (typeof ref === 'function') return ref;
+  return (el: HTMLDivElement | null) => { ref.current = el; };
+}
+
 /** A titled stack of inspector properties (paint layers or effects) built from StackRows, or the bare list when untitled. */
 export function PropertyStack({
   kind = 'paint', title, items = NO_ITEMS, mixed = false, disabled = false, commitMode = 'live', readOnly, labels, selected, detail,
   onAdd, onStylesClick, onItemChange, onRemove, onItemOpen, onSelect, onReplaceAll,
   onMove, onDraftChange, onPreviewChange, invalid, describedBy, limits, addDisabled = false, detailMode = 'popover', openItem, defaultOpenItem = null, onOpenItemChange, summaryNote, onFieldFocus, onFieldBlur, onFieldCommit,
-  variant, radius, shadow, size, className, ...props
+  variant, radius, shadow, size, className, ref, ...props
 }: PropertyStackProps): JSX.Element {
   const contract = useFieldContract<PropertyStackChange>({ onFieldCommit });
   const [open, setOpen] = useControllableState<string | null>({ value: openItem, defaultValue: defaultOpenItem, onChange: onOpenItemChange });
@@ -177,7 +185,9 @@ export function PropertyStack({
   const listRef = useRef<HTMLDivElement>(null);
   const [keys, setKeys] = useState(false);
   useFlip(listRef, '[data-slot="property-stack-row"], [data-slot="property-stack-detail"]', 'flipId', !keys);
-  useLayoutEffect(() => { if (keys) setKeys(false); }, [keys]);
+  // Runs a keyboard open in a commit of its own: flushSync commits it with `keys` set, then `keys` is cleared before the paint.
+  const instantly = (change: () => void) => { flushSync(() => { setKeys(true); change(); }); setKeys(false); };
+  const bareRef = useMemo(() => divRef(ref), [ref]);
 
   const list = stackRows.length > 0 ? (
     <div ref={listRef} data-slot="property-stack-list" role="list" aria-label={labels.list} className={cn(propertyStackListVariants({ kind, bare, size }))}>
@@ -257,8 +267,7 @@ export function PropertyStack({
               onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
                 if (e.target !== e.currentTarget || (e.key !== 'Enter' && e.key !== ' ')) return;
                 e.preventDefault();
-                if (effect && hasBody) setKeys(true);
-                choose();
+                if (effect && hasBody) instantly(choose); else choose();
               },
             } : {})}
           />
@@ -289,14 +298,14 @@ export function PropertyStack({
 
   if (bare) {
     return (
-      <div data-slot="property-stack" data-kind={kind} className={cn(propertyStackBareVariants({ radius, shadow }), className)} {...busy} {...(props as ComponentProps<'div'>)}>
+      <div ref={bareRef} data-slot="property-stack" data-kind={kind} className={cn(propertyStackBareVariants({ radius, shadow }), className)} {...busy} {...props}>
         {summary ?? list}
       </div>
     );
   }
   return (
     <section
-      data-slot="property-stack" data-kind={kind} role="group" aria-labelledby={titleId}
+      ref={ref} data-slot="property-stack" data-kind={kind} role="group" aria-labelledby={titleId}
       className={cn(propertyStackVariants({ variant, radius, shadow, size }), className)} {...busy} {...props}
     >
       <div data-slot="property-stack-header" className="flex items-center justify-between text-caption font-semibold text-text-secondary">

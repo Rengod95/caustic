@@ -1,6 +1,6 @@
 'use client';
 import { Check, ChevronRight, IconEmphasisProvider, Plus } from '../../icons/index.ts';
-import { cloneElement, createContext, isValidElement, useContext, useId, useMemo, type ComponentProps, type MouseEvent, type ReactNode, type JSX } from 'react';
+import { cloneElement, createContext, isValidElement, useCallback, useContext, useId, useMemo, type ButtonHTMLAttributes, type ComponentProps, type MouseEvent, type ReactNode, type Ref, type RefCallback, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
@@ -104,6 +104,33 @@ export interface NavListSubItemProps extends Omit<ComponentProps<'a'>, 'ref' | '
 type ClickHandler = (e: MouseEvent<HTMLElement>) => void;
 const isClickHandler = (v: unknown): v is ClickHandler => typeof v === 'function';
 
+/**
+ * Hands the root element to the caller's ref. A callback ref receives it and its cleanup is returned; an object ref takes it
+ * as its current.
+ */
+function attachRef(ref: Ref<HTMLElement> | undefined, node: HTMLElement | null): ReturnType<RefCallback<HTMLElement>> {
+  if (typeof ref === 'function') return ref(node);
+  if (ref) ref.current = node;
+  return undefined;
+}
+
+/** Attributes of a link item. The button rendered for an item without href takes the same ones. */
+type LinkAttrs = Omit<ComponentProps<'a'>, 'ref'>;
+
+function isButtonType(value: string | undefined): value is 'button' | 'submit' | 'reset' {
+  return value === 'button' || value === 'submit' || value === 'reset';
+}
+
+/**
+ * The attributes of the button for an item without href. The link's `type` is a MIME type, so only a button type is passed
+ * on; any other value leaves the button at type="button". The handlers are typed for any HTMLElement, which is what a button
+ * is, instead of the link's HTMLAnchorElement.
+ */
+function buttonAttrs(attrs: LinkAttrs): ButtonHTMLAttributes<HTMLElement> {
+  const { type, ...rest } = attrs;
+  return isButtonType(type) ? { ...rest, type } : rest;
+}
+
 /** asChild: merge the link props onto the child element; the child's own props win except className and handlers, which combine. */
 function mergeChild(own: Record<string, unknown>, child: Record<string, unknown>): Record<string, unknown> {
   const merged: Record<string, unknown> = { ...own, ...child };
@@ -136,14 +163,16 @@ const STATUS_WORD: Record<NavListStatus, string> = { running: 'Running', review:
 /**
  * Sidebar navigation landmark. Compose with NavListGroup and NavListItem.
  */
-export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size, gap, className, ...props }: NavListProps): JSX.Element {
+export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size, gap, className, ref, ...props }: NavListProps): JSX.Element {
   const classes = cn(navListVariants({ kind, size }), navListFrameVariants({ radius }), className);
   const navCtx = useMemo(() => ({ kind, variant, size, gap }), [kind, variant, size, gap]);
+  // Stable while the caller's ref is, so a callback ref is not called again on every render.
+  const divRef = useCallback((node: HTMLElement | null) => attachRef(ref, node), [ref]);
   return (
     <NavContext.Provider value={navCtx}>
       {as === 'div'
-        ? <div data-slot="nav-list" data-kind={kind} role="group" className={classes} {...(props as ComponentProps<'div'>)} />
-        : <nav data-slot="nav-list" data-kind={kind} className={classes} {...props} />}
+        ? <div data-slot="nav-list" data-kind={kind} role="group" className={classes} {...props} ref={divRef} />
+        : <nav data-slot="nav-list" data-kind={kind} className={classes} {...props} ref={ref} />}
     </NavContext.Provider>
   );
 }
@@ -217,7 +246,7 @@ export function NavListItem({
   let link: ReactNode;
   if (asChild && isValidElement<Record<string, unknown>>(children)) link = cloneElement(children, mergeChild({ ...common, 'data-slot': 'nav-list-link' }, children.props));
   else if (href !== null && href !== undefined) link = <a data-slot="nav-list-link" href={href} {...common}>{inner}</a>;
-  else link = <button type="button" data-slot="nav-list-link" {...(common as ComponentProps<'button'>)}>{inner}</button>;
+  else link = <button type="button" data-slot="nav-list-link" {...buttonAttrs(common)}>{inner}</button>;
   return (
     <li data-slot="nav-list-item" className="grid">
       {link}
@@ -266,7 +295,7 @@ export function NavListSubItem({
   let link: ReactNode;
   if (asChild && isValidElement<Record<string, unknown>>(children)) link = cloneElement(children, mergeChild({ ...common, 'data-slot': 'nav-list-sub-link' }, children.props));
   else if (href !== null && href !== undefined) link = <a data-slot="nav-list-sub-link" href={href} {...common}>{inner}</a>;
-  else link = <button type="button" data-slot="nav-list-sub-link" {...(common as ComponentProps<'button'>)}>{inner}</button>;
+  else link = <button type="button" data-slot="nav-list-sub-link" {...buttonAttrs(common)}>{inner}</button>;
   return (
     <li data-slot="nav-list-sub-item" className="grid">
       {link}

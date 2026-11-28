@@ -27,6 +27,8 @@ export interface UseRowActionsOptions {
   defaultOpen?: boolean | undefined;
   /** Swipe mode: the row opens or closes by swipe, tap, Escape, outside press or focus entering the tray. */
   onOpenChange?: ((open: boolean) => void) | undefined;
+  /** The row element's ref. ListRow passes its own, so the hook and the row share one element. Default: the hook's own ref, attached through rowProps.ref. */
+  rowRef?: RefObject<HTMLLIElement | null> | undefined;
 }
 
 /** The row actions state ListRowTray reads. */
@@ -62,20 +64,32 @@ const OPEN_EVENT = 'caustic:list-row-open';
  * Headless row actions (the former ListActions): a swipe tray (touch) or hover tools (desktop). ListRow calls it for its
  * actions props; a custom row calls it directly and renders ListRowTray.
  */
-export function useRowActions({ mode = 'hover', actions = [], onAction, open, defaultOpen = false, onOpenChange }: UseRowActionsOptions = {}): UseRowActionsResult {
+export function useRowActions({
+  mode = 'hover', actions = [], onAction, open, defaultOpen = false, onOpenChange, rowRef: rowRefOption,
+}: UseRowActionsOptions = {}): UseRowActionsResult {
   const swipe = mode === 'swipe';
   const uid = useId();
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
-  const rowRef = useRef<HTMLLIElement | null>(null);
+  const ownRowRef = useRef<HTMLLIElement | null>(null);
+  const rowRef = rowRefOption ?? ownRowRef;
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const trayRef = useRef<HTMLDivElement | null>(null);
   const [trayWidth, setTrayWidth] = useState(0);
   const [dragX, setDragX] = useState<number | null>(null);
   const gesture = useRef<{ pid: number; x: number; y: number; active: boolean; dx: number } | null>(null);
 
+  // The tray's width is the distance an open row slides. It is measured when the row turns swipe on, and again whenever the
+  // tray resizes, which is what a change in its action count does.
   useLayoutEffect(() => {
-    if (swipe && trayRef.current) setTrayWidth(trayRef.current.offsetWidth);
-  }, [swipe, actions.length]);
+    const tray = trayRef.current;
+    if (!swipe || !tray) return undefined;
+    const measure = () => setTrayWidth(tray.offsetWidth);
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(measure);
+    observer.observe(tray);
+    return () => observer.disconnect();
+  }, [swipe]);
 
   // One open row per page, and a press outside closes this one.
   useEffect(() => {
@@ -85,7 +99,7 @@ export function useRowActions({ mode = 'hover', actions = [], onAction, open, de
     document.addEventListener(OPEN_EVENT, closeOther);
     document.addEventListener('pointerdown', outside);
     return () => { document.removeEventListener(OPEN_EVENT, closeOther); document.removeEventListener('pointerdown', outside); };
-  }, [swipe, isOpen, uid, setOpen]);
+  }, [swipe, isOpen, uid, setOpen, rowRef]);
   const openRow = () => { setOpen(true); document.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: uid })); };
 
   const down = (e: PointerEvent<HTMLElement>) => {

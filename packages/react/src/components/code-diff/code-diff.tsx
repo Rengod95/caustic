@@ -99,6 +99,8 @@ export function CodeDiff({
 }: CodeDiffProps): JSX.Element {
   const body = useRef<HTMLPreElement>(null);
   const [overflows, setOverflows] = useState(false);
+  // No dependency list: the lines can widen the content without resizing the <pre>, so the overflow is measured after each
+  // commit (a change of children always comes with one). The observer covers resizes of the <pre> in between.
   useEffect(() => {
     const el = body.current;
     if (!el) return undefined;
@@ -107,7 +109,7 @@ export function CodeDiff({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [children]);
+  });
   const add = added ?? countKind(children, 'add');
   const del = removed ?? countKind(children, 'remove');
   return (

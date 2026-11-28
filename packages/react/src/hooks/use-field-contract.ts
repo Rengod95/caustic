@@ -7,11 +7,17 @@ import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react';
  * A field key is the field name, or `name:index` for an indexed field (a gradient stop); a record entry under the plain name applies
  * to every index.
  */
+/**
+ * A handler type that compares its parameter bivariantly (the method form). A field key reaches the hook as a plain string, so the
+ * hook can only hand the handler a string; the owner's `Field` union is what the keys it passes are drawn from.
+ */
+type FieldHandler<E> = { bivarianceHack(event: E): void }['bivarianceHack'];
+
 export interface FieldContractOptions<Change extends { field: string }, Field extends string = string> {
   invalid?: Partial<Record<string, boolean>> | undefined;
   describedBy?: Partial<Record<string, string>> | undefined;
-  onFieldFocus?: ((event: { field: Field; index?: number }) => void) | undefined;
-  onFieldBlur?: ((event: { field: Field; index?: number; dirty: boolean }) => void) | undefined;
+  onFieldFocus?: FieldHandler<{ field: Field; index?: number }> | undefined;
+  onFieldBlur?: FieldHandler<{ field: Field; index?: number; dirty: boolean }> | undefined;
   onFieldCommit?: ((change: Change) => boolean | void) | undefined;
 }
 
@@ -85,7 +91,7 @@ export function useFieldContract<Change extends { field: string }, Field extends
   const [rejected, setRejected] = useState<Record<string, boolean>>({});
   const [dirty, setDirty] = useState<Record<string, boolean>>({});
   const live = useRef<FieldLive>({ rejected: {}, dirty: {}, just: {}, focused: {} });
-  const opts = useRef(options);
+  const opts = useRef<FieldContractOptions<Change>>(options);
   useLayoutEffect(() => { opts.current = options; });
 
   const markRejected = (key: string, on: boolean) => { live.current.rejected[key] = on; setRejected(r => (r[key] === on || (!on && !r[key]) ? r : { ...r, [key]: on })); };
@@ -117,13 +123,13 @@ export function useFieldContract<Change extends { field: string }, Field extends
       // One report per focus session: a focus forwarded from the slot wrapper reaches the input as well.
       if (!scrub) { if (live.current.focused[key]) return; live.current.focused[key] = true; }
       const index = indexOf(key);
-      opts.current.onFieldFocus?.({ field: plain(key) as Field, ...(index === undefined ? {} : { index }) }); },
+      opts.current.onFieldFocus?.({ field: plain(key), ...(index === undefined ? {} : { index }) }); },
     blur: (key: string) => {
       live.current.focused[key] = false;
       // The commit of the same blur runs after this handler, so the state is read one microtask later.
       queueMicrotask(() => {
         const index = indexOf(key);
-        opts.current.onFieldBlur?.({ field: plain(key) as Field, ...(index === undefined ? {} : { index }), dirty: live.current.dirty[key] === true || live.current.rejected[key] === true });
+        opts.current.onFieldBlur?.({ field: plain(key), ...(index === undefined ? {} : { index }), dirty: live.current.dirty[key] === true || live.current.rejected[key] === true });
       });
     },
     /** Attributes for any element of a field (an input, a toggle, a select). */

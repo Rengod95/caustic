@@ -238,19 +238,23 @@ interface PickerColumnProps {
 function PickerColumn({ label, items, value, onChange, onCommit, commitOnClick = true }: PickerColumnProps) {
   const list = useRef<HTMLDivElement>(null);
   const focusNext = useRef(false);
-  // Scroll inside the column only (scrollIntoView would also scroll the page): centre the chosen option on open, then keep
-  // it in view as the arrows move it.
-  const reveal = useCallback((center: boolean) => {
+  // Scroll inside the column only (scrollIntoView would also scroll the page). center puts the option in the middle on open;
+  // otherwise the column moves only as far as it takes to show the option.
+  const reveal = useCallback((el: HTMLElement, center: boolean) => {
     const box = list.current;
-    const el = box?.querySelector<HTMLElement>('[aria-selected="true"]');
-    if (!box || !el) return;
+    if (!box) return;
     if (center) box.scrollTop = el.offsetTop - (box.clientHeight - el.offsetHeight) / 2;
     else if (el.offsetTop < box.scrollTop) box.scrollTop = el.offsetTop;
     else if (el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = el.offsetTop + el.offsetHeight - box.clientHeight;
     if (focusNext.current) { el.focus({ preventScroll: true }); focusNext.current = false; }
   }, []);
-  useEffect(() => reveal(false), [reveal, value]);
-  useEffect(() => reveal(true), [reveal]);
+  // The chosen option's ref runs in the commit that makes it the chosen one, so a value the parent sets also keeps it in view.
+  const keepChosenInView = useCallback((el: HTMLDivElement | null) => { if (el) reveal(el, false); }, [reveal]);
+  // Centre the chosen option when the column opens.
+  useEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (el) reveal(el, true);
+  }, [reveal]);
 
   const index = Math.max(0, items.findIndex(i => i.key === value));
   const go = (i: number) => {
@@ -271,6 +275,7 @@ function PickerColumn({ label, items, value, onChange, onCommit, commitOnClick =
       {items.map(item => (
         <div
           key={item.key} role="option" aria-selected={item.key === value} tabIndex={item.key === value ? 0 : -1}
+          ref={item.key === value ? keepChosenInView : undefined}
           data-slot="calendar-picker-option" data-selected={item.key === value ? '' : undefined}
           className={calendarPickerOptionVariants()}
           onClick={() => { onChange(item.key); if (commitOnClick) onCommit(); }}

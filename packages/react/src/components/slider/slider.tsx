@@ -1,7 +1,7 @@
 'use client';
 import * as S from '@radix-ui/react-slider';
 import { ChevronDown } from '../../icons/index.ts';
-import { useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type JSX } from 'react';
+import { useCallback, useRef, useState, type ComponentProps, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type Ref, type RefCallback, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { BlockRadius, Size, Tone, Variant } from '../../lib/common-props.ts';
@@ -75,6 +75,16 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const FILL: ReadonlySet<SliderVariant> = new Set<SliderVariant>(['solid', 'soft', 'outline', 'ghost']);
 
 /**
+ * Hands the root element to the caller's ref. A callback ref receives it and its cleanup is returned; an object ref takes it
+ * as its current. The root is a button, a div or the Radix span, so the element is typed as HTMLElement.
+ */
+function attachRef(ref: Ref<HTMLElement> | undefined, node: HTMLElement | null): ReturnType<RefCallback<HTMLElement>> {
+  if (typeof ref === 'function') return ref(node);
+  if (ref) ref.current = node;
+  return undefined;
+}
+
+/**
  * Single-thumb horizontal slider: solid fill, color gradient, alpha over a checkerboard, or a ruler. With label and field
  * it is the inspector row (label, slider, synced NumberField). With levels it chooses one of a few named levels on a
  * marked track; dots and bars are the compact discrete forms.
@@ -82,12 +92,14 @@ const FILL: ReadonlySet<SliderVariant> = new Set<SliderVariant>(['solid', 'soft'
 export function Slider({
   value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step = 1, variant = 'solid', tone, radius, size,
   gradient, thumbColor, disabled = false, label, field, unit, fieldScale = 1, readOnly = false, mixedLabel, commitMode = 'live',
-  onDraftChange, onPreviewChange, levels, endLabels, onClick, className, style, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...props
+  onDraftChange, onPreviewChange, levels, endLabels, onClick, className, style, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ref, ...props
 }: SliderProps): JSX.Element {
   const mixed = value === null;
   const [current, setCurrent] = useControllableState<number>({ value: value === null ? min : value, defaultValue: defaultValue ?? (levels ? 0 : min), onChange: onValueChange });
   const [preview, setPreview] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
+  // Stable while the caller's ref is, so a callback ref is not called again on every render.
+  const rootRef = useCallback((node: HTMLElement | null) => attachRef(ref, node), [ref]);
   const fill = FILL.has(variant);
   const vars = { ...style, ...cssVars({ ...(gradient ? { '--track': gradient } : {}), ...(thumbColor ? { '--swatch': thumbColor } : {}) }) };
   const name = ariaLabel ?? (typeof label === 'string' ? label : undefined);
@@ -104,11 +116,13 @@ export function Slider({
 
     if (variant === 'bars') {
       const lit = Math.ceil(((cur + 1) * 3) / n);
+      // The Radix props type their handlers for a div; a button's events are HTMLElement events, which those handlers accept.
+      const buttonProps: HTMLAttributes<HTMLElement> = props;
       return (
         <button
           type="button" data-slot="slider" data-variant="bars" aria-haspopup="menu" aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} disabled={disabled}
           className={cn(toneVars, sliderBarsVariants({ radius }), className)} onClick={onClick} style={style}
-          {...(props as ComponentProps<'button'>)}
+          {...buttonProps} ref={rootRef}
         >
           <span data-slot="slider-glyph" aria-hidden className={sliderGlyphVariants()}>
             {([0, 1, 2] as const).map(j => <i key={j} data-slot="slider-bar" data-state={j < lit ? 'on' : 'off'} className={sliderBarVariants({ level: j })} />)}
@@ -132,7 +146,7 @@ export function Slider({
         <div
           role="radiogroup" data-slot="slider" data-variant="dots" aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} aria-disabled={disabled || undefined}
           className={cn(toneVars, sliderDotsVariants(), className)} style={style} onKeyDown={onKey} onClick={onClick}
-          {...(props as ComponentProps<'div'>)}
+          {...props} ref={rootRef}
         >
           {Array.from({ length: n }, (_, j) => (
             <button
@@ -162,7 +176,7 @@ export function Slider({
     const amount = cur <= 0 ? 0 : (cur / Math.max(1, n - 1)) * 100;
     const off = disabled ? '' : undefined;
     return (
-      <div data-slot="slider" data-variant={bar} data-levels="" className={cn(toneVars, sliderLevelsVariants(), className)} style={style} onClick={onClick} {...(props as ComponentProps<'div'>)}>
+      <div data-slot="slider" data-variant={bar} data-levels="" className={cn(toneVars, sliderLevelsVariants(), className)} style={style} onClick={onClick} {...props} ref={rootRef}>
         <div data-slot="slider-header" className="flex items-center justify-between">
           {label !== null && label !== undefined && <span data-slot="slider-label" className={sliderHeaderLabelVariants()}>{label}</span>}
           <b data-slot="slider-value" className={sliderValueVariants()}>{levelName(cur)}</b>
@@ -209,6 +223,7 @@ export function Slider({
         onValueCommit?.(v);
       }}
       className={cn(sliderVariants({ variant, size }), !row && className)} style={row ? undefined : vars}
+      ref={row ? undefined : ref}
       {...(row ? {} : { ...props, onClick })}
     >
       <S.Track data-slot="slider-track" className={cn(sliderTrack({ variant, tone, size, radius: radius ?? null }))}>
@@ -231,7 +246,7 @@ export function Slider({
   return (
     <div
       data-slot="slider" data-variant={variant} data-size={size ?? 'md'} aria-busy={readOnly || undefined}
-      className={cn(sliderRowVariants({ size }), className)} style={vars} onClick={onClick} {...(props as ComponentProps<'div'>)}
+      className={cn(sliderRowVariants({ size }), className)} style={vars} onClick={onClick} {...props} ref={rootRef}
     >
       {label !== null && label !== undefined && <span data-slot="slider-label" className={sliderLabelVariants({ size })}>{label}</span>}
       {control}

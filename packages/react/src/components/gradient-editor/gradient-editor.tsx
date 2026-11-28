@@ -1,6 +1,6 @@
 'use client';
 import { ChevronRight, FlipHorizontal2, Link2, Minus, Plus, RotateCw } from '../../icons/index.ts';
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type SyntheticEvent, type JSX } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type SyntheticEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
@@ -180,7 +180,8 @@ function StopHexField({ variant, label, placeholder, color, mixed, disabled, rea
   );
 }
 
-interface StopKeys { stops: GradientStopData[]; ids: number[] }
+/** The stop list last rendered, its row ids, and the largest id minted so far. */
+interface StopKeys { stops: GradientStopData[]; ids: number[]; last: number }
 const sameStop = (a: GradientStopData, b: GradientStopData) => a.position === b.position && a.color === b.color;
 /** The first index where two stop lists part (the shorter length when they agree up to it). `longer` is never shorter than `shorter`. */
 const parts = (longer: GradientStopData[], shorter: GradientStopData[]): number => {
@@ -188,27 +189,40 @@ const parts = (longer: GradientStopData[], shorter: GradientStopData[]): number 
   while (k < shorter.length) {
     const a = longer[k];
     const b = shorter[k];
-    if (a === undefined || b === undefined) throw new Error('GradientEditor: stopIdsFor compared a stop list past its end');
+    if (a === undefined || b === undefined) throw new Error('GradientEditor: stopKeysFor compared a stop list past its end');
     if (!sameStop(a, b)) break;
     k++;
   }
   return k;
 };
+const sameStops = (a: GradientStopData[], b: GradientStopData[]): boolean => a.length === b.length && parts(a, b) === a.length;
 /**
- * One id per stop, so a row keeps its identity when the list changes around it. A stop added in the list mints an id where it
- * sits, a removed one drops its id, and the rest keep theirs (an edit in place keeps every id). Other changes fall back to
- * position.
+ * The keys of a stop list after a change: one id per stop, so a row keeps its identity when the list changes around it. A stop
+ * added in the list mints an id where it sits, a removed one drops its id, and the rest keep theirs (an edit in place keeps every
+ * id). Other changes fall back to position. Pure: it returns the new keys and does not touch the previous ones.
  */
-function stopIdsFor(prev: StopKeys, stops: GradientStopData[], mint: () => number): number[] {
+function stopKeysFor(prev: StopKeys, stops: GradientStopData[]): StopKeys {
   if (stops.length === prev.stops.length + 1) {
     const k = parts(stops, prev.stops);
-    return [...prev.ids.slice(0, k), mint(), ...prev.ids.slice(k)];
+    const minted = prev.last + 1;
+    return { stops, ids: [...prev.ids.slice(0, k), minted, ...prev.ids.slice(k)], last: minted };
   }
   if (stops.length === prev.stops.length - 1) {
     const k = parts(prev.stops, stops);
-    return prev.ids.filter((_, j) => j !== k);
+    return { stops, ids: prev.ids.filter((_, j) => j !== k), last: prev.last };
   }
-  return stops.map((_, j) => prev.ids[j] ?? mint());
+  const ids: number[] = [];
+  let last = prev.last;
+  for (let j = 0; j < stops.length; j++) {
+    const kept = prev.ids[j];
+    if (kept !== undefined) {
+      ids.push(kept);
+    } else {
+      last += 1;
+      ids.push(last);
+    }
+  }
+  return { stops, ids, last };
 }
 
 /**
@@ -244,10 +258,12 @@ export function GradientEditor({
   const { start, end, stops, type } = shown;
   // Stop rows are keyed by stop identity, not index. The rows present at first render stay still; a row added later rises,
   // a removed one plays its exit (usePresence) and the rows below it slide up (useFlip).
-  const keys = useRef<StopKeys>({ stops: [], ids: [] });
-  const minted = useRef(0);
-  const ids = stopIdsFor(keys.current, stops, () => ++minted.current);
-  useLayoutEffect(() => { keys.current = { stops, ids }; });
+  // The keys live in state and are advanced during render when the stop list changed by value, the usual way to adjust state to a
+  // changed input. The React state keeps the new keys, so the next render compares against them and does not set state again.
+  const [keys, setKeys] = useState<StopKeys>({ stops: [], ids: [], last: 0 });
+  const nextKeys = stopKeysFor(keys, stops);
+  if (!sameStops(keys.stops, stops)) setKeys(nextKeys);
+  const ids = nextKeys.ids;
   const [initial] = useState<ReadonlySet<number>>(() => new Set(ids));
   const rowsRef = useRef<HTMLDivElement>(null);
   useFlip(rowsRef, '[data-slot="gradient-editor-row"]', 'stopId');
