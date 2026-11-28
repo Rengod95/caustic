@@ -2,8 +2,8 @@ import { Component, Ellipsis, LayoutPanelLeft, WandSparkles } from '../../icons/
 import type { CSSProperties } from 'react';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Button } from '../button/index.ts';
+import { Kbd } from '../kbd/index.ts';
 import { CanvasGuide } from '../canvas-guide/index.ts';
-import { CanvasHint, CanvasHintItem } from '../canvas-hint/index.ts';
 import { CanvasRuler } from '../canvas-ruler/index.ts';
 import { NumberStepper } from '../number-stepper/index.ts';
 import { formatPercent, parsePercent } from '../number-stepper/percent-format.ts';
@@ -55,11 +55,11 @@ export default defineFixture({
           <NumberStepper variant="solid" size="xs" defaultValue={100} min={10} max={800} step={10} parse={parsePercent} formatValue={formatPercent} aria-label="Zoom" decrementLabel="Zoom out" incrementLabel="Zoom in" />
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-14 z-20 flex justify-center">
-          <CanvasHint>
-            <CanvasHintItem keys="⇧">constrain</CanvasHintItem>
-            <CanvasHintItem keys="⌥">from center</CanvasHintItem>
-            <CanvasHintItem keys="esc">cancel</CanvasHintItem>
-          </CanvasHint>
+          <div className="flex h-control-md items-center gap-12 rounded-md bg-surface-raised px-10 text-small whitespace-nowrap text-text-secondary shadow-md">
+            {[['⇧', 'constrain'], ['⌥', 'from center'], ['esc', 'cancel']].map(([key, label]) => (
+              <span key={key} className="inline-flex items-center gap-4"><Kbd>{key}</Kbd>{label}</span>
+            ))}
+          </div>
         </div>
       </div>
     ),

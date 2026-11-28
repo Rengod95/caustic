@@ -7,7 +7,7 @@ export default defineEntry({
   alsoFits: ['canvas.control'],
   placement: ['canvas'],
   keywords: ['bounding box', 'transform handles', 'marquee', 'rubber band', 'hover outline', 'resize handles', 'size chip'],
-  pairs: ['floating-bar', 'canvas-guide', 'canvas-ruler', 'canvas-hint'],
+  pairs: ['floating-bar', 'canvas-guide', 'canvas-ruler'],
   consider: [
   ],
   guidance: [

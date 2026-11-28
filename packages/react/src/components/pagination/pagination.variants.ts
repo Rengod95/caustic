@@ -1,14 +1,6 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 
-export const paginationVariants = cva('items-center font-ui', {
-  variants: {
-    layout: {
-      numbered: 'flex flex-wrap gap-4',
-      compact: 'inline-flex gap-6',
-    },
-  },
-  defaultVariants: { layout: 'numbered' },
-});
+export const paginationVariants = cva('flex flex-wrap items-center gap-4 font-ui');
 
 /**
  * Prev, Next and page-number buttons share one flat control look. The current page is the segment thumb (PROPOSAL §4 B2):
@@ -16,7 +8,7 @@ export const paginationVariants = cva('items-center font-ui', {
  * Common props (Pagination passes them to every button), unset = today:
  *   variant ghost (default) no fill until hover · soft neutral.track · outline a 1px border · solid ink.
  *   The current page keeps the
- *   thumb in every variant: its aria-current rules are (0,2,0) and win. size: xs 22 · sm 24 · md 28 · lg 36 (compact steps).
+ *   thumb in every variant: its aria-current rules are (0,2,0) and win. size: xs 22 · sm 24 · md 28 · lg 36.
  */
 export const paginationButton = cva([
   'inline-flex items-center justify-center gap-4 px-8',
@@ -53,5 +45,3 @@ export const paginationStepVariants = cva('', {
 });
 
 export const paginationGap = cva('px-4 font-ui text-body text-text-tertiary');
-
-export type PaginationVariantProps = VariantProps<typeof paginationVariants>;

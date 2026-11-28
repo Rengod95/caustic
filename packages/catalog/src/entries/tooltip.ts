@@ -9,7 +9,6 @@ export default defineEntry({
   pairs: ['icon-button', 'kbd', 'button-group'],
   consider: [
     { id: 'popover', when: 'the content is longer or holds links or controls' },
-    { id: 'canvas-hint', when: 'the hint points at something on the design canvas' },
   ],
   guidance: [
     'It opens after 250 ms, and a neighbouring tooltip opens at once while you move along a toolbar (skipDelayDuration).',

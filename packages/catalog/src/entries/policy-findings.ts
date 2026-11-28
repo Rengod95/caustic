@@ -14,5 +14,6 @@ export default defineEntry({
   guidance: [
     'Give the Fix action only to findings an agent can repair; the rest get a quiet Show or Migrate.',
     'List violations first and passes last.',
+    'PolicyFindingsSummary and PolicyFindingsList are separate parts: render only the counts, only the list, or both inside PolicyFindings.',
   ],
 });

@@ -15,7 +15,7 @@ export default defineRecipe({
       placement: 'stage',
       purpose: 'A before and after comparison of one frame, side by side or with a split divider.',
       roles: ['canvas.surface', 'display.change'],
-      suggested: ['compare-view', 'segmented-control'],
+      suggested: ['segmented-control'],
     },
     {
       placement: 'overlay',

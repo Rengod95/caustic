@@ -10,7 +10,6 @@ export default defineEntry({
   pairs: ['dialog', 'agent-request', 'change-detail', 'alias-chain'],
   consider: [
     { id: 'code-diff', when: 'the change is to code rather than token values' },
-    { id: 'compare-view', when: 'people should compare the visual result side by side' },
   ],
   guidance: [
     'It fits inside a review dialog or an agent request to show what will change.',

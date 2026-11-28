@@ -17,7 +17,6 @@ import buttonGroup from './button-group.spec.ts';
 import calendar from './calendar.spec.ts';
 import canvasComment from './canvas-comment.spec.ts';
 import canvasGuide from './canvas-guide.spec.ts';
-import canvasHint from './canvas-hint.spec.ts';
 import canvasRuler from './canvas-ruler.spec.ts';
 import canvasSelection from './canvas-selection.spec.ts';
 import caption from './caption.spec.ts';
@@ -35,7 +34,6 @@ import colorTile from './color-tile.spec.ts';
 import colorWell from './color-well.spec.ts';
 import combobox from './combobox.spec.ts';
 import commandPalette from './command-palette.spec.ts';
-import compareView from './compare-view.spec.ts';
 import composer from './composer.spec.ts';
 import constraintsControl from './constraints-control.spec.ts';
 import contextAnalytics from './context-analytics.spec.ts';
@@ -128,7 +126,6 @@ export const registry: Record<string, SpecInput> = {
   'calendar': calendar,
   'canvas-comment': canvasComment,
   'canvas-guide': canvasGuide,
-  'canvas-hint': canvasHint,
   'canvas-ruler': canvasRuler,
   'canvas-selection': canvasSelection,
   'caption': caption,
@@ -146,7 +143,6 @@ export const registry: Record<string, SpecInput> = {
   'color-well': colorWell,
   'combobox': combobox,
   'command-palette': commandPalette,
-  'compare-view': compareView,
   'composer': composer,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,

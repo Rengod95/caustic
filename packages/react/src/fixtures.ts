@@ -17,7 +17,6 @@ import buttonGroup from './components/button-group/button-group.fixture.tsx';
 import calendar from './components/calendar/calendar.fixture.tsx';
 import canvasComment from './components/canvas-comment/canvas-comment.fixture.tsx';
 import canvasGuide from './components/canvas-guide/canvas-guide.fixture.tsx';
-import canvasHint from './components/canvas-hint/canvas-hint.fixture.tsx';
 import canvasRuler from './components/canvas-ruler/canvas-ruler.fixture.tsx';
 import canvasSelection from './components/canvas-selection/canvas-selection.fixture.tsx';
 import caption from './components/caption/caption.fixture.tsx';
@@ -35,7 +34,6 @@ import colorTile from './components/color-tile/color-tile.fixture.tsx';
 import colorWell from './components/color-well/color-well.fixture.tsx';
 import combobox from './components/combobox/combobox.fixture.tsx';
 import commandPalette from './components/command-palette/command-palette.fixture.tsx';
-import compareView from './components/compare-view/compare-view.fixture.tsx';
 import composer from './components/composer/composer.fixture.tsx';
 import constraintsControl from './components/constraints-control/constraints-control.fixture.tsx';
 import contextAnalytics from './components/context-analytics/context-analytics.fixture.tsx';
@@ -128,7 +126,6 @@ export const fixtures: Record<string, Fixture> = {
   'calendar': calendar,
   'canvas-comment': canvasComment,
   'canvas-guide': canvasGuide,
-  'canvas-hint': canvasHint,
   'canvas-ruler': canvasRuler,
   'canvas-selection': canvasSelection,
   'caption': caption,
@@ -146,7 +143,6 @@ export const fixtures: Record<string, Fixture> = {
   'color-well': colorWell,
   'combobox': combobox,
   'command-palette': commandPalette,
-  'compare-view': compareView,
   'composer': composer,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,

@@ -10,7 +10,6 @@ export default defineEntry({
   pairs: ['tool-call', 'agent-request', 'message'],
   consider: [
     { id: 'token-diff', when: 'the change is a set of token values rather than lines of code' },
-    { id: 'compare-view', when: 'the change is visual and best judged as before and after renderings' },
   ],
   guidance: [
     'Inside a hunk put removed lines before added ones; removed lines carry the old number, others the new one.',
