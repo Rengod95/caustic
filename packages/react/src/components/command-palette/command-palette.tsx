@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { cn } from '../../lib/cn.ts';
 import { Combobox, type ComboboxGroupData } from '../combobox/combobox.tsx';
@@ -48,7 +48,7 @@ export interface CommandPaletteProps extends Omit<ComponentProps<'div'>, 'childr
 }
 
 /** True when the key event is the chord, e.g. "mod+shift+k". */
-export function matchesShortcut(e: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey'>, chord: string) {
+export function matchesShortcut(e: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey'>, chord: string): boolean {
   const parts = chord.toLowerCase().split('+').map(p => p.trim());
   const key = parts[parts.length - 1];
   const mods = parts.slice(0, -1);
@@ -61,7 +61,7 @@ export function matchesShortcut(e: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ctrl
 /** A command palette: a Dialog holding an inline Combobox. A global chord opens it; Enter runs the highlighted command. */
 export function CommandPalette({
   groups, label, shortcut, open, defaultOpen, onOpenChange, onSelect, placeholder, emptyMessage, resultsLabel, trigger, inline = false, className, ...props
-}: CommandPaletteProps) {
+}: CommandPaletteProps): JSX.Element {
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? inline, onChange: onOpenChange });
 
   useEffect(() => {

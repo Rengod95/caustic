@@ -1,6 +1,6 @@
 'use client';
 import { Check, MoveHorizontal, MoveVertical } from '../../icons/index.ts';
-import { useId, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -73,7 +73,7 @@ export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'de
 export function ConstraintsControl({
   value, defaultValue = { horizontal: 'scale', vertical: 'scale' }, onValueChange, note, disabled = false, mixed, readOnly, labels,
   variant, radius, size, className, ...props
-}: ConstraintsControlProps) {
+}: ConstraintsControlProps): JSX.Element {
   const [current, setCurrent] = useControllableState<Constraints>({ value, defaultValue, onChange: onValueChange });
   const { horizontal: h, vertical: v } = current;
   const hMixed = h === null || flagged(mixed, 'horizontal');

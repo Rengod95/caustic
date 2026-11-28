@@ -1,7 +1,7 @@
 'use client';
 import * as D from '@radix-ui/react-dialog';
 import { X } from '../../icons/index.ts';
-import { createContext, use, type ComponentProps, type ReactNode } from 'react';
+import { createContext, use, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -85,7 +85,7 @@ const overlayClass = 'fixed inset-0 z-60 bg-scrim data-[state=open]:animate-ente
  * Opaque raised dialog, centred. Without title it is the compact stack you compose with DialogHeader/Title/Description/Footer.
  * With title it is sectioned: header band, scrolling DialogBody, footer band.
  */
-export function Dialog(props: DialogProps) {
+export function Dialog(props: DialogProps): JSX.Element {
   return <DialogSurface {...props} placement="center" />;
 }
 
@@ -98,7 +98,7 @@ export function DialogSurface({
   open, defaultOpen, onOpenChange, modal = true, placement = 'center', trigger, size, padding, radius, shadow,
   dividers = false, title, description, icon, footer, inline = false, showClose = false, closeLabel, className, children,
   onOpenAutoFocus, onFocusOutside, onInteractOutside, onPointerDownOutside, ...props
-}: DialogSurfaceProps) {
+}: DialogSurfaceProps): JSX.Element {
   const frame: Frame = placement !== 'center' || title != null ? 'sectioned' : 'compact';
   const edge = placement !== 'center';
   const pad: EdgePad | undefined = edge
@@ -169,7 +169,7 @@ export function DialogSurface({
 }
 
 /** Closes the dialog. Wrap a footer Button with asChild. */
-export function DialogClose(props: ComponentProps<typeof D.Close>) {
+export function DialogClose(props: ComponentProps<typeof D.Close>): JSX.Element {
   return <D.Close {...props} />;
 }
 
@@ -177,7 +177,7 @@ export function DialogClose(props: ComponentProps<typeof D.Close>) {
  * Title and description. Compact frame: a 4px stack. Sectioned frame: the header band, holding the icon tile, the
  * heading (its children) and the close button.
  */
-export function DialogHeader({ className, children, ...props }: ComponentProps<'div'>) {
+export function DialogHeader({ className, children, ...props }: ComponentProps<'div'>): JSX.Element {
   const ctx = use(DialogContext);
   if (ctx.frame === 'compact') return <div data-slot="dialog-header" className={cn('grid gap-4', className)} {...props}>{children}</div>;
   return (
@@ -193,24 +193,24 @@ export function DialogHeader({ className, children, ...props }: ComponentProps<'
   );
 }
 
-export function DialogTitle({ className, ...props }: ComponentProps<typeof D.Title>) {
+export function DialogTitle({ className, ...props }: ComponentProps<typeof D.Title>): JSX.Element {
   const ctx = use(DialogContext);
   return <D.Title data-slot="dialog-title" className={cn(dialogTitleVariants({ placement: ctx.placement, frame: ctx.frame, size: ctx.size }), className)} {...props} />;
 }
 
-export function DialogDescription({ className, ...props }: ComponentProps<typeof D.Description>) {
+export function DialogDescription({ className, ...props }: ComponentProps<typeof D.Description>): JSX.Element {
   const ctx = use(DialogContext);
   return <D.Description data-slot="dialog-description" className={cn(dialogDescriptionVariants({ placement: ctx.placement, frame: ctx.frame }), className)} {...props} />;
 }
 
 /** Scrolling body between the header and the footer. */
-export function DialogBody({ className, ...props }: ComponentProps<'div'>) {
+export function DialogBody({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   const ctx = use(DialogContext);
   return <div data-slot="dialog-body" className={cn(dialogBodyVariants({ placement: ctx.placement, frame: ctx.frame, dividers: ctx.dividers, size: ctx.size, pad: ctx.pad }), className)} {...props} />;
 }
 
 /** Actions, end-aligned with an 8px gap. A flex-1 empty element keeps one secondary action on the start edge. */
-export function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
+export function DialogFooter({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   const ctx = use(DialogContext);
   return <div data-slot="dialog-footer" className={cn(dialogFooterVariants({ placement: ctx.placement, frame: ctx.frame, dividers: ctx.dividers, size: ctx.size, pad: ctx.pad }), className)} {...props} />;
 }

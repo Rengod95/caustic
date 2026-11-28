@@ -1,5 +1,5 @@
 'use client';
-import { cloneElement, isValidElement, type ComponentProps, type KeyboardEvent, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, isValidElement, type ComponentProps, type KeyboardEvent, type ReactElement, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { radiusClass, type Radius, type Size, type Variant } from '../../lib/common-props.ts';
 import { colorWellPaintVariants, colorWellVariants } from './color-well.variants.ts';
@@ -24,7 +24,7 @@ export interface ColorWellProps extends Omit<ComponentProps<'span'>, 'color'> {
 }
 
 /** The swatch of a paint: flat color, gradient or alpha over a checkerboard. A button when it has an onClick (or asChild). */
-export function ColorWell({ size, variant, radius, color, selected = false, asChild = false, className, style, children, onClick, ...props }: ColorWellProps) {
+export function ColorWell({ size, variant, radius, color, selected = false, asChild = false, className, style, children, onClick, ...props }: ColorWellProps): JSX.Element {
   const mixed = color === null;
   const interactive = asChild || onClick != null;
   const vars = { ...style, ...cssVars(color ? { '--well-color': color } : {}) };

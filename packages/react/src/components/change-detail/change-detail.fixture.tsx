@@ -1,5 +1,5 @@
 import { defined } from '../../lib/defined.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ChangeDetail, ChangeDetailItem, type ChangeDetailItemProps, type ChangeDetailProps } from './change-detail.tsx';
 
 const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
@@ -11,7 +11,7 @@ const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<C
   </ChangeDetail>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'change-detail',
   frame: children => <div className="w-800">{children}</div>,
   render: props => <Changes {...(props as Partial<ChangeDetailProps>)} />,
@@ -19,3 +19,4 @@ export default defineFixture({
     'change-detail': () => <Changes />,
   },
 });
+export default fixture;

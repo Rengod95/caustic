@@ -1,5 +1,5 @@
 'use client';
-import { useState, type ComponentProps } from 'react';
+import { useState, type ComponentProps, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Tone, Variant } from '../../lib/common-props.ts';
 import { DrawnCheck } from '../../icons/drawn-check.tsx';
@@ -24,7 +24,7 @@ export interface CheckboxProps extends Omit<ComponentProps<'button'>, 'onChange'
 
 export function Checkbox({
   checked, defaultChecked = false, onCheckedChange, invalid = false, tone, variant, size, disabled, className, onClick, ...props
-}: CheckboxProps) {
+}: CheckboxProps): JSX.Element {
   const [state, setState] = useControllableState<CheckedState>({ value: checked, defaultValue: defaultChecked, onChange: onCheckedChange });
   const on = state === true, mixed = state === 'indeterminate';
   // draw turns on in the render where the box becomes checked while mounted, so the check draws in. A box that starts checked

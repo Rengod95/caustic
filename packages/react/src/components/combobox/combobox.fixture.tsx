@@ -1,6 +1,6 @@
 import { Plus, Ruler, TriangleAlert } from '../../icons/index.ts';
 import { defined } from '../../lib/defined.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Field } from '../field/field.tsx';
 import { Select, SelectOption } from '../select/select.tsx';
@@ -74,7 +74,7 @@ const connect = (shimmer = true, onSelect?: never) => (
   <ComboboxRow shimmer={shimmer} {...defined({ onSelect })} leading={<ComboboxTile><Plus /></ComboboxTile>}>Connect provider…</ComboboxRow>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'combobox',
   // inline mode (default): the list is always in place. Cases (inline = false) show the specimen text “acc”; scenario
   // instances start empty unless they set defaultInputValue. Item-level props apply to the first option.
@@ -150,3 +150,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

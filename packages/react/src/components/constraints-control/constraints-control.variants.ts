@@ -1,15 +1,16 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, sizeNoneClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, sizeNoneClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Disabled is a colour, not opacity: the selects and pins draw their own disabled colours, the box takes the disabled fill
 // and the drawn child frame's edge takes disabled-border.
 // The box and the column share a top edge (owner 2026-10-27: the centred box sat off the selects): the first select lines
 // up with the top of the box, the note runs under the selects.
-export const constraintsControlVariants = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
+export const constraintsControlVariants: (props?: ClassProp | undefined) => string = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
 
 // Common props (lib/common-props.ts): variant = the box emphasis (soft, the default, is the sunken well with the subtle
 // hairline), size = the pin stroke; radius is the blockRadiusClass token of the box (default md).
-export const constraintsBoxVariants = cva('relative size-pad-box group-aria-disabled/constraints:bg-surface-muted', {
+export const constraintsBoxVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('relative size-pad-box group-aria-disabled/constraints:bg-surface-muted', {
   variants: {
     variant: {
       soft: 'bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -23,14 +24,14 @@ export const constraintsBoxVariants = cva('relative size-pad-box group-aria-disa
   defaultVariants: { variant: 'soft', size: 'md', radius: 'md' },
 });
 
-export const constraintsFrameVariants = cva(
+export const constraintsFrameVariants: (props?: ClassProp | undefined) => string = cva(
   'absolute top-1/2 left-1/2 size-card-tile -translate-x-1/2 -translate-y-1/2 rounded-xs bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-aria-disabled/constraints:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
 );
 
 // Pins are 2 to 4px wide (the edge pins step with the size: 2, 3, 4 and 5px): the ::before extends the pointer target to
 // 24px without moving the drawn bar. On is a solid neutral ink with no edge (owner 2026-10-27, B): a soft 4px bar did not
 // read as on. Hover steps to text-secondary; focus adds the ring. Disabled drops the on colour.
-export const constraintsPinVariants = cva(
+export const constraintsPinVariants: (props?: ({ pin?: "top" | "right" | "bottom" | "left" | "center-x" | "center-y" | null | undefined; stroke?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'absolute cursor-pointer rounded-xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus aria-pressed:bg-surface-inverse aria-pressed:hover:bg-surface-inverse',
     'disabled:pointer-events-none disabled:bg-border-subtle disabled:aria-pressed:bg-text-disabled',
@@ -62,16 +63,16 @@ export const constraintsPinVariants = cva(
 );
 
 /** The open select list, under its select: one elevation, no edge. It exits with its data-state (the component keeps it mounted while it closes). */
-export const constraintsListboxVariants = cva('absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-md data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
+export const constraintsListboxVariants: (props?: ClassProp | undefined) => string = cva('absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-md data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
 
 /** One option; the selected one inverts (selected utility). */
-export const constraintsOptionVariants = cva(
+export const constraintsOptionVariants: (props?: ClassProp | undefined) => string = cva(
   'flex h-control-md cursor-pointer items-center justify-between gap-8 rounded-sm bg-transparent px-8 text-left outline-none hover:bg-fill-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-surface-inverse transition-control press',
 );
 
-export const constraintsColumnVariants = cva('grid gap-8');
+export const constraintsColumnVariants: (props?: ClassProp | undefined) => string = cva('grid gap-8');
 
 /** The select's leading glyph: tertiary, so the icon does not outweigh the constraint name (owner 2026-10-27). */
-export const constraintsGlyphVariants = cva('text-text-tertiary in-disabled:text-text-disabled');
+export const constraintsGlyphVariants: (props?: ClassProp | undefined) => string = cva('text-text-tertiary in-disabled:text-text-disabled');
 
-export const constraintsNoteVariants = cva('-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-text-disabled');
+export const constraintsNoteVariants: (props?: ClassProp | undefined) => string = cva('-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-text-disabled');

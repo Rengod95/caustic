@@ -2,7 +2,7 @@ import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalDistributeCenter,
   AlignStartHorizontal, AlignStartVertical, AlignVerticalDistributeCenter, Scan,
 } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ButtonGroup, ButtonGroupSeparator } from '../button-group/button-group.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Badge } from '../badge/badge.tsx';
@@ -19,7 +19,7 @@ const labels: ConstraintsControlLabels = {
   mixed: 'Mixed',
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'constraints-control',
   render: props => (
     <div className="w-272">
@@ -58,3 +58,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

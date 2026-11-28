@@ -1,5 +1,5 @@
 import { Compass, Frame, Search } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { CommandPalette, type CommandPaletteGroup } from './command-palette.tsx';
 
 const groups: CommandPaletteGroup[] = [
@@ -19,8 +19,9 @@ const groups: CommandPaletteGroup[] = [
   },
 ];
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'command-palette',
   render: props => <CommandPalette inline label="Command palette" placeholder="Type a command" groups={groups} emptyMessage="No commands found" {...props} />,
   examples: {},
 });
+export default fixture;

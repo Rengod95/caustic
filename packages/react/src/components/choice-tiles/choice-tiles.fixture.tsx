@@ -1,5 +1,5 @@
 import { Braces, CodeXml, FileCode, FileUp, Link } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ChoiceTiles, ChoiceTilesItem, type ChoiceTilesProps } from './choice-tiles.tsx';
 
 type P = Partial<ChoiceTilesProps>;
@@ -30,7 +30,7 @@ const SourceTiles = (props: P) => (
   </ChoiceTiles>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'choice-tiles',
   // Cases: the export formats in a 400px column.
   render: props => <div className="w-400 max-w-full"><FormatTiles {...(props as P)} /></div>,
@@ -48,3 +48,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

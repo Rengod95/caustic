@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // subtle's 1px tone edge (subtleEdgeClass) is drawn on the checked and mixed box only, where soft paints its face; the unchecked
 // box keeps its border-strong ring. Written out per tone so Tailwind sees each class under the state variant. Invalid keeps the
@@ -12,7 +13,7 @@ const SUBTLE_EDGE_OFF = 'enabled:aria-invalid:inset-ring-0 disabled:data-[state=
  * ghost = the mark alone. Invalid draws the danger edge together with the focus ring in every checked state; disabled is a
  * colour (surface-muted / text-disabled / border-subtle), never opacity, and wins over both.
  */
-export const checkboxVariants = cva(
+export const checkboxVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'inline-grid size-check shrink-0 place-items-center rounded-sm bg-surface text-text-inverse transition-control',
     'shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] outline-none focus-visible:shadow-focus',
@@ -65,7 +66,7 @@ export const checkboxVariants = cva(
  * The check mark centered in the box; it steps with the box size. The check is a DrawnCheck (stroke 3, drawn in over 280ms (the stroke dash offset runs 1 to 0) when the
  * box is checked by the user, instant under reduced motion). The mixed dash is not in this mark: it keeps its own pop.
  */
-export const checkboxMarkVariants = cva('', {
+export const checkboxMarkVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: { size: { xs: 'size-10', sm: 'size-icon-xs', md: 'size-icon-sm', lg: 'size-icon-md' } },
   defaultVariants: { size: 'lg' },
 });

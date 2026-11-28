@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // ColorPicker.Swatches. The part's common props map onto axes with their own names (swatchVariant, swatchGap, swatchRadius)
 // so they do not shadow the ColorPicker root axes. The token dot takes the neutral graphic colour (--dot-solid).
@@ -7,7 +8,7 @@ import { radiusClass } from '../../lib/common-props.ts';
 // hairline swatches on a neutral.well tray (6px padding); ghost = bare colour, the hairline only under the pointer.
 // Selection is the check alone in every variant, no ring (owner 2026-10-28). size steps the gap; radius sets the swatch
 // corner. The strip (tray) carries no elevation.
-export const colorPickerSwatchesVariants = cva('grid grid-cols-(--swatch-cols) gap-6 [--dot-solid:var(--cs-color-surface-inverse)]', {
+export const colorPickerSwatchesVariants: (props?: ({ swatchVariant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; swatchGap?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid grid-cols-(--swatch-cols) gap-6 [--dot-solid:var(--cs-color-surface-inverse)]', {
   variants: {
     swatchVariant: { outline: '', solid: '', soft: 'rounded-sm bg-bg-sunken p-6', ghost: '' },
     swatchGap: { xs: 'gap-4', sm: 'gap-4', md: '', lg: 'gap-8' },
@@ -15,7 +16,7 @@ export const colorPickerSwatchesVariants = cva('grid grid-cols-(--swatch-cols) g
   defaultVariants: { swatchVariant: 'outline', swatchGap: 'md' },
 });
 
-export const colorPickerSwatchVariants = cva(
+export const colorPickerSwatchVariants: (props?: ({ swatchVariant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; swatchRadius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'relative aspect-square min-w-0 cursor-pointer rounded-sm bg-(--swatch) outline-none',
     'transition-control',
@@ -39,6 +40,6 @@ export const colorPickerSwatchVariants = cva(
   },
 );
 
-export const colorPickerSwatchDotVariants = cva(
+export const colorPickerSwatchDotVariants: (props?: ClassProp | undefined) => string = cva(
   'pointer-events-none absolute -right-2 -bottom-2 size-swatch-dot rounded-full bg-(--dot-solid) ring-[1.5px] ring-surface',
 );

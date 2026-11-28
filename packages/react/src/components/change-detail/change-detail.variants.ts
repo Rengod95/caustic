@@ -1,8 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /** The list. variant and size are set here and reach every item (variant: the kind tags; size: type and row height). */
-export const changeDetailVariants = cva('m-0 grid list-none p-0', {
+export const changeDetailVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('m-0 grid list-none p-0', {
   variants: {
     variant: { soft: '', solid: '', outline: '', ghost: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
@@ -11,7 +12,7 @@ export const changeDetailVariants = cva('m-0 grid list-none p-0', {
 });
 
 /** Explicit radius of the list, applied after it so an explicit value wins. */
-export const changeDetailShapeVariants = cva('', {
+export const changeDetailShapeVariants: (props?: ({ radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: {
     radius: radiusClass,
   },
@@ -19,7 +20,7 @@ export const changeDetailShapeVariants = cva('', {
 });
 
 /** One change: 1px divider above every row but the first (border.subtle). */
-export const changeDetailItemVariants = cva('grid grid-cols-[auto_1fr] gap-x-8 gap-y-6 border-t border-border-subtle first:border-t-0', {
+export const changeDetailItemVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid grid-cols-[auto_1fr] gap-x-8 gap-y-6 border-t border-border-subtle first:border-t-0', {
   variants: {
     size: { xs: 'py-4', sm: 'py-6', md: 'py-8', lg: 'py-10' },
   },
@@ -29,7 +30,7 @@ export const changeDetailItemVariants = cva('grid grid-cols-[auto_1fr] gap-x-8 g
 /** Change tag: the kind in its status colours (mod info, add success, del danger). soft (default) is the status wash with its
  *  1px status edge and semibold status text, so the tag reads at a glance in both themes; solid fills with the status solid
  *  and its on-colour; outline and ghost drop the fill. A fixed 40px width keeps MOD, ADD and DEL, and so every path, in one column. */
-export const changeDetailKindVariants = cva('inline-grid w-40 place-items-center self-start rounded-xs px-6 text-caption font-semibold', {
+export const changeDetailKindVariants: (props?: ({ kind?: "add" | "del" | "mod" | null | undefined; variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('inline-grid w-40 place-items-center self-start rounded-xs px-6 text-caption font-semibold', {
   variants: {
     kind: {
       mod: 'bg-info-wash text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]',
@@ -55,17 +56,17 @@ export const changeDetailKindVariants = cva('inline-grid w-40 place-items-center
 export type ChangeDetailKindProps = VariantProps<typeof changeDetailKindVariants>;
 
 /** The layer path takes the parent family; size steps its type (xs, sm and md at code-sm, lg at title-lg). */
-export const changeDetailPathVariants = cva('font-normal text-text', {
+export const changeDetailPathVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('font-normal text-text', {
   variants: { size: { xs: 'text-code-sm', sm: 'text-code-sm', md: 'text-code-sm', lg: 'text-title-lg' } },
   defaultVariants: { size: 'md' },
 });
-export const changeDetailValuesVariants = cva('col-start-2 flex flex-wrap items-center gap-6 font-normal', {
+export const changeDetailValuesVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('col-start-2 flex flex-wrap items-center gap-6 font-normal', {
   variants: { size: { xs: 'text-code-sm', sm: 'text-code-sm', md: 'text-code-sm', lg: 'text-title-lg' } },
   defaultVariants: { size: 'md' },
 });
 /** The old value: the danger wash with its edge, status text, struck through. The new value: the success wash with its edge, status text.
  *  Both are raw values; they inherit the parent family and align digits with tabular-nums. */
-export const changeDetailFromVariants = cva('inline-flex items-center gap-4 rounded-xs bg-danger-wash px-6 py-px tabular-nums font-medium text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]');
-export const changeDetailToVariants = cva('inline-flex items-center gap-4 rounded-xs bg-success-wash px-6 py-px tabular-nums font-medium text-success-text no-underline shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]');
-export const changeDetailArrowVariants = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
-export const changeDetailSwatchVariants = cva('size-10 shrink-0 rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');
+export const changeDetailFromVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center gap-4 rounded-xs bg-danger-wash px-6 py-px tabular-nums font-medium text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]');
+export const changeDetailToVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center gap-4 rounded-xs bg-success-wash px-6 py-px tabular-nums font-medium text-success-text no-underline shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]');
+export const changeDetailArrowVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
+export const changeDetailSwatchVariants: (props?: ClassProp | undefined) => string = cva('size-10 shrink-0 rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');

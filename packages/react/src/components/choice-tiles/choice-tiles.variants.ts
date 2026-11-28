@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { gapClass, radiusClass, shadowFlatClass, sizeNoneClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Choice tiles. A bare grid of equal tiles that invert when chosen. Every tile reads the common props:
 //   solid   the raised face (surface-raised; an ink face would look chosen)
@@ -14,7 +15,7 @@ import { gapClass, radiusClass, shadowFlatClass, sizeNoneClass } from '../../lib
 export type ChoiceTilesSelection = 'invert' | 'tint';
 
 /** Root: the grid and its gap. auto keeps the tile gap of 6. */
-export const choiceTilesVariants = cva('grid w-full', {
+export const choiceTilesVariants: (props?: ({ columns?: "1" | "2" | "3" | "4" | "5" | null | undefined; gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva('grid w-full', {
   variants: {
     columns: { '1': 'grid-cols-1', '2': 'grid-cols-2', '3': 'grid-cols-3', '4': 'grid-cols-4', '5': 'grid-cols-5' },
     gap: gapClass,
@@ -30,7 +31,7 @@ export const choiceTilesVariants = cva('grid w-full', {
  * wash and a stronger edge and keeps its text. A chosen disabled tile drops the marking and keeps the check as its mark.
  * Disabled is a colour. Focus draws the ring only.
  */
-export const choiceTilesItemVariants = cva(
+export const choiceTilesItemVariants: (props?: ({ glyph?: boolean | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined; selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'group relative grid content-center place-items-center bg-transparent font-ui text-text outline-none transition-control press',
     'focus-visible:shadow-focus',
@@ -84,13 +85,13 @@ export const choiceTilesItemVariants = cva(
   },
 );
 
-export const choiceTilesIconVariants = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
-export const choiceTilesDescriptionVariants = cva('font-normal text-text-tertiary', {
+export const choiceTilesIconVariants: (props?: ClassProp | undefined) => string = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
+export const choiceTilesDescriptionVariants: (props?: ({ selection?: "tint" | "invert" | null | undefined } & ClassProp) | undefined) => string = cva('font-normal text-text-tertiary', {
   variants: {
     selection: { invert: 'group-aria-checked:text-text-inverse-secondary', tint: '' },
   },
   defaultVariants: { selection: 'invert' },
 });
 /** The check of a chosen tile, top-right, 14px. Drawn only when check is on, or for a chosen disabled tile. */
-export const choiceTilesCheckVariants = cva('pointer-events-none absolute top-4 right-4 inline-grid size-icon-sm place-items-center text-text animate-pop [&_svg]:size-full');
+export const choiceTilesCheckVariants: (props?: ClassProp | undefined) => string = cva('pointer-events-none absolute top-4 right-4 inline-grid size-icon-sm place-items-center text-text animate-pop [&_svg]:size-full');
 

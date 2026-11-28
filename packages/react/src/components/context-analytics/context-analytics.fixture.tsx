@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ContextAnalytics, type ContextAnalyticsRoundData, type ContextAnalyticsSeries } from './context-analytics.tsx';
 
 const ROUNDS: ContextAnalyticsRoundData[] = [
@@ -14,7 +14,7 @@ const segments = (series: ContextAnalyticsSeries = 'scene') => [
   { label: 'Tools', value: 10, series: 'tools' as const },
 ];
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'context-analytics',
   // Round / segment props (selected, series) apply to the first round, segment and legend item.
   render: ({ selected, series, ...props }) => (
@@ -41,3 +41,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

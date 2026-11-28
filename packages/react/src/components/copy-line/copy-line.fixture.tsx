@@ -1,5 +1,5 @@
 import { defined } from '../../lib/defined.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { CodeBlock, type CodeBlockProps, CopyLine } from './copy-line.tsx';
 
 const COMMAND = 'npm run dev -- --host 192.168.0.12';
@@ -11,7 +11,7 @@ const CONFIG = `{
   "theme": "system"
 }`;
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'copy-line',
   render: props => {
     const { wrap, maxHeight, ...shared } = props as Partial<CodeBlockProps>;
@@ -24,3 +24,4 @@ export default defineFixture({
   },
   examples: {},
 });
+export default fixture;

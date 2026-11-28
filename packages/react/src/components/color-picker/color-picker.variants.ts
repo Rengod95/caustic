@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { sizeNoneClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Common props this popup supports (lib/common-props.ts): variant = the surface (solid, the default dialog, is the thick
 // floating material; embedded pickers default to ghost: no surface), shadow = the material elevation (glass-shadow;
@@ -7,7 +8,7 @@ import { sizeNoneClass } from '../../lib/common-props.ts';
 // width stays size-color-picker-w); radius is applied by ColorPicker with radiusClass after these classes.
 // The motion is the popover's (ColorPickerPopover is a Radix content that passes its state and origin to this root); a
 // picker that is not a Radix content has no data-state and does not animate.
-export const colorPickerVariants = cva('relative grid max-w-full text-body text-text outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side', {
+export const colorPickerVariants: (props?: ({ embedded?: boolean | null | undefined; variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva('relative grid max-w-full text-body text-text outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side', {
   variants: {
     embedded: {
       false: 'z-40 w-color-picker-w overflow-hidden rounded-md',
@@ -25,14 +26,14 @@ export const colorPickerVariants = cva('relative grid max-w-full text-body text-
   defaultVariants: { embedded: false, variant: 'solid', shadow: 'lg', size: 'md' },
 });
 
-export const colorPickerHeaderVariants = cva('flex items-center gap-4 px-8 pt-8');
+export const colorPickerHeaderVariants: (props?: ClassProp | undefined) => string = cva('flex items-center gap-4 px-8 pt-8');
 
 // The custom tab's parts (types, body, swatch foot) fade in when the tab changes to them. The enter offsets are reset to
 // rest: they inherit from a Radix popover's enter modifiers, and this fade is opacity only.
-export const colorPickerTypesVariants = cva(['flex gap-2 px-8 pt-8', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]']);
+export const colorPickerTypesVariants: (props?: ClassProp | undefined) => string = cva(['flex gap-2 px-8 pt-8', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]']);
 
 // The rest glyph is the neutral graphic step (tertiary); hover and checked set their own colours in every paint type.
-export const colorPickerTypeVariants = cva([
+export const colorPickerTypeVariants: (props?: ClassProp | undefined) => string = cva([
   'grid size-control-md shrink-0 cursor-pointer place-items-center rounded-sm text-text-tertiary outline-none',
   'transition-control press-sm',
   'hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',
@@ -42,7 +43,7 @@ export const colorPickerTypeVariants = cva([
   '[&_svg]:size-icon-sm',
 ]);
 
-export const colorPickerGlyphVariants = cva('block size-icon-sm rounded-xs inset-ring-[1.5px] inset-ring-current', {
+export const colorPickerGlyphVariants: (props?: ({ kind?: "angular" | "linear" | "solid" | "radial" | "diamond" | null | undefined } & ClassProp) | undefined) => string = cva('block size-icon-sm rounded-xs inset-ring-[1.5px] inset-ring-current', {
   variants: {
     kind: {
       solid: 'bg-current',
@@ -55,7 +56,7 @@ export const colorPickerGlyphVariants = cva('block size-icon-sm rounded-xs inset
   defaultVariants: { kind: 'solid' },
 });
 
-export const colorPickerBodyVariants = cva(['grid', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]'], {
+export const colorPickerBodyVariants: (props?: ({ embedded?: boolean | null | undefined; bodySize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(['grid', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]'], {
   variants: {
     embedded: { false: '', true: '' },
     bodySize: { xs: 'gap-6', sm: 'gap-8', md: 'gap-10', lg: 'gap-12' },
@@ -70,23 +71,23 @@ export const colorPickerBodyVariants = cva(['grid', 'animate-enter [--cs-enter-x
   defaultVariants: { embedded: false, bodySize: 'md' },
 });
 
-export const colorPickerSlidersVariants = cva('grid items-center gap-8', {
+export const colorPickerSlidersVariants: (props?: ({ picker?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('grid items-center gap-8', {
   variants: { picker: { true: 'grid-cols-[auto_1fr_auto]', false: 'grid-cols-[1fr_auto]' } },
   defaultVariants: { picker: true },
 });
 
-export const colorPickerTracksVariants = cva('grid min-w-0 gap-10');
+export const colorPickerTracksVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 gap-10');
 
-export const colorPickerPreviewVariants = cva(
+export const colorPickerPreviewVariants: (props?: ClassProp | undefined) => string = cva(
   'checker relative block size-color-preview shrink-0 overflow-hidden rounded-sm inset-ring inset-ring-swatch-edge',
 );
 
-export const colorPickerFieldsVariants = cva(
+export const colorPickerFieldsVariants: (props?: ClassProp | undefined) => string = cva(
   'grid h-control-lg grid-cols-[var(--cs-size-picker-format-w)_1fr_var(--cs-size-picker-alpha-w)] gap-4',
 );
 
 // An inline select (owner 2026-10-27, proposal C): label and chevron only, no well until hover, so it does not read as a text field.
-export const colorPickerFormatVariants = cva(
+export const colorPickerFormatVariants: (props?: ClassProp | undefined) => string = cva(
   [
     'flex h-control-lg w-picker-format-w cursor-pointer items-center justify-between rounded-sm bg-transparent pr-6 pl-8 text-small font-normal text-text outline-none',
     'transition-control hover:bg-fill-hover focus-visible:shadow-focus',
@@ -94,10 +95,10 @@ export const colorPickerFormatVariants = cva(
   ],
 );
 
-export const colorPickerFootVariants = cva(['grid gap-6 border-t border-border-subtle px-10 py-8', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]']);
+export const colorPickerFootVariants: (props?: ClassProp | undefined) => string = cva(['grid gap-6 border-t border-border-subtle px-10 py-8', 'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1]']);
 
 /** The painted layer of the preview: the picked color, or the hatch of a mixed selection. */
-export const colorPickerPreviewFillVariants = cva('absolute inset-0', {
+export const colorPickerPreviewFillVariants: (props?: ({ mixed?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('absolute inset-0', {
   variants: {
     mixed: {
       true: 'bg-[repeating-linear-gradient(135deg,var(--cs-color-fill-selected)_0_calc(var(--spacing)*3),transparent_calc(var(--spacing)*3)_calc(var(--spacing)*6))]',

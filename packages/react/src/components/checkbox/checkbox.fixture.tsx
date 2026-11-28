@@ -1,11 +1,11 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Checkbox } from './checkbox.tsx';
 
 const tones = ['neutral', 'success', 'warning', 'danger', 'info'] as const;
 const variants = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'checkbox',
   render: props => <Checkbox aria-label="High contrast" {...props} />,
   examples: {
@@ -53,3 +53,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

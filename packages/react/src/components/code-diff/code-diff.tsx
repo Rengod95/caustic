@@ -1,6 +1,6 @@
 'use client';
 import { FileCode, Plus } from '../../icons/index.ts';
-import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
+import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { type BlockRadius, type Size } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
@@ -93,7 +93,7 @@ function countKind(children: ReactNode, kind: CodeDiffKind): number {
 /** Review of agent-written code: file header with counts and Reject / Accept over unified diff lines. */
 export function CodeDiff({
   filename, added, removed, actions = true, onReject, onAccept, variant, radius, size, className, children, 'aria-label': ariaLabel, ...props
-}: CodeDiffProps) {
+}: CodeDiffProps): JSX.Element {
   const body = useRef<HTMLPreElement>(null);
   const [overflows, setOverflows] = useState(false);
   useEffect(() => {
@@ -134,7 +134,7 @@ export function CodeDiff({
 }
 
 /** One unified diff line: number, sign and content. */
-export function CodeDiffLine({ kind = 'context', number, onComment, commentLabel, className, children, ...props }: CodeDiffLineProps) {
+export function CodeDiffLine({ kind = 'context', number, onComment, commentLabel, className, children, ...props }: CodeDiffLineProps): JSX.Element {
   const size = useContext(SizeCtx);
   return (
     // A span with display grid: the body is a <pre>, which only takes phrasing content.
@@ -153,7 +153,7 @@ export function CodeDiffLine({ kind = 'context', number, onComment, commentLabel
 }
 
 /** One hunk of a diff: a header with the hunk's own Reject / Accept, then its lines (and comments). */
-export function CodeDiffHunk({ header, decision = 'pending', onDecide, actions = true, className, children, ...props }: CodeDiffHunkProps) {
+export function CodeDiffHunk({ header, decision = 'pending', onDecide, actions = true, className, children, ...props }: CodeDiffHunkProps): JSX.Element {
   return (
     <span data-slot="code-diff-hunk" data-decision={decision} className={cn(codeDiffHunk(), className)} {...props}>
       <span data-slot="code-diff-hunk-header" className={codeDiffHunkHeader()}>
@@ -171,7 +171,7 @@ export function CodeDiffHunk({ header, decision = 'pending', onDecide, actions =
 }
 
 /** A review comment under a line, in the interface voice. */
-export function CodeDiffComment({ author, className, children, ...props }: CodeDiffCommentProps) {
+export function CodeDiffComment({ author, className, children, ...props }: CodeDiffCommentProps): JSX.Element {
   return (
     <span data-slot="code-diff-comment" role="note" className={cn(codeDiffComment(), className)} {...props}>
       {author != null && <b data-slot="code-diff-comment-author" className={codeDiffCommentAuthor()}>{author}</b>}
@@ -181,6 +181,6 @@ export function CodeDiffComment({ author, className, children, ...props }: CodeD
 }
 
 /** A syntax span inside a line. Syntax colours only; the diff tints never change. */
-export function CodeDiffToken({ syntax = 'keyword', className, ...props }: CodeDiffTokenProps) {
+export function CodeDiffToken({ syntax = 'keyword', className, ...props }: CodeDiffTokenProps): JSX.Element {
   return <span data-slot="code-diff-token" data-syntax={syntax} className={cn(codeDiffToken({ syntax }), className)} {...props} />;
 }

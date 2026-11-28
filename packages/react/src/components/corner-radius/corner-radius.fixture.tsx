@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { CornerRadius, type CornerRadiusLabels, type CornerRadiusProps } from './corner-radius.tsx';
 
 const labels: CornerRadiusLabels = {
@@ -12,7 +12,7 @@ const labels: CornerRadiusLabels = {
   mixed: 'Mixed',
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'corner-radius',
   render: props => (
     <div className="w-272">
@@ -23,3 +23,4 @@ export default defineFixture({
     'corner-radius': () => <CornerRadius preview defaultIndependent labels={labels} />,
   },
 });
+export default fixture;

@@ -1,11 +1,11 @@
 import { Check, Palette, Paperclip, Plus, Ruler, Type } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { Chip } from './chip.tsx';
 
 const noop = () => {};
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'chip',
   // A case chip is not interactive unless a toggle prop says so (the harness injects onClick for
   // every event), and carries a remove button so the remove slot can be measured.
@@ -56,3 +56,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

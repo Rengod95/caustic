@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, type ComponentProps } from 'react';
+import { useEffect, useState, type ComponentProps, type JSX } from 'react';
 import { Check, Copy } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Radius } from '../../lib/common-props.ts';
@@ -56,7 +56,7 @@ export interface CopyLineProps extends Omit<ComponentProps<'div'>, 'children' | 
 /** One line of copyable text: a sunken well with mono text and a copy button at the end. */
 export function CopyLine({
   text, onCopy, copyLabel = 'Copy', copiedLabel = 'Copied', size = 'md', variant = 'soft', radius = 'md', className, ...props
-}: CopyLineProps) {
+}: CopyLineProps): JSX.Element {
   const { copied, copy } = useCopied(text, onCopy);
   return (
     <div
@@ -102,7 +102,7 @@ export interface CodeBlockProps extends Omit<ComponentProps<'div'>, 'children' |
 export function CodeBlock({
   text, onCopy, copyLabel = 'Copy', copiedLabel = 'Copied', size = 'md', variant = 'soft', radius = 'md',
   wrap = false, maxHeight = 240, 'aria-label': ariaLabel = 'Code', className, ...props
-}: CodeBlockProps) {
+}: CodeBlockProps): JSX.Element {
   const { copied, copy } = useCopied(text, onCopy);
   return (
     <div

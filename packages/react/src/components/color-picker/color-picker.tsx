@@ -1,7 +1,7 @@
 'use client';
 import * as P from '@radix-ui/react-popover';
 import { ChevronDown, Image as ImageIcon, Pipette, Plus, X } from '../../icons/index.ts';
-import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 import { blockRadiusClass, shadowClass, type BlockRadius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
@@ -166,7 +166,7 @@ export function ColorPicker({
   value, defaultValue = fallback, paintType, swatches = [], mode, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onPaintTypeChange, onModeChange, onDraftChange, onPreviewChange, onClose, embedded = false, sections, invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit,
   variant, radius, shadow, size, className, onKeyDown, ...props
-}: ColorPickerProps) {
+}: ColorPickerProps): JSX.Element {
   const contract = useFieldContract<ColorPickerChange, 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV'>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const has = (s: ColorPickerSection) => (sections ?? (embedded ? EMBEDDED_SECTIONS : DIALOG_SECTIONS)).includes(s);
   const [current, setCurrent] = useControllableState<ColorValue | null>({ value, defaultValue, onChange: v => { if (v) onValueChange?.(v); } });
@@ -434,6 +434,11 @@ export function ColorPicker({
   );
 }
 
+export declare namespace ColorPicker {
+  var Plane: typeof ColorPickerPlane;
+  var Swatches: typeof ColorPickerSwatches;
+}
+
 ColorPicker.Plane = ColorPickerPlane;
 ColorPicker.Swatches = ColorPickerSwatches;
 
@@ -448,7 +453,7 @@ export interface ColorPickerPopoverProps extends ColorPickerProps {
 }
 
 /** ColorPicker anchored to an element: opens on press, closes on Escape or outside press. */
-export function ColorPickerPopover({ anchor, open, defaultOpen, onOpenChange, side = 'bottom', align = 'start', onClose, ...props }: ColorPickerPopoverProps) {
+export function ColorPickerPopover({ anchor, open, defaultOpen, onOpenChange, side = 'bottom', align = 'start', onClose, ...props }: ColorPickerPopoverProps): JSX.Element {
   return (
     <P.Root {...defined({ open, defaultOpen, onOpenChange })}>
       <P.Trigger asChild>{anchor}</P.Trigger>

@@ -1,7 +1,7 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ColorWell } from './color-well.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'color-well',
   render: props => <ColorWell aria-label="Fill color E2763F" color="#e2763f" {...props} />,
   examples: {
@@ -14,3 +14,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

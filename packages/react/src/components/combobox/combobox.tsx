@@ -3,7 +3,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { Check, Search } from '../../icons/index.ts';
 import {
   Children, Fragment, isValidElement, useContext, useId, useRef, useState,
-  type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode,
+  type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode, type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
@@ -121,7 +121,7 @@ export interface ComboboxRowProps extends Omit<ComponentProps<'button'>, 'onSele
 }
 
 /** A footer row: an action after the options, not an option (Tab stop, button). */
-export function ComboboxRow({ leading, shimmer = false, onSelect, onClick, className, children, type, ...props }: ComboboxRowProps) {
+export function ComboboxRow({ leading, shimmer = false, onSelect, onClick, className, children, type, ...props }: ComboboxRowProps): JSX.Element {
   return (
     <button type={type ?? 'button'} data-slot="combobox-row" className={cn(comboboxRowVariants(), className)} onClick={e => { onClick?.(e); onSelect?.(e); }} {...props}>
       {leading != null && <span data-slot="combobox-row-leading" aria-hidden="true" className="inline-flex shrink-0 items-center">{leading}</span>}
@@ -134,7 +134,7 @@ export interface ComboboxTileProps extends ComponentProps<'span'> {
 }
 
 /** 18px leading tile: one capital or a small glyph. aria-hidden. */
-export function ComboboxTile({ className, ...props }: ComboboxTileProps) {
+export function ComboboxTile({ className, ...props }: ComboboxTileProps): JSX.Element {
   return <span data-slot="combobox-tile" aria-hidden="true" className={cn(comboboxTileVariants(), className)} {...props} />;
 }
 
@@ -160,7 +160,7 @@ export function Combobox({
   searchLabel, popupLabel, mixedLabel, filter, emptyMessage, listLabel, resultsLabel, selected,
   onValueChange, onInputValueChange, onOpenChange, variant: variantProp, radius, shadow, size: sizeProp, disabled, placeholder, className, children, onKeyDown, onFocus, onBlur,
   'aria-label': ariaLabel, ...props
-}: ComboboxProps) {
+}: ComboboxProps): JSX.Element {
   const popup = mode === 'popup';
   // In place (in flow, no portal): set by a surface that owns the layer, such as the command palette dialog, or by a docs specimen.
   const inline = useContext(ComboboxInPlace);

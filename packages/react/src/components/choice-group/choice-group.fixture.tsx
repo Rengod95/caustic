@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ChoiceGroup, ChoiceGroupItem, type ChoiceGroupProps } from './choice-group.tsx';
 
 type P = Partial<ChoiceGroupProps>;
@@ -28,7 +28,7 @@ const Targets = (props: P) => (
   </ChoiceGroup>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'choice-group',
   // Cases: the default layout is answer (the expiry question in a 400px column, nothing chosen unless defaultValue says so);
   // layout card shows the plans, or the export targets for type="multiple".
@@ -52,3 +52,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

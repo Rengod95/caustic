@@ -1,6 +1,6 @@
 'use client';
 import { ArrowRight } from '../../icons/index.ts';
-import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
@@ -22,7 +22,7 @@ export interface ChangeDetailProps extends ComponentProps<'ul'> {
 }
 
 /** The changes of one revision: kind, layer path and old / new values. Machine output, read-only. */
-export function ChangeDetail({ variant, radius, size, className, ...props }: ChangeDetailProps) {
+export function ChangeDetail({ variant, radius, size, className, ...props }: ChangeDetailProps): JSX.Element {
   return (
     <ChangeDetailContext.Provider value={defined({ variant, size })}>
       <ul data-slot="change-detail" className={cn(changeDetailVariants({ variant, size }), changeDetailShapeVariants({ radius }), className)} {...props} />
@@ -55,7 +55,7 @@ const swatch = (value: ReactNode) => (typeof value === 'string'
 
 const text = (node: ReactNode) => (typeof node === 'string' || typeof node === 'number' ? String(node) : null);
 
-export function ChangeDetailItem({ kind = 'mod', path, from, to, fromSwatch, toSwatch, className, ...props }: ChangeDetailItemProps) {
+export function ChangeDetailItem({ kind = 'mod', path, from, to, fromSwatch, toSwatch, className, ...props }: ChangeDetailItemProps): JSX.Element {
   const { variant, size } = useContext(ChangeDetailContext);
   const p = text(path), f = text(from), t = text(to);
   const label = p == null ? undefined : `${KIND_WORD[kind]} ${p.replace(/\s*›\s*/g, ' ')}${f != null ? `, from ${f}` : ''}${t != null ? `${f != null ? ' to' : ', to'} ${t}` : ''}`;

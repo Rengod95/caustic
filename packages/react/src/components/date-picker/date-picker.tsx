@@ -1,7 +1,7 @@
 'use client';
 import * as Popover from '@radix-ui/react-popover';
 import { Calendar as CalendarIcon } from '../../icons/index.ts';
-import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { Radius, Shadow, Size, Variant } from '../../lib/common-props.ts';
@@ -57,7 +57,7 @@ export interface DatePickerProps extends Omit<ComponentProps<'div'>, 'defaultVal
 export function DatePicker({
   mode = 'range', value, defaultValue, open, defaultOpen, placeholder = 'Select a date', shortcuts, today, disabled, invalid, name, inline = false, formatRangeLength = defaultRangeLength,
   onValueChange, onOpenChange, variant, radius, shadow, size: sizeProp, className, onKeyDown, ...props
-}: DatePickerProps) {
+}: DatePickerProps): JSX.Element {
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
   const [val, setVal] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v != null) onValueChange?.(v); } });

@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Size } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -75,7 +75,7 @@ export function EasingCurve({
   value, defaultValue, defaultBezier, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit,
   size, className, ...props
-}: EasingCurveProps) {
+}: EasingCurveProps): JSX.Element {
   const contract = useFieldContract<EasingCurveChange, EasingCurveField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const initial: EasingValue = { bezier: defaultBezier ?? defaultValue?.bezier ?? [0.4, 0, 1, 1], duration: defaultValue?.duration ?? 320 };
   const [current, setCurrent] = useControllableState<EasingValue>({ value, defaultValue: initial, onChange: onValueChange });

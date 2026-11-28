@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { type BlockRadius, type Size, type Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -46,7 +46,7 @@ export interface ContextAnalyticsRoundProps extends Omit<ComponentProps<'i'>, 'c
 }
 
 /** The column of one round. Sized by custom properties so heights are runtime data, not classes. */
-export function ContextAnalyticsRound({ total, out, selected = false, className, ...props }: ContextAnalyticsRoundProps) {
+export function ContextAnalyticsRound({ total, out, selected = false, className, ...props }: ContextAnalyticsRoundProps): JSX.Element {
   const { variant, radius } = useContext(RoundCtx);
   return (
     <i
@@ -67,7 +67,7 @@ export interface ContextAnalyticsSegmentProps extends Omit<ComponentProps<'i'>, 
   value?: number;
 }
 
-export function ContextAnalyticsSegment({ series = 'scene', value = 0, className, ...props }: ContextAnalyticsSegmentProps) {
+export function ContextAnalyticsSegment({ series = 'scene', value = 0, className, ...props }: ContextAnalyticsSegmentProps): JSX.Element {
   return <i data-slot="context-analytics-segment" data-series={series} className={cn(contextAnalyticsSegment({ series }), className)} {...props} style={cssVars({ '--ca-w': `${value}%` })} />;
 }
 
@@ -113,7 +113,7 @@ export function ContextAnalytics({
   rounds, selectedRound, defaultSelectedRound, onSelectedRoundChange, segments, series, summary, share,
   roundsLabel = 'Rounds', roundLabel = (n, p) => `Round ${n}, ${p}% of window`, freeLabel = 'Free',
   variant, radius, size, className, 'aria-label': ariaLabel, ...props
-}: ContextAnalyticsProps) {
+}: ContextAnalyticsProps): JSX.Element {
   const [selected, setSelected] = useControllableState<number | undefined>({ value: selectedRound, defaultValue: defaultSelectedRound, onChange: v => { if (v !== undefined) onSelectedRoundChange?.(v); } });
   const columns = Array.from({ length: COLUMNS }, (_, i) => rounds[i] ?? { total: 0, out: 0 });
   const withData = columns.map((r, i) => (r.total > 0 ? i : -1)).filter(i => i >= 0);

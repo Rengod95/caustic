@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { hexToHsv } from '../../lib/color-math.ts';
 import { specimenSwatches } from '../../lib/color-specimen.ts';
 import { ColorPicker, type ColorPickerLabels } from './color-picker.tsx';
@@ -26,7 +26,7 @@ const labels: ColorPickerLabels = {
   mixed: 'Mixed',
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'color-picker',
   render: props => <ColorPicker value={orange} swatches={specimenSwatches} labels={labels} {...props} />,
   examples: {
@@ -48,3 +48,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

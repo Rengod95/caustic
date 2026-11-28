@@ -1,5 +1,5 @@
 import { FileText, Frame, ShieldCheck } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Chip } from '../chip/chip.tsx';
 import { Composer, ComposerChip, ComposerImage } from './composer.tsx';
 
@@ -23,7 +23,7 @@ const controls = (
   </>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'composer',
   render: props => (
     <div className="w-600 max-w-full">
@@ -46,3 +46,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

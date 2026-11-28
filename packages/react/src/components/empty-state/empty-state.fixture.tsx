@@ -1,11 +1,11 @@
 import {
   FileImage, FolderOpen, Frame, ImagePlus, LayoutTemplate, PenTool, Plus, SearchX, Shapes, SwatchBook, Upload, WandSparkles,
 } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { EmptyState, type EmptyStateProps } from './empty-state.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'empty-state',
   render: props => (
     <EmptyState
@@ -90,3 +90,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

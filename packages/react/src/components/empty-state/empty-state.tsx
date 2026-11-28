@@ -1,5 +1,5 @@
 'use client';
-import { isValidElement, type ComponentProps, type ReactNode } from 'react';
+import { isValidElement, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Tone } from '../../lib/common-props.ts';
 import { Button, type ButtonProps } from '../button/index.ts';
@@ -62,7 +62,7 @@ const shown = (n: ReactNode) => n != null && n !== false;
 /** Fills a region that has no content yet, or no results: a mark (icon or media), title, reason and one to three next actions. */
 export function EmptyState({
   size, tone, variant, radius, mark, icon, media, title, description, actions, className, ...props
-}: EmptyStateProps) {
+}: EmptyStateProps): JSX.Element {
   const m = mark === undefined ? 'icon' : mark;
   const list = isActionList(actions) ? actions.slice(0, 3) : undefined;
   const markNode = shown(media)

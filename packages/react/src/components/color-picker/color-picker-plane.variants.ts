@@ -1,12 +1,13 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // ColorPicker.Plane. Common props of the part (lib/common-props.ts): variant = the frame around the paint (axis frame:
 // outline, the default, is the 1px inset edge in swatch.edge; solid a 2px edge in text.tertiary; soft a 3px mat in
 // fill.pressed; ghost none), size = the thumb (thumbSize below; the plane height stays size-color-plane-h); radius is
 // the blockRadiusClass token (default md). The frame colour is fixed per frame.
 // The axes have their own names so they do not shadow the ColorPicker root axes. The paint itself never changes.
-export const colorPickerPlaneVariants = cva(
+export const colorPickerPlaneVariants: (props?: ({ frame?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'group/plane relative h-color-plane-h w-full cursor-crosshair touch-none select-none overflow-hidden',
     'bg-[linear-gradient(0deg,var(--cs-color-media-shade),transparent),linear-gradient(90deg,var(--cs-color-media-on),var(--plane-color))]',
@@ -26,7 +27,7 @@ export const colorPickerPlaneVariants = cva(
   },
 );
 
-export const colorPickerPlaneThumbVariants = cva(
+export const colorPickerPlaneThumbVariants: (props?: ({ thumbSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'pointer-events-none absolute top-(--plane-y) left-(--plane-x) -translate-1/2 rounded-full',
     // A 1.5px media.on ring (owner 2026-10-27: thinner than the 2.5px specimen ring) and the stronger thumb shadow

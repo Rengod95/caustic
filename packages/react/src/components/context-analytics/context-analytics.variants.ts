@@ -1,24 +1,25 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Foundation 2.0 (D8). The round columns take variant (solid = ink, subtle = the track with a 1px edge, soft = the track
 // (default), outline = a hairline, ghost = no column) and radius (BlockRadius, sm by default). The share figure is text.
 // The series colours are category tokens: data. The selected round is ringed in ink (surface-inverse).
-export const contextAnalyticsVariants = cva('m-0 grid gap-14 font-ui');
+export const contextAnalyticsVariants: (props?: ClassProp | undefined) => string = cva('m-0 grid gap-14 font-ui');
 
 /** 12 columns, 4px gap, aligned to the bottom; 80px high at md (48, 64, 80, 80). */
-export const contextAnalyticsRounds = cva('grid grid-cols-12 items-end gap-4', {
+export const contextAnalyticsRounds: (props?: ({ roundsSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid grid-cols-12 items-end gap-4', {
   variants: { roundsSize: { xs: 'h-48', sm: 'h-64', md: 'h-rounds-h', lg: 'h-rounds-h' } },
   defaultVariants: { roundsSize: 'md' },
 });
 
 /** The selectable cell of one round: the hit target, bottom-aligned. */
-export const contextAnalyticsRoundButton = cva('flex h-full w-full cursor-pointer flex-col justify-end border-0 bg-transparent p-0 outline-none focus-visible:shadow-focus');
+export const contextAnalyticsRoundButton: (props?: ClassProp | undefined) => string = cva('flex h-full w-full cursor-pointer flex-col justify-end border-0 bg-transparent p-0 outline-none focus-visible:shadow-focus');
 
 /** One round column. Its height (a percentage of the window) arrives as --ca-h. Selected: a 2px ring in ink (surface-inverse)
  * outside a 1px gap in the surface colour, so the ring reads as one crisp dark edge. The column's fill is data, so it cannot
  * invert and the ring carries the one selection colour. */
-export const contextAnalyticsRound = cva('relative block h-[var(--ca-h)] w-full transition-[height,box-shadow] duration-base ease-standard', {
+export const contextAnalyticsRound: (props?: ({ column?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; selected?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('relative block h-[var(--ca-h)] w-full transition-[height,box-shadow] duration-base ease-standard', {
   variants: {
     column: {
       solid: 'bg-surface-inverse',
@@ -34,22 +35,22 @@ export const contextAnalyticsRound = cva('relative block h-[var(--ca-h)] w-full 
 });
 
 /** Output share, filled from the bottom of the column. Its height (a percentage of the column) arrives as --ca-out. */
-export const contextAnalyticsRoundOut = cva('absolute inset-x-0 bottom-0 block h-[var(--ca-out)] rounded-[inherit] bg-category-blue transition-[height] duration-base ease-standard');
+export const contextAnalyticsRoundOut: (props?: ClassProp | undefined) => string = cva('absolute inset-x-0 bottom-0 block h-[var(--ca-out)] rounded-[inherit] bg-category-blue transition-[height] duration-base ease-standard');
 
-export const contextAnalyticsSummary = cva('flex items-center justify-between text-small');
+export const contextAnalyticsSummary: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between text-small');
 
-export const contextAnalyticsSummaryRound = cva('text-text-tertiary');
+export const contextAnalyticsSummaryRound: (props?: ClassProp | undefined) => string = cva('text-text-tertiary');
 
-export const contextAnalyticsSummaryShare = cva('tabular-nums text-text');
+export const contextAnalyticsSummaryShare: (props?: ClassProp | undefined) => string = cva('tabular-nums text-text');
 
 /** Stacked bar: 2px gap, fully rounded, clipped; 10px at md (6, 8, 10, 12). */
-export const contextAnalyticsComposition = cva('flex gap-2 overflow-hidden rounded-full', {
+export const contextAnalyticsComposition: (props?: ({ barSize?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('flex gap-2 overflow-hidden rounded-full', {
   variants: { barSize: { xs: 'h-6', sm: 'h-8', md: 'h-10', lg: 'h-12' } },
   defaultVariants: { barSize: 'md' },
 });
 
 /** One part of the context; its width (percent of the window) arrives as --ca-w. Free takes the rest. */
-export const contextAnalyticsSegment = cva('block h-full transition-[width] duration-base ease-standard', {
+export const contextAnalyticsSegment: (props?: ({ series?: "transcript" | "tokens" | "tools" | "free" | "scene" | null | undefined } & ClassProp) | undefined) => string = cva('block h-full transition-[width] duration-base ease-standard', {
   variants: {
     series: {
       scene: 'w-[var(--ca-w)] bg-category-blue',
@@ -62,11 +63,11 @@ export const contextAnalyticsSegment = cva('block h-full transition-[width] dura
   defaultVariants: { series: 'scene' },
 });
 
-export const contextAnalyticsLegend = cva('m-0 flex list-none flex-wrap gap-12 p-0 text-caption text-text-secondary');
+export const contextAnalyticsLegend: (props?: ClassProp | undefined) => string = cva('m-0 flex list-none flex-wrap gap-12 p-0 text-caption text-text-secondary');
 
-export const contextAnalyticsLegendItem = cva('inline-flex items-center gap-6');
+export const contextAnalyticsLegendItem: (props?: ClassProp | undefined) => string = cva('inline-flex items-center gap-6');
 
-export const contextAnalyticsLegendSwatch = cva('block size-8 rounded-xs', {
+export const contextAnalyticsLegendSwatch: (props?: ({ series?: "transcript" | "tokens" | "tools" | "free" | "scene" | null | undefined } & ClassProp) | undefined) => string = cva('block size-8 rounded-xs', {
   variants: {
     series: {
       scene: 'bg-category-blue',

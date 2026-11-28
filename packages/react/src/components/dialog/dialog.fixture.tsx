@@ -1,5 +1,5 @@
 import { Link, Maximize2, Trash2 } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { Field } from '../field/field.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
@@ -12,7 +12,7 @@ const caseOverlay = 'relative grid w-[calc(var(--cs-size-dialog-lg)+var(--cs-spa
 // Former Modal examples: a scrim stage.
 const stage = 'relative grid w-full place-items-center overflow-hidden rounded-md bg-scrim px-16 py-28';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'dialog',
   // Two renders by frame: the title prop (the sectioned centre) and the compact parts-only dialog (the default case).
   render: props => {
@@ -103,3 +103,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,5 +1,5 @@
 'use client';
-import { useRef, type ComponentProps, type KeyboardEvent } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -36,7 +36,7 @@ export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'd
  * ColorPicker.Swatches: a radio group of equal palette swatches; the checked one is marked by a 2px ink outline set 2px off the swatch
  * (no ring), token swatches carry a token dot. ColorPicker renders it in the swatches section; it also works on its own.
  */
-export function ColorPickerSwatches({ items, value, defaultValue = '', onValueChange, columns = 9, variant, radius, size, className, style, onKeyDown, ...props }: ColorPickerSwatchesProps) {
+export function ColorPickerSwatches({ items, value, defaultValue = '', onValueChange, columns = 9, variant, radius, size, className, style, onKeyDown, ...props }: ColorPickerSwatchesProps): JSX.Element {
   const [current, setCurrent] = useControllableState<string>({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   const tabbable = items.some(i => i.id === current) ? current : items[0]?.id;

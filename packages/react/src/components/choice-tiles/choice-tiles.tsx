@@ -1,6 +1,6 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Shadow, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -59,7 +59,7 @@ const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft:
 export function ChoiceTiles({
   type = 'single', value, defaultValue, onValueChange, disabled = false, columns = '4', check = false, gap,
   variant, radius, shadow, size, selection = 'invert', className, onKeyDown, children, ...props
-}: ChoiceTilesProps) {
+}: ChoiceTilesProps): JSX.Element {
   const [current, setCurrent] = useControllableState<string | string[]>({ value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   const select = (v: string) => {
@@ -105,7 +105,7 @@ export interface ChoiceTilesItemProps extends Omit<ComponentProps<'button'>, 'va
   icon?: ReactNode;
 }
 
-export function ChoiceTilesItem({ value, title, description, icon, disabled, className, onClick, ...props }: ChoiceTilesItemProps) {
+export function ChoiceTilesItem({ value, title, description, icon, disabled, className, onClick, ...props }: ChoiceTilesItemProps): JSX.Element {
   const ctx = useContext(TilesCtx);
   const multiple = ctx.type === 'multiple';
   const checked = multiple ? Array.isArray(ctx.value) && ctx.value.includes(value) : ctx.value === value;

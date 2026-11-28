@@ -1,7 +1,7 @@
 'use client';
 import { Check, X } from '../../icons/index.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
-import type { ComponentProps, MouseEvent, ReactNode } from 'react';
+import type { ComponentProps, MouseEvent, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { radiusClass, type Radius, type Tone } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -55,7 +55,7 @@ function toSize(size: ChipSize | undefined): ChipSize {
 export function Chip({
   variant, tone, category, radius, size, icon, dot = false, live = false, count, pressed, defaultPressed,
   onPressedChange, onRemove, removeLabel = 'Remove', className, children, onClick, ...props
-}: ChipProps) {
+}: ChipProps): JSX.Element {
   const toggle = pressed !== undefined || defaultPressed !== undefined;
   const [on, setOn] = useControllableState({ value: pressed, defaultValue: defaultPressed ?? false, onChange: onPressedChange });
   // A chip is a toggle OR removable, never both: a toggle chip ignores onRemove (a button cannot contain the × button).

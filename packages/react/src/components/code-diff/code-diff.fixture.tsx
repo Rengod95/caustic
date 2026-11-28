@@ -1,5 +1,5 @@
 import { defined } from '../../lib/defined.ts';
-import { defineFixture, withParts } from '../../lib/fixture.ts';
+import { defineFixture, withParts, type Fixture } from '../../lib/fixture.ts';
 import { CodeDiff, CodeDiffComment, CodeDiffHunk, CodeDiffLine, CodeDiffToken as T, type CodeDiffDecision, type CodeDiffKind, type CodeDiffSyntax } from './code-diff.tsx';
 
 const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (
@@ -14,7 +14,7 @@ const lines = (kind?: CodeDiffKind, syntax?: CodeDiffSyntax) => (
   </>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'code-diff',
   // Line and token props (kind, syntax) apply to the first line / token.
   // Hunk review: a decision (or a hunk header) renders the lines as one hunk with a comment after the first added line; onComment and onDecide go to the first line and the hunk.
@@ -37,3 +37,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

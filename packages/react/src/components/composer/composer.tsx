@@ -1,6 +1,6 @@
 'use client';
 import { ArrowUp, LoaderCircle, Plus, X } from '../../icons/index.ts';
-import { Children, Fragment, isValidElement, useRef, type ComponentProps, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
+import { Children, Fragment, isValidElement, useRef, type ComponentProps, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Button, type ButtonProps } from '../button/button.tsx';
@@ -56,7 +56,7 @@ export function Composer({
   value, defaultValue = '', placeholder, inputRef: inputRefProp, inputLabel, sendLabel, stopLabel, attachLabel,
   running = false, stopping = false, disabled = false, sendDisabled = false, context, notice, actions, controls,
   onValueChange, onSubmit, onStop, onAttach, className, onMouseDown, ...props
-}: ComposerProps) {
+}: ComposerProps): JSX.Element {
   const [text, setText] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -135,7 +135,7 @@ export function Composer({
 export type ComposerChipProps = Omit<ButtonProps, 'variant' | 'size' | 'tone'>;
 
 /** A control in the composer footer (permission mode, model, effort): a quiet 28px text button. */
-export function ComposerChip({ className, ...props }: ComposerChipProps) {
+export function ComposerChip({ className, ...props }: ComposerChipProps): JSX.Element {
   return <Button data-slot="composer-chip" variant="ghost" size="sm" className={cn(composerChipVariants(), className)} {...props} />;
 }
 
@@ -159,7 +159,7 @@ function flattenAttachments(node: ReactNode): ReactNode[] {
 }
 
 /** An image attachment of the composer: a rounded thumbnail with the remove button, in the context row inside the box. Other files stay a Chip. */
-export function ComposerImage({ src, alt, onRemove, removeLabel = 'Remove', className, ...props }: ComposerImageProps) {
+export function ComposerImage({ src, alt, onRemove, removeLabel = 'Remove', className, ...props }: ComposerImageProps): JSX.Element {
   return (
     <span data-slot="composer-image" className={cn(composerImageVariants(), className)} {...props}>
       <img src={src} alt={alt} className={composerImageImgVariants()} />

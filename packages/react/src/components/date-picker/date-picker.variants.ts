@@ -1,8 +1,9 @@
 import { cva } from 'class-variance-authority';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // The trigger is a PickerTrigger, which owns the look: variant, radius and size are forwarded to it unchanged, and shadow
 // goes to the calendar panel. This root adds no class of its own except the gap between the trigger and the inline panel.
-export const datePickerVariants = cva('grid gap-16', {
+export const datePickerVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid gap-16', {
   variants: {
     size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: '' },
   },
@@ -10,4 +11,4 @@ export const datePickerVariants = cva('grid gap-16', {
 });
 
 /** The range length (“7 days”) at the right end of the trigger, left of the chevron: tertiary. */
-export const datePickerLengthVariants = cva('text-text-tertiary');
+export const datePickerLengthVariants: (props?: ClassProp | undefined) => string = cva('text-text-tertiary');

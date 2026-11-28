@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
@@ -97,7 +97,7 @@ function hslToRgb(h: number, s: number, l: number): Rgb {
 export function ChannelSlider({
   value, defaultValue = DEFAULT, onValueChange, space, defaultSpace = 'oklch', onSpaceChange, spaces = SPACES, spaceLabel = 'Color space', note, disabled = false,
   variant, size, className, ...props
-}: ChannelSliderProps) {
+}: ChannelSliderProps): JSX.Element {
   const [v, setV] = useControllableState<OklchValue>({ value, defaultValue, onChange: onValueChange });
   const [mode, setMode] = useControllableState<ChannelSpace>({ value: space, defaultValue: defaultSpace, onChange: onSpaceChange });
   const swatch = color(round(v.l, 2), round(v.c, 2), Math.round(v.h));

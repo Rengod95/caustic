@@ -1,6 +1,6 @@
 'use client';
 import { Link2, Spline, Unlink } from '../../icons/index.ts';
-import { useState, type ComponentProps } from 'react';
+import { useState, type ComponentProps, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Size } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -83,7 +83,7 @@ export function CornerRadius({
   value, defaultValue = DEFAULT_VALUE, onValueChange, independent, defaultIndependent = false, onIndependentChange, preview = false, disabled = false,
   commitMode = 'live', mixed, readOnly, labels, onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit,
   smoothing: withSmoothing = true, unit = 'px', size, className, children, ...props
-}: CornerRadiusProps) {
+}: CornerRadiusProps): JSX.Element {
   const contract = useFieldContract<CornerRadiusChange, CornerRadiusField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [v, setV] = useControllableState<CornerRadiusValue>({ value, defaultValue, onChange: onValueChange });
   const [ind, setInd] = useControllableState<boolean>({ value: independent, defaultValue: defaultIndependent, onChange: onIndependentChange });

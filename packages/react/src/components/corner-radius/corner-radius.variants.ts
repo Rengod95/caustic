@@ -1,20 +1,21 @@
 import { cva } from 'class-variance-authority';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Disabled is a colour, not opacity: the fields draw their own disabled colours; the corner glyphs take disabled text.
 // size steps the stack gap (8, 12, 14 and 16 px); the fields keep their own control size. The part has one design: no tone,
 // variant, radius or shadow (the preview shape is the one ink outline).
-export const cornerRadiusVariants = cva('group/corner-radius grid gap-14 font-ui', {
+export const cornerRadiusVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('group/corner-radius grid gap-14 font-ui', {
   variants: { size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: 'gap-16' } },
   defaultVariants: { size: 'md' },
 });
 
-export const cornerRadiusStage = cva('flex items-center justify-center gap-14 rounded-md bg-bg-sunken px-14 py-20');
+export const cornerRadiusStage: (props?: ClassProp | undefined) => string = cva('flex items-center justify-center gap-14 rounded-md bg-bg-sunken px-14 py-20');
 
 // The radius is data: --r holds the border-radius shorthand derived from the value, --shape the corner-shape derived from
 // the smoothing (round at 0 %, a superellipse above; owner 2026-10-27, proposal C). It overrides the system squircle.
 // The shape is surface.base with a 1.5px text.primary ring. While a corner field has focus (data-editing = tl / tr / bl / br)
 // a second ring is drawn over that corner's quarter of the shape, so the stage answers which corner is being edited.
-export const cornerRadiusShape = cva([
+export const cornerRadiusShape: (props?: ClassProp | undefined) => string = cva([
   'relative h-radius-preview-h w-radius-preview-w shrink-0 rounded-(--r) [corner-shape:var(--shape)] bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]',
   'transition-[border-radius] duration-quick ease-standard motion-reduce:transition-none',
   'after:pointer-events-none after:absolute after:inset-0 after:hidden after:rounded-[inherit] after:shadow-[inset_0_0_0_3px_var(--cs-color-text)] after:content-[""] data-editing:after:block data-editing:after:animate-enter',
@@ -23,15 +24,15 @@ export const cornerRadiusShape = cva([
 ]);
 
 /** Radius, smoothing and the link toggle on one row; without smoothing the radius takes the row. */
-export const cornerRadiusFields = cva('grid items-center gap-8', {
+export const cornerRadiusFields: (props?: ({ smoothing?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('grid items-center gap-8', {
   variants: { smoothing: { true: 'grid-cols-[1fr_1fr_auto]', false: 'grid-cols-[1fr_auto]' } },
   defaultVariants: { smoothing: true },
 });
 
-export const cornerRadiusCorners = cva('grid grid-cols-2 gap-8 animate-enter');
+export const cornerRadiusCorners: (props?: ClassProp | undefined) => string = cva('grid grid-cols-2 gap-8 animate-enter');
 
 // Top and left edges only, with a 6px top-left radius. The other corners mirror it.
-export const cornerRadiusGlyph = cva(
+export const cornerRadiusGlyph: (props?: ({ corner?: "bl" | "br" | "tr" | "tl" | null | undefined } & ClassProp) | undefined) => string = cva(
   'block size-icon-xs rounded-tl-xs border-t-[1.5px] border-l-[1.5px] border-current text-text-tertiary group-data-disabled/corner-radius:text-text-disabled',
   {
     variants: { corner: { tl: '', tr: '-scale-x-100', bl: '-scale-y-100', br: '-scale-100' } },

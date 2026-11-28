@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ColorTile, type ColorTileProps } from './color-tile.tsx';
 
 const lum = ([r, g, b]: number[]) => {
@@ -15,7 +15,7 @@ const tile = (name: string, hex: string) => {
   return <ColorTile key={name} name={name} color={hex} value={hex} audit={[{ against: 'White', ratio: w, pass: w >= 4.5 }, { against: 'Black', ratio: k, pass: k >= 4.5 }]} />;
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'color-tile',
   render: ({ result, ...props }) => (
     <div className="w-240 max-w-full">
@@ -39,3 +39,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

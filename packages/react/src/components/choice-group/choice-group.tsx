@@ -1,6 +1,6 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useId, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, useId, useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -66,7 +66,7 @@ const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft:
 export function ChoiceGroup({
   layout, type = 'single', value, defaultValue, onValueChange, disabled = false, columns, gap, question,
   variant, radius, size, selection = 'invert', className, onKeyDown, children, ...props
-}: ChoiceGroupProps) {
+}: ChoiceGroupProps): JSX.Element {
   const resolved: ChoiceLayout = layout ?? 'answer';
   const [current, setCurrent] = useControllableState<string | string[]>({ value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
@@ -121,7 +121,7 @@ export interface ChoiceGroupItemProps extends Omit<ComponentProps<'button'>, 'va
   priceUnit?: ReactNode;
 }
 
-export function ChoiceGroupItem({ value, title, description, icon, price, priceUnit, disabled, className, onClick, ...props }: ChoiceGroupItemProps) {
+export function ChoiceGroupItem({ value, title, description, icon, price, priceUnit, disabled, className, onClick, ...props }: ChoiceGroupItemProps): JSX.Element {
   const ctx = useContext(GroupCtx);
   const multiple = ctx.type === 'multiple';
   const checked = multiple ? Array.isArray(ctx.value) && ctx.value.includes(value) : ctx.value === value;
