@@ -97,7 +97,7 @@ Every component lives in `packages/react/src/components`. A component's id is it
 | Design editing: tokens and checks | | `color-tile`, `alias-chain`, `token-diff`, `change-detail`, `policy-findings`, `reading-order` |
 | Canvas | | `canvas-selection`, `canvas-guide`, `canvas-ruler`, `canvas-comment`, `frame-label`, `layer-tree` |
 
-There are 55 primitives and 50 composites. Icons and the status dot (`DotOrb`) are not components. Import them from `@caustic/react/icons`.
+There are 55 primitives and 50 composites. Icons and the status dot (`DotOrb`) are not components. Import icons from `@caustic/react/icons` and the status dot and progress orb from `@caustic/react/orbs`.
 
 ## 3. Choosing a component
 

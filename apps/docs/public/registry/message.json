@@ -27,6 +27,7 @@
   "registryDependencies": [
     "icon-button",
     "icons",
+    "icons-orbs",
     "lib-cn",
     "lib-common-props"
   ]

@@ -49,11 +49,22 @@ function collectDrafts(): Draft[] {
   perFile('hooks', 'hook');
   perFile('effects', 'effect');
   const iconsDir = join(reactSrc, 'icons');
+  // The orb marks import the orb animation package, so they are their own item. Icons never import them.
+  const orbFile = join(iconsDir, 'dot-orb.tsx');
   drafts.push({
     id: 'icons',
     kind: 'lib',
-    title: 'icons (Solar set with Caustic gaps, dot orb, drawn check, kind glyph)',
-    files: [...listFiles(iconsDir).map(f => draftFile(f, `icons/${relative(iconsDir, f).split('\\').join('/')}`)), draftFile(join(reactDir, 'ICONS-NOTICE.md'), 'icons/ICONS-NOTICE.md')],
+    title: 'icons (Solar set with Caustic gaps, drawn check, kind glyph)',
+    files: [
+      ...listFiles(iconsDir).filter(f => f !== orbFile).map(f => draftFile(f, `icons/${relative(iconsDir, f).split('\\').join('/')}`)),
+      draftFile(join(reactDir, 'ICONS-NOTICE.md'), 'icons/ICONS-NOTICE.md'),
+    ],
+  });
+  drafts.push({
+    id: 'icons-orbs',
+    kind: 'lib',
+    title: 'orb marks (animated status dot and progress orb)',
+    files: [draftFile(orbFile, 'icons/dot-orb.tsx')],
   });
   drafts.push({
     id: 'tokens',

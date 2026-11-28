@@ -39,6 +39,7 @@
       "registryDependencies": [
         "hook-use-flip",
         "icons",
+        "icons-orbs",
         "lib-cn",
         "lib-common-props"
       ]
@@ -60,6 +61,7 @@
         "button",
         "card",
         "icons",
+        "icons-orbs",
         "lib-cn",
         "lib-common-props"
       ]
@@ -217,7 +219,7 @@
         "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
-        "icons",
+        "icons-orbs",
         "lib-category",
         "lib-cn",
         "lib-common-props",
@@ -490,6 +492,7 @@
       "registryDependencies": [
         "hook-use-controllable-state",
         "icons",
+        "icons-orbs",
         "lib-category",
         "lib-cn",
         "lib-common-props"
@@ -1167,10 +1170,9 @@
     {
       "id": "icons",
       "kind": "lib",
-      "title": "icons (Solar set with Caustic gaps, dot orb, drawn check, kind glyph)",
+      "title": "icons (Solar set with Caustic gaps, drawn check, kind glyph)",
       "files": [
         "icons/custom.tsx",
-        "icons/dot-orb.tsx",
         "icons/drawn-check.css",
         "icons/drawn-check.tsx",
         "icons/gaps.tsx",
@@ -1187,12 +1189,26 @@
       ],
       "dependencies": {
         "@solar-icons/react": "2.3.2",
-        "class-variance-authority": "0.7.1",
-        "thinking-orbs": "0.3.2"
+        "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
         "effect-attention-budget",
         "lib-category",
+        "lib-cn"
+      ]
+    },
+    {
+      "id": "icons-orbs",
+      "kind": "lib",
+      "title": "orb marks (animated status dot and progress orb)",
+      "files": [
+        "icons/dot-orb.tsx"
+      ],
+      "dependencies": {
+        "thinking-orbs": "0.3.2"
+      },
+      "registryDependencies": [
+        "effect-attention-budget",
         "lib-cn"
       ]
     },
@@ -1533,7 +1549,7 @@
         "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
-        "icons",
+        "icons-orbs",
         "lib-cn",
         "lib-common-props"
       ]
@@ -1577,6 +1593,7 @@
       "registryDependencies": [
         "icon-button",
         "icons",
+        "icons-orbs",
         "lib-cn",
         "lib-common-props"
       ]
@@ -2567,6 +2584,7 @@
         "effect-shimmer-text",
         "hook-use-controllable-state",
         "icons",
+        "icons-orbs",
         "lib-cn"
       ]
     },
@@ -2586,6 +2604,7 @@
         "hook-use-controllable-state",
         "hook-use-flip",
         "icons",
+        "icons-orbs",
         "lib-cn",
         "lib-common-props",
         "lib-css-vars"
