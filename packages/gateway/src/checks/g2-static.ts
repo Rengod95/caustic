@@ -1,8 +1,9 @@
-// G2 · Static source checks over components/<id>/*. No rendering; parses TypeScript.
+// G2 · Static source checks over components/<id>/*. No rendering and no spec: every rule reads the code and
+// packages/gateway/src/principles.json (the scope lists of the principle rules). The rules that a selftest needs are
+// pure functions of (id, filename, text) and return hits; g2() reports them.
 import ts from 'typescript';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { slotAttr, type ComponentSpec } from '@caustic/spec';
 import { Collector } from '../report.ts';
 import { componentsDir, root, tokensDist } from '../paths.ts';
 import { tokenIndex } from '../tokens.ts';
@@ -11,15 +12,364 @@ import { colorLanguage } from './color-language.ts';
 
 const LITERAL_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
 const BASE_IMPORTS = new Set(['react', 'react/jsx-runtime', 'class-variance-authority']);
+const MIDDLE_DOT = '·';
 
-interface ClassUse { cls: string; file: string; line: number; context: string }
+// ── Scope data (principles.json) ─────────────────────────────────────────────────────────────
 
-export const pascal = (id: string) => id.split('-').map(s => s[0]!.toUpperCase() + s.slice(1)).join('');
+/** A scope flag: true (the whole component) or the cva variants (axis: values) and cva constants (cva: names) it covers. */
+export type Scope = true | Record<string, string[]>;
 
-/**
- * Motion classes in one class string that move scale, translate or rotate, against the arbitrary transition lists in the
- * same string: a list that names transform but not the property moves nothing (Tailwind 4 writes them as their own properties).
- */
+export interface Principles {
+  tone: { allow: string[] };
+  shadow: { floating: string[]; surface: string[] };
+  fontMono: { allow: string[] };
+  floating: Record<string, Scope>;
+  frost: Record<string, Scope>;
+  agent: Record<string, Scope>;
+  motionLoop: string[];
+  gradient: string[];
+  field: string[];
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isStrings = (v: unknown): v is string[] => Array.isArray(v) && v.every(x => typeof x === 'string');
+const isScope = (v: unknown): v is Scope => v === true || (isRecord(v) && Object.values(v).every(isStrings));
+
+const shapeError = (path: string) => new Error(`principles.json: ${path} has an unexpected shape.`);
+function record(v: unknown, path: string): Record<string, unknown> {
+  if (!isRecord(v)) throw shapeError(path);
+  return v;
+}
+function strings(v: unknown, path: string): string[] {
+  if (!isStrings(v)) throw shapeError(path);
+  return v;
+}
+/** A map of scopes; "$comment" keys are documentation and are dropped. */
+function scopes(v: unknown, path: string): Record<string, Scope> {
+  const out: Record<string, Scope> = {};
+  for (const [k, x] of Object.entries(record(v, path))) {
+    if (k.startsWith('$')) continue;
+    if (!isScope(x)) throw shapeError(`${path}.${k}`);
+    out[k] = x;
+  }
+  return out;
+}
+
+function parsePrinciples(raw: unknown): Principles {
+  const top = record(raw, 'the top level');
+  const tone = record(top.tone, 'tone');
+  const shadow = record(top.shadow, 'shadow');
+  const fontMono = record(top.fontMono, 'fontMono');
+  return {
+    tone: { allow: strings(tone.allow, 'tone.allow') },
+    shadow: { floating: strings(shadow.floating, 'shadow.floating'), surface: strings(shadow.surface, 'shadow.surface') },
+    fontMono: { allow: strings(fontMono.allow, 'fontMono.allow') },
+    floating: scopes(top.floating, 'floating'),
+    frost: scopes(top.frost, 'frost'),
+    agent: scopes(top.agent, 'agent'),
+    motionLoop: strings(top.motionLoop, 'motionLoop'),
+    gradient: strings(top.gradient, 'gradient'),
+    field: strings(top.field, 'field'),
+  };
+}
+
+let principlesCache: Principles | undefined;
+/** packages/gateway/src/principles.json, read and validated once. */
+export function loadPrinciples(): Principles {
+  principlesCache ??= parsePrinciples(JSON.parse(readFileSync(new URL('../principles.json', import.meta.url), 'utf8')));
+  return principlesCache;
+}
+
+/** The scope of one id, or undefined when the id is not in the map (which means "not in scope"). */
+const scopeOf = (map: Record<string, Scope>, id: string): Scope | undefined => (Object.hasOwn(map, id) ? map[id] : undefined);
+
+// ── Shared helpers ───────────────────────────────────────────────────────────────────────────
+
+/** One finding of a pure rule. `where` is repo-relative file:line. `blocking: false` makes it a warning. */
+export interface Hit { check: string; where: string; message: string; fix?: string; actual?: string; blocking?: boolean }
+export interface ClassUse { cls: string; where: string }
+export interface Scan {
+  uses: ClassUse[];                                   // class strings in cn(), cva() and className
+  hits: Hit[];                                        // dynamic-class, literal-color, inline-style
+  imports: { module: string; where: string }[];
+  slots: { value: string; where: string }[];          // data-slot string values
+}
+
+export const pascal = (id: string) => id.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+const sourceFile = (rel: string, text: string) => ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+const whereOf = (rel: string, sf: ts.SourceFile, n: ts.Node) => `${rel}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1}`;
+/** The text of a key or a binding name with its quotes removed: 'tone' and tone both read tone. */
+const keyText = (n: ts.Node, sf: ts.SourceFile) => n.getText(sf).replace(/^['"`]|['"`]$/g, '');
+/** The utility of one class: the part after the last variant separator, without the important mark. */
+const utilOf = (cls: string) => (cls.split(':').pop() ?? '').replace(/^!/, '');
+
+/** The config object of a cva(base, config) call, or undefined for any other node. */
+function cvaConfig(n: ts.Node): ts.ObjectLiteralExpression | undefined {
+  if (!ts.isCallExpression(n) || !ts.isIdentifier(n.expression) || n.expression.text !== 'cva') return undefined;
+  const cfg = n.arguments[1];
+  return cfg && ts.isObjectLiteralExpression(cfg) ? cfg : undefined;
+}
+
+/** The named members of cva's `variants` (axes) or `compoundVariants` (keys of each entry), with their nodes. */
+function cvaKeys(cfg: ts.ObjectLiteralExpression, sf: ts.SourceFile, section: 'variants' | 'compoundVariants'): { name: string; node: ts.Node }[] {
+  const out: { name: string; node: ts.Node }[] = [];
+  for (const p of cfg.properties) {
+    if (!ts.isPropertyAssignment(p) || keyText(p.name, sf) !== section) continue;
+    if (section === 'variants' && ts.isObjectLiteralExpression(p.initializer)) {
+      for (const ax of p.initializer.properties) if (ax.name) out.push({ name: keyText(ax.name, sf), node: ax });
+    }
+    if (section === 'compoundVariants' && ts.isArrayLiteralExpression(p.initializer)) {
+      for (const el of p.initializer.elements) if (ts.isObjectLiteralExpression(el)) for (const q of el.properties) if (q.name) out.push({ name: keyText(q.name, sf), node: q });
+    }
+  }
+  return out;
+}
+
+/** JSX attributes named `name` on the component's own parts: tags whose name starts with PascalCase(id). */
+function partAttributes(sf: ts.SourceFile, id: string, name: string): { node: ts.JsxAttribute; tag: string }[] {
+  const found: { node: ts.JsxAttribute; tag: string }[] = [];
+  const visit = (n: ts.Node) => {
+    if ((ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) && n.tagName.getText(sf).startsWith(pascal(id))) {
+      for (const a of n.attributes.properties) if (ts.isJsxAttribute(a) && keyText(a.name, sf) === name) found.push({ node: a, tag: n.tagName.getText(sf) });
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return found;
+}
+
+/** Imports the static rules allow: local and adapter paths, react and cva, any Radix primitive, and sibling component folders. */
+function importAllowed(m: string, id: string): boolean {
+  if (m.startsWith('./') || m.startsWith('../../lib/') || m.startsWith('../../hooks/') || m.startsWith('../../icons/')) return true;
+  if (BASE_IMPORTS.has(m) || m.startsWith('@radix-ui/react-')) return true;
+  const sibling = /^\.\.\/([^./][^/]*)\//.exec(m)?.[1];
+  if (sibling === undefined || sibling === id || m.includes('.fixture')) return false;
+  const dir = join(componentsDir, sibling);
+  return existsSync(dir) && statSync(dir).isDirectory();
+}
+
+function emit(c: Collector, hits: Hit[]) {
+  for (const h of hits) {
+    const f = { check: h.check, where: h.where, message: h.message, ...(h.actual !== undefined ? { actual: h.actual } : {}), ...(h.fix !== undefined ? { fix: h.fix } : {}) };
+    if (h.blocking === false) c.warn({ gate: 'G2', ...f });
+    else c.fail({ gate: 'G2', ...f });
+  }
+}
+
+// ── Source scan (classes, literal colours, inline styles, imports, slots) ────────────────────
+
+const COMPARE = [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken];
+
+/** One file, read for the rules: where its class strings, literal colours, inline styles, imports and slots are. */
+export function scanSource(rel: string, text: string): Scan {
+  const sf = sourceFile(rel, text);
+  const scan: Scan = { uses: [], hits: [], imports: [], slots: [] };
+  const where = (n: ts.Node) => whereOf(rel, sf, n);
+
+  const collectStrings = (n: ts.Node, context: string) => {
+    const visit = (m: ts.Node) => {
+      // Arguments of another call (variants({ size: 'md' })) and comparison operands ((tone ?? 'neutral') === 'neutral')
+      // are values that pick classes, not classes.
+      if (m !== n && ts.isCallExpression(m) && !(ts.isIdentifier(m.expression) && m.expression.text === 'cn')) return;
+      if (ts.isBinaryExpression(m) && COMPARE.includes(m.operatorToken.kind)) return;
+      if (ts.isStringLiteral(m) || ts.isNoSubstitutionTemplateLiteral(m)) {
+        // Object keys are names, except in cn({ 'class': condition }).
+        if (ts.isPropertyAssignment(m.parent) && m.parent.name === m && context !== 'cn') return;
+        if (ts.isCaseClause(m.parent)) return;
+        for (const cls of m.text.split(/\s+/).filter(Boolean)) scan.uses.push({ cls, where: where(m) });
+      } else if (ts.isTemplateExpression(m)) {
+        scan.hits.push({ check: 'dynamic-class', where: where(m), message: 'Template-literal class names cannot be verified.', fix: 'Use cva variants or cn() with static strings.' });
+      }
+      ts.forEachChild(m, visit);
+    };
+    visit(n);
+  };
+
+  const visit = (n: ts.Node) => {
+    // literal colors anywhere in string content
+    if ((ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && LITERAL_COLOR.test(n.text)) {
+      scan.hits.push({ check: 'literal-color', where: where(n), message: 'Literal color in component source.', actual: n.text.slice(0, 120), fix: 'Use a semantic color utility (bg-surface, text-text…) or var(--cs-color-*).' });
+    }
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression)) {
+      const fn = n.expression.text;
+      if (fn === 'cn') collectStrings(n, fn);
+      if (fn === 'cva') {
+        // Classes live in: the base (arg 0), variant values, and compoundVariants[].className.
+        if (n.arguments[0]) collectStrings(n.arguments[0], 'cva');
+        const cfg = cvaConfig(n);
+        if (cfg) for (const p of cfg.properties) {
+          if (!ts.isPropertyAssignment(p)) continue;
+          const key = keyText(p.name, sf);
+          if (key === 'variants' && ts.isObjectLiteralExpression(p.initializer)) {
+            for (const ax of p.initializer.properties) if (ts.isPropertyAssignment(ax) && ts.isObjectLiteralExpression(ax.initializer))
+              for (const v of ax.initializer.properties) if (ts.isPropertyAssignment(v)) collectStrings(v.initializer, 'cva');
+          }
+          if (key === 'compoundVariants' && ts.isArrayLiteralExpression(p.initializer)) {
+            for (const el of p.initializer.elements) if (ts.isObjectLiteralExpression(el))
+              for (const q of el.properties) if (ts.isPropertyAssignment(q) && ['className', 'class'].includes(q.name.getText(sf))) collectStrings(q.initializer, 'cva');
+          }
+        }
+      }
+    }
+    if (ts.isJsxAttribute(n)) {
+      const name = n.name.getText(sf);
+      if (name === 'className' && n.initializer) collectStrings(n.initializer, 'className');
+      if (name === 'data-slot' && n.initializer && ts.isStringLiteral(n.initializer)) scan.slots.push({ value: n.initializer.text, where: where(n) });
+      if (name === 'style' && n.initializer && ts.isJsxExpression(n.initializer) && n.initializer.expression && ts.isObjectLiteralExpression(n.initializer.expression)) {
+        for (const p of n.initializer.expression.properties) {
+          const key = p.name?.getText(sf).replace(/['"]/g, '') ?? '';
+          if (!key.startsWith('--')) scan.hits.push({ check: 'inline-style', where: where(p), message: `Inline style "${key}". Only CSS custom properties may be set inline (for runtime values such as positions).`, fix: 'Move the value to a token-backed utility.' });
+        }
+      }
+    }
+    if (ts.isImportDeclaration(n) && ts.isStringLiteral(n.moduleSpecifier)) scan.imports.push({ module: n.moduleSpecifier.text, where: where(n) });
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return scan;
+}
+
+// ── Pure rules (selftest feeds them snippets) ─────────────────────────────────────────────────
+
+const TONE_FIX = "Remove the tone axis or prop. tone belongs to the components in principles.json tone.allow; use this component's own variant axis instead.";
+
+/** tone: only the components in principles.json tone.allow may declare or take a tone. Fixtures included. */
+export function toneHits(id: string, rel: string, text: string, p: Principles = loadPrinciples()): Hit[] {
+  if (p.tone.allow.includes(id)) return [];
+  const sf = sourceFile(rel, text);
+  const hits: Hit[] = [];
+  const hit = (node: ts.Node, message: string) => { hits.push({ check: 'tone', where: whereOf(rel, sf, node), message, fix: TONE_FIX }); };
+  const visit = (n: ts.Node) => {
+    if (ts.isPropertySignature(n) && keyText(n.name, sf) === 'tone') hit(n, `"${id}" declares a tone property in a type.`);
+    const cfg = cvaConfig(n);
+    if (cfg) {
+      for (const ax of cvaKeys(cfg, sf, 'variants')) if (ax.name === 'tone') hit(ax.node, `"${id}" has a tone variants axis.`);
+      for (const k of cvaKeys(cfg, sf, 'compoundVariants')) if (k.name === 'tone') hit(k.node, `"${id}" has a compound variant keyed by tone.`);
+    }
+    if (ts.isParameter(n) && ts.isObjectBindingPattern(n.name)) {
+      for (const el of n.name.elements) if (keyText(el.propertyName ?? el.name, sf) === 'tone') hit(el, `"${id}" destructures a tone parameter.`);
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  for (const { node, tag } of partAttributes(sf, id, 'tone')) hit(node, `<${tag} tone> passes tone to a part of "${id}".`);
+  return hits;
+}
+
+const SHADOW_FIX = 'Remove the shadow prop. shadow belongs to floating things and surfaces (principles.json shadow.floating, shadow.surface); draw elevation with a variant.';
+
+/** shadow-prop: only floating and surface components take a shadow prop or axis. Fixtures are not read. */
+export function shadowPropHits(id: string, rel: string, text: string, p: Principles = loadPrinciples()): Hit[] {
+  if (p.shadow.floating.includes(id) || p.shadow.surface.includes(id)) return [];
+  const sf = sourceFile(rel, text);
+  const hits: Hit[] = [];
+  const hit = (node: ts.Node, message: string) => { hits.push({ check: 'shadow-prop', where: whereOf(rel, sf, node), message, fix: SHADOW_FIX }); };
+  const visit = (n: ts.Node) => {
+    if (ts.isPropertySignature(n) && keyText(n.name, sf) === 'shadow') hit(n, `"${id}" declares a shadow property in a type.`);
+    const cfg = cvaConfig(n);
+    if (cfg) for (const ax of cvaKeys(cfg, sf, 'variants')) if (ax.name === 'shadow') hit(ax.node, `"${id}" has a shadow variants axis.`);
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  for (const { node, tag } of partAttributes(sf, id, 'shadow')) hit(node, `<${tag} shadow> passes shadow to a part of "${id}".`);
+  return hits;
+}
+
+/** font-mono: only the components in principles.json fontMono.allow may set the monospace family. Fixtures are not read. */
+export function fontMonoHits(id: string, rel: string, text: string, p: Principles = loadPrinciples()): Hit[] {
+  if (p.fontMono.allow.includes(id)) return [];
+  return scanSource(rel, text).uses.filter(u => utilOf(u.cls) === 'font-mono').map(u => ({
+    check: 'font-mono', where: u.where, message: `"${u.cls}" sets the monospace family in "${id}", which is not code.`,
+    fix: 'Use a text role. font-mono is for real code; a component is listed in principles.json fontMono.allow only when it shows code.',
+  }));
+}
+
+/** middle-dot: U+00B7 in a string literal, a template chunk or JSX text. Fixtures included. */
+export function middleDotHits(rel: string, text: string): Hit[] {
+  const sf = sourceFile(rel, text);
+  const hits: Hit[] = [];
+  const found = (n: ts.Node, kind: string, value: string) => {
+    if (value.includes(MIDDLE_DOT)) hits.push({ check: 'middle-dot', where: whereOf(rel, sf, n), message: `Middle dot (U+00B7) in ${kind}.`, fix: 'Use a gap between the parts, a separator element, or a comma instead of a middle dot.' });
+  };
+  const visit = (n: ts.Node) => {
+    if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) found(n, 'a string literal', n.text);
+    else if (ts.isTemplateHead(n) || ts.isTemplateMiddle(n) || ts.isTemplateTail(n)) found(n, 'a template literal', n.text);
+    else if (ts.isJsxText(n)) found(n, 'JSX text', n.text);
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return hits;
+}
+
+/** literal-color: a literal colour in string content (the scan's literal-color hits, for selftest). */
+export function literalColorHits(rel: string, text: string): Hit[] {
+  return scanSource(rel, text).hits.filter(h => h.check === 'literal-color');
+}
+
+// The P rules read the class strings of each file with the variant ("axis=value") and the cva constant they sit in.
+interface ScopedUse { cls: string; where: string; literal: string; variant?: string; cva?: string }
+
+function scopedUses(rel: string, text: string): ScopedUse[] {
+  const sf = sourceFile(rel, text);
+  const out: ScopedUse[] = [];
+  const walk = (n: ts.Node, variant?: string, owner?: string) => {
+    if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name)) owner = n.name.text;
+    if (ts.isPropertyAssignment(n) && ts.isObjectLiteralExpression(n.parent) && ts.isPropertyAssignment(n.parent.parent) && ts.isObjectLiteralExpression(n.parent.parent.parent) && ts.isPropertyAssignment(n.parent.parent.parent.parent) && keyText(n.parent.parent.parent.parent.name, sf) === 'variants') {
+      variant = `${keyText(n.parent.parent.name, sf)}=${keyText(n.name, sf)}`;
+    }
+    // A literal type ('glass' in a union) or a comparison (v === 'glass') names a value, not classes.
+    // (The root has no parent.)
+    const parent: ts.Node | undefined = n.parent;
+    const valueName = !!parent && (ts.isLiteralTypeNode(parent) || ts.isCaseClause(parent) || (ts.isBinaryExpression(parent) && [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken].includes(parent.operatorToken.kind)));
+    if ((ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && !valueName) {
+      for (const cls of n.text.split(/\s+/).filter(Boolean)) out.push({ cls, where: whereOf(rel, sf, n), literal: n.text, variant, cva: owner });
+    }
+    ts.forEachChild(n, m => walk(m, variant, owner));
+  };
+  walk(sf);
+  return out;
+}
+
+/** A flag is in scope for a class when it is true, or when the class sits in a listed cva variant or constant. */
+function inScope(flag: Scope | undefined, u: ScopedUse): boolean {
+  if (flag === undefined) return false;
+  if (flag === true) return true;
+  return Object.entries(flag).some(([axis, vals]) => (axis === 'cva' ? !!u.cva && vals.includes(u.cva) : !!u.variant && vals.some(v => u.variant === `${axis}=${v}`)));
+}
+
+const SPECTRUM = /^(agent-rim|agent-glow|orb(-sm|-lg|-dot)?|shimmer|spectrum-fill|spectrum-line|animate-agent|animate-orb|animate-shimmer)$/;
+const GLASS = /^(glass(-ultrathin|-thin|-thick|-shadow-\d)?|backdrop-blur-(ultrathin|thin|regular|thick|overlay))$/;
+
+// The animate-* utilities that loop forever (the theme says infinite); enter, exit, rise and pop run once.
+let loops: Set<string> | undefined;
+function loopingUtilities(): Set<string> {
+  loops ??= new Set([...readFileSync(join(tokensDist, 'theme.css'), 'utf8').matchAll(/--(animate-[a-z0-9-]+):[^;]*\binfinite\b/g)].map(m => m[1] ?? ''));
+  return loops;
+}
+
+/** The principle rules P1 glass, P2 spectrum, P3 flat, P4 voices and P8 motion, with their scopes from principles.json. */
+export function principleHits(id: string, rel: string, text: string, p: Principles = loadPrinciples()): Hit[] {
+  const hits: Hit[] = [];
+  const floating = scopeOf(p.floating, id), frost = scopeOf(p.frost, id), agent = scopeOf(p.agent, id);
+  const gradient = p.gradient.includes(id), looping = p.motionLoop.includes(id);
+  for (const u of scopedUses(rel, text)) {
+    const util = utilOf(u.cls);
+    if (GLASS.test(util) && !inScope(floating, u) && !inScope(frost, u)) hits.push({ check: 'P1 glass', where: u.where, message: `"${u.cls}" uses a glass material but the component does not float (principles.json floating).`, fix: 'Use a solid surface, or the light frost utility for controls.' });
+    if (SPECTRUM.test(util) && !inScope(agent, u)) hits.push({ check: 'P2 spectrum', where: u.where, message: `"${u.cls}" is agent light outside an agent context${u.variant ? ` (variant ${u.variant})` : ''}.`, fix: 'Spectrum utilities belong only to components or variants listed in principles.json agent.' });
+    // Controls are flat; a listed card-like surface may carry a designed tint gradient (owner 2026-10-27: card-agent header tint).
+    if (/^(bg-linear|bg-radial|bg-conic|inset-shadow|inset-ring|bg-gradient)/.test(util) && !(gradient && /^bg-(linear|radial|conic)/.test(util))) hits.push({ check: 'P3 flat', where: u.where, message: `"${u.cls}" adds a gradient or inset highlight. Controls are flat.`, fix: 'Use a solid token fill; only the components in principles.json gradient may carry a tint gradient.' });
+    if (/^text-(voice|voice-sm|thought)$/.test(util) && !u.literal.split(/\s+/).includes('font-voice')) hits.push({ check: 'P4 voices', where: u.where, message: `"${u.cls}" needs font-voice in the same class list.` });
+    if (/^text-(mono|mono-sm)$/.test(util) && !u.literal.split(/\s+/).includes('font-mono')) hits.push({ check: 'P4 voices', where: u.where, message: `"${u.cls}" needs font-mono in the same class list.` });
+    if (util === 'font-voice' && agent === undefined) hits.push({ check: 'P4 voices', where: u.where, message: 'font-voice outside an agent component. Agent prose only.', blocking: false });
+    if (/^animate-/.test(util) && loopingUtilities().has(util) && util !== 'animate-spinner' && !looping && agent === undefined) hits.push({ check: 'P8 motion', where: u.where, message: `"${u.cls}" loops forever; only agent components and the components in principles.json motionLoop may.`, fix: 'Use a run-once animation (enter, exit, rise, pop), or list the component in principles.json motionLoop.' });
+  }
+  return hits;
+}
+
+// ── Class rules helpers ──────────────────────────────────────────────────────────────────────
+
+/** Motion classes in one class string that move scale, translate or rotate, against the arbitrary transition lists in the
+ * same string: a list that names transform but not the property moves nothing (Tailwind 4 writes them as their own properties). */
 export function motionGaps(utils: string[]): { cls: string; kind: 'scale' | 'translate' | 'rotate'; transition: string }[] {
   const moves = new Map<'scale' | 'translate' | 'rotate', string>();
   for (const u of utils) {
@@ -35,121 +385,65 @@ export function motionGaps(utils: string[]): { cls: string; kind: 'scale' | 'tra
   return gaps;
 }
 
-export async function g2(c: Collector, spec: ComponentSpec) {
-  const dir = join(componentsDir, spec.id);
-  if (!existsSync(dir)) { c.fail({ gate: 'G2', check: 'files', message: `components/${spec.id}/ does not exist.` }); return; }
-  const files = readdirSync(dir).filter(f => /\.(tsx?|css)$/.test(f)).map(f => join(dir, f));
-  const impl = files.filter(f => !f.includes('.fixture.'));
-  const main = join(dir, `${spec.id}.tsx`);
-  if (!existsSync(main)) { c.fail({ gate: 'G2', check: 'files', message: `Missing components/${spec.id}/${spec.id}.tsx.` }); return; }
+let cssVars: Set<string> | null = null;
+/** Every --cs-* name the token build declares or uses (root tokens, theme values, utility-scoped variables). */
+function knownCssVars(): Set<string> {
+  if (cssVars) return cssVars;
+  cssVars = new Set();
+  for (const f of ['caustic.css', 'theme.css']) for (const m of readFileSync(join(tokensDist, f), 'utf8').matchAll(/--cs-[a-z0-9-]+/g)) cssVars.add(m[0]);
+  return cssVars;
+}
+
+/** The export: the component module exports PascalCase(id) as a callable. */
+function checkExport(c: Collector, id: string, main: string) {
+  const exportName = pascal(id);
+  const program = ts.createProgram([main], { jsx: ts.JsxEmit.ReactJSX, strict: true, skipLibCheck: true, moduleResolution: ts.ModuleResolutionKind.Bundler, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, allowImportingTsExtensions: true, noEmit: true });
+  const checker = program.getTypeChecker();
+  const sf = program.getSourceFile(main);
+  const mod = sf ? checker.getSymbolAtLocation(sf) : undefined;
+  const exp = mod ? checker.getExportsOfModule(mod).find(e => e.name === exportName) : undefined;
+  if (!sf || !exp) { c.fail({ gate: 'G2', check: 'export', where: `components/${id}/${id}.tsx`, message: `components/${id}/${id}.tsx does not export ${exportName}.`, fix: `Export the component: export function ${exportName}(…).` }); return; }
+  if (checker.getTypeOfSymbolAtLocation(exp, sf).getCallSignatures().length === 0) c.fail({ gate: 'G2', check: 'export', where: `components/${id}/${id}.tsx`, message: `${exportName} is exported but is not callable.`, fix: `Export ${exportName} as a function component.` });
+}
+
+// ── G2 entry ─────────────────────────────────────────────────────────────────────────────────
+
+export async function g2(c: Collector, id: string) {
+  const dir = join(componentsDir, id);
+  if (!existsSync(dir)) { c.fail({ gate: 'G2', check: 'files', message: `components/${id}/ does not exist.` }); return; }
+  const names = readdirSync(dir).filter(f => /\.(tsx?|css)$/.test(f));
+  const main = join(dir, `${id}.tsx`);
+  if (!existsSync(main)) { c.fail({ gate: 'G2', check: 'files', message: `Missing components/${id}/${id}.tsx.` }); return; }
   const t = await tokenIndex();
+  const p = loadPrinciples();
+  const relOf = (file: string) => relative(root, file).replace(/\\/g, '/');
 
   const uses: ClassUse[] = [];
-  const slotsFound = new Set<string>();
-  const variantConfigs: { file: string; variants: Record<string, string[]>; defaults: Record<string, string> }[] = [];
-
-  for (const file of impl) {
+  const slots: { value: string; where: string }[] = [];
+  for (const f of names.filter(f => !f.includes('.fixture.'))) {
+    const file = join(dir, f); const rel = relOf(file);
+    if (f.endsWith('.css')) { c.fail({ gate: 'G2', check: 'no-css-files', where: rel, message: 'Components style with Tailwind utilities only; no component CSS files.' }); continue; }
     const text = readFileSync(file, 'utf8');
-    const rel = relative(root, file).replace(/\\/g, '/');
-    if (file.endsWith('.css')) { c.fail({ gate: 'G2', check: 'no-css-files', where: rel, message: 'Components style with Tailwind utilities only; no component CSS files.' }); continue; }
-    const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-    const lineOf = (n: ts.Node) => sf.getLineAndCharacterOfPosition(n.getStart()).line + 1;
     if (file === main && !/^['"]use client['"]/.test(text.trimStart())) c.fail({ gate: 'G2', check: 'use-client', where: rel, message: 'Component module must start with "use client".' });
-
-    const collectStrings = (n: ts.Node, context: string) => {
-      const COMPARE = [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken];
-      const visit = (m: ts.Node) => {
-        // Arguments of another call (variants({ size: 'md' })) and comparison operands ((tone ?? 'neutral') === 'neutral')
-        // are values that pick classes, not classes.
-        if (m !== n && ts.isCallExpression(m) && !(ts.isIdentifier(m.expression) && m.expression.text === 'cn')) return;
-        if (ts.isBinaryExpression(m) && COMPARE.includes(m.operatorToken.kind)) return;
-        if (ts.isStringLiteral(m) || ts.isNoSubstitutionTemplateLiteral(m)) {
-          // Object keys are names, except in cn({ 'class': condition }).
-          if (ts.isPropertyAssignment(m.parent) && m.parent.name === m && context !== 'cn') return;
-          if (ts.isCaseClause(m.parent)) return;
-          for (const cls of m.text.split(/\s+/).filter(Boolean)) uses.push({ cls, file: rel, line: lineOf(m), context });
-        } else if (ts.isTemplateExpression(m)) {
-          c.fail({ gate: 'G2', check: 'dynamic-class', where: `${rel}:${lineOf(m)}`, message: 'Template-literal class names cannot be verified.', fix: 'Use cva variants or cn() with static strings.' });
-        }
-        ts.forEachChild(m, visit);
-      };
-      visit(n);
-    };
-
-    const visit = (n: ts.Node) => {
-      // literal colors anywhere in string content
-      if ((ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && LITERAL_COLOR.test(n.text)) {
-        c.fail({ gate: 'G2', check: 'literal-color', where: `${rel}:${lineOf(n)}`, message: 'Literal color in component source.', actual: n.text.slice(0, 120), fix: 'Use a semantic color utility (bg-surface, text-text…) or var(--cs-color-*).' });
-      }
-      if (ts.isCallExpression(n) && ts.isIdentifier(n.expression)) {
-        const fn = n.expression.text;
-        if (fn === 'cn') collectStrings(n, fn);
-        if (fn === 'cva') {
-          // Classes live in: the base (arg 0), variant values, and compoundVariants[].className.
-          if (n.arguments[0]) collectStrings(n.arguments[0], 'cva');
-          const cfg0 = n.arguments[1];
-          if (cfg0 && ts.isObjectLiteralExpression(cfg0)) for (const p of cfg0.properties) {
-            if (!ts.isPropertyAssignment(p)) continue;
-            const key = p.name.getText(sf);
-            if (key === 'variants' && ts.isObjectLiteralExpression(p.initializer)) {
-              for (const ax of p.initializer.properties) if (ts.isPropertyAssignment(ax) && ts.isObjectLiteralExpression(ax.initializer))
-                for (const v of ax.initializer.properties) if (ts.isPropertyAssignment(v)) collectStrings(v.initializer, 'cva');
-            }
-            if (key === 'compoundVariants' && ts.isArrayLiteralExpression(p.initializer)) {
-              for (const el of p.initializer.elements) if (ts.isObjectLiteralExpression(el))
-                for (const q of el.properties) if (ts.isPropertyAssignment(q) && ['className', 'class'].includes(q.name.getText(sf))) collectStrings(q.initializer, 'cva');
-            }
-          }
-          const cfg = n.arguments[1];
-          if (cfg && ts.isObjectLiteralExpression(cfg)) {
-            const variants: Record<string, string[]> = {}; const defaults: Record<string, string> = {};
-            for (const p of cfg.properties) {
-              if (!ts.isPropertyAssignment(p) || !ts.isObjectLiteralExpression(p.initializer)) continue;
-              const key = p.name.getText(sf);
-              if (key === 'variants') for (const ax of p.initializer.properties) {
-                if (ts.isPropertyAssignment(ax) && ts.isObjectLiteralExpression(ax.initializer))
-                  variants[ax.name.getText(sf).replace(/['"]/g, '')] = ax.initializer.properties.map(v => v.name!.getText(sf).replace(/['"]/g, ''));
-              }
-              if (key === 'defaultVariants') for (const d of p.initializer.properties) if (ts.isPropertyAssignment(d)) defaults[d.name.getText(sf)] = d.initializer.getText(sf).replace(/['"]/g, '');
-            }
-            variantConfigs.push({ file: rel, variants, defaults });
-          }
-        }
-      }
-      if (ts.isJsxAttribute(n)) {
-        const name = n.name.getText(sf);
-        if (name === 'className' && n.initializer) collectStrings(n.initializer, 'className');
-        if (name === 'data-slot' && n.initializer && ts.isStringLiteral(n.initializer)) slotsFound.add(n.initializer.text);
-        if (name === 'style' && n.initializer && ts.isJsxExpression(n.initializer) && n.initializer.expression && ts.isObjectLiteralExpression(n.initializer.expression)) {
-          for (const p of n.initializer.expression.properties) {
-            const key = p.name?.getText(sf).replace(/['"]/g, '') ?? '';
-            if (!key.startsWith('--')) c.fail({ gate: 'G2', check: 'inline-style', where: `${rel}:${lineOf(p)}`, message: `Inline style "${key}". Only CSS custom properties may be set inline (for runtime values such as positions).`, fix: 'Move the value to a token-backed utility.' });
-          }
-        }
-      }
-      if (ts.isImportDeclaration(n) && ts.isStringLiteral(n.moduleSpecifier)) {
-        const m = n.moduleSpecifier.text;
-        const ok = m.startsWith('./') || m.startsWith('../../lib/') || m.startsWith('../../hooks/') || m.startsWith('../../icons/') || BASE_IMPORTS.has(m)
-          || spec.composition.radix.includes(m)
-          || spec.composition.uses.some(u => m.startsWith(`../${u}/`) && !m.includes('.fixture'));
-        if (!ok) c.fail({ gate: 'G2', check: 'imports', where: `${rel}:${lineOf(n)}`, message: `Import "${m}" is not allowed.`, fix: 'Allowed: local files, ../../lib, ../../hooks, ../../icons (the icon adapter; Solar is reached only through it), react, cva, spec.composition.radix and components listed in spec.composition.uses.' });
-      }
-      ts.forEachChild(n, visit);
-    };
-    visit(sf);
+    const scan = scanSource(rel, text);
+    uses.push(...scan.uses);
+    slots.push(...scan.slots);
+    emit(c, scan.hits);
+    for (const imp of scan.imports) if (!importAllowed(imp.module, id)) c.fail({ gate: 'G2', check: 'imports', where: imp.where, message: `Import "${imp.module}" is not allowed.`, fix: 'Allowed: local files, ../../lib, ../../hooks, ../../icons (the icon adapter; Solar is reached only through it), react, cva, @radix-ui/react-*, and sibling component folders (../<name>/).' });
   }
 
   // Class rules
   const tw: string[] = [];
   const byLine = new Map<string, string[]>(); // the utilities of one class string (file:line), for motion-property
   for (const u of uses) {
-    const where = `${u.file}:${u.line}`;
-    const parts = u.cls.split(':'); const util = parts.pop()!.replace(/^!/, ''); const variants = parts;
+    const where = u.where;
+    const util = utilOf(u.cls);
+    const variants = u.cls.split(':').slice(0, -1);
     if (u.cls.includes('!')) c.fail({ gate: 'G2', check: 'important', where, message: `"${u.cls}" uses !important.` });
     if (variants.includes('dark')) c.fail({ gate: 'G2', check: 'no-dark-variant', where, message: `"${u.cls}": themes come from tokens; dark: is not allowed.` });
     const arb = util.match(/\[(.+)\]/);
     if (arb) {
-      const v = arb[1]!;
+      const v = arb[1] ?? '';
       const stripped = v.replace(/var\(--cs-[a-z0-9-]+\)/g, '').replace(/var\(--[a-z0-9-]+\)/g, '');
       const lengths = stripped.match(/-?\d*\.?\d+(px|rem|em|vh|vw|ms|s)\b/g) ?? [];
       const badLen = lengths.filter(l => !t.allow.arbitraryPx.includes(l.replace(/^-/, '')) && !/^0(px)?$/.test(l));
@@ -173,98 +467,27 @@ export async function g2(c: Collector, spec: ComponentSpec) {
     const fw = util.match(/^font-(thin|extralight|light|bold|extrabold|black)$/); if (fw) c.fail({ gate: 'G2', check: 'font-weight', where, message: `"${u.cls}": weights come from type roles (400/500/600).` });
     if (/^(bg|text|border|ring|outline|fill|stroke|shadow|from|to|via|decoration|accent|caret|divide)-[a-z0-9-]+\/\d+$/.test(util)) c.fail({ gate: 'G2', check: 'color-alpha', where, message: `"${u.cls}" adds alpha to a token. Alpha lives in tokens.` });
     tw.push(u.cls);
-    if (!byLine.has(where)) byLine.set(where, []);
-    byLine.get(where)!.push(util);
+    byLine.set(where, [...(byLine.get(where) ?? []), util]);
   }
   for (const [where, utils] of byLine) for (const g of motionGaps(utils))
     c.fail({ gate: 'G2', check: 'motion-property', where, message: `"${g.cls}" moves ${g.kind}, but "${g.transition}" lists transform without ${g.kind}.`, fix: 'list scale/translate (Tailwind 4 writes them as their own properties) or use transition-control' });
   const unknown = await unknownClasses(tw);
-  for (const cls of unknown) {
-    const u = uses.find(x => x.cls === cls)!;
-    c.fail({ gate: 'G2', check: 'non-token-class', where: `${u.file}:${u.line}`, message: `"${cls}" is not generated by the Caustic theme.`, fix: 'Only token-backed utilities exist; check the class name against dist/theme.css.' });
-  }
+  const firstUse = new Map<string, ClassUse>();
+  for (const u of uses) if (!firstUse.has(u.cls)) firstUse.set(u.cls, u);
+  for (const cls of unknown) c.fail({ gate: 'G2', check: 'non-token-class', where: firstUse.get(cls)?.where, message: `"${cls}" is not generated by the Caustic theme.`, fix: 'Only token-backed utilities exist; check the class name against dist/theme.css.' });
 
-  // data-slot coverage
-  for (const s of spec.slots) {
-    const attr = slotAttr(spec, s.name);
-    if (!slotsFound.has(attr)) c.fail({ gate: 'G2', check: 'data-slot', message: `No element carries data-slot="${attr}" (slot "${s.name}").` });
-  }
-  for (const found of slotsFound) {
-    const known = spec.slots.some(s => slotAttr(spec, s.name) === found);
-    if (!known) c.warn({ gate: 'G2', check: 'data-slot', message: `data-slot="${found}" is not in the spec anatomy.` });
-  }
-
-  // Variants vs spec
-  const specAxes: Record<string, { values: string[]; default: string }> = { ...spec.variants };
-  if (spec.sizes) specAxes.size = spec.sizes;
-  const merged: Record<string, string[]> = {}; const defaults: Record<string, string> = {};
-  for (const vc of variantConfigs) { Object.assign(merged, vc.variants); Object.assign(defaults, vc.defaults); }
-  for (const [axis, def] of Object.entries(specAxes)) {
-    const got = merged[axis];
-    if (!got) { c.fail({ gate: 'G2', check: 'variants', message: `cva has no "${axis}" axis.`, expected: def.values.join(' | ') }); continue; }
-    const missing = def.values.filter(v => !got.includes(v)), extra = got.filter(v => !def.values.includes(v));
-    if (missing.length || extra.length) c.fail({ gate: 'G2', check: 'variants', message: `cva "${axis}" values differ from the spec.`, expected: def.values.join(' | '), actual: got.join(' | ') });
-    if (defaults[axis] !== def.default) c.fail({ gate: 'G2', check: 'variants', message: `defaultVariants.${axis} differs from the spec.`, expected: def.default, actual: defaults[axis] ?? '(none)' });
-  }
+  // Sanity without a spec: the export, the root slot, and slot names that belong to this component.
+  checkExport(c, id, main);
+  if (!slots.some(s => s.value === id)) c.fail({ gate: 'G2', check: 'data-slot', where: relOf(main), message: `No element carries data-slot="${id}".`, fix: `Put data-slot="${id}" on the root element.` });
+  for (const s of slots) if (s.value !== id && !s.value.startsWith(`${id}-`)) c.fail({ gate: 'G2', check: 'data-slot', where: s.where, message: `data-slot="${s.value}" names another component's slot (expected "${id}" or "${id}-…").`, fix: `Name the slot "${id}" or "${id}-<part>".` });
 
   // Colour language CL1–CL6 (warnings until the component id is listed in src/color-language.json)
-  colorLanguage(c, spec.id);
+  colorLanguage(c, id);
 
-  // Props interface vs spec (type checker)
-  checkProps(c, spec, main);
-}
-
-function checkProps(c: Collector, spec: ComponentSpec, main: string) {
-  const program = ts.createProgram([main], { jsx: ts.JsxEmit.ReactJSX, strict: true, skipLibCheck: true, moduleResolution: ts.ModuleResolutionKind.Bundler, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, allowImportingTsExtensions: true, noEmit: true });
-  const checker = program.getTypeChecker();
-  const sf = program.getSourceFile(main); if (!sf) return;
-  const exportName = pascal(spec.id);
-  const sym = checker.getSymbolAtLocation(sf);
-  const exp = sym && checker.getExportsOfModule(sym).find(e => e.name === exportName);
-  if (!exp) { c.fail({ gate: 'G2', check: 'export', message: `components/${spec.id}/${spec.id}.tsx does not export ${exportName}.` }); return; }
-  const fnType = checker.getTypeOfSymbolAtLocation(exp, sf);
-  const sig = fnType.getCallSignatures()[0];
-  const param = sig?.getParameters()[0];
-  if (!param) { c.fail({ gate: 'G2', check: 'props', message: `${exportName} takes no props.` }); return; }
-  const propsType = checker.getTypeOfSymbolAtLocation(param, sf);
-  // Compound components: a spec prop may live on a part (ListNavigationItem, CardTitle…) instead of the root.
-  const partProps = checker.getExportsOfModule(sym!)
-    .filter(e => e.name !== exportName && e.name.startsWith(exportName))
-    .map(e => checker.getTypeOfSymbolAtLocation(e, sf).getCallSignatures()[0]?.getParameters()[0])
-    .filter((p): p is ts.Symbol => !!p)
-    .map(p => checker.getTypeOfSymbolAtLocation(p, sf));
-  const want = { ...spec.props, ...Object.fromEntries(Object.entries(spec.events).map(([k, v]) => [k, { type: v.payload, description: v.when, required: false }])) };
-  for (const [name, def] of Object.entries(want)) {
-    const p = propsType.getProperty(name) ?? partProps.map(t => t.getProperty(name)).find(Boolean);
-    if (!p) { c.fail({ gate: 'G2', check: 'props', message: `Prop "${name}" from the spec is missing on ${exportName} and its parts (${exportName}*).`, expected: (def as any).type }); continue; }
-    const propType = checker.getTypeOfSymbolAtLocation(p, sf);
-    const typeText = checker.typeToString(propType);
-    // Expand aliases, unions and callback parameters into the string literals they accept.
-    const accepted = new Set<string>();
-    const walk = (t: ts.Type, depth = 0) => {
-      if (depth > 6) return;
-      if (t.isStringLiteral()) accepted.add(t.value);
-      if (t.isUnion() || t.isIntersection()) t.types.forEach(x => walk(x, depth + 1));
-      for (const sg of t.getCallSignatures()) for (const prm of sg.getParameters()) walk(checker.getTypeOfSymbolAtLocation(prm, sf), depth + 1);
-      // Object payloads ({ key; direction: 'ascending' | 'descending' }): their property literals count too.
-      if (t.flags & ts.TypeFlags.Object && !t.getCallSignatures().length) for (const m of t.getProperties()) if (m.flags & ts.SymbolFlags.Property) walk(checker.getTypeOfSymbolAtLocation(m, sf), depth + 1);
-      // Keyed records (Partial<Record<'hex' | 'alpha', boolean>>): the key names are literals the prop accepts.
-      if (t.flags & ts.TypeFlags.Object && !t.getCallSignatures().length && !checker.isArrayType(t) && !checker.isTupleType(t)) for (const m of t.getProperties()) if (m.flags & ts.SymbolFlags.Property) accepted.add(m.name);
-      // Arrays and tuples (Track[]): their element types count too.
-      if (checker.isArrayType(t) || checker.isTupleType(t)) for (const a of checker.getTypeArguments(t as ts.TypeReference)) walk(a, depth + 1);
-    };
-    walk(propType);
-    const literals = [...String((def as any).type).matchAll(/'([^']+)'/g)].map(m => m[1]!);
-    const missing = literals.filter(l => !accepted.has(l));
-    if (missing.length) c.fail({ gate: 'G2', check: 'props', message: `Prop "${name}" does not accept ${missing.map(m => `"${m}"`).join(', ')}.`, expected: (def as any).type, actual: typeText });
+  // Per file: tone and middle-dot read every source file (fixtures included); the other rules skip fixtures.
+  for (const f of names.filter(f => /\.tsx?$/.test(f))) {
+    const file = join(dir, f); const rel = relOf(file); const text = readFileSync(file, 'utf8');
+    emit(c, [...toneHits(id, rel, text, p), ...middleDotHits(rel, text)]);
+    if (!f.includes('.fixture.')) emit(c, [...shadowPropHits(id, rel, text, p), ...fontMonoHits(id, rel, text, p), ...principleHits(id, rel, text, p)]);
   }
-}
-
-let cssVars: Set<string> | null = null;
-/** Every --cs-* name the token build declares or uses (root tokens, theme values, utility-scoped variables). */
-function knownCssVars(): Set<string> {
-  if (cssVars) return cssVars;
-  cssVars = new Set();
-  for (const f of ['caustic.css', 'theme.css']) for (const m of readFileSync(join(tokensDist, f), 'utf8').matchAll(/--cs-[a-z0-9-]+/g)) cssVars.add(m[0]);
-  return cssVars;
 }

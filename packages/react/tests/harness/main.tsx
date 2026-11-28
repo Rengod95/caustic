@@ -1,0 +1,136 @@
+/// <reference types="vite/client" />
+// Test harness for the component fixtures. Playwright drives it through window.__renderFixture, which replaces the
+// render in #root. The URL sets the theme (?theme=light|dark), the freeze switch (?freeze=0 lets animations run) and,
+// for a quick look in a browser, one fixture (?c=<id>, optionally &ex=<example key>).
+import './harness.css';
+import { createRoot, type Root } from 'react-dom/client';
+import { flushSync } from 'react-dom';
+import type { ReactNode } from 'react';
+import type { Fixture } from '../../src/lib/fixture.ts';
+import catalog from '../../../catalog/dist/catalog.json';
+import type { RecordedEvent, RenderOptions } from './protocol.ts';
+
+type Json = Record<string, unknown>;
+
+const query = new URLSearchParams(location.search);
+const theme = query.get('theme');
+if (theme) document.documentElement.dataset.theme = theme;
+if (query.get('density') === 'compact') document.documentElement.dataset.density = 'compact';
+if (query.get('freeze') !== '0') document.body.classList.add('freeze');
+window.__EVENTS__ = [];
+
+// Each fixture loads on its own: other components may be mid-edit by parallel authors.
+const fixtureLoaders = import.meta.glob<{ default: Fixture }>('../../src/components/*/*.fixture.tsx');
+
+async function loadFixture(id: string): Promise<Fixture> {
+  const load = fixtureLoaders[`../../src/components/${id}/${id}.fixture.tsx`];
+  if (!load) throw new Error(`No fixture for "${id}"`);
+  return (await load()).default;
+}
+
+const isRecord = (value: unknown): value is Json => typeof value === 'object' && value !== null && !Array.isArray(value);
+const catalogComponents: Json = catalog.components;
+
+function catalogEntry(id: string): Json {
+  const entry = catalogComponents[id];
+  return isRecord(entry) ? entry : {};
+}
+
+/**
+ * The catalog defaults for every variant axis and the size: the props a plain render uses. The catalog also lists boolean
+ * props as variant axes with the values "true" and "false"; those get no default here, so the component's own default
+ * applies. A string "false" would be truthy in JSX.
+ */
+function catalogDefaults(id: string): Json {
+  const entry = catalogEntry(id);
+  const props: Json = {};
+  if (isRecord(entry.variants)) {
+    for (const [axis, spec] of Object.entries(entry.variants)) {
+      if (!isRecord(spec) || spec.default === undefined || spec.default === 'true' || spec.default === 'false') continue;
+      props[axis] = spec.default;
+    }
+  }
+  if (isRecord(entry.sizes) && entry.sizes.default !== undefined) props.size = entry.sizes.default;
+  return props;
+}
+
+function catalogEvents(id: string): string[] {
+  const events = catalogEntry(id).events;
+  return isRecord(events) ? Object.keys(events) : [];
+}
+
+// Event objects keep only their type; everything else goes through JSON, so recorded payloads compare as plain data.
+function serialize(value: unknown): unknown {
+  if (value === null || ['string', 'number', 'boolean', 'undefined'].includes(typeof value)) return value;
+  if (Array.isArray(value)) return value.map(serialize);
+  if (isRecord(value) && 'nativeEvent' in value) return { type: value.type };
+  if (value instanceof Event) return { type: value.type };
+  try {
+    return JSON.parse(JSON.stringify(value));
+  } catch {
+    return String(value);
+  }
+}
+
+/** One recorder per event prop of the component; each call lands in window.__EVENTS__. */
+function recorders(id: string): Record<string, (...args: unknown[]) => void> {
+  return Object.fromEntries(catalogEvents(id).map(name => [name, (...args: unknown[]) => {
+    const event: RecordedEvent = { name, args: args.map(serialize) };
+    window.__EVENTS__.push(event);
+  }]));
+}
+
+function defaultCase(id: string, fixture: Fixture, props: Json): ReactNode {
+  const merged: Json = { ...recorders(id), ...catalogDefaults(id), ...(window.__PROPS__ ?? {}), ...props };
+  const frame = fixture.frame ?? ((node: ReactNode) => node);
+  return <div className="cases"><div className="case" data-case="default">{frame(fixture.render(merged))}</div></div>;
+}
+
+function exampleFrame(fixture: Fixture, key: string): ReactNode {
+  const render = fixture.examples[key];
+  if (!render) throw new Error(`No example "${key}"`);
+  return <div className="frame" data-example={key}>{render()}</div>;
+}
+
+const nextFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+
+async function settle(): Promise<void> {
+  await document.fonts.ready;
+  await nextFrame();
+  await nextFrame();
+}
+
+let mounted: Root | null = null;
+
+async function renderFixture(id: string, options: RenderOptions = {}): Promise<void> {
+  const fixture = await loadFixture(id);
+  const content = options.ex === undefined ? defaultCase(id, fixture, options.props ?? {}) : exampleFrame(fixture, options.ex);
+  const root = document.getElementById('root');
+  if (!root) throw new Error('#root is missing from index.html');
+  mounted?.unmount();
+  window.__EVENTS__ = [];
+  // React reports an error that no boundary catches (often thrown in a ref or effect during commit) as a window error
+  // event; a render that fails that way must fail here, not show up later as a missing slot.
+  window.__ERROR__ = undefined;
+  const host = document.createElement('div');
+  root.replaceChildren(host);
+  const next = createRoot(host);
+  mounted = next;
+  flushSync(() => next.render(content));
+  await settle();
+  if (window.__ERROR__ !== undefined) throw new Error(`render of "${id}" failed: ${window.__ERROR__}`);
+}
+
+window.__renderFixture = renderFixture;
+window.__examples = async id => Object.keys((await loadFixture(id)).examples);
+
+addEventListener('error', event => { window.__ERROR__ = event.message; });
+
+try {
+  const id = query.get('c');
+  if (id) await renderFixture(id, { ex: query.get('ex') ?? undefined });
+} catch (error) {
+  window.__ERROR__ = error instanceof Error ? error.message : String(error);
+}
+await settle();
+window.__READY__ = true;

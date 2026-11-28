@@ -1,16 +1,14 @@
-// Gateway self-test: proves the gate rejects known-bad implementations.
-// Each mutation edits the Button source (or spec) temporarily, runs the gate, and asserts that
-// a blocking finding of the expected check appears. Files are always restored.
-// Colour language rules CL1–CL7 are pure functions; each has a passing and a failing synthetic snippet,
-// checked first and without a browser.
-// Usage: pnpm gate:selftest            colour rule cases, then the Button mutations (these render: G3–G5 start a browser)
-//        pnpm gate:selftest --rules    colour rule cases only (no browser, no gate run)
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+// Gateway self-test: the pure rules, each proven on a passing and a failing synthetic snippet. No browser, and no
+// component file is touched: every snippet is written to a temp file in a mkdtempSync directory, read back, and handed
+// to the rule with a file name and text.
+// Colour language rules CL1–CL7 (checks/color-language.ts) come first; then the G2 rules (checks/g2-static.ts):
+// tone, shadow-prop, font-mono, middle-dot, P2 spectrum and literal-color.
+// Usage: pnpm check:selftest   (tsx packages/gateway/src/selftest.ts). Exit 1 when a case is wrong.
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { root } from './paths.ts';
+import { dirname, join } from 'node:path';
 import { checkComponent, slotContrast, type ColorConfig, type RuleId, type Source } from './checks/color-language.ts';
+import { fontMonoHits, literalColorHits, middleDotHits, principleHits, shadowPropHits, toneHits, type Hit } from './checks/g2-static.ts';
 
 // ── Colour language rule cases ──
 const cfg: ColorConfig = { migrated: [], slotOnlyBlocking: [], contrastBlocking: false, literalColorAllow: { colourMath: ['color-picker'], contentFixtures: ['theme-gallery'] }, designOverContrast: {}, designAllow: {} };
@@ -51,49 +49,55 @@ for (const k of ruleCases) {
   console.log(`${ok ? (k.hit ? 'CATCH' : 'PASS ') : 'MISS '} ${k.rule} ${k.name}${ok ? '' : `: expected ${k.hit ? 'a hit' : 'no hit'}, got ${mine.map(h => `${h.where} ${h.message}`).join(' | ') || 'nothing'}`}`);
 }
 console.log(`\n${ruleCases.length - ruleFailed}/${ruleCases.length} colour rule cases correct\n`);
-if (process.argv.includes('--rules')) process.exit(ruleFailed ? 1 : 0);
 
-const comp = join(root, 'packages/react/src/components/button');
-const V = join(comp, 'button.variants.ts'), C = join(comp, 'button.tsx'), I = join(comp, 'index.ts'), S = join(root, 'packages/spec/src/specs/button.spec.ts');
-
-interface Mutation { name: string; file: string; from: string; to: string; expect: string[]; skip?: string }
-const mutations: Mutation[] = [
-  { name: 'literal color', file: V, from: 'bg-surface-inverse text-text-inverse', to: 'bg-[#111318] text-text-inverse', expect: ['G2:arbitrary-value', 'G3:tokens'], skip: 'G4' },
-  { name: 'non-token color', file: V, from: 'bg-danger-wash text-danger-text', to: 'bg-red-500 text-danger-text', expect: ['G2:non-token-class'], skip: 'G4' },
-  { name: 'wrong hover token', file: V, from: 'hover:bg-surface-inverse', to: 'hover:bg-surface-inverse', expect: ['G3:tokens'], skip: 'G4' },
-  { name: 'off-scale padding', file: V, from: 'h-control-lg gap-1.5 px-3', to: 'h-control-lg gap-1.5 px-9', expect: ['G2:space-scale', 'G3:tokens'] }, // 36px: between scale steps 8 and 10
-  { name: 'wrong radius', file: V, from: 'h-control-lg gap-1.5 px-3 text-ui-strong rounded-md', to: 'h-control-lg gap-1.5 px-3 text-ui-strong rounded-xl', expect: ['G3:tokens'], skip: 'G4' },
-  { name: 'missing variant value', file: V, from: "        ghost: 'bg-transparent", to: "        quiet: 'bg-transparent", expect: ['G2:variants'], skip: 'G4' },
-  { name: 'spectrum outside agent', file: V, from: "ink: 'bg-surface-inverse", to: "ink: 'agent-rim bg-surface-inverse", expect: ['G5:P2 spectrum'], skip: 'G4' },
-  { name: 'gradient on a button', file: V, from: "secondary: 'bg-surface-raised", to: "secondary: 'bg-linear-to-b bg-surface-raised", expect: ['G5:P3 flat'], skip: 'G4' },
-  { name: 'dark: variant', file: V, from: 'hover:bg-surface-raised', to: 'hover:bg-surface-raised dark:bg-surface-inverse', expect: ['G2:no-dark-variant'], skip: 'G4' },
-  { name: 'spacing calc loophole', file: V, from: 'h-control-lg gap-1.5 px-3', to: 'h-control-lg gap-1.5 px-[calc(var(--spacing)*7)]', expect: ['G2:space-scale'], skip: 'G3,G4,G5' },
-  { name: 'misspelt token variable', file: V, from: 'bg-danger-wash text-danger-text', to: 'bg-[var(--cs-color-danger-sofft)] text-danger-text', expect: ['G2:unknown-var'], skip: 'G3,G4,G5' },
-  { name: 'missing data-slot', file: C, from: 'data-slot="button"\n', to: '\n', expect: ['G2:data-slot', 'G3:anatomy'], skip: 'G4' },
-  { name: 'loading does not block click', file: C, from: 'onClick={inert ? undefined : onClick}', to: 'onClick={disabled ? undefined : onClick}', expect: ['G3:behavior'], skip: 'G4' },
-  { name: 'component not exported', file: I, from: 'export { Button, type ButtonProps }', to: 'export { type ButtonProps }', expect: ['G6:export'], skip: 'G3,G4,G5' },
-  { name: 'spec edited without approval', file: S, from: "purpose: 'Runs one action.", to: "purpose: 'Runs an action.", expect: ['G1:approval'], skip: 'G3,G4,G5' },
+// ── G2 rule cases: synthetic snippets, a passing and a failing case for each rule ──
+// `check` is the finding name the case looks for. Snippets use the ids and files named here; 'x' is in no allowlist,
+// 'button' is in tone.allow, 'dialog' in shadow.floating, 'avatar' has a kind=agent scope, 'code-diff' is in fontMono.allow.
+interface SnippetCase { check: string; name: string; id: string; file: string; text: string; hit: boolean; run: (id: string, rel: string, text: string) => Hit[] }
+const snippetCases: SnippetCase[] = [
+  { check: 'tone', name: 'plain props, no tone', id: 'x', file: 'x/x.tsx', hit: false, text: "interface XProps { label: string }\nexport const X = ({ label }: XProps) => <span data-slot=\"x\">{label}</span>;\n", run: toneHits },
+  { check: 'tone', name: 'tone in a props type', id: 'x', file: 'x/x.tsx', hit: true, text: "export interface XProps { tone?: 'a' | 'b' }\n", run: toneHits },
+  { check: 'tone', name: 'tone axis in cva', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('x', { variants: { tone: { a: 'bg-a', b: 'bg-b' } } });\n", run: toneHits },
+  { check: 'tone', name: 'tone key in a compound variant', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('x', { compoundVariants: [{ tone: 'a', className: 'bg-a' }] });\n", run: toneHits },
+  { check: 'tone', name: 'tone destructured from the props', id: 'x', file: 'x/x.tsx', hit: true, text: "interface XProps { label: string }\nexport const X = ({ tone, label }: XProps) => <span data-slot=\"x\">{label}{tone}</span>;\n", run: toneHits },
+  { check: 'tone', name: 'tone on the component part in a fixture', id: 'x', file: 'x/x.fixture.tsx', hit: true, text: 'export default <XItem tone="a" />;\n', run: toneHits },
+  { check: 'tone', name: 'tone on another component', id: 'x', file: 'x/x.fixture.tsx', hit: false, text: 'export default <Button tone="a" />;\n', run: toneHits },
+  { check: 'tone', name: 'tone on an allowed component', id: 'button', file: 'button/button.tsx', hit: false, text: "export interface ButtonProps { tone?: 'a' | 'b' }\n", run: toneHits },
+  { check: 'shadow-prop', name: 'plain props, no shadow', id: 'x', file: 'x/x.tsx', hit: false, text: 'export interface XProps { label: string }\n', run: shadowPropHits },
+  { check: 'shadow-prop', name: 'shadow prop in a props type', id: 'x', file: 'x/x.tsx', hit: true, text: 'export interface XProps { shadow?: boolean }\n', run: shadowPropHits },
+  { check: 'shadow-prop', name: 'shadow axis in cva', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('x', { variants: { shadow: { on: 'bg-a' } } });\n", run: shadowPropHits },
+  { check: 'shadow-prop', name: 'shadow on the component part', id: 'x', file: 'x/x.tsx', hit: true, text: 'export const X = () => <XItem shadow />;\n', run: shadowPropHits },
+  { check: 'shadow-prop', name: 'shadow prop on a floating component', id: 'dialog', file: 'dialog/dialog.tsx', hit: false, text: 'export interface DialogProps { shadow?: boolean }\n', run: shadowPropHits },
+  { check: 'font-mono', name: 'no monospace class', id: 'x', file: 'x/x.variants.ts', hit: false, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('text-ui text-text-primary');\n", run: fontMonoHits },
+  { check: 'font-mono', name: 'font-mono in cn()', id: 'x', file: 'x/x.tsx', hit: true, text: "import { cn } from '../../lib/cn.ts';\nexport const X = () => <span className={cn('font-mono text-ui')} />;\n", run: fontMonoHits },
+  { check: 'font-mono', name: 'font-mono behind a variant', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('text-ui hover:font-mono');\n", run: fontMonoHits },
+  { check: 'font-mono', name: 'font-mono on a code component', id: 'code-diff', file: 'code-diff/code-diff.tsx', hit: false, text: "import { cn } from '../../lib/cn.ts';\nexport const X = () => <span className={cn('font-mono')} />;\n", run: fontMonoHits },
+  { check: 'font-mono', name: 'text-mono without font-mono', id: 'x', file: 'x/x.tsx', hit: false, text: "import { cn } from '../../lib/cn.ts';\nexport const X = () => <span className={cn('text-mono')} />;\n", run: fontMonoHits },
+  { check: 'middle-dot', name: 'comma between parts', id: 'x', file: 'x/x.fixture.tsx', hit: false, text: 'export default <span>2 min, ready</span>;\n', run: (_id, rel, text) => middleDotHits(rel, text) },
+  { check: 'middle-dot', name: 'middle dot in JSX text', id: 'x', file: 'x/x.fixture.tsx', hit: true, text: 'export default <span>Ready · 2 min</span>;\n', run: (_id, rel, text) => middleDotHits(rel, text) },
+  { check: 'middle-dot', name: 'middle dot in a string literal', id: 'x', file: 'x/x.tsx', hit: true, text: "export const label = 'Ready · 2 min';\n", run: (_id, rel, text) => middleDotHits(rel, text) },
+  { check: 'middle-dot', name: 'middle dot in a template chunk', id: 'x', file: 'x/x.tsx', hit: true, text: "export const label = (n: number) => `${n} · min`;\n", run: (_id, rel, text) => middleDotHits(rel, text) },
+  { check: 'P2 spectrum', name: 'agent light in the agent variant', id: 'avatar', file: 'avatar/avatar.tsx', hit: false, text: "import { cva } from 'class-variance-authority';\nexport const avatarVariants = cva('size-8', { variants: { kind: { agent: 'agent-rim bg-surface-inverse', user: 'bg-surface-raised' } } });\n", run: principleHits },
+  { check: 'P2 spectrum', name: 'agent light in a component not listed', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('agent-rim bg-surface-inverse');\n", run: principleHits },
+  { check: 'P2 spectrum', name: 'agent light in another variant', id: 'avatar', file: 'avatar/avatar.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const avatarVariants = cva('', { variants: { kind: { user: 'agent-rim' } } });\n", run: principleHits },
+  { check: 'literal-color', name: 'classes only', id: 'x', file: 'x/x.tsx', hit: false, text: 'export const X = () => <span className="bg-surface-raised text-text-primary" />;\n', run: (_id, rel, text) => literalColorHits(rel, text) },
+  { check: 'literal-color', name: 'literal colour in a string', id: 'x', file: 'x/x.tsx', hit: true, text: "export const tint = 'oklch(0.5 0.1 250)';\n", run: (_id, rel, text) => literalColorHits(rel, text) },
 ];
 
-const reports = mkdtempSync(join(tmpdir(), 'caustic-selftest-'));
-let failed = 0;
-for (const m of mutations) {
-  const original = readFileSync(m.file, 'utf8');
-  if (!original.includes(m.from)) { console.log(`?? ${m.name}: mutation anchor not found`); failed++; continue; }
-  writeFileSync(m.file, original.replace(m.from, m.to));
-  // A killed run (memory cap, Ctrl-C) must not leave the mutation in the component.
-  const restore = () => { writeFileSync(m.file, original); process.exit(130); };
-  process.once('SIGTERM', restore); process.once('SIGINT', restore);
-  try {
-    try {
-      execFileSync(process.execPath, ['--import', 'tsx', join(root, 'packages/gateway/src/cli.ts'), 'button', ...(m.skip ? [`--skip=${m.skip}`] : [])], { env: { ...process.env, CAUSTIC_SELFTEST: '1', CAUSTIC_REPORTS_DIR: reports }, stdio: 'pipe', timeout: 600000 });
-    } catch { /* non-zero exit is the expected outcome */ }
-    const report = JSON.parse(readFileSync(join(reports, 'button', 'report.json'), 'utf8'));
-    const got = new Set<string>(report.findings.filter((f: any) => f.blocking).map((f: any) => `${f.gate}:${f.check}`));
-    const missing = m.expect.filter(e => !got.has(e));
-    if (missing.length) { failed++; console.log(`MISS ${m.name}: gate did not report ${missing.join(', ')} (got ${[...got].join(', ') || 'nothing'})`); }
-    else console.log(`CATCH ${m.name}: ${m.expect.join(', ')}`);
-  } finally { writeFileSync(m.file, original); process.off('SIGTERM', restore); process.off('SIGINT', restore); }
+const dir = mkdtempSync(join(tmpdir(), 'caustic-selftest-'));
+let snippetFailed = 0;
+try {
+  for (const k of snippetCases) {
+    const path = join(dir, k.file);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, k.text);
+    const mine = k.run(k.id, k.file, readFileSync(path, 'utf8')).filter(h => h.check === k.check);
+    const ok = k.hit ? mine.length > 0 : mine.length === 0;
+    if (!ok) snippetFailed++;
+    console.log(`${ok ? (k.hit ? 'CATCH' : 'PASS ') : 'MISS '} ${k.check} ${k.name}${ok ? '' : `: expected ${k.hit ? 'a hit' : 'no hit'}, got ${mine.map(h => `${h.where} ${h.message}`).join(' | ') || 'nothing'}`}`);
+  }
+} finally {
+  rmSync(dir, { recursive: true, force: true });
 }
-console.log(`\n${mutations.length - failed}/${mutations.length} mutations caught`);
-process.exit(failed || ruleFailed ? 1 : 0);
+console.log(`\n${snippetCases.length - snippetFailed}/${snippetCases.length} G2 rule cases correct`);
+process.exit(ruleFailed || snippetFailed ? 1 : 0);

@@ -25,7 +25,6 @@
     "zod": "4.6.5"
   },
   "devDependencies": {
-    "@caustic/spec": "workspace:*",
     "typescript": "5.9.3"
   }
 }

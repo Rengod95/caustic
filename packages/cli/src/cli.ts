@@ -206,7 +206,7 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
 }
 
 function showData(c: CatalogComponent, depth: Depth) {
-  const brief = { id: c.id, name: c.name, category: c.category, status: c.status, intent: c.intent, roles: c.roles, alsoFits: c.alsoFits, placement: c.placement, import: c.import, parts: c.parts.map(p => ({ name: p.name, slot: p.slot, el: p.el, ...(p.parent ? { parent: p.parent } : {}) })) };
+  const brief = { id: c.id, name: c.name, category: c.category, intent: c.intent, roles: c.roles, alsoFits: c.alsoFits, placement: c.placement, import: c.import, parts: c.parts.map(p => ({ name: p.name, slot: p.slot, el: p.el, ...(p.parent ? { parent: p.parent } : {}) })) };
   if (depth === 'brief') return brief;
   const api = { ...brief, exports: c.exports, exportProps: c.exportProps, props: Object.fromEntries(Object.entries(c.props).map(([k, v]) => [k, { type: v.type, ...(v.default !== undefined ? { default: v.default } : {}), required: v.required, ...(v.values ? { values: v.values } : {}), ...(v.deprecated ? { deprecated: true } : {}) }])), variants: Object.fromEntries(Object.entries(c.variants).map(([k, v]) => [k, { values: v.values, default: v.default }])), ...(c.sizes ? { sizes: c.sizes } : {}), events: c.events, a11y: { labelRequired: c.a11y.labelRequired }, flags: c.flags };
   if (depth === 'api') return api;
@@ -215,7 +215,7 @@ function showData(c: CatalogComponent, depth: Depth) {
 
 function showText(c: CatalogComponent, depth: Depth): string[] {
   const lines = [
-    `${c.name} (${c.id}) · ${c.category} · ${c.status}`,
+    `${c.name} (${c.id}) · ${c.category}`,
     c.intent,
     `roles: ${c.roles.join(', ')}${c.alsoFits.length ? ` · also fits: ${c.alsoFits.join(', ')}` : ''}`,
     `placement: ${c.placement.join(', ')}`,

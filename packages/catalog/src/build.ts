@@ -1,51 +1,54 @@
-// Generates dist/catalog.json and dist/llms.txt from the specs, the component sources, the fixtures, the tokens and the
-// authored entries and recipes. Everything the code can say is derived here; entries only add routing data.
+// Generates dist/catalog.json and dist/llms.txt from the component sources (packages/react/src/components), their fixtures,
+// the tokens, the gateway principles and the authored entries and recipes. Everything the code can say is read from it:
+// exports, props with defaults and TSDoc (TypeScript checker), variant axes and defaults (cva), data-slot elements (JSX),
+// examples (fixtures), sibling imports and the flags. An entry adds routing data and one note per prop, event or variant;
+// a note that the code does not back fails the check.
 //   pnpm catalog          write dist (missing entries are listed, not fatal)
-//   pnpm catalog:check    write nothing; exit 1 when dist is stale, an entry or recipe is invalid, a spec has no entry
-//                         or an entry has no spec
-// Spec `usage` is never read: it mixes internal history with guidance.
+//   pnpm catalog:check    write nothing; exit 1 when dist is stale, an entry or recipe is invalid, a component folder has
+//                         no entry, an entry has no folder, or a note names a prop, event or variant the code does not have
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
-import { ComponentSpec } from '@caustic/spec';
-import { readSpec, specIds } from '@caustic/spec/node';
+import { z } from 'zod';
 import { placements, roles, type Placement, type Role } from './roles.ts';
-import { CatalogEntry, Recipe, type Catalog, type CatalogComponent, type CatalogPart, type CatalogProp } from './schema.ts';
+import { CatalogEntry, Recipe, type Catalog, type CatalogComponent, type CatalogPart, type CatalogProp, type CatalogSlot } from './schema.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pkgDir = join(here, '..');
 const root = join(pkgDir, '..', '..');
 const componentsDir = join(root, 'packages/react/src/components');
 const tokensDist = join(root, 'packages/tokens/dist');
+const principlesFile = join(root, 'packages/gateway/src/principles.json');
 const distDir = join(pkgDir, 'dist');
 const EXAMPLE_MAX_LINES = 60;
 
 const checkMode = process.argv.includes('--check');
-const problems = { invalid: [] as string[], missing: [] as string[], orphan: [] as string[] };
+const problems: Record<'invalid' | 'missing' | 'orphan', string[]> = { invalid: [], missing: [], orphan: [] };
 const rel = (f: string) => relative(root, f);
+const errorMessage = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+type Literal = string | number | boolean;
 
 // ---- sources ----
 
-const readJson = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
-const tsFiles = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.ts')).sort() : []);
-const loadDefault = async (file: string) => (await import(pathToFileURL(file).href)).default as unknown;
+const readJsonFile = (f: string): unknown => JSON.parse(readFileSync(f, 'utf8'));
+const Version = z.object({ version: z.string() });
+const Allowlist = z.object({ spacingSteps: z.array(z.number()), durationNames: z.array(z.string()), fontWeights: z.array(z.string()) });
+const PrinciplesFile = z.object({ agent: z.record(z.string(), z.unknown()), floating: z.record(z.string(), z.unknown()), field: z.array(z.string()) });
+type PrinciplesFile = z.infer<typeof PrinciplesFile>;
 
-async function loadSpecs(): Promise<Map<string, ComponentSpec>> {
-  const out = new Map<string, ComponentSpec>();
-  for (const id of specIds()) {
-    try {
-      const parsed = ComponentSpec.safeParse(await readSpec(id));
-      if (parsed.success) out.set(id, parsed.data);
-      else problems.invalid.push(`spec ${id}: ${parsed.error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
-    } catch (e) {
-      problems.invalid.push(`spec ${id}: ${(e as Error).message}`);
-    }
-  }
-  return out;
+/** Folder names under components/, in name order. */
+const folders = readdirSync(componentsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
+const hasIndex = (id: string) => existsSync(join(componentsDir, id, 'index.ts'));
+const tsFiles = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.ts')).sort() : []);
+
+async function loadDefault(file: string): Promise<unknown> {
+  const mod: unknown = await import(pathToFileURL(file).href);
+  return typeof mod === 'object' && mod !== null && 'default' in mod ? mod.default : undefined;
 }
 
-async function loadAuthored<T>(dir: string, schema: { safeParse(v: unknown): { success: true; data: T } | { success: false; error: { issues: { path: PropertyKey[]; message: string }[] } } }, kind: string) {
+async function loadAuthored<T extends { id: string }>(dir: string, schema: z.ZodType<T>, kind: string): Promise<Map<string, T>> {
   const out = new Map<string, T>();
   for (const file of tsFiles(dir)) {
     const path = join(dir, file);
@@ -56,11 +59,10 @@ async function loadAuthored<T>(dir: string, schema: { safeParse(v: unknown): { s
         problems.invalid.push(`${kind} ${rel(path)}: ${parsed.error.issues.map(i => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; ')}`);
         continue;
       }
-      const id = (parsed.data as { id: string }).id;
-      if (id !== fileId) { problems.invalid.push(`${kind} ${rel(path)}: id "${id}" does not match the file name`); continue; }
-      out.set(id, parsed.data);
+      if (parsed.data.id !== fileId) { problems.invalid.push(`${kind} ${rel(path)}: id "${parsed.data.id}" does not match the file name`); continue; }
+      out.set(parsed.data.id, parsed.data);
     } catch (e) {
-      problems.invalid.push(`${kind} ${rel(path)}: ${(e as Error).message}`);
+      problems.invalid.push(`${kind} ${rel(path)}: ${errorMessage(e)}`);
     }
   }
   return out;
@@ -69,6 +71,13 @@ async function loadAuthored<T>(dir: string, schema: { safeParse(v: unknown): { s
 // ---- TypeScript source analysis ----
 
 const sourceFile = (file: string) => ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+
+/** The non-fixture .ts and .tsx files of a component folder, in name order. */
+const sourceFilesOf = (id: string): string[] =>
+  readdirSync(join(componentsDir, id))
+    .filter(f => /\.tsx?$/.test(f) && !f.endsWith('.fixture.tsx'))
+    .sort()
+    .map(f => join(componentsDir, id, f));
 
 /** Value exports (not types) of a component's index.ts, in source order. */
 function valueExports(file: string): string[] {
@@ -95,20 +104,20 @@ function sourceOf(sf: ts.SourceFile, start: number, end: number): string {
   const lineStart = sf.text.lastIndexOf('\n', start - 1) + 1;
   const text = ' '.repeat(start - lineStart) + sf.text.slice(start, end);
   const lines = text.split('\n');
-  const indents = lines.filter(l => l.trim()).map(l => l.match(/^ */)![0].length);
+  const indents = lines.filter(l => l.trim()).map(l => (l.match(/^ */)?.[0] ?? '').length);
   const min = indents.length ? Math.min(...indents) : 0;
   return lines.map(l => l.slice(min)).join('\n').trim();
 }
 
 /** JSX source of each fixture example, keyed by example id, as candidates from most to least complete: the example
  *  with the fixture-local helpers it references (constants, small components), then the example alone. Block bodies
- *  keep their statements unless they only return. */
+ *  keep their statements unless they only return. An example whose source cannot be read maps to no candidates. */
 function fixtureExamples(file: string): Map<string, string[]> {
   const out = new Map<string, string[]>();
   if (!existsSync(file)) return out;
   const sf = sourceFile(file);
   const consts = new Map<string, ts.Expression>();
-  const visitConsts = (n: ts.Node) => {
+  const visitConsts = (n: ts.Node): void => {
     if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer) consts.set(n.name.text, n.initializer);
     ts.forEachChild(n, visitConsts);
   };
@@ -123,15 +132,15 @@ function fixtureExamples(file: string): Map<string, string[]> {
   const helpersOf = (node: ts.Node): ts.Statement[] => {
     const used = new Set<ts.Statement>();
     const queue: ts.Node[] = [node];
-    while (queue.length) {
-      const walk = (n: ts.Node) => {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const walk = (n: ts.Node): void => {
         if (ts.isIdentifier(n)) {
           const st = topLevel.get(n.text);
           if (st && !used.has(st) && !(st.pos <= node.pos && node.end <= st.end)) { used.add(st); queue.push(st); }
         }
         ts.forEachChild(n, walk);
       };
-      walk(queue.shift()!);
+      walk(next);
     }
     return sf.statements.filter(st => used.has(st));
   };
@@ -142,9 +151,12 @@ function fixtureExamples(file: string): Map<string, string[]> {
     let body: ts.Node = fn.body;
     let code: string | undefined;
     if (ts.isBlock(body)) {
-      const only = body.statements.length === 1 ? body.statements[0] : undefined;
+      const statements = body.statements;
+      const only = statements.length === 1 ? statements[0] : undefined;
+      const first = statements[0];
+      const last = statements[statements.length - 1];
       if (only && ts.isReturnStatement(only) && only.expression) body = only.expression;
-      else if (body.statements.length) code = sourceOf(sf, body.statements[0]!.getStart(sf), body.statements[body.statements.length - 1]!.getEnd());
+      else if (first && last) code = sourceOf(sf, first.getStart(sf), last.getEnd());
       else return [];
     }
     if (code === undefined) {
@@ -154,7 +166,7 @@ function fixtureExamples(file: string): Map<string, string[]> {
     const helpers = helpersOf(fn).map(st => sourceOf(sf, st.getStart(sf), st.getEnd()));
     return helpers.length ? [[...helpers, code].join('\n\n'), code] : [code];
   };
-  const visit = (n: ts.Node) => {
+  const visit = (n: ts.Node): void => {
     if (ts.isPropertyAssignment(n) && keyText(n.name) === 'examples') {
       const obj = resolve(n.initializer);
       if (obj && ts.isObjectLiteralExpression(obj)) {
@@ -162,8 +174,7 @@ function fixtureExamples(file: string): Map<string, string[]> {
           const key = p.name && keyText(p.name);
           if (!key) continue;
           const fn = ts.isPropertyAssignment(p) ? resolve(p.initializer) : ts.isMethodDeclaration(p) ? p : ts.isShorthandPropertyAssignment(p) ? consts.get(p.name.text) : undefined;
-          const code = candidates(fn);
-          if (code.length) out.set(key, code);
+          out.set(key, candidates(fn));
         }
       }
       return;
@@ -174,142 +185,467 @@ function fixtureExamples(file: string): Map<string, string[]> {
   return out;
 }
 
-// ---- derivation ----
+// ---- props, events and defaults (TypeScript checker) ----
 
-/** String-literal members of a union type written as text, or undefined when any member is not a string literal. */
-function literalValues(type: string): string[] | undefined {
-  const members = type.split('|').map(s => s.trim()).filter(Boolean);
-  if (!members.length) return undefined;
-  const values: string[] = [];
-  for (const m of members) {
-    const lit = m.match(/^'([^']*)'$|^"([^"]*)"$/);
-    if (!lit) return undefined;
-    values.push(lit[1] ?? lit[2] ?? '');
-  }
-  return values;
-}
+/** A prop as the checker reads it from an export's first parameter. */
+type RawProp = {
+  name: string;
+  type: string;
+  required: boolean;
+  /** String-literal members of the type, when every member is one. */
+  values?: string[];
+  /** Set when the prop is a function: the text of its first parameter type ('' when it takes none). */
+  payload?: string;
+  /** TSDoc comment text of the prop. */
+  doc: string;
+  deprecated: boolean;
+  /** Declared only by @types/react: HTML attributes and handlers such as disabled or onClick. */
+  html: boolean;
+  /** Literal default in the export's destructured first parameter, `({ size = 'md' })`. */
+  defaultValue?: Literal;
+};
 
-const pascal = (s: string) => s.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
-const truthy = (v: unknown) => (typeof v === 'object' && v !== null ? Object.keys(v).length > 0 : Boolean(v));
+const literalOf = (e: ts.Expression): Literal | undefined => {
+  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return e.text;
+  if (ts.isNumericLiteral(e)) return Number(e.text);
+  if (e.kind === ts.SyntaxKind.TrueKeyword) return true;
+  if (e.kind === ts.SyntaxKind.FalseKeyword) return false;
+  if (ts.isPrefixUnaryExpression(e) && e.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(e.operand)) return -Number(e.operand.text);
+  return undefined;
+};
 
-/** Compound part exports matched to slots by name (Root + PascalCase(slot)); a part's parent is the nearest ancestor
- *  slot that has an export, or the root component. Exports that match no slot are listed without a slot or parent. */
-function deriveParts(spec: ComponentSpec, exports: string[]): CatalogPart[] {
-  const slotByExport = new Map<string, ComponentSpec['slots'][number]>();
-  for (const slot of spec.slots) if (slot.name !== 'root') slotByExport.set(spec.name + pascal(slot.name), slot);
-  const exportBySlot = new Map<string, string>([['root', spec.name]]);
-  for (const [name, slot] of slotByExport) if (exports.includes(name)) exportBySlot.set(slot.name, name);
-  const slots = new Map(spec.slots.map(s => [s.name, s]));
-  const parentOf = (slotName: string): string | undefined => {
-    let cur = slots.get(slotName)?.parent;
-    for (let guard = 0; cur && guard < 20; guard++) {
-      const name = exportBySlot.get(cur);
-      if (name) return name;
-      cur = slots.get(cur)?.parent;
-    }
-    return undefined;
-  };
-  const parts: CatalogPart[] = [];
-  for (const name of exports) {
-    if (name === spec.name || !/^[A-Z]/.test(name)) continue;
-    const slot = slotByExport.get(name);
-    if (slot && exports.includes(name)) {
-      const parent = parentOf(slot.name);
-      parts.push({ name, slot: slot.name, el: slot.el, ...(parent ? { parent } : {}), required: slot.required, description: slot.description });
-    } else {
-      parts.push({ name, slot: '', el: '', required: false, description: '' });
+/** The function a declaration defines: a function, an arrow, or a call wrapping one (forwardRef). */
+function functionOf(node: ts.Node | undefined): ts.FunctionLikeDeclaration | undefined {
+  if (!node) return undefined;
+  if (ts.isFunctionDeclaration(node) || ts.isArrowFunction(node) || ts.isFunctionExpression(node)) return node;
+  if (ts.isVariableDeclaration(node)) return functionOf(node.initializer);
+  if (ts.isParenthesizedExpression(node)) return functionOf(node.expression);
+  if (ts.isCallExpression(node)) {
+    for (const arg of node.arguments) {
+      const fn = functionOf(arg);
+      if (fn) return fn;
     }
   }
-  return parts;
+  return undefined;
 }
 
-type ImplProp = { type: string; required: boolean; values?: string[] };
+/** Literal defaults of a component's props destructuring: `({ size = 'md', loading = false })` in the first parameter,
+ *  or `const { size = 'md' } = props` at the top of the body when the parameter is a plain name. */
+function destructuringDefaults(decl: ts.Node): Map<string, Literal> {
+  const out = new Map<string, Literal>();
+  const fn = functionOf(decl);
+  const param = fn?.parameters[0];
+  if (!fn || !param) return out;
+  const patterns: ts.ObjectBindingPattern[] = [];
+  if (ts.isObjectBindingPattern(param.name)) {
+    patterns.push(param.name);
+  } else if (ts.isIdentifier(param.name) && fn.body && ts.isBlock(fn.body)) {
+    for (const st of fn.body.statements) {
+      if (!ts.isVariableStatement(st)) continue;
+      for (const d of st.declarationList.declarations) {
+        if (ts.isObjectBindingPattern(d.name) && d.initializer && ts.isIdentifier(d.initializer) && d.initializer.text === param.name.text) patterns.push(d.name);
+      }
+    }
+  }
+  for (const pattern of patterns) {
+    for (const el of pattern.elements) {
+      const value = el.initializer ? literalOf(el.initializer) : undefined;
+      const key = el.propertyName ?? el.name;
+      if (value !== undefined && (ts.isIdentifier(key) || ts.isStringLiteral(key))) out.set(key.text, value);
+    }
+  }
+  return out;
+}
 
-/** Props each PascalCase export of every component accepts, read with the TypeScript checker from the first parameter
- *  of its call signature. Props declared only by @types/react (HTML attributes, key, ref …) are left out. */
-function implementationProps(ids: string[]): Map<string, Record<string, Record<string, ImplProp>>> {
-  const files = ids.map(id => join(componentsDir, id, 'index.ts')).filter(existsSync);
-  const program = ts.createProgram(files, {
+/** The checker program over the given files: the component index and source files, with what they import. */
+function makeProgram(files: string[]): ts.Program {
+  return ts.createProgram(files, {
     jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, moduleResolution: ts.ModuleResolutionKind.Bundler,
     allowImportingTsExtensions: true, noEmit: true, skipLibCheck: true, strict: true, types: [],
   });
+}
+
+/** The type a prop's declaration writes, without a trailing `| undefined`, when the declaration has a type node. */
+function declaredTypeText(p: ts.Symbol): string | undefined {
+  const d = p.valueDeclaration;
+  if (!d || !(ts.isPropertySignature(d) || ts.isPropertyDeclaration(d)) || !d.type) return undefined;
+  return d.type.getText(d.getSourceFile()).replace(/\s*\|\s*undefined$/, '');
+}
+
+/** Props of every PascalCase export of each component, read with the TypeScript checker from the first parameter of the
+ *  export's call signature. */
+function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<string, RawProp[]>> {
   const tc = program.getTypeChecker();
-  const out = new Map<string, Record<string, Record<string, ImplProp>>>();
+  // Aliases such as ReactNode print by name, as the spec did; the full text is kept (no truncation).
+  const text = (t: ts.Type) => tc.typeToString(t, undefined, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope);
+  const out = new Map<string, Map<string, RawProp[]>>();
   for (const id of ids) {
     const sf = program.getSourceFile(join(componentsDir, id, 'index.ts'));
     const mod = sf && tc.getSymbolAtLocation(sf);
     if (!mod) continue;
-    const byExport: Record<string, Record<string, ImplProp>> = {};
+    const byExport = new Map<string, RawProp[]>();
     for (const exp of tc.getExportsOfModule(mod)) {
       if (!/^[A-Z]/.test(exp.name)) continue;
       const sym = exp.flags & ts.SymbolFlags.Alias ? tc.getAliasedSymbol(exp) : exp;
       const decl = sym.valueDeclaration;
-      const sig = decl && tc.getTypeOfSymbolAtLocation(sym, decl).getCallSignatures()[0];
-      const param = sig?.parameters[0];
-      if (!decl || !param) continue;
-      const props: Record<string, ImplProp> = {};
+      if (!decl) continue;
+      const param = tc.getTypeOfSymbolAtLocation(sym, decl).getCallSignatures()[0]?.parameters[0];
+      if (!param) continue;
+      const defaults = destructuringDefaults(decl);
+      const props: RawProp[] = [];
       for (const p of tc.getTypeOfSymbolAtLocation(param, decl).getProperties()) {
-        if ((p.declarations ?? []).every(d => d.getSourceFile().fileName.includes('@types/react'))) continue;
-        const t = tc.getNonNullableType(tc.getTypeOfSymbolAtLocation(p, decl));
-        const members = t.isUnion() ? t.types : [t];
-        const values = members.every(m => m.isStringLiteral()) ? members.map(m => (m as ts.StringLiteralType).value) : undefined;
-        props[p.name] = { type: tc.typeToString(t), required: !(p.flags & ts.SymbolFlags.Optional), ...(values ? { values } : {}) };
+        const type = tc.getNonNullableType(tc.getTypeOfSymbolAtLocation(p, decl));
+        const members = type.isUnion() ? type.types : [type];
+        const strings = members.flatMap(m => (m.isStringLiteral() ? [m.value] : []));
+        const signature = type.getCallSignatures()[0];
+        const firstParam = signature?.parameters[0];
+        const def = defaults.get(p.name);
+        const html = (p.declarations ?? []).every(d => d.getSourceFile().fileName.includes('@types/react'));
+        props.push({
+          name: p.name,
+          // A prop the component declares keeps the type as written (ReactNode, not its expansion); HTML props use the checker.
+          type: (html ? undefined : declaredTypeText(p)) ?? text(type),
+          required: !(p.flags & ts.SymbolFlags.Optional),
+          doc: ts.displayPartsToString(p.getDocumentationComment(tc)).trim(),
+          deprecated: p.getJsDocTags(tc).some(tag => tag.name === 'deprecated'),
+          html,
+          ...(strings.length === members.length ? { values: strings } : {}),
+          ...(signature ? { payload: firstParam ? text(tc.getTypeOfSymbolAtLocation(firstParam, decl)) : '' } : {}),
+          ...(def !== undefined ? { defaultValue: def } : {}),
+        });
       }
-      byExport[exp.name] = Object.fromEntries(Object.entries(props).sort(([a], [b]) => a.localeCompare(b)));
+      props.sort((a, b) => a.name.localeCompare(b.name));
+      byExport.set(exp.name, props);
     }
     out.set(id, byExport);
   }
   return out;
 }
 
-/** Implementation props merged with the spec's documentation: type text and values from the code, description,
- *  default and deprecation from the spec when it documents the prop. */
-function mergeProps(spec: ComponentSpec, impl: Record<string, ImplProp>): Record<string, CatalogProp> {
-  const out: Record<string, CatalogProp> = {};
-  for (const [name, p] of Object.entries(impl)) {
-    // The spec documents props for the whole component; its note applies to this export only when the values agree
-    // (CardTitle's as="h2" says nothing about another export's as prop).
-    const spec_ = spec.props[name];
-    const docValues = spec_ && literalValues(spec_.type);
-    const fits = !p.values || !docValues || (docValues.some(v => p.values!.includes(v)) && (typeof spec_?.default !== 'string' || p.values.includes(spec_.default)));
-    const doc = fits ? spec_ : undefined;
-    const type = doc && (p.type.length > 100 || p.type === 'any') ? doc.type : p.type;
-    out[name] = {
-      type,
-      ...(doc?.default !== undefined ? { default: doc.default } : {}),
-      required: p.required,
-      description: doc?.description ?? '',
-      ...(p.values ? { values: p.values } : {}),
-      ...(doc && /^deprecated/i.test(doc.description) ? { deprecated: true } : {}),
-    };
-    // Values the code still accepts but the spec no longer lists are legacy aliases (a 1.0 tone kept as an alias).
-    const legacy = doc && docValues && p.values?.filter(v => !docValues.includes(v));
-    if (legacy?.length) out[name]!.deprecatedValues = legacy;
+// ---- variants (cva) ----
+
+type Axis = { values: string[]; default?: Literal };
+
+const keyOf = (name: ts.PropertyName): string | undefined => (ts.isIdentifier(name) || ts.isStringLiteral(name) || ts.isNumericLiteral(name) ? name.text : undefined);
+
+/** The expression assigned to `key` in `obj`, if any. */
+function propertyOf(obj: ts.ObjectLiteralExpression, key: string): ts.Expression | undefined {
+  for (const p of obj.properties) {
+    if (ts.isPropertyAssignment(p) && keyOf(p.name) === key) return p.initializer;
+  }
+  return undefined;
+}
+
+/** The object literal an expression stands for: the literal itself, or the initializer of the constant it names, followed
+ *  through imports with the checker (`variants: { radius: radius2Class }`). */
+function objectLiteralOf(e: ts.Expression | undefined, tc: ts.TypeChecker, depth = 0): ts.ObjectLiteralExpression | undefined {
+  if (!e || depth > 8) return undefined;
+  if (ts.isObjectLiteralExpression(e)) return e;
+  if (ts.isParenthesizedExpression(e) || ts.isAsExpression(e) || ts.isSatisfiesExpression(e)) return objectLiteralOf(e.expression, tc, depth + 1);
+  if (ts.isIdentifier(e)) {
+    let sym = tc.getSymbolAtLocation(e);
+    if (sym && sym.flags & ts.SymbolFlags.Alias) sym = tc.getAliasedSymbol(sym);
+    const decl = sym?.valueDeclaration;
+    if (decl && ts.isVariableDeclaration(decl)) return objectLiteralOf(decl.initializer, tc, depth + 1);
+  }
+  return undefined;
+}
+
+/** The keys of an object literal, in source order. */
+const keysOf = (obj: ts.ObjectLiteralExpression): string[] =>
+  obj.properties.flatMap(p => {
+    const key = ts.isPropertyAssignment(p) ? keyOf(p.name) : undefined;
+    return key === undefined ? [] : [key];
+  });
+
+/** The `name: value` pairs of an object literal. */
+function assignments(obj: ts.ObjectLiteralExpression): [string, ts.Expression][] {
+  const out: [string, ts.Expression][] = [];
+  for (const p of obj.properties) {
+    if (!ts.isPropertyAssignment(p)) continue;
+    const key = keyOf(p.name);
+    if (key !== undefined) out.push([key, p.initializer]);
   }
   return out;
 }
 
-function deriveComponent(spec: ComponentSpec, entry: CatalogEntry, impl: Record<string, Record<string, ImplProp>>): CatalogComponent {
-  const dir = join(componentsDir, spec.id);
-  const exports = valueExports(join(dir, 'index.ts'));
-  const parts = deriveParts(spec, exports);
-  const props: Record<string, CatalogProp> = {};
-  for (const [name, p] of Object.entries(spec.props)) {
-    const values = literalValues(p.type);
-    props[name] = { type: p.type, ...(p.default !== undefined ? { default: p.default } : {}), required: p.required, description: p.description, ...(values ? { values } : {}), ...(/^deprecated/i.test(p.description) ? { deprecated: true } : {}) };
+/** Merges one cva config into the axes: values are the keys of `variants` in first-seen order; the default is the first
+ *  `defaultVariants` value declared for the axis. */
+function mergeCva(config: ts.ObjectLiteralExpression, axes: Map<string, Axis>, tc: ts.TypeChecker): void {
+  const variants = objectLiteralOf(propertyOf(config, 'variants'), tc);
+  if (!variants) return;
+  const defaults = objectLiteralOf(propertyOf(config, 'defaultVariants'), tc);
+  const declared = new Map<string, Literal>();
+  for (const [name, e] of defaults ? assignments(defaults) : []) {
+    const value = literalOf(e);
+    if (value !== undefined) declared.set(name, value);
   }
-  const exportProps = Object.fromEntries(Object.entries(impl).map(([name, ps]) => [name, mergeProps(spec, ps)]));
-  const code = fixtureExamples(join(dir, `${spec.id}.fixture.tsx`));
-  const examples = spec.examples.map(ex => {
-    const src = code.get(ex.id)?.find(c => c.split('\n').length < EXAMPLE_MAX_LINES);
-    return { id: ex.id, title: ex.title, ...(src ? { code: src } : {}) };
+  for (const [name, expr] of assignments(variants)) {
+    // An axis whose options are not a literal or a constant that names one keeps no values (it is left out of the output).
+    const options = objectLiteralOf(expr, tc);
+    const values = options ? keysOf(options) : [];
+    const axis = axes.get(name) ?? { values: [] };
+    const def = axis.default ?? declared.get(name);
+    axes.set(name, { values: [...axis.values, ...values.filter(v => !axis.values.includes(v))], ...(def !== undefined ? { default: def } : {}) });
+  }
+}
+
+/** Every cva axis of a component's files, read from the checker program so that shared option maps resolve. */
+function cvaAxes(program: ts.Program, files: string[]): Map<string, Axis> {
+  const tc = program.getTypeChecker();
+  const axes = new Map<string, Axis>();
+  for (const file of files) {
+    const sf = program.getSourceFile(file);
+    if (!sf) continue;
+    const visit = (n: ts.Node): void => {
+      if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'cva') {
+        const config = objectLiteralOf(n.arguments[1], tc);
+        if (config) mergeCva(config, axes, tc);
+      }
+      ts.forEachChild(n, visit);
+    };
+    visit(sf);
+  }
+  return axes;
+}
+
+/** A default for the catalog: the declared one, else the first value (an axis may declare none). */
+const defaultOf = (a: Axis): string => String(a.default ?? a.values[0] ?? '');
+
+// ---- slots and imports (JSX and import declarations) ----
+
+/** The slot name of a data-slot value: 'root' for the component's own id, the value without the `<id>-` prefix, else the
+ *  value itself. */
+const slotName = (id: string, dataSlot: string) => (dataSlot === id ? 'root' : dataSlot.startsWith(`${id}-`) ? dataSlot.slice(id.length + 1) : dataSlot);
+
+/** The literal data-slot of a JSX element, when it has one. */
+function dataSlotOf(n: ts.JsxOpeningLikeElement): string | undefined {
+  for (const attr of n.attributes.properties) {
+    if (ts.isJsxAttribute(attr) && ts.isIdentifier(attr.name) && attr.name.text === 'data-slot' && attr.initializer && ts.isStringLiteral(attr.initializer)) {
+      return attr.initializer.text;
+    }
+  }
+  return undefined;
+}
+
+/** The slot of the nearest ancestor JSX element that carries a literal data-slot. */
+function parentSlotOf(id: string, node: ts.Node): string | undefined {
+  for (let cur: ts.Node | undefined = node.parent; cur; cur = cur.parent) {
+    if (ts.isJsxElement(cur)) {
+      const dataSlot = dataSlotOf(cur.openingElement);
+      if (dataSlot !== undefined) return slotName(id, dataSlot);
+    }
+  }
+  return undefined;
+}
+
+const isMapCallback = (fn: ts.ArrowFunction | ts.FunctionExpression): boolean => {
+  const call = fn.parent;
+  return ts.isCallExpression(call) && ts.isPropertyAccessExpression(call.expression) && call.expression.name.text === 'map' && call.arguments.includes(fn);
+};
+
+/** True when the node sits inside a `&&`, a `?:` conditional or a `.map` callback of its file. */
+function isOptional(node: ts.Node): boolean {
+  for (let cur: ts.Node | undefined = node.parent; cur; cur = cur.parent) {
+    if (ts.isConditionalExpression(cur)) return true;
+    if (ts.isBinaryExpression(cur) && cur.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) return true;
+    if ((ts.isArrowFunction(cur) || ts.isFunctionExpression(cur)) && isMapCallback(cur)) return true;
+  }
+  return false;
+}
+
+/** The first lowercase string literal in an expression (the tag a `const Comp = asChild ? Slot : 'button'` renders). */
+function firstTagLiteral(e: ts.Node): string | undefined {
+  if (ts.isStringLiteral(e) && /^[a-z][a-z0-9-]*$/.test(e.text)) return e.text;
+  let found: string | undefined;
+  ts.forEachChild(e, child => {
+    found ??= firstTagLiteral(child);
+    return found !== undefined;
   });
-  const importNames = [spec.name, ...parts.map(p => p.name)];
+  return found;
+}
+
+/** The element a JSX tag renders: a lowercase intrinsic tag, a local constant's tag literal, or 'any'. */
+function tagOf(tag: ts.JsxTagNameExpression, sf: ts.SourceFile): string {
+  if (!ts.isIdentifier(tag)) return 'any';
+  if (/^[a-z]/.test(tag.text)) return tag.text;
+  let found: string | undefined;
+  const visit = (n: ts.Node): void => {
+    if (found !== undefined) return;
+    if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === tag.text && n.initializer) found = firstTagLiteral(n.initializer);
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return found ?? 'any';
+}
+
+/** Every data-slot element of the component's files, in source order; the first element of each data-slot value wins. */
+function slotsOf(id: string, files: string[]): CatalogSlot[] {
+  const out: CatalogSlot[] = [];
+  const seen = new Set<string>();
+  for (const file of files) {
+    const sf = sourceFile(file);
+    const visit = (n: ts.Node): void => {
+      if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) {
+        const dataSlot = dataSlotOf(n);
+        if (dataSlot !== undefined && !seen.has(dataSlot)) {
+          seen.add(dataSlot);
+          const element: ts.Node = ts.isJsxOpeningElement(n) ? n.parent : n;
+          const parent = parentSlotOf(id, element);
+          out.push({
+            slot: slotName(id, dataSlot),
+            dataSlot,
+            el: tagOf(n.tagName, sf),
+            ...(parent !== undefined ? { parent } : {}),
+            optional: isOptional(element),
+          });
+        }
+      }
+      ts.forEachChild(n, visit);
+    };
+    visit(sf);
+  }
+  return out;
+}
+
+const siblingOf = (specifier: string): string | undefined =>
+  (/^\.\.\/([a-z0-9-]+)(?:\/|$)/.exec(specifier) ?? /^(?:\.\.\/)+components\/([a-z0-9-]+)(?:\/|$)/.exec(specifier))?.[1];
+
+/** Sibling component folders that a component's files import or re-export from, in name order. */
+function usesOf(id: string, files: string[], known: Set<string>): string[] {
+  const out = new Set<string>();
+  for (const file of files) {
+    for (const st of sourceFile(file).statements) {
+      const spec = ts.isImportDeclaration(st) || ts.isExportDeclaration(st) ? st.moduleSpecifier : undefined;
+      if (!spec || !ts.isStringLiteral(spec)) continue;
+      const dep = siblingOf(spec.text);
+      if (dep && dep !== id && known.has(dep)) out.add(dep);
+    }
+  }
+  return [...out].sort();
+}
+
+// ---- derivation ----
+
+const pascal = (s: string) => s.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
+const recordOf = <T>(entries: [string, T][]): Record<string, T> => Object.fromEntries(entries);
+const noteOf = (notes: Record<string, string>, key: string) => (Object.hasOwn(notes, key) ? notes[key] : undefined);
+
+/** Compound part exports matched to slots by name (Name + PascalCase(slot)). A part's parent is the export of the nearest
+ *  ancestor slot that has one, or the main export. Exports that match no slot are listed without a slot or parent. */
+function deriveParts(name: string, slots: CatalogSlot[], exports: string[]): CatalogPart[] {
+  const bySlot = new Map<string, CatalogSlot>();
+  for (const s of slots) if (!bySlot.has(s.slot)) bySlot.set(s.slot, s);
+  const slotByExport = new Map<string, CatalogSlot>();
+  for (const [slot, s] of bySlot) if (slot !== 'root') slotByExport.set(name + pascal(slot), s);
+  const exportBySlot = new Map<string, string>([['root', name]]);
+  for (const [exp, s] of slotByExport) if (exports.includes(exp)) exportBySlot.set(s.slot, exp);
+  const parentOf = (slot: string): string | undefined => {
+    let cur = bySlot.get(slot)?.parent;
+    for (let guard = 0; cur !== undefined && guard < 20; guard++) {
+      const exp = exportBySlot.get(cur);
+      if (exp !== undefined) return exp;
+      cur = bySlot.get(cur)?.parent;
+    }
+    return undefined;
+  };
+  const parts: CatalogPart[] = [];
+  for (const exp of exports) {
+    if (exp === name || !/^[A-Z]/.test(exp)) continue;
+    const s = slotByExport.get(exp);
+    if (s) {
+      const parent = parentOf(s.slot);
+      parts.push({ name: exp, slot: s.slot, el: s.el, ...(parent !== undefined ? { parent } : {}), required: !s.optional, description: '' });
+    } else {
+      parts.push({ name: exp, slot: '', el: '', required: false, description: '' });
+    }
+  }
+  return parts;
+}
+
+/** A catalog prop from a checker prop: the entry note is the description when there is one, else the TSDoc. */
+function propEntry(p: RawProp, note: string | undefined, axes: Map<string, Axis>): [string, CatalogProp] {
+  const def = p.defaultValue ?? axes.get(p.name)?.default;
+  const deprecated = p.deprecated || /^deprecated/i.test(note ?? '');
+  return [p.name, {
+    type: p.values ? p.values.map(v => `'${v}'`).join(' | ') : p.type,
+    ...(def !== undefined ? { default: def } : {}),
+    required: p.required,
+    description: note ?? p.doc,
+    ...(p.values ? { values: p.values } : {}),
+    ...(deprecated ? { deprecated: true } : {}),
+  }];
+}
+
+/** A component as built, plus `pointer`: the entry has it, the schema's CatalogComponent type does not list it. */
+type EmittedComponent = CatalogComponent & { pointer: string[] };
+
+/** Drift: every note must name a prop, event or variant axis the code has. */
+function checkNotes(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>, axes: Map<string, Axis>): void {
+  const all = [...api.values()].flat();
+  for (const name of Object.keys(entry.props)) {
+    const known = all.some(p => p.name === name) || (name === 'size' && axes.has('size'));
+    if (!known) problems.invalid.push(`entry ${id}: note for prop "${name}" has no such prop in the code`);
+  }
+  for (const name of Object.keys(entry.events)) {
+    if (!all.some(p => p.name === name && p.payload !== undefined)) problems.invalid.push(`entry ${id}: note for event "${name}" has no such event in the code`);
+  }
+  for (const name of Object.keys(entry.variants)) {
+    if (!axes.has(name)) problems.invalid.push(`entry ${id}: note for variant "${name}" has no such variant in the code`);
+  }
+}
+
+function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>, known: Set<string>, principles: PrinciplesFile, program: ts.Program): EmittedComponent {
+  const name = pascal(id);
+  const exports = valueExports(join(componentsDir, id, 'index.ts'));
+  if (!exports.includes(name)) problems.invalid.push(`entry ${id}: index.ts does not export ${name}`);
+  const files = sourceFilesOf(id);
+  const axes = cvaAxes(program, files);
+  checkNotes(id, entry, api, axes);
+  const slots = slotsOf(id, files);
+  const parts = deriveParts(name, slots, exports);
+
+  // Events: the on* functions that are custom props, and the HTML handlers the entry documents. Parts first, the main
+  // export last so that it wins.
+  const isEvent = (p: RawProp) => p.payload !== undefined && /^on[A-Z]/.test(p.name);
+  const eventNote = (p: RawProp) => noteOf(entry.events, p.name);
+  const events: Record<string, { payload: string; when: string }> = {};
+  for (const [, raw] of [...api.entries()].sort(([a], [b]) => Number(a === name) - Number(b === name))) {
+    for (const p of raw) {
+      if (!isEvent(p) || (p.html && eventNote(p) === undefined)) continue;
+      events[p.name] = { payload: p.payload ?? '', when: eventNote(p) ?? '' };
+    }
+  }
+
+  // Props of the main export: the custom props, plus the HTML props the entry documents; events are not props.
+  const main = api.get(name) ?? [];
+  const props = recordOf(
+    main.filter(p => !isEvent(p) && (!p.html || noteOf(entry.props, p.name) !== undefined)).map(p => propEntry(p, noteOf(entry.props, p.name), axes)),
+  );
+  // Every export's custom props (events included), as the code declares them.
+  const exportProps = recordOf(
+    [...api].map(([exp, raw]): [string, Record<string, CatalogProp>] => [exp, recordOf(raw.filter(p => !p.html).map(p => propEntry(p, noteOf(entry.props, p.name), axes)))]),
+  );
+
+  const variants = recordOf(
+    [...axes].filter(([axis, a]) => axis !== 'size' && a.values.length > 0).map(([axis, a]): [string, CatalogComponent['variants'][string]] => {
+      const note = noteOf(entry.variants, axis);
+      return [axis, { values: a.values, default: defaultOf(a), ...(note !== undefined ? { description: note } : {}) }];
+    }),
+  );
+  const size = axes.get('size')?.values.length ? axes.get('size') : undefined;
+  const el = slots.find(s => s.slot === 'root')?.el ?? slots[0]?.el ?? 'any';
+  const importNames = [name, ...parts.map(p => p.name)];
+  const code = fixtureExamples(join(componentsDir, id, `${id}.fixture.tsx`));
+  const examples = [...code].map(([key, candidates]) => {
+    const src = candidates.find(c => c.split('\n').length < EXAMPLE_MAX_LINES);
+    const title = key.replace(/[-_]+/g, ' ');
+    return { id: key, title: title.charAt(0).toUpperCase() + title.slice(1), ...(src ? { code: src } : {}) };
+  });
   return {
-    id: spec.id,
-    name: spec.name,
-    category: spec.category,
-    status: spec.status,
+    id,
+    name,
+    category: entry.category,
     intent: entry.intent,
     roles: entry.roles,
     alsoFits: entry.alsoFits,
@@ -321,17 +657,23 @@ function deriveComponent(spec: ComponentSpec, entry: CatalogEntry, impl: Record<
     ...(entry.detail ? { detail: entry.detail } : {}),
     import: `import { ${importNames.join(', ')} } from '@caustic/react';`,
     exports,
-    el: spec.slots.find(sl => sl.name === 'root')?.el ?? spec.slots[0]?.el ?? 'any',
+    el,
     props,
     exportProps,
-    variants: spec.variants,
-    ...(spec.sizes ? { sizes: spec.sizes } : {}),
+    variants,
+    ...(size ? { sizes: { values: size.values, default: defaultOf(size) } } : {}),
     parts,
-    events: spec.events,
-    keyboard: spec.behavior.keyboard,
-    a11y: { labelRequired: spec.a11y.labelRequired, notes: spec.a11y.notes },
-    flags: { agent: truthy(spec.flags.agent), floating: truthy(spec.flags.floating), field: spec.flags.field },
-    uses: [...spec.composition.uses].sort(),
+    slots,
+    events,
+    keyboard: entry.keyboard,
+    pointer: entry.pointer,
+    a11y: { labelRequired: entry.a11y.labelRequired, notes: entry.a11y.notes },
+    flags: {
+      agent: Object.hasOwn(principles.agent, id),
+      floating: Object.hasOwn(principles.floating, id),
+      field: principles.field.includes(id),
+    },
+    uses: usesOf(id, files, known),
     usedBy: [],
     examples,
   };
@@ -340,7 +682,7 @@ function deriveComponent(spec: ComponentSpec, entry: CatalogEntry, impl: Record<
 /** Token names an author writes after a utility prefix, grouped. Read from the built Tailwind theme and allowlist. */
 function deriveTokens(): Record<string, string[]> {
   const css = readFileSync(join(tokensDist, 'theme.css'), 'utf8');
-  const allow = readJson(join(tokensDist, 'allowlist.json')) as { spacingSteps: number[]; durationNames: string[]; fontWeights: string[] };
+  const allow = Allowlist.parse(readJsonFile(join(tokensDist, 'allowlist.json')));
   const theme = css.slice(css.indexOf('@theme'), css.indexOf('\n}', css.indexOf('@theme')));
   const ns = (prefix: string) => [...theme.matchAll(new RegExp(`^\\s*--${prefix}-([a-z0-9][a-z0-9-]*?)(?:--[a-z-]+)?:`, 'gm'))].map(m => m[1] ?? '');
   const uniq = (xs: string[]) => [...new Set(xs)];
@@ -362,13 +704,16 @@ function deriveTokens(): Record<string, string[]> {
 // ---- assembly ----
 
 async function build() {
-  const specs = await loadSpecs();
   const entries = await loadAuthored<CatalogEntry>(join(here, 'entries'), CatalogEntry, 'entry');
   const recipes = await loadAuthored<Recipe>(join(here, 'recipes'), Recipe, 'recipe');
-  const known = new Set([...specs.keys(), ...specIds()]);
+  // A component folder is known when it has an index.ts or an entry.
+  const known = new Set(folders.filter(id => hasIndex(id) || entries.has(id)));
 
-  for (const id of specIds()) if (!entries.has(id)) problems.missing.push(id);
-  for (const id of entries.keys()) if (!known.has(id)) problems.orphan.push(id);
+  for (const id of folders) if (hasIndex(id) && !entries.has(id)) problems.missing.push(id);
+  for (const id of entries.keys()) {
+    if (!folders.includes(id)) problems.orphan.push(id);
+    else if (!hasIndex(id)) problems.invalid.push(`entry ${id}: component folder has no index.ts`);
+  }
   for (const [id, e] of entries) {
     const bad = [...e.pairs, ...e.consider.map(c => c.id)].filter(ref => !known.has(ref));
     if (bad.length) problems.invalid.push(`entry ${id}: unknown component ids ${bad.join(', ')}`);
@@ -380,13 +725,14 @@ async function build() {
     if (r.reference && !existsSync(join(root, r.reference))) problems.invalid.push(`recipe ${id}: reference ${r.reference} does not exist`);
   }
 
+  const principles = PrinciplesFile.parse(readJsonFile(principlesFile));
+  const ids = [...entries.keys()].filter(id => folders.includes(id) && hasIndex(id)).sort();
+  const program = makeProgram(ids.flatMap(id => [join(componentsDir, id, 'index.ts'), ...sourceFilesOf(id)]).filter(existsSync));
+  const apis = readExportProps(program, ids);
   const components: Record<string, CatalogComponent> = {};
-  const ids = [...entries.keys()].filter(id => specs.has(id)).sort();
-  const impl = implementationProps(ids);
   for (const id of ids) {
-    const spec = specs.get(id);
     const entry = entries.get(id);
-    if (spec && entry) components[id] = deriveComponent(spec, entry, impl.get(id) ?? {});
+    if (entry) components[id] = deriveComponent(id, entry, apis.get(id) ?? new Map<string, RawProp[]>(), known, principles, program);
   }
   for (const c of Object.values(components)) for (const dep of c.uses) components[dep]?.usedBy.push(c.id);
   for (const c of Object.values(components)) c.usedBy.sort();
@@ -400,9 +746,9 @@ async function build() {
     placementIndex[p] = { description, components: Object.values(components).filter(c => c.placement.includes(p as Placement)).map(c => c.id) };
   }
 
-  const pkg = readJson(join(pkgDir, 'package.json')) as { version: string };
-  const reactPkg = readJson(join(root, 'packages/react/package.json')) as { version: string };
-  const tokensPkg = readJson(join(root, 'packages/tokens/package.json')) as { version: string };
+  const pkg = Version.parse(readJsonFile(join(pkgDir, 'package.json')));
+  const reactPkg = Version.parse(readJsonFile(join(root, 'packages/react/package.json')));
+  const tokensPkg = Version.parse(readJsonFile(join(root, 'packages/tokens/package.json')));
   const catalog: Catalog = {
     version: pkg.version,
     generatedFrom: `@caustic/react ${reactPkg.version}, @caustic/tokens ${tokensPkg.version}`,
@@ -410,7 +756,7 @@ async function build() {
     placements: placementIndex,
     components,
     // `reference` is a repo-internal path: validated above, never shipped.
-    recipes: Object.fromEntries([...recipes].sort(([a], [b]) => a.localeCompare(b)).map(([id, { reference: _reference, ...r }]) => [id, r])),
+    recipes: Object.fromEntries([...recipes].sort(([a], [b]) => a.localeCompare(b)).map(([id, { reference: _reference, ...r }]): [string, Omit<Recipe, 'reference'>] => [id, r])),
     tokens: deriveTokens(),
   };
   return { catalog, llms: llmsText(catalog) };
@@ -426,7 +772,7 @@ function llmsText(catalog: Catalog): string {
     '- `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.',
     '- `caustic show <id> --depth api` gives props, variants and events; `--depth full` adds example code.',
     '- `caustic tokens [group]` lists the token utilities; `caustic recipes` lists screen layouts.',
-    '- `caustic check <files>` checks code against the tokens and the component specs.',
+    '- `caustic check <files>` checks code against the tokens and the component API.',
     'Every command takes `--json`. Full data: @caustic/catalog/catalog.json.',
     '',
   ];
@@ -451,8 +797,8 @@ const report = (label: string, items: string[]) => {
   if (items.length) console.error(`${label} (${items.length}):\n${items.map(i => `  - ${i}`).join('\n')}`);
 };
 report('invalid', problems.invalid);
-report('specs without an entry (add packages/catalog/src/entries/<id>.ts)', problems.missing);
-report('entries without a spec', problems.orphan);
+report('component folders without an entry (add packages/catalog/src/entries/<id>.ts)', problems.missing);
+report('entries without a component folder', problems.orphan);
 
 const count = Object.keys(catalog.components).length;
 if (checkMode) {

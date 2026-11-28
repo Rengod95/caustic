@@ -19,7 +19,9 @@
     "catalog": "tsx packages/catalog/src/build.ts",
     "catalog:check": "tsx packages/catalog/src/build.ts --check",
     "caustic": "tsx packages/cli/src/bin.ts",
-    "test:check": "tsx --test packages/cli/tests/check/check.test.ts"
+    "test": "tsx --test packages/react/tests/*.test.ts packages/react/tests/*.test.tsx packages/cli/tests/check/check.test.ts",
+    "test:check": "tsx --test packages/cli/tests/check/check.test.ts",
+    "check:selftest": "tsx packages/gateway/src/selftest.ts"
   },
   "devDependencies": {
     "@tailwindcss/node": "4.3.3",
