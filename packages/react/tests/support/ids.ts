@@ -2,18 +2,24 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { componentsDir, scenariosDir } from './paths.ts';
 
+/** Optional CAUSTIC_ONLY=a,b limits the run to those component ids (for local iteration). */
+function only(ids: string[]): string[] {
+  const filter = (process.env.CAUSTIC_ONLY ?? '').split(',').map(part => part.trim()).filter(Boolean);
+  return filter.length === 0 ? ids : ids.filter(id => filter.includes(id));
+}
+
 /** Ids of the components that have a fixture (components/<id>/<id>.fixture.tsx), sorted. */
 export function fixtureIds(): string[] {
-  return readdirSync(componentsDir, { withFileTypes: true })
+  return only(readdirSync(componentsDir, { withFileTypes: true })
     .filter(entry => entry.isDirectory() && existsSync(join(componentsDir, entry.name, `${entry.name}.fixture.tsx`)))
     .map(entry => entry.name)
-    .sort();
+    .sort());
 }
 
 /** Ids that have a scenario file (tests/scenarios/<id>.scenarios.ts), sorted. */
 export function scenarioIds(): string[] {
-  return readdirSync(scenariosDir)
+  return only(readdirSync(scenariosDir)
     .filter(file => file.endsWith('.scenarios.ts'))
     .map(file => file.slice(0, -'.scenarios.ts'.length))
-    .sort();
+    .sort());
 }

@@ -78,7 +78,11 @@ function useCompact(enabled: boolean) {
       const clipped = names.some(n => n.scrollWidth > n.clientWidth + 0.5);
       if (level < 2 && clipped) {
         // Natural width: every head at its own width plus the 8px it keeps clear of the next rail.
-        need.current[level] = [...el.querySelectorAll<HTMLElement>('[data-slot="stepper-head"]')].reduce((w, h) => w + h.scrollWidth + 8, 0);
+        // A head's scrollWidth does not grow with a truncated name, so the clipped part of its texts is added.
+        need.current[level] = [...el.querySelectorAll<HTMLElement>('[data-slot="stepper-head"]')].reduce((w, h) => {
+          const clip = Math.max(0, ...[...h.querySelectorAll<HTMLElement>('[data-slot="stepper-label"], [data-slot="stepper-description"]')].map(t => t.scrollWidth - t.clientWidth));
+          return w + h.scrollWidth + clip + 8;
+        }, 0);
         setLevel(level + 1);
       } else if (level > 0 && el.clientWidth >= (need.current[level - 1] ?? Infinity)) setLevel(level - 1);
     };
