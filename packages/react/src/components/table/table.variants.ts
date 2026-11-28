@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Axes (FOUNDATION D8). Shadow is not an axis: a table rests on its edge, and only floating things take a height shadow.
 // Row heights follow the row scale: md is row-md (32), the default.
@@ -16,7 +17,7 @@ export type TableSize = (typeof TABLE_SIZES)[number];
 //   ghost    no fill, no edge: the grid sits on the page
 // A table is a layout component: it has no tone. Selected rows take fill-selected and the hover overlay is fill-hover,
 // both translucent, so they stack.
-export const tableVariants = cva('w-full overflow-hidden font-ui text-text', {
+export const tableVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva('w-full overflow-hidden font-ui text-text', {
   variants: {
     variant: {
       outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -32,7 +33,7 @@ export const tableVariants = cva('w-full overflow-hidden font-ui text-text', {
 /** Column header cell, the height of a row of the same size. Sticky at the top of the scroll area with its opaque
  *  raised fill, so rows pass under it. The divider is an inset shadow, not a border: a collapsed border stays in the
  *  grid and would not travel with the sticky cell. */
-export const tableHeadingVariants = cva('sticky top-0 z-10 whitespace-nowrap text-small font-medium text-text-tertiary', {
+export const tableHeadingVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xl" | null | undefined; dividers?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('sticky top-0 z-10 whitespace-nowrap text-small font-medium text-text-tertiary', {
   variants: {
     // The header reflects the face: outline = raised fill, set off by a line; subtle = muted fill and a line;
     // soft = a darker tint of the sunken fill, no line; ghost = no fill (page colour so rows pass under it), a hairline only.
@@ -53,7 +54,7 @@ export const tableHeadingVariants = cva('sticky top-0 z-10 whitespace-nowrap tex
 
 /** Body row: the row scale (row-sm 28, row-md 32, row-lg 36, row-xl 40). A hairline sits between rows (border, one step
  *  above border-subtle). Hover is fill-hover; a selected row is fill-selected. */
-export const tableRowVariants = cva('transition-colors duration-quick ease-standard', {
+export const tableRowVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xl" | null | undefined; selection?: "multiple" | "single" | null | undefined; dividers?: boolean | null | undefined; pickable?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('transition-colors duration-quick ease-standard', {
   variants: {
     size: { sm: 'h-row-sm', md: 'h-row-md', lg: 'h-row-lg', xl: 'h-row-xl' },
     // multiple (default, with or without checkboxes): the selected row takes fill-selected on the row itself.
@@ -80,7 +81,7 @@ export const tableRowVariants = cva('transition-colors duration-quick ease-stand
  *  content box in every size (28 − 2 × 4, 32 − 2 × 6, 36 − 2 × 8, 40 − 2 × 10), so a one-line cell sits centred and a
  *  two-line cell (name over email, avatar beside) keeps the same space above and below instead of touching the hairlines.
  *  Cells are vertically centred; regular weight in every size (emphasis belongs to the content, not the size). */
-export const tableCellVariants = cva('align-middle text-text transition-colors duration-quick ease-standard', {
+export const tableCellVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva('align-middle text-text transition-colors duration-quick ease-standard', {
   variants: {
     size: {
       sm: 'h-row-sm px-8 py-4 text-small',

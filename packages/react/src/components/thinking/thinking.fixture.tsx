@@ -1,9 +1,9 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Thinking } from './thinking.tsx';
 
 const thought = 'Dark surfaces need a lighter accent step to hold contrast.\nMoving accent/solid from 600 to 400 keeps the hue and passes on surface.';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'thinking',
   render: props => (
     <div className="w-420 max-w-full">
@@ -21,3 +21,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { IconEmphasisProvider } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import { Button } from '../button/button.tsx';
@@ -15,7 +15,7 @@ export interface SystemRowProps extends ComponentProps<'div'> {
 }
 
 /** A quiet transcript row for what the system did: a muted icon, one secondary line, at most one action. */
-export function SystemRow({ icon, actionLabel, onAction, className, children, ...props }: SystemRowProps) {
+export function SystemRow({ icon, actionLabel, onAction, className, children, ...props }: SystemRowProps): JSX.Element {
   return (
     <div data-slot="system-row" className={cn(systemRowVariants(), className)} {...props}>
       {icon != null && <span data-slot="system-row-icon" aria-hidden className={systemRowIconVariants()}><IconEmphasisProvider value="muted">{icon}</IconEmphasisProvider></span>}

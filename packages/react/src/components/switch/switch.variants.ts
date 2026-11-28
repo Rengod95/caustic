@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // tone sets the --tone-* slots the on state reads. neutral is ink (the default); the status tones colour the on state only.
 // variant picks how the track carries it:
 //   solid   off: text-disabled track; on: tone solid track, thumb white (control-thumb) on every status tone (default)
 //   subtle  off: a darker track with a border; on: tone wash track, tone solid thumb
 //   outline track transparent with a border-strong edge; on: tone edge, thumb tone solid
-export const switchVariants = cva(
+export const switchVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "solid" | "subtle" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'group relative inline-flex shrink-0 items-center rounded-full bg-text-disabled p-2 transition-control',
     'outline-none focus-visible:shadow-focus',
@@ -38,7 +39,7 @@ export const switchVariants = cva(
 
 // The thumb is a capsule, wider than tall: 24 × 20 at md, 20 × 16 at sm, inset 2px. It travels 12px when on at md,
 // and while held it widens to 30px toward the centre (a static :active width).
-export const switchThumb = cva(
+export const switchThumb: (props?: ({ variant?: "outline" | "solid" | "subtle" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     // transition-thumb: movement and width take the snappy spring (no overshoot); the colour keeps the quick ease-out.
     'block rounded-full bg-control-thumb transition-thumb',

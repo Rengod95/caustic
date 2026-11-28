@@ -1,5 +1,5 @@
 import { Search } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Input } from '../input/index.ts';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/index.ts';
 import { ThemeGallery, ThemeGalleryItem, type ThemeGalleryItemProps, type ThemeGalleryProps } from './theme-gallery.tsx';
@@ -27,7 +27,7 @@ const Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?:
   </ThemeGallery>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'theme-gallery',
   frame: children => <div className="w-800">{children}</div>,
   render: props => <Gallery {...(props as Partial<ThemeGalleryProps>)} />,
@@ -48,3 +48,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

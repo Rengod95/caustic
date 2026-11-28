@@ -1,6 +1,6 @@
 'use client';
 import * as T from '@radix-ui/react-tooltip';
-import type { ComponentProps, ReactElement, ReactNode } from 'react';
+import type { ComponentProps, ReactElement, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Size } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -38,7 +38,7 @@ export function Tooltip({
   content, shortcut, side = 'top', align = 'center', arrow = false, sideOffset = arrow ? 10 : 6, delayDuration = 250, skipDelayDuration = 300,
   open, defaultOpen = false, onOpenChange, inline = false, size,
   className, children, ...props
-}: TooltipProps) {
+}: TooltipProps): JSX.Element {
   const bubble = (
     <T.Content
       data-slot="tooltip"

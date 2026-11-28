@@ -1,6 +1,6 @@
 'use client';
 import * as G from '@radix-ui/react-toggle-group';
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
@@ -47,7 +47,7 @@ export type ToggleGroupProps = Common & {
 /** A row of icon toggles in an inset track. Compose with ToggleGroupItem. It holds state only; a row of plain actions is a ButtonGroup. */
 export function ToggleGroup({
   type = 'multiple', value, defaultValue, onValueChange, variant, radius, size, orientation = 'horizontal', disabled, className, children, ...props
-}: ToggleGroupProps) {
+}: ToggleGroupProps): JSX.Element {
   const [current, setCurrent] = useControllableState<string | string[]>({
     value, defaultValue: defaultValue ?? (type === 'single' ? '' : []), onChange: onValueChange,
   });
@@ -100,7 +100,7 @@ export interface ToggleGroupItemProps extends ComponentProps<typeof G.Item> {
   label?: string;
 }
 
-export function ToggleGroupItem({ icon, label, value, className, children, ...props }: ToggleGroupItemProps) {
+export function ToggleGroupItem({ icon, label, value, className, children, ...props }: ToggleGroupItemProps): JSX.Element {
   const look = useContext(ItemCtx);
   const on = Array.isArray(look.current) ? look.current.includes(value) : look.current === value;
   const item = (

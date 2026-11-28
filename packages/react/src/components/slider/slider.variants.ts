@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Common props. variant is the track:
 //   solid   neutral.track bar with the tone solid range (the default)
@@ -13,7 +14,7 @@ import { blockRadiusClass } from '../../lib/common-props.ts';
 // column, the slider as `control`, a synced NumberField); levels make the discrete track (header, marks, end captions);
 // dots and bars are the two compact discrete forms. Those forms reuse the track and range below; the classes for their
 // own parts follow at the end of this file.
-export const sliderVariants = cva(
+export const sliderVariants: (props?: ({ variant?: "alpha" | "outline" | "gradient" | "soft" | "solid" | "ghost" | "ruler" | "dots" | "bars" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'group relative flex min-w-0 flex-1 touch-none select-none items-center data-[disabled]:pointer-events-none',
     // The thumb and the range follow the pointer with a short ease-out, so the value stays in step with the pointer.
@@ -35,7 +36,7 @@ export const sliderVariants = cva(
 // Disabled is a colour, not opacity: the track takes disabled.fill and the amount disabled.text. Gradient and alpha
 // tracks are user paint (content family) and keep their colours; only their edge and the swatch thumb ring take
 // disabled.border. Ruler ticks take disabled.border (minor) and disabled.text (major).
-export const sliderTrack = cva('relative grow', {
+export const sliderTrack: (props?: ({ variant?: "alpha" | "outline" | "gradient" | "soft" | "solid" | "ghost" | "ruler" | "dots" | "bars" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('relative grow', {
   variants: {
     variant: {
       solid: 'h-4 overflow-hidden rounded-xs bg-fill-pressed data-[disabled]:bg-surface-muted',
@@ -82,7 +83,7 @@ export const sliderTrack = cva('relative grow', {
 });
 
 /** The amount from the start to the thumb (solid, soft, outline, ghost): the tone solid; disabled.text when disabled. */
-export const sliderRange = cva('absolute inset-y-0 data-[disabled]:bg-text-disabled', {
+export const sliderRange: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('absolute inset-y-0 data-[disabled]:bg-text-disabled', {
   variants: {
     tone: {
       neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
@@ -93,7 +94,7 @@ export const sliderRange = cva('absolute inset-y-0 data-[disabled]:bg-text-disab
 });
 
 /** Ruler only: the 12px dot above the line thumb, in the tone solid with the thumb shadow, no ring. */
-export const sliderKnob = cva('absolute -top-4 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled', {
+export const sliderKnob: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('absolute -top-4 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled', {
   variants: {
     tone: {
       neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
@@ -108,7 +109,7 @@ export const sliderKnob = cva('absolute -top-4 left-1/2 size-12 -translate-x-1/2
  * bubble. The face inside it is what scales, so hover and press never move the bubble or the hit area. The ruler has no face:
  * its thumb is the line itself.
  */
-export const sliderThumb = cva(
+export const sliderThumb: (props?: ({ variant?: "alpha" | "outline" | "gradient" | "soft" | "solid" | "ghost" | "ruler" | "dots" | "bars" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   ['group/thumb relative block shrink-0 rounded-full outline-none before:absolute before:-inset-6 before:content-[""]'],
   {
     variants: {
@@ -143,7 +144,7 @@ export const sliderThumb = cva(
  * ease-out. Focus shows the focus ring. No motion under prefers-reduced-motion.
  * gradient and alpha paint the colour at the value into it (--swatch).
  */
-export const sliderFace = cva(
+export const sliderFace: (props?: ({ variant?: "alpha" | "outline" | "gradient" | "soft" | "solid" | "ghost" | "ruler" | "dots" | "bars" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'pointer-events-none absolute inset-0 rounded-full shadow-thumb',
     'transition-[scale,box-shadow] duration-quick ease-out motion-reduce:transition-none',
@@ -163,7 +164,7 @@ export const sliderFace = cva(
 );
 
 /** The value bubble above the thumb: ink pill with the current value, shown while the slider is pressed or the thumb has keyboard focus. */
-export const sliderBubble = cva([
+export const sliderBubble: (props?: ClassProp | undefined) => string = cva([
   'pointer-events-none absolute bottom-full left-1/2 mb-12 grid h-20 min-w-28 -translate-x-1/2 translate-y-4 scale-90 place-items-center whitespace-nowrap rounded-sm bg-surface-inverse px-6',
   'text-caption font-medium tabular-nums text-text-inverse opacity-0 shadow-thumb-sm',
   'transition-[opacity,translate,scale] duration-quick ease-spring motion-reduce:transition-none',
@@ -174,25 +175,25 @@ export const sliderBubble = cva([
 // ── Row: label + slider + field ──────────────────────────────────────────────────────────────────
 
 /** The row: size steps the gap (8, 10, 10 and 12). flex-1 so it fills a flex parent as the bare slider does. */
-export const sliderRowVariants = cva('flex min-w-0 flex-1 items-center', {
+export const sliderRowVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('flex min-w-0 flex-1 items-center', {
   variants: { size: { xs: 'gap-8', sm: 'gap-10', md: 'gap-10', lg: 'gap-12' } },
   defaultVariants: { size: 'md' },
 });
 
 /** Row label: fixed column (size-slider-label-w), secondary text, hint type (ui-xs at xs, ui-sm at lg). */
-export const sliderLabelVariants = cva('w-slider-label-w shrink-0 text-text-secondary', {
+export const sliderLabelVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('w-slider-label-w shrink-0 text-text-secondary', {
   variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-caption', lg: 'text-small font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
 /** Field column: size-slider-field-w (64px): narrow, so the slider keeps its length in a 240px inspector,
  *  and just wide enough for the italic "Mixed" placeholder next to a % unit (a 58px column clipped it). */
-export const sliderFieldVariants = cva('w-slider-field-w shrink-0');
+export const sliderFieldVariants: (props?: ClassProp | undefined) => string = cva('w-slider-field-w shrink-0');
 
 // ── Discrete forms: levels track, dots and bars ──────────────────────────────────────────────────
 
 /** Sets --tone-solid, the chosen amount of the discrete forms (filled marks, the current mark ring, the current dot, lit bars). */
-export const sliderToneVars = cva('', {
+export const sliderToneVars: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: {
     tone: {
       neutral: '[--tone-solid:var(--cs-color-surface-inverse)]',
@@ -204,14 +205,14 @@ export const sliderToneVars = cva('', {
 });
 
 /** Levels track: header, the strip and the end captions in an 8px stack. */
-export const sliderLevelsVariants = cva('grid min-w-0 flex-1 gap-8');
+export const sliderLevelsVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 flex-1 gap-8');
 
 /** Levels header: label (tertiary) left, the current level name (primary, semibold) right. */
-export const sliderHeaderLabelVariants = cva('text-small font-normal text-text-tertiary');
-export const sliderValueVariants = cva('ml-auto text-small font-semibold text-text');
+export const sliderHeaderLabelVariants: (props?: ClassProp | undefined) => string = cva('text-small font-normal text-text-tertiary');
+export const sliderValueVariants: (props?: ClassProp | undefined) => string = cva('ml-auto text-small font-semibold text-text');
 
 /** Levels strip: the interactive area (role slider), as high as the continuous root at each size. */
-export const sliderControlVariants = cva(
+export const sliderControlVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   'group relative grid cursor-pointer touch-none items-center rounded-xs outline-none focus-visible:shadow-focus aria-disabled:cursor-not-allowed',
   {
     variants: { size: { xs: 'h-12', sm: 'h-16', md: 'h-20', lg: 'h-control-inline' } },
@@ -220,24 +221,24 @@ export const sliderControlVariants = cva(
 );
 
 /** Levels fill: the range, from the start to the current level, following with a spring. */
-export const sliderLevelsRange = cva('left-0 w-(--fill) transition-[width] duration-snappy ease-snappy');
+export const sliderLevelsRange: (props?: ClassProp | undefined) => string = cva('left-0 w-(--fill) transition-[width] duration-snappy ease-snappy');
 
 /** One level mark: 8px hollow dot; filled in the tone up to the current level; the current level is a 16px white thumb
  *  with a 2px tone ring and the small thumb shadow, so it closes the fill. */
-export const sliderMarkVariants = cva([
+export const sliderMarkVariants: (props?: ClassProp | undefined) => string = cva([
   'size-8 rounded-full bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] transition-[width,height,background-color,box-shadow] duration-swift ease-standard',
   'data-[state=on]:bg-(--tone-solid) data-[state=on]:shadow-none group-aria-disabled:data-[state=on]:bg-text-disabled data-[state=current]:size-16 data-[state=current]:bg-control-thumb',
   'data-[state=current]:shadow-[0_0_0_2px_var(--tone-solid),var(--cs-elevation-thumb-sm)] group-aria-disabled:data-[state=current]:shadow-[0_0_0_2px_var(--cs-color-text-disabled),var(--cs-elevation-thumb-sm)]',
 ]);
 
 /** Levels end captions. */
-export const sliderEndsVariants = cva('flex justify-between text-caption text-text-tertiary');
+export const sliderEndsVariants: (props?: ClassProp | undefined) => string = cva('flex justify-between text-caption text-text-tertiary');
 
 /** Dots: a radio row, 10px gap. */
-export const sliderDotsVariants = cva('flex items-center gap-10');
+export const sliderDotsVariants: (props?: ClassProp | undefined) => string = cva('flex items-center gap-10');
 
 /** One dot (radio): neutral.track at rest, the current dot in the tone and scaled 1.25; hit area extended past it. */
-export const sliderStepVariants = cva(
+export const sliderStepVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'relative rounded-full bg-fill-pressed outline-none transition-control before:absolute before:-inset-8',
     'focus-visible:shadow-focus data-[state=checked]:scale-125 data-[state=checked]:bg-(--tone-solid)',
@@ -250,7 +251,7 @@ export const sliderStepVariants = cva(
 );
 
 /** Bars: a compact trigger button (the caller opens its menu). radius unset keeps its own sm corner; shadow is its elevation. */
-export const sliderBarsVariants = cva(
+export const sliderBarsVariants: (props?: ({ radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'group inline-flex h-control-inline items-center gap-6 rounded-sm px-8 text-small font-medium text-text-secondary outline-none',
     'transition-control hover:bg-fill-hover hover:text-text focus-visible:shadow-focus disabled:text-text-disabled',
@@ -263,8 +264,8 @@ export const sliderBarsVariants = cva(
 );
 
 /** Bars glyph: three ascending bars (5, 8, 12px), lit in the tone up to the level. */
-export const sliderGlyphVariants = cva('inline-flex h-12 items-end gap-2');
-export const sliderBarVariants = cva(
+export const sliderGlyphVariants: (props?: ClassProp | undefined) => string = cva('inline-flex h-12 items-end gap-2');
+export const sliderBarVariants: (props?: ({ level?: 0 | 2 | 1 | null | undefined } & ClassProp) | undefined) => string = cva(
   'block w-level-w rounded-xs bg-fill-pressed transition-control data-[state=on]:bg-(--tone-solid) group-disabled:bg-surface-muted group-disabled:data-[state=on]:bg-text-disabled',
   {
     variants: { level: { 0: 'h-level-0', 1: 'h-8', 2: 'h-12' } },
@@ -273,9 +274,9 @@ export const sliderBarVariants = cva(
 );
 
 /** Bars only: the level name in text.primary, so the lit glyph and the word read as one value. */
-export const sliderTextVariants = cva('text-text group-disabled:text-text-disabled');
+export const sliderTextVariants: (props?: ClassProp | undefined) => string = cva('text-text group-disabled:text-text-disabled');
 
 /** Bars only: the trailing chevron stays quiet (text.tertiary). */
-export const sliderChevronVariants = cva('size-icon-sm text-text-tertiary group-disabled:text-text-disabled');
+export const sliderChevronVariants: (props?: ClassProp | undefined) => string = cva('size-icon-sm text-text-tertiary group-disabled:text-text-disabled');
 
 export type SliderVariantProps = VariantProps<typeof sliderVariants>;

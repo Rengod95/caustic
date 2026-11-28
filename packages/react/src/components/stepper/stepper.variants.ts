@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // The root. --stepper-solid is the colour of the busy glint and the default particles: ink (surface-inverse, the 2.0 emphasis).
 // size steps the whole step, not only its type:
@@ -9,7 +10,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 //   --stepper-vgap-auto the space between steps of a column when stepGap is unset (12, 16, 24, 32; a horizontal row has none)
 //   --stepper-head-gap  the space from the rail to the head (horizontal) and from the mark to the name
 // The name's type steps with it: xs caption 11/16, sm small 12/18, md body 13/20, lg prose 15/24.
-export const stepperVariants = cva('w-full text-start [--stepper-solid:var(--cs-color-surface-inverse)]', {
+export const stepperVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; stepGap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva('w-full text-start [--stepper-solid:var(--cs-color-surface-inverse)]', {
   variants: {
     size: {
       xs: '[--stepper-line:16px] [--stepper-rail:10px] [--stepper-groove:5px] [--stepper-glyph:10px] [--stepper-live:12px] [--stepper-live-scale:0.857] [--stepper-vgap-auto:12px] [--stepper-head-gap:6px]',
@@ -34,7 +35,7 @@ export const stepperVariants = cva('w-full text-start [--stepper-solid:var(--cs-
 });
 
 /** The step list: a row of equal columns (horizontal) or a column (max-width 420). */
-export const stepperSteps = cva('m-0 w-full list-none p-0 [--stepper-lit:var(--cs-color-text-secondary)]', {
+export const stepperSteps: (props?: ({ layout?: "horizontal" | "vertical" | null | undefined } & ClassProp) | undefined) => string = cva('m-0 w-full list-none p-0 [--stepper-lit:var(--cs-color-text-secondary)]', {
   variants: {
     layout: {
       horizontal: 'flex min-w-0 items-start gap-x-[var(--stepper-gap,0px)]',
@@ -46,7 +47,7 @@ export const stepperSteps = cva('m-0 w-full list-none p-0 [--stepper-lit:var(--c
 
 // Horizontal: equal columns, the groove rail over the head. A narrow row (data-compact) lets the current column take its own width
 // and the others share the rest. Vertical: the rail down the start edge, the text one rail and 12px in, stepGap between steps.
-export const stepperItem = cva('relative min-w-0', {
+export const stepperItem: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined } & ClassProp) | undefined) => string = cva('relative min-w-0', {
   variants: {
     orientation: {
       horizontal: 'grid flex-1 basis-0 content-start gap-(--stepper-head-gap) data-[status=current]:in-data-compact:flex-none',
@@ -64,7 +65,7 @@ export const stepperHeadClass = 'flex w-full min-w-0 items-start text-start gap-
 // rings of an optical lens toward its rim), opened by a major groove that is the separator. Light fills the grooves: done steps are
 // lit, the current step glows dim and, while busy, a glint runs through its grooves toward the next step; a failed step's light
 // stops a third of the way in (danger); skipped steps keep every other groove, 2px tall.
-export const stepperRail = cva('block', {
+export const stepperRail: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined } & ClassProp) | undefined) => string = cva('block', {
   variants: {
     orientation: {
       horizontal: 'relative h-(--stepper-rail) w-full',
@@ -74,7 +75,7 @@ export const stepperRail = cva('block', {
   defaultVariants: { orientation: 'horizontal' },
 });
 /** The separator groove at the start of the step. Lit once the step is reached. */
-export const stepperMajor = cva('absolute rounded-full transition-colors duration-slow ease-out', {
+export const stepperMajor: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined; lit?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('absolute rounded-full transition-colors duration-slow ease-out', {
   variants: {
     orientation: {
       horizontal: 'start-0 top-0 h-(--stepper-rail) w-px',
@@ -85,7 +86,7 @@ export const stepperMajor = cva('absolute rounded-full transition-colors duratio
   defaultVariants: { orientation: 'horizontal', lit: false },
 });
 /** One groove. Its place along the rail is set inline: t(1.35 − 0.35t), t = k/n. */
-export const stepperGroove = cva('absolute rounded-full transition-colors duration-slow ease-out', {
+export const stepperGroove: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined; light?: "rest" | "danger" | "lit" | "dim" | "glint" | null | undefined; skipped?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('absolute rounded-full transition-colors duration-slow ease-out', {
   variants: {
     orientation: {
       horizontal: 'start-(--at) top-[calc((var(--stepper-rail)-var(--stepper-groove))/2)] h-(--stepper-groove) w-px',
@@ -113,7 +114,7 @@ export const stepperGroove = cva('absolute rounded-full transition-colors durati
 //   done      a check stroke, text-secondary
 //   failed    a cross stroke, danger-text
 //   skipped   a dash, text-tertiary
-export const stepperMark = cva('relative grid h-(--stepper-line) min-w-(--stepper-glyph) shrink-0 place-items-center [&_svg]:size-(--stepper-glyph)', {
+export const stepperMark: (props?: ({ status?: "current" | "done" | "failed" | "skipped" | "upcoming" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('relative grid h-(--stepper-line) min-w-(--stepper-glyph) shrink-0 place-items-center [&_svg]:size-(--stepper-glyph)', {
   variants: {
     status: {
       done: 'text-text-secondary',
@@ -133,7 +134,7 @@ export const stepperMark = cva('relative grid h-(--stepper-line) min-w-(--steppe
 
 // Names keep one size across states (no layout jump); the current step leads by weight and ink.
 // Done text-secondary, upcoming text-tertiary, failed danger-text, skipped text-tertiary struck through.
-export const stepperLabel = cva('block font-ui font-medium', {
+export const stepperLabel: (props?: ({ status?: "current" | "done" | "failed" | "skipped" | "upcoming" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; orientation?: "horizontal" | "vertical" | null | undefined } & ClassProp) | undefined) => string = cva('block font-ui font-medium', {
   variants: {
     status: {
       done: 'text-text-secondary',
@@ -153,7 +154,7 @@ export const stepperTextClass = 'grid min-w-0';
 export const stepperCompactHideClass = 'sr-only';
 
 /** Description under the name, text-tertiary; one line horizontal, wraps vertical. caption for xs and sm, small for md, body for lg. */
-export const stepperDescription = cva('font-ui text-text-tertiary', {
+export const stepperDescription: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('font-ui text-text-tertiary', {
   variants: {
     orientation: { horizontal: 'block truncate', vertical: '' },
     size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-body' },

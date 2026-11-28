@@ -1,10 +1,10 @@
 import { FileText, Globe, SquarePen, Terminal } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ToolCall, ToolCallOutput } from './tool-call.tsx';
 
 const long = 'a'.repeat(160);
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'tool-call',
   render: props => (
     <div className="w-480 max-w-full">
@@ -49,3 +49,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,6 +1,6 @@
 'use client';
 
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { wellCardFooterVariants, wellCardHeaderVariants, wellCardPanelVariants, wellCardVariants, type WellCardSize, type WellCardVariant } from './well-card.variants.ts';
@@ -21,14 +21,14 @@ export interface WellCardProps extends ComponentProps<'div'> {
  * shell and the panel take opposite faces (variant). The title and the footer sit on the shell, around the panel. Use it
  * for one figure or one short list that should read as a well; use Card for general content.
  */
-export function WellCard({ variant, radius, shadow, size, className, ...props }: WellCardProps) {
+export function WellCard({ variant, radius, shadow, size, className, ...props }: WellCardProps): JSX.Element {
   const s = size ?? 'md';
   const v = variant ?? 'surface';
   return <div data-slot="well-card" data-variant={v} data-size={s} className={cn(wellCardVariants({ variant: v, radius: radius ?? 'md', shadow: shadow ?? 'none', size: s }), className)} {...props} />;
 }
 
 /** Shell header: the CardTitle (lighter, flexible), optionally a CardMeta, CardTrailing or a Badge at the end. */
-export function WellCardHeader({ className, ...props }: ComponentProps<'div'>) {
+export function WellCardHeader({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div data-slot="well-card-header" className={cn(wellCardHeaderVariants(), className)} {...props} />;
 }
 
@@ -38,11 +38,11 @@ export interface WellCardPanelProps extends ComponentProps<'div'> {
 }
 
 /** The inner panel holding the content (a body grid). Its padding steps with the size and is the same on every side. */
-export function WellCardPanel({ flush, className, ...props }: WellCardPanelProps) {
+export function WellCardPanel({ flush, className, ...props }: WellCardPanelProps): JSX.Element {
   return <div data-slot="well-card-panel" className={cn(wellCardPanelVariants({ flush: flush ?? false }), className)} {...props} />;
 }
 
 /** Shell footer: CardMeta lines and a CardSpacer, on the shell under the panel. */
-export function WellCardFooter({ className, ...props }: ComponentProps<'div'>) {
+export function WellCardFooter({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div data-slot="well-card-footer" className={cn(wellCardFooterVariants(), className)} {...props} />;
 }

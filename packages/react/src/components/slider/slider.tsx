@@ -1,7 +1,7 @@
 'use client';
 import * as S from '@radix-ui/react-slider';
 import { ChevronDown } from '../../icons/index.ts';
-import { useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { BlockRadius, Size, Tone, Variant } from '../../lib/common-props.ts';
@@ -83,7 +83,7 @@ export function Slider({
   value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step = 1, variant = 'solid', tone, radius, size,
   gradient, thumbColor, disabled = false, label, field, unit, fieldScale = 1, readOnly = false, mixedLabel, commitMode = 'live',
   onDraftChange, onPreviewChange, levels, endLabels, onClick, className, style, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledBy, ...props
-}: SliderProps) {
+}: SliderProps): JSX.Element {
   const mixed = value === null;
   const [current, setCurrent] = useControllableState<number>({ value: value === null ? min : value, defaultValue: defaultValue ?? (levels ? 0 : min), onChange: onValueChange });
   const [preview, setPreview] = useState<number | null>(null);

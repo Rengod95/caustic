@@ -1,6 +1,6 @@
 'use client';
 import * as T from '@radix-ui/react-tabs';
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Radius, Gap } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -37,7 +37,7 @@ export interface TabsProps extends Omit<ComponentProps<typeof T.Root>, 'value' |
 }
 
 /** Underlined text tabs (or pill tabs, see variant). Compose with TabsList, TabsTrigger and TabsContent. */
-export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, variant, radius, size, gap, className, ...props }: TabsProps) {
+export function Tabs({ value, defaultValue = '', onValueChange, disabled = false, variant, radius, size, gap, className, ...props }: TabsProps): JSX.Element {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const look = variant ?? 'underline';
   return (
@@ -47,7 +47,7 @@ export function Tabs({ value, defaultValue = '', onValueChange, disabled = false
   );
 }
 
-export function TabsList({ className, children, ...props }: ComponentProps<typeof T.List>) {
+export function TabsList({ className, children, ...props }: ComponentProps<typeof T.List>): JSX.Element {
   const ctx = useContext(TabsCtx);
   const ref = useRef<HTMLDivElement>(null);
   const variant = ctx.variant ?? 'underline';
@@ -93,7 +93,7 @@ export interface TabsTriggerProps extends ComponentProps<typeof T.Trigger> {
   count?: ReactNode;
 }
 
-export function TabsTrigger({ count, disabled, className, children, ...props }: TabsTriggerProps) {
+export function TabsTrigger({ count, disabled, className, children, ...props }: TabsTriggerProps): JSX.Element {
   const ctx = useContext(TabsCtx);
   const variant = ctx.variant ?? 'underline';
   return (
@@ -109,6 +109,6 @@ export function TabsTrigger({ count, disabled, className, children, ...props }: 
   );
 }
 
-export function TabsContent({ className, ...props }: ComponentProps<typeof T.Content>) {
+export function TabsContent({ className, ...props }: ComponentProps<typeof T.Content>): JSX.Element {
   return <T.Content data-slot="tabs-panel" className={cn('animate-rise outline-none focus-visible:shadow-focus', className)} {...props} />;
 }

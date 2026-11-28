@@ -1,8 +1,8 @@
 import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Strikethrough, Underline } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ToggleGroup, ToggleGroupItem, type ToggleGroupProps } from './toggle-group.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'toggle-group',
   render: props => {
     const p = props as Partial<ToggleGroupProps>;
@@ -42,3 +42,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

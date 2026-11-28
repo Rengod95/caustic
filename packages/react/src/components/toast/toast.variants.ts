@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, shadowClass, subtleEdgeClass, type Tone } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Toast on foundation 2.0 (FOUNDATION elevation, D8). A toast floats, so it takes one height shadow and no edge: an opaque
 // surface-raised panel (shadow-md by default, shadow-lg for a larger one). tone colours only the status glyph, in the
@@ -7,7 +8,7 @@ import { radiusClass, shadowClass, subtleEdgeClass, type Tone } from '../../lib/
 // Enter (gentle, ease-out) rises 8px in from the starting style; exit (swift, shorter) drops 4px when Toaster sets
 // data-state=closed. The store removes the toast after the same swift duration (toast.store.ts reads it). Reduced
 // motion is global, so no variant is needed.
-export const toastVariants = cva(
+export const toastVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; action?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'flex min-w-0 items-center font-ui text-text',
     'transition-[opacity,translate] duration-gentle ease-out starting:translate-y-8 starting:opacity-0',
@@ -61,7 +62,7 @@ export const toastVariants = cva(
 );
 
 /** The text block: a mark column and the title/detail column, 8px apart (10 at lg). */
-export const toastMain = cva('grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-start break-keep wrap-anywhere', {
+export const toastMain: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-start break-keep wrap-anywhere', {
   variants: {
     size: { xs: 'gap-x-8', sm: 'gap-x-8', md: 'gap-x-8', lg: 'gap-x-10' },
   },
@@ -69,7 +70,7 @@ export const toastMain = cva('grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)]
 });
 
 /** The status mark: a bare glyph in the status text colour (no fill), in a box as tall as the title line (align start) or as the whole text block (align center). neutral has no mark. */
-export const toastMark = cva('grid flex-none place-items-center', {
+export const toastMark: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; align?: "start" | "center" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid flex-none place-items-center', {
   variants: {
     tone: { neutral: '', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text' },
     // start: the box is the first text line, so the glyph centres on the title. center: the box spans the whole text block (title and detail) and the glyph centres on it.
@@ -88,7 +89,7 @@ export const toastMark = cva('grid flex-none place-items-center', {
   defaultVariants: { tone: 'success', align: 'start', size: 'md' },
 });
 
-export const toastViewport = cva(
+export const toastViewport: (props?: ClassProp | undefined) => string = cva(
   'fixed end-16 bottom-16 z-(--cs-z-toast) grid w-toast-w max-w-full gap-8',
 );
 

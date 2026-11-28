@@ -1,6 +1,6 @@
 import { Ellipsis, Filter, Search, UserPlus } from '../../icons/index.ts';
 import { useId, type ReactNode } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -72,7 +72,7 @@ function Case(props: Record<string, unknown>) {
   return <Table columns={columns} rows={rows} renderCell={renderCell} rowActions={rowActions} toolbar={toolbar} page={2} pageCount={2} pagerLabel={`Pagination ${id}`} {...props} />;
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'table',
   // No selection and no sort by default. The current page is 2 so the first page button is a
   // plain one; the "selected" state (page 1) shows the current-page style.
@@ -94,3 +94,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

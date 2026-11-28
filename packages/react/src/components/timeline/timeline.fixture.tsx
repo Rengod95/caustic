@@ -1,6 +1,6 @@
 import { UploadCloud, UserPlus } from '../../icons/index.ts';
 import { defined } from '../../lib/defined.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Timeline, TimelineItem, TimelineStrong as S, type TimelineItemProps, type TimelineProps } from './timeline.tsx';
 
@@ -45,7 +45,7 @@ const Feed = (props: Partial<TimelineProps>) => (
   </Timeline>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'timeline',
   frame: children => <div className="w-800">{children}</div>,
   // Cases: the checkpoints by default; selectionMode="single" renders the revisions; any marker value renders the activity
@@ -62,3 +62,4 @@ export default defineFixture({
     'list-activity-activity-feed': () => <div className="mx-auto w-full max-w-[calc(var(--spacing)*480)]"><Feed /></div>,
   },
 });
+export default fixture;

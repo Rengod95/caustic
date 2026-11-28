@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Checkbox } from '../checkbox/checkbox.tsx';
 import { RadioGroup, RadioGroupItem } from '../radio-group/radio-group.tsx';
 import { Switch } from './switch.tsx';
 
 const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-28 items-center gap-10">{children}</div>;
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'switch',
   render: props => <Switch aria-label="Snap to pixel grid" {...props} />,
   examples: {
@@ -26,3 +26,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { TextProperties, type TextPropertiesLabels, type TextPropertiesProps } from './text-properties.tsx';
 
 const labels: TextPropertiesLabels = {
@@ -20,7 +20,7 @@ const labels: TextPropertiesLabels = {
   mixed: 'Mixed',
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'text-properties',
   render: props => <TextProperties labels={labels} {...(props as Partial<TextPropertiesProps>)} />,
   examples: {
@@ -28,3 +28,4 @@ export default defineFixture({
     'notice-neutral': () => <TextProperties styleRuns={3} noticeStatus="neutral" labels={labels} />,
   },
 });
+export default fixture;

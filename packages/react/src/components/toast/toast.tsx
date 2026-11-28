@@ -1,6 +1,6 @@
 'use client';
 import { Check, CircleAlert, Info, TriangleAlert, X } from '../../icons/index.ts';
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode, type JSX } from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
@@ -59,7 +59,7 @@ export function toastDuration(tone: ToastTone, hasAction: boolean): number {
 /** Transient confirmation on a raised panel. Rises in (gentle), auto-dismisses, pauses while the pointer moves over it or focus is inside. A failure (tone danger) stays until dismissed. */
 export function Toast({
   tone, variant, radius, shadow, size, iconAlign, title, description, actionLabel, action, dismissLabel, statusLabel, duration: durationProp, inline = false, onAction, onDismiss, className, onKeyDown, onPointerMove, onPointerLeave, ...props
-}: ToastProps) {
+}: ToastProps): JSX.Element {
   const t = tone ?? 'success';
   const z = size ?? 'md';
   const duration = durationProp ?? toastDuration(t, actionLabel != null || action != null);
@@ -126,12 +126,12 @@ export interface ToasterProps extends ToastViewportProps {
 }
 
 /** The fixed region that stacks toasts at the bottom end: a polite live region named by `label`. */
-export function ToastViewport({ label, className, ...props }: ToastViewportProps) {
+export function ToastViewport({ label, className, ...props }: ToastViewportProps): JSX.Element {
   return <div role="region" aria-label={label} aria-live="polite" data-slot="toast-viewport" className={cn(toastViewport(), className)} {...props} />;
 }
 
 /** Mount once near the app root; toast() feeds it. Newest at the bottom, at most `max` open; a new or removed toast slides the others to their new place (useFlip). */
-export function Toaster({ max = 3, ...props }: ToasterProps) {
+export function Toaster({ max = 3, ...props }: ToasterProps): JSX.Element {
   const items = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const region = useRef<HTMLDivElement>(null);
   // Over the limit: close the oldest open toast that is not a failure (a failure stays until it is dismissed).

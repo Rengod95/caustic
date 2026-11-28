@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { Slider } from './slider.tsx';
 
@@ -6,7 +6,7 @@ const hue = 'linear-gradient(90deg,oklch(0.7 0.2 0),oklch(0.7 0.2 120),oklch(0.7
 const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
 const levels = ['Low', 'Medium', 'High', 'Max'];
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'slider',
   render: props => {
     // The discrete forms draw one dot or bar per level, so they get the four named levels.
@@ -52,3 +52,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

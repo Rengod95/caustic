@@ -1,6 +1,6 @@
 'use client';
 import { Check, Minus, X } from '../../icons/index.ts';
-import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Gap, Size } from '../../lib/common-props.ts';
 import { Particles } from './live-mark.tsx';
@@ -100,22 +100,22 @@ function grooveCount(columnWidth: number) {
 }
 
 /** The title row of the steps. */
-export function StepperHeader({ className, ...props }: ComponentProps<'div'>) {
+export function StepperHeader({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div data-slot="stepper-header" className={cn(stepperHeaderClass, className)} {...props} />;
 }
 
 /** The name of the steps; give it an id and point the Stepper's aria-labelledby at it. */
-export function StepperTitle(props: ComponentProps<'span'>) {
+export function StepperTitle(props: ComponentProps<'span'>): JSX.Element {
   return <span data-slot="stepper-title" {...props} />;
 }
 
 /** "3 of 6": done steps over all steps. */
-export function StepperCount({ className, ...props }: ComponentProps<'span'>) {
+export function StepperCount({ className, ...props }: ComponentProps<'span'>): JSX.Element {
   return <span data-slot="stepper-count" className={cn(stepperCountClass, className)} {...props} />;
 }
 
 /** Progress through a sequence of steps: a groove rail over (or beside) the step names. Read-only unless onStepClick is set. */
-export function Stepper({ value = 0, steps, orientation, title, countLabel, statusLabels, children, onStepClick, live, size = 'md', stepGap = 'auto', className, ...props }: StepperProps) {
+export function Stepper({ value = 0, steps, orientation, title, countLabel, statusLabels, children, onStepClick, live, size = 'md', stepGap = 'auto', className, ...props }: StepperProps): JSX.Element {
   const titleId = useId();
   const o = orientation === 'vertical' ? 'vertical' : 'horizontal';
   const vertical = o === 'vertical';

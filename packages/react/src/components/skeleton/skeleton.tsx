@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius } from '../../lib/common-props.ts';
 import { skeletonVariants } from './skeleton.variants.ts';
@@ -17,7 +17,7 @@ export interface SkeletonProps extends Omit<ComponentProps<'div'>, 'children'> {
 const len = (v: number | string) => (typeof v === 'number' ? `${v}px` : v);
 
 /** Decorative loading placeholder; the surrounding region carries aria-busy. */
-export function Skeleton({ width = '100%', height, radius, className, style, ...props }: SkeletonProps) {
+export function Skeleton({ width = '100%', height, radius, className, style, ...props }: SkeletonProps): JSX.Element {
   return (
     <div
       data-slot="skeleton" data-radius={radius ?? 'full'} aria-hidden="true"

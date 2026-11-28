@@ -1,6 +1,7 @@
 'use client';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
+import type { JSX } from 'react';
 
 // The default live mark of the steps: six 2px particles on two counter-turning orbits inside a 14px drawing,
 // breathing out of phase; still unless moving. The drawing scales to --stepper-live / 14 (the stepper sizes).
@@ -16,7 +17,7 @@ const orbitBusyClass = 'animate-orbit';
 const particleClass = 'absolute start-(--x) top-(--y) block size-2 rounded-full bg-(--stepper-solid) [animation-delay:var(--delay)]';
 const particleBusyClass = 'animate-breathe';
 
-export function Particles({ moving }: { moving: boolean }) {
+export function Particles({ moving }: { moving: boolean }): JSX.Element {
   return (
     <span data-slot="stepper-particles" aria-hidden className={particlesClass}>
       {[0, 1].map(ring => (

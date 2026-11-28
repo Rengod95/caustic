@@ -1,6 +1,6 @@
 'use client';
 import { ArrowRight, ArrowRightToLine, Circle, CircleDot, CornerUpRight, Menu, Minus, Octagon, SlidersHorizontal, Square } from '../../icons/index.ts';
-import { useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -151,7 +151,7 @@ function SidesGroup({ enter, ...props }: ComponentProps<'div'> & { enter: boolea
 export function StrokeEditor({
   value, defaultValue = DEFAULT_STROKE, disabled = false, commitMode = 'live', mixed, readOnly, labels, onDraftChange, onPreviewChange, onValueChange, onDetailsClick,
   invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, size, className, children, ...props
-}: StrokeEditorProps) {
+}: StrokeEditorProps): JSX.Element {
   const contract = useFieldContract<StrokeChange, StrokeEditorField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [patternText, setPatternText] = useState<string | null>(null);
   const [patternError, setPatternError] = useState<'empty' | 'syntax' | 'range' | null>(null);

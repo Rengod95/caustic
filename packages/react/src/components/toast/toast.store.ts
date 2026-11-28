@@ -46,10 +46,10 @@ function emit(next: ToastItem[]) {
   listeners.forEach(l => l());
 }
 
-export const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
-export const getSnapshot = () => items;
+export const subscribe = (l: () => void): () => void => { listeners.add(l); return () => { listeners.delete(l); }; };
+export const getSnapshot = (): ToastItem[] => items;
 const empty: ToastItem[] = [];
-export const getServerSnapshot = () => empty;
+export const getServerSnapshot = (): ToastItem[] => empty;
 
 /** Shows a toast in the mounted Toaster and returns its id. */
 export function toast(options: ToastOptions): number {
@@ -58,12 +58,14 @@ export function toast(options: ToastOptions): number {
   return id;
 }
 
-/** Closes one toast (or all of them) with the exit animation. */
-toast.dismiss = (id?: number) => {
-  const closing = items.filter(i => i.open && (id === undefined || i.id === id));
-  if (!closing.length) return;
-  const ids = new Set(closing.map(i => i.id));
-  emit(items.map(i => (ids.has(i.id) ? { ...i, open: false } : i)));
-  closing.forEach(i => i.onDismiss?.());
-  setTimeout(() => emit(items.filter(i => !ids.has(i.id))), exitMs());
-};
+/** The static part of toast: closes one toast (or all of them) with the exit animation. */
+export namespace toast {
+  export const dismiss = (id?: number): void => {
+    const closing = items.filter(i => i.open && (id === undefined || i.id === id));
+    if (!closing.length) return;
+    const ids = new Set(closing.map(i => i.id));
+    emit(items.map(i => (ids.has(i.id) ? { ...i, open: false } : i)));
+    closing.forEach(i => i.onDismiss?.());
+    setTimeout(() => emit(items.filter(i => !ids.has(i.id))), exitMs());
+  };
+}

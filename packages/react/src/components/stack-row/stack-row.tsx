@@ -1,6 +1,6 @@
 'use client';
 import { ChevronDown, ChevronUp, Eye, EyeOff, Minus } from '../../icons/index.ts';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -63,7 +63,7 @@ export function StackRow({
   actions = 'hover', lead = 'swatch', leading, title, meta, control, hidden = false, actionLabel, disabled = false,
   hideLabel, showLabel, removeLabel, moveUpLabel, moveDownLabel, onMoveUp, onMoveDown, moveUpDisabled = false, moveDownDisabled = false, readOnly = false,
   onHiddenChange, onRemove, variant, radius, shadow, size, className, ...props
-}: StackRowProps) {
+}: StackRowProps): JSX.Element {
   const suffix = actionLabel ? ` ${actionLabel}` : '';
   const busy = { 'aria-busy': readOnly || undefined, 'data-readonly': readOnly || undefined };
   const pressable = props.onClick !== undefined && !disabled && !readOnly;

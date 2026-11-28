@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { StrokeEditor, type StrokeEditorLabels } from './stroke-editor.tsx';
 
 const labels: StrokeEditorLabels = {
@@ -19,10 +19,11 @@ const labels: StrokeEditorLabels = {
   mixed: 'Mixed',
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'stroke-editor',
   render: props => <StrokeEditor labels={labels} {...props} />,
   examples: {
     stroke: () => <StrokeEditor labels={labels} />,
   },
 });
+export default fixture;

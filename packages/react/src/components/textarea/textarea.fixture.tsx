@@ -1,8 +1,8 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Field } from '../field/field.tsx';
 import { Textarea } from './textarea.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'textarea',
   render: props => <Textarea aria-label="Message" placeholder="Describe the component" {...props} />,
   examples: {
@@ -15,3 +15,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

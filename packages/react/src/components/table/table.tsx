@@ -1,6 +1,6 @@
 'use client';
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from '../../icons/index.ts';
-import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Checkbox } from '../checkbox/checkbox.tsx';
@@ -71,7 +71,7 @@ const pageCurrent = 'bg-surface-raised font-semibold text-text shadow-[inset_0_0
 export function Table({
   columns, rows, renderCell, rowLabel, rowActions, toolbar, selectable = false, selectionMode = 'none', onRowActivate, dividers = true, selectedKeys, defaultSelectedKeys = [], onSelectedKeysChange,
   sort, onSortChange, summary, page, pageCount, onPageChange, pagerLabel = 'Pagination', maxHeight, variant, radius, size, className, ...props
-}: TableProps) {
+}: TableProps): JSX.Element {
   const [selected, setSelected] = useControllableState<string[]>({ value: selectedKeys, defaultValue: defaultSelectedKeys, onChange: onSelectedKeysChange });
   const allOn = rows.length > 0 && rows.every(r => selected.includes(r.id));
   const someOn = rows.some(r => selected.includes(r.id));

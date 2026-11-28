@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { TokenDiff, type TokenDiffRow } from './token-diff.tsx';
 
 export const specimenRows: TokenDiffRow[] = [
@@ -7,7 +7,7 @@ export const specimenRows: TokenDiffRow[] = [
   { name: 'radius.control', from: '8', to: '10' },
 ];
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'token-diff',
   render: props => <div className="w-400"><TokenDiff rows={specimenRows} {...props} /></div>,
   examples: {
@@ -25,3 +25,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

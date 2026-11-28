@@ -1,5 +1,5 @@
 import { Info, Plus } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
 import { CardMeta, CardSpacer, CardTitle, CardTrailing } from '../card/card.tsx';
@@ -35,7 +35,7 @@ function Usage(props: WellCardProps) {
   );
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'well-card',
   frame: children => <div className="w-320 max-w-full">{children}</div>,
   render: props => <Usage {...(props as WellCardProps)} />,
@@ -81,3 +81,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

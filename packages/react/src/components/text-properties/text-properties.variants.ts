@@ -1,10 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
 // outline = border.subtle hairline; solid = surface.raised fill; the three containers pad 12px. size steps the row gap;
 // the composed controls stay xs. The style-runs notice (textPropertiesNoticeVariants) is warning by default; its `noticeStatus` prop sets a neutral look instead.
-export const textPropertiesVariants = cva('flex min-w-0 flex-col gap-8 font-ui', {
+export const textPropertiesVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('flex min-w-0 flex-col gap-8 font-ui', {
   variants: {
     variant: {
       ghost: '',
@@ -19,16 +20,16 @@ export const textPropertiesVariants = cva('flex min-w-0 flex-col gap-8 font-ui',
   defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
 });
 
-export const textPropertiesTwoColumnVariants = cva('grid grid-cols-2 gap-6');
+export const textPropertiesTwoColumnVariants: (props?: ClassProp | undefined) => string = cva('grid grid-cols-2 gap-6');
 
-export const textPropertiesRowVariants = cva('flex items-center justify-between gap-8');
+export const textPropertiesRowVariants: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between gap-8');
 
-export const textPropertiesNoticeVariants = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text', {
+export const textPropertiesNoticeVariants: (props?: ({ status?: "warning" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text', {
   variants: { status: { warning: 'bg-warning-wash', neutral: 'bg-surface-muted' } },
   defaultVariants: { status: 'warning' },
 });
 
-export const textPropertiesNoticeIconVariants = cva('mt-2 inline-flex size-icon-sm [&_svg]:size-full', {
+export const textPropertiesNoticeIconVariants: (props?: ({ status?: "warning" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('mt-2 inline-flex size-icon-sm [&_svg]:size-full', {
   variants: { status: { warning: 'text-warning-text', neutral: 'text-text' } },
   defaultVariants: { status: 'warning' },
 });

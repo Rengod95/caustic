@@ -1,6 +1,6 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useId, useRef, type ComponentProps, type KeyboardEvent } from 'react';
+import { createContext, useContext, useId, useRef, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -34,7 +34,7 @@ export interface ThemeGalleryProps extends Omit<ComponentProps<'div'>, 'defaultV
 }
 
 /** A radiogroup of theme cards: each is a miniature app drawn from the theme's own colors and radius. */
-export function ThemeGallery({ value, defaultValue = '', onValueChange, variant, radius, shadow, size, onKeyDown, className, ...props }: ThemeGalleryProps) {
+export function ThemeGallery({ value, defaultValue = '', onValueChange, variant, radius, shadow, size, onKeyDown, className, ...props }: ThemeGalleryProps): JSX.Element {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // Arrow keys and Home/End select synchronously and move focus, so selection never lags behind roving focus.
@@ -80,7 +80,7 @@ export interface ThemeGalleryItemProps extends Omit<ComponentProps<'button'>, 'v
   checked?: boolean;
 }
 
-export function ThemeGalleryItem({ themeId, name, description, preview, checked, disabled, className, onClick, ...props }: ThemeGalleryItemProps) {
+export function ThemeGalleryItem({ themeId, name, description, preview, checked, disabled, className, onClick, ...props }: ThemeGalleryItemProps): JSX.Element {
   const ctx = useContext(GalleryCtx);
   const selected = checked ?? ctx?.value === themeId;
   // The name names the card and the caption describes it (the mini app and the dots are aria-hidden).

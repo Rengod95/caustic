@@ -1,10 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // variant is the track: soft = inset fill + border-subtle hairline; outline = transparent + border hairline; solid = fill-pressed
 // track, no edge; ghost = no fill, no edge. The track is inset, not floating: no shadow axis.
 // relative and group: a single group draws its sliding thumb in the track (toggleGroupThumb), under the items.
-export const toggleGroupVariants = cva(
+export const toggleGroupVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; orientation?: "horizontal" | "vertical" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva(
   'relative group/toggle-group inline-flex gap-2 p-4',
   {
     variants: {
@@ -21,7 +22,7 @@ export const toggleGroupVariants = cva(
   },
 );
 
-export const toggleGroupItem = cva(
+export const toggleGroupItem: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     // relative: the sliding thumb sits under the items (single groups).
     'relative inline-grid shrink-0 place-items-center rounded-sm bg-transparent text-text-secondary',
@@ -51,7 +52,7 @@ export const toggleGroupItem = cva(
  * group has data-moving; it stays up until the item's fill is back (the opacity delay). A disabled on item takes the
  * disabled look.
  */
-export const toggleGroupThumb = cva([
+export const toggleGroupThumb: (props?: ClassProp | undefined) => string = cva([
   'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] opacity-0',
   '[transition-property:translate,width,height,opacity] ease-snappy',
   '[transition-duration:var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-instant)]',

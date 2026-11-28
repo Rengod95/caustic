@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
+import { useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Gap, Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -49,7 +49,7 @@ const keyOf = (list: string[], i: number) => JSON.stringify([list[i], list.slice
 export function TagInput({
   value, defaultValue, delimiters = DEFAULT_DELIMITERS, allowDuplicates = false, invalid, disabled, variant, radius, gap, size: sizeProp, id, onValueChange,
   onKeyDown, className, containerClassName, ...props
-}: TagInputProps) {
+}: TagInputProps): JSX.Element {
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
   const control = useRef<HTMLInputElement>(null);

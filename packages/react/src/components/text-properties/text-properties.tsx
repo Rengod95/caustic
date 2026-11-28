@@ -2,7 +2,7 @@
 import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownToLine, ArrowUpToLine, Baseline, FoldVertical, Info, SlidersHorizontal, Space, Type,
 } from '../../icons/index.ts';
-import { useRef, useState, type ComponentProps, type KeyboardEvent } from 'react';
+import { useRef, useState, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -137,7 +137,7 @@ const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true }
 export function TextProperties({
   value, defaultValue = DEFAULT_TEXT, styleRuns = 1, noticeStatus = 'warning', disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onValueChange, onWeightClick, onDetailsClick, onDraftChange, onPreviewChange, invalid, describedBy, limits, units, clearable, weightOptions, showDetails = true, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, size, className, children, ...props
-}: TextPropertiesProps) {
+}: TextPropertiesProps): JSX.Element {
   const contract = useFieldContract<TextPropertiesChange, TextPropertiesField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const typed = useRef<Record<string, string>>({});
   const [v, setV] = useControllableState<TextPropertiesValue>({ value, defaultValue, onChange: onValueChange });

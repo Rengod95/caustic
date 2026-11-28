@@ -1,6 +1,6 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { DotOrb, type DotOrbSize, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Size, Variant } from '../../lib/common-props.ts';
@@ -61,7 +61,7 @@ export interface TimelineProps extends Omit<ComponentProps<'div'>, 'defaultValue
 /** A history timeline, newest first: checkpoints, revisions or an activity feed on one spine. Compose with TimelineItem. */
 export function Timeline({
   'aria-label': ariaLabel, selectionMode = 'none', value, defaultValue = '', onValueChange, variant, radius, itemGap, size, className, children, ...props
-}: TimelineProps) {
+}: TimelineProps): JSX.Element {
   const single = selectionMode === 'single';
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const listRef = useRef<HTMLOListElement>(null);
@@ -129,7 +129,7 @@ function orbToneOf(onFill: boolean): DotOrbTone {
   return onFill ? 'current' : 'ink';
 }
 
-export function TimelineItem(props: TimelineItemProps) {
+export function TimelineItem(props: TimelineItemProps): JSX.Element {
   const ctx = useContext(TimelineContext);
   if (ctx.single) return <RowItem {...props} />;
   if (props.marker != null || props.icon != null) return <MarkerItem {...props} />;
@@ -236,6 +236,6 @@ function MarkerItem({
 }
 
 /** The actor or the object inside a feed sentence. */
-export function TimelineStrong({ className, ...props }: ComponentProps<'strong'>) {
+export function TimelineStrong({ className, ...props }: ComponentProps<'strong'>): JSX.Element {
   return <strong data-slot="timeline-strong" className={cn(timelineStrongVariants(), className)} {...props} />;
 }

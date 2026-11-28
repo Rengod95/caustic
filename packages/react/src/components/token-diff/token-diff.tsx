@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { tokenDiffArrowVariants, tokenDiffFromVariants, tokenDiffKeyVariants, tokenDiffLeaderVariants, tokenDiffToVariants, tokenDiffVariants } from './token-diff.variants.ts';
@@ -18,7 +18,7 @@ export interface TokenDiffProps extends Omit<ComponentProps<'div'>, 'children'> 
 }
 
 /** Compact before / after list of token changes. Read-only machine output. */
-export function TokenDiff({ rows, variant, radius, size, className, ...props }: TokenDiffProps) {
+export function TokenDiff({ rows, variant, radius, size, className, ...props }: TokenDiffProps): JSX.Element {
   return (
     <div role="list" data-slot="token-diff" data-size={size ?? 'md'} className={cn(tokenDiffVariants({ size }), className)} {...props}>
       {rows.map((row, i) => (

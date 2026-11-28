@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { gapClass, radiusClass } from '../../lib/common-props.ts';
 import { fieldFaceVarClass, fieldMinHeightClass } from '../../lib/field-face.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // The field family: the look of Input, with the tags in a wrapping row.
 // variant is the field face. Two custom properties hold its colours: --field-edge (the outline and subtle edge) and
@@ -11,7 +12,7 @@ import { fieldFaceVarClass, fieldMinHeightClass } from '../../lib/field-face.ts'
 // Focus keeps the face and its edge and adds the focus ring. Invalid is the danger edge, kept under focus with the focus ring added.
 // Disabled is a colour, not opacity: the face, text and edge take the disabled colours, and the invalid edge is dropped.
 // The tags are Chips (tag scale, sm) with their remove button.
-export const tagInputVariants = cva(
+export const tagInputVariants: (props?: ({ variant?: "outline" | "soft" | "subtle" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'flex min-w-0 cursor-text flex-wrap items-center px-8 text-body text-text transition-control',
     '[--field-edge:var(--cs-color-border)] [--field-fill:var(--cs-color-surface-muted)]',

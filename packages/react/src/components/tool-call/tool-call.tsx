@@ -1,7 +1,7 @@
 'use client';
 import { ChevronRight, Clock, LoaderCircle } from '../../icons/index.ts';
 import { DrawnCheck } from '../../icons/drawn-check.tsx';
-import { useId, type ComponentProps, type ReactNode } from 'react';
+import { useId, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { ShimmerText } from '../../effects/shimmer-text.tsx';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -71,7 +71,7 @@ function Target({ kind, text }: { kind: 'text' | 'path' | 'command'; text: strin
 }
 
 /** One tool the agent ran, as a single quiet line in the transcript: glyph, verb, target and a bare status icon; with a result it opens under the row. */
-export function ToolCall({ icon, verb, target, targetKind = 'text', meta, status = 'done', statusLabel, open, defaultOpen = false, onOpenChange, className, children, ...props }: ToolCallProps) {
+export function ToolCall({ icon, verb, target, targetKind = 'text', meta, status = 'done', statusLabel, open, defaultOpen = false, onOpenChange, className, children, ...props }: ToolCallProps): JSX.Element {
   const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
   const detailId = useId();
   // The check draws and a failed or blocked icon pops only on the render where the status changes, not when a finished row is drawn again.
@@ -116,6 +116,6 @@ export interface ToolCallOutputProps extends ComponentProps<'pre'> {
 }
 
 /** The raw output of a call, for the result of a ToolCall. */
-export function ToolCallOutput({ failed = false, className, ...props }: ToolCallOutputProps) {
+export function ToolCallOutput({ failed = false, className, ...props }: ToolCallOutputProps): JSX.Element {
   return <pre data-slot="tool-call-output" tabIndex={0} className={cn(toolCallOutputVariants({ failed }), className)} {...props} />;
 }

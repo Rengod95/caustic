@@ -1,5 +1,5 @@
 import { SquareStack } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ColorWell } from '../color-well/color-well.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { StackRow } from './stack-row.tsx';
@@ -9,7 +9,7 @@ const fieldWidth = { xs: 'w-64', sm: 'w-68', md: 'w-72' } as const;
 /** The NumberField size whose type fits each row; the column sets the height one step below the row (24, 24, 28, 32). */
 const fieldSizeOf = (size: unknown) => (size === 'lg' ? 'sm' : 'xs');
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'stack-row',
   render: ({ lead, leading, ...props }) => (
     <StackRow
@@ -24,3 +24,4 @@ export default defineFixture({
   ),
   examples: {},
 });
+export default fixture;

@@ -1,6 +1,6 @@
 import { Bell } from '../../icons/index.ts';
 import { useId } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { Toast, ToastViewport, type ToastProps } from './toast.tsx';
 
@@ -14,7 +14,7 @@ function CaseRegion(props: Partial<ToastProps>) {
   );
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'toast',
   render: props => <CaseRegion {...(props as Partial<ToastProps>)} />,
   examples: {
@@ -65,3 +65,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { fieldDisabledClass, fieldFaceClass, fieldInvalidClass } from '../../lib/field-face.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // The field family faces of the Input (input.variants.ts): outline is the default field, soft the filled one.
 // Focus never changes the fill and never draws a grey edge (owner 2026-11-27, light mode): the face stays and the focus ring
 // (--cs-focus, the same ring buttons and Select show) is added around it, keeping the resting edge. The native textarea draws
 // nothing. Invalid, readonly and disabled apply only where the field is enabled, so a disabled field drops them.
-export const textareaVariants = cva(
+export const textareaVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'grid min-w-0 cursor-text rounded-md transition-control',
     // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
@@ -37,7 +38,7 @@ export const textareaVariants = cva(
   },
 );
 
-export const textareaControlVariants = cva(
+export const textareaControlVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   'block w-full min-w-0 border-0 bg-transparent text-text outline-none placeholder:text-text-tertiary in-data-[readonly]:not-disabled:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
   {
     variants: {

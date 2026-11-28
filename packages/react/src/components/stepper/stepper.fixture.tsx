@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Stepper, type StepperProps } from './stepper.tsx';
 
 const horizontal = [
@@ -14,7 +14,7 @@ const vertical = [
 ];
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'stepper',
   render: props => {
     const p = props as Partial<StepperProps>;
@@ -46,3 +46,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

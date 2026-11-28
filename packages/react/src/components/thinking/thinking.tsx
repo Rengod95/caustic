@@ -1,6 +1,6 @@
 'use client';
 import { ChevronRight } from '../../icons/index.ts';
-import { useId, type ComponentProps } from 'react';
+import { useId, type ComponentProps, type JSX } from 'react';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { ShimmerText } from '../../effects/shimmer-text.tsx';
 import { cn } from '../../lib/cn.ts';
@@ -28,7 +28,7 @@ function previewLine(text: string): string {
 }
 
 /** The agent reasoning as one quiet line that opens into the thought. While the agent thinks, a small orb moves and the word shimmers. */
-export function Thinking({ open, defaultOpen = false, onOpenChange, status = 'done', label = 'Thinking', className, children, ...props }: ThinkingProps) {
+export function Thinking({ open, defaultOpen = false, onOpenChange, status = 'done', label = 'Thinking', className, children, ...props }: ThinkingProps): JSX.Element {
   const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });
   const bodyId = useId();
   const live = status === 'thinking';
