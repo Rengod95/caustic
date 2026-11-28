@@ -17,8 +17,12 @@ export const END = '<!-- caustic:end -->';
 const FILES: Record<Client, string> = { claude: 'CLAUDE.md', agents: 'AGENTS.md', cursor: '.cursor/rules/caustic.mdc' };
 const CURSOR_FRONT = '---\ndescription: Build UI with the Caustic component library\nalwaysApply: true\n---\n';
 const DOCS = 'node_modules/@caustic/catalog/dist';
-/** The arguments that run `caustic mcp`. The MCP SDK is an optional peer of @caustic/cli, so both packages are named. */
-const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', '@modelcontextprotocol/sdk', 'caustic', 'mcp'];
+/** The MCP SDK version @caustic/cli declares as its optional peer (a test keeps the two equal). */
+export const MCP_SDK_VERSION = '1.32.2';
+/** The arguments that run `caustic mcp`. The MCP SDK is an optional peer of @caustic/cli, so both packages are named, the SDK at the peer version. */
+const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', `@modelcontextprotocol/sdk@${MCP_SDK_VERSION}`, 'caustic', 'mcp'];
+/** How the block names a command. The bin may not be on PATH (CLI-only use through npx, or pnpm without exec), and a bare `npx caustic` would fetch another package, so the package is named. */
+const run = (command: string): string => `npx @caustic/cli ${command}`;
 export const MCP_RUN = `npx ${MCP_ARGS.join(' ')}`;
 /** The `caustic mcp` stdio server as an MCP config entry. */
 const MCP_SERVER: { command: string; args: string[] } = { command: 'npx', args: MCP_ARGS };
@@ -39,16 +43,17 @@ export type BlockLinks = 'files' | 'commands';
 
 /** The header with its links to the bundled docs and component files resolved for the chosen mode. */
 function headerFor(links: BlockLinks): string[] {
+  const header = AGENT_HEADER.map(l => l.replace(/`caustic (?=[a-z])/g, '`npx @caustic/cli '));
   if (links === 'files') {
-    return AGENT_HEADER.map(l => l
+    return header.map(l => l
       .replace(/\]\((guide|tokens|DESIGN)\.md/g, (_m, name: string) => `](${DOCS}/${name}.md`)
       .replace(/`components\/<id>\.md`/g, `\`${DOCS}/components/<id>.md\``)
       .replace(/`recipes\/<id>\.md`/g, `\`${DOCS}/recipes/<id>.md\``));
   }
-  return AGENT_HEADER.map(l => l
-    .replace(/\[[^\]]*\]\((guide|tokens|DESIGN)\.md[^)]*\)/g, (_m, name: string) => `\`caustic docs ${name.toLowerCase()}\``)
-    .replace(/`components\/<id>\.md`/g, '`caustic show <id> --depth full`')
-    .replace(/`recipes\/<id>\.md`/g, '`caustic prompt <id>`'));
+  return header.map(l => l
+    .replace(/\[[^\]]*\]\((guide|tokens|DESIGN)\.md[^)]*\)/g, (_m, name: string) => `\`${run(`docs ${name.toLowerCase()}`)}\``)
+    .replace(/`components\/<id>\.md`/g, `\`${run('show <id> --depth full')}\``)
+    .replace(/`recipes\/<id>\.md`/g, `\`${run('prompt <id>')}\``));
 }
 
 /** The text between the markers (markers included). */
@@ -59,17 +64,17 @@ export function causticBlock(links: BlockLinks = 'files'): string {
     '',
     '### Commands',
     '',
-    '- `caustic prompt <id|recipe>`: one prompt that installs a component or builds a screen, with the rules and the source.',
-    '- `caustic info`: installed versions, catalog digest, tokens and skill. Run it first.',
-    '- `caustic find "<need>"`: route a need in words to fitting components.',
-    '- `caustic plan "<requirement>"`: a screen composition with components, install commands and prompts.',
-    `- \`caustic mcp\`: the same lookups as a local MCP server on stdio (\`${MCP_RUN}\`).`,
-    '- `caustic check <files>`: check code against the tokens and the component API.',
-    '- `caustic docs <guide|tokens|design|llms|llms-full>`: a bundled doc as plain text.',
+    `- \`${run('prompt <id|recipe>')}\`: one prompt that installs a component or builds a screen, with the rules and the source.`,
+    `- \`${run('info')}\`: installed versions, catalog digest, tokens and skill. Run it first.`,
+    `- \`${run('find "<need>"')}\`: route a need in words to fitting components.`,
+    `- \`${run('plan "<requirement>"')}\`: a screen composition with components, install commands and prompts.`,
+    `- \`${MCP_RUN}\`: the same lookups as a local MCP server on stdio.`,
+    `- \`${run('check <files>')}\`: check code against the tokens and the component API.`,
+    `- \`${run('docs <guide|tokens|design|llms|llms-full>')}\`: a bundled doc as plain text.`,
     '',
     links === 'files'
       ? `The full index is \`${DOCS}/llms.txt\`; every component has its own file under \`${DOCS}/components/\`.`
-      : 'The full index is `caustic docs llms`; `caustic show <id> --depth full` prints one component.',
+      : `The full index is \`${run('docs llms')}\`; \`${run('show <id> --depth full')}\` prints one component.`,
     END,
   ].join('\n');
 }

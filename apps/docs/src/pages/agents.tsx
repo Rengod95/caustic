@@ -31,7 +31,7 @@ const commandRows: TableRow[] = [
   { id: 'info', command: 'caustic info', gives: 'Installed Caustic packages and versions, catalog digest, tokens version and skill. Run it before writing code.' },
   { id: 'values', command: 'caustic tokens --values', gives: 'Semantic colors with light and dark values and where to use each.' },
   { id: 'plan', command: 'caustic plan "<requirement>"', gives: 'A screen composition for a requirement: the matching recipe, regions with components and roles, install commands and prompts.' },
-  { id: 'mcp', command: 'npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp', gives: 'A local MCP server on stdio with the same lookups: list, find, info, prompt, tokens, check and plan.' },
+  { id: 'mcp', command: 'npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp', gives: 'A local MCP server on stdio with the same lookups: list, find, info, prompt, tokens, check and plan.' },
   { id: 'client', command: 'caustic init --client claude|agents|cursor', gives: 'Writes a marked Caustic block into CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc, with the MCP setup. Run it again to refresh the block.' },
   { id: 'add', command: 'caustic add <ids>', gives: 'Copies components, or a whole screen with add recipe-<id>, from the registry into the app, with what they depend on.' },
   { id: 'check', command: 'caustic check <files>', gives: 'Static check against the tokens and the component APIs. Exit 0 clean, 1 errors to fix, 2 could not read the input.' },

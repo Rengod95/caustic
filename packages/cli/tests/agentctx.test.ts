@@ -78,7 +78,7 @@ describe('generated text', () => {
     for (const t of texts) assert.ok(!bare.test(t), `found "${bareBinCommand}" in generated text`);
     assert.match(texts[0] ?? '', /npx @caustic\/cli add button/);
     assert.match(texts[1] ?? '', /npx @caustic\/cli add recipe-agent-session/);
-    assert.match(texts[4] ?? '', /npx -y -p @caustic\/cli -p @modelcontextprotocol\/sdk caustic mcp/);
+    assert.match(texts[4] ?? '', /npx -y -p @caustic\/cli -p @modelcontextprotocol\/sdk@1\.32\.2 caustic mcp/);
   });
 });
 

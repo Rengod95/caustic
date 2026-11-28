@@ -98,6 +98,6 @@ describe('caustic mcp without the MCP SDK', () => {
     const lines = r.stderr.trim().split('\n');
     assert.equal(lines.length, 1, r.stderr);
     assert.match(lines[0] ?? '', /caustic mcp needs @modelcontextprotocol\/sdk/);
-    assert.ok((lines[0] ?? '').endsWith('Run it with: npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp'), lines[0]);
+    assert.ok((lines[0] ?? '').endsWith('Run it with: npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp'), lines[0]);
   });
 });

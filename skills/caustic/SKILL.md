@@ -66,7 +66,7 @@ Keep the loop small: route and expand only what the current region needs, and ch
 | `caustic tokens --values [group]` | Semantic colors with light and dark values and where to use each | [tokens](reference/tokens.md) |
 | `caustic prompt <id\|recipe>` | A ready prompt: install paths, fit rules, what not to change, checks and the source | this file |
 | `caustic plan "<requirement>" [--json]` | A screen composition: matched recipe, regions with components and roles, install commands, prompts to run | this file |
-| `caustic mcp` | The same lookups as a local MCP server on stdio (list, find, info, prompt, tokens, check, plan). Run it as `npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp`; the MCP SDK is an optional peer | this file |
+| `caustic mcp` | The same lookups as a local MCP server on stdio (list, find, info, prompt, tokens, check, plan). Run it as `npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp`; the MCP SDK is an optional peer | this file |
 | `caustic add <id…> \| recipe-<id>`, `caustic diff`, `caustic update` | Copy components (or a whole screen recipe) from the registry into the app, compare your copies, bring them up to date. Needs `caustic.json` from `caustic init` | this file |
 | `caustic init --client claude\|agents\|cursor [--dry-run]` | Writes a marked Caustic block into CLAUDE.md, AGENTS.md or `.cursor/rules/caustic.mdc`, and the `caustic mcp` server into `.mcp.json` (claude) or `.cursor/mcp.json` (cursor); other servers are kept | this file |
 | `caustic check <files…> [--json] [--rules a,b]` | Static check of your code against tokens and component APIs | [check](reference/check.md) |

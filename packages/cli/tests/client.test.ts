@@ -8,13 +8,13 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { applyBlock, causticBlock, END } from '../src/client.ts';
+import { applyBlock, causticBlock, END, MCP_SDK_VERSION } from '../src/client.ts';
 
 const bin = join(dirname(fileURLToPath(import.meta.url)), '../src/bin.ts');
 const repo = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const tmp = () => mkdtempSync(join(tmpdir(), 'caustic-client-'));
 /** Arguments of the MCP entry: the MCP SDK is an optional peer, so both packages are named. */
-const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', '@modelcontextprotocol/sdk', 'caustic', 'mcp'];
+const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', '@modelcontextprotocol/sdk@1.32.2', 'caustic', 'mcp'];
 const run = (cwd: string, ...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', bin, ...args, '--cwd', cwd], { encoding: 'utf8', cwd: repo });
 
 describe('init --client', () => {
@@ -25,7 +25,7 @@ describe('init --client', () => {
     const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
     assert.match(text, /^<!-- caustic:begin/);
     assert.match(text, /Do not guess names/);
-    for (const c of ['caustic prompt', 'caustic info', 'caustic find', 'caustic check', 'caustic docs llms']) assert.ok(text.includes(c), c);
+    for (const c of ['npx @caustic/cli prompt', 'npx @caustic/cli info', 'npx @caustic/cli find', 'npx @caustic/cli check', 'npx @caustic/cli docs llms']) assert.ok(text.includes(c), c);
     assert.ok(existsSync(join(dir, 'caustic.json')));
   });
   it('links the bundled docs when @caustic/catalog is installed in the app', () => {
@@ -38,7 +38,7 @@ describe('init --client', () => {
     for (const f of ['guide.md#choosing', 'tokens.md', 'DESIGN.md', 'guide.md#checking']) assert.ok(text.includes(`(${base}/${f})`), f);
     assert.ok(text.includes(`The full index is \`${base}/llms.txt\``), 'index line');
     assert.ok(text.includes(`\`${base}/components/<id>.md\``), 'component files');
-    assert.ok(!text.includes('caustic docs guide'), 'no command where a link works');
+    assert.ok(!text.includes('docs guide'), 'no command where a link works');
   });
   it('names the CLI commands instead of links when @caustic/catalog is not installed', () => {
     const dir = tmp();
@@ -46,7 +46,7 @@ describe('init --client', () => {
     const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
     assert.ok(!text.includes('node_modules/'), 'no path into node_modules');
     assert.ok(!/\]\([^)]*\.md/.test(text), 'no markdown link to a doc file');
-    for (const c of ['`caustic docs guide`', '`caustic docs tokens`', '`caustic docs design`', 'The full index is `caustic docs llms`', '`caustic show <id> --depth full`', '`caustic prompt <id>`']) assert.ok(text.includes(c), c);
+    for (const c of ['`npx @caustic/cli docs guide`', '`npx @caustic/cli docs tokens`', '`npx @caustic/cli docs design`', 'The full index is `npx @caustic/cli docs llms`', '`npx @caustic/cli show <id> --depth full`', '`npx @caustic/cli prompt <id>`']) assert.ok(text.includes(c), c);
   });
   it('is idempotent and keeps what the user wrote outside the markers', () => {
     const dir = tmp();
@@ -164,5 +164,21 @@ describe('init --client', () => {
     assert.equal(again.status, 0, again.stderr);
     assert.equal(readFileSync(join(dir, '.cursor/mcp.json'), 'utf8'), first);
     assert.match(again.stdout, /already up to date: \.cursor\/mcp\.json/);
+  });
+});
+
+describe('MCP SDK version', () => {
+  it('the version npx installs for caustic mcp is the peer version @caustic/cli declares', () => {
+    const pkg: unknown = JSON.parse(readFileSync(join(repo, 'packages/cli/package.json'), 'utf8'));
+    const peers = typeof pkg === 'object' && pkg !== null && 'peerDependencies' in pkg ? pkg.peerDependencies : undefined;
+    const peer = typeof peers === 'object' && peers !== null && '@modelcontextprotocol/sdk' in peers ? peers['@modelcontextprotocol/sdk'] : undefined;
+    assert.equal(peer, MCP_SDK_VERSION);
+  });
+  it('the commands block names the package, so the commands run without the bin on PATH', () => {
+    for (const mode of ['files', 'commands'] as const) {
+      const block = causticBlock(mode);
+      assert.doesNotMatch(block, /(^|[\s`])caustic (prompt|info|find|plan|check|docs|show) /m, mode);
+      assert.match(block, /npx @caustic\/cli prompt/);
+    }
   });
 });

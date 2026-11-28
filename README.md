@@ -64,7 +64,7 @@ The command line also prepares a project for coding agents and plans screens fro
 ```bash
 npx @caustic/cli init --client claude     # or agents, cursor: writes the Caustic block into CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc
 npx @caustic/cli init --client claude --dry-run   # prints the change without writing it
-npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp                      # runs the local MCP server on stdio: list, find, info, prompt, tokens, check, plan
+npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp                      # runs the local MCP server on stdio: list, find, info, prompt, tokens, check, plan
 npx @caustic/cli plan "a review screen with a transcript and a diff"   # recipe, components with roles, install commands, prompts
 npx @caustic/cli add recipe-agent-session # copies the recipe guide and the components it uses
 ```
