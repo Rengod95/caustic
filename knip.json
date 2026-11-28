@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": { "entry": ["scripts/*.mjs"], "project": ["scripts/**"] },
+    "packages/react": { "entry": ["src/index.ts", "src/fixtures.ts", "src/icons/index.ts"], "project": ["src/**"] },
+    "packages/tokens": { "entry": ["src/*.mjs"], "project": ["src/**"] },
+    "packages/spec": { "entry": ["src/index.ts", "src/all.ts", "src/node.ts", "src/approve.ts"], "project": ["src/**"] },
+    "packages/catalog": { "entry": ["src/index.ts", "src/build.ts"], "project": ["src/**"] },
+    "packages/gateway": { "entry": ["src/*.ts"], "project": ["src/**", "harness/**"] },
+    "packages/cli": { "entry": ["src/bin.ts", "tests/**/*.test.ts"], "project": ["src/**", "tests/**"] },
+    "apps/docs": { "entry": ["src/main.tsx", "vite.config.ts"], "project": ["src/**"] }
+  },
+  "ignore": ["packages/gateway/reports/**", "baselines/**"]
+}

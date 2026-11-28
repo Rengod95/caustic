@@ -194,9 +194,9 @@ Each command lists files that need a reason or a fix. A hit on a component that 
 
 ## When checks run
 
-The gate is slow (the full set takes over ten minutes), so it does not run on every change.
+The gate is slow (the full set takes over ten minutes), so it does not run on every change. Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `just` and `mise` are optional conveniences.
 
-- **While working:** `just verify` (no gate) and `just gate <id>` for the specs you changed.
-- **Right before merging a PR, and only then:** `just verify-merge`, run by the main session or the owner. Subagents never run it, nor `pnpm gate:all`.
-- **CI** is manual and runs the same thing: `gh workflow run verify --ref <branch>`.
-- Run on the Mac when it is available.
+- **While working:** `pnpm typecheck`, `pnpm tokens:check`, `pnpm catalog:check`, `pnpm test:check`, and `pnpm gate <id>` for the specs you changed.
+- **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). They report warnings only for now.
+- **Right before merging a PR, and only then:** `pnpm gate:all`, run by the maintainer.
+- **CI** runs on every pull request: install, `typecheck`, `tokens:check`, `catalog:check`, `test:check` and `lint`.
