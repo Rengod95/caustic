@@ -61,6 +61,7 @@
     "input.text": {
       "description": "Enter or edit free text.",
       "components": [
+        "composer",
         "input",
         "otp-input",
         "tag-input",
@@ -319,6 +320,7 @@
     "agent.conversation": {
       "description": "The exchange with an agent: messages, the composer, thinking, tool calls.",
       "components": [
+        "composer",
         "message",
         "system-row",
         "thinking",
@@ -406,6 +408,7 @@
         "canvas-ruler",
         "card",
         "code-diff",
+        "composer",
         "empty-state",
         "floating-bar",
         "resize-handle",
@@ -426,6 +429,7 @@
         "change-detail",
         "channel-slider",
         "code-diff",
+        "composer",
         "context-analytics",
         "easing-curve",
         "file-upload",
@@ -467,6 +471,7 @@
         "color-picker",
         "combobox",
         "command-palette",
+        "composer",
         "context-analytics",
         "dialog",
         "easing-curve",
@@ -606,6 +611,7 @@
         "chip",
         "choice-group",
         "code-diff",
+        "composer",
         "loading-indicator",
         "message",
         "policy-findings",
@@ -5299,6 +5305,7 @@
         "card",
         "card-stat",
         "code-diff",
+        "composer",
         "dialog",
         "empty-state",
         "field",
@@ -9835,6 +9842,7 @@
         "agent-request",
         "badge",
         "calendar",
+        "composer",
         "policy-findings",
         "position-size",
         "tag-input"
@@ -13821,6 +13829,407 @@
       ],
       "usedBy": [],
       "examples": []
+    },
+    "composer": {
+      "id": "composer",
+      "name": "Composer",
+      "category": "agent",
+      "status": "ready",
+      "intent": "The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.",
+      "roles": [
+        "agent.conversation",
+        "input.text"
+      ],
+      "alsoFits": [
+        "action.primary"
+      ],
+      "placement": [
+        "end",
+        "transcript",
+        "overlay",
+        "stage"
+      ],
+      "keywords": [
+        "prompt box",
+        "chat input",
+        "ask bar",
+        "message input",
+        "prompt field",
+        "omnibox",
+        "chat box"
+      ],
+      "pairs": [
+        "message",
+        "menu",
+        "popover",
+        "context-analytics",
+        "chip"
+      ],
+      "consider": [
+        {
+          "id": "textarea",
+          "when": "the text is a plain multi-line form field with no agent around it"
+        },
+        {
+          "id": "input",
+          "when": "a single-line question or search is enough"
+        }
+      ],
+      "guidance": [
+        "The footer chips are ComposerChip; wrap each with your own Menu or Popover for the model, effort or permission choice.",
+        "Put ComposerImage thumbnails and Chip size sm file chips in context; they render inside the box above the text.",
+        "A controlled composer is not cleared on submit; clear the value yourself in onSubmit."
+      ],
+      "import": "import { Composer, ComposerChip, ComposerImage } from '@caustic/react';",
+      "exports": [
+        "Composer",
+        "ComposerChip",
+        "ComposerImage",
+        "composerVariants"
+      ],
+      "el": "form",
+      "props": {
+        "value": {
+          "type": "string",
+          "required": false,
+          "description": "Controlled text."
+        },
+        "defaultValue": {
+          "type": "string",
+          "default": "",
+          "required": false,
+          "description": "Uncontrolled initial text."
+        },
+        "placeholder": {
+          "type": "string",
+          "required": false,
+          "description": "Shown while empty. Fresnel gives one only to say why typing is off."
+        },
+        "inputRef": {
+          "type": "Ref<HTMLTextAreaElement>",
+          "required": false,
+          "description": "Ref to the native textarea."
+        },
+        "inputLabel": {
+          "type": "string",
+          "required": true,
+          "description": "aria-label of the textarea. No built-in default."
+        },
+        "sendLabel": {
+          "type": "string",
+          "required": true,
+          "description": "aria-label of the send control. No built-in default."
+        },
+        "stopLabel": {
+          "type": "string",
+          "required": false,
+          "description": "aria-label of the stop control; required with running."
+        },
+        "attachLabel": {
+          "type": "string",
+          "required": false,
+          "description": "aria-label of the attach button; required with onAttach."
+        },
+        "running": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "The agent is working: the stop control shows left of send. Send stays usable."
+        },
+        "stopping": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "The stop was pressed and the agent has not stopped: the stop control is a spinner and off."
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Turns the box off: disabled fill and edge, elevation kept, controls off."
+        },
+        "sendDisabled": {
+          "type": "boolean",
+          "default": false,
+          "required": false,
+          "description": "Disables send and Enter only."
+        },
+        "context": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Image thumbnails (ComposerImage) and file chips (Chip size sm) inside the box, above the text."
+        },
+        "notice": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "A band above the box with the reason the box is closed."
+        },
+        "actions": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Footer chips at the start, after the attach button."
+        },
+        "controls": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Footer chips at the end (group A), before the stop and send group."
+        },
+        "onAttach": {
+          "type": "() => void",
+          "required": false,
+          "description": "Shows the attach button."
+        }
+      },
+      "exportProps": {
+        "Composer": {
+          "actions": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Footer chips at the start, after the attach button."
+          },
+          "attachLabel": {
+            "type": "string",
+            "required": false,
+            "description": "aria-label of the attach button; required with onAttach."
+          },
+          "context": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Image thumbnails (ComposerImage) and file chips (Chip size sm) inside the box, above the text."
+          },
+          "controls": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "Footer chips at the end (group A), before the stop and send group."
+          },
+          "defaultValue": {
+            "type": "string",
+            "default": "",
+            "required": false,
+            "description": "Uncontrolled initial text."
+          },
+          "disabled": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Turns the box off: disabled fill and edge, elevation kept, controls off."
+          },
+          "inputLabel": {
+            "type": "string",
+            "required": true,
+            "description": "aria-label of the textarea. No built-in default."
+          },
+          "inputRef": {
+            "type": "Ref<HTMLTextAreaElement>",
+            "required": false,
+            "description": "Ref to the native textarea."
+          },
+          "notice": {
+            "type": "ReactNode",
+            "required": false,
+            "description": "A band above the box with the reason the box is closed."
+          },
+          "onAttach": {
+            "type": "() => void",
+            "required": false,
+            "description": "Shows the attach button."
+          },
+          "onStop": {
+            "type": "() => void",
+            "required": false,
+            "description": ""
+          },
+          "onSubmit": {
+            "type": "(value: string) => void",
+            "required": false,
+            "description": ""
+          },
+          "onValueChange": {
+            "type": "(value: string) => void",
+            "required": false,
+            "description": ""
+          },
+          "placeholder": {
+            "type": "string",
+            "required": false,
+            "description": "Shown while empty. Fresnel gives one only to say why typing is off."
+          },
+          "running": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "The agent is working: the stop control shows left of send. Send stays usable."
+          },
+          "sendDisabled": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "Disables send and Enter only."
+          },
+          "sendLabel": {
+            "type": "string",
+            "required": true,
+            "description": "aria-label of the send control. No built-in default."
+          },
+          "stopLabel": {
+            "type": "string",
+            "required": false,
+            "description": "aria-label of the stop control; required with running."
+          },
+          "stopping": {
+            "type": "boolean",
+            "default": false,
+            "required": false,
+            "description": "The stop was pressed and the agent has not stopped: the stop control is a spinner and off."
+          },
+          "value": {
+            "type": "string",
+            "required": false,
+            "description": "Controlled text."
+          }
+        },
+        "ComposerChip": {
+          "asChild": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          "children": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "required": false,
+            "description": ""
+          },
+          "fieldHeight": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          "iconEnd": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "required": false,
+            "description": ""
+          },
+          "iconStart": {
+            "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
+            "required": false,
+            "description": ""
+          },
+          "loading": {
+            "type": "boolean",
+            "required": false,
+            "description": ""
+          },
+          "radius": {
+            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
+            "required": false,
+            "description": "",
+            "values": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "full"
+            ]
+          }
+        },
+        "ComposerImage": {
+          "alt": {
+            "type": "string",
+            "required": true,
+            "description": ""
+          },
+          "onRemove": {
+            "type": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
+            "required": false,
+            "description": ""
+          },
+          "removeLabel": {
+            "type": "string",
+            "required": false,
+            "description": ""
+          },
+          "src": {
+            "type": "string",
+            "required": true,
+            "description": ""
+          }
+        }
+      },
+      "variants": {},
+      "parts": [
+        {
+          "name": "ComposerChip",
+          "slot": "",
+          "el": "",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ComposerImage",
+          "slot": "image",
+          "el": "span",
+          "parent": "Composer",
+          "required": false,
+          "description": "ComposerImage: a 56px rounded (md) thumbnail, object-cover, 1px subtle edge. Its remove button is a 20px inverse circle on the top end corner with a 12px x. Other files use Chip size sm instead."
+        }
+      ],
+      "events": {
+        "onValueChange": {
+          "payload": "string",
+          "when": "the text changes"
+        },
+        "onSubmit": {
+          "payload": "string",
+          "when": "Enter (without Shift, not while composing an IME) or send is pressed with non-blank text; the text is passed trimmed"
+        },
+        "onStop": {
+          "payload": "void",
+          "when": "the stop control is pressed"
+        },
+        "onAttach": {
+          "payload": "void",
+          "when": "the attach button is pressed"
+        }
+      },
+      "keyboard": {
+        "Enter": "submit when the text is not blank; never inserts a line break",
+        "Shift+Enter": "insert a line break",
+        "Tab": "moves focus through the controls in the footer"
+      },
+      "a11y": {
+        "labelRequired": true,
+        "notes": [
+          "Every accessible name is a prop (inputLabel, sendLabel, stopLabel, attachLabel); there is no English default.",
+          "The placeholder is not a label.",
+          "The stop control is aria-busy while stopping.",
+          "A disabled composer disables the textarea and every footer control and makes the context row inert."
+        ]
+      },
+      "flags": {
+        "agent": false,
+        "floating": false,
+        "field": true
+      },
+      "uses": [
+        "button",
+        "chip",
+        "icon-button"
+      ],
+      "usedBy": [],
+      "examples": [
+        {
+          "id": "states",
+          "title": "Composer states",
+          "code": "const noop = () => {};\n\nconst labels = { inputLabel: 'Message', sendLabel: 'Send', stopLabel: 'Stop', attachLabel: 'Add context' };\n\nconst text = 'Add a saved-cards list above the form, max 3, with an \"Add card\" row';\n\nconst actions = <ComposerChip iconStart={<ShieldCheck />}>Ask</ComposerChip>;\n\nconst controls = (\n  <>\n    <ComposerChip>Claude Sonnet</ComposerChip>\n    <ComposerChip>High</ComposerChip>\n  </>\n);\n\n<div className=\"grid w-600 max-w-full gap-16\">\n  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} />\n  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} defaultValue={text} running />\n  <Composer {...labels} onAttach={noop} actions={actions} controls={controls} defaultValue={text} running stopping />\n  <Composer {...labels} onAttach={noop} disabled placeholder=\"Connecting to the engine\" notice=\"This conversation ended.\" />\n</div>"
+        },
+        {
+          "id": "attachments",
+          "title": "Image and file attachments",
+          "code": "const noop = () => {};\n\nconst labels = { inputLabel: 'Message', sendLabel: 'Send', stopLabel: 'Stop', attachLabel: 'Add context' };\n\nconst text = 'Add a saved-cards list above the form, max 3, with an \"Add card\" row';\n\nconst photo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"160\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7aa2f7\"/><stop offset=\"1\" stop-color=\"#bb9af7\"/></linearGradient></defs><rect width=\"160\" height=\"160\" fill=\"url(#g)\"/><circle cx=\"56\" cy=\"62\" r=\"18\" fill=\"#fff\" fill-opacity=\".8\"/><path d=\"M0 130 50 90l40 34 30-24 40 36v30H0z\" fill=\"#1a1b26\" fill-opacity=\".45\"/></svg>')}`;\n\nconst context = (\n  <>\n    <ComposerImage src={photo} alt=\"ref-stripe.png\" onRemove={noop} />\n    <ComposerImage src={photo} alt=\"checkout-ios.png\" onRemove={noop} />\n    <Chip size=\"sm\" variant=\"outline\" radius=\"md\" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>\n    <Chip size=\"sm\" variant=\"outline\" radius=\"md\" icon={<FileText />} onRemove={noop}>requirements.pdf</Chip>\n  </>\n);\n\nconst actions = <ComposerChip iconStart={<ShieldCheck />}>Ask</ComposerChip>;\n\nconst controls = (\n  <>\n    <ComposerChip>Claude Sonnet</ComposerChip>\n    <ComposerChip>High</ComposerChip>\n  </>\n);\n\n<div className=\"w-600 max-w-full\">\n  <Composer {...labels} context={context} actions={actions} controls={controls} defaultValue={text} running onAttach={noop} />\n</div>"
+        }
+      ]
     },
     "constraints-control": {
       "id": "constraints-control",
@@ -19286,6 +19695,7 @@
         "calendar",
         "card",
         "color-picker",
+        "composer",
         "corner-radius",
         "dialog",
         "file-upload",

@@ -2,7 +2,7 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'composer',
-  intent: 'The box where a person writes to the agent, with attachments (images and file chips) inside the box above the text, attach, footer chips (permission, model, effort) and send or stop.',
+  intent: 'The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.',
   roles: ['agent.conversation', 'input.text'],
   alsoFits: ['action.primary'],
   placement: ['end', 'transcript', 'overlay', 'stage'],
@@ -14,7 +14,7 @@ export default defineEntry({
   ],
   guidance: [
     'The footer chips are ComposerChip; wrap each with your own Menu or Popover for the model, effort or permission choice.',
-    'Images go in context (rendered inside the box, above the text) as ComposerImage thumbnails, other files as Chip size sm. Footer: chips (model, level), then stop and send.',
+    'Put ComposerImage thumbnails and Chip size sm file chips in context; they render inside the box above the text.',
     'A controlled composer is not cleared on submit; clear the value yourself in onSubmit.',
   ],
 });
