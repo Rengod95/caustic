@@ -11,6 +11,9 @@ export function Bad({ go }: { go: () => void }) {
       <button type="button" onClick={go}>Open</button>
       <div onKeyDown={go}>container</div>
       <div onClick={go} onKeyDown={go}>keyboard path handled elsewhere</div>
+      <div role="button" tabIndex={0} onClick={go}>Open</div>
+      <a onClick={go}>Open</a>
+      <a href="/next" onClick={go}>Open</a>
     </div>
   );
 }

@@ -125,11 +125,15 @@ void describe('caustic check', () => {
     assert.match(fs[0].fix, /ease-spring-soft/);
   });
 
-  void it('a11y-click-on-static: onClick on a plain element without role and tabIndex', async () => {
+  void it('a11y-click-on-static: onClick on a plain element without role, tabIndex or a key handler', async () => {
     const fs = await findings('a11y-click-on-static.tsx', { rules: ['a11y-click-on-static'] });
-    assert.deepEqual(fs.map(f => `${f.line}:${f.snippet}`), ['4:<div onClick={go}>', '5:<span role="button" onClick={go}>', '6:<li tabIndex={0} onClick={go}>']);
+    assert.deepEqual(fs.map(f => `${f.line}:${f.snippet}`), [
+      '4:<div onClick={go}>', '5:<span role="button" onClick={go}>', '6:<li tabIndex={0} onClick={go}>',
+      '14:<div role="button" tabIndex={0} onClick={go}>', '15:<a onClick={go}>',
+    ]);
     assert.match(fs[0].message, /no role and tabIndex/);
     assert.match(fs[1].message, /no tabIndex/);
+    assert.match(fs[3]?.message ?? '', /cannot activate it/);
   });
 
   void it('a11y-tabindex-positive: numbers above 0, on elements and components', async () => {

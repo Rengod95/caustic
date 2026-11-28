@@ -580,12 +580,15 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     }
 
     const onClick = attrNamed(o, 'onClick');
-    if (intrinsic && tag && STATIC_TAGS.has(tag) && onClick && !spread && role !== 'presentation' && role !== 'none' && !isTrue(attrNamed(o, 'aria-hidden')) && !isGuardHandler(onClick) && !attrNamed(o, 'onKeyDown') && !attrNamed(o, 'onKeyUp')) {
+    // An <a> without href takes no focus, so it counts as a plain element too.
+    const isStatic = tag !== undefined && (STATIC_TAGS.has(tag) || tag === 'a' && !attrNamed(o, 'href'));
+    if (intrinsic && tag && isStatic && onClick && !spread && role !== 'presentation' && role !== 'none' && !isTrue(attrNamed(o, 'aria-hidden')) && !isGuardHandler(onClick) && !attrNamed(o, 'onKeyDown') && !attrNamed(o, 'onKeyUp')) {
       const missing = [!roleAttr ? 'role' : '', !tabIndex ? 'tabIndex' : ''].filter(Boolean);
-      if (missing.length) {
-        report('a11y-click-on-static', onClick.getStart(), firstLine(o.getText(sf)), `<${tag}> handles clicks but has no ${missing.join(' and ')}, so keyboard users cannot reach it.`,
-          'Use a Button (or a link) for the action. If it must stay a plain element, add role="button", tabIndex={0} and an onKeyDown handler for Enter and Space.');
-      }
+      const message = missing.length
+        ? `<${tag}> handles clicks but has no ${missing.join(' and ')}, so keyboard users cannot reach it.`
+        : `<${tag}> handles clicks but has no onKeyDown handler, so keyboard users cannot activate it.`;
+      report('a11y-click-on-static', onClick.getStart(), firstLine(o.getText(sf)), message,
+        'Use a Button (or a link with href) for the action. If it must stay a plain element, add role="button", tabIndex={0} and an onKeyDown handler for Enter and Space.');
     }
 
     const hidden = attrNamed(o, 'aria-hidden');
