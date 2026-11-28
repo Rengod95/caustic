@@ -39,9 +39,9 @@ export default [
     ],
   },
   {
-    name: 'reserved duration is busy',
+    name: 'readOnly duration is busy',
     props: {
-      reserved: {
+      readOnly: {
         duration: true,
       },
     },

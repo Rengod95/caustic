@@ -59,9 +59,9 @@ export default [
     ],
   },
   {
-    name: 'reserved radius is busy',
+    name: 'readOnly radius is busy',
     props: {
-      reserved: {
+      readOnly: {
         radius: true,
       },
     },

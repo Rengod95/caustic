@@ -51,9 +51,9 @@ export default [
     ],
   },
   {
-    name: 'reserved editor is busy',
+    name: 'readOnly editor is busy',
     props: {
-      reserved: {
+      readOnly: {
         angle: true,
       },
     },

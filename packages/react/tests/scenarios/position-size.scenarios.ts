@@ -54,9 +54,9 @@ export default [
     ],
   },
   {
-    name: 'reserved width is busy',
+    name: 'readOnly width is busy',
     props: {
-      reserved: {
+      readOnly: {
         width: true,
       },
     },

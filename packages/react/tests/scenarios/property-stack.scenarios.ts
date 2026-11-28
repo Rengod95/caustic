@@ -37,9 +37,9 @@ export default [
     ],
   },
   {
-    name: 'reserved stack is busy',
+    name: 'readOnly stack is busy',
     props: {
-      reserved: true,
+      readOnly: true,
     },
     steps: [],
     expect: [
@@ -100,10 +100,10 @@ export default [
     ],
   },
   {
-    name: 'reserved effect list is busy',
+    name: 'readOnly effect list is busy',
     props: {
       kind: 'effect',
-      reserved: true,
+      readOnly: true,
     },
     steps: [],
     expect: [

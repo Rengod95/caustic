@@ -52,9 +52,9 @@ export default [
     ],
   },
   {
-    name: 'reserved row is busy',
+    name: 'readOnly row is busy',
     props: {
-      reserved: {
+      readOnly: {
         hex: true,
       },
     },

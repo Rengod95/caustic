@@ -39,9 +39,9 @@ export default [
     ],
   },
   {
-    name: 'reserved gap is busy',
+    name: 'readOnly gap is busy',
     props: {
-      reserved: {
+      readOnly: {
         gap: true,
       },
     },

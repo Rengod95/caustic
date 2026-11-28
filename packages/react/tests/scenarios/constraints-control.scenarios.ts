@@ -19,9 +19,9 @@ export default [
     ],
   },
   {
-    name: 'reserved axis is busy',
+    name: 'readOnly axis is busy',
     props: {
-      reserved: {
+      readOnly: {
         horizontal: true,
       },
     },
