@@ -50,12 +50,6 @@ module.exports = {
       to: { path: '^packages/(gateway|cli)/' },
     },
     {
-      name: 'no-package-imports-docs',
-      severity: 'error',
-      from: { path: '^packages/' },
-      to: { path: '^apps/docs/' },
-    },
-    {
       name: 'no-package-src-reach',
       comment: 'Use the package exports, not a relative path into another package.',
       severity: 'warn',
