@@ -6,7 +6,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { promptFor, type Catalog } from '@caustic/catalog';
 import { UsageError } from './args.ts';
-import { component, DEPTHS, showData, type Depth } from './cli.ts';
+import { component, DEPTHS, showData, type Depth } from './show.ts';
 import { InputError, run as runCheck } from './check/index.ts';
 import { find } from './find.ts';
 import { planFor } from './plan.ts';

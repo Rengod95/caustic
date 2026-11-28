@@ -32,7 +32,7 @@ export type RegistryItem = {
   registryDependencies: string[];
 };
 
-export type RegistryIndexEntry = Pick<RegistryItem, 'id' | 'kind' | 'title' | 'dependencies' | 'registryDependencies'> & { files: string[] };
+type RegistryIndexEntry = Pick<RegistryItem, 'id' | 'kind' | 'title' | 'dependencies' | 'registryDependencies'> & { files: string[] };
 
 export type RegistryIndex = {
   formatVersion: typeof FORMAT_VERSION;

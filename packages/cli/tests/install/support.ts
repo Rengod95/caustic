@@ -6,15 +6,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const repo = join(dirname(fileURLToPath(import.meta.url)), '../../../..');
-export const tsx = join(repo, 'node_modules/.bin/tsx');
-export const cliBin = join(repo, 'packages/cli/src/bin.ts');
+const tsx = join(repo, 'node_modules/.bin/tsx');
+const cliBin = join(repo, 'packages/cli/src/bin.ts');
 export const registryDir = join(repo, 'apps/docs/public/registry');
 
 const rootPkg: { devDependencies: Record<string, string> } = JSON.parse(readFileSync(join(repo, 'package.json'), 'utf8'));
 
 export type Run = { status: number; stdout: string; stderr: string };
 
-export function sh(cmd: string, args: string[], cwd: string, env: Record<string, string> = {}): Run {
+function sh(cmd: string, args: string[], cwd: string, env: Record<string, string> = {}): Run {
   const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', env: { ...process.env, CI: '1', ...env }, maxBuffer: 64 * 1024 * 1024 });
   return { status: r.status ?? 1, stdout: r.stdout, stderr: r.stderr };
 }
@@ -60,14 +60,14 @@ function lockfileOverrides(extra: Record<string, string>): string {
 }
 
 /** Makes the app its own pnpm workspace root (so repo settings do not leak in) with the lockfile pins. */
-export function pinToStore(app: string, extra: Record<string, string> = {}) {
+function pinToStore(app: string, extra: Record<string, string> = {}) {
   write(app, { 'pnpm-workspace.yaml': `packages: []\nminimumReleaseAge: 0\nallowBuilds:\n  esbuild: true\n${lockfileOverrides(extra)}` });
 }
 
 /** Installs the dependencies of an app's package.json without the network (everything comes from the store). */
 export const installOffline = (cwd: string, extra: string[] = []) => must('pnpm', ['install', '--offline', ...extra], cwd);
 
-export const VITE_DEPS = ['react', 'react-dom', 'vite', '@vitejs/plugin-react', '@tailwindcss/vite', 'tailwindcss', 'typescript', '@types/react', '@types/react-dom', '@types/node'];
+const VITE_DEPS = ['react', 'react-dom', 'vite', '@vitejs/plugin-react', '@tailwindcss/vite', 'tailwindcss', 'typescript', '@types/react', '@types/react-dom', '@types/node'];
 
 /** An empty Vite + React + Tailwind 4 app: config, tsconfig, an SSR entry (written by the caller) and a render script. */
 export function scaffoldVite(app: string, opts: { alias: boolean; overrides?: Record<string, string> }) {
@@ -103,7 +103,7 @@ createRoot(document.getElementById('root')!).render(render());
   });
 }
 
-export const classesOf = (html: string): string[] => [...new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(m => (m[1] ?? '').split(/\s+/)).filter(Boolean))];
+const classesOf = (html: string): string[] => [...new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(m => (m[1] ?? '').split(/\s+/)).filter(Boolean))];
 
 const escape = (c: string): string => c.replace(/[^a-zA-Z0-9_-]/g, ch => `\\${ch}`);
 

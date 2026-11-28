@@ -8,7 +8,7 @@ module.exports = {
   forbidden: [
     {
       name: 'no-circular',
-      severity: 'warn',
+      severity: 'error',
       from: {},
       to: { circular: true },
     },
@@ -52,7 +52,7 @@ module.exports = {
     {
       name: 'no-package-src-reach',
       comment: 'Use the package exports, not a relative path into another package.',
-      severity: 'warn',
+      severity: 'error',
       from: { path: '^packages/([^/]+)/' },
       to: { path: '^packages/[^/]+/', pathNot: '^packages/$1/', dependencyTypesNot: ['aliased'] },
     },

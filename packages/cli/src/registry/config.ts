@@ -6,7 +6,7 @@ import { run } from '../run.ts';
 export const CONFIG_FILE = 'caustic.json';
 export const DEFAULT_REGISTRY = 'https://caustic.dev/registry';
 
-export type InstalledItem = {
+type InstalledItem = {
   /** The registry version the files came from. */
   version: string;
   /** sha256 of each file as written to the app (after the import rewrite), by registry path. */
