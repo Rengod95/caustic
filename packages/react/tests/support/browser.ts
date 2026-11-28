@@ -90,6 +90,15 @@ export async function startHarness(): Promise<Harness> {
             await page.addInitScript(value => { window.harnessProps = value; }, props);
           }
           const params = new URLSearchParams({ theme: options.theme ?? 'light', freeze: options.freeze === false ? '0' : '1' });
+          // Tests must not depend on the internet: answer every request to a foreign origin (the web font sheets) with an empty 200,
+          // so no network error reaches the console and the console-error rule stays as strict as before.
+          const origin = new URL(url).origin;
+          await page.route(
+            target => target.protocol.startsWith('http') && target.origin !== origin,
+            route => route.fulfill(route.request().resourceType() === 'stylesheet'
+              ? { status: 200, contentType: 'text/css', body: '' }
+              : { status: 200, body: '' }),
+          );
           // 'commit': the external font sheets can hold up 'load'; the harness says when it is ready.
           await page.goto(`${url}/?${params}`, { waitUntil: 'commit' });
           await page.waitForFunction(() => window.harnessReady === true || window.harnessError !== undefined, undefined, { timeout: 60_000 });
