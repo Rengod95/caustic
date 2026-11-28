@@ -19,7 +19,7 @@
     "catalog:check": "tsx packages/catalog/src/build.ts --check",
     "caustic": "tsx packages/cli/src/bin.ts",
     "test": "tsx --test packages/react/tests/*.test.ts packages/react/tests/*.test.tsx packages/cli/tests/check/check.test.ts",
-    "test:check": "tsx --test packages/cli/tests/check/check.test.ts packages/cli/tests/registry/registry.test.ts packages/cli/tests/agentctx.test.ts packages/cli/tests/client.test.ts packages/cli/tests/prompt-source.test.ts",
+    "test:check": "tsx --test packages/cli/tests/check/check.test.ts packages/cli/tests/registry/registry.test.ts packages/cli/tests/agentctx.test.ts packages/cli/tests/client.test.ts packages/cli/tests/prompt-source.test.ts packages/cli/tests/plan.test.ts",
     "test:install": "tsx --test packages/cli/tests/install/vite.test.ts",
     "test:install:next": "CAUSTIC_INSTALL_NEXT=1 tsx --test packages/cli/tests/install/next.test.ts",
     "lint": "oxlint -c .oxlintrc.json packages apps",

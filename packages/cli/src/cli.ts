@@ -9,6 +9,7 @@ import { closest, parseArgs, str, UsageError, type Parsed } from './args.ts';
 import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
 import { promptCommand } from './prompt.ts';
+import { planFor, planLines } from './plan.ts';
 import { parseClient, writeClient } from './client.ts';
 import { valuesCommand } from './values.ts';
 import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './registry/commands.ts';
@@ -37,6 +38,7 @@ const NEXT = [
   ['caustic show <id…> --depth api', 'props, variants, events (full: + example code)'],
   ['caustic roles | recipes | tokens', 'the role taxonomy, screen layouts, token utilities'],
   ['caustic prompt <id|recipe>', 'a ready prompt that installs and fits a component or a screen'],
+  ['caustic plan "<requirement>"', 'a screen composition: recipe, components, install, prompts'],
   ['caustic info', 'installed versions, catalog digest, tokens and skill'],
   ['caustic check <files…>', 'check code against the tokens and the component API'],
 ] as const;
@@ -52,6 +54,7 @@ usage
   caustic recipes [id]
   caustic tokens [group] [--values [--theme light|dark]]   --values: semantic colors with light and dark values
   caustic prompt <id|recipe> [--no-source] [--registry dir]   one prompt that installs and fits a component or a screen
+  caustic plan "<requirement>"              a screen composition: recipe, components with roles, install commands, prompts
   caustic info                              installed versions, catalog digest, tokens and skill
   caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
   caustic init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]
@@ -462,6 +465,7 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   recipes: { bools: [], values: [] },
   tokens: { bools: ['values'], values: ['theme'] },
   prompt: { bools: ['no-source'], values: ['registry'] },
+  plan: { bools: [], values: [] },
   info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
   init: { bools: ['force', 'dry-run', ...INIT_FLAGS.bools], values: ['dir', 'client', ...INIT_FLAGS.values] },
@@ -494,6 +498,7 @@ export async function main(argv: string[]): Promise<number> {
       case 'recipes': recipesCmd(catalog, p, asJson); return 0;
       case 'tokens': if (p.flags.values) valuesCommand(catalog, p, asJson); else tokensCmd(catalog, p, asJson); return 0;
       case 'prompt': promptCommand(catalog, p, asJson); return 0;
+      case 'plan': { const plan = planFor(catalog, p.positionals.join(' ')); if (asJson) json(plan); else out(planLines(plan)); return 0; }
       case 'info': { const info = collectInfo(catalog, catalogFile(), process.cwd()); if (asJson) json(info); else out(infoLines(info)); return 0; }
       case 'check': return await checkCmd(catalog, p, asJson);
     }
