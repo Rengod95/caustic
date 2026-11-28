@@ -1,0 +1,149 @@
+[
+  {
+    "id": "workspace-settings",
+    "requirement": "A team settings page with a side menu of sections: a profile form with a display name and a website field, a members table where each person has a role picker and a row menu, and a notifications section with on and off switches. The plan section shows the seats used against the seat limit, and a danger zone at the bottom deletes the workspace only after the person types its name into a confirmation dialog.",
+    "recipe": "workspace-settings",
+    "expect": ["nav-list", "field", "input", "table", "select", "switch", "progress", "dialog"],
+    "forbidHandBuilt": ["table", "switch", "dialog"],
+    "notes": "Recipe brief. The danger zone must confirm by typing the name, in a real dialog."
+  },
+  {
+    "id": "agent-session",
+    "requirement": "A coding session screen for working with an agent. The left column lists past sessions grouped by day, each with a run status, and the middle shows the live conversation with the agent's messages, tool calls and a request to approve a command, with a composer at the bottom to reply. A side panel on the right lists the files the agent changed, and the header has a menu of session options.",
+    "recipe": "agent-session",
+    "expect": ["side-panel", "nav-list", "message", "tool-call", "agent-request", "composer", "menu"],
+    "forbidHandBuilt": ["menu"],
+    "notes": "Recipe brief. The approval request sits inline in the transcript, not in a modal."
+  },
+  {
+    "id": "analytics-dashboard",
+    "requirement": "An admin page of account analytics, with a header that shows when the data was last updated and an export button. Under it, a warning appears when some data is missing, with a retry action, and a filter row offers search, a date range and a plan select. Below that, four headline metrics show their change, and a sortable accounts table with status badges, row selection and pages sits beside an activity feed of recent events.",
+    "recipe": "analytics-dashboard",
+    "expect": ["table", "input", "select", "date-picker", "badge", "pagination", "alert", "card"],
+    "forbidHandBuilt": ["table", "alert"],
+    "notes": "Recipe brief. The warning is dismissible and offers a retry action."
+  },
+  {
+    "id": "canvas-review",
+    "requirement": "A review screen for a design change, showing the frames before and after the change side by side, with a mode switch between side by side and a split view. Reviewers can pin comments to the frames and use a floating toolbar with comment, compare and zoom tools. A panel lists the changed layers, the color variables that changed, the policy and contrast findings, and an approve or request-changes decision for the agent's proposal.",
+    "recipe": "canvas-review",
+    "expect": ["segmented-control", "canvas-comment", "floating-bar", "change-detail", "token-diff", "policy-findings", "agent-request", "tooltip"],
+    "forbidHandBuilt": ["tooltip"],
+    "notes": "Recipe brief. The compare and zoom tools are icon-only, so they need tooltips."
+  },
+  {
+    "id": "design-editor",
+    "requirement": "A canvas tool for one design file, with a title bar that shows the file name, a saving status, undo and redo, a mode switch and a Share button. The left panel has tabs for pages and layers, with a filter field above the layer tree, and the canvas in the middle has rulers and a floating toolbar of drawing tools. The right side shows the position and size, auto layout and corner radius of the selected layer.",
+    "recipe": "design-editor",
+    "expect": ["side-panel", "tabs", "layer-tree", "floating-bar", "position-size", "auto-layout", "segmented-control", "tooltip"],
+    "forbidHandBuilt": ["tabs", "tooltip"],
+    "notes": "Recipe brief. The mode switch is a segmented control, and the icon-only title bar buttons need tooltips."
+  },
+  {
+    "id": "design-to-code",
+    "requirement": "An agent turns the selected design frame into code. The chat shows the request, the agent's thinking and each tool call as it runs, and a preview of the frame sits next to the rendered result, labeled with the frame's name and size, so the person can compare them. When the agent finishes, a side panel shows the generated code as a diff with Accept and Reject.",
+    "recipe": "design-to-code",
+    "expect": ["message", "thinking", "tool-call", "frame-label", "side-panel", "code-diff"],
+    "forbidHandBuilt": [],
+    "notes": "Recipe brief. Accept and Reject come with the diff, so no separate buttons are required."
+  },
+  {
+    "id": "theme-editor",
+    "requirement": "A screen for building and reviewing color themes. Preview cards on the side let the person pick a starting theme, and the middle shows color ramps as swatches, with tabs for colors and type, plus the chain of links the selected color resolves through down to a base value. An inspector lets them change that color in a color picker with hex entry or rebind it to another variable, and a dialog lists every change for review before anything is applied.",
+    "recipe": "theme-editor",
+    "expect": ["theme-gallery", "color-tile", "alias-chain", "tabs", "color-picker", "inspector-bindings", "token-diff", "dialog"],
+    "forbidHandBuilt": ["dialog", "tabs"],
+    "notes": "Recipe brief. The change list in the dialog should be a token diff, not a plain list."
+  },
+  {
+    "id": "settings-form",
+    "requirement": "A profile form with a display name, an email address, a short bio, a role picker and a switch for email notifications. The Save button stays disabled until something in the form changes.",
+    "expect": ["field", "input", "textarea", "select", "switch", "button"],
+    "forbidHandBuilt": ["button", "input", "textarea", "select"],
+    "notes": "Tricky: a switch applies at once, but Save gates the rest of the form."
+  },
+  {
+    "id": "file-list-upload",
+    "requirement": "A files screen that lists every uploaded file with its name, size and status (uploading, done or failed). Each file still uploading shows its progress, failed files get a retry button, and a drop zone at the top lets the person add more files by dragging them in or choosing them.",
+    "expect": ["file-upload", "table", "badge", "progress", "button"],
+    "forbidHandBuilt": ["progress"],
+    "notes": "The drop zone needs file-upload, and progress must be a real bar, not a styled div."
+  },
+  {
+    "id": "approval-in-chat",
+    "requirement": "In an agent chat, after a short exchange where the person asks to clean up the build output, the agent asks to run a shell command. Show the thread with that request in it, with the full command visible and Approve and Deny actions, and a composer under it.",
+    "expect": ["agent-request", "tool-call", "message", "composer", "button"],
+    "forbidHandBuilt": ["button"],
+    "notes": "The command must be shown in full, and Approve and Deny must be real buttons."
+  },
+  {
+    "id": "data-table-filters",
+    "requirement": "A table of orders where the column headers sort when clicked, with a search box and a status select above it. Each row shows its status as a badge and can be selected, and the table pages through the results with page controls at the bottom.",
+    "expect": ["table", "input", "select", "badge", "pagination"],
+    "forbidHandBuilt": ["table", "input", "select"],
+    "notes": "The expect list assumes a select for the status filter, not chips."
+  },
+  {
+    "id": "delete-confirm-dialog",
+    "requirement": "A dialog for deleting a project. It shows a warning that the deletion cannot be undone and lists what will be removed, then asks the person to type the project name into a field. The Delete button stays disabled until the typed name matches, and Cancel closes the dialog.",
+    "expect": ["dialog", "field", "input", "alert", "button"],
+    "forbidHandBuilt": ["dialog", "input", "button"],
+    "notes": "Delete must stay disabled until the typed name matches exactly."
+  },
+  {
+    "id": "invite-dialog-flow",
+    "requirement": "A dialog for inviting teammates. The person enters several email addresses as removable tags under a labeled field, picks a role from a select, and presses Send invites. After sending, the dialog shows a confirmation with how many invites went out and a Done button that closes it.",
+    "expect": ["dialog", "tag-input", "select", "field", "button", "alert"],
+    "forbidHandBuilt": ["dialog", "button"],
+    "notes": "The confirmation stays inside the dialog instead of opening a second one."
+  },
+  {
+    "id": "color-theme-panel",
+    "requirement": "A small titled panel for choosing the brand color. It has a color picker with a hex field that opens from a field-like trigger showing the current value, a row of three theme preview cards (light, dark and warm) to switch between, and an Apply button.",
+    "expect": ["color-picker", "picker-trigger", "theme-gallery", "section-header", "button"],
+    "forbidHandBuilt": ["button"],
+    "notes": "The picker opens from a field-like trigger, not from a bare swatch."
+  },
+  {
+    "id": "command-palette",
+    "requirement": "A command palette that opens with a keyboard shortcut. It has a search field at the top, commands grouped under headings such as Navigate and Create with thin dividers between the groups, and each command shows its keyboard shortcut. The list narrows as the person types.",
+    "expect": ["command-palette", "input", "kbd", "separator"],
+    "forbidHandBuilt": ["input"],
+    "notes": "Shortcuts are key chords, so they should be kbd elements, not plain text."
+  },
+  {
+    "id": "save-feedback-toasts",
+    "requirement": "A profile form with a name field and a bio textarea, and a Save button that shows a busy state while saving. A successful save shows a short success toast that leaves on its own, and a failed save shows an error message above the Save button and keeps what the person typed.",
+    "expect": ["toast", "alert", "field", "input", "textarea", "button"],
+    "forbidHandBuilt": ["alert"],
+    "notes": "A failed save keeps the form values and shows the error inline, not as a toast."
+  },
+  {
+    "id": "onboarding-stepper",
+    "requirement": "A three-step onboarding wizard with a stepper at the top that shows Account, Workspace and Invite, and a form under it for each step. Back and Next buttons move between steps, Back is hidden on the first step, and Next becomes Finish on the last step.",
+    "expect": ["stepper", "field", "input", "select", "button"],
+    "forbidHandBuilt": ["button"],
+    "notes": "Progress through the steps comes from the stepper, not a hand-drawn bar."
+  },
+  {
+    "id": "empty-state-action",
+    "requirement": "A projects list with a search box above it that filters the rows. While projects load, skeleton rows hold the place of the list, and when there are no projects a short message explains what the list is for and a Create project button starts the first one.",
+    "expect": ["skeleton", "empty-state", "list", "input", "button"],
+    "forbidHandBuilt": ["button", "input"],
+    "notes": "Skeleton rows show while fetching; the empty state shows only once the fetch returns nothing."
+  },
+  {
+    "id": "otp-verification",
+    "requirement": "A verification screen that asks for a six-digit code entered in six separate cells, with a label and a hint that says where the code was sent. A wrong code shows an error message under the cells, and a Resend code button stays disabled for 30 seconds after each send, with a Verify button below.",
+    "expect": ["otp-input", "field", "alert", "button"],
+    "forbidHandBuilt": ["alert", "button"],
+    "notes": "The six cells belong to one otp-input, not six separate text inputs."
+  },
+  {
+    "id": "chat-composer-thread",
+    "requirement": "A message thread where the person and the agent take turns, scrolling as it grows. Below it, a composer lets the person write a message, attach files and send it, and while the agent is replying the send button becomes a Stop button, with a thinking line above the reply.",
+    "expect": ["scroll-area", "message", "thinking", "composer", "tooltip"],
+    "forbidHandBuilt": ["tooltip"],
+    "notes": "Attach and Stop are icon-only, so they need tooltips with their shortcuts."
+  }
+]

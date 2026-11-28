@@ -27,5 +27,5 @@
       "lucide-react": ["./packages/react/node_modules/lucide-react"]
     }
   },
-  "include": ["packages/*/src/**/*", "apps/*/src/**/*"]
+  "include": ["packages/*/src/**/*", "apps/*/src/**/*", "packages/gateway/evals/*.ts", "packages/gateway/evals/tests/*.ts"]
 }
