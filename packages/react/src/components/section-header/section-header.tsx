@@ -6,7 +6,7 @@ import {
   sectionHeaderCount, sectionHeaderDescription, sectionHeaderEyebrow, sectionHeaderTitle, sectionHeaderVariants,
 } from './section-header.variants.ts';
 
-/** The 2.0 sizes: the title and description steps. */
+/** Header sizes: lg for a page, md for a section, sm for a list group or a dense panel. */
 export type SectionHeaderSize = 'sm' | 'md' | 'lg';
 
 export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'> {
