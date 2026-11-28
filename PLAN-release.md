@@ -50,7 +50,7 @@
 지금 Caustic에는 lint와 formatter가 없다. 검사는 `tsc --noEmit`, 토큰과 카탈로그 검사, 시험 파일 하나뿐이다. 2, 3단계에서 코드를 크게 바꾸기 전에 도구부터 들인다. Fresnel이 이미 쓰는 도구와 설정을 기준으로 삼아 두 저장소의 규칙을 맞춘다.
 
 - oxlint(type-aware, `--deny-warnings`)와 oxfmt를 들인다. 처음에는 경고만 모아 수를 보고, 고친 뒤 실패로 바꾼다. 규칙은 `as` 단언, `any`, `!`, default export, `console`, import 순환을 막는다.
-- knip으로 쓰이지 않는 export, 파일, 의존성을 찾는다. dependency-cruiser로 패키지 경계를 지킨다(react가 spec이나 gateway를 import하지 않음 등).
+- knip으로 쓰이지 않는 export, 파일, 의존성을 찾는다. dependency-cruiser로 패키지 경계를 지킨다(react가 catalog나 gateway를 import하지 않음 등).
 - TypeScript는 Fresnel과 같은 설정(`exactOptionalPropertyTypes`, `isolatedDeclarations`, `verbatimModuleSyntax`)으로 올린다. `isolatedDeclarations`는 5단계의 `.d.ts` 생성을 빠르게 한다.
 - turbo는 5단계에서 패키지 빌드가 생길 때 들인다. tokens에서 react, catalog, cli로 이어지는 빌드 순서와 캐시가 그때 필요해진다. 지금은 빌드가 없어 얻는 것이 적다.
 - 공통 패키지는 따로 만들지 않는다. `lib/`와 `hooks/`(약 1,800줄)는 React 컴포넌트만 쓴다. 패키지 사이에 겹치는 유틸리티도 거의 없다. tokens 빌드의 oklch 계산은 빌드 때만 돌고, react의 `color-math`는 색 선택기용 hex와 hsv 변환이라 서로 겹치지 않는다. 그래서 `@caustic/react`의 하위 경로(`@caustic/react/hooks`, `@caustic/react/utils`)로 내보내기만 한다. 두 패키지 이상이 같은 함수를 쓰게 되면 그때 나눈다.
@@ -63,10 +63,10 @@
 | 지금 | 바뀐 뒤 |
 |---|---|
 | G0 기반 | 그대로 두고 키운다. 토큰 빌드 재현, 대비 하한, 테마 범위, 토큰 이름, 시맨틱 참조, 문서 동기화. 저장소에 한 번 돈다. |
-| G1 스펙 | 컴포넌트 스펙을 메타데이터로 줄인다. intent, guidance, 역할, 배치, 접근성 요구처럼 카탈로그와 llms.txt를 만드는 값만 남긴다. 구조, size, 스타일, 토큰 참조는 지운다. props 목록은 TS 타입에서 뽑는다. 승인 잠금(`locks.json`, `spec:approve`)은 없앤다. |
+| G1 스펙 | 컴포넌트 스펙(`packages/spec`)을 없앤다. 스펙의 props, variants, sizes, slots, states, styles, events, examples는 코드에 이미 있는 것을 글로 한 번 더 적은 것이다. 카탈로그 빌드는 이 값을 코드에서 직접 뽑는다: props와 events는 TS 타입, variant와 size는 cva 설정, slot은 `data-slot`, 예시는 fixture. 코드로 나타낼 수 없는 intent, guidance, 역할, 배치는 지금처럼 `packages/catalog/src/entries/`에만 둔다. catalog.json과 llms.txt는 그대로 만든다. 승인 잠금(`locks.json`, `spec:approve`)도 함께 없앤다. |
 | G2 정적 소스 | 키운다. 지금 검사(임의 값, 인라인 스타일, 리터럴 색, 토큰 밖 클래스, 간격 척도, 모션과 z 토큰, 색 언어 CL1~CL6)에 원칙 점검표를 더한다: tone은 상태 컴포넌트와 정한 컨트롤에만, shadow는 떠 있는 것과 카드류, surface류에만, 코드가 아닌 곳의 `font-mono` 금지, "·" 구분자 금지. G5의 정적 정책도 여기로 합친다. 옮길 수 있는 규칙은 oxlint 사용자 규칙으로 만든다. |
-| G3 렌더 | 계산된 스타일 비교는 G2와 겹치므로 지운다. axe 접근성과 키보드 동작 시나리오, 동작 줄이기 검사(G5 런타임)만 남겨 일반 단위 시험으로 옮긴다. |
-| G4 시각 비교 | 막는 검사에서 뺀다. 기준 이미지(`baselines/`)와 `gated.json`을 지운다. 릴리즈 직전에 문서 사이트 화면을 찍어 이전 릴리즈와의 차이를 보고서로만 받는다. |
+| G3 렌더 | 게이트에서 없앤다. 계산된 스타일 비교는 G2와 겹친다. axe 접근성, 키보드 동작, 동작 줄이기 검사(G5 런타임)는 게이트가 아닌 일반 단위 시험으로 다시 쓴다. |
+| G4 시각 비교 | 없앤다. 기준 이미지(`baselines/`)와 `gated.json`을 지운다. 릴리즈 직전에 문서 사이트 화면을 찍어 이전 릴리즈와 비교하는 스크립트는 검사가 아닌 참고 보고서로만 둔다. |
 | G5 정책 | 정적 정책은 G2로, 런타임 정책은 G3의 단위 시험으로 나눠 옮긴다. |
 | G6 패키징 | 컴포넌트마다 돌지 않는다. 5단계에서 패키지 단위 검사(의존성 허용 목록, export, SSR 렌더, publint, attw)로 옮긴다. |
 
@@ -173,7 +173,6 @@
 | `@caustic/react` | 공개 | 앱 | `dist/index.js`와 `.d.ts`(ESM), `dist/icons`, `styles.css`(`@source`가 `dist`를 읽음), `ICONS-NOTICE.md`. 픽스처는 싣지 않는다. |
 | `@caustic/catalog` | 공개 | 에이전트, CLI | `dist/catalog.json`, `dist/llms.txt`, `dist/llms-full.txt`, `dist/components/<id>.md`, `dist/roles/<role>.md`, `dist/recipes/<id>.md`, `dist/DESIGN.md`, `dist/tokens.md`, 타입이 있는 조회 API |
 | `@caustic/cli` | 공개 | 에이전트, 개발자 | `caustic` 명령: `find`, `show`, `roles`, `recipes`, `tokens --values`, `check`, `prompt`, `plan`, `info`, `init --client`, `mcp`(로컬 MCP 서버). 에이전트 스킬 `skills/caustic`을 함께 싣는다. |
-| `@caustic/spec` | 비공개 | 저장소 안 | 컴포넌트 메타데이터 106개(intent, guidance, 역할, 배치, 접근성 요구). 카탈로그와 llms.txt가 읽는다. |
 | `@caustic/gateway` | 비공개 | 저장소 안 | 검사 도구(G0 기반, G2 정적 소스, 릴리즈 시각 보고서), 레지스트리 생성 |
 
 - MCP 서버는 따로 패키지를 만들지 않고 `caustic mcp`로 띄운다. 설정은 `caustic init --client`가 써 준다.
@@ -233,7 +232,6 @@ caustic/
 │   ├── cli/               # 공개
 │   │   ├── src/           # find, show, check, prompt, plan, info, init, mcp
 │   │   └── tests/
-│   ├── spec/              # 비공개: specs/<id>.spec.ts(메타데이터만)
 │   └── gateway/           # 비공개: 검사 도구
 ├── skills/
 │   └── caustic/           # SKILL.md, reference/*.md
