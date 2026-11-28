@@ -5,14 +5,14 @@ import { IconButton } from '../icon-button/icon-button.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 import { NumberStepper } from '../number-stepper/number-stepper.tsx';
 import { Textarea } from '../textarea/textarea.tsx';
-import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
+import { hexInputClass, useHexInput } from '../../hooks/use-hex-input.ts';
 import { Input } from './input.tsx';
 
-// A hex colour field is an Input: the "#" or a swatch is the prefix; useHexField holds the digits, the draft and the commit.
+// A hex colour field is an Input: the "#" or a swatch is the prefix; useHexInput holds the digits, the draft and the commit.
 function HexField({ prefix, defaultValue, ...rest }: { prefix: 'hash' | 'swatch'; defaultValue: string; 'aria-label': string; invalid?: boolean; disabled?: boolean }) {
-  const hex = useHexField({ defaultValue, invalid: rest.invalid, disabled: rest.disabled });
+  const hex = useHexInput({ defaultValue, invalid: rest.invalid, disabled: rest.disabled });
   const lead = prefix === 'hash' ? '#' : <span aria-hidden className="size-icon-md rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ background: `#${defaultValue}` }} />;
-  return <Input prefix={lead} className={hexFieldClass} invalid={hex.invalid} {...rest} {...hex.inputProps} />;
+  return <Input prefix={lead} className={hexInputClass} invalid={hex.invalid} {...rest} {...hex.inputProps} />;
 }
 
 // The specimen's form column: 440px wide (dialog-md minus control-xl).

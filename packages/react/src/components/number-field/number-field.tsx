@@ -4,8 +4,8 @@ import { cn } from '../../lib/cn.ts';
 import { useScrub } from '../../hooks/use-scrub.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
-import type { CommittedValueDraft } from './use-committed-value.ts';
-import { clampNumber, useNumericField } from './use-numeric-field.ts';
+import type { CommittedValueDraft } from '../../hooks/use-committed-value.ts';
+import { clampNumber, useNumericField } from '../../hooks/use-numeric-field.ts';
 import { numberFieldAffixVariants, numberFieldControlVariants, numberFieldVariants } from './number-field.variants.ts';
 
 /** Field emphasis: solid (surface with a border edge), subtle (soft face with a border edge), soft (the sunken well, the default), outline, ghost. */

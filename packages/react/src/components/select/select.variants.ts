@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { fieldHeightClass } from '../../lib/field-face.ts';
 
 // The trigger wears the Input's faces, state for state (input.variants.ts), so a Select beside an Input in a Field reads as
 // one family: no hover step on an edge or a fill, focus and an open list add the focus ring and keep the face.
@@ -48,10 +49,10 @@ export const selectTriggerVariants = cva([
       ghost: 'bg-transparent hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus',
     },
     size: {
-      xs: 'h-field-xs px-10 text-body',
-      sm: 'h-field-sm px-12 text-body',
-      md: 'h-field-md px-12 text-body',
-      lg: 'h-field-lg px-12 text-body font-medium',
+      xs: `${fieldHeightClass.xs} px-10 text-body`,
+      sm: `${fieldHeightClass.sm} px-12 text-body`,
+      md: `${fieldHeightClass.md} px-12 text-body`,
+      lg: `${fieldHeightClass.lg} px-12 text-body font-medium`,
     },
   },
   defaultVariants: { variant: 'outline', size: 'md' },

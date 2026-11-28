@@ -5,8 +5,8 @@ import { cn } from '../../lib/cn.ts';
 import type { Variant } from '../../lib/common-props.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
-import type { CommittedValueDraft } from '../number-field/use-committed-value.ts';
-import { useNumericField } from '../number-field/use-numeric-field.ts';
+import type { CommittedValueDraft } from '../../hooks/use-committed-value.ts';
+import { useNumericField } from '../../hooks/use-numeric-field.ts';
 import { numberStepperButtonVariants, numberStepperControlVariants, numberStepperVariants } from './number-stepper.variants.ts';
 
 export interface NumberStepperProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled' | 'min' | 'max' | 'step'> {

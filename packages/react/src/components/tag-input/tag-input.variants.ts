@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { gapClass, radiusClass } from '../../lib/common-props.ts';
+import { fieldFaceVarClass, fieldMinHeightClass } from '../../lib/field-face.ts';
 
 // The field family: the look of Input, with the tags in a wrapping row.
 // variant is the field face. Two custom properties hold its colours: --field-edge (the outline and subtle edge) and
@@ -24,16 +25,16 @@ export const tagInputVariants = cva(
   {
     variants: {
       variant: {
-        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
+        outline: fieldFaceVarClass.outline,
         subtle: 'bg-(--field-fill) inset-ring inset-ring-(color:--field-edge) focus-within:shadow-focus',
-        soft: 'bg-(--field-fill) focus-within:shadow-focus',
+        soft: fieldFaceVarClass.soft,
       },
       // The block padding of sm and md is a token (tag-input-pad-*), so the row fits the 36 / 40 field height.
       size: {
-        xs: 'min-h-field-xs px-6 py-4 text-small font-medium',
-        sm: 'min-h-field-sm py-tag-input-pad-sm',
-        md: 'min-h-field-md py-tag-input-pad-md',
-        lg: 'min-h-field-lg px-10 py-8 text-body font-medium',
+        xs: `${fieldMinHeightClass.xs} px-6 py-4 text-small font-medium`,
+        sm: `${fieldMinHeightClass.sm} py-tag-input-pad-sm`,
+        md: `${fieldMinHeightClass.md} py-tag-input-pad-md`,
+        lg: `${fieldMinHeightClass.lg} px-10 py-8 text-body font-medium`,
       },
       radius: radiusClass,
       // Space between the tags. auto is the tag gap of 4.
