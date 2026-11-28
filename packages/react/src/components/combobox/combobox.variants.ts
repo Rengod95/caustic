@@ -56,7 +56,7 @@ export const comboboxOptionVariants = cva([
 ]);
 
 /** Leading swatch, icon or tile: 16px icons, tertiary (the chosen option keeps it). Direct icons only, so a tile keeps its own glyph size. */
-export const comboboxLeadingVariants = cva('inline-flex shrink-0 items-center justify-center text-text-tertiary group-data-[disabled]:text-text-disabled [&>svg]:size-icon-md');
+export const comboboxLeadingVariants = cva('inline-flex shrink-0 items-center justify-center text-text-tertiary group-data-[selected]:text-text-secondary group-data-[disabled]:text-text-disabled [&>svg]:size-icon-md');
 
 /** Label and description on one baseline (owner 2026-10-28, model menu): the label keeps its width, the description truncates first. */
 export const comboboxTextVariants = cva('flex min-w-0 flex-1 items-baseline gap-8');
@@ -64,7 +64,7 @@ export const comboboxTextVariants = cva('flex min-w-0 flex-1 items-baseline gap-
 export const comboboxLabelVariants = cva('max-w-full shrink-0 truncate');
 
 /** One-line summary after the label. Tertiary; disabled colour. */
-export const comboboxDescriptionVariants = cva('min-w-0 truncate text-caption text-text-tertiary group-data-[disabled]:text-text-disabled');
+export const comboboxDescriptionVariants = cva('min-w-0 truncate text-caption text-text-tertiary group-data-[selected]:text-text-secondary group-data-[disabled]:text-text-disabled');
 
 /** Trailing check of the chosen option (secondary); it takes the end position when there is no meta. */
 export const comboboxCheckVariants = cva('inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm', {
@@ -73,7 +73,7 @@ export const comboboxCheckVariants = cva('inline-flex shrink-0 items-center text
 });
 
 /** Right-aligned type or hint (color, dimension). Tertiary. */
-export const comboboxMetaVariants = cva('ml-auto shrink-0 text-caption text-text-tertiary');
+export const comboboxMetaVariants = cva('ml-auto shrink-0 text-caption text-text-tertiary group-data-[selected]:text-text-secondary');
 
 /** Trailing badge (Project, Missing) of an option that is not chosen; the check takes its place on the chosen one. */
 export const comboboxBadgeVariants = cva('inline-flex shrink-0 items-center');

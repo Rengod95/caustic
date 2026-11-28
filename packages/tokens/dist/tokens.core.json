@@ -4434,6 +4434,19 @@
           "hex": "#a4a4a4"
         }
       },
+      "350": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.68,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#989898"
+        }
+      },
       "400": {
         "$type": "color",
         "$value": {
@@ -4458,6 +4471,19 @@
           ],
           "alpha": 1,
           "hex": "#696969"
+        }
+      },
+      "550": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#636363"
         }
       },
       "600": {
@@ -4637,12 +4663,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.26,
             0.096,
             150
           ],
           "alpha": 1,
-          "hex": "#054a20"
+          "hex": "#002d0f"
         }
       },
       "800": {
@@ -4757,12 +4783,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.26,
             0.072,
             88
           ],
           "alpha": 1,
-          "hex": "#4d3a02"
+          "hex": "#2f2200"
         }
       },
       "800": {
@@ -4877,12 +4903,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.22,
             0.129,
             33
           ],
           "alpha": 1,
-          "hex": "#721503"
+          "hex": "#380400"
         }
       },
       "800": {
@@ -4997,12 +5023,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.26,
             0.074,
             235
           ],
           "alpha": 1,
-          "hex": "#04435e"
+          "hex": "#00283b"
         }
       },
       "800": {
@@ -5065,12 +5091,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.26,
             0.13,
             288
           ],
           "alpha": 1,
-          "hex": "#3d2b7c"
+          "hex": "#260c5d"
         }
       },
       "$description": "2.0 primitive purple"
@@ -5120,12 +5146,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.26,
             0.13,
             260
           ],
           "alpha": 1,
-          "hex": "#0b3880"
+          "hex": "#001f56"
         }
       },
       "$description": "2.0 primitive cobalt"
@@ -5175,12 +5201,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.26,
             0.06,
             210
           ],
           "alpha": 1,
-          "hex": "#05454e"
+          "hex": "#002a30"
         }
       },
       "$description": "2.0 primitive teal"
@@ -5230,12 +5256,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.26,
             0.084,
             58
           ],
           "alpha": 1,
-          "hex": "#5d3003"
+          "hex": "#3a1b00"
         }
       },
       "$description": "2.0 primitive orange"
@@ -5252,6 +5278,19 @@
           ],
           "alpha": 1,
           "hex": "#ffa2d7"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.74,
+            0.19,
+            345
+          ],
+          "alpha": 1,
+          "hex": "#fb72c6"
         }
       },
       "300": {
@@ -5285,12 +5324,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.36,
+            0.26,
             0.13,
             345
           ],
           "alpha": 1,
-          "hex": "#68154c"
+          "hex": "#450030"
         }
       },
       "$description": "2.0 primitive pink"

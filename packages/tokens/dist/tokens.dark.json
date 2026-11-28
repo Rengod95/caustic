@@ -62,7 +62,7 @@
     },
     "tertiary": {
       "$type": "color",
-      "$value": "{color.gray.400}",
+      "$value": "{color.gray.350}",
       "$description": "Metadata, placeholders and hints. Use as `text-text-tertiary`."
     },
     "disabled": {
@@ -594,7 +594,7 @@
   "syntax": {
     "keyword": {
       "$type": "color",
-      "$value": "{color.pink.300}",
+      "$value": "{color.pink.200}",
       "$description": "Language keywords in code, such as `if` and `return`."
     },
     "string": {
@@ -624,7 +624,7 @@
     },
     "comment": {
       "$type": "color",
-      "$value": "{color.gray.400}",
+      "$value": "{color.gray.350}",
       "$description": "Comments in code."
     }
   },
@@ -712,7 +712,7 @@
     },
     "guide-on": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.pink.700}",
       "$description": "Label color on a canvas smart guide. Fixed in both themes."
     },
     "hover": {

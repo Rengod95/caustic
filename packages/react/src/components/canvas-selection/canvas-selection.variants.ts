@@ -72,7 +72,7 @@ export const canvasSelectionRotateVariants = cva(
 export const canvasSelectionLabelVariants = cva('absolute -bottom-24 left-1/2 inline-flex -translate-x-1/2 items-center whitespace-nowrap rounded-full tabular-nums', {
   variants: {
     chipVariant: {
-      solid: 'bg-info text-info-on',
+      solid: 'bg-info-solid text-info-on',
       soft: 'bg-surface-muted text-text',
       outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: 'bg-transparent text-text',
