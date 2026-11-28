@@ -1,6 +1,6 @@
 'use client';
 import { Check, MessageCircleQuestion, ShieldCheck, X } from '../../icons/index.ts';
-import { Fragment, useId, type ComponentProps, type ReactNode } from 'react';
+import { Fragment, useId, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
@@ -81,7 +81,7 @@ const buttonLook = (kind: AgentRequestKind, tone: AgentRequestAction['tone']) =>
  */
 export function AgentRequest({
   kind = 'proposal', lead, status = 'pending', tone: toneProp, variant, radius, shadow, size, title, subtitle, badge, actions, onAction, className, children, ...props
-}: AgentRequestProps) {
+}: AgentRequestProps): JSX.Element {
   const titleId = useId();
   const s: AgentRequestSize = size ?? 'md';
   const record = status !== 'pending';
@@ -150,16 +150,16 @@ export function AgentRequest({
 }
 
 /** The agent's prose in the body: what it will do, in the voice serif (the proposal summary). */
-export function AgentRequestProse({ className, ...props }: ComponentProps<'p'>) {
+export function AgentRequestProse({ className, ...props }: ComponentProps<'p'>): JSX.Element {
   return <p data-slot="agent-request-prose" className={cn(agentRequestProseVariants(), className)} {...props} />;
 }
 
 /** The chip row in the body: the footprint of a proposal ("+ 1 component") or the toned summary of a review. Read-only chips. */
-export function AgentRequestSummary({ className, ...props }: ComponentProps<'div'>) {
+export function AgentRequestSummary({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div data-slot="agent-request-summary" className={cn(agentRequestSummaryVariants(), className)} {...props} />;
 }
 
 /** The number in a review title: tabular, at least two digits wide, left-aligned. */
-export function AgentRequestCount({ className, ...props }: ComponentProps<'span'>) {
+export function AgentRequestCount({ className, ...props }: ComponentProps<'span'>): JSX.Element {
   return <span data-slot="agent-request-count" className={cn(agentRequestCountVariants(), className)} {...props} />;
 }

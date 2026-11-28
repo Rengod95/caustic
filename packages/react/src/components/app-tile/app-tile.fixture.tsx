@@ -1,5 +1,5 @@
 import { Calendar, Ellipsis, FileText, FileUp, Globe, MessageSquare, Plus, Settings } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Menu, MenuItem } from '../menu/menu.tsx';
@@ -15,7 +15,7 @@ const menuFor = (name: string) => (
   </Menu>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'app-tile',
   render: props => (
     <div className="w-240">
@@ -60,3 +60,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

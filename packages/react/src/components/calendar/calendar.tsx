@@ -1,6 +1,6 @@
 'use client';
 import { ChevronDown, ChevronLeft, ChevronRight } from '../../icons/index.ts';
-import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import {
@@ -57,7 +57,7 @@ const asRange = (v: DateValue | null): DateRange | null => (v == null ? null : t
 export function Calendar({
   mode = 'range', value, defaultValue, month: monthProp, defaultMonth, today: todayProp, shortcuts = true, inline: _inline, yearRange, defaultMonthPickerOpen,
   onValueChange, onMonthChange, variant, radius, shadow, size, className, ...props
-}: CalendarProps) {
+}: CalendarProps): JSX.Element {
   const today = todayProp ?? todayIso();
   const [selection, setSelection] = useControllableState<DateValue | null>({ value, defaultValue: defaultValue ?? null, onChange: v => { if (v != null) onValueChange?.(v); } });
   const sel = asRange(selection);

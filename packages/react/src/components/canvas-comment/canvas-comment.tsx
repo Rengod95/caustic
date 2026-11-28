@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, MouseEvent, ReactNode } from 'react';
+import type { ComponentProps, MouseEvent, ReactNode, JSX } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { cn } from '../../lib/cn.ts';
@@ -50,7 +50,7 @@ export interface CanvasCommentProps extends Omit<ComponentProps<'div'>, 'childre
 export function CanvasComment({
   author = 'human', initials = 'MK', label, rect, open: openProp, defaultOpen = false, onOpenChange, authorName, body, children, onClick,
   variant, radius, shadow, size, className, style, ...props
-}: CanvasCommentProps) {
+}: CanvasCommentProps): JSX.Element {
   const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
   const thread = children != null || body != null;
   const name = label ?? (authorName ? `Comment by ${authorName}` : author === 'agent' ? 'Comment by agent' : 'Comment');
@@ -114,7 +114,7 @@ export interface CanvasCommentBubbleProps extends ComponentProps<'div'> {
 }
 
 /** The bubble part: a thick-glass speech bubble with the author on its own line and the message under it. */
-export function CanvasCommentBubble({ authorName, rect, variant, radius, shadow, size, className, style, children, ...props }: CanvasCommentBubbleProps) {
+export function CanvasCommentBubble({ authorName, rect, variant, radius, shadow, size, className, style, children, ...props }: CanvasCommentBubbleProps): JSX.Element {
   const surface = variant ?? 'solid';
   const cls = cn(
     canvasCommentBubbleVariants({ placed: rect !== undefined, surface, elevation: shadow, bubbleSize: size }),

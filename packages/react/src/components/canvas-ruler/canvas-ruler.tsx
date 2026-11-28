@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { canvasRulerBandLabelVariants, canvasRulerBandVariants, canvasRulerMarkVariants, canvasRulerVariants } from './canvas-ruler.variants.ts';
@@ -24,7 +24,7 @@ export interface CanvasRulerProps extends Omit<ComponentProps<'div'>, 'children'
 }
 
 /** One measuring strip of the canvas (top, left or the corner between them). Decorative: exact values are in the inspector. */
-export function CanvasRuler({ orientation = 'horizontal', marks, band, variant, radius, size, className, ...props }: CanvasRulerProps) {
+export function CanvasRuler({ orientation = 'horizontal', marks, band, variant, radius, size, className, ...props }: CanvasRulerProps): JSX.Element {
   const o = orientation;
   const strip = o !== 'corner';
   return (

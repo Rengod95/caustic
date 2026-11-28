@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Common props (lib/common-props.ts); each axis' default is the trail's own look and adds no class:
 //   variant  the face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border;
@@ -12,7 +13,7 @@ const rowCorner: Record<BlockRadius, string> = {
   none: blockRadiusClass.none, xs: blockRadiusClass.xs, sm: blockRadiusClass.md, md: blockRadiusClass.lg, lg: blockRadiusClass.xl, xl: blockRadiusClass.xl,
 };
 
-export const breadcrumbVariants = cva('flex flex-wrap items-center font-ui', {
+export const breadcrumbVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('flex flex-wrap items-center font-ui', {
   variants: {
     variant: {
       ghost: '',
@@ -31,16 +32,16 @@ const pad = { xs: 'px-4 py-2', sm: 'px-6 py-2', md: 'px-6 py-4', lg: 'px-8 py-4'
 
 // The ancestor just before the current page takes text.secondary (owner 2026-10-27, A): the likeliest step back stands out
 // from the tertiary trail. Hover still lifts every item to primary.
-export const breadcrumbItem = cva(
+export const breadcrumbItem: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva(
   'inline-flex items-center gap-6 text-text-tertiary no-underline outline-none transition-control group-data-[parent=true]/crumb:not-hover:text-text-secondary hover:bg-fill-hover hover:text-text focus-visible:shadow-focus',
   { variants: { size: pad, radius: blockRadiusClass }, defaultVariants: { size: 'md', radius: 'sm' } },
 );
 
-export const breadcrumbIcon = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
+export const breadcrumbIcon: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
 
-export const breadcrumbSeparator = cva('inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
+export const breadcrumbSeparator: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
 
-export const breadcrumbCurrent = cva('font-medium text-text', {
+export const breadcrumbCurrent: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('font-medium text-text', {
   variants: { size: pad, radius: blockRadiusClass },
   defaultVariants: { size: 'md', radius: 'sm' },
 });

@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, shadowClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /**
  * Floating thick-glass panel. The glass utility gives its days' focus gap the panel material, not surface.base.
@@ -9,7 +10,7 @@ import { blockRadiusClass, shadowClass } from '../../lib/common-props.ts';
  *   radius / shadow the panel (md, elevation lg). The glass shadow sets the material's shadow with the box shadow beside it.
  *            size: the day cells, xs 28, sm 32, md 36 (own), lg 40.
  */
-export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 p-12 text-text', {
+export const calendarVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined } & ClassProp) | undefined) => string = cva('relative grid w-calendar max-w-full gap-8 p-12 text-text', {
   variants: {
     // The own look is the thick glass; every other variant is a plain opaque fill (no glass, so no ordering fight
     // between the glass utility and the fill or edge utilities). Ghost has neither a fill nor an edge.
@@ -30,17 +31,17 @@ export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 p
   defaultVariants: { variant: 'solid', radius: 'md', shadow: 'lg' },
 });
 
-export const calendarHeaderVariants = cva('flex items-center justify-between px-2');
+export const calendarHeaderVariants: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between px-2');
 
 /** The title is a button that opens the month/year picker: the month title plus a small chevron, neutral.hover on hover. */
-export const calendarTitleVariants = cva(
+export const calendarTitleVariants: (props?: ClassProp | undefined) => string = cva(
   'group inline-flex h-control-sm items-center gap-4 rounded-sm px-6 text-body font-medium text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[state=open]:bg-fill-hover',
 );
 
 /** No column gap: the range span is one continuous box per week. The rows keep a 2px gap. */
-export const calendarGridVariants = cva('grid grid-cols-7 gap-x-0 gap-y-2 text-center');
+export const calendarGridVariants: (props?: ClassProp | undefined) => string = cva('grid grid-cols-7 gap-x-0 gap-y-2 text-center');
 
-export const calendarWeekdayVariants = cva('grid h-control-sm place-items-center text-caption font-medium text-text-tertiary');
+export const calendarWeekdayVariants: (props?: ClassProp | undefined) => string = cva('grid h-control-sm place-items-center text-caption font-medium text-text-tertiary');
 
 /**
  * A day cell. Selected endpoints fill with the ink solid (surface-inverse with text-inverse, hover included); the days
@@ -51,7 +52,7 @@ export const calendarWeekdayVariants = cva('grid h-control-sm place-items-center
  * Focus is the focus-ring utility, raised above the neighbours, so its gap follows the panel or, on an in-range day, the
  * ink fill (--cs-focus-offset).
  */
-export const calendarDayVariants = cva(
+export const calendarDayVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'group relative rounded-sm tabular-nums text-text outline-none transition-control',
     'not-data-[today]:hover:bg-fill-hover focus-visible:z-10 focus-visible:focus-ring',
@@ -72,15 +73,15 @@ export const calendarDayVariants = cva(
 );
 
 /** Shortcut row: hairline on top, 12px above the chips = the panel's 12px below them. */
-export const calendarFooterVariants = cva('flex flex-wrap gap-6 border-t border-border-subtle pt-12');
+export const calendarFooterVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap gap-6 border-t border-border-subtle pt-12');
 
 /** Month/year picker (inside a Popover size xs): two scrolling columns side by side. */
-export const calendarPickerVariants = cva('grid grid-cols-2 gap-4');
+export const calendarPickerVariants: (props?: ClassProp | undefined) => string = cva('grid grid-cols-2 gap-4');
 
 /** One column: a listbox that scrolls (max 220px); 4px padding keeps the option focus ring inside the scroll clip. */
-export const calendarPickerColumnVariants = cva('relative grid max-h-listbox-max content-start gap-2 overflow-y-auto overscroll-contain p-4 outline-none');
+export const calendarPickerColumnVariants: (props?: ClassProp | undefined) => string = cva('relative grid max-h-listbox-max content-start gap-2 overflow-y-auto overscroll-contain p-4 outline-none');
 
 /** A month or year row: 32px, md radius, neutral.hover on hover; the shown month and year use the selected utility. */
-export const calendarPickerOptionVariants = cva(
+export const calendarPickerOptionVariants: (props?: ClassProp | undefined) => string = cva(
   'flex h-control-lg shrink-0 cursor-default select-none items-center rounded-sm px-10 text-body tabular-nums text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[selected]:selected data-[selected]:hover:bg-surface-inverse',
 );

@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, shadowFlatClass, subtleEdgeClass, type Tone } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // AgentRequest. One component, four kinds: proposal (a plan not applied yet), review (a floating
 // panel), permission and question (resting cards in the transcript), and the one-line record every kind collapses to once
@@ -23,7 +24,7 @@ const OUTLINE: Record<Tone, string> = {
  * the tone soft face; outline = no face, the edge; ghost = no face, no edge. The hairline is the depth cue, so shadow is
  * none unless set, and a set shadow takes the hairline's place.
  */
-export const agentRequestProposalVariants = cva('relative block gap-0 overflow-hidden p-0 text-text', {
+export const agentRequestProposalVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('relative block gap-0 overflow-hidden p-0 text-text', {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: 'bg-surface', subtle: '', soft: '', outline: 'bg-transparent', ghost: 'bg-transparent' },
@@ -62,7 +63,7 @@ export const agentRequestProposalVariants = cva('relative block gap-0 overflow-h
  * edge may sit with elevation); soft = the tone soft face; outline = the raised face with the 1px edge;
  * ghost = the raised face without elevation. size steps padding and gap.
  */
-export const agentRequestReviewVariants = cva('grid rounded-lg text-text', {
+export const agentRequestReviewVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid rounded-lg text-text', {
   variants: {
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
     variant: { solid: 'bg-surface-raised', subtle: '', soft: '', outline: 'bg-surface-raised', ghost: 'bg-surface-raised' },
@@ -102,7 +103,7 @@ export const agentRequestReviewVariants = cva('grid rounded-lg text-text', {
  * hairline. variant as on proposal: solid = the face and hairline, subtle = the soft face with the tone edge, soft = the
  * tone soft face, outline = no face and the tone edge, ghost = no face, edge or elevation. size steps the inset and gap.
  */
-export const agentRequestCardVariants = cva('grid min-w-0 max-w-full gap-0 text-text', {
+export const agentRequestCardVariants: (props?: ({ status?: "pending" | "answered" | "allowed" | "denied" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; shadow?: "md" | "none" | "sm" | "lg" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid min-w-0 max-w-full gap-0 text-text', {
   variants: {
     status: { pending: 'bg-surface', answered: 'bg-surface-raised', allowed: 'bg-surface-raised', denied: 'bg-surface-raised' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
@@ -137,7 +138,7 @@ export const agentRequestCardVariants = cva('grid min-w-0 max-w-full gap-0 text-
  * padded band (size steps the padding and the header type), orb, quiet lead-in, badge. review: orb and the title block,
  * 10px gap, title type. permission: the 36px tile and the text stack, 12px gap. The record is one quiet line, centred.
  */
-export const agentRequestHeaderVariants = cva('flex min-w-0', {
+export const agentRequestHeaderVariants: (props?: ({ kind?: "proposal" | "question" | "review" | "permission" | null | undefined; record?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('flex min-w-0', {
   variants: {
     kind: { proposal: 'font-semibold text-text', review: 'gap-10 text-title-sm', permission: 'gap-12', question: 'gap-12' },
     record: { true: 'items-center gap-8', false: 'items-start' },
@@ -162,7 +163,7 @@ export const agentRequestOrbClass = 'inline-flex h-lh flex-none items-center jus
  * The status tile: the tone's wash with its text; neutral is the fill-pressed track. Pending permission or question: the
  * 36px card tile; the record: an icon-lg (20px) tile with an icon-xs glyph, so it stays one line.
  */
-export const agentRequestIconVariants = cva('grid shrink-0 place-items-center', {
+export const agentRequestIconVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; record?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('grid shrink-0 place-items-center', {
   variants: {
     tone: {
       neutral: 'bg-fill-pressed text-text-secondary',
@@ -180,7 +181,7 @@ export const agentRequestIconVariants = cva('grid shrink-0 place-items-center', 
 });
 
 /** Title and subtitle: a stack, or (the record) one line, title then detail, truncating. */
-export const agentRequestHeadingVariants = cva('min-w-0', {
+export const agentRequestHeadingVariants: (props?: ({ record?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('min-w-0', {
   variants: { record: { false: '', true: 'flex flex-1 items-baseline gap-6 whitespace-nowrap' } },
   defaultVariants: { record: false },
 });
@@ -189,7 +190,7 @@ export const agentRequestHeadingVariants = cva('min-w-0', {
  * Title. proposal: the quiet lead-in ("Proposal: …" in text-secondary, the header's weight and type) so the serif prose
  * leads. review: the count title, tabular, stepped by size. permission: ui-strong semibold. record: ui-strong medium.
  */
-export const agentRequestTitleVariants = cva('min-w-0', {
+export const agentRequestTitleVariants: (props?: ({ kind?: "proposal" | "question" | "review" | "permission" | null | undefined; record?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('min-w-0', {
   variants: {
     kind: {
       proposal: 'text-text-secondary',
@@ -210,7 +211,7 @@ export const agentRequestTitleVariants = cva('min-w-0', {
 });
 
 /** Subtitle: the line under the title (review source line, permission consequence), or the record detail on the title line. */
-export const agentRequestSubtitleVariants = cva('font-normal', {
+export const agentRequestSubtitleVariants: (props?: ({ kind?: "proposal" | "question" | "review" | "permission" | null | undefined; record?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('font-normal', {
   variants: {
     kind: {
       proposal: 'text-small text-text-tertiary',
@@ -227,7 +228,7 @@ export const agentRequestSubtitleVariants = cva('font-normal', {
  * Body (free children). proposal: the padded section, 12px gap prose to chips, 4px more under the header. review: the
  * panel's own gap. permission and question: a stack of secondary ui-sm text.
  */
-export const agentRequestBodyVariants = cva('grid min-w-0', {
+export const agentRequestBodyVariants: (props?: ({ kind?: "proposal" | "question" | "review" | "permission" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid min-w-0', {
   variants: {
     kind: { proposal: '', review: '', permission: 'text-small font-medium text-text-secondary', question: 'text-small font-medium text-text-secondary' },
     size: { xs: '', sm: '', md: '', lg: '' },
@@ -254,18 +255,18 @@ export const agentRequestBodyVariants = cva('grid min-w-0', {
 });
 
 /** AgentRequestProse: what the agent will do, in the voice serif. */
-export const agentRequestProseVariants = cva('m-0 font-voice text-prose text-text');
+export const agentRequestProseVariants: (props?: ClassProp | undefined) => string = cva('m-0 font-voice text-prose text-text');
 /** AgentRequestSummary: the chip row (footprint or toned summary), wrapping, 8px gap. */
-export const agentRequestSummaryVariants = cva('flex flex-wrap gap-8');
+export const agentRequestSummaryVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap gap-8');
 /** AgentRequestCount: tabular figures, a 2-digit minimum width, left-aligned, so 9 → 10 does not move the words. */
-export const agentRequestCountVariants = cva('inline-block min-w-[2ch] text-left tabular-nums');
+export const agentRequestCountVariants: (props?: ClassProp | undefined) => string = cva('inline-block min-w-[2ch] text-left tabular-nums');
 
 /**
  * Footer (the actions). proposal: the band, buttons centred between the 1px top border and the bottom edge. review:
  * end-aligned, 8px gap. permission and question: 6px gap and a 6px top margin (16px from the header at md: the footer is
  * optional, so it stands apart).
  */
-export const agentRequestFooterVariants = cva('flex flex-wrap items-center', {
+export const agentRequestFooterVariants: (props?: ({ kind?: "proposal" | "question" | "review" | "permission" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('flex flex-wrap items-center', {
   variants: {
     kind: {
       proposal: 'gap-6 border-t border-border-subtle bg-surface-raised',

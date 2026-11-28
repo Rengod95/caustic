@@ -1,6 +1,6 @@
 'use client';
 import { ChevronRight, Ellipsis } from '../../icons/index.ts';
-import { Children, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton, type IconButtonProps } from '../icon-button/icon-button.tsx';
@@ -24,7 +24,7 @@ export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label
 }
 
 /** Where the current page sits in a hierarchy. Separators are inserted between entries. */
-export function Breadcrumb({ 'aria-label': ariaLabel, variant, radius, size, className, children, ...props }: BreadcrumbProps) {
+export function Breadcrumb({ 'aria-label': ariaLabel, variant, radius, size, className, children, ...props }: BreadcrumbProps): JSX.Element {
   const entries = Children.toArray(children);
   return (
     <TrailCtx.Provider value={{ radius, size }}>
@@ -55,7 +55,7 @@ export interface BreadcrumbItemProps extends ComponentProps<'a'> {
 }
 
 /** An ancestor link in tertiary text; the parent of the current page in secondary text. */
-export function BreadcrumbItem({ icon, className, children, ...props }: BreadcrumbItemProps) {
+export function BreadcrumbItem({ icon, className, children, ...props }: BreadcrumbItemProps): JSX.Element {
   const { size, radius } = useContext(TrailCtx);
   return (
     <a data-slot="breadcrumb-item" className={cn(breadcrumbItem({ size, radius }), className)} {...props}>
@@ -71,14 +71,14 @@ export interface BreadcrumbEllipsisProps extends Omit<IconButtonProps, 'children
 }
 
 /** Collapsed middle path. Revealing the hidden entries is the consumer's job. */
-export function BreadcrumbEllipsis({ label, ...props }: BreadcrumbEllipsisProps) {
+export function BreadcrumbEllipsis({ label, ...props }: BreadcrumbEllipsisProps): JSX.Element {
   return <IconButton data-slot="breadcrumb-ellipsis" size="xs" label={label} {...props}><Ellipsis /></IconButton>;
 }
 
 export type BreadcrumbCurrentProps = ComponentProps<'span'>;
 
 /** The current page: primary text, not a link. */
-export function BreadcrumbCurrent({ className, ...props }: BreadcrumbCurrentProps) {
+export function BreadcrumbCurrent({ className, ...props }: BreadcrumbCurrentProps): JSX.Element {
   const { radius, size } = useContext(TrailCtx);
   return <span data-slot="breadcrumb-current" aria-current="page" className={cn(breadcrumbCurrent({ size, radius }), className)} {...props} />;
 }

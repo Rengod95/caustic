@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
@@ -39,7 +39,7 @@ const present = (n: ReactNode) => n != null && n !== false;
 /** Small read-only status or count label, token name (token, swatch) or graded result (lead). Use Chip for removable tokens and Kbd for keys. */
 export function Badge({
   tone: toneProp, variant: variantProp, radius: radiusProp, category, size, icon, dot = false, swatch, token = false, lead, className, children, ...props
-}: BadgeProps) {
+}: BadgeProps): JSX.Element {
   const tone: Tone | 'category' = toneProp ?? 'neutral';
   const variant: Variant = variantProp ?? 'soft';
   const sz = size ?? 'xs';

@@ -2,7 +2,7 @@ import {
   ArrowUpRight, Check, ChevronRight, Clock, Download, Ellipsis, GitBranch, History, Layers, Mail, Pencil, Sun, SwatchBook, WandSparkles,
 } from '../../icons/index.ts';
 import type { ReactNode } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Avatar } from '../avatar/avatar.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -77,7 +77,7 @@ function CaseCard(props: CaseProps) {
   );
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'card',
   frame: children => <div className="w-320 max-w-full bg-surface">{children}</div>,
   render: props => <CaseCard {...(props as CaseProps)} />,
@@ -307,3 +307,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

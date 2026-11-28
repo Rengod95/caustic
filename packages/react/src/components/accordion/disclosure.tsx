@@ -1,5 +1,5 @@
 'use client';
-import type { ReactNode } from 'react';
+import type { ReactNode, JSX } from 'react';
 import type { BlockRadius, Size } from '../../lib/common-props.ts';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx';
 
@@ -29,7 +29,7 @@ export interface DisclosureProps {
  * One bare folding section: a ghost Accordion with a single item, the chevron before the title and a count after it.
  * Use it for "advanced" fields, a group of rows or a thinking block that the person can fold.
  */
-export function Disclosure({ title, count, icon, open, defaultOpen, onOpenChange, size = 'sm', radius = 'sm', disabled, children, className }: DisclosureProps) {
+export function Disclosure({ title, count, icon, open, defaultOpen, onOpenChange, size = 'sm', radius = 'sm', disabled, children, className }: DisclosureProps): JSX.Element {
   const controlled = open === undefined ? undefined : open ? 'item' : '';
   return (
     <Accordion

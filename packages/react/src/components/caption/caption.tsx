@@ -1,6 +1,6 @@
 'use client';
 
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { captionVariants } from './caption.variants.ts';
 
@@ -16,7 +16,7 @@ export interface CaptionProps extends ComponentProps<'p'> {
 }
 
 /** One or two sentences of description: under a section title, beside a control, or as a hint. */
-export function Caption({ as = 'p', muted, size, maxWidth, className, ...props }: CaptionProps) {
+export function Caption({ as = 'p', muted, size, maxWidth, className, ...props }: CaptionProps): JSX.Element {
   const Tag = as;
   return <Tag data-slot="caption" className={cn(captionVariants({ muted, size, maxWidth }), className)} {...props} />;
 }

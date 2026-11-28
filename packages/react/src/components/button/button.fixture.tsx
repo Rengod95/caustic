@@ -1,9 +1,9 @@
 // Fixture: how the harness renders the cases and the documented examples.
 import { ChevronDown, Plus, Share, Trash2 } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from './button.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'button',
   // Every spec axis (tone, variant, radius, size) and the boolean props pass through, so the Playground drives the component.
   render: props => <Button iconStart={<Plus />} {...props}>Publish</Button>,
@@ -36,3 +36,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { avatarCore, avatarVariants, type AvatarVariantProps } from './avatar.variants.ts';
 
@@ -13,7 +13,7 @@ export interface AvatarProps extends Omit<ComponentProps<'span'>, 'children' | '
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('');
 
 /** A person (identity color + initials) or the agent (spectrum core). */
-export function Avatar({ name, kind, color, size, variant, tone, radius, presence = false, className, ...props }: AvatarProps) {
+export function Avatar({ name, kind, color, size, variant, tone, radius, presence = false, className, ...props }: AvatarProps): JSX.Element {
   const agent = kind === 'agent';
   return (
     <span role="img" aria-label={name} data-slot="avatar" data-kind={kind ?? 'person'} className={cn(avatarVariants({ kind, color, size, variant, tone, radius }), className)} {...props}>

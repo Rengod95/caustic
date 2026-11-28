@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ActivityTree, type ActivityNode } from './activity-tree.tsx';
 
 const nodes: ActivityNode[] = [
@@ -19,7 +19,7 @@ const failedNodes: ActivityNode[] = [
 ];
 const worker = { name: 'Worker: canvas-editor', meta: 'round 4' };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'activity-tree',
   render: props => <div className="w-400"><ActivityTree nodes={nodes} worker={worker} {...props} /></div>,
   examples: {
@@ -27,3 +27,4 @@ export default defineFixture({
     'activity-tree-failed': () => <ActivityTree nodes={failedNodes} worker={worker} />,
   },
 });
+export default fixture;

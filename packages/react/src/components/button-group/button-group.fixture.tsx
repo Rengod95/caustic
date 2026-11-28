@@ -2,7 +2,7 @@ import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignStartHorizontal, AlignStartVertical,
   Copy, Scissors, Trash2,
 } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { ButtonGroup, ButtonGroupSeparator, type ButtonGroupProps } from './button-group.tsx';
@@ -20,7 +20,7 @@ const AlignSample = (props: Partial<ButtonGroupProps>) => (
   </ButtonGroup>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'button-group',
   render: props => <AlignSample {...(props as Partial<ButtonGroupProps>)} />,
   examples: {
@@ -38,3 +38,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

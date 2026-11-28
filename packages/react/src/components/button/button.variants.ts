@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Emphasis is ink, so neutral solid (surface-inverse, text-inverse) is the primary
 // button. Hover and pressed are a translucent overlay (fill-hover, fill-pressed) over the face, never a separate colour:
@@ -10,7 +11,7 @@ const OVERLAY_PRESSED = 'active:bg-[image:linear-gradient(var(--cs-color-fill-pr
 const OVERLAY = `${OVERLAY_HOVER} ${OVERLAY_PRESSED}`;
 const CLEAR = 'disabled:bg-transparent aria-disabled:bg-transparent';
 
-export const buttonVariants = cva(
+export const buttonVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; fieldHeight?: boolean | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'relative inline-flex items-center justify-center whitespace-nowrap select-none',
     'font-ui transition-control press',
@@ -75,7 +76,7 @@ export const buttonVariants = cva(
 );
 
 /** Radius token, applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
-export const buttonFrameVariants = cva('', {
+export const buttonFrameVariants: (props?: ({ radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: {
     radius: radiusClass,
   },

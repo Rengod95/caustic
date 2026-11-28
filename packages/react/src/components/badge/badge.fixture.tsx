@@ -1,12 +1,12 @@
 import { Check, FileCode, Frame } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Chip } from '../chip/chip.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
 import { Badge } from './badge.tsx';
 
 const noop = () => {};
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'badge',
   render: props => <Badge icon={<Check />} {...props}>Passed</Badge>,
   examples: {
@@ -59,3 +59,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

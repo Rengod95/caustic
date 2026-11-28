@@ -1,7 +1,7 @@
 'use client';
 import * as A from '@radix-ui/react-accordion';
 import { ChevronDown, ChevronRight } from '../../icons/index.ts';
-import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -58,7 +58,7 @@ export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValu
 }
 
 /** Collapsible sections: flush hairline rows or cards. Compose with AccordionItem, AccordionTrigger and AccordionContent. */
-export function Accordion({ type = 'single', variant, radius, shadow, size, gap, value, defaultValue, onValueChange, collapsible = true, disabled = false, className, children, ...props }: AccordionProps) {
+export function Accordion({ type = 'single', variant, radius, shadow, size, gap, value, defaultValue, onValueChange, collapsible = true, disabled = false, className, children, ...props }: AccordionProps): JSX.Element {
   const v = variant ?? 'flush';
   const [open, setOpen] = useControllableState<string[]>({
     value: value === undefined ? undefined : toOpenList(value),
@@ -86,7 +86,7 @@ export function Accordion({ type = 'single', variant, radius, shadow, size, gap,
 
 export interface AccordionItemProps extends ComponentProps<typeof A.Item> {}
 
-export function AccordionItem({ value, className, ...props }: AccordionItemProps) {
+export function AccordionItem({ value, className, ...props }: AccordionItemProps): JSX.Element {
   const { variant, radius, shadow, open } = useContext(LookCtx);
   const isOpen = open.includes(value);
   return (
@@ -109,7 +109,7 @@ export interface AccordionTriggerProps extends ComponentProps<typeof A.Trigger> 
   chevron?: 'start' | 'end';
 }
 
-export function AccordionTrigger({ icon, accessory, chevron = 'end', className, children, ...props }: AccordionTriggerProps) {
+export function AccordionTrigger({ icon, accessory, chevron = 'end', className, children, ...props }: AccordionTriggerProps): JSX.Element {
   const { size, variant } = useContext(LookCtx);
   return (
     <A.Header className={accordionHeaderVariants({ variant })}>
@@ -144,7 +144,7 @@ export interface AccordionContentProps extends ComponentProps<typeof A.Content> 
 /** The body. Radix keeps the region mounted (forceMount) so the close can run; the Collapse preset animates its height from
  *  the motion presets (open: layout duration, panel ease; close: exit-layout duration, standard ease) and unmounts the body
  *  once closed. Reduced motion switches at once. */
-export function AccordionContent({ className, children, ...props }: AccordionContentProps) {
+export function AccordionContent({ className, children, ...props }: AccordionContentProps): JSX.Element {
   const { variant } = useContext(LookCtx);
   const { open } = useContext(ItemCtx);
   return (

@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Gap } from '../../lib/common-props.ts';
 import { ArrowRight } from '../../icons/index.ts';
@@ -21,7 +21,7 @@ const ARROW_PX = { xs: 12, sm: 12, md: 14, lg: 16 } as const;
 
 /** Shows how a token resolves: the names it passes through as token chips (the token Badge) joined by an arrow,
  *  ending on the primitive (a stronger edge, medium weight). Read-only. */
-export function AliasChain({ items, size = 'md', gap, className, ...props }: AliasChainProps) {
+export function AliasChain({ items, size = 'md', gap, className, ...props }: AliasChainProps): JSX.Element {
   return (
     <ol data-slot="alias-chain" role="list" className={cn(aliasChainVariants(), className)} {...props}>
       {items.map((name, i) => {

@@ -1,6 +1,6 @@
 'use client';
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from '../../icons/index.ts';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Tone } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
@@ -57,7 +57,7 @@ const defaultIcon: Record<Tone, ReactNode> = { neutral: <Info />, info: <Info />
 export function Alert({
   tone, variant, size, icon, actions, action, dismissible = false, dismissLabel, onDismiss,
   className, children, ...props
-}: AlertProps) {
+}: AlertProps): JSX.Element {
   const t: Tone = tone ?? 'info';
   const v = variant ?? 'outline';
   const hasActions = (actions?.length ?? 0) > 0;

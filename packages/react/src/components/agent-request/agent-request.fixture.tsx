@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Chip } from '../chip/chip.tsx';
 import { ChoiceGroup, ChoiceGroupItem } from '../choice-group/choice-group.tsx';
 import { TokenDiff, type TokenDiffRow } from '../token-diff/token-diff.tsx';
@@ -51,7 +51,7 @@ const Permission = (props: Record<string, unknown>) => (
   <AgentRequest kind="permission" title="Edit the shared Button component?" subtitle="12 instances in 4 frames will change. You can undo this from history." {...props} />
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'agent-request',
   // Cases: kind picks the content; any status other than pending renders the one-line record of that request.
   render: ({ kind, status, ...props }) => {
@@ -84,3 +84,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

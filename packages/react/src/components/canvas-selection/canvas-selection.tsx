@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, PointerEvent, ReactNode } from 'react';
+import type { ComponentProps, PointerEvent, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
@@ -52,7 +52,7 @@ export interface CanvasSelectionProps extends Omit<ComponentProps<'div'>, 'child
  */
 export function CanvasSelection({
   mode = 'select', handles = 'all', rotate = false, label, children, variant, radius, objectRadius, size, rect, dragging = false, onHandlePointerDown, className, style, ...props
-}: CanvasSelectionProps) {
+}: CanvasSelectionProps): JSX.Element {
   const select = mode === 'select';
   const shown = select ? (handles === 'all' ? ALL : handles === 'corners' ? CORNERS : []) : [];
   const px = objectRadius ?? (typeof radius === 'number' ? radius : undefined);
@@ -100,7 +100,7 @@ export interface CanvasSelectionLabelProps extends ComponentProps<'span'> {
  * The size chip: a pill under the rect reporting its size, e.g. "180 × 44". CanvasSelection
  * draws it from `label`; render it as a child only for a chip with its own variant or radius. Decorative.
  */
-export function CanvasSelectionLabel({ variant, radius, size, className, ...props }: CanvasSelectionLabelProps) {
+export function CanvasSelectionLabel({ variant, radius, size, className, ...props }: CanvasSelectionLabelProps): JSX.Element {
   return (
     <span
       aria-hidden

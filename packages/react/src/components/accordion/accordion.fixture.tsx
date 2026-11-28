@@ -1,10 +1,10 @@
 import { Ruler, SwatchBook, Type } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Disclosure } from './disclosure.tsx';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'accordion',
   render: props => (
     <div className="w-384">
@@ -66,3 +66,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

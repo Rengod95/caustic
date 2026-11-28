@@ -1,5 +1,5 @@
 'use client';
-import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -28,7 +28,7 @@ export interface AngleDialProps extends Omit<ComponentProps<'span'>, 'defaultVal
 const wrap = (n: number) => ((Math.round(n) % 360) + 360) % 360;
 
 /** A 32px dial with a short needle: 0 degrees points up, 90 points right. Pair it with an Angle field. */
-export function AngleDial({ label, valueText, value, defaultValue = 0, step = 1, disabled = false, onValueChange, onValueCommit, variant, radius, size, className, style, onKeyDown, onKeyUp, ...props }: AngleDialProps) {
+export function AngleDial({ label, valueText, value, defaultValue = 0, step = 1, disabled = false, onValueChange, onValueCommit, variant, radius, size, className, style, onKeyDown, onKeyUp, ...props }: AngleDialProps): JSX.Element {
   const [current, setCurrent] = useControllableState<number>({ value, defaultValue, onChange: onValueChange });
   const latest = useRef(current); latest.current = current;
   const dragging = useRef(false);

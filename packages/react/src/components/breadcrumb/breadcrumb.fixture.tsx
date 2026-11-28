@@ -1,8 +1,8 @@
 import { House } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Breadcrumb, BreadcrumbCurrent, BreadcrumbEllipsis, BreadcrumbItem } from './breadcrumb.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'breadcrumb',
   render: props => (
     <Breadcrumb aria-label="Breadcrumb" {...props}>
@@ -30,3 +30,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

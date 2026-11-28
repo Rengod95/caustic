@@ -1,7 +1,7 @@
 'use client';
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { LoaderCircle } from '../../icons/index.ts';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { TONES } from '../../lib/common-props.ts';
@@ -31,7 +31,7 @@ export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> 
   children?: ReactNode;
 }
 
-export function Button({ tone: toneProp, variant: variantProp, radius, size, fieldHeight = false, loading = false, disabled = false, asChild = false, iconStart, iconEnd, className, children, onClick, ...props }: ButtonProps) {
+export function Button({ tone: toneProp, variant: variantProp, radius, size, fieldHeight = false, loading = false, disabled = false, asChild = false, iconStart, iconEnd, className, children, onClick, ...props }: ButtonProps): JSX.Element {
   // Inside a coloured container (Alert) a button without its own tone takes the container's tone (lib/tone-scope.ts).
   const scoped = scopedTone(useToneScope(), toneProp, variantProp, 'soft');
   const tone: Tone = tone2(scoped.tone) ?? 'neutral';

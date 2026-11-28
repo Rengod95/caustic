@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { AutoLayout, type AutoLayoutLabels, type AutoLayoutProps } from './auto-layout.tsx';
 
 const labels: AutoLayoutLabels = {
@@ -34,10 +34,11 @@ const labels: AutoLayoutLabels = {
   mixed: 'Mixed',
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'auto-layout',
   render: props => <AutoLayout preview labels={labels} {...(props as Partial<AutoLayoutProps>)} />,
   examples: {
     'auto-layout': () => <AutoLayout preview labels={labels} />,
   },
 });
+export default fixture;

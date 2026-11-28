@@ -1,4 +1,5 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Avatar } from './avatar.tsx';
 
-export default defineFixture({ id: 'avatar', render: props => <Avatar name="Mina Kang" {...props} />, examples: {} });
+const fixture: Fixture = defineFixture({ id: 'avatar', render: props => <Avatar name="Mina Kang" {...props} />, examples: {} });
+export default fixture;

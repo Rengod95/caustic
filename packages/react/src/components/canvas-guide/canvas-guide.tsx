@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
@@ -23,7 +23,7 @@ export interface CanvasGuideProps extends Omit<ComponentProps<'div'>, 'children'
 }
 
 /** A guide, measurement or snap mark drawn over the canvas. Decorative; the measured value is also in the inspector. */
-export function CanvasGuide({ kind = 'smart', orientation = 'horizontal', rect, variant, radius, size, children, className, style, ...props }: CanvasGuideProps) {
+export function CanvasGuide({ kind = 'smart', orientation = 'horizontal', rect, variant, radius, size, children, className, style, ...props }: CanvasGuideProps): JSX.Element {
   return (
     <div
       aria-hidden

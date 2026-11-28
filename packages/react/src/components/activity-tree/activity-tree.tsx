@@ -1,6 +1,6 @@
 'use client';
 import { CallArrow, ChevronDown, Circle, CircleAlert, CircleCheck, CircleHelp, Minus } from '../../icons/index.ts';
-import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { useRef, useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
@@ -65,7 +65,7 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
 /** The plan as a tree with tool calls attached to the step that made them. Read-only. */
 export function ActivityTree({
   nodes, worker, failedLabel = 'Failed', pendingLabel = 'Pending', skippedLabel = 'Skipped', gap, variant, radius, size, bare = false, className, 'aria-label': ariaLabel = 'Agent activity', ...props
-}: ActivityTreeProps) {
+}: ActivityTreeProps): JSX.Element {
   const busy = nodes.some(n => n.kind === 'step' && n.status === 'active');
   const listRef = useRef<HTMLUListElement>(null);
   // Rows of the first paint stay still; a row or the worker line that appears later rises in.

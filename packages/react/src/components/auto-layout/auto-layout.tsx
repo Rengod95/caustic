@@ -1,6 +1,6 @@
 'use client';
 import { ArrowDown, ArrowRight, Check, LayoutGrid, Move, MoveHorizontal, MoveVertical, Plus, Space } from '../../icons/index.ts';
-import { useId, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 import type { Size } from '../../lib/common-props.ts';
@@ -140,7 +140,7 @@ export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultVal
 export function AutoLayout({
   value, defaultValue = defaultAutoLayout, onValueChange, preview = false, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, size, className, children, ...props
-}: AutoLayoutProps) {
+}: AutoLayoutProps): JSX.Element {
   const contract = useFieldContract<AutoLayoutChange, AutoLayoutField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [v, setV] = useControllableState<AutoLayoutValue>({ value, defaultValue, onChange: onValueChange });
   const [previewing, setPreviewing] = useState<AutoLayoutValue | null>(null);

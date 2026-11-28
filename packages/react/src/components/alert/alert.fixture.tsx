@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Info } from '../../icons/index.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -7,7 +7,7 @@ import { Progress } from '../progress/progress.tsx';
 import { Skeleton } from '../skeleton/skeleton.tsx';
 import { Alert, type AlertProps } from './alert.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'alert',
   render: props => (
     <div className="w-384">
@@ -85,3 +85,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

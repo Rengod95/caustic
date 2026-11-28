@@ -1,6 +1,6 @@
 'use client';
 
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import {
@@ -27,7 +27,7 @@ export interface CardProps extends ComponentProps<'div'> {
  * A static card: header, body and footer parts on one of the skins. It stays a div. A card that is one target is an
  * AppTile, a figure in a double bezel is a WellCard, and one option of a set is a ChoiceGroup card item.
  */
-export function Card({ variant, size, radius, shadow, flush, divided, className, ...props }: CardProps) {
+export function Card({ variant, size, radius, shadow, flush, divided, className, ...props }: CardProps): JSX.Element {
   const v = variant ?? 'surface';
   const s = size ?? 'md';
   const cls = cardVariants({ variant: v, size: s, radius: radius ?? 'md', shadow: shadow ?? 'none', flush: flush ?? false, divided: divided ?? false });
@@ -46,7 +46,7 @@ export interface CardHeaderProps extends ComponentProps<'div'>, CardHeaderVarian
 }
 
 /** Row: optional leading CardIcon, a CardHeading (flexible) and an optional CardTrailing. Use headerAlign="center" with a tile, badge or switch. */
-export function CardHeader({ headerAlign, badge, className, children, ...props }: CardHeaderProps) {
+export function CardHeader({ headerAlign, badge, className, children, ...props }: CardHeaderProps): JSX.Element {
   const align = headerAlign ?? 'start';
   return (
     <div data-slot="card-header" data-align={align} className={cn(cardHeaderVariants({ headerAlign: align }), className)} {...props}>
@@ -59,12 +59,12 @@ export function CardHeader({ headerAlign, badge, className, children, ...props }
 export type CardIconProps = ComponentProps<'span'>;
 
 /** Leading tile for an 18px icon glyph. Decorative, so it is hidden from assistive technology. */
-export function CardIcon({ className, ...props }: CardIconProps) {
+export function CardIcon({ className, ...props }: CardIconProps): JSX.Element {
   return <span aria-hidden data-slot="card-icon" className={cn(cardIconVariants(), className)} {...props} />;
 }
 
 /** Grid that stacks title and description with a 2px gap. */
-export function CardHeading({ className, ...props }: ComponentProps<'div'>) {
+export function CardHeading({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div data-slot="card-heading" className={cn('grid min-w-0 flex-1 gap-2', className)} {...props} />;
 }
 
@@ -74,13 +74,13 @@ export interface CardTitleProps extends ComponentProps<'span'> {
 }
 
 /** Card title: title-sm, in the header or the body. */
-export function CardTitle({ as, className, ...props }: CardTitleProps) {
+export function CardTitle({ as, className, ...props }: CardTitleProps): JSX.Element {
   const Tag = (as ?? 'span') as 'span';
   return <Tag data-slot="card-title" className={cn(cardTitleVariants(), className)} {...props} />;
 }
 
 /** One sentence under the title. */
-export function CardDescription({ className, ...props }: ComponentProps<'span'>) {
+export function CardDescription({ className, ...props }: ComponentProps<'span'>): JSX.Element {
   return <span data-slot="card-description" className={cn('block font-ui text-body text-text-secondary', className)} {...props} />;
 }
 
@@ -88,7 +88,7 @@ export function CardDescription({ className, ...props }: ComponentProps<'span'>)
  * Direct control in a header: IconButton sm, Badge or Switch. Pulled up so its hit area does not push the title down;
  * an IconButton is also pulled to the right edge.
  */
-export function CardTrailing({ className, ...props }: ComponentProps<'div'>) {
+export function CardTrailing({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return (
     <div
       data-slot="card-trailing"
@@ -99,14 +99,14 @@ export function CardTrailing({ className, ...props }: ComponentProps<'div'>) {
 }
 
 /** Secondary-colored content grid (primary on the reading surface card). Bleed rows with a negative inline margin equal to the inset. */
-export function CardBody({ className, ...props }: ComponentProps<'div'>) {
+export function CardBody({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div data-slot="card-body" className={cn('grid min-w-0 gap-10 font-ui text-body text-text-secondary [&_p]:m-0', className)} {...props} />;
 }
 
 export interface CardFooterProps extends ComponentProps<'div'>, CardFooterVariantProps {}
 
 /** Row of actions or meta. footer: start (free), end (actions right), divided (hairline above) or block (full-width button). */
-export function CardFooter({ footer, className, ...props }: CardFooterProps) {
+export function CardFooter({ footer, className, ...props }: CardFooterProps): JSX.Element {
   return <div data-slot="card-footer" data-layout={footer ?? 'start'} className={cn(cardFooterVariants({ footer }), className)} {...props} />;
 }
 
@@ -116,13 +116,13 @@ export interface CardMetaProps extends ComponentProps<'span'> {
 }
 
 /** Tertiary 12px line with an optional 14px icon. Valid in a footer or a header. */
-export function CardMeta({ href, className, ...props }: CardMetaProps) {
+export function CardMeta({ href, className, ...props }: CardMetaProps): JSX.Element {
   const cls = cn('inline-flex items-center gap-6 font-ui text-small font-normal text-text-tertiary [&_svg]:size-icon-sm', className);
   if (href != null) return <a data-slot="card-meta" href={href} className={cn(cls, 'outline-none focus-visible:shadow-focus')} {...(props as ComponentProps<'a'>)} />;
   return <span data-slot="card-meta" className={cls} {...props} />;
 }
 
 /** Flexible filler that pushes what follows to the end of a footer. */
-export function CardSpacer({ className, ...props }: ComponentProps<'span'>) {
+export function CardSpacer({ className, ...props }: ComponentProps<'span'>): JSX.Element {
   return <span aria-hidden data-slot="card-spacer" className={cn('flex-1', className)} {...props} />;
 }

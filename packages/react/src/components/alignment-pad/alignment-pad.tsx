@@ -1,5 +1,5 @@
 'use client';
-import { useRef, type ComponentProps, type KeyboardEvent } from 'react';
+import { useRef, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -45,7 +45,7 @@ export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultV
 /** 3×3 radio grid that picks where children sit inside an auto-layout frame. */
 export function AlignmentPad({
   label, cellLabels, value, defaultValue = 'middle-left', onValueChange, orientation = 'row', disabled = false, variant, radius, size, className, onKeyDown, ...props
-}: AlignmentPadProps) {
+}: AlignmentPadProps): JSX.Element {
   const [current, setCurrent] = useControllableState<AlignmentPosition | null>({
     value, defaultValue, onChange: next => { if (next !== null) onValueChange?.(next); },
   });

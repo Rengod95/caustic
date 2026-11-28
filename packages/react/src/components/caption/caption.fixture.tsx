@@ -1,9 +1,9 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Caption } from './caption.tsx';
 
 const DEFAULT_TEXT = 'Changes apply to every open window. Restart the app to load a new setting, and the list refreshes on its own after each sync.';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'caption',
   render: props => <Caption {...props}>{DEFAULT_TEXT}</Caption>,
   examples: {
@@ -17,3 +17,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

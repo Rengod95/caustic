@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Rest is the neutral well; disabled is a colour (disabled fill and edge, marks in disabled slots), not opacity.
 // Common props this pad supports (lib/common-props.ts): variant and radius style the well, size sets the pad box.
@@ -7,7 +8,7 @@ import { blockRadiusClass } from '../../lib/common-props.ts';
 //   variant  soft = the neutral well with its hairline, solid = an opaque surface, outline = the edge only, ghost = no well.
 //   radius   the corner of the well (md, the own look).
 //   size     the pad box, lg = the own 96px; md 72, sm 64, xs 48 (dense: cells under 24px).
-export const alignmentPadVariants = cva(
+export const alignmentPadVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   'group/pad grid shrink-0 grid-cols-3 grid-rows-3 bg-bg-sunken font-ui aria-disabled:pointer-events-none aria-disabled:bg-surface-muted aria-disabled:inset-ring aria-disabled:inset-ring-border-subtle',
   {
     variants: {
@@ -27,7 +28,7 @@ export const alignmentPadVariants = cva(
 // The selected cell is the current-position thumb (owner 2026-10-27, B): control.raised with the control edge, as the
 // segmented thumb, so the bars do not have to carry the selection alone at small sizes. Focus keeps the edge (the focus
 // ring composes with the inset edge); a disabled pad drops the thumb.
-export const alignmentPadCell = cva([
+export const alignmentPadCell: (props?: ClassProp | undefined) => string = cva([
   'group grid cursor-pointer place-items-center rounded-xs bg-transparent outline-none focus-visible:shadow-focus transition-control',
   'aria-checked:bg-surface-raised aria-checked:inset-ring aria-checked:inset-ring-border',
   'group-aria-disabled/pad:aria-checked:bg-transparent group-aria-disabled/pad:aria-checked:inset-ring-0',
@@ -36,7 +37,7 @@ export const alignmentPadCell = cva([
 // Off: a dot (neutral graphic); hovering an off cell previews the selection on the dot (owner 2026-10-27, A): the neutral
 // graphic step (text.secondary, as the ink bars have no graphic step). On: three bars along the flow in the ink solid; the
 // centre bar is the mark, the other two are its pseudo-elements.
-export const alignmentPadMark = cva('relative block transition-colors duration-quick ease-standard', {
+export const alignmentPadMark: (props?: ({ checked?: boolean | null | undefined; orientation?: "row" | "column" | null | undefined } & ClassProp) | undefined) => string = cva('relative block transition-colors duration-quick ease-standard', {
   variants: {
     checked: {
       false: 'size-4 rounded-full bg-text-tertiary group-hover:bg-text group-aria-disabled/pad:bg-border-subtle',

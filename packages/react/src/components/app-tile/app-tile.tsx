@@ -1,6 +1,6 @@
 'use client';
 import { Slot, Slottable } from '@radix-ui/react-slot';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import {
   appTileDescription, appTileFace, appTileGlyph, appTileHead, appTileMeta, appTileRoot, appTileText, appTileTitle, appTileTrailing,
@@ -32,7 +32,7 @@ export interface AppTileProps extends Omit<ComponentProps<'button'>, 'title' | '
  */
 export function AppTile({
   icon, title, description, trailing, meta, muted = false, asChild = false, className, children, ...props
-}: AppTileProps) {
+}: AppTileProps): JSX.Element {
   const content = (
     <>
       {icon != null && (
