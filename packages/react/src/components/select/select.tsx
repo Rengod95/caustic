@@ -65,7 +65,7 @@ export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'd
  * The listbox enter and exit. The surface opens from the trigger side (its transform-origin follows the Radix placement, so it
  * grows from the trigger whether it opens below or above) with a short fade and a 4% scale, and the options are already in
  * place: there is no stagger, so the list never shows an empty box. The exit is the shorter fade. Reduced motion: the
- * shared opacity-only preset.
+ * shared preset, which shows and hides the list at once.
  */
 function listboxVariantsOf(reduced: boolean): Variants {
   if (reduced) return surfaceVariantsOf(true);

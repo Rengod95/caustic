@@ -2,7 +2,7 @@
 
 // Motion presets and thin motion parts. Values come from EASE, DUR, and SHIFT in motion.ts, and nothing overshoots.
 // Reduced motion is decided in one place (`isMotionReduced`, `useMotionReduced`): the app setting (`<html data-motion="reduce">`) or the OS setting (prefers-reduced-motion).
-// When reduced, parts do not move position, size, or height. They keep a short opacity change (Presence, SwapFade) or switch instantly (Collapse, PresenceItem, flipFrom).
+// When reduced, nothing transitions (FOUNDATION: reduced motion stops repeating motion and transitions): parts appear, swap and leave at once.
 
 import type { Transition, Variants } from 'motion/react';
 import {
@@ -64,7 +64,7 @@ export function useMotionReduced(): boolean {
   return useSyncExternalStore(subscribeMotionReduced, isMotionReduced, () => false);
 }
 
-/** App root. All motion parts follow the same reduced-motion value: when reduced, position, size, and layout motion turn off and only opacity remains */
+/** App root. All motion parts follow the same reduced-motion value: when reduced, every motion part switches at once */
 export function MotionRoot(props: { readonly children: ReactNode }): ReactNode {
   const reduced = useMotionReduced();
   return <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>{props.children}</MotionConfig>;
@@ -145,10 +145,11 @@ export const PRESETS: Readonly<Record<PresetName, Variants>> = {
 };
 
 /** Reduced: opacity only, short */
+// Reduced motion: the states stay, so presence and exit still work, but each change is instant.
 const REDUCED: Variants = {
   hidden: { opacity: 0 },
-  shown: { opacity: 1, transition: tween(DUR.micro, EASE.standard) },
-  gone: { opacity: 0, transition: tween(DUR.micro, EASE.standard) },
+  shown: { opacity: 1, transition: { duration: 0 } },
+  gone: { opacity: 0, transition: { duration: 0 } },
 };
 
 export function variantsOf(name: PresetName, reduced: boolean): Variants {
@@ -547,15 +548,12 @@ export const ROW_ENTER: Readonly<Record<RowEnter, readonly EnterTrack[]>> = {
 
 /**
  * Plays the enter animation once on a row (WAAPI). Only transform, opacity, and filter move on the row frame, so its
- * height (the value a virtualized list measures) does not change. When reduced, plays a 120ms opacity fade only.
+ * height (the value a virtualized list measures) does not change. Does nothing when reduced.
  * Returns the number of animations started (for tests and measurement).
  */
 export function playRowEnter(el: Element, kind: RowEnter): number {
   if (typeof el.animate !== 'function') return 0;
-  if (isMotionReduced()) {
-    el.animate([...FADE], { duration: DUR.micro * 1000, easing: cssBezier(EASE.standard) });
-    return 1;
-  }
+  if (isMotionReduced()) return 0;
   let count = 0;
   for (const track of ROW_ENTER[kind]) {
     const target = track.child === undefined ? el : el.querySelector(track.child);
