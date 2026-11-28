@@ -1,5 +1,6 @@
 import { Component, File, Folder, House, Image, Maximize, MessageSquare, Plus, Scan, SquareDashed, SwatchBook, ZoomIn, ZoomOut } from '../../icons/index.ts';
 import { useId, type ReactNode } from 'react';
+import { defined } from '../../lib/defined.ts';
 import { defineFixture, withParts } from '../../lib/fixture.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Kbd } from '../kbd/kbd.tsx';
@@ -30,14 +31,14 @@ function Cases(raw: Partial<NavListProps> & Partial<ItemCaseProps> & Pick<NavLis
       <NavList aria-label={label} {...rest}>
         <NavListGroup>
           <NavListItem
-            icon={<Folder />} href="#projects" current={current} hot={hot} count={hot ? 3 : rest.kind === 'pages' ? '4 frames' : undefined} status={status} meta={meta}
-            expanded={expanded} defaultExpanded={defaultExpanded ?? true}
-            onClick={onClick} onSelect={onSelect} onExpandedChange={onExpandedChange} sub={projectsSub}
+            icon={<Folder />} href="#projects" {...defined({ current, hot, count: hot ? 3 : rest.kind === 'pages' ? '4 frames' : undefined, status, meta })}
+            {...defined({ expanded })} defaultExpanded={defaultExpanded ?? true}
+            {...defined({ onClick, onSelect, onExpandedChange })} sub={projectsSub}
           >Projects</NavListItem>
           <NavListItem icon={<House />} href="#home">Home</NavListItem>
           <NavListItem icon={<SwatchBook />} count={128}>Themes</NavListItem>
         </NavListGroup>
-        <NavListGroup heading="Library" addLabel="Add" onAdd={onAdd}>
+        <NavListGroup heading="Library" addLabel="Add" {...defined({ onAdd })}>
           <NavListItem icon={<Image />} count={310}>Assets</NavListItem>
         </NavListGroup>
       </NavList>

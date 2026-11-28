@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Plus } from '../../icons/index.ts';
+import { defined } from '../../lib/defined.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { SidePanel, type SidePanelProps } from './side-panel.tsx';
@@ -46,7 +47,7 @@ export default defineFixture({
   render: props => {
     const p = props as Props;
     return (
-      <Frame placement={p.placement} attached={p.attached === true}>
+      <Frame {...defined({ placement: p.placement })} attached={p.attached === true}>
         <SidePanel
           title="Layers"
           collapseLabel="Hide layers panel"

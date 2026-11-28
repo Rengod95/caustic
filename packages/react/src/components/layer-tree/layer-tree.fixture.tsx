@@ -1,4 +1,5 @@
 import { Component, Frame, Image, LayoutGrid, Eye, EyeOff, Lock, Rows3, Search, Square, Type } from '../../icons/index.ts';
+import { defined } from '../../lib/defined.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Input } from '../input/input.tsx';
 import { LayerTree, LayerTreeItem, type LayerDropPosition, type LayerTreeAnnouncement, type LayerTreeProps } from './layer-tree.tsx';
@@ -36,7 +37,7 @@ export default defineFixture({
     const { selected, secondary, invisible, locked, component, drop, ...rest } = props as Partial<LayerTreeProps> & StateProps;
     return (
       <LayerTree {...labels} aria-label="Layers" defaultValue={['price', 'button-primary']} dragIcon={<Component />} style={rest.dragLabel != null ? ghostAt : undefined} {...rest}>
-        <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open selected={selected} secondary={secondary} invisible={invisible} locked={locked} component={component} drop={drop} />
+        <LayerTreeItem itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open {...defined({ selected, secondary, invisible, locked, component, drop })} />
         <LayerTreeItem itemId="cards" depth={1} icon={<Rows3 />} label="Cards" expandable open caption="auto, 12" />
         <LayerTreeItem itemId="starter" depth={2} icon={<Square />} label="Starter" expandable />
         <LayerTreeItem itemId="pro" depth={2} icon={<Square />} label="Pro" expandable open />

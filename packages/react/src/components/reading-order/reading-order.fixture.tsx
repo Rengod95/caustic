@@ -1,3 +1,4 @@
+import { defined } from '../../lib/defined.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { ReadingOrder, ReadingOrderItem, type ReadingOrderProps } from './reading-order.tsx';
 
@@ -8,7 +9,7 @@ export default defineFixture({
     const { warning, dragging, ...rest } = props as Partial<ReadingOrderProps> & { warning?: boolean; dragging?: boolean };
     return (
       <ReadingOrder aria-label="Screen reader order" {...rest}>
-        <ReadingOrderItem itemId="plan" warning={warning} note={warning ? 'Reads after price' : undefined} dragging={dragging}>Plan name, Pro</ReadingOrderItem>
+        <ReadingOrderItem itemId="plan" {...defined({ warning, note: warning ? 'Reads after price' : undefined, dragging })}>Plan name, Pro</ReadingOrderItem>
         <ReadingOrderItem itemId="price">Price, $24 / month</ReadingOrderItem>
         <ReadingOrderItem itemId="badge" warning note="Reads after price">Popular badge</ReadingOrderItem>
         <ReadingOrderItem itemId="features">Feature list, 3 items</ReadingOrderItem>
