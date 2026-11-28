@@ -139,7 +139,7 @@ The build blocks only the pairs that must pass, and reports the rest.
 | `pad-panel` | 16 | Panels, dialogs |
 | `pad-page` | 24 | Screens such as settings |
 
-**Line widths.** Use 0.5, 1, 1.5, and 2px only as line widths (hairlines, inset lines, icon strokes). Do not use them as spacing. Icon strokes are 1.
+**Line widths.** Use 0.5, 1, 1.5, and 2px only as line widths (hairlines, inset lines, icon strokes). Do not use them as spacing. Icon strokes are 1. Markers are shapes, not lines, and are sized on the size scale: severity bars, slider level marks, constraint pins, and dial ticks may be 3 to 5px.
 
 **Radius.** There are seven tokens: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. Cards use `radius-md`.
 
