@@ -9,6 +9,7 @@ import { closest, parseArgs, str, UsageError, type Parsed } from './args.ts';
 import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
 import { promptCommand } from './prompt.ts';
+import { parseClient, writeClient } from './client.ts';
 import { valuesCommand } from './values.ts';
 import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './registry/commands.ts';
 
@@ -55,6 +56,9 @@ usage
   caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
   caustic init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]
                                             install the caustic skill (default .claude/skills/caustic) and write caustic.json
+  caustic init --client claude|agents|cursor [--dry-run]
+                                            write (or refresh) the Caustic block in CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc;
+                                            only the text between the caustic markers is ever replaced; --dry-run prints the diff
   caustic add <id…> [--force] [--install]   copy components (and what they use) from the registry into the app
   caustic diff [id…]                        show how the app's copies differ from the registry
   caustic update [id…] [--force] [--dry-run] [--install]
@@ -417,16 +421,33 @@ function skillSource(): string {
 }
 
 async function init(p: Parsed, asJson: boolean) {
+  const clientArg = str(p.flags.client);
+  const client = clientArg ? parseClient(clientArg) : undefined;
+  if (p.flags['dry-run'] && !client) throw new UsageError('--dry-run needs --client: caustic init --client claude --dry-run');
+  const cwd = resolve(str(p.flags.cwd) ?? '.');
+  if (client && p.flags['dry-run']) {
+    const r = writeClient(cwd, client, { dryRun: true });
+    if (asJson) return json({ dryRun: true, ...r });
+    return out([r.changed ? `would ${r.created ? 'create' : 'update'} ${r.file}:` : `${r.file} is already up to date`, ...(r.diff ? [r.diff] : [])]);
+  }
+  // With --client, an existing caustic.json (and skill) is kept so the command can be run again to refresh the block.
+  if (client && existsSync(join(cwd, 'caustic.json')) && !p.flags.force) {
+    const r = writeClient(cwd, client);
+    if (asJson) return json({ kept: ['caustic.json'], ...r });
+    return out([`${r.changed ? (r.created ? 'created' : 'updated') : 'already up to date:'} ${r.file}`, 'caustic.json already exists and was kept (pass --force to rewrite it)']);
+  }
   const target = resolve(str(p.flags.dir) ?? '.claude/skills/caustic');
   const skill = !p.flags['no-skill'];
   if (skill) {
     if (existsSync(target) && !p.flags.force) throw new UsageError(`${relative('.', target) || '.'} already exists; pass --force to replace it (or --no-skill to write only caustic.json)`);
     cpSync(skillSource(), target, { recursive: true, force: true });
   }
-  const project = await initProject(p, resolve(str(p.flags.cwd) ?? '.'));
+  const project = await initProject(p, cwd);
   const { dir, alias, css, registry } = project.config;
-  if (asJson) return json({ installed: skill ? target : undefined, file: project.path, config: project.config });
+  const written = client ? writeClient(cwd, client) : undefined;
+  if (asJson) return json({ installed: skill ? target : undefined, file: project.path, config: project.config, ...(written ? { client: written } : {}) });
   out([
+    ...(written ? [`${written.changed ? (written.created ? 'created' : 'updated') : 'already up to date:'} ${written.file}`] : []),
     ...(skill ? [`installed the caustic skill in ${relative('.', target)}`] : []),
     `wrote caustic.json (folder ${dir}, ${alias ? `alias ${alias}` : 'relative imports'}, css ${css}, registry ${registry})`,
     'next: caustic add <id…>   (copy components into the app)   or   caustic   (status and the commands to run)',
@@ -443,7 +464,7 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   prompt: { bools: ['no-source'], values: [] },
   info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
-  init: { bools: ['force', ...INIT_FLAGS.bools], values: ['dir', ...INIT_FLAGS.values] },
+  init: { bools: ['force', 'dry-run', ...INIT_FLAGS.bools], values: ['dir', 'client', ...INIT_FLAGS.values] },
   add: { bools: [...REGISTRY_COMMANDS.add.bools], values: [...REGISTRY_COMMANDS.add.values] },
   diff: { bools: [...REGISTRY_COMMANDS.diff.bools], values: [...REGISTRY_COMMANDS.diff.values] },
   update: { bools: [...REGISTRY_COMMANDS.update.bools], values: [...REGISTRY_COMMANDS.update.values] },
