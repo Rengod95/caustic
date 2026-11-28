@@ -333,7 +333,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
     checkMotionClass(cls, utility, arb, at);
     const timing = utility.match(/^(duration|delay)-(\d+)$/);
     if (timing) report('token-literal', at, cls, `"${cls}" hard-codes ${timing[2]}ms.`,
-      'use duration-quick (100), swift (150), base (200), gentle (250), slow (400) or a spring pair (ease-spring duration-spring)', 'warning');
+      'use duration-quick (120), swift (180), base (220), gentle (280), slow (400) or a spring pair (ease-spring duration-spring)', 'warning');
     if (theme && enabled.has('token-unknown-class') && looksLikeUtility(cls, theme.vocabulary)) {
       const v = theme.verdict(cls);
       if (v) {
