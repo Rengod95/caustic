@@ -134,7 +134,8 @@ describe('axe', () => {
   /** The default case and every example of one fixture, on a fresh page: state from one component must not reach the next. */
   async function sweepFixture(id: string, theme: Theme): Promise<Row[]> {
     if (!harness) throw new Error('harness is not started');
-    const page = await harness.newPage({ theme });
+    // Reduced motion: enter animations (menus, popovers) jump to their end state, so axe never measures a half-faded surface.
+    const page = await harness.newPage({ theme, reducedMotion: true });
     const rows: Row[] = [];
     // React reports unknown DOM props and event handlers as console errors: a render that logs one is a failure (rule react-warning).
     const warnings: string[] = [];
