@@ -7,6 +7,7 @@ import { dirname, join, posix, relative } from 'node:path';
 import ts from 'typescript';
 import { FORMAT_VERSION, sha256, type ItemKind, type RegistryFile, type RegistryIndex, type RegistryItem } from '../../cli/src/registry/item.ts';
 import { componentsDir, reactSrc, root, tokensDist } from './paths.ts';
+import { assertShippable } from './registry-ext.ts';
 import { recipeItems } from './registry-recipes.ts';
 
 const outDir = join(root, 'apps/docs/public/registry');
@@ -21,10 +22,11 @@ const SKIP_DEPS = new Set(['react', 'react-dom']);
 type Draft = { id: string; kind: ItemKind; title: string; files: { path: string; abs: string; content: string; encoding?: 'base64' }[] };
 
 function listFiles(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? listFiles(join(dir, e.name)) : [join(dir, e.name)])).sort();
+  return readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? listFiles(join(dir, e.name)) : [join(dir, e.name)])).toSorted();
 }
 
 function draftFile(abs: string, path: string): Draft['files'][number] {
+  assertShippable(abs);
   if (BINARY.test(abs)) return { path, abs, content: readFileSync(abs).toString('base64'), encoding: 'base64' };
   return { path, abs, content: readFileSync(abs, 'utf8') };
 }
@@ -33,14 +35,14 @@ const stem = (file: string) => file.replace(/\.[^.]+$/, '');
 
 function collectDrafts(): Draft[] {
   const drafts: Draft[] = [];
-  for (const id of readdirSync(componentsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()) {
+  for (const id of readdirSync(componentsDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).toSorted()) {
     const dir = join(componentsDir, id);
     const files = listFiles(dir).filter(f => !FIXTURE.test(f)).map(f => draftFile(f, posix.join('components', id, relative(dir, f).split('\\').join('/'))));
     if (files.length) drafts.push({ id, kind: 'component', title: id, files });
   }
   const perFile = (folder: string, prefix: string) => {
     const dir = join(reactSrc, folder);
-    for (const name of readdirSync(dir).sort()) {
+    for (const name of readdirSync(dir).toSorted()) {
       if (!statSync(join(dir, name)).isFile() || FIXTURE.test(name) || (folder === 'lib' && name === 'fixture.ts')) continue;
       drafts.push({ id: `${prefix}-${stem(name)}`, kind: 'lib', title: `${folder}/${name}`, files: [draftFile(join(dir, name), `${folder}/${name}`)] });
     }
@@ -144,8 +146,8 @@ function build(): { items: RegistryItem[]; index: RegistryIndex } {
       title: d.title,
       version: reactPkg.version,
       files,
-      dependencies: Object.fromEntries([...deps].sort().map(p => [p, reactPkg.dependencies[p] ?? ''])),
-      registryDependencies: [...registryDeps].sort(),
+      dependencies: Object.fromEntries([...deps].toSorted().map(p => [p, reactPkg.dependencies[p] ?? ''])),
+      registryDependencies: [...registryDeps].toSorted(),
     });
   }
   items.push(...recipeItems(new Set(items.filter(i => i.kind === 'component').map(i => i.id)), reactPkg.version));
@@ -169,7 +171,13 @@ export function buildRegistryFiles(): Map<string, string> {
 
 function main() {
   const check = process.argv.includes('--check');
-  const wanted = buildRegistryFiles();
+  let wanted: Map<string, string>;
+  try {
+    wanted = buildRegistryFiles();
+  } catch (e) {
+    console.error(e instanceof Error ? e.message : String(e));
+    process.exit(1);
+  }
   const have = existsSync(outDir) ? readdirSync(outDir).filter(f => f.endsWith('.json')) : [];
   if (check) {
     const stale = [

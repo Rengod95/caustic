@@ -102,10 +102,8 @@ export function createServer(catalog: Catalog, cwd: string): Server {
   return server;
 }
 
-/** Serves on stdio until the client disconnects. */
+/** Starts serving on stdio. The process stays alive while stdin is open and exits when the client disconnects. */
 export async function startMcp(catalog: Catalog, cwd: string): Promise<void> {
   const server = createServer(catalog, cwd);
-  const closed = new Promise<void>(done => { server.onclose = done; });
   await server.connect(new StdioServerTransport());
-  await closed;
 }

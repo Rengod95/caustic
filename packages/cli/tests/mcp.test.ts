@@ -55,7 +55,7 @@ async function call(name: string, args: Json): Promise<{ isError: boolean; body:
 describe('caustic mcp', () => {
   it('lists the tools', async () => {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map(t => t.name).sort(), ['check', 'component_info', 'find_components', 'list_components', 'plan', 'prompt', 'tokens']);
+    assert.deepEqual(tools.map(t => t.name).toSorted(),['check', 'component_info', 'find_components', 'list_components', 'plan', 'prompt', 'tokens']);
   });
   it('lists and finds components', async () => {
     const all = await call('list_components', {});
@@ -97,7 +97,7 @@ describe('caustic mcp without the MCP SDK', () => {
     assert.equal(r.stdout, '');
     const lines = r.stderr.trim().split('\n');
     assert.equal(lines.length, 1, r.stderr);
-    assert.match(lines[0] ?? '', /caustic mcp needs @modelcontextprotocol\/sdk/);
+    assert.match(lines[0] ?? '', /^npx @caustic\/cli mcp needs @modelcontextprotocol\/sdk/);
     assert.ok((lines[0] ?? '').endsWith('Run it with: npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp'), lines[0]);
   });
 });

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { after, describe, it } from 'node:test';
-import { caustic, installOffline, missingClasses, must, registryDir, repo, scaffoldVite, sh, tempApp, write } from './support.ts';
+import { caustic, installOffline, missingClasses, must, registryDir, repo, scaffoldVite, tempApp, write } from './support.ts';
 
 const dirs: string[] = [];
 after(() => { for (const d of dirs) rmSync(d, { recursive: true, force: true }); });

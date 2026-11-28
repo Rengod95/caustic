@@ -62,7 +62,7 @@ describe('recipe registry items', () => {
       await initProject(parseArgs(['--cwd', app, '--registry', builtRegistry], ['json', 'force', ...INIT_FLAGS.bools], [...INIT_FLAGS.values]), app);
       const text = await addOutput(app, ['recipe-agent-session'], false);
       assert.match(text, /recipe recipe-agent-session: notes in caustic\/recipes\/agent-session\.md/);
-      assert.match(text, /read them with: caustic prompt agent-session/);
+      assert.match(text, /read them with: npx @caustic\/cli prompt agent-session/);
       assert.doesNotMatch(text, /import \{/);
       assert.doesNotMatch(text, /components\/recipe-/);
     } finally { rmSync(app, { recursive: true, force: true }); }

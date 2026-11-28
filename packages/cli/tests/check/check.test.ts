@@ -8,8 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { check, rules, run, type Finding } from '../../src/check/index.ts';
-import { globToRegExp } from '../../src/check/index.ts';
+import { check, globToRegExp, rules, run, type Finding } from '../../src/check/index.ts';
 import { testCatalog } from './cli.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,10 +32,13 @@ describe('caustic check', () => {
     assert.deepEqual(pick(fs, 'token-unknown-class'), [
       '5:bg-red-500', '5:text-inverse', '6:text-sm', '6:leading-tight', '7:md:p-16', '8:bg-surfase-muted',
     ]);
-    const tp = fs.find(f => f.snippet === 'text-inverse')!;
+    const tp = fs.find(f => f.snippet === 'text-inverse');
+    const surfase = fs.find(f => f.snippet === 'bg-surfase-muted');
+    const padding = fs.find(f => f.snippet === 'md:p-16');
+    assert.ok(tp && surfase && padding);
     assert.match(tp.fix, /text-text-inverse/);
-    assert.match(fs.find(f => f.snippet === 'bg-surfase-muted')!.fix, /bg-surface-muted/);
-    assert.match(fs.find(f => f.snippet === 'md:p-16')!.message, /"md:" variant/);
+    assert.match(surfase.fix, /bg-surface-muted/);
+    assert.match(padding.message, /"md:" variant/);
     assert.equal(tp.docs, 'skills/caustic/reference/check.md#token-unknown-class');
   });
 
@@ -53,8 +55,8 @@ describe('caustic check', () => {
   it('token-literal: numeric durations and delays are warnings that name the tokens', async () => {
     const fs = await findings('token-duration.tsx', { rules: ['token-literal'] });
     assert.deepEqual(fs.map(f => `${f.line}:${f.severity}:${f.snippet}`), ['4:warning:duration-200', '4:warning:hover:delay-150']);
-    assert.equal(fs[0]!.message, '"duration-200" hard-codes 200ms.');
-    assert.match(fs[0]!.fix, /duration-quick \(100\), swift \(150\), base \(200\), gentle \(250\), slow \(400\)/);
+    assert.equal(fs[0].message, '"duration-200" hard-codes 200ms.');
+    assert.match(fs[0].fix, /duration-quick \(100\), swift \(150\), base \(200\), gentle \(250\), slow \(400\)/);
   });
 
   it('token-dark-variant', async () => {
@@ -66,19 +68,23 @@ describe('caustic check', () => {
   it('component-unknown: named imports the catalog does not export', async () => {
     const fs = await findings('component-unknown.tsx');
     assert.deepEqual(pick(fs, 'component-unknown'), ['1:Buton', '1:FancyCard']);
-    assert.match(fs[0]!.fix, /Button/);
+    assert.match(fs[0].fix, /Button/);
   });
 
   it('prop-unknown: through aliases and Compound.Part, HTML and pass-through attributes allowed', async () => {
     const fs = await findings('prop-unknown.tsx');
     assert.deepEqual(pick(fs, 'prop-unknown'), ['5:colour="red"', '6:bogus="1"', '8:tonne="accent"']);
-    assert.match(fs.find(f => f.snippet.startsWith('tonne'))!.fix, /Did you mean tone/);
+    const tonne = fs.find(f => f.snippet.startsWith('tonne'));
+    assert.ok(tonne);
+    assert.match(tonne.fix, /Did you mean tone/);
   });
 
   it('prop-invalid-value: string literals (and both branches of a conditional) outside the values', async () => {
     const fs = await findings('prop-invalid-value.tsx');
     assert.deepEqual(fs.filter(f => f.rule === 'prop-invalid-value').map(f => f.message.split(' is ')[0]), ['size="huge"', 'variant="solidd"', 'variant="loud"']);
-    assert.match(fs.find(f => f.message.startsWith('variant="solidd"'))!.fix, /variant="solid"/);
+    const solidd = fs.find(f => f.message.startsWith('variant="solidd"'));
+    assert.ok(solidd);
+    assert.match(solidd.fix, /variant="solid"/);
   });
 
   // Phase 5 (2026-11-26) removed every deprecated prop, so the catalog has none and prop-deprecated cannot fire.
@@ -105,15 +111,15 @@ describe('caustic check', () => {
     const fs = await findings('compose-reinvented.tsx');
     assert.deepEqual(fs.map(f => f.line), [6, 7, 8, 10, 11]);
     assert.ok(fs.every(f => f.rule === 'compose-reinvented' && f.severity === 'warning'));
-    assert.match(fs[0]!.fix, /Button .*caustic show button/);
-    assert.match(fs[4]!.fix, /Tabs/);
+    assert.match(fs[0].fix, /Button .*npx @caustic\/cli show button/);
+    assert.match(fs[4].fix, /Tabs/);
     assert.deepEqual(await findings('no-caustic.tsx'), []);
   });
 
   it('suppression needs a reason and the matching rule', async () => {
     const r = await run([join(fixtures, 'suppression.tsx')], { cwd: fixtures }, catalog);
     assert.deepEqual(r.findings.map(f => `${f.line}:${f.snippet}`), ['9:w-[391px]', '11:w-[392px]']);
-    assert.match(r.findings[0]!.message, /no reason/);
+    assert.match(r.findings[0].message, /no reason/);
     assert.equal(r.summary.suppressed, 1);
   });
 
@@ -140,8 +146,8 @@ describe('caustic check', () => {
 
   it('every rule has its section in skills/caustic/reference/check.md', () => {
     const doc = readFileSync(join(here, '../../../../skills/caustic/reference/check.md'), 'utf8');
-    const marked = [...doc.matchAll(/<!-- rule:([a-z-]+) -->/g)].map(m => m[1]);
-    assert.deepEqual([...marked].sort(), rules.map(r => r.id).sort());
+    const marked: string[] = [...doc.matchAll(/<!-- rule:([a-z-]+) -->/g)].map(m => m[1] ?? '');
+    assert.deepEqual(marked.toSorted(), rules.map(r => r.id).toSorted());
     for (const r of rules) assert.ok(doc.includes(`<a id="${r.id}"></a>`), r.id);
   });
 
@@ -164,7 +170,7 @@ describe('caustic check', () => {
     assert.equal(warnOnly.status, 0);
     const json = exec('--json', 'token-dark-variant.tsx');
     const parsed = JSON.parse(json.stdout);
-    assert.deepEqual(Object.keys(parsed.findings[0]).sort(), ['column', 'docs', 'file', 'fix', 'line', 'message', 'rule', 'severity', 'snippet']);
+    assert.deepEqual(Object.keys(parsed.findings[0]).toSorted(), ['column', 'docs', 'file', 'fix', 'line', 'message', 'rule', 'severity', 'snippet']);
     assert.equal(parsed.summary.errors, 2);
     const gh = exec('--github', 'token-dark-variant.tsx');
     assert.match(gh.stdout, /^::error file=token-dark-variant\.tsx,line=4,col=\d+::\[token-dark-variant\] /m);

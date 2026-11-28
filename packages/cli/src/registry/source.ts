@@ -17,7 +17,7 @@ async function readJson(location: string, name: string): Promise<unknown> {
   if (/^https?:\/\//.test(location)) {
     const url = `${location.replace(/\/$/, '')}/${name}`;
     let res: Response;
-    try { res = await fetch(url); } catch (e) { throw new RegistryUnavailableError(`cannot reach ${url}: ${(e as Error).message}`); }
+    try { res = await fetch(url); } catch (e) { throw new RegistryUnavailableError(`cannot reach ${url}: ${e instanceof Error ? e.message : String(e)}`); }
     if (!res.ok) throw new RegistryUnavailableError(`${url} answered ${res.status}`);
     text = await res.text();
   } else {

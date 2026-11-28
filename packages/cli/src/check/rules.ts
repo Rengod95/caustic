@@ -23,5 +23,10 @@ export const rules: Rule[] = [
 ];
 
 export const ruleIds: RuleId[] = rules.map(r => r.id);
+const ruleIdSet = new Set<string>(ruleIds);
+/** Whether a string (from the command line or .caustic/config.json) names a rule of this set. */
+export function isRuleId(value: string): value is RuleId {
+  return ruleIdSet.has(value);
+}
 export const ruleById: Map<RuleId, Rule> = new Map(rules.map(r => [r.id, r]));
 export const docsFor = (id: string) => `skills/caustic/reference/check.md#${id}`;

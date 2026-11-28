@@ -44,7 +44,7 @@ async function run(argv: string[]): Promise<{ code: number; out: string }> {
       await initProject(p, String(p.flags.cwd));
       return { code: 0, out: '' };
     }
-    if (name !== 'add' && name !== 'diff' && name !== 'update') throw new Error(`unknown command ${String(name)}`);
+    if (name !== 'add' && name !== 'diff' && name !== 'update') throw new Error(`unknown command ${name}`);
     const spec = REGISTRY_COMMANDS[name];
     const p = parseArgs(rest, ['json', ...spec.bools], [...spec.values]);
     const code = await registryCommand(name, p);

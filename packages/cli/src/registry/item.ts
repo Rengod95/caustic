@@ -84,8 +84,9 @@ export function parseItem(raw: unknown, what = 'registry item'): RegistryItem {
   const parsedFiles: RegistryFile[] = files.map(f => {
     if (!isRecord(f) || typeof f.path !== 'string' || typeof f.content !== 'string' || typeof f.sha256 !== 'string') return fail(what, 'a file needs path, content and sha256');
     if (f.path.startsWith('/') || f.path.split('/').includes('..')) return fail(what, `unsafe file path ${f.path}`);
-    if (f.encoding !== undefined && f.encoding !== 'base64') return fail(what, `unknown encoding ${String(f.encoding)}`);
-    const file: RegistryFile = { path: f.path, content: f.content, sha256: f.sha256, ...(f.encoding === 'base64' ? { encoding: 'base64' as const } : {}) };
+    if (f.encoding !== undefined && f.encoding !== 'base64') return fail(what, `unknown encoding ${typeof f.encoding === 'string' ? f.encoding : JSON.stringify(f.encoding)}`);
+    const file: RegistryFile = { path: f.path, content: f.content, sha256: f.sha256 };
+    if (f.encoding === 'base64') file.encoding = 'base64';
     if (sha256(fileBytes(file)) !== file.sha256) fail(what, `${file.path} does not match its sha256`);
     return file;
   });

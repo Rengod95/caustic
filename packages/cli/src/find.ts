@@ -33,6 +33,9 @@ export function words(text: string): string[] {
 
 const set = (...texts: string[]) => new Set(texts.flatMap(words));
 
+/** Inverse document frequency: a word that appears in few entries weighs more. */
+const idf = (df: number, n: number) => Math.log(1 + n / Math.max(df, 1));
+
 type Fields = { name: Set<string>; strong: Set<string>; intent: Set<string>; soft: Set<string>; keywords: string[] };
 const fieldsOf = (c: CatalogComponent): Fields => ({
   name: set(c.id, c.name),
@@ -54,30 +57,28 @@ export function find(catalog: Catalog, query: string, opts: FindOptions): FindRe
   const comps = Object.values(catalog.components);
   const q = [...new Set(words(query))];
   const qPhrase = ` ${words(query).join(' ')} `;
-  const fields = new Map(comps.map(c => [c.id, fieldsOf(c)]));
+  const indexed = comps.map(c => ({ c, f: fieldsOf(c) }));
 
-  const idf = (df: number, n: number) => Math.log(1 + n / Math.max(df, 1));
-  const compIdf = new Map(q.map(w => {
-    const df = comps.filter(c => { const f = fields.get(c.id)!; return f.name.has(w) || f.strong.has(w) || f.intent.has(w) || f.soft.has(w); }).length;
-    return [w, idf(df, comps.length)];
-  }));
+  const compRarity = q.map(word => {
+    const df = indexed.filter(({ f }) => f.name.has(word) || f.strong.has(word) || f.intent.has(word) || f.soft.has(word)).length;
+    return { word, rarity: idf(df, comps.length) };
+  });
 
   // Role mapping: query words against each role's id and description.
   const roleEntries = Object.entries(catalog.roles).map(([role, r]) => ({ role, words: set(role, r.description) }));
-  const roleIdf = new Map(q.map(w => [w, idf(roleEntries.filter(r => r.words.has(w)).length, roleEntries.length)]));
+  const roleRarity = q.map(word => ({ word, rarity: idf(roleEntries.filter(r => r.words.has(word)).length, roleEntries.length) }));
   const roleRaw = roleEntries
-    .map(r => ({ role: r.role, score: q.filter(w => r.words.has(w)).reduce((s, w) => s + roleIdf.get(w)!, 0) }))
+    .map(r => ({ role: r.role, score: roleRarity.filter(({ word }) => r.words.has(word)).reduce((s, { rarity }) => s + rarity, 0) }))
     .filter(r => r.score > 0)
-    .sort((a, b) => b.score - a.score);
+    .toSorted((a, b) => b.score - a.score);
   const best = roleRaw[0]?.score ?? 0;
   const matchedRoles = roleRaw.filter(r => r.score >= best * 0.6).slice(0, 3);
 
-  const scored = comps.map(c => {
-    const f = fields.get(c.id)!;
+  const scored = indexed.map(({ c, f }) => {
     let score = 0;
-    for (const w of q) {
-      const weight = f.name.has(w) ? 5 : f.strong.has(w) ? 3 : f.intent.has(w) ? 2 : f.soft.has(w) ? 1 : 0;
-      score += weight * compIdf.get(w)!;
+    for (const { word, rarity } of compRarity) {
+      const weight = f.name.has(word) ? 5 : f.strong.has(word) ? 3 : f.intent.has(word) ? 2 : f.soft.has(word) ? 1 : 0;
+      score += weight * rarity;
     }
     for (const k of f.keywords) if (qPhrase.includes(` ${k} `)) score += 3;
     const whole = query.trim().toLowerCase();
@@ -85,19 +86,19 @@ export function find(catalog: Catalog, query: string, opts: FindOptions): FindRe
     // A matched role counts like one strong word (3 × a typical rarity of 3), scaled by how well it matched.
     for (const r of matchedRoles) {
       const strength = r.score / best;
-      if (c.roles.includes(r.role as never)) score += 9 * strength;
-      else if (c.alsoFits.includes(r.role as never)) score += 3 * strength;
+      if (c.roles.some(x => x === r.role)) score += 9 * strength;
+      else if (c.alsoFits.some(x => x === r.role)) score += 3 * strength;
     }
     if (opts.role) {
       const hit = (rs: string[]) => rs.some(r => r === opts.role || r.startsWith(`${opts.role}.`));
       if (hit(c.roles)) score += 5;
       else if (hit(c.alsoFits)) score += 2;
     }
-    if (opts.placement && c.placement.includes(opts.placement as never)) score += 2;
+    if (opts.placement && c.placement.some(p => p === opts.placement)) score += 2;
     return { c, score: Math.round(score * 10) / 10 };
   });
 
-  const ranked = scored.filter(s => s.score > 0).sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id)).slice(0, opts.limit);
+  const ranked = scored.filter(s => s.score > 0).toSorted((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id)).slice(0, opts.limit);
   const shown = new Set(ranked.map(r => r.c.id));
   const alsoConsider: FindResult['alsoConsider'] = [];
   for (const { c } of ranked.slice(0, 3)) {

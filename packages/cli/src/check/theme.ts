@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readConfig } from '../registry/config.ts';
-import { closest, distance } from './text.ts';
+import { closest, defined, distance } from './text.ts';
 import { PALETTE, splitVariants, utilityRoot } from './classes.ts';
 
 const TONE_OF_HUE: Record<string, string> = {
@@ -52,19 +52,30 @@ export function loadTheme(stylesPath: string): Promise<Theme> {
   return t;
 }
 
+/** The theme's value map. Tailwind keeps it private, so it is read here and checked before use. */
+function themeValues(theme: object): Map<string, unknown> | undefined {
+  return 'values' in theme && theme.values instanceof Map ? theme.values : undefined;
+}
+
 async function build(stylesPath: string): Promise<Theme> {
   const css = readFileSync(stylesPath, 'utf8').replace(/@source[^;]*;/g, '');
   const ds: DesignSystem = await __unstable__loadDesignSystem(css, { base: dirname(stylesPath) });
-  const compiles = (c: string) => ds.candidatesToCss([c])[0] != null;
+  const compiles = (c: string) => {
+    const found = ds.candidatesToCss([c])[0];
+    return found !== null && found !== undefined;
+  };
 
   const vocabulary = new Map<string, Set<string>>();
   const ns = /^--(color|spacing|radius|text|font-weight|font|shadow|inset-shadow|drop-shadow|ease|animate|leading|tracking|container|breakpoint|blur|perspective|aspect)-/;
-  for (const key of (ds.theme as unknown as { values: Map<string, unknown> }).values.keys()) {
+  const values = themeValues(ds.theme);
+  if (!values) throw new Error('caustic check: the Tailwind design system has no theme values map.');
+  for (const key of values.keys()) {
     const m = key.match(ns);
     if (!m) continue;
-    const set = vocabulary.get(m[1]!) ?? new Set<string>();
+    const group = defined(m[1], 'theme namespace of a key');
+    const set = vocabulary.get(group) ?? new Set<string>();
     set.add(key.slice(m[0].length).replace(/--.*$/, ''));
-    vocabulary.set(m[1]!, set);
+    vocabulary.set(group, set);
   }
 
   let classList: string[] | undefined;
@@ -85,14 +96,14 @@ async function build(stylesPath: string): Promise<Theme> {
       const { variants, utility, important } = splitVariants(cls);
       const prefix = variants.length ? variants.join(':') + ':' : '';
       if (variants.length && compiles(utility)) {
-        const bad = (variants.find(v => !compiles(`${v}:${utility}`)) ?? variants[0]!).replace(/-\[.*$/, '');
+        const bad = (variants.find(v => !compiles(`${v}:${utility}`)) ?? defined(variants[0], 'the first variant')).replace(/-\[.*$/, '');
         if (bad.length < 3) return [];
         return closest(bad, variantNames().filter(v => v.length >= 3), 3).filter(v => distance(v, bad) <= 2).map(v => `${v}:`);
       }
       classList ??= ds.getClassList().map(([name]) => name).filter(n => !n.startsWith('-'));
       const bare = utility.replace(/^-/, '');
       const r = utilityRoot(bare);
-      const root = r?.root ?? bare.split('-')[0]!;
+      const root = r?.root ?? defined(bare.split('-')[0], 'first word of a utility');
       const pool = classList.filter(n => n.startsWith(root + '-') && utilityRoot(n)?.root === root);
       let value = r?.value ?? bare.slice(root.length + 1);
       // A Tailwind palette colour maps to the semantic family it usually means (red-500 → danger).
@@ -101,7 +112,7 @@ async function build(stylesPath: string): Promise<Theme> {
       // Prefer utilities that keep the value's words (text-primary → text-text), then the nearest by name.
       const words = value.split('-').filter(w => w && !/^\d/.test(w));
       const keep = words.length ? pool.filter(n => { const segs = n.slice(root.length + 1).split('-'); return words.every(w => segs.includes(w)); }) : [];
-      const ranked = [...keep.sort((a, b) => a.length - b.length || a.localeCompare(b)).slice(0, 3), ...(hue ? [] : closest(bare, pool, 3))];
+      const ranked = [...keep.toSorted((a, b) => a.length - b.length || a.localeCompare(b)).slice(0, 3), ...(hue ? [] : closest(bare, pool, 3))];
       return [...new Set(ranked)].slice(0, 3).map(n => prefix + (important ? '!' : '') + n);
     },
   };

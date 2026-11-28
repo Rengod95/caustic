@@ -1,18 +1,25 @@
 // Small text helpers: edit distance and nearest names.
 
+/** A value the caller has already checked (an index inside an array it sized, a regex group that always takes part in
+ *  the match). Throws when that does not hold, which is a bug, not an input error. */
+export function defined<T>(value: T | undefined, what: string): T {
+  if (value === undefined) throw new Error(`caustic check: ${what} is missing (this is a bug).`);
+  return value;
+}
+
 export function distance(a: string, b: string): number {
   if (a === b) return 0;
   const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
-    let last = prev[0]!;
+    let last = defined(prev[0], 'edit distance row');
     prev[0] = i;
     for (let j = 1; j <= b.length; j++) {
-      const tmp = prev[j]!;
-      prev[j] = Math.min(prev[j]! + 1, prev[j - 1]! + 1, last + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const tmp = defined(prev[j], 'edit distance row');
+      prev[j] = Math.min(tmp + 1, defined(prev[j - 1], 'edit distance row') + 1, last + (a[i - 1] === b[j - 1] ? 0 : 1));
       last = tmp;
     }
   }
-  return prev[b.length]!;
+  return defined(prev[b.length], 'edit distance row');
 }
 
 /** Up to `n` names nearest to `word`, closest first; only those within roughly half the word's length. */
@@ -27,7 +34,7 @@ export function closest(word: string, names: Iterable<string>, n = 1): string[] 
       return { name, d: lower.length >= 4 && other.includes(lower) ? Math.min(d, 1) : d };
     })
     .filter(x => x.d <= max)
-    .sort((a, b) => a.d - b.d || a.name.length - b.name.length || a.name.localeCompare(b.name))
+    .toSorted((a, b) => a.d - b.d || a.name.length - b.name.length || a.name.localeCompare(b.name))
     .slice(0, n)
     .map(x => x.name);
 }

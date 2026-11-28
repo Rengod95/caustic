@@ -9,6 +9,7 @@ import { CONFIG_FILE, ConfigError, DEFAULT_REGISTRY, readConfig, writeConfig, ty
 import { fileBytes, RegistryFormatError, sha256, type RegistryItem } from './item.ts';
 import { rewriteImports, unifiedDiff } from './rewrite.ts';
 import { openRegistry, RegistryUnavailableError, type RegistrySource } from './source.ts';
+import { run } from '../run.ts';
 
 export const REGISTRY_COMMANDS = {
   add: { bools: ['force', 'install'], values: ['cwd', 'registry'] },
@@ -30,7 +31,7 @@ async function detectAlias(cwd: string, dir: string): Promise<string> {
   const path = join(cwd, 'tsconfig.json');
   if (!existsSync(path)) return '';
   const ts = (await import('typescript')).default;
-  const parsed = ts.readConfigFile(path, ts.sys.readFile);
+  const parsed = ts.readConfigFile(path, file => ts.sys.readFile(file));
   const paths: unknown = parsed.config?.compilerOptions?.paths;
   if (typeof paths !== 'object' || paths === null) return '';
   const baseUrl: unknown = parsed.config?.compilerOptions?.baseUrl;
@@ -98,10 +99,10 @@ async function resolveItems(ctx: Context, ids: string[], skip: ReadonlySet<strin
     seen.add(id);
     if (!known.includes(id)) throw new UsageError(`unknown registry item "${id}"`, closest(id, known));
     const item = await ctx.source.item(id);
-    for (const dep of item.registryDependencies) await visit(dep, false);
+    await eachSequentially(item.registryDependencies, dep => visit(dep, false));
     order.push(item);
   };
-  for (const id of ids) await visit(id, true);
+  await eachSequentially(ids, id => visit(id, true));
   return order;
 }
 
@@ -113,7 +114,7 @@ function missingPackages(cwd: string, items: RegistryItem[]): { name: string; ve
   const have = new Set([...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})]);
   const wanted = new Map<string, string>();
   for (const item of items) for (const [name, version] of Object.entries(item.dependencies)) if (!have.has(name)) wanted.set(name, version);
-  return [...wanted].sort(([a], [b]) => a.localeCompare(b)).map(([name, version]) => ({ name, version }));
+  return [...wanted].toSorted(([a], [b]) => a.localeCompare(b)).map(([name, version]) => ({ name, version }));
 }
 
 function installCommand(cwd: string, packages: { name: string; version: string }[]): string[] {
@@ -139,8 +140,8 @@ function packagesStep(ctx: Context, items: RegistryItem[], install: boolean, lin
   if (install) {
     lines.push(`running: ${command.join(' ')}`);
     const [bin, ...args] = command;
-    const run = spawnSync(bin ?? 'npm', args, { cwd: ctx.cwd, stdio: 'inherit' });
-    if (run.status !== 0) lines.push(`the install command failed (exit ${run.status ?? 'unknown'}); run it yourself`);
+    const result = spawnSync(bin ?? 'npm', args, { cwd: ctx.cwd, stdio: 'inherit' });
+    if (result.status !== 0) lines.push(`the install command failed (exit ${result.status ?? 'unknown'}); run it yourself`);
   } else {
     lines.push('', 'install the npm packages these files import:', `  ${command.join(' ')}`);
   }
@@ -165,18 +166,20 @@ function cssStep(ctx: Context, lines: string[]) {
 
 // ---- add ----
 
+type AddResult = { added: string[]; unchanged: string[]; skipped: string[]; conflicts: string[]; items: string[] };
+
 export async function addCommand(p: Parsed): Promise<number> {
   const ctx = context(p);
-  if (!p.positionals.length) throw new UsageError('usage: caustic add <id…> [--force] [--install]; ids come from `caustic list`');
+  if (!p.positionals.length) throw new UsageError(`usage: ${run('add <id…> [--force] [--install] [--registry location]')}; ids come from \`${run('list')}\``);
   const force = Boolean(p.flags.force);
   const installed = new Set(Object.keys(ctx.config.installed));
   const requested = [...p.positionals];
   const items = await resolveItems(ctx, requested.concat(installed.has('styles') ? [] : ['styles']), force ? new Set() : installed);
   const lines: string[] = [];
-  const result = { added: [] as string[], unchanged: [] as string[], skipped: [] as string[], conflicts: [] as string[], items: [] as string[] };
+  const result: AddResult = { added: [], unchanged: [], skipped: [], conflicts: [], items: [] };
   const done: RegistryItem[] = [];
   for (const item of items) {
-    if (installed.has(item.id) && !force) { result.skipped.push(item.id); lines.push(`${item.id}: already installed (use \`caustic update ${item.id}\`)`); continue; }
+    if (installed.has(item.id) && !force) { result.skipped.push(item.id); lines.push(`${item.id}: already installed (use \`${run(`update ${item.id}`)}\`)`); continue; }
     const files = materialize(ctx, item);
     const clash = files.filter(f => { const have = readIfExists(f.abs); return have !== undefined && !sameBytes(have, f.bytes); });
     if (clash.length && !force) {
@@ -206,7 +209,7 @@ export async function addCommand(p: Parsed): Promise<number> {
   }
   if (!ctx.asJson) {
     for (const r of picked.filter(i => i.kind === 'recipe')) {
-      lines.push('', `recipe ${r.id}: notes in ${r.files.map(f => toPosix(join(ctx.config.dir, f.path))).join(', ')}`, `  read them with: caustic prompt ${r.id.replace(/^recipe-/, '')}`);
+      lines.push('', `recipe ${r.id}: notes in ${r.files.map(f => toPosix(join(ctx.config.dir, f.path))).join(', ')}`, `  read them with: ${run(`prompt ${r.id.replace(/^recipe-/, '')}`)}`);
     }
   }
   if (ctx.asJson) json({ ...result, packages: missing, installCommand: missing.length ? installCommand(ctx.cwd, missing) : undefined });
@@ -238,12 +241,26 @@ function targets(ctx: Context, p: Parsed): string[] {
   return p.positionals;
 }
 
+/** Runs `fn` for each value one after another; the first rejection stops the rest. */
+async function eachSequentially<T>(values: readonly T[], fn: (value: T) => Promise<void>): Promise<void> {
+  await values.reduce<Promise<void>>((prev, value) => prev.then(() => fn(value)), Promise.resolve());
+}
+
+async function mapSequentially<T, R>(values: readonly T[], fn: (value: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = [];
+  await eachSequentially(values, async value => { results.push(await fn(value)); });
+  return results;
+}
+
 export async function diffCommand(p: Parsed): Promise<number> {
   const ctx = context(p);
   const lines: string[] = [];
   const report: { id: string; path: string; state: FileState }[] = [];
-  for (const id of targets(ctx, p)) {
-    const item = await ctx.source.item(id);
+  const ids = targets(ctx, p);
+  const fetched = await mapSequentially(ids, id => ctx.source.item(id));
+  for (const [n, id] of ids.entries()) {
+    const item = fetched[n];
+    if (!item) throw new Error(`registry item "${id}" was not fetched`);
     for (const f of materialize(ctx, item)) {
       const state = stateOf(ctx, id, f);
       report.push({ id, path: f.path, state });
@@ -259,13 +276,15 @@ export async function diffCommand(p: Parsed): Promise<number> {
   return 0;
 }
 
+type UpdateResult = { updated: string[]; kept: string[]; refused: string[]; added: string[] };
+
 export async function updateCommand(p: Parsed): Promise<number> {
   const ctx = context(p);
   const force = Boolean(p.flags.force);
   const dry = Boolean(p.flags['dry-run']);
   const ids = targets(ctx, p);
   const lines: string[] = [];
-  const result = { updated: [] as string[], kept: [] as string[], refused: [] as string[], added: [] as string[] };
+  const result: UpdateResult = { updated: [], kept: [], refused: [], added: [] };
   const touched: RegistryItem[] = [];
   const installed = new Set(Object.keys(ctx.config.installed));
   const items = await resolveItems(ctx, ids, installed);
@@ -278,7 +297,7 @@ export async function updateCommand(p: Parsed): Promise<number> {
       continue;
     }
     const record = ctx.config.installed[item.id];
-    const nextFiles: Record<string, string> = { ...(record?.files ?? {}) };
+    const nextFiles: Record<string, string> = { ...record?.files };
     let allApplied = true;
     for (const f of materialize(ctx, item)) {
       const state = stateOf(ctx, item.id, f);
@@ -288,7 +307,7 @@ export async function updateCommand(p: Parsed): Promise<number> {
       if (state === 'conflict' && !force) {
         result.refused.push(f.path);
         allApplied = false;
-        lines.push(`refused ${label}: edited in the app and changed in the registry. Review \`caustic diff ${item.id}\`; pass --force to overwrite.`);
+        lines.push(`refused ${label}: edited in the app and changed in the registry. Review \`${run(`diff ${item.id}`)}\`; pass --force to overwrite.`);
         continue;
       }
       if (!dry) write(f);
@@ -317,7 +336,7 @@ export async function registryCommand(name: 'add' | 'diff' | 'update', p: Parsed
   } catch (e) {
     if (e instanceof RegistryUnavailableError || e instanceof RegistryFormatError || e instanceof ConfigError) {
       if (p.flags.json) json({ error: e.message });
-      else console.error(`caustic: ${e.message}`);
+      else process.stderr.write(`caustic: ${e.message}\n`);
       return 2;
     }
     throw e;

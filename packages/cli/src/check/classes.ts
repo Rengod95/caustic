@@ -1,6 +1,6 @@
 // Class-string helpers: splitting variants, deciding whether a token looks like a Tailwind utility, and finding literal
 // colours and lengths in arbitrary values and style values.
-import { distance } from './text.ts';
+import { defined, distance } from './text.ts';
 
 /** Splits `hover:data-[state=open]:!bg-x` at top-level colons (not inside [] or ()). */
 export function splitVariants(cls: string): { variants: string[]; utility: string; important: boolean } {
@@ -32,7 +32,7 @@ const PREFIXES = [
   'p', 'px', 'py', 'pt', 'pr', 'pb', 'pl', 'ps', 'pe', 'm', 'mx', 'my', 'mt', 'mr', 'mb', 'ml', 'ms', 'me', 'gap',
   'w', 'h', 'size', 'inset', 'top', 'right', 'bottom', 'left', 'start', 'end', 'z', 'opacity', 'basis', 'order',
   'duration', 'delay', 'ease', 'animate', 'blur', 'rotate', 'scale', 'aspect', 'columns',
-].sort((a, b) => b.length - a.length);
+].toSorted((a, b) => b.length - a.length);
 
 // Values Tailwind users write that the default theme has: palette names, the t-shirt scale and common keywords.
 export const PALETTE: RegExp =
@@ -62,8 +62,13 @@ const NAMESPACES: Record<string, string[]> = {
   'text-shadow': ['color'], rounded: ['radius'], font: ['font', 'font-weight'], leading: ['leading'], tracking: ['tracking'],
   ease: ['ease'], animate: ['animate'], blur: ['blur'], 'backdrop-blur': ['blur'], aspect: ['aspect'],
 };
-const namespacesOf = (root: string) =>
-  NAMESPACES[root] ?? (/^(border|rounded)-/.test(root) ? NAMESPACES[root.split('-')[0]!]! : /^(z|opacity|duration|delay|order|columns|rotate|scale|line-clamp|grid-|col-|row-|auto-)/.test(root) ? [] : SPACE);
+const namespacesOf = (root: string): string[] => {
+  const named = NAMESPACES[root];
+  if (named) return named;
+  // border-t and rounded-tl read the namespace of their first word (border, rounded).
+  if (/^(border|rounded)-/.test(root)) return defined(NAMESPACES[defined(root.split('-')[0], 'first word of a root')], 'namespace of a border or rounded root');
+  return /^(z|opacity|duration|delay|order|columns|rotate|scale|line-clamp|grid-|col-|row-|auto-)/.test(root) ? [] : SPACE;
+};
 
 /**
  * Whether a class token is meant as a Tailwind utility. A consumer's own class names (card-title, top-bar, text-block)
@@ -75,7 +80,7 @@ const namespacesOf = (root: string) =>
 export function looksLikeUtility(cls: string, vocabulary: Map<string, Set<string>>): boolean {
   if (!/^[!@a-z0-9[(-]/i.test(cls) || /[{}<>"'`;=]/.test(cls.replace(/\[.*?\]/g, ''))) return false;
   const { variants, utility } = splitVariants(cls);
-  if (variants.length) return variants.every(v => v.length > 0) && utility.length > 0 && !/^https?$/.test(variants[0]!);
+  if (variants.length) return variants.every(v => v.length > 0) && utility.length > 0 && !/^https?$/.test(defined(variants[0], 'the first variant'));
   const r = utilityRoot(utility);
   if (!r) return false;
   const value = r.value.replace(/\/[\w.[\]()-]+$/, '');
@@ -91,9 +96,9 @@ export function looksLikeUtility(cls: string, vocabulary: Map<string, Set<string
 /** The arbitrary value of a utility (`[...]`), or of an arbitrary property `[prop:value]`. */
 export function arbitraryValue(utility: string): { value: string; property?: string } | undefined {
   const prop = utility.match(/^\[([a-z-]+):(.+)\]$/);
-  if (prop) return { property: prop[1]!, value: prop[2]! };
+  if (prop) return { property: defined(prop[1], 'property of an arbitrary property'), value: defined(prop[2], 'value of an arbitrary property') };
   const m = utility.match(/-\[(.+)\]$/);
-  return m ? { value: m[1]! } : undefined;
+  return m ? { value: defined(m[1], 'value of an arbitrary value') } : undefined;
 }
 
 // CSS named colours (transparent, currentColor and the keywords are fine).
@@ -123,9 +128,11 @@ export function literalsIn(value: string, opts: { namedColors: boolean }): strin
   const fn = v.match(new RegExp(COLOR_FN.source, 'g'));
   if (fn) out.push(...fn.map(f => (f.startsWith('#') ? f : f + '…)')));
   for (const m of v.matchAll(/(^|[^\w.#-])(-?\d*\.?\d+)(px|rem)\b/g)) {
-    const len = m[2]!.replace(/^-/, '') + m[3];
-    if (Number(m[2]) === 0 || (m[3] === 'px' && HAIRLINES.has(len))) continue;
-    out.push(m[2]! + m[3]);
+    const num = defined(m[2], 'number of a length');
+    const unit = defined(m[3], 'unit of a length');
+    const len = num.replace(/^-/, '') + unit;
+    if (Number(num) === 0 || (unit === 'px' && HAIRLINES.has(len))) continue;
+    out.push(num + unit);
   }
   if (opts.namedColors) for (const w of v.toLowerCase().split(/[^a-z]+/)) if (NAMED.has(w)) out.push(w);
   return [...new Set(out)];
