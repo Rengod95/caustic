@@ -2,9 +2,9 @@ import { optionRowSize } from '../menu/menu.variants.ts';
 import { cva } from 'class-variance-authority';
 
 /**
- * The stack. The field the user sees takes tone, variant and size: the search Input in inline mode, the PickerTrigger in
- * popup mode. The floating surface (the listbox in inline mode, the panel in popup mode) takes radius and shadow, and
- * nothing else changes its look. The field family sizes (32 · 36 · 40 · 44) and the option row sizes (32 · 36 · 40 · 44)
+ * The stack. The field the user sees takes variant and size: the search Input in inline mode, the PickerTrigger in
+ * popup mode. The floating surface (the listbox in inline mode, the panel in popup mode) takes radius, and the popup panel
+ * also takes shadow; nothing else changes its look. The field family sizes (32 · 36 · 40 · 44) and the option row sizes (32 · 36 · 40 · 44)
  * are the same names, so a row lines up with its field.
  * inline mode: the Input, 6px, then the listbox. popup mode rendered in place: the trigger, then the panel 14px below
  * (font picker; the gap steps with the size: xs 8, sm 12). Floating, the root holds only the trigger.
@@ -42,7 +42,7 @@ export const comboboxGroupVariants = cva('grid gap-4');
 
 /**
  * Option state on top of the menu item anatomy: the chosen option takes the light fill-selected and keeps its text
- * colours, with a trailing check (owner 2026-11-12, as the menu item), never a tone wash and never the focus ring.
+ * colours, with a trailing check (owner 2026-11-12, as the menu item), never a coloured wash and never the focus ring.
  * Hover or highlight is the grey fill only (owner 2026-10-27: no outline); on the chosen option it is an overlay of
  * fill-hover over fill-selected. A disabled chosen option is surface-muted. The row is at least the menu item height and
  * grows with two-line content (renderOption). Applied after the menu item classes.

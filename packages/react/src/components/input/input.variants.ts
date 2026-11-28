@@ -6,15 +6,15 @@ export type FieldSize = Exclude<Size2, 'xl'>;
 
 // Focus never changes the fill and never draws the grey focus-field hairline (owner 2026-11-27, light mode): the field keeps
 // its resting face and edge and adds the focus ring (--cs-focus), as Textarea does. outline and solid draw the ring with their
-// own edge (per tone, below). soft, subtle and ghost add shadow-focus, which composes with the subtle inset-ring.
+// own edge, set in their face classes below. soft, subtle and ghost add shadow-focus, which composes with the subtle inset-ring.
 const softFocus = 'focus-within:shadow-focus';
 
 // One focus ring (P9): the container shows the ring; the inner input draws nothing. No black edge.
 // Invalid is the danger edge; invalid + focus keeps it and adds the focus ring (both visible).
 // Disabled is a colour (disabled fill, text and edge), not opacity. The invalid and readonly looks apply only while the
-// field is enabled, so a disabled field drops its tone.
-// The variant is the field emphasis and the tone its colour family: outline is the default field; the tone
-// colours the edge (outline, solid) or the fill (soft). subtle is soft with a tone edge.
+// field is enabled, so a disabled field drops them.
+// The variant is the field emphasis: outline is the default field, a surface with a 1px border edge; soft is a filled face
+// with no edge; subtle is soft with a 1px border edge.
 export const inputVariants = cva(
   [
     'flex min-w-0 cursor-text items-center gap-8 text-text-tertiary transition-control',
@@ -25,17 +25,15 @@ export const inputVariants = cva(
   ],
   {
     variants: {
-      tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       variant: {
-        // outline's focus ring is in compoundVariants (per tone, with the tone's edge).
         outline: [
-          'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+          'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
           // A read-only field keeps its inset face and edge and adds the ring on focus; the text stays secondary.
           'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-focus)]',
         ],
-        // solid: the raised face (surface-raised) with the outline's edge; its focus ring is in compoundVariants.
-        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-        subtle: '',
+        // solid: the raised face (surface-raised) with the outline's edge and the same focus ring.
+        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+        subtle: `bg-surface-muted ${softFocus} ${subtleEdgeClass.neutral}`,
         soft: `bg-surface-muted ${softFocus}`,
         // ghost: no face and no edge until hover; focus adds the ring.
         ghost: 'bg-transparent hover:bg-fill-hover focus-within:shadow-focus',
@@ -51,28 +49,10 @@ export const inputVariants = cva(
       addons: { true: '', false: '' },
     },
     compoundVariants: [
-      // outline × tone: the tone colours the edge. Border-strong and edge are one token in 2.0, so hover does not step.
-      // Focus keeps the tone's edge and adds the ring (the neutral edge is the base outline's).
-      { variant: ['outline', 'solid'], tone: 'neutral', className: 'focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]' },
-      { variant: ['outline', 'solid'], tone: 'success', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-success-edge),var(--cs-focus)]' },
-      { variant: ['outline', 'solid'], tone: 'warning', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge),var(--cs-focus)]' },
-      { variant: ['outline', 'solid'], tone: 'danger', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]' },
-      { variant: ['outline', 'solid'], tone: 'info', className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-info-edge),var(--cs-focus)]' },
-      // soft × tone: the tone colours the fill (its wash)
-      { variant: 'soft', tone: 'success', className: 'bg-success-wash' },
-      { variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
-      { variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
-      { variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-      // subtle × tone: the soft face of the tone plus its 1px edge (neutral: border). Hover and focus are soft's.
-      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted ${softFocus} ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `bg-success-wash ${softFocus} ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `bg-warning-wash ${softFocus} ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${softFocus} ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `bg-info-wash ${softFocus} ${subtleEdgeClass.info}` },
       // addons (last, so it wins over the size padding)
       { addons: true, className: 'items-stretch gap-0 overflow-hidden px-0' },
     ],
-    defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md', addons: false },
+    defaultVariants: { variant: 'outline', size: 'md', addons: false },
   },
 );
 

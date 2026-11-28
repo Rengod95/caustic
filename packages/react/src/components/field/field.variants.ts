@@ -25,11 +25,6 @@ export const fieldMessageVariants = cva('inline-flex items-start gap-6 text-capt
 /** The 12px glyph that leads a message, centred in a box one caption line high (16 × 12). */
 export const fieldIconVariants = cva('inline-flex h-16 w-icon-xs shrink-0 items-center justify-center [&_svg]:size-icon-xs');
 
-// The hint is always a plain tertiary line; a tone colours its text. The Field's variant is the face of the control inside it,
-// not of the hint, so the hint does not change with it.
-export const fieldHintVariants = cva('inline-flex items-start gap-6 text-caption text-text-tertiary animate-rise', {
-  variants: {
-    tone: { neutral: '', success: 'text-success-text', warning: 'text-warning-text', danger: 'text-danger-text', info: 'text-info-text' },
-  },
-  defaultVariants: { tone: 'neutral' },
-});
+// The hint is always a plain tertiary line: error, warning and success replace it with their own colour. The Field's variant
+// is the face of the control inside it, not of the hint, so the hint does not change with it.
+export const fieldHintVariants = cva('inline-flex items-start gap-6 text-caption text-text-tertiary animate-rise');

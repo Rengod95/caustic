@@ -4,7 +4,7 @@ import { Check } from '../../icons/index.ts';
 import { Children, createContext, isValidElement, useContext, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import type { Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { Size2, Variant2 } from '../../lib/common-props.ts';
 import type { Variants } from 'motion/react';
 import { AnimatePresence, DUR, EASE, motion, useIsPresent } from '../../lib/motion.ts';
 import { surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
@@ -30,10 +30,8 @@ export interface SelectOptionProps extends Omit<ComponentProps<'div'>, 'children
   children?: ReactNode;
 }
 
-/** tone and variant style the trigger as a field; size steps its height. The listbox is the Menu surface in every case. */
+/** variant styles the trigger as a field; size steps its height. The listbox is the Menu surface in every case. */
 export interface SelectProps extends Omit<ComponentProps<'button'>, 'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'> {
-  /** Status colour: the edge on outline, the wash on soft. */
-  tone?: Tone2 | undefined;
   /** Field face, as in Input: outline (default), solid, subtle, soft or ghost. Unset inside a Field = the Field's variant. */
   variant?: SelectVariant | undefined;
   /** Trigger height: xs 32 · sm 36 · md 40 (default) · lg 44. */
@@ -105,7 +103,7 @@ function InlineListbox({ children, ...props }: Omit<ComponentProps<'div'>, 'onDr
 }
 
 /** Chooses one value from a short list. The listbox is the Menu surface with role="option" items. */
-export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, tone, variant, size: sizeProp, className, children, ...props }: SelectProps) {
+export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, variant, size: sizeProp, className, children, ...props }: SelectProps) {
   const [val, setVal] = useControllableState<string>({ value, defaultValue: defaultValue ?? '', onChange: onValueChange });
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
   const reduced = useMotionReduced();
@@ -115,7 +113,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
   const surface = menuSurfaceVariants({ enter: 'none' });
   const field = useFieldContext();
   const size = sizeProp ?? field?.size;
-  const trigger = selectTriggerVariants({ tone: tone ?? 'neutral', variant: variant ?? field?.variant ?? 'outline', size });
+  const trigger = selectTriggerVariants({ variant: variant ?? field?.variant ?? 'outline', size });
   const onKeyDown = useRovingItems({ selector: OPTIONS, onEscape: () => { setOpen(false); triggerRef.current?.focus(); }, onTab: () => setOpen(false) });
 
   if (!inline) {

@@ -1,14 +1,13 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 
-// The soft fill, shared by soft and subtle. subtle adds the edge of its tone (subtleEdgeClass).
-const softFace = 'bg-(--tone-fill)';
+// The soft fill, shared by soft and subtle. subtle adds a 1px border edge (subtleEdgeClass).
+const softFace = 'bg-surface-muted';
 
-// The field family faces of the Input (input.variants.ts): outline is the default field, soft the filled one. The tone
-// colours the edge of outline and the fill of soft through two slots, so one class per variant serves every tone.
+// The field family faces of the Input (input.variants.ts): outline is the default field, soft the filled one.
 // Focus never changes the fill and never draws a grey edge (owner 2026-11-27, light mode): the face stays and the focus ring
 // (--cs-focus, the same ring buttons and Select show) is added around it, keeping the resting edge. The native textarea draws
-// nothing. Invalid, readonly and disabled apply only where the field is enabled, so a disabled field drops its tone.
+// nothing. Invalid, readonly and disabled apply only where the field is enabled, so a disabled field drops them.
 export const textareaVariants = cva(
   [
     'grid min-w-0 cursor-text rounded-md transition-control',
@@ -22,23 +21,14 @@ export const textareaVariants = cva(
   ],
   {
     variants: {
-      // Tone sets the two colour slots: --tone-edge (the outline hairline) and --tone-fill (the soft fill). Neutral is the
-      // default ink-free edge; the hover of a neutral edge steps to border-strong, a status edge does not step.
-      tone: {
-        neutral: '[--tone-edge:var(--cs-color-border)] [--tone-edge-hover:var(--cs-color-border-strong)] [--tone-fill:var(--cs-color-surface-muted)]',
-        success: '[--tone-edge:var(--cs-color-success-edge)] [--tone-edge-hover:var(--cs-color-success-edge)] [--tone-fill:var(--cs-color-success-wash)]',
-        warning: '[--tone-edge:var(--cs-color-warning-edge)] [--tone-edge-hover:var(--cs-color-warning-edge)] [--tone-fill:var(--cs-color-warning-wash)]',
-        danger: '[--tone-edge:var(--cs-color-danger-edge)] [--tone-edge-hover:var(--cs-color-danger-edge)] [--tone-fill:var(--cs-color-danger-wash)]',
-        info: '[--tone-edge:var(--cs-color-info-edge)] [--tone-edge-hover:var(--cs-color-info-edge)] [--tone-fill:var(--cs-color-info-wash)]',
-      },
       variant: {
         outline: [
-          'bg-surface shadow-[inset_0_0_0_1px_var(--tone-edge)] hover:shadow-[inset_0_0_0_1px_var(--tone-edge-hover)] focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)]',
+          'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
           'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-focus)]',
         ],
         // solid: the raised face (surface-raised) with the outline's edge and focus.
-        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--tone-edge)] hover:shadow-[inset_0_0_0_1px_var(--tone-edge-hover)] focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--tone-edge),var(--cs-focus)]',
-        subtle: '',
+        solid: 'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+        subtle: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.neutral}`,
         soft: `${softFace} focus-within:shadow-focus`,
         // ghost: no face and no edge until hover; focus adds the ring.
         ghost: 'bg-transparent hover:bg-fill-hover focus-within:shadow-focus',
@@ -46,15 +36,7 @@ export const textareaVariants = cva(
       // sm and xs: the specimen's inspector field is a textarea with the browser's 2px default padding; the 2px frame reproduces it.
       size: { xs: 'p-2', sm: 'p-2', md: '', lg: '' },
     },
-    compoundVariants: [
-      // subtle × tone: the soft fill (the tone's --tone-fill) plus the tone's 1px edge. Focus adds the ring to it.
-      { variant: 'subtle', tone: 'neutral', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.neutral}` },
-      { variant: 'subtle', tone: 'success', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.success}` },
-      { variant: 'subtle', tone: 'warning', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.warning}` },
-      { variant: 'subtle', tone: 'danger', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.danger}` },
-      { variant: 'subtle', tone: 'info', className: `${softFace} focus-within:shadow-focus ${subtleEdgeClass.info}` },
-    ],
-    defaultVariants: { tone: 'neutral', variant: 'outline', size: 'md' },
+    defaultVariants: { variant: 'outline', size: 'md' },
   },
 );
 

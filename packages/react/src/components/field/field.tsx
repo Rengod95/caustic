@@ -2,7 +2,7 @@
 import { Check, CircleAlert, TriangleAlert } from '../../icons/index.ts';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { Variant2 } from '../../lib/common-props.ts';
 import { FieldContext } from './field-context.ts';
 import { fieldHintVariants, fieldIconVariants, fieldLabelVariants, fieldMessageVariants, fieldVariants, type FieldSize } from './field.variants.ts';
 
@@ -27,8 +27,6 @@ interface FieldBaseProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Control id; generated when omitted. */
   controlId?: string;
   children?: ReactNode;
-  /** Colour family of the hint text (error, warning and success keep their own). */
-  tone?: Tone2 | undefined;
   /** Face of the control inside the field: solid, subtle, soft, outline or ghost. An Input, Textarea, Select or NumberField without its own variant takes it; the hint and messages do not change. Unset = each control's own default. */
   variant?: Variant2 | undefined;
   /** Size of the whole field: the gap and label type (xs and sm use the caption label, md and lg the body label) and the control inside (an Input, Textarea, Select, NumberField... without its own size takes it). Unset = each control keeps its default size. */
@@ -52,7 +50,7 @@ export type FieldProps = FieldBaseProps & FieldNecessity;
 const message = fieldMessageVariants();
 const icon = fieldIconVariants();
 
-export function Field({ label, hint, hintIcon, error, warning, success, necessity, optionalLabel, optionalPlacement = 'label', count, overLimit = false, multiControl = false, disabled = false, controlId, tone, variant, size, className, children, ...props }: FieldProps) {
+export function Field({ label, hint, hintIcon, error, warning, success, necessity, optionalLabel, optionalPlacement = 'label', count, overLimit = false, multiControl = false, disabled = false, controlId, variant, size, className, children, ...props }: FieldProps) {
   const auto = useId();
   const id = controlId ?? `field-${auto}`;
   const labelId = `${id}-label`;
@@ -91,7 +89,7 @@ export function Field({ label, hint, hintIcon, error, warning, success, necessit
         ) : showSuccess ? (
           <span data-slot="field-success" id={`${id}-success`} className={cn(message, 'text-success-text')}><span data-slot="field-icon" aria-hidden className={icon}><Check /></span>{success}</span>
         ) : hint ? (
-          <span data-slot="field-hint" id={`${id}-hint`} className={cn(fieldHintVariants({ tone: tone ?? 'neutral' }))}>{hintIcon != null && <span data-slot="field-icon" aria-hidden className={icon}>{hintIcon}</span>}{hint}</span>
+          <span data-slot="field-hint" id={`${id}-hint`} className={cn(fieldHintVariants())}>{hintIcon != null && <span data-slot="field-icon" aria-hidden className={icon}>{hintIcon}</span>}{hint}</span>
         ) : null}
       </div>
     </FieldContext.Provider>
