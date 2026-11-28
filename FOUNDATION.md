@@ -257,7 +257,7 @@ Same as 1.0. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover
 
 ## Style props specification (decision D8)
 
-This is the style props specification for components. The spec's `variants` and `sizes` are the reference. The Playground on the documentation site reads the spec as is and lets you manipulate every axis. Section 4.2 of PRINCIPLES.md decides which axes each component has; this section defines the names and values of the axes.
+This is the style props specification for components. Each component's cva configuration (the `variants` and `sizes` in the catalog) is the reference. The Playground on the documentation site reads `catalog.json` and lets you manipulate every axis of the root component. Section 4.2 of PRINCIPLES.md decides which axes each component has; this section defines the names and values of the axes.
 
 **1. Add an axis only when the shape actually changes.** Don't add an axis that makes no visible difference on screen. Don't attach common axes mechanically to every component, as 1.0 did (PRINCIPLES B4, B8). Don't add an axis that the component's tier doesn't have.
 
