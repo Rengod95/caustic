@@ -9,7 +9,7 @@ export default defineSpec({
   description: 'Round 4 (owner 2026-11-28): only the curve graph and the bottom field remain; the presets, the motion preview stage, the CSS text, tone, variant, radius and shadow are removed. The graph plots time (x, 0 to 1) against progress (y, 0 to 1, with room above and below for overshoot). The two handles are the control points of cubic-bezier(x1, y1, x2, y2); x is clamped to 0–1, y to −0.4–1.4. The field below is the duration in ms.',
   role: null,
   slots: [
-    { name: 'root', el: 'div', description: 'Vertical stack, 14px gap: graph, then the duration field. Fixed width: size-curve-w (280px), at most its column, so the graph and the field share one width.' },
+    { name: 'root', el: 'div', description: 'Vertical stack, 14px gap: graph, the four control point fields, then the duration field. Fixed width: size-curve-w (280px), at most its column, so the graph and the field share one width.' },
     { name: 'graph', el: 'div', parent: 'root', description: 'Square graph: the full root width (280px), aspect ratio 1, md radius, surface-muted face (the Input soft face), touch-action none. Holds an SVG with viewBox −10 −40 120 180 so the curve (0–100) has room for overshoot.' },
     { name: 'grid-line', el: 'line', parent: 'graph', description: 'Five horizontal grid lines at y 0, 25, 50, 75, 100 across x 0–100, border.subtle.' },
     { name: 'diagonal', el: 'line', parent: 'graph', description: 'The linear reference from (0, 100) to (100, 0): border.default, dashed 3 / 4.' },
@@ -17,6 +17,7 @@ export default defineSpec({
     { name: 'path', el: 'path', parent: 'graph', description: 'The curve: text.primary, 2.5px, no fill.' },
     { name: 'endpoint', el: 'circle', parent: 'graph', description: 'Two fixed end points at (0, 100) and (100, 0): r 3, text.primary.' },
     { name: 'handle', el: 'circle', parent: 'graph', role: 'slider', description: 'Two draggable control points: r 5, control.thumb fill, ink stroke 2px, grab cursor. Focusable; aria-label "Easing handle 1" / "Easing handle 2".' },
+    { name: 'bezier', el: 'div', parent: 'root', description: 'The actual cubic-bezier(x1, y1, x2, y2) as four NumberField xs (32px) in equal columns, 6px apart, each with its name (x1, y1, x2, y2) as the scrub label. Two-way synced with the handles: typing commits a move of that handle, dragging a handle rewrites its two fields. x is clamped to 0..1, y to -0.4..1.4; arrow keys step 0.01.' },
     { name: 'duration', el: 'any', parent: 'root', description: 'NumberField xs (32px) with the suffix "ms", aria-label "Duration", the full root width; default 320.' },
   ],
   states: {
@@ -36,7 +37,7 @@ export default defineSpec({
     commitMode: { type: "'live' | 'release'", default: 'live', description: 'live (default): every move is a commit. release: the NumberField value model for the duration, and one commit per continuous gesture. A handle drag previews while it moves and commits on release; keyboard nudges commit per key press.' },
     mixed: { type: "Partial<Record<'bezier' | 'duration', boolean>>", description: 'Fields whose selection values differ; each shows labels.mixed in place of a value and never a substituted first value. A mixed bezier draws no handles and no curve; dragging on the graph creates one curve for the whole selection.' },
     reserved: { type: "Partial<Record<'bezier' | 'duration', boolean>>", description: 'Fields that are being written or held by another window: read-only, aria-busy="true", data-reserved, focus and draft kept, no event while reserved.' },
-    labels: { type: '{ graph: string; handle1: string; handle2: string; handleValueText: (x: number, y: number) => string; duration: string; mixed: string }', required: true, description: 'Every accessible name and the mixed text; no English default. The specimen values: "Easing curve", "Easing handle 1", "Easing handle 2", "x 0.2, y 0.8" through handleValueText, Duration, Mixed.' },
+    labels: { type: '{ graph: string; handle1: string; handle2: string; handleValueText: (x: number, y: number) => string; bezierFields: [string, string, string, string]; duration: string; mixed: string }', required: true, description: 'Every accessible name and the mixed text; no English default. The specimen values: "Easing curve", "Easing handle 1", "Easing handle 2", "x 0.2, y 0.8" through handleValueText, Duration, Mixed.' },
   },
   events: {
     onFieldFocus: { payload: "{ field: 'bezier' | 'duration' }", when: 'Focus enters a field, or a scrub or drag starts on its label. The owner acquires that field reservation here. Not raised while the field is reserved or disabled.' },
@@ -60,7 +61,7 @@ export default defineSpec({
     { slot: 'handle', when: { state: 'handle-focus' }, expect: { ring: 'focus' } },
   ],
   behavior: {
-    keyboard: { Tab: 'handle 1, handle 2, duration', 'Arrow keys': 'on a handle: move 0.01 (Shift: 0.1); y may reach −0.4 and 1.4', Home: 'on a handle: x 0', End: 'on a handle: x 1' },
+    keyboard: { Tab: 'handle 1, handle 2, x1, y1, x2, y2, duration', 'Arrow keys': 'on a handle: move 0.01 (Shift: 0.1); y may reach −0.4 and 1.4', Home: 'on a handle: x 0', End: 'on a handle: x 1' },
     pointer: ['drag a handle; x stays within 0–1, y within −0.4 to 1.4'],
     scenarios: [
       {"name":"invalid duration is marked","props":{"invalid":{"duration":true}},"steps":[],"expect":[{"slot":"duration","attr":{"data-invalid":"true"}}]},
@@ -84,7 +85,7 @@ export default defineSpec({
   usage: [
     'Round 4 (owner 2026-11-28): keep the graph and the bottom field only. Removed: presets, preview stage, progress and autoplay, the CSS text, tone, variant, radius, shadow.',
     'Inspector value model (defined on NumberField): onValueChange is the commit; commitMode "release" turns a gesture into onPreviewChange while it runs and one onValueChange when it ends. Fields: \'bezier\' | \'duration\'.',
-    'Example: the 280px graph with the curve (0.2, 0.8, 0.2, 1) and the duration field 320 ms below it, in a 14px column.',
+    'Example: the 280px graph with the curve (0.2, 0.8, 0.2, 1) the four control point fields (0.2, 0.8, 0.2, 1) and the duration field 320 ms below it, in a 14px column.',
     'Fixture contract: render(props) renders the default value (in, 320 ms); the example passes defaultBezier (0.2, 0.8, 0.2, 1).',
     'Field contract (defined on NumberField): invalid, describedBy, onFieldFocus, onFieldBlur and onFieldCommit are optional and inert when omitted. Every field element carries data-field, data-dirty while its draft differs and an always-present aria-invalid. Fields: \'bezier\' | \'duration\'.',
   ],

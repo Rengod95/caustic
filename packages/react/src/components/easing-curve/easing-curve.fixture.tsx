@@ -6,6 +6,7 @@ const labels: EasingCurveLabels = {
   handle1: 'Easing handle 1',
   handle2: 'Easing handle 2',
   handleValueText: (x, y) => `x ${x}, y ${y}`,
+  bezierFields: ['Control point 1 x', 'Control point 1 y', 'Control point 2 x', 'Control point 2 y'],
   duration: 'Duration',
   mixed: 'Mixed',
 };

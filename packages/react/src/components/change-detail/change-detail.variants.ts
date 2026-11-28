@@ -18,7 +18,7 @@ export const changeDetailShapeVariants = cva('', {
 });
 
 /** One change: 1px divider above every row but the first (border.subtle). */
-export const changeDetailItemVariants = cva('grid grid-cols-[auto_1fr] gap-x-8 gap-y-4 border-t border-border-subtle first:border-t-0', {
+export const changeDetailItemVariants = cva('grid grid-cols-[auto_1fr] gap-x-8 gap-y-6 border-t border-border-subtle first:border-t-0', {
   variants: {
     size: { xs: 'py-4', sm: 'py-6', md: 'py-8', lg: 'py-10' },
   },

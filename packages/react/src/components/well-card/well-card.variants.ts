@@ -54,10 +54,10 @@ export const wellCardVariants = cva(
  * (xs 12, sm 13, md 15, lg 17).
  */
 export const wellCardHeaderVariants = cva([
-  'flex items-center gap-12 p-8 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary',
+  'flex items-center gap-12 p-8 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-medium [&_[data-slot=card-title]]:leading-18!',
   'group-data-[size=xs]/well:p-4 group-data-[size=xs]/well:gap-8 group-data-[size=xs]/well:[&_[data-slot=card-title]]:text-small group-data-[size=xs]/well:[&_[data-slot=card-title]]:font-semibold',
   'group-data-[size=sm]/well:p-6 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-semibold',
-  'group-data-[size=lg]/well:p-12 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title',
+  'group-data-[size=lg]/well:p-12 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20!',
 ]);
 
 /**

@@ -21,3 +21,6 @@ export const aliasChainArrowVariants = cva('inline-flex flex-none items-center j
 
 /** The resolved chip: one step stronger edge, primary text, medium weight. */
 export const aliasChainResolvedClass = 'font-medium [--tone-edge:var(--cs-color-border-strong)]';
+
+/** The chip has no leading icon or swatch, so the mono form's 4px start inset (made for an icon) would lean the name to the left: the inset is symmetric and equals Badge's chip padding at the same size (6 / 8 / 10 / 12). Height already matches Badge (20 / 24 / 28 / 32). */
+export const aliasChainChipPadding = { xs: 'px-6', sm: 'px-8', md: 'px-10', lg: 'px-12' } as const;

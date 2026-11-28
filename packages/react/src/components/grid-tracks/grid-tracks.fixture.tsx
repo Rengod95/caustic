@@ -25,5 +25,12 @@ function Sample(props: Partial<GridTracksProps>) {
 export default defineFixture({
   id: 'grid-tracks',
   render: props => <Sample {...(props as Partial<GridTracksProps>)} />,
-  examples: {},
+  examples: {
+    // Each size steps the row and field height (24 / 28 / 32 / 40), the type, the insets and the gaps.
+    'grid-tracks-sizes': () => (
+      <div className="flex flex-wrap items-start gap-24">
+        {(['xs', 'sm', 'md', 'lg'] as const).map(size => <Sample key={size} size={size} heading={`Size ${size}`} />)}
+      </div>
+    ),
+  },
 });

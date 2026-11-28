@@ -10,7 +10,7 @@ export default defineSpec({
   role: null,
   slots: [
     { name: 'root', el: 'div', description: 'The shell: flex column, radius md, a bezel (size steps it 2 / 3 / 4 / 6), no gap. data-variant and data-size carry the state. It sets --well-r (its radius) and --well-b (its bezel) for the panel.' },
-    { name: 'header', el: 'div', parent: 'root', description: 'Row on the shell, centred, padding the same on every side (4 / 6 / 8 / 12 by size). Holds a CardTitle (flexible, text-secondary; 12, 13, 15, 17 by size) and optionally a CardMeta, CardTrailing or Badge.' },
+    { name: 'header', el: 'div', parent: 'root', description: 'Row on the shell, centred, padding the same on every side (4 / 6 / 8 / 12 by size). Holds a CardTitle (flexible, text-secondary; 12, 13, 15, 17 by size; semibold at xs and sm, medium at md and lg; md and lg use a tight 18 / 20 line so the first line sits close to the top padding) and optionally a CardMeta, CardTrailing or Badge.' },
     { name: 'panel', el: 'div', parent: 'root', description: 'The inner panel holding the content: a body grid, text-secondary, a 1px inside line, radius = shell radius less the bezel. Padding the same on every side (8 / 10 / 12 / 16 by size), gap 6 / 8 / 10 / 12, text 11 / 12 / 13 / 15. flush removes padding and gap and clips the rows inside the line.' },
     { name: 'footer', el: 'div', parent: 'root', required: false, description: 'Row on the shell, wraps, items centred, 8px gap, the same padding as the header. Holds CardMeta lines and a CardSpacer.' },
   ],

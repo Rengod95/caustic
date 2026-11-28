@@ -9236,7 +9236,7 @@
           "el": "li",
           "parent": "ChangeDetail",
           "required": true,
-          "description": "One change. Grid of auto / 1fr, 4px row gap and 8px column gap, 8px block padding, 1px subtle top border (not on the first row). aria-label states the whole change (\"Modified Pro fill, from 2B1D14 to accent/solid\")."
+          "description": "One change. Grid of auto / 1fr, 6px row gap (the gap above the values line) and 8px column gap, 8px block padding, 1px subtle top border (not on the first row). aria-label states the whole change (\"Modified Pro fill, from 2B1D14 to accent/solid\")."
         }
       ],
       "events": {},
@@ -17007,7 +17007,7 @@
       "name": "EasingCurve",
       "category": "inspector",
       "status": "ready",
-      "intent": "Edit a cubic-bezier easing by dragging handles on a graph, with the duration in one field below it.",
+      "intent": "Edit a cubic-bezier easing by dragging handles on a graph, with the four cubic-bezier control point fields and the duration below it.",
       "roles": [
         "property.editor"
       ],
@@ -17122,7 +17122,7 @@
           "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
         },
         "labels": {
-          "type": "{ graph: string; handle1: string; handle2: string; handleValueText: (x: number, y: number) => string; duration: string; mixed: string }",
+          "type": "{ graph: string; handle1: string; handle2: string; handleValueText: (x: number, y: number) => string; bezierFields: [string, string, string, string]; duration: string; mixed: string }",
           "required": true,
           "description": "Every accessible name and the mixed text; no English default. The specimen values: \"Easing curve\", \"Easing handle 1\", \"Easing handle 2\", \"x 0.2, y 0.8\" through handleValueText, Duration, Mixed."
         }
@@ -17281,7 +17281,7 @@
         }
       },
       "keyboard": {
-        "Tab": "handle 1, handle 2, duration",
+        "Tab": "handle 1, handle 2, x1, y1, x2, y2, duration",
         "Arrow keys": "on a handle: move 0.01 (Shift: 0.1); y may reach −0.4 and 1.4",
         "Home": "on a handle: x 0",
         "End": "on a handle: x 1"
@@ -17305,7 +17305,7 @@
         {
           "id": "easing-curve",
           "title": "Easing curve",
-          "code": "const labels: EasingCurveLabels = {\n  graph: 'Easing curve',\n  handle1: 'Easing handle 1',\n  handle2: 'Easing handle 2',\n  handleValueText: (x, y) => `x ${x}, y ${y}`,\n  duration: 'Duration',\n  mixed: 'Mixed',\n};\n\n<EasingCurve defaultBezier={[0.2, 0.8, 0.2, 1]} labels={labels} />"
+          "code": "const labels: EasingCurveLabels = {\n  graph: 'Easing curve',\n  handle1: 'Easing handle 1',\n  handle2: 'Easing handle 2',\n  handleValueText: (x, y) => `x ${x}, y ${y}`,\n  bezierFields: ['Control point 1 x', 'Control point 1 y', 'Control point 2 x', 'Control point 2 y'],\n  duration: 'Duration',\n  mixed: 'Mixed',\n};\n\n<EasingCurve defaultBezier={[0.2, 0.8, 0.2, 1]} labels={labels} />"
         }
       ]
     },
@@ -19929,7 +19929,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Unit switch 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), remove IconButton xs (sm at lg). The NumberField keeps its 32px height, so rows stay 32 (40 at lg).",
+          "description": "Row, field and unit switch height 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), the field and item type, the insets and the gaps step together; remove IconButton xs (sm at lg).",
           "values": [
             "xs",
             "sm",
@@ -19980,7 +19980,7 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Unit switch 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), remove IconButton xs (sm at lg). The NumberField keeps its 32px height, so rows stay 32 (40 at lg).",
+            "description": "Row, field and unit switch height 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), the field and item type, the insets and the gaps step together; remove IconButton xs (sm at lg).",
             "values": [
               "xs",
               "sm",
@@ -20061,7 +20061,13 @@
       "usedBy": [
         "auto-layout"
       ],
-      "examples": []
+      "examples": [
+        {
+          "id": "grid-tracks-sizes",
+          "title": "Sizes",
+          "code": "const initial: TrackList = [{ size: null, unit: 'auto' }, { size: 1, unit: 'fr' }, { size: 240, unit: 'px' }];\n\nfunction Sample(props: Partial<GridTracksProps>) {\n  const [tracks, setTracks] = useState<TrackList>(props.tracks ?? props.defaultTracks ?? initial);\n  return (\n    <div className=\"w-272 max-w-full\">\n      <GridTracks\n        heading=\"Grid tracks\" trackLabel={n => `Track ${n}`} unitLabel={n => `Track ${n} unit`} removeLabel={n => `Remove track ${n}`} autoLabel=\"Auto\"\n        footer={<Button variant=\"outline\" size=\"sm\" iconStart={<Plus />} className=\"w-full\" onClick={() => setTracks([...tracks, { size: 1, unit: 'fr' }])}>Add column</Button>}\n        {...props} tracks={tracks} onTracksChange={setTracks}\n      />\n    </div>\n  );\n}\n\n<div className=\"flex flex-wrap items-start gap-24\">\n  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <Sample key={size} size={size} heading={`Size ${size}`} />)}\n</div>"
+        }
+      ]
     },
     "icon-button": {
       "id": "icon-button",
@@ -40317,7 +40323,7 @@
           "el": "div",
           "parent": "WellCard",
           "required": true,
-          "description": "Row on the shell, centred, padding the same on every side (4 / 6 / 8 / 12 by size). Holds a CardTitle (flexible, text-secondary; 12, 13, 15, 17 by size) and optionally a CardMeta, CardTrailing or Badge."
+          "description": "Row on the shell, centred, padding the same on every side (4 / 6 / 8 / 12 by size). Holds a CardTitle (flexible, text-secondary; 12, 13, 15, 17 by size; semibold at xs and sm, medium at md and lg; md and lg use a tight 18 / 20 line so the first line sits close to the top padding) and optionally a CardMeta, CardTrailing or Badge."
         },
         {
           "name": "WellCardPanel",

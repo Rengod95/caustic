@@ -6,7 +6,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { NumberField, type NumberFieldDraft } from '../number-field/number-field.tsx';
 import {
-  easingCurveDiagonalVariants, easingCurveEndpointVariants, easingCurveFieldVariants, easingCurveGraphVariants, easingCurveGridLineVariants,
+  easingCurveBezierFieldVariants, easingCurveBezierInputVariants, easingCurveBezierVariants, easingCurveDiagonalVariants, easingCurveEndpointVariants, easingCurveFieldVariants, easingCurveGraphVariants, easingCurveGridLineVariants,
   easingCurveHandleLineVariants, easingCurveHandleVariants, easingCurvePathVariants, easingCurveSvgVariants, easingCurveVariants,
 } from './easing-curve.variants.ts';
 
@@ -21,6 +21,8 @@ export interface EasingCurveLabels {
   handle1: string;
   handle2: string;
   handleValueText: (x: number, y: number) => string;
+  /** Accessible names of the four control point fields: x1, y1, x2, y2. */
+  bezierFields: [string, string, string, string];
   duration: string;
   mixed: string;
 }
@@ -59,6 +61,7 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   size?: Size | undefined;
 }
 
+const POINT_LABELS = ['x1', 'y1', 'x2', 'y2'] as const;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const round = (v: number, n: number) => Math.round(v * 10 ** n) / 10 ** n;
 const X = (v: number) => v * 100;
@@ -175,6 +178,19 @@ export function EasingCurve({
           {!bezierMixed && handle(0)}
           {!bezierMixed && handle(1)}
         </svg>
+      </div>
+      <div data-slot="easing-curve-bezier" className={easingCurveBezierVariants()} {...contract.wrapAttrs('bezier', true)} {...(bezierReserved ? busy : {})}>
+        {POINT_LABELS.map((name, k) => (
+          <NumberField
+            key={name} size="xs" label={name} aria-label={labels.bezierFields[k]} step={0.01}
+            {...(k % 2 === 0 ? { min: 0, max: 1 } : { min: -0.4, max: 1.4 })}
+            containerClassName={easingCurveBezierFieldVariants()} className={easingCurveBezierInputVariants()}
+            value={bezierMixed ? null : b[k]!} placeholder={labels.mixed} invalid={contract.isInvalid('bezier')}
+            disabled={bezierOff} readOnly={bezierReserved} data-field="bezier"
+            formatValue={n => String(round(n, 3))}
+            onValueChange={v => { const i = k >> 1; const base = bezierMixed ? current.bezier : b; commitBezier(nextBezier(i, k % 2 === 0 ? v : base[i * 2]!, k % 2 === 0 ? base[i * 2 + 1]! : v, current.bezier)); }}
+          />
+        ))}
       </div>
       <div data-slot="easing-curve-duration" className={easingCurveFieldVariants()} {...contract.wrapAttrs('duration')} {...(durationReserved ? { 'aria-busy': true as const, 'data-reserved': true as const } : {})}>
         <NumberField
