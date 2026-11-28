@@ -5,7 +5,9 @@ import { Badge, SectionHeader } from '@caustic/react';
 export class Boundary extends Component<{ label: string; children: ReactNode }, { error: Error | null }> {
   override state = { error: null as Error | null };
   static getDerivedStateFromError(error: Error): { error: Error } { return { error }; }
-  override componentDidCatch(error: Error, info: ErrorInfo): void { console.error(`[docs] ${this.props.label} failed to render:`, error.message, info.componentStack?.split('\n')[1] ?? ''); }
+  override componentDidCatch(error: Error, info: ErrorInfo): void {
+    console.error(`[docs] ${this.props.label} failed to render:`, error.message, info.componentStack?.split('\n')[1] ?? '');
+  }
   override render(): ReactNode {
     if (this.state.error) {
       return (

@@ -35,7 +35,7 @@ The default value is marked with *.
 
 - `decorative`: `boolean`, default `false`. aria-hidden with no role; use inside a control that already says it is busy (e.g. a loading Button).
 - `high`: `number`. Meter only: a value at or over this reads warning (a budget half spent: pass 50% of max).
-- `kind`: `'meter' | 'progress'`. progress is work that is running (role progressbar). meter is a measurement against a limit (role meter): its tone follows low, high and max unless tone is set.
+- `kind`: `'progress' | 'meter'`. progress is work that is running (role progressbar). meter is a measurement against a limit (role meter): its tone follows low, high and max unless tone is set.
 - `label`: `string`. Accessible name (aria-label); or use aria-labelledby.
 - `low`: `number`. Meter only: a value at or under this reads warning (a quota that is running out).
 - `max`: `number`, default `100`. Upper bound. With kind="meter", a value at or over max reads danger.

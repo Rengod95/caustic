@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type GradientEditorVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -18,19 +18,19 @@ export const gradientEditorVariants: VariantFn<GradientEditorVariantAxes> = cva(
 
 // The canvas column: the preview and its strip read as one block (10px from the preview to the bar), then 16px after
 // the hanging stop handles to the controls (owner 2026-10-27: clearer sections).
-export const gradientCanvasVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 flex-col');
+export const gradientCanvasVariants: StaticVariantFn = cva('flex min-w-0 flex-col');
 
 /** The strip in the editor: 10px under the preview (the 4px wrapper margin plus the strip's own 6px top margin). */
-export const gradientStripSlotVariants: (props?: ClassProp | undefined) => string = cva('mt-10');
+export const gradientStripSlotVariants: StaticVariantFn = cva('mt-10');
 
-export const gradientPreviewVariants: (props?: ClassProp | undefined) => string = cva([
+export const gradientPreviewVariants: StaticVariantFn = cva([
   'relative h-gradient-preview-h touch-none rounded-md select-none',
   'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
   'bg-[image:var(--gradient),conic-gradient(var(--cs-color-surface-muted)_25%,var(--cs-color-surface)_0_50%,var(--cs-color-surface-muted)_0_75%,var(--cs-color-surface)_0)]',
   'bg-size-[100%_100%,calc(var(--spacing)*10)_calc(var(--spacing)*10)]',
 ]);
 
-export const gradientGuideVariants: (props?: ClassProp | undefined) => string = cva([
+export const gradientGuideVariants: StaticVariantFn = cva([
   'pointer-events-none absolute inset-0 size-full overflow-visible',
   '[&_line]:stroke-canvas-handle [&_line]:stroke-[1.5px] [&_line]:[filter:drop-shadow(0_0_1px_var(--cs-color-media-scrim))]',
   '[&_circle]:fill-none [&_circle]:stroke-canvas-handle [&_circle]:stroke-1 [&_circle]:[stroke-dasharray:4_4] [&_circle]:[filter:drop-shadow(0_0_1px_var(--cs-color-media-scrim))]',
@@ -62,24 +62,24 @@ export const gradientHandleVariants: VariantFn<GradientHandleVariantAxes> = cva(
 
 // The stop diamond, the batch thumb on paint (owner 2026-10-27): a 1.5px canvas.handle ring (thinner than 2px) and the
 // stronger thumb shadow (thumb + thumb-sm). Selected: the ink ring outside it, no check.
-export const gradientDotVariants: (props?: ClassProp | undefined) => string = cva([
+export const gradientDotVariants: StaticVariantFn = cva([
   'absolute top-(--dy) left-(--dx) size-14 -translate-1/2 rotate-45 cursor-grab touch-none rounded-xs bg-(--stop-color) transition-control active:cursor-grabbing',
   'shadow-[0_0_0_1.5px_var(--cs-color-canvas-handle),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
   'data-[selected]:shadow-[0_0_0_1.5px_var(--cs-color-canvas-handle),0_0_0_3px_var(--cs-color-surface-inverse),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
   'data-[disabled]:pointer-events-none',
 ]);
 
-export const gradientReadoutVariants: (props?: ClassProp | undefined) => string = cva(
+export const gradientReadoutVariants: StaticVariantFn = cva(
   'glass glass-thick pointer-events-none absolute top-(--ry) left-(--rx) -translate-x-1/2 -translate-y-[calc(100%+var(--spacing)*12)] rounded-sm px-8 py-4 text-center tabular-nums text-code-sm whitespace-nowrap text-text',
 );
 
-export const gradientControlsVariants: (props?: ClassProp | undefined) => string = cva('mt-14 flex items-center justify-between gap-8');
+export const gradientControlsVariants: StaticVariantFn = cva('mt-14 flex items-center justify-between gap-8');
 
 // The stops column: head (8px under it), rows, and Start & end right after the rows (4px), one block (owner 2026-10-27).
-export const gradientStopsVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 content-start gap-4');
+export const gradientStopsVariants: StaticVariantFn = cva('grid min-w-0 content-start gap-4');
 
 /** Section titles of the stops column ("Stops", "Start & end"): one type, ui-xs semibold tertiary. */
-export const gradientSectionTitleVariants: (props?: ClassProp | undefined) => string = cva('text-caption font-semibold text-text-tertiary');
+export const gradientSectionTitleVariants: StaticVariantFn = cva('text-caption font-semibold text-text-tertiary');
 
 type GradientRowVariantAxes = { enter?: boolean; leaving?: boolean };
 
@@ -96,6 +96,6 @@ export const gradientRowVariants: VariantFn<GradientRowVariantAxes> = cva(
   },
 );
 
-export const gradientSummaryVariants: (props?: ClassProp | undefined) => string = cva(
+export const gradientSummaryVariants: StaticVariantFn = cva(
   'flex h-control-sm cursor-pointer list-none items-center gap-4 text-caption font-semibold text-text-tertiary outline-none focus-visible:shadow-focus [&::-webkit-details-marker]:hidden',
 );

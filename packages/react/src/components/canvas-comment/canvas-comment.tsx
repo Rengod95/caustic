@@ -82,7 +82,8 @@ export function CanvasComment({
       </button>
       {bubbles.entries.map(({ item, present }) => (
         <CanvasCommentBubble
-          key="bubble" {...defined({ authorName: item.authorName })} size={item.size} data-state={present ? 'open' : 'closed'} aria-hidden={present ? undefined : true} inert={!present}
+          key="bubble" {...defined({ authorName: item.authorName })} size={item.size} data-state={present ? 'open' : 'closed'}
+          aria-hidden={present ? undefined : true} inert={!present}
           onAnimationEnd={e => { if (e.target === e.currentTarget) bubbles.exited('bubble'); }}
         >{item.body}</CanvasCommentBubble>
       ))}
@@ -114,7 +115,9 @@ export interface CanvasCommentBubbleProps extends ComponentProps<'div'> {
 }
 
 /** The bubble part: a thick-glass speech bubble with the author on its own line and the message under it. */
-export function CanvasCommentBubble({ authorName, rect, variant, radius, shadow, size, className, style, children, ...props }: CanvasCommentBubbleProps): JSX.Element {
+export function CanvasCommentBubble({
+  authorName, rect, variant, radius, shadow, size, className, style, children, ...props
+}: CanvasCommentBubbleProps): JSX.Element {
   const surface = variant ?? 'solid';
   const cls = cn(
     canvasCommentBubbleVariants({ placed: rect !== undefined, surface, elevation: shadow, bubbleSize: size }),

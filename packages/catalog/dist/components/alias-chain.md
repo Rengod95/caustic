@@ -23,7 +23,7 @@
 
 The default value is marked with *.
 
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between an arrow and its chip: auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between an arrow and its chip: auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 
 ## Props of `AliasChain`
 

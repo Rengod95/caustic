@@ -26,7 +26,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid*, soft, outline, ghost, alpha, gradient, ruler, dots, bars. Track. solid = neutral.track bar with the tone solid range (default); soft = the tone soft bar; outline = a 1px tone border edge, no bar fill; ghost = the range alone. Continuous tracks: gradient = any colour ramp (hue, channel), alpha = gradient over a checkerboard, ruler = tick marks with a line thumb. Discrete forms: dots = a radio row of dots, bars = a compact trigger with a three-bar glyph and the level name. Levels use the solid, soft, outline or ghost bar; the continuous tracks always draw solid.
+- `variant`: solid*, soft, outline, ghost, gradient, alpha, ruler, dots, bars. Track. solid = neutral.track bar with the tone solid range (default); soft = the tone soft bar; outline = a 1px tone border edge, no bar fill; ghost = the range alone. Continuous tracks: gradient = any colour ramp (hue, channel), alpha = gradient over a checkerboard, ruler = tick marks with a line thumb. Discrete forms: dots = a radio row of dots, bars = a compact trigger with a three-bar glyph and the level name. Levels use the solid, soft, outline or ghost bar; the continuous tracks always draw solid.
 - `tone`: neutral*, success, warning, danger, info. Colour of the range, the ruler line and knob, the filled and current marks, the current dot and the lit bars (neutral, the ink, by default). The thumb stays the control thumb.
 - `radius`: none, xs, sm, md, lg, xl. Track corner (the bars button corner for bars). xs (the default) keeps the built-in corner of each track (xs bar, sm gradient / alpha, lg at lg, none ruler, md bars); another value sets it.
 - `size`: xs, sm, md*, lg.

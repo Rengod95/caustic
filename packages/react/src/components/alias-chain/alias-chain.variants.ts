@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { gapClass, type Gap } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // AliasChain has no colour, variant, radius or elevation prop: it is a read-only path of token chips (the token Badge) joined by
 // an arrow (the ArrowRight icon, text.tertiary). size is passed to the chips; gap spaces chip and arrow.
@@ -8,7 +8,7 @@ import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 const GAP_AUTO = 'gap-6';
 
 /** The chain: a wrapping line. Its own gap is fixed at 6px (between a chip and the next segment, and between wrapped lines); the gap prop only spaces an arrow from its chip. */
-export const aliasChainVariants: (props?: ClassProp | undefined) => string = cva('m-0 flex list-none flex-wrap items-center gap-6 p-0');
+export const aliasChainVariants: StaticVariantFn = cva('m-0 flex list-none flex-wrap items-center gap-6 p-0');
 
 type AliasChainItemVariantAxes = { gap?: Gap };
 
@@ -20,7 +20,7 @@ export const aliasChainItemVariants: VariantFn<AliasChainItemVariantAxes> = cva(
 });
 
 /** The arrow: a box as tall as the chip so the icon centre is the chip centre; tertiary like the other separators. */
-export const aliasChainArrowVariants: (props?: ClassProp | undefined) => string = cva('inline-flex flex-none items-center justify-center text-text-tertiary');
+export const aliasChainArrowVariants: StaticVariantFn = cva('inline-flex flex-none items-center justify-center text-text-tertiary');
 
 /** The resolved chip: one step stronger edge, primary text, medium weight. */
 export const aliasChainResolvedClass = 'font-medium [--chip-edge:var(--cs-color-border-strong)]';

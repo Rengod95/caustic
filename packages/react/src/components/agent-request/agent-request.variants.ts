@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, shadowFlatClass, subtleEdgeClass, type Tone, type Variant, type Radius, type Shadow } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // AgentRequest. One component, four kinds: proposal (a plan not applied yet), review (a floating
 // panel), permission and question (resting cards in the transcript), and the one-line record every kind collapses to once
@@ -306,11 +306,11 @@ export const agentRequestBodyVariants: VariantFn<AgentRequestBodyVariantAxes> = 
 });
 
 /** AgentRequestProse: what the agent will do, in the voice serif. */
-export const agentRequestProseVariants: (props?: ClassProp | undefined) => string = cva('m-0 font-voice text-prose text-text');
+export const agentRequestProseVariants: StaticVariantFn = cva('m-0 font-voice text-prose text-text');
 /** AgentRequestSummary: the chip row (footprint or toned summary), wrapping, 8px gap. */
-export const agentRequestSummaryVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap gap-8');
+export const agentRequestSummaryVariants: StaticVariantFn = cva('flex flex-wrap gap-8');
 /** AgentRequestCount: tabular figures, a 2-digit minimum width, left-aligned, so 9 → 10 does not move the words. */
-export const agentRequestCountVariants: (props?: ClassProp | undefined) => string = cva('inline-block min-w-[2ch] text-left tabular-nums');
+export const agentRequestCountVariants: StaticVariantFn = cva('inline-block min-w-[2ch] text-left tabular-nums');
 
 type AgentRequestFooterVariantAxes = {
   kind?: 'proposal' | 'review' | 'permission' | 'question';

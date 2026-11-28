@@ -30,17 +30,17 @@
 - `disabled`: `boolean | PositionSizeFieldFlags`, default `false`. true disables every control (a locked or mixed-type selection); a record disables the named fields only.
 - `flipX`: `boolean | null`, default `false`. Horizontal flip is on.
 - `flipY`: `boolean | null`, default `false`. Vertical flip is on.
-- `heightMode`: `'fill' | 'fixed' | 'hug'`, default `fixed`. Vertical sizing.
+- `heightMode`: `'fixed' | 'hug' | 'fill'`, default `fixed`. Vertical sizing.
 - `invalid`: `PositionSizeFieldFlags`. Fields the host app marks invalid, for example after a rejected commit or for a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. Its draft and value stay. Separate from a rejection the component tracks itself when onFieldCommit returns false.
 - `labels`: `PositionSizeLabels`, required. Every text and accessible name. Required, with no built-in English text. x, y, width, height and rotation are the aria-labels. xShort, yShort, widthShort and heightShort are the scrub letters ("X", "Y", "W", "H"). flipXShort and flipYShort are the chip text ("H", "V"). mode is the pill text. widthSizing and heightSizing give the aria-label of a pill (for example "Width sizing: Fill"). mixed is the mixed placeholder.
 - `limits`: `Partial<Record<PositionSizeDraftField, PositionSizeLimit>>`. Min, max and step for each field, keyed by x, y, width, height or rotation. The component sets no limits by default. A typed value outside the range reports a range error in release mode and is clamped in live mode.
 - `lockRatio`: `boolean | null`, default `false`. Aspect-ratio lock. While on, editing W changes H by the same ratio and vice versa.
 - `mixed`: `PositionSizeFieldFlags`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never shows the first value instead. A null in value is the same as mixed for that number.
-- `modeControl`: `'select' | 'pill'`, default `pill`. pill (default) shows the pill only for hug and fill. Pressing it opens the sizing menu and raises onModeOpen. select renders a Select trigger (role combobox, aria-label labels.widthSizing(mode) or labels.heightSizing(mode)) under the W and H field, always rendered, listing sizingModes. Choosing an option raises onModeChange and onFieldCommit. A mixed mode shows labels.mixed.
+- `modeControl`: `'pill' | 'select'`, default `pill`. pill (default) shows the pill only for hug and fill. Pressing it opens the sizing menu and raises onModeOpen. select renders a Select trigger (role combobox, aria-label labels.widthSizing(mode) or labels.heightSizing(mode)) under the W and H field, always rendered, listing sizingModes. Choosing an option raises onModeChange and onFieldCommit. A mixed mode shows labels.mixed.
 - `readOnly`: `PositionSizeFieldFlags`. Fields being written or held by another window.
 - `sizingModes`: `Partial<Record<SizeAxis, SizingMode[]>>`. The sizing modes the menu or select offers for each axis. The host app filters Hug and Fill per selection. The current mode is always listed. Default: all three. With a single mode the control is not interactive.
 - `value`: `Geometry`. Controlled geometry. null shows Mixed in that field (multi-selection with differing values).
-- `widthMode`: `'fill' | 'fixed' | 'hug'`, default `fixed`. Horizontal sizing. hug and fill show the pill and, while derivedReadOnly is true, make the field read-only (the number is then the computed size).
+- `widthMode`: `'fixed' | 'hug' | 'fill'`, default `fixed`. Horizontal sizing. hug and fill show the pill and, while derivedReadOnly is true, make the field read-only (the number is then the computed size).
 
 ## Events
 

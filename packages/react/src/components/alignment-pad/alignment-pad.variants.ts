@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type AlignmentPadVariantAxes = {
   variant?: 'solid' | 'soft' | 'outline' | 'ghost';
@@ -34,7 +34,7 @@ export const alignmentPadVariants: VariantFn<AlignmentPadVariantAxes> = cva(
 // The selected cell is the current-position thumb (owner 2026-10-27, B): control.raised with the control edge, as the
 // segmented thumb, so the bars do not have to carry the selection alone at small sizes. Focus keeps the edge (the focus
 // ring composes with the inset edge); a disabled pad drops the thumb.
-export const alignmentPadCell: (props?: ClassProp | undefined) => string = cva([
+export const alignmentPadCell: StaticVariantFn = cva([
   'group grid cursor-pointer place-items-center rounded-xs bg-transparent outline-none focus-visible:shadow-focus transition-control',
   'aria-checked:bg-surface-raised aria-checked:inset-ring aria-checked:inset-ring-border',
   'group-aria-disabled/pad:aria-checked:bg-transparent group-aria-disabled/pad:aria-checked:inset-ring-0',

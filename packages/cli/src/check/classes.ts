@@ -35,7 +35,8 @@ const PREFIXES = [
 ].sort((a, b) => b.length - a.length);
 
 // Values Tailwind users write that the default theme has: palette names, the t-shirt scale and common keywords.
-export const PALETTE: RegExp = /^(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|black|white)(-\d{2,3})?$/;
+export const PALETTE: RegExp =
+  /^(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|black|white)(-\d{2,3})?$/;
 const KEYWORDS = new Set([
   'xs', 'sm', 'md', 'lg', 'xl', '2xs', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl', '8xl', '9xl', 'base', 'full', 'auto', 'px',
   'screen', 'min', 'max', 'fit', 'none', 'inner', 'prose', 'svh', 'dvh', 'lvh', 'tight', 'tighter', 'snug', 'normal',
@@ -139,4 +140,7 @@ export const LENGTH_PROPS: Set<string> = new Set([
   'borderLeftWidth', 'borderRightWidth', 'letterSpacing', 'flexBasis', 'outlineWidth', 'outlineOffset',
 ]);
 /** Style properties where a colour name is text, not a colour. */
-export const NON_COLOR_PROPS: Set<string> = new Set(['content', 'fontFamily', 'gridTemplateAreas', 'gridArea', 'transitionProperty', 'animationName', 'willChange', 'viewTransitionName', 'anchorName', 'positionAnchor']);
+export const NON_COLOR_PROPS: Set<string> = new Set([
+  'content', 'fontFamily', 'gridTemplateAreas', 'gridArea', 'transitionProperty', 'animationName', 'willChange', 'viewTransitionName',
+  'anchorName', 'positionAnchor',
+]);

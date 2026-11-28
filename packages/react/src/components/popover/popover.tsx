@@ -49,7 +49,10 @@ const TitleContext = createContext<TitleCtx | null>(null);
 const GAP = 10;
 
 /** Non-modal floating panel anchored to an element; opens on press. Hover previews belong to Tooltip. */
-export function Popover({ size, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', title, showClose = false, closeLabel, arrow = false, inline = false, className, children, onKeyDown, ...props }: PopoverProps): JSX.Element {
+export function Popover({
+  size, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', title, showClose = false, closeLabel,
+  arrow = false, inline = false, className, children, onKeyDown, ...props
+}: PopoverProps): JSX.Element {
   const id = useId();
   const [titled, setTitled] = useState(false);
   const ctx: TitleCtx = { id, register: setTitled };

@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type LayerTreeVariantAxes = { indent?: 'sm' | 'md' | 'lg' };
 
@@ -70,7 +70,9 @@ export const layerTreeRowVariants: VariantFn<LayerTreeRowVariantAxes> = cva(
 );
 
 /** Chevron box: 12px; a leaf renders it empty so labels align. */
-export const layerTreeTwistyVariants: (props?: ClassProp | undefined) => string = cva('ms-[calc(var(--depth)*var(--cs-size-tree-indent))] inline-flex size-icon-xs flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
+export const layerTreeTwistyVariants: StaticVariantFn = cva(
+  'ms-[calc(var(--depth)*var(--cs-size-tree-indent))] inline-flex size-icon-xs flex-none items-center justify-center text-text-tertiary [&_svg]:size-full',
+);
 
 type LayerTreeChevronVariantAxes = { open?: boolean; instant?: boolean };
 
@@ -85,32 +87,38 @@ export const layerTreeChevronVariants: VariantFn<LayerTreeChevronVariantAxes> = 
 });
 
 /** Kind glyph: 14px, tertiary; primary text on the primary row, the component hue, disabled colour when hidden. */
-export const layerTreeIconVariants: (props?: ClassProp | undefined) => string = cva([
+export const layerTreeIconVariants: StaticVariantFn = cva([
   'inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full',
   'group-data-[component]:text-info-text group-data-[primary]:text-text group-data-[hidden]:text-text-disabled',
 ]);
 
-export const layerTreeLabelVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 flex-1 truncate group-data-[component]:text-info-text group-data-[hidden]:text-text-disabled');
+export const layerTreeLabelVariants: StaticVariantFn = cva(
+  'min-w-0 flex-1 truncate group-data-[component]:text-info-text group-data-[hidden]:text-text-disabled',
+);
 
 /** Type tag after the name: 18px, info tint. An extra 8px leading margin (14px from the name in all) keeps a long, truncated
  *  name from running into it. */
-export const layerTreeTagVariants: (props?: ClassProp | undefined) => string = cva('ms-8 inline-flex h-control-compact-xs flex-none items-center rounded-xs bg-info-wash px-6 text-caption font-semibold text-info-text');
+export const layerTreeTagVariants: StaticVariantFn = cva(
+  'ms-8 inline-flex h-control-compact-xs flex-none items-center rounded-xs bg-info-wash px-6 text-caption font-semibold text-info-text',
+);
 
 /** Trailing cluster. Any svg a consumer puts here is 14px and tertiary (primary on the primary row, disabled colour on a hidden row). */
-export const layerTreeEndVariants: (props?: ClassProp | undefined) => string = cva([
+export const layerTreeEndVariants: StaticVariantFn = cva([
   'ms-auto flex flex-none items-center gap-4',
   '[&_svg]:size-icon-sm [&_svg]:flex-none [:where(&)_svg]:text-text-tertiary',
   'group-data-[primary]:[&_svg]:text-text group-data-[hidden]:[&_svg]:text-text-disabled',
 ]);
 
 /** Selection check on every selected row: 14px, primary text (disabled colour on a hidden row). Its svg follows the span colour, not the end cluster's tertiary. */
-export const layerTreeCheckVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center animate-pop text-text group-data-[hidden]:text-text-disabled [&_svg]:size-full [&_svg]:text-current');
+export const layerTreeCheckVariants: StaticVariantFn = cva(
+  'inline-flex size-icon-sm flex-none items-center justify-center animate-pop text-text group-data-[hidden]:text-text-disabled [&_svg]:size-full [&_svg]:text-current',
+);
 
 // Tabular figures: a caption can carry a size or count ("auto, 12"), which should not shift from row to row.
-export const layerTreeCaptionVariants: (props?: ClassProp | undefined) => string = cva('text-caption font-medium tabular-nums text-text-tertiary');
+export const layerTreeCaptionVariants: StaticVariantFn = cva('text-caption font-medium tabular-nums text-text-tertiary');
 
 /** Agent mark: a 6px spinning spectrum dot. */
-export const layerTreeMarkVariants: (props?: ClassProp | undefined) => string = cva('size-6 flex-none rounded-full spectrum-fill');
+export const layerTreeMarkVariants: StaticVariantFn = cva('size-6 flex-none rounded-full spectrum-fill');
 
 type LayerTreeToggleVariantAxes = { kind?: 'visibility' | 'lock' };
 
@@ -143,7 +151,7 @@ export const layerTreeLockVariants = (): string => layerTreeToggleVariants({ kin
  * Drop line before / after a row: 2px along the edge from the text start, with an 8px ring dot at its start.
  * accent.solid, because canvas.selection is readOnly for the canvas. It fades in (opacity only) when it appears.
  */
-export const layerTreeDropVariants: (props?: ClassProp | undefined) => string = cva(
+export const layerTreeDropVariants: StaticVariantFn = cva(
   [
     // Centred in the 3px row gap: half the gap plus half the 2px line above the row edge.
     // The enter offsets reset to rest: they inherit from a popover's enter modifiers, and the fade is opacity only.
@@ -166,4 +174,4 @@ export const layerTreeGhostVariants: VariantFn<LayerTreeGhostVariantAxes> = cva(
   },
 );
 
-export const layerTreeGhostIconVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
+export const layerTreeGhostIconVariants: StaticVariantFn = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');

@@ -26,7 +26,7 @@
 The default value is marked with *.
 
 - `orientation`: horizontal, vertical*.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between items. auto keeps the gap of the size and orientation (vertical 4, 6, 8, 10; horizontal 8, 10, 12, 16 for xs, sm, md, lg); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto keeps the gap of the size and orientation (vertical 4, 6, 8, 10; horizontal 8, 10, 12, 16 for xs, sm, md, lg); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `tone`: neutral*, success, warning, danger, info. Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.
 - `variant`: solid*, subtle, soft, outline, ghost. Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); subtle = soft plus a 1px tone edge (neutral: border), tone text dot; soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.
 - `size`: xs, sm, md*, lg.

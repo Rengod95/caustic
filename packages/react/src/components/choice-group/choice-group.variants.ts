@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { gapClass, radiusClass, type Gap, type Variant, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Choice group. A bare grid: the items are the visible boxes. layout (answer, card) sets the item skin, the gap and the
 // default columns. Every item reads the common props:
@@ -47,7 +47,7 @@ export const choiceGroupVariants: VariantFn<ChoiceGroupVariantAxes> = cva('grid 
 
 // The question: the voice serif, 4px more under it than between the items, so the items group under it (10px question
 // to the first answer against 6px between answers). It spans every column.
-export const choiceGroupQuestionVariants: (props?: ClassProp | undefined) => string = cva('col-span-full mb-4 font-voice text-prose text-text');
+export const choiceGroupQuestionVariants: StaticVariantFn = cva('col-span-full mb-4 font-voice text-prose text-text');
 
 type ChoiceGroupCardVariantAxes = {
   variant?: Variant;
@@ -172,7 +172,7 @@ export const choiceGroupPriceUnitVariants: VariantFn<ChoiceGroupPriceUnitVariant
 });
 
 /** Decorative glyph beside a card title. */
-export const choiceGroupIconVariants: (props?: ClassProp | undefined) => string = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
+export const choiceGroupIconVariants: StaticVariantFn = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
 
 type ChoiceGroupAnswerVariantAxes = {
   variant?: Variant;

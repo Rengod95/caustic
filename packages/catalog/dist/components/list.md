@@ -27,14 +27,14 @@
 
 The default value is marked with *.
 
-- `variant`: subtle, soft, outline, ghost, grouped*, opaque. List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.
+- `variant`: grouped*, opaque, subtle, soft, outline, ghost. List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface by radius token. Default md (14).
 - `rowSize`: xs, sm, md*, lg. Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop).
 - `dividers`: true*, false.
 - `reorder`: true, false*.
 
 On `ListRow`:
-- `tint`: amber, slate, coral, iris*, mint.
+- `tint`: coral, iris*, mint, amber, slate.
 
 ## Props of `List`
 
@@ -47,7 +47,7 @@ On `ListRow`:
 - `heading`: `ReactNode`. List prop. Caption inside the surface above the rows; also the accessible name.
 - `headingBand`: `boolean`, default `false`. List prop. Puts the heading on a bg-sunken band so it reads apart from the first row. Default off.
 - `headingEnd`: `ReactNode`. List prop. Count, meta or one IconButton xs at the end of the heading.
-- `indicator`: `'radio' | 'check'`, default `check`. List prop, single mode only: check = the tick at the end of the checked row; radio = an 18px radio circle at the start of every row. Multiple mode always shows the box.
+- `indicator`: `'check' | 'radio'`, default `check`. List prop, single mode only: check = the tick at the end of the checked row; radio = an 18px radio circle at the start of every row. Multiple mode always shows the box.
 - `instructions`: `string`, default ``. List prop, required when reorderable. The hidden instruction the handles are described by. No built-in default.
 - `numbered`: `boolean`, default `false`. List prop. Show the position badge on reorderable rows.
 - `order`: `string[]`. List prop. Controlled order: the row itemValues from first to last.

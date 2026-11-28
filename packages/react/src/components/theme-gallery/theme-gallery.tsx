@@ -34,7 +34,9 @@ export interface ThemeGalleryProps extends Omit<ComponentProps<'div'>, 'defaultV
 }
 
 /** A radiogroup of theme cards: each is a miniature app drawn from the theme's own colors and radius. */
-export function ThemeGallery({ value, defaultValue = '', onValueChange, variant, radius, shadow, size, onKeyDown, className, ...props }: ThemeGalleryProps): JSX.Element {
+export function ThemeGallery({
+  value, defaultValue = '', onValueChange, variant, radius, shadow, size, onKeyDown, className, ...props
+}: ThemeGalleryProps): JSX.Element {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // Arrow keys and Home/End select synchronously and move focus, so selection never lags behind roving focus.

@@ -27,7 +27,7 @@ The default value is marked with *.
 - `variant`: solid, soft, outline, ghost*. Row emphasis: ghost = no fill until hover (default); soft = the muted row; outline = a 1px border edge; solid = a raised control row with the control edge.
 - `radius`: none, xs, sm*, md, lg, xl. Row radius; unset keeps md.
 - `shadow`: none*, sm, md, lg. Row elevation; unset is flat.
-- `lead`: icon, swatch*. swatch = a ColorWell sm before the label (paints); icon = a 20px icon tile (effects).
+- `lead`: swatch*, icon. swatch = a ColorWell sm before the label (paints); icon = a 20px icon tile (effects).
 - `actions`: hover*, always. hover = actions fade in on row hover or focus (always shown on a coarse pointer); always = actions are always shown (effects stack).
 - `size`: xs, sm, md*, lg.
 

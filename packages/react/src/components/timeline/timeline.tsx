@@ -1,6 +1,8 @@
 'use client';
 import { Check } from '../../icons/index.ts';
-import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import {
+  createContext, useContext, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode, type JSX,
+} from 'react';
 import { DotOrb, type DotOrbSize, type DotOrbTone } from '../../icons/dot-orb.tsx';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Gap, Size, Variant } from '../../lib/common-props.ts';

@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { gapClass, radiusClass, shadowFlatClass, sizeNoneClass, type Gap, type Variant, type Radius, type Size, type Shadow } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Choice tiles. A bare grid of equal tiles that invert when chosen. Every tile reads the common props:
 //   solid   the raised face (surface-raised; an ink face would look chosen)
@@ -96,7 +96,7 @@ export const choiceTilesItemVariants: VariantFn<ChoiceTilesItemVariantAxes> = cv
   },
 );
 
-export const choiceTilesIconVariants: (props?: ClassProp | undefined) => string = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
+export const choiceTilesIconVariants: StaticVariantFn = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
 type ChoiceTilesDescriptionVariantAxes = { selection?: 'invert' | 'tint' };
 
 export const choiceTilesDescriptionVariants: VariantFn<ChoiceTilesDescriptionVariantAxes> = cva('font-normal text-text-tertiary', {
@@ -106,5 +106,7 @@ export const choiceTilesDescriptionVariants: VariantFn<ChoiceTilesDescriptionVar
   defaultVariants: { selection: 'invert' },
 });
 /** The check of a chosen tile, top-right, 14px. Drawn only when check is on, or for a chosen disabled tile. */
-export const choiceTilesCheckVariants: (props?: ClassProp | undefined) => string = cva('pointer-events-none absolute top-4 right-4 inline-grid size-icon-sm place-items-center text-text animate-pop [&_svg]:size-full');
+export const choiceTilesCheckVariants: StaticVariantFn = cva(
+  'pointer-events-none absolute top-4 right-4 inline-grid size-icon-sm place-items-center text-text animate-pop [&_svg]:size-full',
+);
 

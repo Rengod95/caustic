@@ -362,11 +362,67 @@ function makeProgram(files: string[]): ts.Program {
   });
 }
 
+/** The type node a prop's declaration writes, if it has one. */
+function typeNodeOf(p: ts.Symbol): ts.TypeNode | undefined {
+  const d = p.valueDeclaration;
+  return d && (ts.isPropertySignature(d) || ts.isPropertyDeclaration(d)) ? d.type : undefined;
+}
+
 /** The type a prop's declaration writes, without a trailing `| undefined`, when the declaration has a type node. */
 function declaredTypeText(p: ts.Symbol): string | undefined {
   const d = p.valueDeclaration;
   if (!d || !(ts.isPropertySignature(d) || ts.isPropertyDeclaration(d)) || !d.type) return undefined;
   return d.type.getText(d.getSourceFile()).replace(/\s*\|\s*undefined$/, '');
+}
+
+/** The string literals a type node accepts, in the order the source writes them: a union lists its members in order, an alias
+ *  or `(typeof ARRAY)[number]` is followed to its declaration, and `Exclude` / `Extract` filter the first argument. Returns
+ *  undefined when a part cannot be read, so the caller keeps another order. The checker has no source order of its own: it
+ *  prints a union in the order it first met each member. */
+function literalOrder(node: ts.TypeNode | undefined, tc: ts.TypeChecker, depth = 0): string[] | undefined {
+  if (!node || depth > 8) return undefined;
+  if (ts.isParenthesizedTypeNode(node)) return literalOrder(node.type, tc, depth + 1);
+  if (ts.isLiteralTypeNode(node)) return ts.isStringLiteral(node.literal) ? [node.literal.text] : undefined;
+  if (ts.isUnionTypeNode(node)) {
+    const parts = node.types.filter(t => !(ts.isLiteralTypeNode(t) && t.literal.kind === ts.SyntaxKind.NullKeyword) && t.kind !== ts.SyntaxKind.UndefinedKeyword);
+    const lists = parts.map(t => literalOrder(t, tc, depth + 1));
+    return lists.every((l): l is string[] => l !== undefined) ? lists.flat() : undefined;
+  }
+  if (ts.isTypeReferenceNode(node)) {
+    const name = node.typeName.getText();
+    const args = node.typeArguments ?? [];
+    if ((name === 'Exclude' || name === 'Extract') && args.length === 2) {
+      const base = literalOrder(args[0], tc, depth + 1);
+      const rest = literalOrder(args[1], tc, depth + 1);
+      return base && rest ? base.filter(v => rest.includes(v) === (name === 'Extract')) : undefined;
+    }
+    let sym = tc.getSymbolAtLocation(node.typeName);
+    if (sym && sym.flags & ts.SymbolFlags.Alias) sym = tc.getAliasedSymbol(sym);
+    const decl = sym?.declarations?.find(ts.isTypeAliasDeclaration);
+    return decl ? literalOrder(decl.type, tc, depth + 1) : undefined;
+  }
+  if (ts.isIndexedAccessTypeNode(node) && ts.isTypeQueryNode(node.objectType)) {
+    let sym = tc.getSymbolAtLocation(node.objectType.exprName);
+    if (sym && sym.flags & ts.SymbolFlags.Alias) sym = tc.getAliasedSymbol(sym);
+    const decl = sym?.valueDeclaration;
+    let init = decl && ts.isVariableDeclaration(decl) ? decl.initializer : undefined;
+    while (init && (ts.isAsExpression(init) || ts.isSatisfiesExpression(init) || ts.isParenthesizedExpression(init))) init = init.expression;
+    if (!init || !ts.isArrayLiteralExpression(init)) return undefined;
+    const items = init.elements.flatMap(e => (ts.isStringLiteral(e) ? [e.text] : []));
+    return items.length === init.elements.length ? items : undefined;
+  }
+  return undefined;
+}
+
+/** `values` in source order: by the declared union when it can be read, else by the cva axis the prop carries, else as the
+ *  checker gave them. A value the order does not list keeps its place after the listed ones. */
+function inSourceOrder(values: string[], declared: string[] | undefined, axis: string[] | undefined): string[] {
+  const rank = (order: string[] | undefined, v: string) => {
+    const i = order?.indexOf(v) ?? -1;
+    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  const order = declared && values.every(v => declared.includes(v)) ? declared : axis;
+  return order ? [...values].sort((a, b) => rank(order, a) - rank(order, b)) : values;
 }
 
 /** What the checker reads from one component export: its props, the cva axes it applies itself, and its TSDoc. */
@@ -392,6 +448,7 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
       const param = tc.getTypeOfSymbolAtLocation(sym, decl).getCallSignatures()[0]?.parameters[0];
       if (!param) continue;
       const defaults = destructuringDefaults(decl, tc);
+      const cvaAxes = axesOfExport(decl, tc);
       const props: RawProp[] = [];
       for (const p of tc.getTypeOfSymbolAtLocation(param, decl).getProperties()) {
         const declared = tc.getTypeOfSymbolAtLocation(p, decl);
@@ -411,13 +468,13 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
           doc: ts.displayPartsToString(p.getDocumentationComment(tc)).trim(),
           deprecated: p.getJsDocTags(tc).some(tag => tag.name === 'deprecated'),
           html,
-          ...(strings.length === members.length ? { values: strings } : {}),
+          ...(strings.length === members.length ? { values: inSourceOrder(strings, literalOrder(typeNodeOf(p), tc), cvaAxes.get(p.name)?.values) } : {}),
           ...(signature ? { payload: firstParam ? text(tc.getTypeOfSymbolAtLocation(firstParam, decl)) : '' } : {}),
           ...(def !== undefined ? { defaultValue: def } : {}),
         });
       }
       props.sort((a, b) => a.name.localeCompare(b.name));
-      byExport.set(exp.name, { props, axes: axesOfExport(decl, tc), doc: ts.displayPartsToString(sym.getDocumentationComment(tc)).trim() });
+      byExport.set(exp.name, { props, axes: cvaAxes, doc: ts.displayPartsToString(sym.getDocumentationComment(tc)).trim() });
     }
     out.set(id, byExport);
   }

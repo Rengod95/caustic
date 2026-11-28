@@ -28,7 +28,10 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'pref
   containerClassName?: string;
 }
 
-export function Input({ size: sizeProp, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, value, onChange, onValueChange, className, containerClassName, ...props }: InputProps): JSX.Element {
+export function Input({
+  size: sizeProp, variant: variantProp, prefix, suffix, addons = false, invalid, disabled, readOnly, id, value, onChange, onValueChange, className,
+  containerClassName, ...props
+}: InputProps): JSX.Element {
   const field = useFieldContext();
   const variant = variantProp ?? field?.variant;
   const size = sizeProp ?? field?.size;

@@ -25,7 +25,7 @@
 
 The default value is marked with *.
 
-- `variant`: dashed, plain*. Outline of the region. plain (default) = no outline and no fill; dashed = a 1px dashed border-strong outline drawn inside the edge. The empty region has no emphasis scale, so the emphasis values (solid, subtle, soft, outline, ghost) do not apply.
+- `variant`: plain*, dashed. Outline of the region. plain (default) = no outline and no fill; dashed = a 1px dashed border-strong outline drawn inside the edge. The empty region has no emphasis scale, so the emphasis values (solid, subtle, soft, outline, ghost) do not apply.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the region (the dashed outline, when set, follows it). A container takes a block radius; full is not offered. Unset = md.
 - `tone`: neutral*, success, warning, danger, info. Colour of the icon glyph: neutral is text-secondary; a status tone takes its -text colour.
 - `size`: xs, sm, md*, lg.

@@ -26,7 +26,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.
+- `variant`: outline*, solid, subtle, soft, ghost. Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Select`

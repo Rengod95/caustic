@@ -23,7 +23,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft, outline, ghost*. Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.
+- `variant`: ghost*, soft, outline, solid. Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.
 - `radius`: none*, xs, sm, md, lg, xl. Container corner. none (the default) gives square corners.
 - `size`: xs, sm, md*, lg.
 

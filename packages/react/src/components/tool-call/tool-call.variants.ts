@@ -1,10 +1,10 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // The tool row: no card, one 28px line of 13/18 text. Glyph 14px, verb (medium,
 // secondary), the target (a path chip, a command or plain text, tertiary, cut with an ellipsis), the end meta and the status. A row
 // with a result is one button over the whole line: hover fills it, the chevron shows on hover, focus and when open.
-export const toolCallVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 grid-cols-[minmax(0,1fr)]');
+export const toolCallVariants: StaticVariantFn = cva('grid min-w-0 grid-cols-[minmax(0,1fr)]');
 
 type ToolCallRowVariantAxes = { toggle?: boolean };
 
@@ -16,18 +16,22 @@ export const toolCallRowVariants: VariantFn<ToolCallRowVariantAxes> = cva(
   },
 );
 
-export const toolCallIconVariants: (props?: ClassProp | undefined) => string = cva('inline-grid size-icon-sm shrink-0 place-items-center text-text-tertiary [&_svg]:size-icon-sm');
-export const toolCallVerbVariants: (props?: ClassProp | undefined) => string = cva('shrink-0 font-medium text-text-secondary');
-export const toolCallTargetVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 flex-1 items-center gap-6 overflow-hidden');
-export const toolCallTextVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate text-text-tertiary');
+export const toolCallIconVariants: StaticVariantFn = cva('inline-grid size-icon-sm shrink-0 place-items-center text-text-tertiary [&_svg]:size-icon-sm');
+export const toolCallVerbVariants: StaticVariantFn = cva('shrink-0 font-medium text-text-secondary');
+export const toolCallTargetVariants: StaticVariantFn = cva('flex min-w-0 flex-1 items-center gap-6 overflow-hidden');
+export const toolCallTextVariants: StaticVariantFn = cva('min-w-0 truncate text-text-tertiary');
 /** A path: a 20px chip with 6px sides, set in the code size step. */
-export const toolCallPathVariants: (props?: ClassProp | undefined) => string = cva('inline-flex h-control-xs min-w-0 items-center truncate rounded-xs bg-surface-muted px-6 text-code-sm text-text-secondary');
-export const toolCallCommandVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate font-mono text-code-sm');
-export const toolCallMetaVariants: (props?: ClassProp | undefined) => string = cva('max-w-1/3 shrink-0 truncate text-small tabular-nums text-text-tertiary');
+export const toolCallPathVariants: StaticVariantFn = cva(
+  'inline-flex h-control-xs min-w-0 items-center truncate rounded-xs bg-surface-muted px-6 text-code-sm text-text-secondary',
+);
+export const toolCallCommandVariants: StaticVariantFn = cva('min-w-0 truncate font-mono text-code-sm');
+export const toolCallMetaVariants: StaticVariantFn = cva('max-w-1/3 shrink-0 truncate text-small tabular-nums text-text-tertiary');
 
 /** The end of the row: status, then the 14px chevron cell (hidden until hover, focus or open; the cell stays so rows end on one line). */
-export const toolCallEndVariants: (props?: ClassProp | undefined) => string = cva('ml-auto flex shrink-0 items-center gap-6');
-export const toolCallChevronVariants: (props?: ClassProp | undefined) => string = cva('size-icon-sm shrink-0 text-text-tertiary opacity-0 transition-[opacity,rotate] duration-quick ease-out group-hover/row:opacity-100 group-focus-visible/row:opacity-100 group-aria-expanded/row:opacity-100 group-aria-expanded/row:rotate-90');
+export const toolCallEndVariants: StaticVariantFn = cva('ml-auto flex shrink-0 items-center gap-6');
+export const toolCallChevronVariants: StaticVariantFn = cva(
+  'size-icon-sm shrink-0 text-text-tertiary opacity-0 transition-[opacity,rotate] duration-quick ease-out group-hover/row:opacity-100 group-focus-visible/row:opacity-100 group-aria-expanded/row:opacity-100 group-aria-expanded/row:rotate-90',
+);
 
 type ToolCallStatusVariantAxes = { status?: 'running' | 'waiting' | 'done' | 'failed' | 'blocked' };
 
@@ -46,7 +50,9 @@ export const toolCallStatusVariants: VariantFn<ToolCallStatusVariantAxes> = cva(
 });
 
 /** The result under the row: 20px in (under the verb), 8px between parts. */
-export const toolCallDetailVariants: (props?: ClassProp | undefined) => string = cva('mb-6 ml-20 mt-2 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 bg-transparent [overflow-wrap:anywhere]');
+export const toolCallDetailVariants: StaticVariantFn = cva(
+  'mb-6 ml-20 mt-2 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 bg-transparent [overflow-wrap:anywhere]',
+);
 
 type ToolCallOutputVariantAxes = { failed?: boolean };
 

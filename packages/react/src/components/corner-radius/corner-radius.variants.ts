@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type CornerRadiusVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -11,13 +11,13 @@ export const cornerRadiusVariants: VariantFn<CornerRadiusVariantAxes> = cva('gro
   defaultVariants: { size: 'md' },
 });
 
-export const cornerRadiusStage: (props?: ClassProp | undefined) => string = cva('flex items-center justify-center gap-14 rounded-md bg-bg-sunken px-14 py-20');
+export const cornerRadiusStage: StaticVariantFn = cva('flex items-center justify-center gap-14 rounded-md bg-bg-sunken px-14 py-20');
 
 // The radius is data: --r holds the border-radius shorthand derived from the value, --shape the corner-shape derived from
 // the smoothing (round at 0 %, a superellipse above; owner 2026-10-27, proposal C). It overrides the system squircle.
 // The shape is surface.base with a 1.5px text.primary ring. While a corner field has focus (data-editing = tl / tr / bl / br)
 // a second ring is drawn over that corner's quarter of the shape, so the stage answers which corner is being edited.
-export const cornerRadiusShape: (props?: ClassProp | undefined) => string = cva([
+export const cornerRadiusShape: StaticVariantFn = cva([
   'relative h-radius-preview-h w-radius-preview-w shrink-0 rounded-(--r) [corner-shape:var(--shape)] bg-surface shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]',
   'transition-[border-radius] duration-quick ease-standard motion-reduce:transition-none',
   'after:pointer-events-none after:absolute after:inset-0 after:hidden after:rounded-[inherit] after:shadow-[inset_0_0_0_3px_var(--cs-color-text)] after:content-[""] data-editing:after:block data-editing:after:animate-enter',
@@ -33,7 +33,7 @@ export const cornerRadiusFields: VariantFn<CornerRadiusFieldsVariantAxes> = cva(
   defaultVariants: { smoothing: true },
 });
 
-export const cornerRadiusCorners: (props?: ClassProp | undefined) => string = cva('grid grid-cols-2 gap-8 animate-enter');
+export const cornerRadiusCorners: StaticVariantFn = cva('grid grid-cols-2 gap-8 animate-enter');
 
 type CornerRadiusGlyphVariantAxes = { corner?: 'tl' | 'tr' | 'bl' | 'br' };
 

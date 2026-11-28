@@ -34,7 +34,7 @@ The default value is marked with *.
 
 ## Props of `Popover`
 
-- `align`: `'center' | 'start' | 'end'`, default `start`. Alignment against the anchor.
+- `align`: `'start' | 'center' | 'end'`, default `start`. Alignment against the anchor.
 - `anchor`: `ReactNode`. The element the panel hangs from (rendered with asChild).
 - `arrow`: `boolean`, default `false`. Show the pointer arrow. Off by default: a panel floats clear of its anchor.
 - `children`: `ReactNode`.

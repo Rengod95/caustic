@@ -24,7 +24,7 @@
 
 The default value is marked with *.
 
-- `author`: agent, human*. human = coral pin with initials; agent = ink pin with the orb.
+- `author`: human*, agent. human = coral pin with initials; agent = ink pin with the orb.
 - `variant`: solid*, soft, outline, ghost. Fill of a human pin. solid (default) = the author identity colour (identity.coral with identity.on-coral); soft = neutral.track with text.primary; outline = surface.base with text.primary (the ring is the edge); ghost = no fill, only the ring. The agent pin stays ink with the orb in every variant. On CanvasCommentBubble: the surface (solid = thick floating material; outline = surface.base with a border.default inset hairline, flat; soft = neutral.track, flat; ghost = none).
 - `shadow`: none, sm, md*, lg. Elevation under the ring. Default 3; none leaves only the ring. On CanvasCommentBubble: the material shadow on solid (default 3), added elevation on the other surfaces.
 - `size`: xs, sm, md*, lg.

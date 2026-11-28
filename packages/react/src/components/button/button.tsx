@@ -31,7 +31,10 @@ export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> 
   children?: ReactNode;
 }
 
-export function Button({ tone: toneProp, variant: variantProp, radius, size, fieldHeight = false, loading = false, disabled = false, asChild = false, iconStart, iconEnd, className, children, onClick, ...props }: ButtonProps): JSX.Element {
+export function Button({
+  tone: toneProp, variant: variantProp, radius, size, fieldHeight = false, loading = false, disabled = false, asChild = false, iconStart, iconEnd, className,
+  children, onClick, ...props
+}: ButtonProps): JSX.Element {
   // Inside a coloured container (Alert) a button without its own tone takes the container's tone (lib/tone-scope.ts).
   const scoped = scopedTone(useToneScope(), toneProp, variantProp, 'soft');
   const tone: Tone = tone2(scoped.tone) ?? 'neutral';

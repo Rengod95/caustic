@@ -115,7 +115,9 @@ export function StepperCount({ className, ...props }: ComponentProps<'span'>): J
 }
 
 /** Progress through a sequence of steps: a groove rail over (or beside) the step names. Read-only unless onStepClick is set. */
-export function Stepper({ value = 0, steps, orientation, title, countLabel, statusLabels, children, onStepClick, live, size = 'md', stepGap = 'auto', className, ...props }: StepperProps): JSX.Element {
+export function Stepper({
+  value = 0, steps, orientation, title, countLabel, statusLabels, children, onStepClick, live, size = 'md', stepGap = 'auto', className, ...props
+}: StepperProps): JSX.Element {
   const titleId = useId();
   const o = orientation === 'vertical' ? 'vertical' : 'horizontal';
   const vertical = o === 'vertical';

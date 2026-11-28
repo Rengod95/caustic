@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { gapClass, radiusClass, type Size, type Gap, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Axes (FOUNDATION D8). Tabs are not floating, so they take no elevation.
 // variant underline is component-specific: text tabs on a hairline, one 2px bar under the selected tab. subtle, soft and ghost are
@@ -16,7 +16,7 @@ export type TabsSize = Extract<Size, 'sm' | 'md' | 'lg'>;
 // the edge border. Tabs carry no status colour.
 export const tabsRootClass = 'flex flex-col [--tab-bar:var(--cs-color-surface-inverse)] [--tab-soft:var(--cs-color-surface-muted)] [--tab-text:var(--cs-color-text)] [--tab-edge:var(--cs-color-border)]';
 
-type TabsListVariantAxes = { variant?: 'underline' | 'subtle' | 'soft' | 'ghost'; gap?: Gap };
+type TabsListVariantAxes = { variant?: 'subtle' | 'soft' | 'ghost' | 'underline'; gap?: Gap };
 
 // relative: the sliding thumb is drawn in the list, under the triggers. group/tabs-list: the moving state (data-moving).
 export const tabsListVariants: VariantFn<TabsListVariantAxes> = cva('relative group/tabs-list flex', {
@@ -39,7 +39,7 @@ export const tabsListVariants: VariantFn<TabsListVariantAxes> = cva('relative gr
 });
 
 type TabsTriggerVariantAxes = {
-  variant?: 'underline' | 'subtle' | 'soft' | 'ghost';
+  variant?: 'subtle' | 'soft' | 'ghost' | 'underline';
   size?: 'sm' | 'md' | 'lg';
   radius?: Radius;
 };
@@ -76,9 +76,11 @@ export const tabsTriggerVariants: VariantFn<TabsTriggerVariantAxes> = cva(
 
 /** The count after the label: a small fill-pressed pill (full radius, 6px inline padding), so it reads as a count, not
  *  part of the name. Tertiary numerals; text.disabled when the tab is disabled. */
-export const tabsCountVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center rounded-full bg-fill-pressed px-6 text-caption tabular-nums text-text-secondary group-disabled:text-text-disabled');
+export const tabsCountVariants: StaticVariantFn = cva(
+  'inline-flex items-center rounded-full bg-fill-pressed px-6 text-caption tabular-nums text-text-secondary group-disabled:text-text-disabled',
+);
 
-type TabsIndicatorVariantAxes = { variant?: 'underline' | 'subtle' | 'soft' | 'ghost' };
+type TabsIndicatorVariantAxes = { variant?: 'subtle' | 'soft' | 'ghost' | 'underline' };
 
 /** The 2px bar under each underline tab, on the list hairline. The selected tab shows it; hovering an unselected tab shows
  *  it in border.strong as a hint that it is clickable. While the list slides its thumb, no bar of its own is shown, so the

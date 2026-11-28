@@ -28,7 +28,10 @@ export interface AngleDialProps extends Omit<ComponentProps<'span'>, 'defaultVal
 const wrap = (n: number) => ((Math.round(n) % 360) + 360) % 360;
 
 /** A 32px dial with a short needle: 0 degrees points up, 90 points right. Pair it with an Angle field. */
-export function AngleDial({ label, valueText, value, defaultValue = 0, step = 1, disabled = false, onValueChange, onValueCommit, variant, radius, size, className, style, onKeyDown, onKeyUp, ...props }: AngleDialProps): JSX.Element {
+export function AngleDial({
+  label, valueText, value, defaultValue = 0, step = 1, disabled = false, onValueChange, onValueCommit, variant, radius, size, className, style, onKeyDown,
+  onKeyUp, ...props
+}: AngleDialProps): JSX.Element {
   const [current, setCurrent] = useControllableState<number>({ value, defaultValue, onChange: onValueChange });
   const latest = useRef(current); latest.current = current;
   const dragging = useRef(false);

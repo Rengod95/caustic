@@ -28,10 +28,10 @@ The default value is marked with *.
 - `size`: xs, sm, md*, lg.
 
 On `CodeDiffLine`:
-- `kind`: add, context*, remove. CodeDiffLine kind. add = success wash with a + sign; remove = danger wash with a − sign.
+- `kind`: context*, add, remove. CodeDiffLine kind. add = success wash with a + sign; remove = danger wash with a − sign.
 
 On `CodeDiffToken`:
-- `syntax`: string, property, keyword*, comment. CodeDiffToken kind.
+- `syntax`: keyword*, string, property, comment. CodeDiffToken kind.
 
 ## Props of `CodeDiff`
 

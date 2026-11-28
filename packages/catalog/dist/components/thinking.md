@@ -26,7 +26,7 @@
 - `defaultOpen`: `boolean`, default `false`. Uncontrolled initial state.
 - `label`: `string`, default `Thinking`. The word of the head.
 - `open`: `boolean`. Controlled open state.
-- `status`: `'done' | 'thinking'`, default `done`. thinking moves the orb and shimmers the word.
+- `status`: `'thinking' | 'done'`, default `done`. thinking moves the orb and shimmers the word.
 
 ## Events
 

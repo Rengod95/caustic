@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, shadowFlatClass, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type StackRowVariantAxes = {
   variant?: 'solid' | 'soft' | 'outline' | 'ghost';
@@ -57,7 +57,8 @@ export const stackRowLabelVariants: VariantFn<StackRowLabelVariantAxes> = cva('t
 
 type StackRowTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const stackRowTitleVariants: VariantFn<StackRowTitleVariantAxes> = cva('truncate font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled', {
+export const stackRowTitleVariants: VariantFn<StackRowTitleVariantAxes> =
+  cva('truncate font-normal text-text group-data-[state=hidden]/stack-row:text-text-disabled', {
   variants: {
     size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-small font-medium', lg: 'text-body font-medium' },
   },
@@ -65,7 +66,9 @@ export const stackRowTitleVariants: VariantFn<StackRowTitleVariantAxes> = cva('t
 });
 
 // Tabular figures so values like "24 px" do not shift from row to row (owner 2026-10-28, C).
-export const stackRowMetaVariants: (props?: ClassProp | undefined) => string = cva('shrink-0 text-caption tabular-nums text-text-tertiary group-data-[state=hidden]/stack-row:text-text-disabled');
+export const stackRowMetaVariants: StaticVariantFn = cva(
+  'shrink-0 text-caption tabular-nums text-text-tertiary group-data-[state=hidden]/stack-row:text-text-disabled',
+);
 
 type StackRowControlVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 

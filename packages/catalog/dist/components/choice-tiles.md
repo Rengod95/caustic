@@ -27,7 +27,7 @@
 The default value is marked with *.
 
 - `columns`: 1, 2, 3, 4*, 5.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between tiles. auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between tiles. auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `variant`: solid, subtle, soft, outline*, ghost. The tile face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face. ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of every tile by radius token (composite: no full).
 - `shadow`: none*, sm, md, lg. Elevation of every tile. Default none: one depth cue, the edge; an elevation replaces the edge.

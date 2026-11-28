@@ -26,7 +26,7 @@ const SELECTED_IMAGE = 'data-[selected]:bg-[image:linear-gradient(var(--cs-color
 type ListRowButtonVariantAxes = {
   danger?: boolean;
   variant?: 'subtle' | 'soft' | 'outline' | 'ghost';
-  size?: 'md' | 'sm' | 'lg' | 'xs';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: Radius;
 };
 

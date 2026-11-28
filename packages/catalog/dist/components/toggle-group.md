@@ -25,7 +25,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. Track: soft = inset fill with a border.subtle hairline (the default); outline = transparent with a border.default hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge.
+- `variant`: soft*, outline, solid, ghost. Track: soft = inset fill with a border.subtle hairline (the default); outline = transparent with a border.default hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge.
 - `orientation`: horizontal*, vertical.
 - `radius`: none, xs, sm, md*, lg, xl. Track corner; xl is the built-in radius (the items keep md, track minus padding).
 - `size`: xs, sm, md*, lg.

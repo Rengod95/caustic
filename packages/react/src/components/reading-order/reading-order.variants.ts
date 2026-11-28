@@ -1,12 +1,12 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** The sequence: an ordered list with a 2px gap and no list styling. */
-export const readingOrderVariants: (props?: ClassProp | undefined) => string = cva('m-0 grid list-none gap-2 p-0 font-ui');
+export const readingOrderVariants: StaticVariantFn = cva('m-0 grid list-none gap-2 p-0 font-ui');
 
 /** The li wrapper carries no styling. */
-export const readingOrderItemVariants: (props?: ClassProp | undefined) => string = cva('');
+export const readingOrderItemVariants: StaticVariantFn = cva('');
 
 type ReadingOrderRowVariantAxes = {
   variant?: 'solid' | 'soft' | 'outline' | 'ghost';
@@ -46,11 +46,11 @@ export const readingOrderRowVariants: VariantFn<ReadingOrderRowVariantAxes> = cv
 );
 
 /** Position badge: an 18px circle in mono; the warning tint flags a row that reads out of visual order. */
-export const readingOrderIndexVariants: (props?: ClassProp | undefined) => string = cva(
+export const readingOrderIndexVariants: StaticVariantFn = cva(
   'grid size-control-compact-xs place-items-center rounded-full bg-fill-pressed text-caption font-semibold tabular-nums text-text group-data-[warning]:bg-warning-wash group-data-[warning]:text-warning-text',
 );
 
-export const readingOrderLabelVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate text-text');
+export const readingOrderLabelVariants: StaticVariantFn = cva('min-w-0 truncate text-text');
 
 /** Grip glyph: 14px, tertiary, decorative. */
-export const readingOrderHandleVariants: (props?: ClassProp | undefined) => string = cva('size-icon-sm flex-none justify-self-end stroke-[1.75] text-text-tertiary');
+export const readingOrderHandleVariants: StaticVariantFn = cva('size-icon-sm flex-none justify-self-end stroke-[1.75] text-text-tertiary');

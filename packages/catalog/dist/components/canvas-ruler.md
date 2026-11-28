@@ -25,7 +25,7 @@ The default value is marked with *.
 
 - `orientation`: horizontal*, vertical, corner. Which strip.
 - `radius`: none*, xs, sm, md, lg, xl, full. Corner radius of the strip; none (its own) draws square ends.
-- `variant`: solid, soft*, outline, ghost. Band emphasis: soft = tint + end lines (default); outline = lines only; ghost = tint only; solid = 2px lines.
+- `variant`: soft*, outline, ghost, solid. Band emphasis: soft = tint + end lines (default); outline = lines only; ghost = tint only; solid = 2px lines.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `CanvasRuler`

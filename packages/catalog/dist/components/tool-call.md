@@ -25,7 +25,7 @@
 
 The default value is marked with *.
 
-- `status`: done*, running, failed, waiting, blocked. The state of the call. Each has its own bare icon.
+- `status`: running, waiting, done*, failed, blocked. The state of the call. Each has its own bare icon.
 
 ## Props of `ToolCall`
 
@@ -36,7 +36,7 @@ The default value is marked with *.
 - `open`: `boolean`. Controlled open state.
 - `statusLabel`: `string`. Text beside the status icon: elapsed time while running or waiting; the reason when failed or blocked (required for those).
 - `target`: `string`. A path, a command or a short text.
-- `targetKind`: `'path' | 'text' | 'command'`, default `text`. How the target is drawn.
+- `targetKind`: `'text' | 'path' | 'command'`, default `text`. How the target is drawn.
 - `verb`: `string`, required. What the tool does, one word.
 
 ## Events

@@ -57,7 +57,9 @@ export const categoryGroup: Record<string, string> = {
   primitive: 'Components', form: 'Forms', overlay: 'Overlays', navigation: 'Navigation', data: 'Data & feedback',
   card: 'Cards', list: 'Lists', agent: 'Agent', canvas: 'Canvas', inspector: 'Inspector', structure: 'Structure & tokens',
 };
-export const groupOrder: string[] = ['Components', 'Cards', 'Lists', 'Forms', 'Overlays', 'Navigation', 'Data & feedback', 'Agent', 'Canvas', 'Inspector', 'Structure & tokens'];
+export const groupOrder: string[] = [
+  'Components', 'Cards', 'Lists', 'Forms', 'Overlays', 'Navigation', 'Data & feedback', 'Agent', 'Canvas', 'Inspector', 'Structure & tokens',
+];
 
 /** Nav group of a component: its catalog category. */
 export function groupOf(entry: CatalogComponent): string {

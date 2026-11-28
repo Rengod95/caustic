@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type AngleDialVariantAxes = {
   variant?: 'solid' | 'soft' | 'outline' | 'ghost';
@@ -49,7 +49,7 @@ export const angleDialNeedleVariants: VariantFn<AngleDialNeedleVariantAxes> = cv
   },
 );
 
-export const angleDialHubVariants: (props?: ClassProp | undefined) => string = cva(
+export const angleDialHubVariants: StaticVariantFn = cva(
   'pointer-events-none absolute top-1/2 left-1/2 size-4 -translate-1/2 rounded-full bg-text-tertiary transition-colors duration-quick ease-standard group-focus-visible/dial:bg-text in-data-[disabled]:bg-text-disabled',
 );
 
@@ -57,7 +57,8 @@ type AngleDialTickVariantAxes = { at?: 0 | 90 | 180 | 270 };
 
 /** Quarter ticks (owner 2026-10-27, proposal A): 1 × 3px border.strong marks just inside the face at 0, 90, 180 and 270°,
  *  so the quarter angles read without the field. disabled.border when disabled. */
-export const angleDialTickVariants: VariantFn<AngleDialTickVariantAxes> = cva('pointer-events-none absolute bg-border-strong in-data-[disabled]:bg-border-subtle', {
+export const angleDialTickVariants: VariantFn<AngleDialTickVariantAxes> =
+  cva('pointer-events-none absolute bg-border-strong in-data-[disabled]:bg-border-subtle', {
   variants: {
     at: {
       0: 'top-2 left-1/2 h-dial-tick w-px -translate-x-1/2',

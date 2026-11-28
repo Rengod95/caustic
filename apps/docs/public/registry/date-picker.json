@@ -12,8 +12,8 @@
     },
     {
       "path": "components/date-picker/date-picker.variants.ts",
-      "content": "import { cva } from 'class-variance-authority';\nimport type { ClassProp } from '../../lib/cva-types.ts';\n\n// The trigger is a PickerTrigger, which owns the look: variant, radius and size are forwarded to it unchanged, and shadow\n// goes to the calendar panel. This root adds no class of its own except the gap between the trigger and the inline panel.\nexport const datePickerVariants: (props?: ({ size?: \"md\" | \"sm\" | \"lg\" | \"xs\" | null | undefined } & ClassProp) | undefined) => string = cva('grid gap-16', {\n  variants: {\n    size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: '' },\n  },\n  defaultVariants: { size: 'md' },\n});\n\n/** The range length (“7 days”) at the right end of the trigger, left of the chevron: tertiary. */\nexport const datePickerLengthVariants: (props?: ClassProp | undefined) => string = cva('text-text-tertiary');\n",
-      "sha256": "287b925e93d297c1bd4988ec67b7c06d926158768353f1b5cbf668aea6c4394e"
+      "content": "import { cva } from 'class-variance-authority';\nimport type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';\n\ntype DatePickerVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };\n\n// The trigger is a PickerTrigger, which owns the look: variant, radius and size are forwarded to it unchanged, and shadow\n// goes to the calendar panel. This root adds no class of its own except the gap between the trigger and the inline panel.\nexport const datePickerVariants: VariantFn<DatePickerVariantAxes> = cva('grid gap-16', {\n  variants: {\n    size: { xs: 'gap-8', sm: 'gap-12', md: '', lg: '' },\n  },\n  defaultVariants: { size: 'md' },\n});\n\n/** The range length (“7 days”) at the right end of the trigger, left of the chevron: tertiary. */\nexport const datePickerLengthVariants: StaticVariantFn = cva('text-text-tertiary');\n",
+      "sha256": "1dc791818760f51b94384a8ee8377d55934edee86982e551990d7820aada7022"
     },
     {
       "path": "components/date-picker/index.ts",

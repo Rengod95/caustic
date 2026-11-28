@@ -24,12 +24,12 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. Emphasis of the kind tags, in their kind colour: soft (default), solid, outline (border ring, no fill) or ghost (text only).
+- `variant`: soft*, solid, outline, ghost. Emphasis of the kind tags, in their kind colour: soft (default), solid, outline (border ring, no fill) or ghost (text only).
 - `radius`: none*, xs, sm, md, lg, xl. Corner radius of the list; none is its own (the list has no fill, so it shows only with an elevation).
 - `size`: xs, sm, md*, lg.
 
 On `ChangeDetailItem`:
-- `kind`: del, mod*, add. Kind of change: modified, added, deleted.
+- `kind`: mod*, add, del. Kind of change: modified, added, deleted.
 
 ## Props of `ChangeDetail`
 
@@ -56,7 +56,9 @@ Change detail:
 ```tsx
 const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
   <ChangeDetail aria-label="Changes in this revision" {...props}>
-    <ChangeDetailItem {...defined({ kind })} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)" />
+    <ChangeDetailItem
+      {...defined({ kind })} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)"
+    />
     <ChangeDetailItem path="Cards › radius" from="12" to="20" />
     <ChangeDetailItem kind="add" path="Pro › Badge" to="Popular" />
     <ChangeDetailItem kind="del" path="Team › Divider" from="Rectangle 14" />

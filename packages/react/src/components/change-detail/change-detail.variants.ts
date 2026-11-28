@@ -1,9 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ChangeDetailVariantAxes = {
-  variant?: 'soft' | 'solid' | 'outline' | 'ghost';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
@@ -29,7 +29,8 @@ export const changeDetailShapeVariants: VariantFn<ChangeDetailShapeVariantAxes> 
 type ChangeDetailItemVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** One change: 1px divider above every row but the first (border.subtle). */
-export const changeDetailItemVariants: VariantFn<ChangeDetailItemVariantAxes> = cva('grid grid-cols-[auto_1fr] gap-x-8 gap-y-6 border-t border-border-subtle first:border-t-0', {
+export const changeDetailItemVariants: VariantFn<ChangeDetailItemVariantAxes> =
+  cva('grid grid-cols-[auto_1fr] gap-x-8 gap-y-6 border-t border-border-subtle first:border-t-0', {
   variants: {
     size: { xs: 'py-4', sm: 'py-6', md: 'py-8', lg: 'py-10' },
   },
@@ -38,14 +39,15 @@ export const changeDetailItemVariants: VariantFn<ChangeDetailItemVariantAxes> = 
 
 type ChangeDetailKindVariantAxes = {
   kind?: 'mod' | 'add' | 'del';
-  variant?: 'soft' | 'solid' | 'outline' | 'ghost';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
 /** Change tag: the kind in its status colours (mod info, add success, del danger). soft (default) is the status wash with its
  *  1px status edge and semibold status text, so the tag reads at a glance in both themes; solid fills with the status solid
  *  and its on-colour; outline and ghost drop the fill. A fixed 40px width keeps MOD, ADD and DEL, and so every path, in one column. */
-export const changeDetailKindVariants: VariantFn<ChangeDetailKindVariantAxes> = cva('inline-grid w-40 place-items-center self-start rounded-xs px-6 text-caption font-semibold', {
+export const changeDetailKindVariants: VariantFn<ChangeDetailKindVariantAxes> =
+  cva('inline-grid w-40 place-items-center self-start rounded-xs px-6 text-caption font-semibold', {
   variants: {
     kind: {
       mod: 'bg-info-wash text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]',
@@ -85,7 +87,14 @@ export const changeDetailValuesVariants: VariantFn<ChangeDetailValuesVariantAxes
 });
 /** The old value: the danger wash with its edge, status text, struck through. The new value: the success wash with its edge, status text.
  *  Both are raw values; they inherit the parent family and align digits with tabular-nums. */
-export const changeDetailFromVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center gap-4 rounded-xs bg-danger-wash px-6 py-px tabular-nums font-medium text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]');
-export const changeDetailToVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center gap-4 rounded-xs bg-success-wash px-6 py-px tabular-nums font-medium text-success-text no-underline shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]');
-export const changeDetailArrowVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
-export const changeDetailSwatchVariants: (props?: ClassProp | undefined) => string = cva('size-10 shrink-0 rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');
+export const changeDetailFromVariants: StaticVariantFn =
+  cva(
+  'inline-flex items-center gap-4 rounded-xs bg-danger-wash px-6 py-px tabular-nums font-medium text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]',
+);
+export const changeDetailToVariants: StaticVariantFn = cva(
+  'inline-flex items-center gap-4 rounded-xs bg-success-wash px-6 py-px tabular-nums font-medium text-success-text no-underline shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]',
+);
+export const changeDetailArrowVariants: StaticVariantFn = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
+export const changeDetailSwatchVariants: StaticVariantFn = cva(
+  'size-10 shrink-0 rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
+);

@@ -138,7 +138,8 @@ type StepperMarkVariantAxes = {
 //   done      a check stroke, text-secondary
 //   failed    a cross stroke, danger-text
 //   skipped   a dash, text-tertiary
-export const stepperMark: VariantFn<StepperMarkVariantAxes> = cva('relative grid h-(--stepper-line) min-w-(--stepper-glyph) shrink-0 place-items-center [&_svg]:size-(--stepper-glyph)', {
+export const stepperMark: VariantFn<StepperMarkVariantAxes> =
+  cva('relative grid h-(--stepper-line) min-w-(--stepper-glyph) shrink-0 place-items-center [&_svg]:size-(--stepper-glyph)', {
   variants: {
     status: {
       done: 'text-text-secondary',

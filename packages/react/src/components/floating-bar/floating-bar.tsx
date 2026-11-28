@@ -1,5 +1,7 @@
 'use client';
-import { createContext, useContext, useEffect, useRef, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type JSX } from 'react';
+import {
+  createContext, useContext, useEffect, useRef, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -31,7 +33,9 @@ export interface FloatingBarProps extends Omit<ComponentProps<'div'>, 'aria-labe
 }
 
 /** A capsule toolbar floating over the canvas. Compose with FloatingBarGroup, FloatingBarItem and FloatingBarSeparator. */
-export function FloatingBar({ label, size = 'lg', orientation = 'horizontal', variant, radius, shadow, className, children, onKeyDown, onFocus, ...props }: FloatingBarProps): JSX.Element {
+export function FloatingBar({
+  label, size = 'lg', orientation = 'horizontal', variant, radius, shadow, className, children, onKeyDown, onFocus, ...props
+}: FloatingBarProps): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
   const stop = useRef<HTMLElement | null>(null);
 

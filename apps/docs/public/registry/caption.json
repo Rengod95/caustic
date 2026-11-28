@@ -12,8 +12,8 @@
     },
     {
       "path": "components/caption/caption.variants.ts",
-      "content": "import { cva } from 'class-variance-authority';\nimport type { ClassProp } from '../../lib/cva-types.ts';\n\n// The description paragraph (FOUNDATION 글자, 설명은 text-secondary, 메타는 text-tertiary). A caption has no margin of its own:\n// the parent spaces it with gap. size sm is 12 / 18 (small), md is 13 / 18 (body). maxWidth caps the line at 60ch, the measure\n// SectionHeader uses for its description.\nexport const captionVariants: (props?: ({ size?: \"md\" | \"sm\" | null | undefined; muted?: boolean | null | undefined; maxWidth?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('m-0 font-ui', {\n  variants: {\n    size: { sm: 'text-small', md: 'text-body' },\n    muted: { true: 'text-text-tertiary', false: 'text-text-secondary' },\n    maxWidth: { true: 'max-w-[60ch]', false: '' },\n  },\n  defaultVariants: { size: 'md', muted: false, maxWidth: false },\n});\n",
-      "sha256": "808fe54d6004a69b85e8470a48f35e5bfb35a5a542f663504c91807a2819b6d2"
+      "content": "import { cva } from 'class-variance-authority';\nimport type { VariantFn } from '../../lib/cva-types.ts';\n\ntype CaptionVariantAxes = { size?: 'sm' | 'md'; muted?: boolean; maxWidth?: boolean };\n\n// The description paragraph (FOUNDATION 글자, 설명은 text-secondary, 메타는 text-tertiary). A caption has no margin of its own:\n// the parent spaces it with gap. size sm is 12 / 18 (small), md is 13 / 18 (body). maxWidth caps the line at 60ch, the measure\n// SectionHeader uses for its description.\nexport const captionVariants: VariantFn<CaptionVariantAxes> = cva('m-0 font-ui', {\n  variants: {\n    size: { sm: 'text-small', md: 'text-body' },\n    muted: { true: 'text-text-tertiary', false: 'text-text-secondary' },\n    maxWidth: { true: 'max-w-[60ch]', false: '' },\n  },\n  defaultVariants: { size: 'md', muted: false, maxWidth: false },\n});\n",
+      "sha256": "7645dda49f43cf86714376238dcd1ed12fc1474ad91e542bacc49feaf1fbcfdd"
     },
     {
       "path": "components/caption/index.ts",

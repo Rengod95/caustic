@@ -40,7 +40,9 @@ export interface MessageProps extends Omit<ComponentProps<'div'>, 'children'> {
 const COPIED_FOR_MS = 1500;
 
 /** One turn of the transcript: a bubble with prose, and an optional meta row with copy and retry. */
-export function Message({ variant, radius, size, streaming = false, meta, onCopy, onRetry, copyLabel, retryLabel, className, children, ...props }: MessageProps): JSX.Element {
+export function Message({
+  variant, radius, size, streaming = false, meta, onCopy, onRetry, copyLabel, retryLabel, className, children, ...props
+}: MessageProps): JSX.Element {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;

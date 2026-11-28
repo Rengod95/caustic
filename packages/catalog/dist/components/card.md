@@ -27,7 +27,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline, ghost, surface*. Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge.
+- `variant`: surface*, solid, subtle, soft, outline, ghost. Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge.
 - `radius`: none, xs, sm, md*, lg, xl. Root corner radius by radius token. md (14) is the card default. Cards take no full corner.
 - `shadow`: none*, sm, md, lg. Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); the subtle and outline edges still show.
 - `flush`: true, false*.
@@ -35,10 +35,10 @@ The default value is marked with *.
 - `size`: xs, sm, md*, lg.
 
 On `CardHeader`:
-- `headerAlign`: center, start*.
+- `headerAlign`: start*, center.
 
 On `CardFooter`:
-- `footer`: start*, end, block, divided.
+- `footer`: start*, end, divided, block.
 
 ## Props of `Card`
 

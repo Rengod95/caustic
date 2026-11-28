@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, subtleEdgeClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // GradientEditor.Strip. The part's common props map onto axes with their own names (barSize, stripRadius, barVariant)
 // so they do not shadow the GradientEditor root axes.
@@ -52,7 +52,7 @@ export const gradientStripBarVariants: VariantFn<GradientStripBarVariantAxes> = 
   },
 );
 
-export const gradientStripStopVariants: (props?: ClassProp | undefined) => string = cva(
+export const gradientStripStopVariants: StaticVariantFn = cva(
   [
     'group absolute top-full left-(--stop-pos) h-auto w-stop-handle pt-20 pb-4 -translate-x-1/2 -translate-y-6 cursor-grab touch-none rounded-sm outline-none',
     // The swatch covers three sides of the stop box, so the focus ring is drawn on the swatch (below).
@@ -60,14 +60,14 @@ export const gradientStripStopVariants: (props?: ClassProp | undefined) => strin
   ],
 );
 
-export const gradientStripStemVariants: (props?: ClassProp | undefined) => string = cva(
+export const gradientStripStemVariants: StaticVariantFn = cva(
   'pointer-events-none absolute top-0 left-1/2 h-8 w-2 -translate-x-1/2 bg-control-thumb shadow-[0_0_0_0.5px_var(--cs-color-swatch-edge)] in-data-[disabled]:bg-border-subtle',
 );
 
 // The swatch is the batch thumb (owner 2026-10-27): no white ring, a swatch.edge hairline and the stronger thumb shadow
 // (thumb + thumb-sm). The selected stop has no mark of its own (owner 2026-10-27): the editor's stop row shows it.
 // Focus draws the focus ring.
-export const gradientStripSwatchVariants: (props?: ClassProp | undefined) => string = cva(
+export const gradientStripSwatchVariants: StaticVariantFn = cva(
   [
     'pointer-events-none absolute top-6 left-0 size-stop-handle rounded-sm bg-(--stop-color)',
     'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',

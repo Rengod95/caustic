@@ -25,7 +25,7 @@
 The default value is marked with *.
 
 - `scrollbar`: hover*, always.
-- `orientation`: both, horizontal, vertical*. Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.
+- `orientation`: vertical*, horizontal, both. Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.
 - `fade`: true, false*.
 
 ## Props of `ScrollArea`

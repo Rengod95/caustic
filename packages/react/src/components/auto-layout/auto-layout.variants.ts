@@ -1,11 +1,12 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type AutoLayoutVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // Disabled is a colour, not opacity: every control draws its own disabled colours; the quiet labels take disabled text.
 // One common prop (lib/common-props.ts): size, the spacing between and inside the columns (md = the own 16 / 12). The block is bare: no face.
-export const autoLayoutVariants: VariantFn<AutoLayoutVariantAxes> = cva('group/auto-layout grid grid-cols-[repeat(auto-fit,minmax(min(100%,var(--cs-size-popover-md)),1fr))] font-ui', {
+export const autoLayoutVariants: VariantFn<AutoLayoutVariantAxes> =
+  cva('group/auto-layout grid grid-cols-[repeat(auto-fit,minmax(min(100%,var(--cs-size-popover-md)),1fr))] font-ui', {
   variants: {
     size: { xs: 'gap-8', sm: 'gap-12', md: 'gap-16', lg: 'gap-20' },
   },
@@ -20,9 +21,9 @@ export const autoLayoutColumn: VariantFn<AutoLayoutColumnVariantAxes> = cva('gri
   defaultVariants: { size: 'md' },
 });
 
-export const autoLayoutHeading: (props?: ClassProp | undefined) => string = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/auto-layout:text-text-disabled');
+export const autoLayoutHeading: StaticVariantFn = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/auto-layout:text-text-disabled');
 
-export const autoLayoutRow: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between text-small text-text group-aria-disabled/auto-layout:text-text-disabled');
+export const autoLayoutRow: StaticVariantFn = cva('flex items-center justify-between text-small text-text group-aria-disabled/auto-layout:text-text-disabled');
 
 type AutoLayoutPreviewVariantAxes = {
   flow?: 'row' | 'column' | 'grid' | 'free';

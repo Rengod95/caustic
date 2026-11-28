@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type TokenDiffVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -25,11 +25,11 @@ export const tokenDiffKeyVariants: VariantFn<TokenDiffKeyVariantAxes> = cva('fle
 });
 
 /** A dotted divider.line leader from the end of the name to the values (2px dots every 6px), so a value reads back to its name. */
-export const tokenDiffLeaderVariants: (props?: ClassProp | undefined) => string = cva(
+export const tokenDiffLeaderVariants: StaticVariantFn = cva(
   'h-6 min-w-8 flex-1 bg-[radial-gradient(circle,var(--cs-color-border)_1px,transparent_1px)] bg-size-[calc(var(--spacing)*6)_calc(var(--spacing)*6)] bg-position-[right_center] bg-repeat-x',
 );
 
-type TokenDiffFromVariantAxes = { variant?: 'soft' | 'solid' | 'outline' | 'ghost'; radius?: Radius };
+type TokenDiffFromVariantAxes = { variant?: 'solid' | 'soft' | 'outline' | 'ghost'; radius?: Radius };
 
 // The old and new values. variant: soft = the diff fills and texts (the specimen); solid = danger.solid / success.solid with
 // their on colours; outline = the diff texts in a 1px danger / success border; ghost = the diff texts alone.
@@ -48,8 +48,8 @@ export const tokenDiffFromVariants: VariantFn<TokenDiffFromVariantAxes> = cva('m
   ],
   defaultVariants: { variant: 'soft', radius: 'xs' },
 });
-export const tokenDiffArrowVariants: (props?: ClassProp | undefined) => string = cva('ml-8 text-text-tertiary');
-type TokenDiffToVariantAxes = { variant?: 'soft' | 'solid' | 'outline' | 'ghost'; radius?: Radius };
+export const tokenDiffArrowVariants: StaticVariantFn = cva('ml-8 text-text-tertiary');
+type TokenDiffToVariantAxes = { variant?: 'solid' | 'soft' | 'outline' | 'ghost'; radius?: Radius };
 
 export const tokenDiffToVariants: VariantFn<TokenDiffToVariantAxes> = cva('ml-8 rounded-xs px-4 no-underline tabular-nums', {
   variants: {

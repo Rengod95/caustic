@@ -60,7 +60,7 @@ export const canvasRulerMarkVariants: VariantFn<CanvasRulerMarkVariantAxes> = cv
 
 type CanvasRulerBandVariantAxes = {
   orientation?: 'horizontal' | 'vertical' | 'corner';
-  variant?: 'soft' | 'outline' | 'ghost' | 'solid';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
 };
 
 /**
@@ -92,7 +92,8 @@ type CanvasRulerBandLabelVariantAxes = {
  * Range end values (owner B): the selection's start and end in the info text colour (text-info-text), set just outside each
  * end on the strip fill so the regular numbers under them drop out. Vertical labels read bottom-to-top like the marks.
  */
-export const canvasRulerBandLabelVariants: VariantFn<CanvasRulerBandLabelVariantAxes> = cva('absolute bg-surface-raised tabular-nums text-code-sm whitespace-nowrap text-info-text', {
+export const canvasRulerBandLabelVariants: VariantFn<CanvasRulerBandLabelVariantAxes> =
+  cva('absolute bg-surface-raised tabular-nums text-code-sm whitespace-nowrap text-info-text', {
   variants: {
     orientation: {
       horizontal: 'top-2 px-2',

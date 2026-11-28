@@ -121,7 +121,9 @@ export interface ChoiceGroupItemProps extends Omit<ComponentProps<'button'>, 'va
   priceUnit?: ReactNode;
 }
 
-export function ChoiceGroupItem({ value, title, description, icon, price, priceUnit, disabled, className, onClick, ...props }: ChoiceGroupItemProps): JSX.Element {
+export function ChoiceGroupItem({
+  value, title, description, icon, price, priceUnit, disabled, className, onClick, ...props
+}: ChoiceGroupItemProps): JSX.Element {
   const ctx = useContext(GroupCtx);
   const multiple = ctx.type === 'multiple';
   const checked = multiple ? Array.isArray(ctx.value) && ctx.value.includes(value) : ctx.value === value;

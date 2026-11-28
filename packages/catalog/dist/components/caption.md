@@ -33,7 +33,7 @@ The default value is marked with *.
 
 ## Props of `Caption`
 
-- `as`: `'div' | 'p' | 'span'`, default `p`. Element to render. Default p.
+- `as`: `'p' | 'div' | 'span'`, default `p`. Element to render. Default p.
 - `children`: `ReactNode`. The text: one or two sentences.
 - `role`: `AriaRole`. Passes through to the element. role="alert" for error text that appears after an action; it follows the same colour rule.
 

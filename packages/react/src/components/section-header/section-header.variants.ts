@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type SectionHeaderVariantAxes = { divided?: boolean };
 
@@ -12,7 +12,7 @@ export const sectionHeaderVariants: VariantFn<SectionHeaderVariantAxes> = cva('f
 });
 
 /** The kicker: always muted (text-tertiary), uppercase caption type. */
-export const sectionHeaderEyebrow: (props?: ClassProp | undefined) => string = cva('font-ui text-caption font-medium uppercase text-text-tertiary');
+export const sectionHeaderEyebrow: StaticVariantFn = cva('font-ui text-caption font-medium uppercase text-text-tertiary');
 
 type SectionHeaderTitleVariantAxes = { size?: 'sm' | 'md' | 'lg' };
 

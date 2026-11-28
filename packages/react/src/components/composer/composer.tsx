@@ -1,6 +1,9 @@
 'use client';
 import { ArrowUp, LoaderCircle, Plus, X } from '../../icons/index.ts';
-import { Children, Fragment, isValidElement, useRef, type ComponentProps, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref, type JSX } from 'react';
+import {
+  Children, Fragment, isValidElement, useRef, type ComponentProps, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Button, type ButtonProps } from '../button/button.tsx';

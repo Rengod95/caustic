@@ -24,7 +24,7 @@
 
 The default value is marked with *.
 
-- `gap`: none, xs, sm, md, lg, xl, auto*.
+- `gap`: auto*, none, xs, sm, md, lg, xl.
 
 ## Props of `FileUpload`
 

@@ -21,7 +21,7 @@ const CARD_HEAD = 'rounded-[inherit] px-inset-regular-x focus-visible:rounded-[i
 const CARD_VARIANTS = ['separated', 'solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
 
 type AccordionVariantAxes = {
-  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'flush' | 'separated';
   gap?: Gap;
 };
 
@@ -36,7 +36,7 @@ export const accordionVariants: VariantFn<AccordionVariantAxes> = cva('grid w-fu
 });
 
 type AccordionItemVariantAxes = {
-  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'flush' | 'separated';
   radius?: BlockRadius;
   shadow?: Shadow;
 };
@@ -69,7 +69,7 @@ export const accordionItemVariants: VariantFn<AccordionItemVariantAxes> = cva('t
 
 type AccordionTriggerVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
-  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'flush' | 'separated';
 };
 
 /** Header row; size steps its height and type. Hover fills the row with fill-hover (an overlay; the solid card has none) and
@@ -106,7 +106,7 @@ export const accordionTriggerVariants: VariantFn<AccordionTriggerVariantAxes> = 
 export const accordionGlyphClass = 'shrink-0 text-text-tertiary group-disabled:text-text-disabled';
 
 type AccordionHeaderVariantAxes = {
-  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'flush' | 'separated';
 };
 
 /** h3 header around the trigger: on a card it passes the item's corners down to the trigger, square at the bottom while
@@ -127,7 +127,7 @@ export const accordionHeaderVariants: VariantFn<AccordionHeaderVariantAxes> = cv
 });
 
 type AccordionContentVariantAxes = {
-  variant?: 'flush' | 'separated' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'flush' | 'separated';
 };
 
 /** The body. Its height animates in the motion Collapse (accordion.tsx), so the padding sits here, inside the animated

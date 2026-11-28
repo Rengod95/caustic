@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, type Variant, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Timeline (foundation 2.0; round 3 merge of checkpoint-timeline, revision-history and list-activity). One vertical spine with
 // one entry per row, newest first. Each entry takes one of three layouts, picked by what it shows:
@@ -22,7 +22,7 @@ const RING = 'shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]';
 /* ── row layout (selectionMode="single") ───────────────────────────────────────────────────────────────────────────── */
 
 // Rows are separated by --timeline-gap (default 2px) so a chosen or hovered row never touches its neighbour; the spine bridges it.
-export const timelineRowListVariants: (props?: ClassProp | undefined) => string = cva('gap-(--timeline-gap)');
+export const timelineRowListVariants: StaticVariantFn = cva('gap-(--timeline-gap)');
 
 type TimelineRowVariantAxes = { rise?: boolean; variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -58,9 +58,11 @@ export const timelineRowVariants: VariantFn<TimelineRowVariantAxes> = cva(
 
 /** The spine of a row: 1px border-strong through the node centre (8px inset + half the 22px cell), half the item gap past each row edge to
  *  bridge the row gap; the first row starts at its middle and the last ends at its middle. */
-export const timelineRowSpineVariants: (props?: ClassProp | undefined) => string = cva('absolute -top-[calc(var(--timeline-gap)/2)] -bottom-[calc(var(--timeline-gap)/2)] left-[calc(var(--spacing)*19)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2');
+export const timelineRowSpineVariants: StaticVariantFn = cva(
+  'absolute -top-[calc(var(--timeline-gap)/2)] -bottom-[calc(var(--timeline-gap)/2)] left-[calc(var(--spacing)*19)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2',
+);
 
-export const timelineRowNodeVariants: (props?: ClassProp | undefined) => string = cva('grid h-full place-items-center');
+export const timelineRowNodeVariants: StaticVariantFn = cva('grid h-full place-items-center');
 
 type TimelineRowTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -71,18 +73,20 @@ export const timelineRowTitleVariants: VariantFn<TimelineRowTitleVariantAxes> = 
 type TimelineRowDetailVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // The detail and the time take --row-sub: text-tertiary, or on the inverted (solid) chosen row the inverse text at 75%.
-export const timelineRowDetailVariants: VariantFn<TimelineRowDetailVariantAxes> = cva('block font-ui font-normal text-(--row-sub) transition-colors duration-quick ease-standard', {
+export const timelineRowDetailVariants: VariantFn<TimelineRowDetailVariantAxes> =
+  cva('block font-ui font-normal text-(--row-sub) transition-colors duration-quick ease-standard', {
   variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' } },
   defaultVariants: { size: 'md' },
 });
 type TimelineRowTimeVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-export const timelineRowTimeVariants: VariantFn<TimelineRowTimeVariantAxes> = cva('font-ui font-normal tabular-nums text-(--row-sub) transition-colors duration-quick ease-standard', {
+export const timelineRowTimeVariants: VariantFn<TimelineRowTimeVariantAxes> =
+  cva('font-ui font-normal tabular-nums text-(--row-sub) transition-colors duration-quick ease-standard', {
   variants: { size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' } },
   defaultVariants: { size: 'md' },
 });
 /** Trailing check cell: kept on every row so the times align; the check shows on the chosen entry (text takes the inverted colour). */
-export const timelineCheckVariants: (props?: ClassProp | undefined) => string = cva('inline-grid size-icon-sm shrink-0 place-items-center text-text [&_svg]:size-full');
+export const timelineCheckVariants: StaticVariantFn = cva('inline-grid size-icon-sm shrink-0 place-items-center text-text [&_svg]:size-full');
 
 /* ── marker layout (an Avatar or an icon disc) ─────────────────────────────────────────────────────────────────────── */
 
@@ -161,18 +165,18 @@ export const timelineMarkerBodyVariants: VariantFn<TimelineMarkerBodyVariantAxes
   defaultVariants: { size: 'md' },
 });
 
-export const timelineStrongVariants: (props?: ClassProp | undefined) => string = cva('font-medium text-text');
+export const timelineStrongVariants: StaticVariantFn = cva('font-medium text-text');
 
 /** A quoted comment: a hairline card with a 2px border-strong rule inside its start edge, so it reads as quoted words. The rule is an
  *  inset shadow (no layout shift) and flips with the direction. The card is opaque surface (2.0 has no translucent faces). */
-export const timelineQuoteVariants: (props?: ClassProp | undefined) => string = cva([
+export const timelineQuoteVariants: StaticVariantFn = cva([
   'mt-8 rounded-md bg-surface px-12 py-10 font-ui text-body text-text',
   'shadow-[inset_2px_0_0_var(--cs-color-border-strong),0_0_0_1px_var(--cs-color-border-subtle)]',
   'rtl:shadow-[inset_-2px_0_0_var(--cs-color-border-strong),0_0_0_1px_var(--cs-color-border-subtle)]',
 ]);
 
 /** The time of a feed entry: on its own line under the sentence or the quote. */
-export const timelineMarkerTimeVariants: (props?: ClassProp | undefined) => string = cva('mt-2 block font-ui text-caption text-text-tertiary');
+export const timelineMarkerTimeVariants: StaticVariantFn = cva('mt-2 block font-ui text-caption text-text-tertiary');
 
 /* ── node layout (default) ─────────────────────────────────────────────────────────────────────────────────────────── */
 
@@ -195,7 +199,8 @@ export const timelineItemVariants: VariantFn<TimelineItemVariantAxes> = cva('gro
 type TimelineSpineVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The spine: 1px line from below the node to the row bottom, centred under the node; hidden on the last entry. */
-export const timelineSpineVariants: VariantFn<TimelineSpineVariantAxes> = cva('absolute bottom-0 left-[calc(var(--spacing)*8.5)] top-check w-[1px] bg-border group-last:hidden', {
+export const timelineSpineVariants: VariantFn<TimelineSpineVariantAxes> =
+  cva('absolute bottom-0 left-[calc(var(--spacing)*8.5)] top-check w-[1px] bg-border group-last:hidden', {
   variants: {
     size: {
       xs: 'top-14 left-[calc(var(--spacing)*6.5)]',
@@ -238,7 +243,7 @@ export const timelineDotVariants: VariantFn<TimelineDotVariantAxes> = cva('inlin
 });
 
 /** The node body: the item gap (--timeline-gap) is its bottom padding, so the spine runs through it. */
-export const timelineBodyVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 pb-(--timeline-gap)');
+export const timelineBodyVariants: StaticVariantFn = cva('min-w-0 pb-(--timeline-gap)');
 
 type TimelineTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -264,7 +269,7 @@ export const timelineTimeVariants: VariantFn<TimelineTimeVariantAxes> = cva('fon
 /* ── root (last, so its defaults are the spec defaults) ────────────────────────────────────────────────────────────── */
 
 /** The list: no gap in the node and marker layouts (entries carry their own bottom padding); the row layout adds its 2px gap. */
-export const timelineListVariants: (props?: ClassProp | undefined) => string = cva('m-0 grid list-none gap-0 p-0');
+export const timelineListVariants: StaticVariantFn = cva('m-0 grid list-none gap-0 p-0');
 
 type TimelineVariantAxes = { radius?: Radius };
 

@@ -187,7 +187,8 @@ export function PaintWell({
           <>
           <div data-slot="paint-well-hex" aria-busy={isReadOnly('hex') || undefined} data-readonly={isReadOnly('hex') || undefined} {...contract.wrapAttrs('hex')} className="min-w-0">
             <Input
-              aria-label={labels.hex} {...defined({ size })} variant="outline" prefix="#" className={hexInputClass} invalid={hexField.invalid} disabled={isDisabled('hex')}
+              aria-label={labels.hex} {...defined({ size })} variant="outline" prefix="#" className={hexInputClass} invalid={hexField.invalid}
+              disabled={isDisabled('hex')}
               placeholder={isMixed('hex') ? labels.mixed : undefined}
               aria-describedby={hasMessage ? messageId : contract.describedBy('hex')}
               data-field="hex" data-dirty={contract.isDirty('hex') || undefined}

@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Variant, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
-export const paginationVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-center gap-4 font-ui');
+export const paginationVariants: StaticVariantFn = cva('flex flex-wrap items-center gap-4 font-ui');
 
 type PaginationButtonVariantAxes = { variant?: Variant; radius?: Radius; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -51,4 +51,4 @@ export const paginationStepVariants: VariantFn<PaginationStepVariantAxes> = cva(
   defaultVariants: { stepLabel: 'text' },
 });
 
-export const paginationGap: (props?: ClassProp | undefined) => string = cva('px-4 font-ui text-body text-text-tertiary');
+export const paginationGap: StaticVariantFn = cva('px-4 font-ui text-body text-text-tertiary');

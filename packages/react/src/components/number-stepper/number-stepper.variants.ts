@@ -3,7 +3,7 @@ import { fieldDisabledClass, fieldFaceVarClass, fieldHeightClass, fieldInvalidCl
 import type { VariantFn } from '../../lib/cva-types.ts';
 import type { Variant } from '../../lib/common-props.ts';
 
-type NumberStepperVariantAxes = { variant?: Variant; size?: 'md' | 'sm' | 'lg' | 'xs' };
+type NumberStepperVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // The form quantity field (− value +).
 // The field family (stepper, tag-input, textarea): variant picks the face, and the --field-* slots hold its edge and fill.

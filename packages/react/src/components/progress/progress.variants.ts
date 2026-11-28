@@ -56,7 +56,8 @@ export const progressVariants: VariantFn<ProgressVariantAxes> = cva('relative ov
 type ProgressIndicatorVariantAxes = { tone?: Tone };
 
 // --cs-progress is the value (a registered <percentage>, so the ring can transition it; see progressRingIndicator).
-export const progressIndicator: VariantFn<ProgressIndicatorVariantAxes> = cva('block h-full w-(--cs-progress) rounded-[inherit] transition-[width] duration-base ease-standard', {
+export const progressIndicator: VariantFn<ProgressIndicatorVariantAxes> =
+  cva('block h-full w-(--cs-progress) rounded-[inherit] transition-[width] duration-base ease-standard', {
   variants: {
     tone: { neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid', danger: 'bg-danger-solid', info: 'bg-info-solid' },
   },

@@ -25,7 +25,7 @@
 
 The default value is marked with *.
 
-- `orientation`: horizontal, vertical*. Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.
+- `orientation`: vertical*, horizontal. Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.
 - `disabled`: false*, true.
 
 ## Props of `ResizeHandle`

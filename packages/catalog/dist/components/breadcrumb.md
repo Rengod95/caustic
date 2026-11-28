@@ -25,7 +25,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft, outline, ghost*. The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.
+- `variant`: ghost*, soft, outline, solid. The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.
 - `radius`: none, xs, sm*, md, lg, xl. Item and current-page corner radius; default sm. The row corners sit one step up.
 - `size`: xs, sm, md*, lg.
 

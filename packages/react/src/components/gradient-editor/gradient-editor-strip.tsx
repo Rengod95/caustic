@@ -33,7 +33,9 @@ export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'o
  * GradientEditor.Strip: the color-stop track of a gradient; press the bar to add a stop, drag a handle to move it.
  * GradientEditor renders it under the preview; it also works on its own.
  */
-export function GradientEditorStrip({ variant, radius, size, stopLabel, stops, selected, disabled = false, onStopsChange, onSelectedChange, className, style, ...props }: GradientEditorStripProps): JSX.Element {
+export function GradientEditorStrip({
+  variant, radius, size, stopLabel, stops, selected, disabled = false, onStopsChange, onSelectedChange, className, style, ...props
+}: GradientEditorStripProps): JSX.Element {
   const [current, setCurrent] = useControllableState<number | undefined>({ value: selected, defaultValue: undefined, onChange: i => { if (i !== undefined) onSelectedChange?.(i); } });
   const rootRef = useRef<HTMLDivElement>(null);
   const drag = useRef<number | null>(null);

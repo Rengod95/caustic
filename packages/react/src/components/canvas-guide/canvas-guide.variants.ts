@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type CanvasGuideVariantAxes = {
   kind?: 'smart' | 'user' | 'measure' | 'snap';
@@ -18,7 +18,8 @@ type CanvasGuideVariantAxes = {
  *                   the line (a measure keeps its label).
  *   radius          the line box (full: round line ends, owner B). size: the stroke, 1px up to md, 2px at lg.
  */
-export const canvasGuideVariants: VariantFn<CanvasGuideVariantAxes> = cva('pointer-events-none absolute top-(--rect-t) right-(--rect-r) bottom-(--rect-b) left-(--rect-l) z-10', {
+export const canvasGuideVariants: VariantFn<CanvasGuideVariantAxes> =
+  cva('pointer-events-none absolute top-(--rect-t) right-(--rect-r) bottom-(--rect-b) left-(--rect-l) z-10', {
   variants: {
     kind: {
       smart: 'bg-category-pink',
@@ -48,4 +49,7 @@ export const canvasGuideVariants: VariantFn<CanvasGuideVariantAxes> = cva('point
 });
 
 /** Measurement value, centered on the line, with a 1px canvas.artboard halo so its edge holds over busy work (owner A). */
-export const canvasGuideLabelVariants: (props?: ClassProp | undefined) => string = cva('relative z-10 inline-flex h-16 items-center rounded-xs bg-category-pink px-4 tabular-nums text-code-sm font-semibold whitespace-nowrap text-canvas-guide-on shadow-[0_0_0_1px_var(--cs-color-canvas-artboard)]');
+export const canvasGuideLabelVariants: StaticVariantFn =
+  cva(
+  'relative z-10 inline-flex h-16 items-center rounded-xs bg-category-pink px-4 tabular-nums text-code-sm font-semibold whitespace-nowrap text-canvas-guide-on shadow-[0_0_0_1px_var(--cs-color-canvas-artboard)]',
+);

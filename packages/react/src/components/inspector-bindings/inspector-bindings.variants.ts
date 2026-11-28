@@ -1,9 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, subtleEdgeClass, type BlockRadius, type Variant } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** The stack of binding rows and the add row. */
-export const inspectorBindingsVariants: (props?: ClassProp | undefined) => string = cva('grid gap-8 font-ui');
+export const inspectorBindingsVariants: StaticVariantFn = cva('grid gap-8 font-ui');
 
 type InspectorBindingsFrameVariantAxes = { radius?: BlockRadius };
 
@@ -32,9 +32,9 @@ export const inspectorBindingsRowVariants: VariantFn<InspectorBindingsRowVariant
   },
 );
 
-export const inspectorBindingsPropertyVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 items-center gap-6 text-small font-medium text-text-secondary');
+export const inspectorBindingsPropertyVariants: StaticVariantFn = cva('flex min-w-0 items-center gap-6 text-small font-medium text-text-secondary');
 
-export const inspectorBindingsPropertyIconVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
+export const inspectorBindingsPropertyIconVariants: StaticVariantFn = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
 
 type InspectorBindingsActionVariantAxes = { reveal?: boolean };
 
@@ -112,9 +112,11 @@ export const inspectorBindingsGlyphVariants: VariantFn<InspectorBindingsGlyphVar
 });
 
 /** Token color: an 18px square with a 1px inset ring; the fill is the --swatch custom property. */
-export const inspectorBindingsSwatchVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-check flex-none rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]');
+export const inspectorBindingsSwatchVariants: StaticVariantFn = cva(
+  'inline-flex size-check flex-none rounded-xs bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
+);
 
-export const inspectorBindingsNameVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate');
+export const inspectorBindingsNameVariants: StaticVariantFn = cva('min-w-0 truncate');
 
 type InspectorBindingsContextVariantAxes = { binding?: 'bound' | 'mixed' };
 
@@ -125,7 +127,8 @@ type InspectorBindingsContextVariantAxes = { binding?: 'bound' | 'mixed' };
  * (round 5), so screen readers still read it; the card grows by one line under the pointer. A mixed row's line explains
  * the state and is always shown.
  */
-export const inspectorBindingsContextVariants: VariantFn<InspectorBindingsContextVariantAxes> = cva('col-span-full flex flex-wrap gap-8 text-small text-text-tertiary', {
+export const inspectorBindingsContextVariants: VariantFn<InspectorBindingsContextVariantAxes> =
+  cva('col-span-full flex flex-wrap gap-8 text-small text-text-tertiary', {
   variants: {
     binding: {
       bound: 'sr-only group-hover/row:not-sr-only group-focus-within/row:not-sr-only pointer-coarse:not-sr-only',

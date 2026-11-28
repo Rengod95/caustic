@@ -26,7 +26,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost, bare. bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).
+- `variant`: solid, outline*, subtle, soft, ghost, bare. bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).
 - `radius`: none, xs, sm, md, lg, xl, full. Corner radius of the field by radius token. xl (the default) keeps the box radius: xl for the field variants, the size radius for soft; any other value replaces it.
 - `size`: xs, sm, md*, lg.
 

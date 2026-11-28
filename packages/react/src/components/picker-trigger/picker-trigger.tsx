@@ -37,7 +37,9 @@ export function PickerTriggerChevron({ kind = 'select' }: { kind?: 'select' | 'd
  * The field-looking button that opens a picker. It carries no popup logic. variant="soft" is the inspector appearance
  * (the sunken 32px well of an inspector row; was InspectorSelect).
  */
-export function PickerTrigger({ variant, radius, size, leading, trailing, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props }: PickerTriggerProps): JSX.Element {
+export function PickerTrigger({
+  variant, radius, size, leading, trailing, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props
+}: PickerTriggerProps): JSX.Element {
   const Comp = asChild ? Slot : 'button';
   const hasValue = children != null && children !== false && children !== '';
   return (

@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** The geometry block: one default design, a bare column of rows 8px apart. Digits are tabular, so the readouts line up. It takes no styling props. */
-export const positionSizeVariants: (props?: ClassProp | undefined) => string = cva('grid gap-8 font-ui tabular-nums');
+export const positionSizeVariants: StaticVariantFn = cva('grid gap-8 font-ui tabular-nums');
 
 type PositionSizeRowVariantAxes = { row?: 'position' | 'size' };
 
@@ -14,7 +14,7 @@ export const positionSizeRow: VariantFn<PositionSizeRowVariantAxes> = cva('grid 
 });
 
 /** Row 3: the flips at the start, the constraints button at the end. */
-export const positionSizeTurnRow: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between gap-6');
+export const positionSizeTurnRow: StaticVariantFn = cva('flex items-center justify-between gap-6');
 
 type PositionSizeModeVariantAxes = { mode?: 'fill' | 'hug' | 'mixed' };
 
@@ -41,7 +41,7 @@ export const positionSizeMode: VariantFn<PositionSizeModeVariantAxes> = cva(
 /** The flip chips: ghost chips (Chip variant ghost) made soft when off (owner 2026-10-28, option 3): a neutral.tint fill
  *  like the mode pills, tertiary text and neutral.graphic glyphs, neutral.hover and primary text under the pointer; on,
  *  they take the chip's neutral selection, which re-points both. */
-export const positionSizeFlip: (props?: ClassProp | undefined) => string = cva([
+export const positionSizeFlip: StaticVariantFn = cva([
   'transition-control',
   'not-aria-pressed:not-disabled:bg-surface-muted not-aria-pressed:not-disabled:hover:bg-fill-hover not-aria-pressed:not-disabled:active:bg-fill-pressed',
   'not-aria-pressed:not-disabled:text-text-tertiary not-aria-pressed:not-disabled:[&_svg]:text-text-tertiary not-aria-pressed:not-disabled:hover:text-text',

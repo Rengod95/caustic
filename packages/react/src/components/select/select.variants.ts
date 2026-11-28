@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { subtleEdgeClass, type Variant } from '../../lib/common-props.ts';
 import { fieldHeightClass } from '../../lib/field-face.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // The trigger wears the Input's faces, state for state (input.variants.ts), so a Select beside an Input in a Field reads as
 // one family: no hover step on an edge or a fill, focus and an open list add the focus ring and keep the face.
@@ -16,7 +16,7 @@ const EDGE_RING = 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible
  * fill-hover overlay over that layer. A disabled chosen option is surface-muted (the disabled fill) with disabled text.
  * Applied after the menu item classes so it wins over them.
  */
-export const selectOptionVariants: (props?: ClassProp | undefined) => string = cva([
+export const selectOptionVariants: StaticVariantFn = cva([
   'data-[selected]:not-data-[disabled]:bg-fill-selected',
   'data-[selected]:not-data-[disabled]:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
   'data-[selected]:not-data-[disabled]:data-[highlighted]:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
@@ -24,7 +24,9 @@ export const selectOptionVariants: (props?: ClassProp | undefined) => string = c
 ]);
 
 /** Trailing check of the chosen option, at the menu end position. Secondary text; disabled colour. */
-export const selectCheckVariants: (props?: ClassProp | undefined) => string = cva('ml-auto inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled animate-pop [&_svg]:size-icon-sm');
+export const selectCheckVariants: StaticVariantFn = cva(
+  'ml-auto inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled animate-pop [&_svg]:size-icon-sm',
+);
 
 type SelectTriggerVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
 

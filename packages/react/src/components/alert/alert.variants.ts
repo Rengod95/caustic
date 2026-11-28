@@ -37,7 +37,7 @@ const GHOST = {
 } as const;
 
 type AlertVariantAxes = {
-  variant?: 'outline' | 'subtle' | 'soft' | 'ghost';
+  variant?: 'subtle' | 'soft' | 'outline' | 'ghost';
   tone?: Tone;
   trailing?: boolean;
   both?: boolean;
@@ -75,7 +75,7 @@ export const alertVariants: VariantFn<AlertVariantAxes> = cva(
 );
 
 type AlertIconVariantAxes = {
-  variant?: 'outline' | 'subtle' | 'soft' | 'ghost';
+  variant?: 'subtle' | 'soft' | 'outline' | 'ghost';
   tone?: Tone;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };

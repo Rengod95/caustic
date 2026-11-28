@@ -28,7 +28,9 @@ export interface FrameLabelProps extends Omit<ComponentProps<'div'>, 'children'>
 }
 
 /** The name and size of a frame, written above it on the canvas. Decorative over the canvas: the name is also the layer name. */
-export function FrameLabel({ kind = 'artboard', name, dimensions, size, selected = false, rect, variant, radius, padding, className, style, ...props }: FrameLabelProps): JSX.Element {
+export function FrameLabel({
+  kind = 'artboard', name, dimensions, size, selected = false, rect, variant, radius, padding, className, style, ...props
+}: FrameLabelProps): JSX.Element {
   return (
     <div
       aria-hidden

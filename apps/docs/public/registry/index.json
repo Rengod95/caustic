@@ -1240,6 +1240,7 @@
         "icons/lib/types.ts",
         "icons/sets/solar.ts",
         "icons/status-tone.ts",
+        "icons/status-tone.ts-E",
         "icons/ICONS-NOTICE.md"
       ],
       "dependencies": {
@@ -1719,6 +1720,7 @@
         "hook-use-scrub",
         "input",
         "lib-cn",
+        "lib-common-props",
         "lib-cva-types",
         "lib-field-face"
       ]
@@ -2659,6 +2661,7 @@
         "field",
         "input",
         "lib-cn",
+        "lib-common-props",
         "lib-cva-types",
         "lib-field-face"
       ]

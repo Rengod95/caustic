@@ -1,18 +1,18 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** Outer wrapper: stacks an outside heading, lists and a footer note. */
-export const listGroupVariants: (props?: ClassProp | undefined) => string = cva('grid w-full gap-6');
+export const listGroupVariants: StaticVariantFn = cva('grid w-full gap-6');
 
 /** Caption above a list, outside the surface. */
-export const listGroupHeadingVariants: (props?: ClassProp | undefined) => string = cva('px-14 font-ui text-caption font-medium uppercase text-text-tertiary');
+export const listGroupHeadingVariants: StaticVariantFn = cva('px-14 font-ui text-caption font-medium uppercase text-text-tertiary');
 
 /** Note below a list, outside the surface. */
-export const listGroupFooterVariants: (props?: ClassProp | undefined) => string = cva('px-14 pb-2 font-ui text-small text-text-tertiary');
+export const listGroupFooterVariants: StaticVariantFn = cva('px-14 pb-2 font-ui text-small text-text-tertiary');
 
 type ListVariantAxes = {
-  variant?: 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  variant?: 'subtle' | 'soft' | 'outline' | 'ghost' | 'grouped' | 'opaque';
   radius?: Radius;
 };
 
@@ -105,7 +105,7 @@ export const listHeadingVariants: VariantFn<ListHeadingVariantAxes> = cva('flex 
 });
 
 /** The heading text; truncates so a long title never pushes the end content out. */
-export const listHeadingTitleVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate');
+export const listHeadingTitleVariants: StaticVariantFn = cva('min-w-0 truncate');
 
 type ListHeadingEndVariantAxes = { surface?: 'grouped' | 'opaque' };
 
@@ -196,7 +196,7 @@ export const listRowBoxVariants: VariantFn<ListRowBoxVariantAxes> = cva('flex it
  * The sliding body of a swipe row (rowActions swipe, the former ListActions): opaque so the tray is hidden behind it,
  * translated by --row-x (from the measured tray width and the drag), spring transition except while dragging.
  */
-export const listBodyVariants: (props?: ClassProp | undefined) => string = cva(
+export const listBodyVariants: StaticVariantFn = cva(
   'relative z-10 translate-x-[var(--row-x,0px)] cursor-grab touch-pan-y rounded-[inherit] bg-surface font-ui text-body text-text outline-none transition-[translate] ease-spring duration-spring data-[dragging]:cursor-grabbing data-[dragging]:transition-none',
 );
 
@@ -216,12 +216,12 @@ export const listOpaqueRowVariants: VariantFn<ListOpaqueRowVariantAxes> = cva(
 );
 
 /** Opaque row glyph: 14px, decorative, tertiary text colour. */
-export const listGlyphVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
+export const listGlyphVariants: StaticVariantFn = cva('inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
 
 /** Opaque row text: the name followed by the muted detail on one line. */
-export const listInlineTextVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate');
-export const listInlineDescriptionVariants: (props?: ClassProp | undefined) => string = cva('text-text-tertiary');
-export const listInlineEndVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center');
+export const listInlineTextVariants: StaticVariantFn = cva('min-w-0 truncate');
+export const listInlineDescriptionVariants: StaticVariantFn = cva('text-text-tertiary');
+export const listInlineEndVariants: StaticVariantFn = cva('inline-flex items-center');
 
 type ListLeadVariantAxes = { lead?: 'none' | 'tile' | 'avatar' | 'thumb' | 'check' | 'grip' | 'grip-index' };
 
@@ -242,11 +242,11 @@ export const listLeadVariants: VariantFn<ListLeadVariantAxes> = cva('', {
 });
 
 /** The stretched row action: covers the whole row, controls inside the row sit above it. */
-export const listTriggerVariants: (props?: ClassProp | undefined) => string = cva(
+export const listTriggerVariants: StaticVariantFn = cva(
   'absolute inset-4 m-0 block cursor-pointer appearance-none rounded-sm border-0 bg-transparent p-0 outline-none after:absolute after:-inset-4 focus-visible:shadow-focus disabled:cursor-default',
 );
 
-export const listLeadWrapVariants: (props?: ClassProp | undefined) => string = cva('flex flex-none items-center');
+export const listLeadWrapVariants: StaticVariantFn = cva('flex flex-none items-center');
 
 type ListTileVariantAxes = { tint?: 'coral' | 'iris' | 'mint' | 'amber' | 'slate' };
 
@@ -264,15 +264,15 @@ export const listTileVariants: VariantFn<ListTileVariantAxes> = cva(
   },
 );
 
-export const listThumbVariants: (props?: ClassProp | undefined) => string = cva(
+export const listThumbVariants: StaticVariantFn = cva(
   'relative block h-thumb-h w-64 flex-none overflow-hidden rounded-sm shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)] [&>img]:size-full [&>img]:object-cover',
 );
 
-export const listDurationVariants: (props?: ClassProp | undefined) => string = cva(
+export const listDurationVariants: StaticVariantFn = cva(
   'absolute bottom-4 right-4 inline-flex h-16 items-center rounded-xs bg-media-scrim px-4 tabular-nums text-code-sm font-semibold text-media-on',
 );
 
-export const listTextVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 flex-1 gap-2');
+export const listTextVariants: StaticVariantFn = cva('grid min-w-0 flex-1 gap-2');
 
 type ListTitleVariantAxes = { off?: boolean };
 
@@ -290,12 +290,12 @@ export const listDescriptionVariants: VariantFn<ListDescriptionVariantAxes> = cv
   defaultVariants: { off: false },
 });
 
-export const listValueVariants: (props?: ClassProp | undefined) => string = cva('whitespace-nowrap text-small font-medium text-text-tertiary');
+export const listValueVariants: StaticVariantFn = cva('whitespace-nowrap text-small font-medium text-text-tertiary');
 
 /** Trailing cluster; relative so it paints above the stretched trigger. */
-export const listEndVariants: (props?: ClassProp | undefined) => string = cva('relative flex flex-none items-center gap-6 whitespace-nowrap text-small font-medium text-text-tertiary');
+export const listEndVariants: StaticVariantFn = cva('relative flex flex-none items-center gap-6 whitespace-nowrap text-small font-medium text-text-tertiary');
 
-export const listChevronVariants: (props?: ClassProp | undefined) => string = cva('size-icon-md flex-none text-text-tertiary');
+export const listChevronVariants: StaticVariantFn = cva('size-icon-md flex-none text-text-tertiary');
 
 type ListIndicatorVariantAxes = { shape?: 'box' | 'radio' };
 
@@ -323,10 +323,12 @@ export const listIndicatorVariants: VariantFn<ListIndicatorVariantAxes> = cva(
 );
 
 /** The radio circle's dot: 7px, the indicator's glyph colour, shown when the row is checked. */
-export const listDotVariants: (props?: ClassProp | undefined) => string = cva('size-radio-dot rounded-full bg-current opacity-0 data-[state=checked]:opacity-100 data-[state=checked]:animate-pop');
+export const listDotVariants: StaticVariantFn = cva(
+  'size-radio-dot rounded-full bg-current opacity-0 data-[state=checked]:opacity-100 data-[state=checked]:animate-pop',
+);
 
 /** The 18px check at the end of a single-mode row (indicator check); invisible until checked; text colour (ink). */
-export const listTickVariants: (props?: ClassProp | undefined) => string = cva(
+export const listTickVariants: StaticVariantFn = cva(
   'relative size-check flex-none text-text opacity-0 transition-control data-[state=checked]:opacity-100 data-[state=checked]:animate-pop data-[disabled]:text-text-disabled',
 );
 
@@ -335,32 +337,32 @@ export const listTickVariants: (props?: ClassProp | undefined) => string = cva(
  * At rest one step lighter than a graphic (border-strong) so it recedes behind the titles; row
  * hover darkens it to text.secondary; on the held row it takes the text colour (--li-grip).
  */
-export const listHandleVariants: (props?: ClassProp | undefined) => string = cva(
+export const listHandleVariants: StaticVariantFn = cva(
   'relative flex size-icon-md flex-none cursor-grab touch-none items-center justify-center rounded-xs text-border-strong outline-none transition-colors duration-quick ease-standard before:absolute before:-inset-4 group-hover/row:text-text-secondary focus-visible:shadow-focus data-[dragging]:text-[var(--li-grip,var(--cs-color-text))] [&_svg]:size-icon-md',
 );
 
 /** Position badge: 22px square, 11px, tabular digits. */
-export const listIndexVariants: (props?: ClassProp | undefined) => string = cva(
+export const listIndexVariants: StaticVariantFn = cva(
   'grid size-index-badge flex-none place-items-center rounded-sm bg-fill-pressed tabular-nums text-code-sm font-semibold text-text-secondary',
 );
 
 /** Swipe tray under the row, pinned to the end edge (ListRowTray). */
-export const listTrayVariants: (props?: ClassProp | undefined) => string = cva('absolute inset-y-0 end-0 flex');
+export const listTrayVariants: StaticVariantFn = cva('absolute inset-y-0 end-0 flex');
 
 /**
  * One tray action: icon over a short label, 72px wide, full row height. Filled with surface-inverse ink; hover and press
  * overlay fill-hover / fill-pressed. The action has no status colour or variant: the tray is one neutral control.
  */
-export const listActionVariants: (props?: ClassProp | undefined) => string = cva(
+export const listActionVariants: StaticVariantFn = cva(
   'relative grid w-list-badge-w flex-none cursor-pointer place-content-center place-items-center gap-2 border-0 bg-surface-inverse font-ui text-caption font-semibold text-text-inverse outline-none after:pointer-events-none after:absolute after:inset-0 hover:after:bg-fill-hover active:after:bg-fill-pressed focus-visible:shadow-focus',
 );
 
-export const listActionIconVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-md shrink-0 items-center justify-center [&_svg]:size-icon-md');
-export const listActionLabelVariants: (props?: ClassProp | undefined) => string = cva('');
+export const listActionIconVariants: StaticVariantFn = cva('inline-flex size-icon-md shrink-0 items-center justify-center [&_svg]:size-icon-md');
+export const listActionLabelVariants: StaticVariantFn = cva('');
 
 /** Hover tools (rowActions hover): faded in on row hover or focus within; always visible without hover (touch). Above the
  *  stretched trigger. */
-export const listToolsVariants: (props?: ClassProp | undefined) => string = cva(
+export const listToolsVariants: StaticVariantFn = cva(
   'relative flex flex-none items-center gap-2 opacity-0 transition-control group-hover/row:opacity-100 group-focus-within/row:opacity-100 pointer-coarse:opacity-100',
 );
 

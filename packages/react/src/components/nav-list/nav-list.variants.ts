@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { gapClass, radiusClass, subtleEdgeClass, type Radius, type Gap, type Variant } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Rows take the option row scale (optionRowSize, shared with Menu and Select): xs 32, sm 36, md 40,
 // lg 44. The landmark publishes the row's inline padding, gap and icon width per size (--nav-pad, --nav-gap, --nav-icon), so
@@ -90,7 +90,7 @@ export const navListGroup: VariantFn<NavListGroupVariantAxes> = cva('m-0 grid li
 
 type NavListLinkVariantAxes = {
   kind?: 'navigation' | 'pages' | 'sessions';
-  size?: 'md' | 'sm' | 'lg' | 'xs';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
 /**
@@ -154,7 +154,7 @@ export const navListIcon: VariantFn<NavListIconVariantAxes> = cva('inline-grid s
 });
 
 /** Any leading node (an avatar, a custom mark): centred, never shrinks, sized by its content. */
-export const navListLeading: (props?: ClassProp | undefined) => string = cva('inline-grid shrink-0 place-items-center');
+export const navListLeading: StaticVariantFn = cva('inline-grid shrink-0 place-items-center');
 
 type NavListLabelVariantAxes = { status?: 'running' | 'review' | 'failed' | 'done' };
 
@@ -164,7 +164,7 @@ export const navListLabel: VariantFn<NavListLabelVariantAxes> = cva('min-w-0 fle
 });
 
 /** Meta: trailing time or status word (session "now", "2h"), caption tertiary. */
-export const navListMeta: (props?: ClassProp | undefined) => string = cva('shrink-0 text-caption text-text-tertiary');
+export const navListMeta: StaticVariantFn = cva('shrink-0 text-caption text-text-tertiary');
 
 type NavListStatusVariantAxes = { status?: 'running' | 'review' | 'failed' | 'done' };
 
@@ -180,10 +180,10 @@ type NavListOrbVariantAxes = { status?: 'running' | 'review' | 'failed' | 'done'
 /** The spectrum orb exists only while the agent works on the row (status running). */
 export const navListOrb: VariantFn<NavListOrbVariantAxes> = cva('', { variants: { status: { running: 'orb orb-sm', review: '', failed: '', done: '' } } });
 
-export const navListDot: (props?: ClassProp | undefined) => string = cva('size-radio-dot rounded-full bg-current');
+export const navListDot: StaticVariantFn = cva('size-radio-dot rounded-full bg-current');
 
 /** Done check: icon-sm with a heavier stroke (2.5) so it holds its own next to the dots and the orb. */
-export const navListCheck: (props?: ClassProp | undefined) => string = cva('size-icon-sm animate-pop stroke-[2.5]');
+export const navListCheck: StaticVariantFn = cva('size-icon-sm animate-pop stroke-[2.5]');
 
 type NavListCountVariantAxes = {
   hot?: boolean;
@@ -228,7 +228,9 @@ export const navListCount: VariantFn<NavListCountVariantAxes> = cva('ms-auto shr
   defaultVariants: { hot: false, kind: 'navigation', variant: 'solid' },
 });
 
-export const navListChevron: (props?: ClassProp | undefined) => string = cva('ms-auto size-icon-sm shrink-0 text-text-tertiary transition-[rotate] duration-base ease-out data-[expanded=true]:rotate-90');
+export const navListChevron: StaticVariantFn = cva(
+  'ms-auto size-icon-sm shrink-0 text-text-tertiary transition-[rotate] duration-base ease-out data-[expanded=true]:rotate-90',
+);
 
 type NavListSubVariantAxes = { depth?: 2 | 3 };
 

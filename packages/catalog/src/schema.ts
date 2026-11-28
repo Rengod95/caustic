@@ -5,13 +5,59 @@
 // Wording: entries describe fit, not prohibition. `consider` points to a sibling that may fit a nearby need better;
 // it never says "do not use", so applied design can still stretch a component past its first role.
 import { z } from 'zod';
-import { placementIds, roleIds } from './roles.ts';
+import { placementIds, roleIds, type Placement, type Role } from './roles.ts';
 
 export const categories = ['primitive', 'form', 'overlay', 'navigation', 'data', 'card', 'list', 'agent', 'canvas', 'inspector', 'structure'] as const;
 
+export type Category = (typeof categories)[number];
+
 const sentence = z.string().min(8).max(160);
 
-export const CatalogEntry: z.ZodObject<{ id: z.ZodString; intent: z.ZodString; roles: z.ZodArray<z.ZodEnum<{ "action.primary": "action.primary"; "action.secondary": "action.secondary"; "action.icon": "action.icon"; "action.group": "action.group"; "choice.single": "choice.single"; "choice.multi": "choice.multi"; "choice.toggle": "choice.toggle"; "input.text": "input.text"; "input.number": "input.number"; "input.pick": "input.pick"; "input.date": "input.date"; "input.color": "input.color"; "input.file": "input.file"; "display.status": "display.status"; "display.identity": "display.identity"; "display.metric": "display.metric"; "display.data": "display.data"; "display.code": "display.code"; "display.token": "display.token"; "display.change": "display.change"; "feedback.inline": "feedback.inline"; "feedback.transient": "feedback.transient"; "feedback.progress": "feedback.progress"; "feedback.empty": "feedback.empty"; "feedback.findings": "feedback.findings"; "navigation.global": "navigation.global"; "navigation.local": "navigation.local"; "navigation.steps": "navigation.steps"; "overlay.modal": "overlay.modal"; "overlay.anchored": "overlay.anchored"; "overlay.hint": "overlay.hint"; "layout.container": "layout.container"; "layout.structure": "layout.structure"; "layout.form": "layout.form"; "collection.list": "collection.list"; "collection.tree": "collection.tree"; "property.editor": "property.editor"; "property.panel": "property.panel"; "agent.conversation": "agent.conversation"; "agent.plan": "agent.plan"; "agent.request": "agent.request"; "agent.suggestion": "agent.suggestion"; "agent.presence": "agent.presence"; "canvas.surface": "canvas.surface"; "canvas.annotation": "canvas.annotation"; "canvas.control": "canvas.control" }>>; alsoFits: z.ZodDefault<z.ZodArray<z.ZodEnum<{ "action.primary": "action.primary"; "action.secondary": "action.secondary"; "action.icon": "action.icon"; "action.group": "action.group"; "choice.single": "choice.single"; "choice.multi": "choice.multi"; "choice.toggle": "choice.toggle"; "input.text": "input.text"; "input.number": "input.number"; "input.pick": "input.pick"; "input.date": "input.date"; "input.color": "input.color"; "input.file": "input.file"; "display.status": "display.status"; "display.identity": "display.identity"; "display.metric": "display.metric"; "display.data": "display.data"; "display.code": "display.code"; "display.token": "display.token"; "display.change": "display.change"; "feedback.inline": "feedback.inline"; "feedback.transient": "feedback.transient"; "feedback.progress": "feedback.progress"; "feedback.empty": "feedback.empty"; "feedback.findings": "feedback.findings"; "navigation.global": "navigation.global"; "navigation.local": "navigation.local"; "navigation.steps": "navigation.steps"; "overlay.modal": "overlay.modal"; "overlay.anchored": "overlay.anchored"; "overlay.hint": "overlay.hint"; "layout.container": "layout.container"; "layout.structure": "layout.structure"; "layout.form": "layout.form"; "collection.list": "collection.list"; "collection.tree": "collection.tree"; "property.editor": "property.editor"; "property.panel": "property.panel"; "agent.conversation": "agent.conversation"; "agent.plan": "agent.plan"; "agent.request": "agent.request"; "agent.suggestion": "agent.suggestion"; "agent.presence": "agent.presence"; "canvas.surface": "canvas.surface"; "canvas.annotation": "canvas.annotation"; "canvas.control": "canvas.control" }>>>; placement: z.ZodArray<z.ZodEnum<{ titlebar: "titlebar"; start: "start"; stage: "stage"; end: "end"; overlay: "overlay"; canvas: "canvas"; toolbar: "toolbar"; inspector: "inspector"; transcript: "transcript"; form: "form"; card: "card"; page: "page"; inline: "inline" }>>; keywords: z.ZodDefault<z.ZodArray<z.ZodString>>; pairs: z.ZodDefault<z.ZodArray<z.ZodString>>; consider: z.ZodDefault<z.ZodArray<z.ZodObject<{ id: z.ZodString; when: z.ZodString }, z.core.$strip>>>; guidance: z.ZodDefault<z.ZodArray<z.ZodString>>; detail: z.ZodOptional<z.ZodString>; category: z.ZodEnum<{ overlay: "overlay"; canvas: "canvas"; inspector: "inspector"; form: "form"; card: "card"; primitive: "primitive"; navigation: "navigation"; data: "data"; list: "list"; agent: "agent"; structure: "structure" }>; keyboard: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodString>>; pointer: z.ZodDefault<z.ZodArray<z.ZodString>>; a11y: z.ZodDefault<z.ZodObject<{ labelRequired: z.ZodDefault<z.ZodBoolean>; notes: z.ZodDefault<z.ZodArray<z.ZodString>> }, z.core.$strip>>; parts: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodString>>; props: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodString>>; events: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodString>>; variants: z.ZodDefault<z.ZodRecord<z.ZodString, z.ZodString>> }, z.core.$strip> = z.object({
+/** What the catalog holds for a component once an entry is parsed: every defaulted field is present. */
+export interface CatalogEntry {
+  id: string;
+  intent: string;
+  roles: Role[];
+  alsoFits: Role[];
+  placement: Placement[];
+  keywords: string[];
+  pairs: string[];
+  consider: { id: string; when: string }[];
+  guidance: string[];
+  detail?: string | undefined;
+  category: Category;
+  keyboard: Record<string, string>;
+  pointer: string[];
+  a11y: { labelRequired: boolean; notes: string[] };
+  parts: Record<string, string>;
+  props: Record<string, string>;
+  events: Record<string, string>;
+  variants: Record<string, string>;
+}
+
+/** What an entry file may write: the fields that have a default are optional. */
+export interface CatalogEntryInput {
+  id: string;
+  intent: string;
+  roles: Role[];
+  alsoFits?: Role[] | undefined;
+  placement: Placement[];
+  keywords?: string[] | undefined;
+  pairs?: string[] | undefined;
+  consider?: { id: string; when: string }[] | undefined;
+  guidance?: string[] | undefined;
+  detail?: string | undefined;
+  category: Category;
+  keyboard?: Record<string, string> | undefined;
+  pointer?: string[] | undefined;
+  a11y?: { labelRequired?: boolean | undefined; notes?: string[] | undefined } | undefined;
+  parts?: Record<string, string> | undefined;
+  props?: Record<string, string> | undefined;
+  events?: Record<string, string> | undefined;
+  variants?: Record<string, string> | undefined;
+}
+
+export const CatalogEntry: z.ZodType<CatalogEntry, CatalogEntryInput> = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
   intent: sentence.describe('one consumer-facing sentence: what it is for'),
   roles: z.array(z.enum(roleIds)).min(1).max(2).describe('primary roles, strongest first'),
@@ -31,11 +77,37 @@ export const CatalogEntry: z.ZodObject<{ id: z.ZodString; intent: z.ZodString; r
   events: z.record(z.string(), z.string().max(800)).default({}).describe('event prop name -> when it fires; the prop must exist in the code'),
   variants: z.record(z.string(), z.string().max(800)).default({}).describe('cva axis name -> note; the axis must exist in the code'),
 });
-export type CatalogEntry = z.infer<typeof CatalogEntry>;
-export type CatalogEntryInput = z.input<typeof CatalogEntry>;
 export const defineEntry = (entry: CatalogEntryInput): CatalogEntryInput => entry;
 
-export const Recipe: z.ZodObject<{ id: z.ZodString; title: z.ZodString; intent: z.ZodString; regions: z.ZodArray<z.ZodObject<{ placement: z.ZodEnum<{ titlebar: "titlebar"; start: "start"; stage: "stage"; end: "end"; overlay: "overlay"; canvas: "canvas"; toolbar: "toolbar"; inspector: "inspector"; transcript: "transcript"; form: "form"; card: "card"; page: "page"; inline: "inline" }>; purpose: z.ZodString; roles: z.ZodArray<z.ZodEnum<{ "action.primary": "action.primary"; "action.secondary": "action.secondary"; "action.icon": "action.icon"; "action.group": "action.group"; "choice.single": "choice.single"; "choice.multi": "choice.multi"; "choice.toggle": "choice.toggle"; "input.text": "input.text"; "input.number": "input.number"; "input.pick": "input.pick"; "input.date": "input.date"; "input.color": "input.color"; "input.file": "input.file"; "display.status": "display.status"; "display.identity": "display.identity"; "display.metric": "display.metric"; "display.data": "display.data"; "display.code": "display.code"; "display.token": "display.token"; "display.change": "display.change"; "feedback.inline": "feedback.inline"; "feedback.transient": "feedback.transient"; "feedback.progress": "feedback.progress"; "feedback.empty": "feedback.empty"; "feedback.findings": "feedback.findings"; "navigation.global": "navigation.global"; "navigation.local": "navigation.local"; "navigation.steps": "navigation.steps"; "overlay.modal": "overlay.modal"; "overlay.anchored": "overlay.anchored"; "overlay.hint": "overlay.hint"; "layout.container": "layout.container"; "layout.structure": "layout.structure"; "layout.form": "layout.form"; "collection.list": "collection.list"; "collection.tree": "collection.tree"; "property.editor": "property.editor"; "property.panel": "property.panel"; "agent.conversation": "agent.conversation"; "agent.plan": "agent.plan"; "agent.request": "agent.request"; "agent.suggestion": "agent.suggestion"; "agent.presence": "agent.presence"; "canvas.surface": "canvas.surface"; "canvas.annotation": "canvas.annotation"; "canvas.control": "canvas.control" }>>; suggested: z.ZodDefault<z.ZodArray<z.ZodString>> }, z.core.$strip>>; notes: z.ZodDefault<z.ZodArray<z.ZodString>>; reference: z.ZodOptional<z.ZodString> }, z.core.$strip> = z.object({
+/** One region of a recipe: where it sits, what it is for and the roles it is built from. */
+export interface RecipeRegion {
+  placement: Placement;
+  purpose: string;
+  roles: Role[];
+  suggested: string[];
+}
+
+/** A screen recipe as parsed: every defaulted field is present. */
+export interface Recipe {
+  id: string;
+  title: string;
+  intent: string;
+  regions: RecipeRegion[];
+  notes: string[];
+  reference?: string | undefined;
+}
+
+/** What a recipe file may write. */
+export interface RecipeInput {
+  id: string;
+  title: string;
+  intent: string;
+  regions: (Omit<RecipeRegion, 'suggested'> & { suggested?: string[] | undefined })[];
+  notes?: string[] | undefined;
+  reference?: string | undefined;
+}
+
+export const Recipe: z.ZodType<Recipe, RecipeInput> = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
   title: z.string(),
   intent: sentence,
@@ -48,8 +120,6 @@ export const Recipe: z.ZodObject<{ id: z.ZodString; title: z.ZodString; intent: 
   notes: z.array(sentence).max(5).default([]),
   reference: z.string().optional().describe('a source file that implements the recipe'),
 });
-export type Recipe = z.infer<typeof Recipe>;
-export type RecipeInput = z.input<typeof Recipe>;
 export const defineRecipe = (recipe: RecipeInput): RecipeInput => recipe;
 
 // ---- Generated catalog (dist/catalog.json). The CLI and the skill read only this file. ----

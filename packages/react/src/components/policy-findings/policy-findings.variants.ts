@@ -1,17 +1,17 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /**
  * The panel content: summary, then the findings, 14px apart. A bare column (the ghost look only; there is no panel face).
  * size steps the finding rows (policyFindingsFindingVariants); the severity belongs to each row (policyFindingsSeverityVariants).
  */
-export const policyFindingsVariants: (props?: ClassProp | undefined) => string = cva('grid gap-14 font-ui text-body text-text');
+export const policyFindingsVariants: StaticVariantFn = cva('grid gap-14 font-ui text-body text-text');
 
 /** Counts: a wrapping row of three Chip sm. */
-export const policyFindingsSummaryVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-center gap-8');
+export const policyFindingsSummaryVariants: StaticVariantFn = cva('flex flex-wrap items-center gap-8');
 
 /** The ul: list style removed. */
-export const policyFindingsListVariants: (props?: ClassProp | undefined) => string = cva('m-0 list-none p-0');
+export const policyFindingsListVariants: StaticVariantFn = cva('m-0 list-none p-0');
 
 type PolicyFindingsFindingVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -21,7 +21,8 @@ type PolicyFindingsFindingVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
  * xs 6 / ui-xs, sm 8 / ui-sm, md 10 / ui-dense, lg 12 / ui (the title follows).
  * The rows of one check enter as a group: rise and stagger by their index (set by PolicyFindings).
  */
-export const policyFindingsFindingVariants: VariantFn<PolicyFindingsFindingVariantAxes> = cva('grid grid-cols-[auto_1fr_auto] items-stretch gap-12 text-text animate-rise stagger', {
+export const policyFindingsFindingVariants: VariantFn<PolicyFindingsFindingVariantAxes> =
+  cva('grid grid-cols-[auto_1fr_auto] items-stretch gap-12 text-text animate-rise stagger', {
   variants: { size: { xs: 'py-6 text-caption', sm: 'py-8 text-small font-medium', md: 'py-10 text-body', lg: 'py-12 text-body' } },
   defaultVariants: { size: 'md' },
 });
@@ -44,7 +45,7 @@ export const policyFindingsSeverityVariants: VariantFn<PolicyFindingsSeverityVar
 });
 export type PolicyFindingsVariantProps = VariantProps<typeof policyFindingsSeverityVariants>;
 
-export const policyFindingsBodyVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 content-center gap-2');
+export const policyFindingsBodyVariants: StaticVariantFn = cva('grid min-w-0 content-center gap-2');
 
 type PolicyFindingsTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -63,4 +64,4 @@ export const policyFindingsLocationVariants: VariantFn<PolicyFindingsLocationVar
 });
 
 /** The action cell: centred in the row; the consumer passes a small soft Button (xs). */
-export const policyFindingsActionVariants: (props?: ClassProp | undefined) => string = cva('flex items-center self-center');
+export const policyFindingsActionVariants: StaticVariantFn = cva('flex items-center self-center');

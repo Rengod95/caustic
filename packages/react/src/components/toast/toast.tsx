@@ -1,6 +1,9 @@
 'use client';
 import { Check, CircleAlert, Info, TriangleAlert, X } from '../../icons/index.ts';
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode, type JSX } from 'react';
+import {
+  useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode,
+  type JSX,
+} from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';

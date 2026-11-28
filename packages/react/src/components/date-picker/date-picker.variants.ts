@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type DatePickerVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -13,4 +13,4 @@ export const datePickerVariants: VariantFn<DatePickerVariantAxes> = cva('grid ga
 });
 
 /** The range length (“7 days”) at the right end of the trigger, left of the chevron: tertiary. */
-export const datePickerLengthVariants: (props?: ClassProp | undefined) => string = cva('text-text-tertiary');
+export const datePickerLengthVariants: StaticVariantFn = cva('text-text-tertiary');

@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type PaintWellVariantAxes = { variant?: 'solid' | 'soft' | 'outline' | 'ghost'; radius?: BlockRadius };
 
@@ -56,7 +56,7 @@ export const paintWellAlphaVariants: VariantFn<PaintWellAlphaVariantAxes> = cva(
  * fields), the Badge (link icon and the token path, in the parent family) and Detach inside at its end. Disabled is
  * colour; readOnly keeps the look and sets aria-busy.
  */
-export const paintWellTokenVariants: (props?: ClassProp | undefined) => string = cva([
+export const paintWellTokenVariants: StaticVariantFn = cva([
   'col-span-2 flex h-full min-w-0 items-center gap-4 rounded-md bg-surface-muted pl-4 pr-2 inset-ring inset-ring-border',
   'data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:inset-ring-border-subtle',
   'data-[disabled]:[&_[data-slot^=badge]]:text-text-disabled',
@@ -66,4 +66,6 @@ export const paintWellTokenVariants: (props?: ClassProp | undefined) => string =
  * The error message (owner 2026-10-28): one thin row in a box, no glyph. danger.soft fill with a 1px danger.border edge,
  * the fields' md radius, 8px inline and 2px block padding around hint text in danger.text (22px, a control-sm row).
  */
-export const paintWellMessageVariants: (props?: ClassProp | undefined) => string = cva('animate-rise flex min-h-control-sm items-center rounded-md bg-danger-wash px-8 py-2 text-caption text-danger-text inset-ring inset-ring-danger-edge');
+export const paintWellMessageVariants: StaticVariantFn = cva(
+  'animate-rise flex min-h-control-sm items-center rounded-md bg-danger-wash px-8 py-2 text-caption text-danger-text inset-ring inset-ring-danger-edge',
+);

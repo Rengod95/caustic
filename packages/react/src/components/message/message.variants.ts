@@ -1,9 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type MessageVariantAxes = {
-  variant?: 'solid' | 'soft' | 'subtle' | 'outline';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline';
   radius?: Radius;
   size?: 'sm' | 'md' | 'lg';
 };
@@ -44,13 +44,13 @@ export const messageBodyVariants: VariantFn<MessageBodyVariantAxes> = cva('grid 
 });
 
 /** The DotOrb box in the meta row: 12 px wide, one text line high, so the orb sits on the first line. */
-export const messageOrbVariants: (props?: ClassProp | undefined) => string = cva('inline-flex h-lh w-12 flex-none items-center justify-center');
+export const messageOrbVariants: StaticVariantFn = cva('inline-flex h-lh w-12 flex-none items-center justify-center');
 
 /**
  * The copy and retry cluster at the end of the meta row: hidden until the message is hovered or holds
  * focus, so a long transcript is not repeated actions under every agent turn; the mark and the summary stay. Always shown on
  * devices without hover. Hidden by opacity, so the buttons stay in the tab order and focusing one reveals the cluster.
  */
-export const messageActionsVariants: (props?: ClassProp | undefined) => string = cva(
+export const messageActionsVariants: StaticVariantFn = cva(
   'ml-auto flex h-lh items-center gap-8 opacity-0 transition-control group-hover/message:opacity-100 group-focus-within/message:opacity-100 [@media(hover:none)]:opacity-100',
 );

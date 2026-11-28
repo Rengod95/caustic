@@ -856,18 +856,18 @@
           "description": "Disables every item."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "Space between items: auto (8 on cards, none on flush rows) or a gap token.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "radius": {
@@ -968,18 +968,18 @@
             "description": "Disables every item."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "Space between items: auto (8 on cards, none on flush rows) or a gap token.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "onValueChange": {
@@ -1201,13 +1201,13 @@
         },
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "description": "Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
@@ -1457,18 +1457,18 @@
           "description": "Visually hidden status word before a failed step or call."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "Space between the rows: auto (flush) or a gap token.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "nodes": {
@@ -1553,18 +1553,18 @@
             "description": "Visually hidden status word before a failed step or call."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "Space between the rows: auto (flush) or a gap token.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "nodes": {
@@ -1656,13 +1656,13 @@
         },
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "description": "Space between the rows. auto keeps the rows flush; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. Calls under a step are rows too.",
@@ -1908,15 +1908,15 @@
           "description": "The free body: AgentRequestProse, AgentRequestSummary, a TokenDiff, a ChoiceGroup."
         },
         "kind": {
-          "type": "'proposal' | 'question' | 'review' | 'permission'",
+          "type": "'proposal' | 'review' | 'permission' | 'question'",
           "default": "proposal",
           "required": false,
           "description": "Which request.",
           "values": [
             "proposal",
-            "question",
             "review",
-            "permission"
+            "permission",
+            "question"
           ]
         },
         "lead": {
@@ -2029,15 +2029,15 @@
             "description": "The free body: AgentRequestProse, AgentRequestSummary, a TokenDiff, a ChoiceGroup."
           },
           "kind": {
-            "type": "'proposal' | 'question' | 'review' | 'permission'",
+            "type": "'proposal' | 'review' | 'permission' | 'question'",
             "default": "proposal",
             "required": false,
             "description": "Which request.",
             "values": [
               "proposal",
-              "question",
               "review",
-              "permission"
+              "permission",
+              "question"
             ]
           },
           "lead": {
@@ -2204,9 +2204,9 @@
         "kind": {
           "values": [
             "proposal",
-            "question",
             "review",
-            "permission"
+            "permission",
+            "question"
           ],
           "default": "proposal",
           "description": "proposal = the plan-mode proposal; review = the batch review panel; permission = the permission prompt; question = the agent asks the person: the permission card with an info message tile, a free body for the choices (ChoiceGroup layout answer, an Input) and the default actions Deny and Answer. Sets the lead (orb or tile), the layout, the role and the default actions.",
@@ -2500,14 +2500,14 @@
           ]
         },
         "variant": {
-          "type": "'subtle' | 'soft' | 'outline' | 'ghost'",
+          "type": "'outline' | 'subtle' | 'soft' | 'ghost'",
           "default": "outline",
           "required": false,
           "description": "outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill; ghost = no fill and no edge, the status on the icon and text only.",
           "values": [
+            "outline",
             "subtle",
             "soft",
-            "outline",
             "ghost"
           ]
         }
@@ -2571,14 +2571,14 @@
             ]
           },
           "variant": {
-            "type": "'subtle' | 'soft' | 'outline' | 'ghost'",
+            "type": "'outline' | 'subtle' | 'soft' | 'ghost'",
             "default": "outline",
             "required": false,
             "description": "outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill; ghost = no fill and no edge, the status on the icon and text only.",
             "values": [
+              "outline",
               "subtle",
               "soft",
-              "outline",
               "ghost"
             ]
           }
@@ -2587,9 +2587,9 @@
       "variants": {
         "variant": {
           "values": [
+            "outline",
             "subtle",
             "soft",
-            "outline",
             "ghost"
           ],
           "default": "outline",
@@ -2775,18 +2775,18 @@
           "description": "Accessible name of the chain."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "Space between an arrow and the chip it leads into (the own 6px gap of the chain between segments and wrapped lines stays): auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "items": {
@@ -2815,18 +2815,18 @@
             "description": "Accessible name of the chain."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "Space between an arrow and the chip it leads into (the own 6px gap of the chain between segments and wrapped lines stays): auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "items": {
@@ -2851,13 +2851,13 @@
       "variants": {
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "description": "Space between an arrow and its chip: auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
@@ -4434,26 +4434,26 @@
       "el": "span",
       "props": {
         "color": {
-          "type": "'amber' | 'slate' | 'coral' | 'iris' | 'mint'",
+          "type": "'coral' | 'iris' | 'mint' | 'amber' | 'slate'",
           "default": "coral",
           "required": false,
           "description": "Identity color.",
           "values": [
-            "amber",
-            "slate",
             "coral",
             "iris",
-            "mint"
+            "mint",
+            "amber",
+            "slate"
           ]
         },
         "kind": {
-          "type": "'agent' | 'person'",
+          "type": "'person' | 'agent'",
           "default": "person",
           "required": false,
           "description": "Agent shows the spectrum core.",
           "values": [
-            "agent",
-            "person"
+            "person",
+            "agent"
           ]
         },
         "name": {
@@ -4495,18 +4495,18 @@
           ]
         },
         "tone": {
-          "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'agent' | 'accent'",
+          "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
           "default": "neutral",
           "required": false,
           "description": "Tone family replacing the identity colour (neutral keeps it).",
           "values": [
             "neutral",
+            "accent",
             "success",
             "warning",
             "danger",
             "info",
-            "agent",
-            "accent"
+            "agent"
           ]
         },
         "variant": {
@@ -4525,26 +4525,26 @@
       "exportProps": {
         "Avatar": {
           "color": {
-            "type": "'amber' | 'slate' | 'coral' | 'iris' | 'mint'",
+            "type": "'coral' | 'iris' | 'mint' | 'amber' | 'slate'",
             "default": "coral",
             "required": false,
             "description": "Identity color.",
             "values": [
-              "amber",
-              "slate",
               "coral",
               "iris",
-              "mint"
+              "mint",
+              "amber",
+              "slate"
             ]
           },
           "kind": {
-            "type": "'agent' | 'person'",
+            "type": "'person' | 'agent'",
             "default": "person",
             "required": false,
             "description": "Agent shows the spectrum core.",
             "values": [
-              "agent",
-              "person"
+              "person",
+              "agent"
             ]
           },
           "name": {
@@ -4586,18 +4586,18 @@
             ]
           },
           "tone": {
-            "type": "'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'agent' | 'accent'",
+            "type": "'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent'",
             "default": "neutral",
             "required": false,
             "description": "Tone family replacing the identity colour (neutral keeps it).",
             "values": [
               "neutral",
+              "accent",
               "success",
               "warning",
               "danger",
               "info",
-              "agent",
-              "accent"
+              "agent"
             ]
           },
           "variant": {
@@ -4617,19 +4617,19 @@
       "variants": {
         "kind": {
           "values": [
-            "agent",
-            "person"
+            "person",
+            "agent"
           ],
           "default": "person",
           "owner": "root"
         },
         "color": {
           "values": [
-            "amber",
-            "slate",
             "coral",
             "iris",
-            "mint"
+            "mint",
+            "amber",
+            "slate"
           ],
           "default": "coral",
           "description": "Identity color for people.",
@@ -4649,12 +4649,12 @@
         "tone": {
           "values": [
             "neutral",
+            "accent",
             "success",
             "warning",
             "danger",
             "info",
-            "agent",
-            "accent"
+            "agent"
           ],
           "default": "neutral",
           "description": "neutral keeps the identity colour in the solid variant; any other tone replaces it with the tone family (solid = tone solid with on initials).",
@@ -5218,15 +5218,15 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'ghost' | 'soft' | 'outline' | 'solid'",
           "default": "ghost",
           "required": false,
           "description": "Row face (ghost = none).",
           "values": [
-            "solid",
+            "ghost",
             "soft",
             "outline",
-            "ghost"
+            "solid"
           ]
         }
       },
@@ -5269,15 +5269,15 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'ghost' | 'soft' | 'outline' | 'solid'",
             "default": "ghost",
             "required": false,
             "description": "Row face (ghost = none).",
             "values": [
-              "solid",
+              "ghost",
               "soft",
               "outline",
-              "ghost"
+              "solid"
             ]
           }
         },
@@ -5349,10 +5349,10 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
+            "ghost",
             "soft",
             "outline",
-            "ghost"
+            "solid"
           ],
           "default": "ghost",
           "description": "The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.",
@@ -6681,13 +6681,13 @@
       "el": "div",
       "props": {
         "author": {
-          "type": "'agent' | 'human'",
+          "type": "'human' | 'agent'",
           "default": "human",
           "required": false,
           "description": "Who wrote the thread.",
           "values": [
-            "agent",
-            "human"
+            "human",
+            "agent"
           ]
         },
         "authorName": {
@@ -6785,13 +6785,13 @@
       "exportProps": {
         "CanvasComment": {
           "author": {
-            "type": "'agent' | 'human'",
+            "type": "'human' | 'agent'",
             "default": "human",
             "required": false,
             "description": "Who wrote the thread.",
             "values": [
-              "agent",
-              "human"
+              "human",
+              "agent"
             ]
           },
           "authorName": {
@@ -6964,8 +6964,8 @@
       "variants": {
         "author": {
           "values": [
-            "agent",
-            "human"
+            "human",
+            "agent"
           ],
           "default": "human",
           "description": "human = coral pin with initials; agent = ink pin with the orb.",
@@ -7478,15 +7478,15 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'soft' | 'outline' | 'ghost' | 'solid'",
           "default": "soft",
           "required": false,
           "description": "Selection band emphasis.",
           "values": [
-            "solid",
             "soft",
             "outline",
-            "ghost"
+            "ghost",
+            "solid"
           ]
         }
       },
@@ -7541,15 +7541,15 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'soft' | 'outline' | 'ghost' | 'solid'",
             "default": "soft",
             "required": false,
             "description": "Selection band emphasis.",
             "values": [
-              "solid",
               "soft",
               "outline",
-              "ghost"
+              "ghost",
+              "solid"
             ]
           }
         }
@@ -7581,10 +7581,10 @@
         },
         "variant": {
           "values": [
-            "solid",
             "soft",
             "outline",
-            "ghost"
+            "ghost",
+            "solid"
           ],
           "default": "soft",
           "description": "Band emphasis: soft = tint + end lines (default); outline = lines only; ghost = tint only; solid = 2px lines.",
@@ -7701,14 +7701,14 @@
           "description": "A handle is being dragged: the size chip stays visible and the handles keep the pressed state."
         },
         "handles": {
-          "type": "'none' | 'all' | 'corners'",
+          "type": "'all' | 'corners' | 'none'",
           "default": "all",
           "required": false,
           "description": "Which resize handles (select only): all eight, the four corners, or none (a locked object).",
           "values": [
-            "none",
             "all",
-            "corners"
+            "corners",
+            "none"
           ]
         },
         "label": {
@@ -7717,14 +7717,14 @@
           "description": "Size chip text, e.g. \"180 × 44\" (select, marquee, draw). Omit to hide it."
         },
         "mode": {
-          "type": "'select' | 'marquee' | 'hover' | 'draw'",
+          "type": "'select' | 'hover' | 'marquee' | 'draw'",
           "default": "select",
           "required": false,
           "description": "Selection, hover ring, marquee or draw ghost.",
           "values": [
             "select",
-            "marquee",
             "hover",
+            "marquee",
             "draw"
           ]
         },
@@ -7762,14 +7762,14 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'outline' | 'soft' | 'solid' | 'ghost'",
           "default": "outline",
           "required": false,
           "description": "outline = the line only (select and hover default; no tint for marquee and draw); soft = line plus the translucent canvas.marquee tint (marquee and draw default); solid = a 2px line; ghost = no line (handles only, or the tint only).",
           "values": [
-            "solid",
-            "soft",
             "outline",
+            "soft",
+            "solid",
             "ghost"
           ]
         }
@@ -7788,14 +7788,14 @@
             "description": "A handle is being dragged: the size chip stays visible and the handles keep the pressed state."
           },
           "handles": {
-            "type": "'none' | 'all' | 'corners'",
+            "type": "'all' | 'corners' | 'none'",
             "default": "all",
             "required": false,
             "description": "Which resize handles (select only): all eight, the four corners, or none (a locked object).",
             "values": [
-              "none",
               "all",
-              "corners"
+              "corners",
+              "none"
             ]
           },
           "label": {
@@ -7804,14 +7804,14 @@
             "description": "Size chip text, e.g. \"180 × 44\" (select, marquee, draw). Omit to hide it."
           },
           "mode": {
-            "type": "'select' | 'marquee' | 'hover' | 'draw'",
+            "type": "'select' | 'hover' | 'marquee' | 'draw'",
             "default": "select",
             "required": false,
             "description": "Selection, hover ring, marquee or draw ghost.",
             "values": [
               "select",
-              "marquee",
               "hover",
+              "marquee",
               "draw"
             ]
           },
@@ -7854,14 +7854,14 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'outline' | 'soft' | 'solid' | 'ghost'",
             "default": "outline",
             "required": false,
             "description": "outline = the line only (select and hover default; no tint for marquee and draw); soft = line plus the translucent canvas.marquee tint (marquee and draw default); solid = a 2px line; ghost = no line (handles only, or the tint only).",
             "values": [
-              "solid",
-              "soft",
               "outline",
+              "soft",
+              "solid",
               "ghost"
             ]
           }
@@ -7909,8 +7909,8 @@
         "mode": {
           "values": [
             "select",
-            "marquee",
             "hover",
+            "marquee",
             "draw"
           ],
           "default": "select",
@@ -7919,9 +7919,9 @@
         },
         "variant": {
           "values": [
-            "solid",
-            "soft",
             "outline",
+            "soft",
+            "solid",
             "ghost"
           ],
           "default": "outline",
@@ -8093,13 +8093,13 @@
       "el": "any",
       "props": {
         "as": {
-          "type": "'div' | 'p' | 'span'",
+          "type": "'p' | 'div' | 'span'",
           "default": "p",
           "required": false,
           "description": "Element to render. Default p.",
           "values": [
-            "div",
             "p",
+            "div",
             "span"
           ]
         },
@@ -8139,13 +8139,13 @@
       "exportProps": {
         "Caption": {
           "as": {
-            "type": "'div' | 'p' | 'span'",
+            "type": "'p' | 'div' | 'span'",
             "default": "p",
             "required": false,
             "description": "Element to render. Default p.",
             "values": [
-              "div",
               "p",
+              "div",
               "span"
             ]
           },
@@ -8358,17 +8358,17 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'surface'",
+          "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "surface",
           "required": false,
           "description": "The emphasis. See the variant axis.",
           "values": [
+            "surface",
             "solid",
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "surface"
+            "ghost"
           ]
         }
       },
@@ -8425,17 +8425,17 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'surface'",
+            "type": "'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "default": "surface",
             "required": false,
             "description": "The emphasis. See the variant axis.",
             "values": [
+              "surface",
               "solid",
               "subtle",
               "soft",
               "outline",
-              "ghost",
-              "surface"
+              "ghost"
             ]
           }
         },
@@ -8446,13 +8446,13 @@
             "description": "CardHeader: one short Badge at the end of the header row (slot badge). Absent renders nothing; the header is unchanged."
           },
           "headerAlign": {
-            "type": "'center' | 'start'",
+            "type": "'start' | 'center'",
             "default": "start",
             "required": false,
             "description": "CardHeader alignment.",
             "values": [
-              "center",
-              "start"
+              "start",
+              "center"
             ]
           }
         },
@@ -8460,17 +8460,17 @@
         "CardHeading": {},
         "CardTitle": {
           "as": {
-            "type": "'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span'",
+            "type": "'span' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
             "default": "span",
             "required": false,
             "description": "Element to render. Pass a heading level only when the card should appear in the outline.",
             "values": [
+              "span",
               "h2",
               "h3",
               "h4",
               "h5",
-              "h6",
-              "span"
+              "h6"
             ]
           }
         },
@@ -8479,15 +8479,15 @@
         "CardBody": {},
         "CardFooter": {
           "footer": {
-            "type": "'start' | 'end' | 'block' | 'divided'",
+            "type": "'start' | 'end' | 'divided' | 'block'",
             "default": "start",
             "required": false,
             "description": "CardFooter layout.",
             "values": [
               "start",
               "end",
-              "block",
-              "divided"
+              "divided",
+              "block"
             ]
           }
         },
@@ -8503,12 +8503,12 @@
       "variants": {
         "variant": {
           "values": [
+            "surface",
             "solid",
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "surface"
+            "ghost"
           ],
           "default": "surface",
           "description": "Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge.",
@@ -8556,8 +8556,8 @@
         },
         "headerAlign": {
           "values": [
-            "center",
-            "start"
+            "start",
+            "center"
           ],
           "default": "start",
           "owner": "CardHeader"
@@ -8566,8 +8566,8 @@
           "values": [
             "start",
             "end",
-            "block",
-            "divided"
+            "divided",
+            "block"
           ],
           "default": "start",
           "owner": "CardFooter"
@@ -8883,13 +8883,13 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'soft' | 'solid' | 'outline' | 'ghost'",
           "default": "soft",
           "required": false,
           "description": "ChangeDetail prop (reaches every item). Kind tag emphasis.",
           "values": [
-            "solid",
             "soft",
+            "solid",
             "outline",
             "ghost"
           ]
@@ -8929,13 +8929,13 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'soft' | 'solid' | 'outline' | 'ghost'",
             "default": "soft",
             "required": false,
             "description": "ChangeDetail prop (reaches every item). Kind tag emphasis.",
             "values": [
-              "solid",
               "soft",
+              "solid",
               "outline",
               "ghost"
             ]
@@ -8953,14 +8953,14 @@
             "description": "ChangeDetailItem prop. Swatch element before the old value."
           },
           "kind": {
-            "type": "'del' | 'mod' | 'add'",
+            "type": "'mod' | 'add' | 'del'",
             "default": "mod",
             "required": false,
             "description": "ChangeDetailItem prop. Kind of change; selects the tag text and tint.",
             "values": [
-              "del",
               "mod",
-              "add"
+              "add",
+              "del"
             ]
           },
           "path": {
@@ -8983,8 +8983,8 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
             "soft",
+            "solid",
             "outline",
             "ghost"
           ],
@@ -9007,9 +9007,9 @@
         },
         "kind": {
           "values": [
-            "del",
             "mod",
-            "add"
+            "add",
+            "del"
           ],
           "default": "mod",
           "description": "Kind of change: modified, added, deleted.",
@@ -9121,7 +9121,7 @@
         {
           "id": "change-detail",
           "title": "Change detail",
-          "code": "const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (\n  <ChangeDetail aria-label=\"Changes in this revision\" {...props}>\n    <ChangeDetailItem {...defined({ kind })} path=\"Pro › fill\" from=\"2B1D14\" fromSwatch=\"#2b1d14\" to=\"accent/solid\" toSwatch=\"var(--cs-color-surface-inverse)\" />\n    <ChangeDetailItem path=\"Cards › radius\" from=\"12\" to=\"20\" />\n    <ChangeDetailItem kind=\"add\" path=\"Pro › Badge\" to=\"Popular\" />\n    <ChangeDetailItem kind=\"del\" path=\"Team › Divider\" from=\"Rectangle 14\" />\n  </ChangeDetail>\n);\n\n<Changes />"
+          "code": "const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (\n  <ChangeDetail aria-label=\"Changes in this revision\" {...props}>\n    <ChangeDetailItem\n      {...defined({ kind })} path=\"Pro › fill\" from=\"2B1D14\" fromSwatch=\"#2b1d14\" to=\"accent/solid\" toSwatch=\"var(--cs-color-surface-inverse)\"\n    />\n    <ChangeDetailItem path=\"Cards › radius\" from=\"12\" to=\"20\" />\n    <ChangeDetailItem kind=\"add\" path=\"Pro › Badge\" to=\"Popular\" />\n    <ChangeDetailItem kind=\"del\" path=\"Team › Divider\" from=\"Rectangle 14\" />\n  </ChangeDetail>\n);\n\n<Changes />"
         }
       ]
     },
@@ -9942,7 +9942,7 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'surface' | 'dashed'",
+          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface'",
           "default": "soft",
           "required": false,
           "description": "Emphasis: fill and edge style (common axis).",
@@ -9952,8 +9952,8 @@
             "soft",
             "outline",
             "ghost",
-            "surface",
-            "dashed"
+            "dashed",
+            "surface"
           ]
         }
       },
@@ -10060,7 +10060,7 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'surface' | 'dashed'",
+            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface'",
             "default": "soft",
             "required": false,
             "description": "Emphasis: fill and edge style (common axis).",
@@ -10070,8 +10070,8 @@
               "soft",
               "outline",
               "ghost",
-              "surface",
-              "dashed"
+              "dashed",
+              "surface"
             ]
           }
         }
@@ -10084,8 +10084,8 @@
             "soft",
             "outline",
             "ghost",
-            "surface",
-            "dashed"
+            "dashed",
+            "surface"
           ],
           "default": "soft",
           "description": "The emphasis (common axis). solid = ink fill (surface-inverse, text-inverse); subtle = muted fill plus a 1px inside edge in the tone (border when neutral); soft = muted fill; outline = 1px inner edge; ghost = no fill or edge until hover. dashed and surface are the chip's own: dashed is the add-new affordance, a dashed edge in text-tertiary that reads quieter than the outline; surface is the token form's face, an opaque surface with a hairline edge. A neutral on chip inverts to ink; surface inverts in every status tone. A category chip never inverts: on, it keeps its hue.",
@@ -10316,18 +10316,18 @@
           "description": "Disables every item (on ChoiceGroupItem: that item). Disabled is a colour, not opacity."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "Space between items: auto (the layout's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "layout": {
@@ -10443,18 +10443,18 @@
             "description": "Disables every item (on ChoiceGroupItem: that item). Disabled is a colour, not opacity."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "Space between items: auto (the layout's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "layout": {
@@ -10596,13 +10596,13 @@
         },
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "description": "Space between items. auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
@@ -10879,18 +10879,18 @@
           "description": "Disables every tile (on ChoiceTilesItem: that tile). Disabled is a colour, not opacity."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "Space between tiles: auto (6) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "radius": {
@@ -11008,18 +11008,18 @@
             "description": "Disables every tile (on ChoiceTilesItem: that tile). Disabled is a colour, not opacity."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "Space between tiles: auto (6) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "onValueChange": {
@@ -11137,13 +11137,13 @@
         },
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "description": "Space between tiles. auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
@@ -11553,13 +11553,13 @@
             "description": "CodeDiffLine prop. aria-label of the add-comment button; required with onComment, no built-in default."
           },
           "kind": {
-            "type": "'add' | 'context' | 'remove'",
+            "type": "'context' | 'add' | 'remove'",
             "default": "context",
             "required": false,
             "description": "CodeDiffLine prop. Fixture convention: applied to the first line in probes.",
             "values": [
-              "add",
               "context",
+              "add",
               "remove"
             ]
           },
@@ -11576,14 +11576,14 @@
         },
         "CodeDiffToken": {
           "syntax": {
-            "type": "'string' | 'property' | 'keyword' | 'comment'",
+            "type": "'keyword' | 'string' | 'property' | 'comment'",
             "default": "keyword",
             "required": false,
             "description": "CodeDiffToken prop. Fixture convention: applied to the first token.",
             "values": [
+              "keyword",
               "string",
               "property",
-              "keyword",
               "comment"
             ]
           }
@@ -11614,8 +11614,8 @@
         },
         "kind": {
           "values": [
-            "add",
             "context",
+            "add",
             "remove"
           ],
           "default": "context",
@@ -11624,9 +11624,9 @@
         },
         "syntax": {
           "values": [
+            "keyword",
             "string",
             "property",
-            "keyword",
             "comment"
           ],
           "default": "keyword",
@@ -12015,16 +12015,16 @@
           ]
         },
         "paintType": {
-          "type": "'image' | 'solid' | 'linear' | 'radial' | 'angular' | 'diamond'",
+          "type": "'solid' | 'linear' | 'radial' | 'angular' | 'diamond' | 'image'",
           "required": false,
           "description": "Selected paint type. When omitted, no type is selected. The examples pass \"solid\".",
           "values": [
-            "image",
             "solid",
             "linear",
             "radial",
             "angular",
-            "diamond"
+            "diamond",
+            "image"
           ]
         },
         "radius": {
@@ -12211,16 +12211,16 @@
             "description": ""
           },
           "paintType": {
-            "type": "'image' | 'solid' | 'linear' | 'radial' | 'angular' | 'diamond'",
+            "type": "'solid' | 'linear' | 'radial' | 'angular' | 'diamond' | 'image'",
             "required": false,
             "description": "Selected paint type. When omitted, no type is selected. The examples pass \"solid\".",
             "values": [
-              "image",
               "solid",
               "linear",
               "radial",
               "angular",
-              "diamond"
+              "diamond",
+              "image"
             ]
           },
           "radius": {
@@ -12296,13 +12296,13 @@
         },
         "ColorPickerPopover": {
           "align": {
-            "type": "'center' | 'start' | 'end'",
+            "type": "'start' | 'center' | 'end'",
             "default": "start",
             "required": false,
             "description": "",
             "values": [
-              "center",
               "start",
+              "center",
               "end"
             ]
           },
@@ -12436,16 +12436,16 @@
             "description": ""
           },
           "paintType": {
-            "type": "'image' | 'solid' | 'linear' | 'radial' | 'angular' | 'diamond'",
+            "type": "'solid' | 'linear' | 'radial' | 'angular' | 'diamond' | 'image'",
             "required": false,
             "description": "Selected paint type. When omitted, no type is selected. The examples pass \"solid\".",
             "values": [
-              "image",
               "solid",
               "linear",
               "radial",
               "angular",
-              "diamond"
+              "diamond",
+              "image"
             ]
           },
           "radius": {
@@ -13804,15 +13804,15 @@
           "description": "Controlled chosen option value."
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+          "type": "'outline' | 'solid' | 'subtle' | 'soft' | 'ghost'",
           "default": "outline",
           "required": false,
           "description": "Face of the field, the same set and the same look as Input and Select: the search Input (inline) or the trigger (popup).",
           "values": [
+            "outline",
             "solid",
             "subtle",
             "soft",
-            "outline",
             "ghost"
           ]
         }
@@ -14013,15 +14013,15 @@
             "description": "Controlled chosen option value."
           },
           "variant": {
-            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+            "type": "'outline' | 'solid' | 'subtle' | 'soft' | 'ghost'",
             "default": "outline",
             "required": false,
             "description": "Face of the field, the same set and the same look as Input and Select: the search Input (inline) or the trigger (popup).",
             "values": [
+              "outline",
               "solid",
               "subtle",
               "soft",
-              "outline",
               "ghost"
             ]
           }
@@ -14094,10 +14094,10 @@
         },
         "variant": {
           "values": [
+            "outline",
             "solid",
             "subtle",
             "soft",
-            "outline",
             "ghost"
           ],
           "default": "outline",
@@ -15292,14 +15292,14 @@
           "description": "Controlled constraints."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'soft' | 'outline' | 'solid' | 'ghost'",
           "default": "soft",
           "required": false,
           "description": "The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.",
           "values": [
-            "solid",
             "soft",
             "outline",
+            "solid",
             "ghost"
           ]
         }
@@ -15378,14 +15378,14 @@
             "description": "Controlled constraints."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'soft' | 'outline' | 'solid' | 'ghost'",
             "default": "soft",
             "required": false,
             "description": "The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.",
             "values": [
-              "solid",
               "soft",
               "outline",
+              "solid",
               "ghost"
             ]
           }
@@ -15394,9 +15394,9 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
             "soft",
             "outline",
+            "solid",
             "ghost"
           ],
           "default": "soft",
@@ -15656,13 +15656,13 @@
           "description": "Index of the selected round (ring). Controlled."
         },
         "series": {
-          "type": "'tokens' | 'scene' | 'transcript' | 'tools' | 'free'",
+          "type": "'scene' | 'tokens' | 'transcript' | 'tools' | 'free'",
           "default": "scene",
           "required": false,
           "description": "Segment / legend item series colour (fixture convention: applied to the first segment and legend item).",
           "values": [
-            "tokens",
             "scene",
+            "tokens",
             "transcript",
             "tools",
             "free"
@@ -15765,13 +15765,13 @@
             "description": "Index of the selected round (ring). Controlled."
           },
           "series": {
-            "type": "'tokens' | 'scene' | 'transcript' | 'tools' | 'free'",
+            "type": "'scene' | 'tokens' | 'transcript' | 'tools' | 'free'",
             "default": "scene",
             "required": false,
             "description": "Segment / legend item series colour (fixture convention: applied to the first segment and legend item).",
             "values": [
-              "tokens",
               "scene",
+              "tokens",
               "transcript",
               "tools",
               "free"
@@ -15831,13 +15831,13 @@
         },
         "ContextAnalyticsSegment": {
           "series": {
-            "type": "'tokens' | 'scene' | 'transcript' | 'tools' | 'free'",
+            "type": "'scene' | 'tokens' | 'transcript' | 'tools' | 'free'",
             "default": "scene",
             "required": false,
             "description": "Segment / legend item series colour (fixture convention: applied to the first segment and legend item).",
             "values": [
-              "tokens",
               "scene",
+              "tokens",
               "transcript",
               "tools",
               "free"
@@ -15854,8 +15854,8 @@
       "variants": {
         "series": {
           "values": [
-            "tokens",
             "scene",
+            "tokens",
             "transcript",
             "tools",
             "free"
@@ -18411,13 +18411,13 @@
           ]
         },
         "variant": {
-          "type": "'dashed' | 'plain'",
+          "type": "'plain' | 'dashed'",
           "default": "plain",
           "required": false,
           "description": "Outline of the region: plain (default, none) or dashed.",
           "values": [
-            "dashed",
-            "plain"
+            "plain",
+            "dashed"
           ]
         }
       },
@@ -18493,13 +18493,13 @@
             ]
           },
           "variant": {
-            "type": "'dashed' | 'plain'",
+            "type": "'plain' | 'dashed'",
             "default": "plain",
             "required": false,
             "description": "Outline of the region: plain (default, none) or dashed.",
             "values": [
-              "dashed",
-              "plain"
+              "plain",
+              "dashed"
             ]
           }
         }
@@ -18507,8 +18507,8 @@
       "variants": {
         "variant": {
           "values": [
-            "dashed",
-            "plain"
+            "plain",
+            "dashed"
           ],
           "default": "plain",
           "description": "Outline of the region. plain (default) = no outline and no fill; dashed = a 1px dashed border-strong outline drawn inside the edge. The empty region has no emphasis scale, so the emphasis values (solid, subtle, soft, outline, ghost) do not apply.",
@@ -19128,18 +19128,18 @@
           "description": "Rows: { id, name, status: \"uploading\" | \"done\" | \"warning\" | \"error\", progress?: number (0–100), description?: ReactNode, icon?: ReactNode }."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "Space between the dropzone and the list: auto 16, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "hint": {
@@ -19197,18 +19197,18 @@
             "description": "Rows: { id, name, status: \"uploading\" | \"done\" | \"warning\" | \"error\", progress?: number (0–100), description?: ReactNode, icon?: ReactNode }."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "Space between the dropzone and the list: auto 16, none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "hint": {
@@ -19249,13 +19249,13 @@
       "variants": {
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "owner": "root"
@@ -22400,13 +22400,13 @@
         },
         "InspectorBindingsRow": {
           "binding": {
-            "type": "'mixed' | 'bound'",
+            "type": "'bound' | 'mixed'",
             "default": "bound",
             "required": false,
             "description": "InspectorBindingsRow prop. The binding state.",
             "values": [
-              "mixed",
-              "bound"
+              "bound",
+              "mixed"
             ]
           },
           "children": {
@@ -22543,8 +22543,8 @@
         },
         "binding": {
           "values": [
-            "mixed",
-            "bound"
+            "bound",
+            "mixed"
           ],
           "default": "bound",
           "description": "mixed: the selection uses several values. The selector gets a warning tint, and a count badge replaces Unbind.",
@@ -23751,13 +23751,13 @@
           "description": "List prop. Count, meta or one IconButton xs at the end of the heading."
         },
         "indicator": {
-          "type": "'radio' | 'check'",
+          "type": "'check' | 'radio'",
           "default": "check",
           "required": false,
           "description": "List prop, single mode only: check = the tick at the end of the checked row; radio = an 18px radio circle at the start of every row. Multiple mode always shows the box.",
           "values": [
-            "radio",
-            "check"
+            "check",
+            "radio"
           ]
         },
         "instructions": {
@@ -23853,17 +23853,17 @@
           "description": "List prop: controlled selection, a string (or null) in single mode, string[] in multiple mode. ListRow prop: the setting value at the end of the row (ReactNode)."
         },
         "variant": {
-          "type": "'subtle' | 'soft' | 'outline' | 'ghost' | 'grouped' | 'opaque'",
+          "type": "'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost'",
           "default": "grouped",
           "required": false,
           "description": "List surface; see the variant axis.",
           "values": [
+            "grouped",
+            "opaque",
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "grouped",
-            "opaque"
+            "ghost"
           ]
         }
       },
@@ -23923,13 +23923,13 @@
             "description": "List prop. Count, meta or one IconButton xs at the end of the heading."
           },
           "indicator": {
-            "type": "'radio' | 'check'",
+            "type": "'check' | 'radio'",
             "default": "check",
             "required": false,
             "description": "List prop, single mode only: check = the tick at the end of the checked row; radio = an 18px radio circle at the start of every row. Multiple mode always shows the box.",
             "values": [
-              "radio",
-              "check"
+              "check",
+              "radio"
             ]
           },
           "instructions": {
@@ -24029,17 +24029,17 @@
             "description": "List prop: controlled selection, a string (or null) in single mode, string[] in multiple mode. ListRow prop: the setting value at the end of the row (ReactNode)."
           },
           "variant": {
-            "type": "'subtle' | 'soft' | 'outline' | 'ghost' | 'grouped' | 'opaque'",
+            "type": "'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost'",
             "default": "grouped",
             "required": false,
             "description": "List surface; see the variant axis.",
             "values": [
+              "grouped",
+              "opaque",
               "subtle",
               "soft",
               "outline",
-              "ghost",
-              "grouped",
-              "opaque"
+              "ghost"
             ]
           }
         },
@@ -24152,16 +24152,16 @@
             "description": "ListRow prop. Media for the thumbnail; makes the leading element a thumb."
           },
           "tint": {
-            "type": "'amber' | 'slate' | 'coral' | 'iris' | 'mint'",
+            "type": "'coral' | 'iris' | 'mint' | 'amber' | 'slate'",
             "default": "iris",
             "required": false,
             "description": "ListRow prop. Identity color of the icon tile.",
             "values": [
-              "amber",
-              "slate",
               "coral",
               "iris",
-              "mint"
+              "mint",
+              "amber",
+              "slate"
             ]
           },
           "title": {
@@ -24216,12 +24216,12 @@
       "variants": {
         "variant": {
           "values": [
+            "grouped",
+            "opaque",
             "subtle",
             "soft",
             "outline",
-            "ghost",
-            "grouped",
-            "opaque"
+            "ghost"
           ],
           "default": "grouped",
           "description": "List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.",
@@ -24269,11 +24269,11 @@
         },
         "tint": {
           "values": [
-            "amber",
-            "slate",
             "coral",
             "iris",
-            "mint"
+            "mint",
+            "amber",
+            "slate"
           ],
           "default": "iris",
           "owner": "ListRow"
@@ -24789,15 +24789,15 @@
           ]
         },
         "termWidth": {
-          "type": "'sm' | 'md' | 'lg' | 'auto'",
+          "type": "'auto' | 'sm' | 'md' | 'lg'",
           "default": "auto",
           "required": false,
           "description": "Width of the term column: auto 140, sm 96, md 128, lg 160.",
           "values": [
+            "auto",
             "sm",
             "md",
-            "lg",
-            "auto"
+            "lg"
           ]
         },
         "variant": {
@@ -24853,15 +24853,15 @@
             ]
           },
           "termWidth": {
-            "type": "'sm' | 'md' | 'lg' | 'auto'",
+            "type": "'auto' | 'sm' | 'md' | 'lg'",
             "default": "auto",
             "required": false,
             "description": "Width of the term column: auto 140, sm 96, md 128, lg 160.",
             "values": [
+              "auto",
               "sm",
               "md",
-              "lg",
-              "auto"
+              "lg"
             ]
           },
           "variant": {
@@ -24922,10 +24922,10 @@
         },
         "termWidth": {
           "values": [
+            "auto",
             "sm",
             "md",
-            "lg",
-            "auto"
+            "lg"
           ],
           "default": "auto",
           "description": "Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.",
@@ -25720,13 +25720,13 @@
       "el": "any",
       "props": {
         "align": {
-          "type": "'center' | 'start' | 'end'",
+          "type": "'start' | 'center' | 'end'",
           "default": "start",
           "required": false,
           "description": "Alignment against the trigger.",
           "values": [
-            "center",
             "start",
+            "center",
             "end"
           ]
         },
@@ -25816,13 +25816,13 @@
       "exportProps": {
         "Menu": {
           "align": {
-            "type": "'center' | 'start' | 'end'",
+            "type": "'start' | 'center' | 'end'",
             "default": "start",
             "required": false,
             "description": "Alignment against the trigger.",
             "values": [
-              "center",
               "start",
+              "center",
               "end"
             ]
           },
@@ -26239,14 +26239,14 @@
           "description": "The message is still being written: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming."
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline'",
+          "type": "'solid' | 'soft' | 'subtle' | 'outline'",
           "default": "soft",
           "required": false,
           "description": "Look of the bubble: solid, soft, outline or subtle (soft plus a border edge).",
           "values": [
             "solid",
-            "subtle",
             "soft",
+            "subtle",
             "outline"
           ]
         }
@@ -26317,14 +26317,14 @@
             "description": "The message is still being written: aria-busy while true so partial text is not announced; the body carries data-streaming and a writing cursor (a 2px bar after the last paragraph, in the text colour, never blinking) that goes when the turn is done. The mark moves only while streaming."
           },
           "variant": {
-            "type": "'solid' | 'subtle' | 'soft' | 'outline'",
+            "type": "'solid' | 'soft' | 'subtle' | 'outline'",
             "default": "soft",
             "required": false,
             "description": "Look of the bubble: solid, soft, outline or subtle (soft plus a border edge).",
             "values": [
               "solid",
-              "subtle",
               "soft",
+              "subtle",
               "outline"
             ]
           }
@@ -26335,8 +26335,8 @@
         "variant": {
           "values": [
             "solid",
-            "subtle",
             "soft",
+            "subtle",
             "outline"
           ],
           "default": "soft",
@@ -26564,13 +26564,13 @@
           "description": "Accessible name of the landmark (\"Workspace\")."
         },
         "as": {
-          "type": "'div' | 'nav'",
+          "type": "'nav' | 'div'",
           "default": "nav",
           "required": false,
           "description": "Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).",
           "values": [
-            "div",
-            "nav"
+            "nav",
+            "div"
           ]
         },
         "gap": {
@@ -26647,13 +26647,13 @@
             "description": "Accessible name of the landmark (\"Workspace\")."
           },
           "as": {
-            "type": "'div' | 'nav'",
+            "type": "'nav' | 'div'",
             "default": "nav",
             "required": false,
             "description": "Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).",
             "values": [
-              "div",
-              "nav"
+              "nav",
+              "div"
             ]
           },
           "gap": {
@@ -26823,14 +26823,14 @@
             "description": "The item is activated (pointer, Enter or Space); for rows that switch a view in place rather than follow a link."
           },
           "status": {
-            "type": "'done' | 'review' | 'running' | 'failed'",
+            "type": "'running' | 'review' | 'failed' | 'done'",
             "required": false,
             "description": "NavListItem prop. Session status: running = 12px spectrum orb (the agent is working, label medium); review = info dot (needs a person); failed = danger dot; done = check. Replaces the icon; a visually hidden word (\"Running: \") starts the label.",
             "values": [
-              "done",
-              "review",
               "running",
-              "failed"
+              "review",
+              "failed",
+              "done"
             ]
           },
           "statusLabels": {
@@ -26942,10 +26942,10 @@
         },
         "status": {
           "values": [
-            "done",
-            "review",
             "running",
-            "failed"
+            "review",
+            "failed",
+            "done"
           ],
           "owner": "NavListItem"
         }
@@ -27821,15 +27821,15 @@
           "description": "Controlled value."
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+          "type": "'outline' | 'subtle' | 'soft' | 'solid' | 'ghost'",
           "default": "outline",
           "required": false,
           "description": "Field emphasis; unset is outline (NumberField is soft).",
           "values": [
-            "solid",
+            "outline",
             "subtle",
             "soft",
-            "outline",
+            "solid",
             "ghost"
           ]
         }
@@ -27940,15 +27940,15 @@
             "description": "Controlled value."
           },
           "variant": {
-            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+            "type": "'outline' | 'subtle' | 'soft' | 'solid' | 'ghost'",
             "default": "outline",
             "required": false,
             "description": "Field emphasis; unset is outline (NumberField is soft).",
             "values": [
-              "solid",
+              "outline",
               "subtle",
               "soft",
-              "outline",
+              "solid",
               "ghost"
             ]
           }
@@ -27957,10 +27957,10 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
+            "outline",
             "subtle",
             "soft",
-            "outline",
+            "solid",
             "ghost"
           ],
           "default": "outline",
@@ -28135,13 +28135,13 @@
           "description": "Disables every cell; disabled fill, edge and text."
         },
         "inputMode": {
-          "type": "'text' | 'numeric'",
+          "type": "'numeric' | 'text'",
           "default": "numeric",
           "required": false,
           "description": "numeric accepts digits only; text accepts letters and digits.",
           "values": [
-            "text",
-            "numeric"
+            "numeric",
+            "text"
           ]
         },
         "invalid": {
@@ -28194,14 +28194,14 @@
           "description": "Controlled code (characters, no separators)."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'outline' | 'soft' | 'solid' | 'ghost'",
           "default": "outline",
           "required": false,
           "description": "Cell face. outline (default) = surface fill, 1px border edge; soft = surface.muted, no edge; solid = surface fill, 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face and swaps only the edge to danger.",
           "values": [
-            "solid",
-            "soft",
             "outline",
+            "soft",
+            "solid",
             "ghost"
           ]
         }
@@ -28232,13 +28232,13 @@
             "description": "Disables every cell; disabled fill, edge and text."
           },
           "inputMode": {
-            "type": "'text' | 'numeric'",
+            "type": "'numeric' | 'text'",
             "default": "numeric",
             "required": false,
             "description": "numeric accepts digits only; text accepts letters and digits.",
             "values": [
-              "text",
-              "numeric"
+              "numeric",
+              "text"
             ]
           },
           "invalid": {
@@ -28301,14 +28301,14 @@
             "description": "Controlled code (characters, no separators)."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'outline' | 'soft' | 'solid' | 'ghost'",
             "default": "outline",
             "required": false,
             "description": "Cell face. outline (default) = surface fill, 1px border edge; soft = surface.muted, no edge; solid = surface fill, 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face and swaps only the edge to danger.",
             "values": [
-              "solid",
-              "soft",
               "outline",
+              "soft",
+              "solid",
               "ghost"
             ]
           }
@@ -28317,9 +28317,9 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
-            "soft",
             "outline",
+            "soft",
+            "solid",
             "ghost"
           ],
           "default": "outline",
@@ -29433,15 +29433,15 @@
           "description": "Slot after the value: any icon, a quiet detail, or both. There is no built-in chevron; pass <PickerTriggerChevron kind=\"select | dropdown\" /> for the usual chevron."
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'bare'",
+          "type": "'solid' | 'outline' | 'subtle' | 'soft' | 'ghost' | 'bare'",
           "default": "outline",
           "required": false,
           "description": "bare = no face or edge of its own (Select and Combobox bring the field look of Input). Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
           "values": [
             "solid",
+            "outline",
             "subtle",
             "soft",
-            "outline",
             "ghost",
             "bare"
           ]
@@ -29508,15 +29508,15 @@
             "description": "Slot after the value: any icon, a quiet detail, or both. There is no built-in chevron; pass <PickerTriggerChevron kind=\"select | dropdown\" /> for the usual chevron."
           },
           "variant": {
-            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'bare'",
+            "type": "'solid' | 'outline' | 'subtle' | 'soft' | 'ghost' | 'bare'",
             "default": "outline",
             "required": false,
             "description": "bare = no face or edge of its own (Select and Combobox bring the field look of Input). Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).",
             "values": [
               "solid",
+              "outline",
               "subtle",
               "soft",
-              "outline",
               "ghost",
               "bare"
             ]
@@ -29539,9 +29539,9 @@
         "variant": {
           "values": [
             "solid",
+            "outline",
             "subtle",
             "soft",
-            "outline",
             "ghost",
             "bare"
           ],
@@ -29775,14 +29775,14 @@
             "description": "PolicyFindingsItem prop. Where it applies."
           },
           "severity": {
-            "type": "'warning' | 'pass' | 'error'",
+            "type": "'error' | 'warning' | 'pass'",
             "default": "error",
             "required": false,
             "description": "PolicyFindingsItem prop. Severity.",
             "values": [
+              "error",
               "warning",
-              "pass",
-              "error"
+              "pass"
             ]
           },
           "title": {
@@ -29795,9 +29795,9 @@
       "variants": {
         "severity": {
           "values": [
+            "error",
             "warning",
-            "pass",
-            "error"
+            "pass"
           ],
           "default": "error",
           "description": "Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.",
@@ -29987,13 +29987,13 @@
       "el": "div",
       "props": {
         "align": {
-          "type": "'center' | 'start' | 'end'",
+          "type": "'start' | 'center' | 'end'",
           "default": "start",
           "required": false,
           "description": "Alignment against the anchor.",
           "values": [
-            "center",
             "start",
+            "center",
             "end"
           ]
         },
@@ -30114,13 +30114,13 @@
       "exportProps": {
         "Popover": {
           "align": {
-            "type": "'center' | 'start' | 'end'",
+            "type": "'start' | 'center' | 'end'",
             "default": "start",
             "required": false,
             "description": "Alignment against the anchor.",
             "values": [
-              "center",
               "start",
+              "center",
               "end"
             ]
           },
@@ -30496,14 +30496,14 @@
           "description": "Vertical flip is on."
         },
         "heightMode": {
-          "type": "'fill' | 'fixed' | 'hug'",
+          "type": "'fixed' | 'hug' | 'fill'",
           "default": "fixed",
           "required": false,
           "description": "Vertical sizing.",
           "values": [
-            "fill",
             "fixed",
-            "hug"
+            "hug",
+            "fill"
           ]
         },
         "invalid": {
@@ -30533,13 +30533,13 @@
           "description": "Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed \"mixed\", selects as the select value) and never shows the first value instead. A null in value is the same as mixed for that number."
         },
         "modeControl": {
-          "type": "'select' | 'pill'",
+          "type": "'pill' | 'select'",
           "default": "pill",
           "required": false,
           "description": "pill (default) shows the pill only for hug and fill. Pressing it opens the sizing menu and raises onModeOpen. select renders a Select trigger (role combobox, aria-label labels.widthSizing(mode) or labels.heightSizing(mode)) under the W and H field, always rendered, listing sizingModes. Choosing an option raises onModeChange and onFieldCommit. A mixed mode shows labels.mixed.",
           "values": [
-            "select",
-            "pill"
+            "pill",
+            "select"
           ]
         },
         "readOnly": {
@@ -30558,14 +30558,14 @@
           "description": "Controlled geometry. null shows Mixed in that field (multi-selection with differing values)."
         },
         "widthMode": {
-          "type": "'fill' | 'fixed' | 'hug'",
+          "type": "'fixed' | 'hug' | 'fill'",
           "default": "fixed",
           "required": false,
           "description": "Horizontal sizing. hug and fill show the pill and, while derivedReadOnly is true, make the field read-only (the number is then the computed size).",
           "values": [
-            "fill",
             "fixed",
-            "hug"
+            "hug",
+            "fill"
           ]
         }
       },
@@ -30623,14 +30623,14 @@
             "description": "Vertical flip is on."
           },
           "heightMode": {
-            "type": "'fill' | 'fixed' | 'hug'",
+            "type": "'fixed' | 'hug' | 'fill'",
             "default": "fixed",
             "required": false,
             "description": "Vertical sizing.",
             "values": [
-              "fill",
               "fixed",
-              "hug"
+              "hug",
+              "fill"
             ]
           },
           "invalid": {
@@ -30660,13 +30660,13 @@
             "description": "Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed \"mixed\", selects as the select value) and never shows the first value instead. A null in value is the same as mixed for that number."
           },
           "modeControl": {
-            "type": "'select' | 'pill'",
+            "type": "'pill' | 'select'",
             "default": "pill",
             "required": false,
             "description": "pill (default) shows the pill only for hug and fill. Pressing it opens the sizing menu and raises onModeOpen. select renders a Select trigger (role combobox, aria-label labels.widthSizing(mode) or labels.heightSizing(mode)) under the W and H field, always rendered, listing sizingModes. Choosing an option raises onModeChange and onFieldCommit. A mixed mode shows labels.mixed.",
             "values": [
-              "select",
-              "pill"
+              "pill",
+              "select"
             ]
           },
           "onConstraintsClick": {
@@ -30740,14 +30740,14 @@
             "description": "Controlled geometry. null shows Mixed in that field (multi-selection with differing values)."
           },
           "widthMode": {
-            "type": "'fill' | 'fixed' | 'hug'",
+            "type": "'fixed' | 'hug' | 'fill'",
             "default": "fixed",
             "required": false,
             "description": "Horizontal sizing. hug and fill show the pill and, while derivedReadOnly is true, make the field read-only (the number is then the computed size).",
             "values": [
-              "fill",
               "fixed",
-              "hug"
+              "hug",
+              "fill"
             ]
           }
         }
@@ -31033,12 +31033,12 @@
           "description": "Meter only: a value at or over this reads warning (a budget half spent: pass 50% of max)."
         },
         "kind": {
-          "type": "'meter' | 'progress'",
+          "type": "'progress' | 'meter'",
           "required": false,
           "description": "progress is work that is running (role progressbar). meter is a measurement against a limit (role meter): its tone follows low, high and max unless tone is set.",
           "values": [
-            "meter",
-            "progress"
+            "progress",
+            "meter"
           ]
         },
         "label": {
@@ -31130,12 +31130,12 @@
             "description": "Meter only: a value at or over this reads warning (a budget half spent: pass 50% of max)."
           },
           "kind": {
-            "type": "'meter' | 'progress'",
+            "type": "'progress' | 'meter'",
             "required": false,
             "description": "progress is work that is running (role progressbar). meter is a measurement against a limit (role meter): its tone follows low, high and max unless tone is set.",
             "values": [
-              "meter",
-              "progress"
+              "progress",
+              "meter"
             ]
           },
           "label": {
@@ -32091,18 +32091,18 @@
           "description": "Disables every item."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "Space between items: auto or a gap token.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "orientation": {
@@ -32174,18 +32174,18 @@
             "description": "Disables every item."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "Space between items: auto or a gap token.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "onValueChange": {
@@ -32274,13 +32274,13 @@
         },
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "description": "Space between items. auto keeps the gap of the size and orientation (vertical 4, 6, 8, 10; horizontal 8, 10, 12, 16 for xs, sm, md, lg); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
@@ -32841,13 +32841,13 @@
           "description": "Lowest allowed size in px (aria-valuemin)."
         },
         "orientation": {
-          "type": "'horizontal' | 'vertical'",
+          "type": "'vertical' | 'horizontal'",
           "default": "vertical",
           "required": false,
           "description": "vertical = a column splitter (drag left / right), horizontal = a row splitter.",
           "values": [
-            "horizontal",
-            "vertical"
+            "vertical",
+            "horizontal"
           ]
         },
         "resetValue": {
@@ -32933,13 +32933,13 @@
             "description": "A drag step, an arrow / Home / End key or a double-click changed the size (clamped, rounded px)."
           },
           "orientation": {
-            "type": "'horizontal' | 'vertical'",
+            "type": "'vertical' | 'horizontal'",
             "default": "vertical",
             "required": false,
             "description": "vertical = a column splitter (drag left / right), horizontal = a row splitter.",
             "values": [
-              "horizontal",
-              "vertical"
+              "vertical",
+              "horizontal"
             ]
           },
           "resetValue": {
@@ -32969,8 +32969,8 @@
       "variants": {
         "orientation": {
           "values": [
-            "horizontal",
-            "vertical"
+            "vertical",
+            "horizontal"
           ],
           "default": "vertical",
           "description": "Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.",
@@ -33125,14 +33125,14 @@
           "description": "Accessible name for the scrolling region. When given, the viewport is role=\"region\" with this aria-label while it overflows. Supplied by the app so it can be translated. Provide it whenever the area is a primary reading surface (chat, layer tree, token list)."
         },
         "orientation": {
-          "type": "'both' | 'horizontal' | 'vertical'",
+          "type": "'vertical' | 'horizontal' | 'both'",
           "default": "vertical",
           "required": false,
           "description": "Which axes scroll. The others are overflow hidden.",
           "values": [
-            "both",
+            "vertical",
             "horizontal",
-            "vertical"
+            "both"
           ]
         },
         "scrollbar": {
@@ -33175,14 +33175,14 @@
             "description": "The viewport scrolled (native event, unthrottled)."
           },
           "orientation": {
-            "type": "'both' | 'horizontal' | 'vertical'",
+            "type": "'vertical' | 'horizontal' | 'both'",
             "default": "vertical",
             "required": false,
             "description": "Which axes scroll. The others are overflow hidden.",
             "values": [
-              "both",
+              "vertical",
               "horizontal",
-              "vertical"
+              "both"
             ]
           },
           "scrollbar": {
@@ -33213,9 +33213,9 @@
         },
         "orientation": {
           "values": [
-            "both",
+            "vertical",
             "horizontal",
-            "vertical"
+            "both"
           ],
           "default": "vertical",
           "description": "Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.",
@@ -34162,15 +34162,15 @@
           "description": "Controlled value."
         },
         "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+          "type": "'outline' | 'solid' | 'subtle' | 'soft' | 'ghost'",
           "default": "outline",
           "required": false,
           "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.",
           "values": [
+            "outline",
             "solid",
             "subtle",
             "soft",
-            "outline",
             "ghost"
           ]
         }
@@ -34263,15 +34263,15 @@
             "description": "Controlled value."
           },
           "variant": {
-            "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
+            "type": "'outline' | 'solid' | 'subtle' | 'soft' | 'ghost'",
             "default": "outline",
             "required": false,
             "description": "Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.",
             "values": [
+              "outline",
               "solid",
               "subtle",
               "soft",
-              "outline",
               "ghost"
             ]
           }
@@ -34306,10 +34306,10 @@
       "variants": {
         "variant": {
           "values": [
+            "outline",
             "solid",
             "subtle",
             "soft",
-            "outline",
             "ghost"
           ],
           "default": "outline",
@@ -34816,18 +34816,18 @@
           "description": "Right end of the title row: a ghost Button sm or a link."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "SettingsList: space between the rows; auto keeps the dividers.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "headingLevel": {
@@ -34904,18 +34904,18 @@
             "description": "Right end of the title row: a ghost Button sm or a link."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "SettingsList: space between the rows; auto keeps the dividers.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "headingLevel": {
@@ -35104,13 +35104,13 @@
         },
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "description": "Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
@@ -35444,14 +35444,14 @@
           ]
         },
         "placement": {
-          "type": "'bottom' | 'left' | 'right'",
+          "type": "'right' | 'left' | 'bottom'",
           "default": "right",
           "required": false,
           "description": "Edge the sheet attaches to: right or left (side sheet) or bottom (bottom sheet with the grabber).",
           "values": [
-            "bottom",
+            "right",
             "left",
-            "right"
+            "bottom"
           ]
         },
         "radius": {
@@ -35614,14 +35614,14 @@
             ]
           },
           "placement": {
-            "type": "'bottom' | 'left' | 'right'",
+            "type": "'right' | 'left' | 'bottom'",
             "default": "right",
             "required": false,
             "description": "Edge the sheet attaches to: right or left (side sheet) or bottom (bottom sheet with the grabber).",
             "values": [
-              "bottom",
+              "right",
               "left",
-              "right"
+              "bottom"
             ]
           },
           "radius": {
@@ -35689,9 +35689,9 @@
       "variants": {
         "placement": {
           "values": [
-            "bottom",
+            "right",
             "left",
-            "right"
+            "bottom"
           ],
           "default": "right",
           "owner": "root"
@@ -36883,7 +36883,7 @@
           "description": "Controlled value (with levels: the level index)."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'alpha' | 'gradient' | 'ruler' | 'dots' | 'bars'",
+          "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'gradient' | 'alpha' | 'ruler' | 'dots' | 'bars'",
           "default": "solid",
           "required": false,
           "description": "Track or discrete form (see variants).",
@@ -36892,8 +36892,8 @@
             "soft",
             "outline",
             "ghost",
-            "alpha",
             "gradient",
+            "alpha",
             "ruler",
             "dots",
             "bars"
@@ -37081,7 +37081,7 @@
             "description": "Controlled value (with levels: the level index)."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'alpha' | 'gradient' | 'ruler' | 'dots' | 'bars'",
+            "type": "'solid' | 'soft' | 'outline' | 'ghost' | 'gradient' | 'alpha' | 'ruler' | 'dots' | 'bars'",
             "default": "solid",
             "required": false,
             "description": "Track or discrete form (see variants).",
@@ -37090,8 +37090,8 @@
               "soft",
               "outline",
               "ghost",
-              "alpha",
               "gradient",
+              "alpha",
               "ruler",
               "dots",
               "bars"
@@ -37106,8 +37106,8 @@
             "soft",
             "outline",
             "ghost",
-            "alpha",
             "gradient",
+            "alpha",
             "ruler",
             "dots",
             "bars"
@@ -37464,13 +37464,13 @@
           "description": "aria-label stem of the visibility action while the layer is visible (e.g. \"Hide\"); the existing suffix is appended. Required; no built-in default."
         },
         "lead": {
-          "type": "'icon' | 'swatch'",
+          "type": "'swatch' | 'icon'",
           "default": "swatch",
           "required": false,
           "description": "Kind of the leading element.",
           "values": [
-            "icon",
-            "swatch"
+            "swatch",
+            "icon"
           ]
         },
         "leading": {
@@ -37619,13 +37619,13 @@
             "description": "aria-label stem of the visibility action while the layer is visible (e.g. \"Hide\"); the existing suffix is appended. Required; no built-in default."
           },
           "lead": {
-            "type": "'icon' | 'swatch'",
+            "type": "'swatch' | 'icon'",
             "default": "swatch",
             "required": false,
             "description": "Kind of the leading element.",
             "values": [
-              "icon",
-              "swatch"
+              "swatch",
+              "icon"
             ]
           },
           "leading": {
@@ -37793,8 +37793,8 @@
         },
         "lead": {
           "values": [
-            "icon",
-            "swatch"
+            "swatch",
+            "icon"
           ],
           "default": "swatch",
           "description": "swatch = a ColorWell sm before the label (paints); icon = a 20px icon tile (effects).",
@@ -38058,18 +38058,18 @@
           "description": "Visually hidden status word read with each step (e.g. \"Done\", \"In progress\", \"To do\", \"Failed\", \"Skipped\"). Without it the steps keep \"completed\" / \"failed\" / \"skipped\" on those states."
         },
         "stepGap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "The space between steps. In a column: none 0, xs 8, sm 12, md 16, lg 24, xl 32. In a row: none 0, xs 4, sm 8, md 12, lg 16, xl 24, and it spaces the columns so each rail ends before the next begins. auto (unset) keeps the size's own: a column steps 12 to 32px apart, a row has none.",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "steps": {
@@ -38139,18 +38139,18 @@
             "description": "Visually hidden status word read with each step (e.g. \"Done\", \"In progress\", \"To do\", \"Failed\", \"Skipped\"). Without it the steps keep \"completed\" / \"failed\" / \"skipped\" on those states."
           },
           "stepGap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "The space between steps. In a column: none 0, xs 8, sm 12, md 16, lg 24, xl 32. In a row: none 0, xs 4, sm 8, md 12, lg 16, xl 24, and it spaces the columns so each rail ends before the next begins. auto (unset) keeps the size's own: a column steps 12 to 32px apart, a row has none.",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "steps": {
@@ -38177,13 +38177,13 @@
       "variants": {
         "stepGap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "owner": "root"
@@ -38524,15 +38524,15 @@
           "description": "Controlled stroke."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'ghost' | 'soft' | 'outline' | 'solid'",
           "default": "ghost",
           "required": false,
           "description": "Section container (see variants).",
           "values": [
-            "solid",
+            "ghost",
             "soft",
             "outline",
-            "ghost"
+            "solid"
           ]
         }
       },
@@ -38674,15 +38674,15 @@
             "description": "Controlled stroke."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'ghost' | 'soft' | 'outline' | 'solid'",
             "default": "ghost",
             "required": false,
             "description": "Section container (see variants).",
             "values": [
-              "solid",
+              "ghost",
               "soft",
               "outline",
-              "ghost"
+              "solid"
             ]
           }
         }
@@ -38690,10 +38690,10 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
+            "ghost",
             "soft",
             "outline",
-            "ghost"
+            "solid"
           ],
           "default": "ghost",
           "description": "Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.",
@@ -39521,14 +39521,14 @@
           "description": "Content of the toolbar row (search field, filter and primary buttons; use a flexible spacer to push actions to the end)."
         },
         "variant": {
-          "type": "'subtle' | 'soft' | 'outline' | 'ghost'",
+          "type": "'outline' | 'subtle' | 'soft' | 'ghost'",
           "default": "outline",
           "required": false,
           "description": "Container look (see variants).",
           "values": [
+            "outline",
             "subtle",
             "soft",
-            "outline",
             "ghost"
           ]
         }
@@ -39676,14 +39676,14 @@
             "description": "Content of the toolbar row (search field, filter and primary buttons; use a flexible spacer to push actions to the end)."
           },
           "variant": {
-            "type": "'subtle' | 'soft' | 'outline' | 'ghost'",
+            "type": "'outline' | 'subtle' | 'soft' | 'ghost'",
             "default": "outline",
             "required": false,
             "description": "Container look (see variants).",
             "values": [
+              "outline",
               "subtle",
               "soft",
-              "outline",
               "ghost"
             ]
           }
@@ -39692,9 +39692,9 @@
       "variants": {
         "variant": {
           "values": [
+            "outline",
             "subtle",
             "soft",
-            "outline",
             "ghost"
           ],
           "default": "outline",
@@ -40454,18 +40454,18 @@
           "description": "Disables the control and the remove buttons; disabled face, edge and text. The tags take text-disabled and a border-subtle edge, the remove glyph included."
         },
         "gap": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+          "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "auto",
           "required": false,
           "description": "Space between the tags (see variants).",
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ]
         },
         "invalid": {
@@ -40512,14 +40512,14 @@
           "description": "Controlled tags."
         },
         "variant": {
-          "type": "'subtle' | 'soft' | 'outline'",
+          "type": "'outline' | 'subtle' | 'soft'",
           "default": "outline",
           "required": false,
           "description": "Field face (see variants).",
           "values": [
+            "outline",
             "subtle",
-            "soft",
-            "outline"
+            "soft"
           ]
         }
       },
@@ -40552,18 +40552,18 @@
             "description": "Keys that commit the typed text as a tag."
           },
           "gap": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'",
+            "type": "'auto' | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "auto",
             "required": false,
             "description": "Space between the tags (see variants).",
             "values": [
+              "auto",
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "auto"
+              "xl"
             ]
           },
           "invalid": {
@@ -40610,14 +40610,14 @@
             "description": "Controlled tags."
           },
           "variant": {
-            "type": "'subtle' | 'soft' | 'outline'",
+            "type": "'outline' | 'subtle' | 'soft'",
             "default": "outline",
             "required": false,
             "description": "Field face (see variants).",
             "values": [
+              "outline",
               "subtle",
-              "soft",
-              "outline"
+              "soft"
             ]
           }
         }
@@ -40625,9 +40625,9 @@
       "variants": {
         "variant": {
           "values": [
+            "outline",
             "subtle",
-            "soft",
-            "outline"
+            "soft"
           ],
           "default": "outline",
           "description": "The field face. outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).",
@@ -40649,13 +40649,13 @@
         },
         "gap": {
           "values": [
+            "auto",
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "auto"
+            "xl"
           ],
           "default": "auto",
           "description": "Space between the tags. auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.",
@@ -40844,13 +40844,13 @@
           "description": "Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed \"mixed\", selects as the select value) and never a substituted first value. A mixed weight shows the mixed text in the weight select; a mixed segment group has none selected (aria-checked false on every item)."
         },
         "noticeStatus": {
-          "type": "'neutral' | 'warning'",
+          "type": "'warning' | 'neutral'",
           "default": "warning",
           "required": false,
           "description": "Look of the style-runs notice: warning (default) or neutral.",
           "values": [
-            "neutral",
-            "warning"
+            "warning",
+            "neutral"
           ]
         },
         "radius": {
@@ -40907,15 +40907,15 @@
           "description": "Controlled text properties. lineHeight and letterSpacing are percentages."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'ghost' | 'soft' | 'outline' | 'solid'",
           "default": "ghost",
           "required": false,
           "description": "Section container (see variants).",
           "values": [
-            "solid",
+            "ghost",
             "soft",
             "outline",
-            "ghost"
+            "solid"
           ]
         },
         "weightOptions": {
@@ -40988,13 +40988,13 @@
             "description": "Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed \"mixed\", selects as the select value) and never a substituted first value. A mixed weight shows the mixed text in the weight select; a mixed segment group has none selected (aria-checked false on every item)."
           },
           "noticeStatus": {
-            "type": "'neutral' | 'warning'",
+            "type": "'warning' | 'neutral'",
             "default": "warning",
             "required": false,
             "description": "Look of the style-runs notice: warning (default) or neutral.",
             "values": [
-              "neutral",
-              "warning"
+              "warning",
+              "neutral"
             ]
           },
           "onDetailsClick": {
@@ -41091,15 +41091,15 @@
             "description": "Controlled text properties. lineHeight and letterSpacing are percentages."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'ghost' | 'soft' | 'outline' | 'solid'",
             "default": "ghost",
             "required": false,
             "description": "Section container (see variants).",
             "values": [
-              "solid",
+              "ghost",
               "soft",
               "outline",
-              "ghost"
+              "solid"
             ]
           },
           "weightOptions": {
@@ -41112,10 +41112,10 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
+            "ghost",
             "soft",
             "outline",
-            "ghost"
+            "solid"
           ],
           "default": "ghost",
           "description": "Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.",
@@ -42124,13 +42124,13 @@
           "description": "Controlled open state."
         },
         "status": {
-          "type": "'done' | 'thinking'",
+          "type": "'thinking' | 'done'",
           "default": "done",
           "required": false,
           "description": "thinking moves the orb and shimmers the word.",
           "values": [
-            "done",
-            "thinking"
+            "thinking",
+            "done"
           ]
         }
       },
@@ -42164,13 +42164,13 @@
             "description": "Controlled open state."
           },
           "status": {
-            "type": "'done' | 'thinking'",
+            "type": "'thinking' | 'done'",
             "default": "done",
             "required": false,
             "description": "thinking moves the orb and shimmers the word.",
             "values": [
-              "done",
-              "thinking"
+              "thinking",
+              "done"
             ]
           }
         }
@@ -42831,13 +42831,13 @@
           "description": "Milliseconds before auto-dismiss; 0 keeps it until dismissed. Default by tone: 4000, or 8000 for warning and for a toast with an action; danger never auto-dismisses. Paused while the pointer moves over it or focus is inside; a toast that appears under a resting pointer keeps counting."
         },
         "iconAlign": {
-          "type": "'center' | 'start'",
+          "type": "'start' | 'center'",
           "default": "start",
           "required": false,
           "description": "Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.",
           "values": [
-            "center",
-            "start"
+            "start",
+            "center"
           ]
         },
         "inline": {
@@ -42949,13 +42949,13 @@
             "description": "Milliseconds before auto-dismiss; 0 keeps it until dismissed. Default by tone: 4000, or 8000 for warning and for a toast with an action; danger never auto-dismisses. Paused while the pointer moves over it or focus is inside; a toast that appears under a resting pointer keeps counting."
           },
           "iconAlign": {
-            "type": "'center' | 'start'",
+            "type": "'start' | 'center'",
             "default": "start",
             "required": false,
             "description": "Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.",
             "values": [
-              "center",
-              "start"
+              "start",
+              "center"
             ]
           },
           "inline": {
@@ -43410,14 +43410,14 @@
           "description": "Controlled value: the on item (single) or items (multiple)."
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'soft' | 'outline' | 'solid' | 'ghost'",
           "default": "soft",
           "required": false,
           "description": "Track look (see variants).",
           "values": [
-            "solid",
             "soft",
             "outline",
+            "solid",
             "ghost"
           ]
         }
@@ -43495,14 +43495,14 @@
             "description": "Controlled value: the on item (single) or items (multiple)."
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'soft' | 'outline' | 'solid' | 'ghost'",
             "default": "soft",
             "required": false,
             "description": "Track look (see variants).",
             "values": [
-              "solid",
               "soft",
               "outline",
+              "solid",
               "ghost"
             ]
           }
@@ -43533,9 +43533,9 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
             "soft",
             "outline",
+            "solid",
             "ghost"
           ],
           "default": "soft",
@@ -43728,13 +43728,13 @@
           ]
         },
         "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+          "type": "'soft' | 'solid' | 'outline' | 'ghost'",
           "default": "soft",
           "required": false,
           "description": "Look of the values (see variants).",
           "values": [
-            "solid",
             "soft",
+            "solid",
             "outline",
             "ghost"
           ]
@@ -43775,13 +43775,13 @@
             ]
           },
           "variant": {
-            "type": "'solid' | 'soft' | 'outline' | 'ghost'",
+            "type": "'soft' | 'solid' | 'outline' | 'ghost'",
             "default": "soft",
             "required": false,
             "description": "Look of the values (see variants).",
             "values": [
-              "solid",
               "soft",
+              "solid",
               "outline",
               "ghost"
             ]
@@ -43791,8 +43791,8 @@
       "variants": {
         "variant": {
           "values": [
-            "solid",
             "soft",
+            "solid",
             "outline",
             "ghost"
           ],
@@ -43988,15 +43988,15 @@
           "description": "Controlled open state."
         },
         "status": {
-          "type": "'done' | 'running' | 'failed' | 'waiting' | 'blocked'",
+          "type": "'running' | 'waiting' | 'done' | 'failed' | 'blocked'",
           "default": "done",
           "required": false,
           "description": "State of the call.",
           "values": [
-            "done",
             "running",
-            "failed",
             "waiting",
+            "done",
+            "failed",
             "blocked"
           ]
         },
@@ -44011,13 +44011,13 @@
           "description": "A path, a command or a short text."
         },
         "targetKind": {
-          "type": "'path' | 'text' | 'command'",
+          "type": "'text' | 'path' | 'command'",
           "default": "text",
           "required": false,
           "description": "How the target is drawn.",
           "values": [
-            "path",
             "text",
+            "path",
             "command"
           ]
         },
@@ -44061,15 +44061,15 @@
             "description": "Controlled open state."
           },
           "status": {
-            "type": "'done' | 'running' | 'failed' | 'waiting' | 'blocked'",
+            "type": "'running' | 'waiting' | 'done' | 'failed' | 'blocked'",
             "default": "done",
             "required": false,
             "description": "State of the call.",
             "values": [
-              "done",
               "running",
-              "failed",
               "waiting",
+              "done",
+              "failed",
               "blocked"
             ]
           },
@@ -44084,13 +44084,13 @@
             "description": "A path, a command or a short text."
           },
           "targetKind": {
-            "type": "'path' | 'text' | 'command'",
+            "type": "'text' | 'path' | 'command'",
             "default": "text",
             "required": false,
             "description": "How the target is drawn.",
             "values": [
-              "path",
               "text",
+              "path",
               "command"
             ]
           },
@@ -44112,10 +44112,10 @@
       "variants": {
         "status": {
           "values": [
-            "done",
             "running",
-            "failed",
             "waiting",
+            "done",
+            "failed",
             "blocked"
           ],
           "default": "done",
@@ -44316,13 +44316,13 @@
       "el": "any",
       "props": {
         "align": {
-          "type": "'center' | 'start' | 'end'",
+          "type": "'start' | 'center' | 'end'",
           "default": "center",
           "required": false,
           "description": "Alignment against the trigger.",
           "values": [
-            "center",
             "start",
+            "center",
             "end"
           ]
         },
@@ -44416,15 +44416,15 @@
           "description": "Chord shown in a Kbd after the text, e.g. ⌘Z."
         },
         "side": {
-          "type": "'top' | 'bottom' | 'left' | 'right'",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
           "default": "top",
           "required": false,
           "description": "Preferred side; flips on collision.",
           "values": [
             "top",
+            "right",
             "bottom",
-            "left",
-            "right"
+            "left"
           ]
         },
         "sideOffset": {
@@ -44472,13 +44472,13 @@
       "exportProps": {
         "Tooltip": {
           "align": {
-            "type": "'center' | 'start' | 'end'",
+            "type": "'start' | 'center' | 'end'",
             "default": "center",
             "required": false,
             "description": "Alignment against the trigger.",
             "values": [
-              "center",
               "start",
+              "center",
               "end"
             ]
           },
@@ -44587,15 +44587,15 @@
             "description": "Chord shown in a Kbd after the text, e.g. ⌘Z."
           },
           "side": {
-            "type": "'top' | 'bottom' | 'left' | 'right'",
+            "type": "'top' | 'right' | 'bottom' | 'left'",
             "default": "top",
             "required": false,
             "description": "Preferred side; flips on collision.",
             "values": [
               "top",
+              "right",
               "bottom",
-              "left",
-              "right"
+              "left"
             ]
           },
           "sideOffset": {
@@ -44824,14 +44824,14 @@
           ]
         },
         "variant": {
-          "type": "'soft' | 'outline' | 'surface'",
+          "type": "'surface' | 'soft' | 'outline'",
           "default": "surface",
           "required": false,
           "description": "The faces of the shell and the panel.",
           "values": [
+            "surface",
             "soft",
-            "outline",
-            "surface"
+            "outline"
           ]
         }
       },
@@ -44876,14 +44876,14 @@
             ]
           },
           "variant": {
-            "type": "'soft' | 'outline' | 'surface'",
+            "type": "'surface' | 'soft' | 'outline'",
             "default": "surface",
             "required": false,
             "description": "The faces of the shell and the panel.",
             "values": [
+              "surface",
               "soft",
-              "outline",
-              "surface"
+              "outline"
             ]
           }
         },
@@ -44901,9 +44901,9 @@
       "variants": {
         "variant": {
           "values": [
+            "surface",
             "soft",
-            "outline",
-            "surface"
+            "outline"
           ],
           "default": "surface",
           "description": "The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.",

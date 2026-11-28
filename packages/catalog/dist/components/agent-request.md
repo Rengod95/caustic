@@ -32,7 +32,7 @@ The default value is marked with *.
 - `radius`: none, xs, sm, md*, lg, xl. Root corner (a composite takes BlockRadius2; full is for single-piece components only). Unset keeps the kind's own: proposal md, review lg, permission and question md, record md.
 - `shadow`: none*, sm, md, lg. Elevation of the root (floating only). Unset: lg for a review panel (none on ghost), none for the resting kinds, which keep their 1px hairline. A set level on a resting kind takes the hairline's place, so the card has one depth cue.
 - `status`: pending*, answered, allowed, denied. pending = the question; answered, allowed and denied collapse it into the one-line record (check on success; denied: x on the neutral track).
-- `kind`: proposal*, question, review, permission. proposal = the plan-mode proposal; review = the batch review panel; permission = the permission prompt; question = the agent asks the person: the permission card with an info message tile, a free body for the choices (ChoiceGroup layout answer, an Input) and the default actions Deny and Answer. Sets the lead (orb or tile), the layout, the role and the default actions.
+- `kind`: proposal*, review, permission, question. proposal = the plan-mode proposal; review = the batch review panel; permission = the permission prompt; question = the agent asks the person: the permission card with an info message tile, a free body for the choices (ChoiceGroup layout answer, an Input) and the default actions Deny and Answer. Sets the lead (orb or tile), the layout, the role and the default actions.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `AgentRequest`

@@ -1,5 +1,5 @@
 import type { FocusEvent, KeyboardEvent, Dispatch, SetStateAction } from 'react';
-import { useCommittedValue, type CommittedValueDraft, type CommittedValueError } from './use-committed-value.ts';
+import { useCommittedValue, type CommittedValueDraft, type CommittedValueError, type CommittedValueResult } from './use-committed-value.ts';
 
 /** The value-model props every numeric field (NumberField, NumberStepper) takes. */
 export interface NumericFieldOptions {
@@ -36,11 +36,33 @@ export const addExact = (a: number, b: number): number => {
 };
 export const parseNumber = (text: string): number | null => { const n = Number(text); return Number.isFinite(n) ? n : null; };
 
+/** The props the numeric fields spread on their input. */
+export interface NumericInputProps {
+  'aria-invalid': 'true' | 'false';
+  readOnly: boolean;
+  'aria-readonly': true | undefined;
+  value: string;
+  onChange: (e: { target: { value: string } }) => void;
+  onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void;
+  onBlur: (e: FocusEvent<HTMLInputElement>) => void;
+}
+
+export interface NumericFieldResult {
+  cv: CommittedValueResult<number>;
+  current: number | null;
+  step: number;
+  min: number | undefined;
+  max: number | undefined;
+  format: (value: number) => string;
+  stepBy: (by: number) => void;
+  inputProps: (preview?: number | null) => NumericInputProps;
+}
+
 /**
  * The numeric value model shared by the numeric fields: the draft and commit model (useCommittedValue), the min and max
  * clamp, arrow-key and button steps, and the input props that are the same in every field. The look stays in each component.
  */
-export function useNumericField(o: NumericFieldOptions): { cv: { current: number | null; setCurrent: (next: number | ((prev: number | null) => number | null) | null) => void; draft: string; setDraft: Dispatch<SetStateAction<string>>; error: CommittedValueError | null; release: boolean; inert: boolean; invalid: boolean; dirty: boolean; text: string; read: (raw: string) => { value: number | null; error: CommittedValueError | null }; commit: (raw?: string) => void; commitValue: (v: number) => void; revert: () => void; change: (raw: string) => void; keyDown: (e: KeyboardEvent<HTMLElement>) => void; blur: () => void; clear: () => void }; current: number | null; step: number; min: number | undefined; max: number | undefined; format: (value: number) => string; stepBy: (by: number) => void; inputProps: (preview?: number | null) => { 'aria-invalid': "true" | "false"; readOnly: boolean; 'aria-readonly': true | undefined; value: string; onChange: (e: { target: { value: string } }) => void; onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void; onBlur: (e: FocusEvent<HTMLInputElement>) => void } } {
+export function useNumericField(o: NumericFieldOptions): NumericFieldResult {
   const { step = 1, min, max, mixed = false, readOnly = false, startFromMin = false, onKeyDown, onBlur } = o;
   const format = o.formatValue ?? String;
   const cv = useCommittedValue<number>({

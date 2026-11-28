@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { shadowFlatClass, subtleEdgeClass, type Size, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** WellCard size: the bezel, the paddings and the type steps move together. No xl. */
 export type WellCardSize = Exclude<Size, 'xl'>;
@@ -10,7 +10,7 @@ export type WellCardVariant = 'surface' | 'soft' | 'outline';
 
 type WellCardVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
-  variant?: 'surface' | 'soft' | 'outline';
+  variant?: 'soft' | 'outline' | 'surface';
   radius?: BlockRadius;
   shadow?: Shadow;
 };
@@ -62,7 +62,7 @@ export const wellCardVariants: VariantFn<WellCardVariantAxes> = cva(
  * breathe. The title is one step lighter (text-secondary), medium at xs and sm and regular at md and lg, and steps with the
  * size (xs 12, sm 13, md 15, lg 17).
  */
-export const wellCardHeaderVariants: (props?: ClassProp | undefined) => string = cva([
+export const wellCardHeaderVariants: StaticVariantFn = cva([
   'flex items-center gap-12 px-8 pb-10 pt-6 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-normal [&_[data-slot=card-title]]:leading-18',
   'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-6 group-data-[size=xs]/well:pt-4 group-data-[size=xs]/well:gap-8 group-data-[size=xs]/well:[&_[data-slot=card-title]]:text-small group-data-[size=xs]/well:[&_[data-slot=card-title]]:font-medium',
   'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-8 group-data-[size=sm]/well:pt-6 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-medium',
@@ -99,7 +99,7 @@ export const wellCardPanelVariants: VariantFn<WellCardPanelVariantAxes> = cva(
  * Shell footer: a wrapping row on the shell, its items vertically centred at every size. The padding is the same on the sides and
  * above (xs 4, sm 6, md 8, lg 12); the bottom is half of that, mirroring the header; the meta text steps with the size (xs 11, sm 12, md 12, lg 13).
  */
-export const wellCardFooterVariants: (props?: ClassProp | undefined) => string = cva([
+export const wellCardFooterVariants: StaticVariantFn = cva([
   'flex flex-wrap items-center gap-8 px-8 pb-4 pt-8',
   'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-2 group-data-[size=xs]/well:pt-4 group-data-[size=xs]/well:[&_[data-slot=card-meta]]:text-caption',
   'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-4 group-data-[size=sm]/well:pt-6',

@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type CodeDiffVariantAxes = {
   variant?: 'outline' | 'ghost';
@@ -29,23 +29,23 @@ export const codeDiffVariants: VariantFn<CodeDiffVariantAxes> = cva('m-0 max-w-f
  *  name truncates first, and the actions sit together at the end (a review file strip: path and counts on the
  *  left, actions on the right). Its fill would cover the card's inset edge, so it redraws that edge on its top and sides
  *  (--code-diff-edge, set by the card) and inherits the card's top corners. */
-export const codeDiffHeader: (props?: ClassProp | undefined) => string = cva([
+export const codeDiffHeader: StaticVariantFn = cva([
   'flex h-field-sm items-center gap-8 rounded-t-[inherit] border-b border-border-subtle bg-surface-raised pl-12 pr-6 font-ui text-small text-text',
   'shadow-[inset_0_1px_0_var(--code-diff-edge,transparent),inset_1px_0_0_var(--code-diff-edge,transparent),inset_-1px_0_0_var(--code-diff-edge,transparent)]',
 ]);
 
-export const codeDiffIcon: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
+export const codeDiffIcon: StaticVariantFn = cva('inline-flex size-icon-sm shrink-0 text-text-secondary [&_svg]:size-full');
 
-export const codeDiffFilename: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate font-mono text-small text-text');
+export const codeDiffFilename: StaticVariantFn = cva('min-w-0 truncate font-mono text-small text-text');
 
-export const codeDiffStatAdd: (props?: ClassProp | undefined) => string = cva('shrink-0 font-mono text-code-sm font-normal tabular-nums text-success-text');
+export const codeDiffStatAdd: StaticVariantFn = cva('shrink-0 font-mono text-code-sm font-normal tabular-nums text-success-text');
 
-export const codeDiffStatDel: (props?: ClassProp | undefined) => string = cva('shrink-0 font-mono text-code-sm font-normal tabular-nums text-danger-text');
+export const codeDiffStatDel: StaticVariantFn = cva('shrink-0 font-mono text-code-sm font-normal tabular-nums text-danger-text');
 
 /** The review buttons as one group at the end of the header, 4 apart, both Button xs (24) centred in the 36 band. */
-export const codeDiffActions: (props?: ClassProp | undefined) => string = cva('ms-auto flex shrink-0 items-center gap-4 ps-4');
+export const codeDiffActions: StaticVariantFn = cva('ms-auto flex shrink-0 items-center gap-4 ps-4');
 
-export const codeDiffBody: (props?: ClassProp | undefined) => string = cva('m-0 overflow-x-auto py-6 outline-none focus-visible:shadow-focus');
+export const codeDiffBody: StaticVariantFn = cva('m-0 overflow-x-auto py-6 outline-none focus-visible:shadow-focus');
 
 type CodeDiffLineVariantAxes = { kind?: 'context' | 'add' | 'remove'; lineSize?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -62,22 +62,28 @@ export const codeDiffLine: VariantFn<CodeDiffLineVariantAxes> = cva(
 );
 
 /** The hunk: a block of lines under its own header band. */
-export const codeDiffHunk: (props?: ClassProp | undefined) => string = cva('block');
+export const codeDiffHunk: StaticVariantFn = cva('block');
 
 /** The hunk header: an inset band (bg.sunken) with the hunk range in mono tertiary and the hunk's own review actions at the end. */
-export const codeDiffHunkHeader: (props?: ClassProp | undefined) => string = cva('flex min-h-32 flex-wrap items-center gap-x-8 gap-y-4 whitespace-normal bg-bg-sunken py-2 pl-12 pr-8 font-mono text-code-sm text-text-tertiary');
+export const codeDiffHunkHeader: StaticVariantFn = cva(
+  'flex min-h-32 flex-wrap items-center gap-x-8 gap-y-4 whitespace-normal bg-bg-sunken py-2 pl-12 pr-8 font-mono text-code-sm text-text-tertiary',
+);
 
-export const codeDiffHunkActions: (props?: ClassProp | undefined) => string = cva('ms-auto flex shrink-0 items-center gap-2 font-ui');
+export const codeDiffHunkActions: StaticVariantFn = cva('ms-auto flex shrink-0 items-center gap-2 font-ui');
 
 /** A review comment under a line: raised, in the interface voice, aligned with the code past the number and sign columns (34 + 16, rounded to 48). */
-export const codeDiffComment: (props?: ClassProp | undefined) => string = cva('block whitespace-normal border-y border-border-subtle bg-surface-raised py-8 pl-48 pr-12 font-ui text-small font-medium text-text');
+export const codeDiffComment: StaticVariantFn = cva(
+  'block whitespace-normal border-y border-border-subtle bg-surface-raised py-8 pl-48 pr-12 font-ui text-small font-medium text-text',
+);
 
-export const codeDiffCommentAuthor: (props?: ClassProp | undefined) => string = cva('me-6 font-medium');
+export const codeDiffCommentAuthor: StaticVariantFn = cva('me-6 font-medium');
 
 /** The add-comment button over the line number: hidden until the line is hovered or the button has focus (always shown without hover). */
-export const codeDiffCommentAdd: (props?: ClassProp | undefined) => string = cva('absolute start-4 top-1/2 inline-flex size-16 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xs bg-surface-inverse text-text-inverse opacity-0 outline-none transition-control focus-visible:opacity-100 focus-visible:shadow-focus group-hover/line:opacity-100 [@media(hover:none)]:opacity-100 [&_svg]:size-icon-sm');
+export const codeDiffCommentAdd: StaticVariantFn = cva(
+  'absolute start-4 top-1/2 inline-flex size-16 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xs bg-surface-inverse text-text-inverse opacity-0 outline-none transition-control focus-visible:opacity-100 focus-visible:shadow-focus group-hover/line:opacity-100 [@media(hover:none)]:opacity-100 [&_svg]:size-icon-sm',
+);
 
-export const codeDiffNumber: (props?: ClassProp | undefined) => string = cva('select-none pr-8 text-right text-text-tertiary before:content-[attr(data-line)]');
+export const codeDiffNumber: StaticVariantFn = cva('select-none pr-8 text-right text-text-tertiary before:content-[attr(data-line)]');
 
 type CodeDiffSignVariantAxes = { kind?: 'context' | 'add' | 'remove' };
 
@@ -88,7 +94,7 @@ export const codeDiffSign: VariantFn<CodeDiffSignVariantAxes> = cva('select-none
   defaultVariants: { kind: 'context' },
 });
 
-export const codeDiffContent: (props?: ClassProp | undefined) => string = cva('');
+export const codeDiffContent: StaticVariantFn = cva('');
 
 type CodeDiffTokenVariantAxes = { syntax?: 'keyword' | 'string' | 'property' | 'comment' };
 

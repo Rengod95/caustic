@@ -24,7 +24,7 @@
 
 The default value is marked with *.
 
-- `series`: tokens, scene*, transcript, tools, free.
+- `series`: scene*, tokens, transcript, tools, free.
 - `radius`: none, xs, sm*, md, lg, xl. Corner radius of the round columns (BlockRadius2: a container takes no full). The output share inherits it. Default sm, so the squircle corner reads.
 
 ## Props of `ContextAnalytics`

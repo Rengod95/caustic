@@ -50,7 +50,10 @@ export type FieldProps = FieldBaseProps & FieldNecessity;
 const message = fieldMessageVariants();
 const icon = fieldIconVariants();
 
-export function Field({ label, hint, hintIcon, error, warning, success, necessity, optionalLabel, optionalPlacement = 'label', count, overLimit = false, multiControl = false, disabled = false, controlId, variant, size, className, children, ...props }: FieldProps): JSX.Element {
+export function Field({
+  label, hint, hintIcon, error, warning, success, necessity, optionalLabel, optionalPlacement = 'label', count, overLimit = false, multiControl = false,
+  disabled = false, controlId, variant, size, className, children, ...props
+}: FieldProps): JSX.Element {
   const auto = useId();
   const id = controlId ?? `field-${auto}`;
   const labelId = `${id}-label`;

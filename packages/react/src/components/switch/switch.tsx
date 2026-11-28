@@ -18,7 +18,9 @@ export interface SwitchProps extends Omit<ComponentProps<'button'>, 'onChange' |
 }
 
 /** Track sizes xs to lg (md is 40 × 24) with a capsule thumb that widens while pressed. */
-export function Switch({ checked, defaultChecked = false, onCheckedChange, tone, variant, size, disabled, className, onClick, ...props }: SwitchProps): JSX.Element {
+export function Switch({
+  checked, defaultChecked = false, onCheckedChange, tone, variant, size, disabled, className, onClick, ...props
+}: SwitchProps): JSX.Element {
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange: onCheckedChange });
   const state = on ? 'checked' : 'unchecked';
   return (

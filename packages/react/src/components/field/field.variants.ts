@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import type { Size } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** The field sizes: the gap and the label type step. The control inside keeps its own height. */
 export type FieldSize = Exclude<Size, 'xl'>;
@@ -25,11 +25,11 @@ export const fieldLabelVariants: VariantFn<FieldLabelVariantAxes> = cva('inline-
 
 /** Shared by the hint and the three messages: an inline row, 6px gap, caption type (11/16). A message can wrap, so the
  *  row is items-start and the icon box is one caption line high (16): the icon sits on the first line. */
-export const fieldMessageVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-start gap-6 text-caption animate-rise');
+export const fieldMessageVariants: StaticVariantFn = cva('inline-flex items-start gap-6 text-caption animate-rise');
 
 /** The 12px glyph that leads a message, centred in a box one caption line high (16 × 12). */
-export const fieldIconVariants: (props?: ClassProp | undefined) => string = cva('inline-flex h-16 w-icon-xs shrink-0 items-center justify-center [&_svg]:size-icon-xs');
+export const fieldIconVariants: StaticVariantFn = cva('inline-flex h-16 w-icon-xs shrink-0 items-center justify-center [&_svg]:size-icon-xs');
 
 // The hint is always a plain tertiary line: error, warning and success replace it with their own colour. The Field's variant
 // is the face of the control inside it, not of the hint, so the hint does not change with it.
-export const fieldHintVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-start gap-6 text-caption text-text-tertiary animate-rise');
+export const fieldHintVariants: StaticVariantFn = cva('inline-flex items-start gap-6 text-caption text-text-tertiary animate-rise');

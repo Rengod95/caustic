@@ -4,7 +4,7 @@ import type { VariantFn } from '../../lib/cva-types.ts';
 
 type CanvasSelectionVariantAxes = {
   mode?: 'select' | 'hover' | 'marquee' | 'draw';
-  variant?: 'outline' | 'soft' | 'solid' | 'ghost';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
   radius?: Radius;
   size?: Size;
 };
@@ -19,7 +19,8 @@ type CanvasSelectionVariantAxes = {
  * canvas.marquee tint (marquee and draw default), solid = a 2px line, ghost = no line (handles only, or the tint only).
  * CanvasSelection picks the variant default per mode. Only handles take the pointer.
  */
-export const canvasSelectionVariants: VariantFn<CanvasSelectionVariantAxes> = cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) z-10 h-(--rect-h) w-(--rect-w) rounded-xs', {
+export const canvasSelectionVariants: VariantFn<CanvasSelectionVariantAxes> =
+  cva('pointer-events-none absolute top-(--rect-t) left-(--rect-l) z-10 h-(--rect-h) w-(--rect-w) rounded-xs', {
   variants: {
     mode: {
       select: 'text-info outline-[1.5px] outline-offset-0 outline-current outline-solid',
@@ -45,7 +46,8 @@ export type CanvasSelectionVariantProps = VariantProps<typeof canvasSelectionVar
 type CanvasSelectionHandleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** A 7px square resize handle, centered on its corner or edge midpoint. Other sizes scale it about its centre. */
-export const canvasSelectionHandleVariants: VariantFn<CanvasSelectionHandleVariantAxes> = cva('pointer-events-auto absolute size-canvas-handle rounded-xs border-[1.5px] border-current bg-canvas-handle', {
+export const canvasSelectionHandleVariants: VariantFn<CanvasSelectionHandleVariantAxes> =
+  cva('pointer-events-auto absolute size-canvas-handle rounded-xs border-[1.5px] border-current bg-canvas-handle', {
   variants: { size: { xs: 'scale-70', sm: 'scale-85', md: '', lg: 'scale-130' } },
   defaultVariants: { size: 'md' },
 });

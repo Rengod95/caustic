@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type GridTracksVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -17,7 +17,7 @@ export const gridTracksList: VariantFn<GridTracksListVariantAxes> = cva('grid', 
   defaultVariants: { size: 'md' },
 });
 
-export const gridTracksHeading: (props?: ClassProp | undefined) => string = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled');
+export const gridTracksHeading: StaticVariantFn = cva('text-caption font-semibold text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled');
 
 type GridTracksRowVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -30,7 +30,8 @@ export const gridTracksRow: VariantFn<GridTracksRowVariantAxes> = cva('animate-r
 type GridTracksIndexVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // Left-aligned in its 16px column (owner 2026-10-27: keep the numbers flush left, not centred), inherits the font (no mono), tabular so 1 and 10 share a start.
-export const gridTracksIndex: VariantFn<GridTracksIndexVariantAxes> = cva('shrink-0 text-left tabular-nums text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled', {
+export const gridTracksIndex: VariantFn<GridTracksIndexVariantAxes> =
+  cva('shrink-0 text-left tabular-nums text-text-tertiary group-aria-disabled/grid-tracks:text-text-disabled', {
   variants: { size: { xs: 'w-12 text-caption', sm: 'w-14 text-caption', md: 'w-16 text-caption', lg: 'w-14 text-small' } },
   defaultVariants: { size: 'md' },
 });
@@ -95,4 +96,4 @@ export const gridTracksUnitItem: VariantFn<GridTracksUnitItemVariantAxes> = cva(
 );
 
 /** The footer slot: layout space only. The caller places its own Button (for example "Add column") here. */
-export const gridTracksFooter: (props?: ClassProp | undefined) => string = cva('flex min-w-0 items-center');
+export const gridTracksFooter: StaticVariantFn = cva('flex min-w-0 items-center');

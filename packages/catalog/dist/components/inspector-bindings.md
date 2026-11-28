@@ -28,7 +28,7 @@ The default value is marked with *.
 - `size`: xs, sm, md*, lg.
 
 On `InspectorBindingsRow`:
-- `binding`: mixed, bound*. mixed: the selection uses several values. The selector gets a warning tint, and a count badge replaces Unbind.
+- `binding`: bound*, mixed. mixed: the selection uses several values. The selector gets a warning tint, and a count badge replaces Unbind.
 
 ## Props of `InspectorBindings`
 

@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // App tile: the plugin tile of a launcher grid. One tile is one target; the trailing slot (a Menu, a badge) sits beside it, not inside it.
 // The face is the card surface with the 1px inside line (shadow-edge); hover and press lay the fill overlays over it.
@@ -10,7 +10,7 @@ const OVERLAY_PRESSED = 'active:bg-[image:linear-gradient(var(--cs-color-fill-pr
 export const appTileRoot = 'relative min-w-0 font-ui';
 
 /** The tile target: glyph row, name, two-line description. */
-export const appTileFace: (props?: ClassProp | undefined) => string = cva([
+export const appTileFace: StaticVariantFn = cva([
   'grid h-full min-h-app-tile-min w-full min-w-0 content-start gap-16 rounded-lg bg-surface p-16 text-left no-underline shadow-edge outline-none',
   'cursor-pointer transition-[box-shadow,background-color] duration-quick ease-out focus-visible:shadow-focus',
   OVERLAY_HOVER,
@@ -23,7 +23,8 @@ export const appTileHead = 'flex min-w-0 items-center gap-12';
 type AppTileGlyphVariantAxes = { muted?: boolean };
 
 /** The glyph box: a 36px rounded square, the glyph 18px centred in it. A muted tile dims the ink. */
-export const appTileGlyph: VariantFn<AppTileGlyphVariantAxes> = cva('inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted [&_svg]:size-card-glyph', {
+export const appTileGlyph: VariantFn<AppTileGlyphVariantAxes> =
+  cva('inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted [&_svg]:size-card-glyph', {
   variants: { muted: { true: 'text-text-tertiary', false: 'text-text' } },
   defaultVariants: { muted: false },
 });

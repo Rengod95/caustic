@@ -56,7 +56,8 @@ export function normalizeRange(a: IsoDate, b: IsoDate): DateRange {
 const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...opts });
 export const formatMonthTitle = (month: string): string => fmt({ month: 'long', year: 'numeric' }).format(parseIso(firstOfMonth(month)));
 export const formatLongDate = (iso: IsoDate): string => fmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(parseIso(iso));
-export const formatShort = (iso: IsoDate, year = true): string => fmt(year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }).format(parseIso(iso));
+export const formatShort = (iso: IsoDate, year = true): string =>
+  fmt(year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }).format(parseIso(iso));
 export const weekdayNames = (): string[] => [0, 1, 2, 3, 4, 5, 6].map(i => fmt({ weekday: 'long' }).format(new Date(Date.UTC(2026, 0, 4 + i))));
 
 /** “Oct 8 – Oct 14, 2026”, or “Oct 8, 2026 – Jan 3, 2027” when the years differ; a single date for from = to. */

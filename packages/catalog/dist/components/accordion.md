@@ -24,7 +24,7 @@
 The default value is marked with *.
 
 - `variant`: flush*, separated, solid, subtle, soft, outline, ghost. flush = hairline rows; separated = one card per item on the surface with a hairline edge. solid, subtle, soft, outline and ghost (the common emphasis values, strongest first) = cards with the separated geometry: solid = the tone solid face with its on text (neutral is ink); subtle = the soft face plus a 1px inside tone edge; soft = the tone wash; outline = no face, a 1px tone edge; ghost = no face or edge, tone text only.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `radius`: none, xs, sm, md, lg, xl. Item corner radius (BlockRadius2: items are containers, so no full). Cards default to md; flush rows are none unless set.
 - `shadow`: none*, sm, md, lg. Item elevation (2.0 height shadows). Default none: the hairline is the only depth cue. An elevation replaces the separated hairline (both are box-shadow).
 - `size`: xs, sm, md*, lg.

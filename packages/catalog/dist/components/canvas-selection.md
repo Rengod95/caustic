@@ -23,8 +23,8 @@
 
 The default value is marked with *.
 
-- `mode`: select*, marquee, hover, draw. select = outline, handles, label; hover = ring only; marquee = dashed selection rectangle; draw = dashed ghost of a shape being created.
-- `variant`: solid, soft, outline*, ghost. outline = line only (the select and hover default); soft = line + canvas.marquee tint (the marquee and draw default); solid = 2px line; ghost = no line (handles only; the tint only for marquee and draw).
+- `mode`: select*, hover, marquee, draw. select = outline, handles, label; hover = ring only; marquee = dashed selection rectangle; draw = dashed ghost of a shape being created.
+- `variant`: outline*, soft, solid, ghost. outline = line only (the select and hover default); soft = line + canvas.marquee tint (the marquee and draw default); solid = 2px line; ghost = no line (handles only; the tint only for marquee and draw).
 - `radius`: none, xs, sm, md, lg, xl, full. Root corner radius by radius token; 2xs (the default) keeps each mode its own corners (marquee square, the others 2xs).
 - `size`: xs, sm, md*, lg.
 
@@ -32,7 +32,7 @@ The default value is marked with *.
 
 - `children`: `ReactNode`. A custom label part (CanvasSelectionLabel with its own variant, radius or shadow), drawn in place of the chip. Not in hover.
 - `dragging`: `boolean`, default `false`. A handle is being dragged: the size chip stays visible and the handles keep the pressed state.
-- `handles`: `'none' | 'all' | 'corners'`, default `all`. Which resize handles (select only): all eight, the four corners, or none (a locked object).
+- `handles`: `'all' | 'corners' | 'none'`, default `all`. Which resize handles (select only): all eight, the four corners, or none (a locked object).
 - `label`: `ReactNode`. Size chip text, e.g. "180 × 44" (select, marquee, draw). Omit to hide it.
 - `objectRadius`: `number`. Corner radius of the hovered or selected object in px (the hover ring follows it). Wins over radius.
 - `rect`: `OverlayRect`. The object (or dragged rectangle) bounds in px from the canvas host origin. Applied as CSS custom properties.

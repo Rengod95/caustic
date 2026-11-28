@@ -32,7 +32,7 @@ The default value is marked with *.
 
 ## Props of `Menu`
 
-- `align`: `'center' | 'start' | 'end'`, default `start`. Alignment against the trigger.
+- `align`: `'start' | 'center' | 'end'`, default `start`. Alignment against the trigger.
 - `defaultOpen`: `boolean`. Uncontrolled initial state.
 - `inline`: `boolean`, default `false`. Render the surface in place, open, without portal, positioning or dismissal on outside press. For documentation pages.
 - `open`: `boolean`. Controlled open state.

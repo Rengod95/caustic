@@ -23,7 +23,9 @@ export interface CanvasGuideProps extends Omit<ComponentProps<'div'>, 'children'
 }
 
 /** A guide, measurement or snap mark drawn over the canvas. Decorative; the measured value is also in the inspector. */
-export function CanvasGuide({ kind = 'smart', orientation = 'horizontal', rect, variant, radius, size, children, className, style, ...props }: CanvasGuideProps): JSX.Element {
+export function CanvasGuide({
+  kind = 'smart', orientation = 'horizontal', rect, variant, radius, size, children, className, style, ...props
+}: CanvasGuideProps): JSX.Element {
   return (
     <div
       aria-hidden

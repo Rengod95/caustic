@@ -25,7 +25,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft*, outline. The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered.
+- `variant`: solid, soft*, subtle, outline. The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the bubble. A container radius: full is not offered.
 - `streaming`: true, false*.
 - `size`: sm, md*, lg.

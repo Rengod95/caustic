@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 import { categoryInkClass, categoryTagClass, type CategoryHue } from '../../lib/category.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Chip (2.0). Emphasis (variant) and status hue (tone) share one matrix; the state layers come last.
 // Rest: solid = ink (surface-inverse, text-inverse); subtle = soft (surface-muted) plus a 1px inside edge in the tone
@@ -22,7 +22,7 @@ import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
 const inverted = 'aria-pressed:not-disabled:bg-surface-inverse aria-pressed:not-disabled:text-text-inverse aria-pressed:not-disabled:shadow-none aria-pressed:not-disabled:outline-transparent aria-pressed:not-disabled:[&_[data-slot=chip-count]]:text-inherit aria-pressed:not-disabled:focus-visible:shadow-focus';
 
 type ChipVariantAxes = {
-  variant?: 'subtle' | 'soft' | 'outline' | 'solid' | 'ghost' | 'dashed' | 'surface';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';
   tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category';
   size?: 'xs' | 'sm' | 'md' | 'lg';
   removable?: boolean;
@@ -184,7 +184,7 @@ export const chipRemoveVariants: VariantFn<ChipRemoveVariantAxes> = cva(
 );
 
 /** Trailing count: the tertiary text colour, 2px more room after the label. On an ink chip it inherits the on colour. */
-export const chipCountVariants: (props?: ClassProp | undefined) => string = cva('ms-2 tabular-nums text-text-tertiary in-disabled:text-text-disabled');
+export const chipCountVariants: StaticVariantFn = cva('ms-2 tabular-nums text-text-tertiary in-disabled:text-text-disabled');
 
 /** The emphasis values of a chip (the same set as the variant axis). */
 export type ChipCategoryVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'dashed' | 'surface';

@@ -9,3 +9,6 @@ export type { ClassProp };
  * and the class and className escape hatches are always accepted.
  */
 export type VariantFn<P> = (props?: ({ [K in keyof P]?: P[K] | null | undefined } & ClassProp) | undefined) => string;
+
+/** The call signature of a cva function with no variant axes. */
+export type StaticVariantFn = (props?: ClassProp | undefined) => string;

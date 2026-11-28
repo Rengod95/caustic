@@ -24,7 +24,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.
+- `variant`: soft*, outline, solid, ghost. The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.
 - `radius`: none, xs, sm, md*, lg, xl. Box corner radius token. Default lg.
 - `size`: xs, sm, md*, lg.
 

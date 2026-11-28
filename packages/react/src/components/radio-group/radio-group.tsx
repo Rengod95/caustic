@@ -35,7 +35,9 @@ export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' 
   size?: RadioSize;
 }
 
-export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, size, gap, className, children, ...props }: RadioGroupProps): JSX.Element {
+export function RadioGroup({
+  value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, size, gap, className, children, ...props
+}: RadioGroupProps): JSX.Element {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // One Tab stop (WAI-ARIA radio group): the checked enabled item, or the first enabled item

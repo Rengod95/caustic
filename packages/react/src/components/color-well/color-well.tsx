@@ -24,7 +24,9 @@ export interface ColorWellProps extends Omit<ComponentProps<'span'>, 'color'> {
 }
 
 /** The swatch of a paint: flat color, gradient or alpha over a checkerboard. A button when it has an onClick (or asChild). */
-export function ColorWell({ size, variant, radius, color, selected = false, asChild = false, className, style, children, onClick, ...props }: ColorWellProps): JSX.Element {
+export function ColorWell({
+  size, variant, radius, color, selected = false, asChild = false, className, style, children, onClick, ...props
+}: ColorWellProps): JSX.Element {
   const mixed = color === null;
   const interactive = asChild || onClick != null;
   const vars = { ...style, ...cssVars(color ? { '--well-color': color } : {}) };

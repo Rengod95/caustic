@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type TooltipVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -24,6 +24,6 @@ export const tooltipVariants: VariantFn<TooltipVariantAxes> = cva(
 );
 
 // The arrow is the bubble fill (surface-inverse), turned 45deg, with the xs corner on the tip.
-export const tooltipArrow: (props?: ClassProp | undefined) => string = cva(
+export const tooltipArrow: StaticVariantFn = cva(
   'block size-8 rotate-45 rounded-br-xs bg-surface-inverse group-data-[side=top]:-translate-y-1/2 group-data-[side=bottom]:translate-y-1/2 group-data-[side=left]:-translate-x-1/2 group-data-[side=right]:translate-x-1/2',
 );

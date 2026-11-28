@@ -63,14 +63,20 @@ function InlineSurface({ children, style, ...props }: Omit<ComponentProps<'div'>
   const present = useIsPresent();
   const reduced = useMotionReduced();
   return (
-    <motion.div variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...defined(props)} {...defined({ style: motionStyle(style) })} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
+    <motion.div
+      variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...defined(props)} {...defined({ style: motionStyle(style) })}
+      data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}
+    >
       {children}
     </motion.div>
   );
 }
 
 /** Floating menu. variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
-export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, variant, radius, shadow, size = 'xs', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuProps): JSX.Element {
+export function Menu({
+  open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, variant, radius, shadow, size = 'xs', className, children,
+  onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props
+}: MenuProps): JSX.Element {
   // A floating menu starts closed, as Radix does. An inline one (a specimen) starts open.
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? inline, onChange: onOpenChange });
   const reduced = useMotionReduced();
@@ -120,7 +126,10 @@ export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom'
 }
 
 /** One action or choice. Compose inside Menu. */
-export function MenuItem({ selected = false, danger = false, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, style, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps): JSX.Element {
+export function MenuItem({
+  selected = false, danger = false, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, style, children, onDrag: _onDrag,
+  onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props
+}: MenuItemProps): JSX.Element {
   const ctx = useContext(MenuContext);
   const [highlighted, setHighlighted] = useState(false);
   const checkable = role === 'menuitemradio' || role === 'menuitemcheckbox';
@@ -143,13 +152,19 @@ export function MenuItem({ selected = false, danger = false, disabled = false, i
   if (!ctx.inline) {
     return (
       <DM.Item asChild {...defined({ disabled, onSelect })}>
-        <motion.button type="button" role={role} data-slot="menu-item" {...defined({ variants: itemMotion, style: motionStyle(style) })} onClick={onClick} {...shared} {...defined(props)}>{body}</motion.button>
+        <motion.button
+          type="button" role={role} data-slot="menu-item" {...defined({ variants: itemMotion, style: motionStyle(style) })} onClick={onClick} {...shared}
+          {...defined(props)}
+        >
+          {body}
+        </motion.button>
       </DM.Item>
     );
   }
   return (
     <motion.button
-      type="button" role={role} data-slot="menu-item" {...defined({ variants: itemMotion, style: motionStyle(style) })} tabIndex={-1} aria-disabled={disabled || undefined}
+      type="button" role={role} data-slot="menu-item" {...defined({ variants: itemMotion, style: motionStyle(style) })} tabIndex={-1}
+      aria-disabled={disabled || undefined}
       data-disabled={disabled ? '' : undefined}
       data-highlighted={highlighted ? '' : undefined}
       onFocus={e => { setHighlighted(true); props.onFocus?.(e); }}

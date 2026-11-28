@@ -26,7 +26,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.
+- `variant`: outline*, subtle, soft, solid, ghost. Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `NumberStepper`

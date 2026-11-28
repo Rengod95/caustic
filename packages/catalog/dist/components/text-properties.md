@@ -24,7 +24,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft, outline, ghost*. Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.
+- `variant`: ghost*, soft, outline, solid. Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.
 - `radius`: none*, xs, sm, md, lg, xl. Container corner. none (the default) gives square corners.
 - `size`: xs, sm, md*, lg.
 
@@ -40,7 +40,7 @@ The default value is marked with *.
 - `labels`: `TextPropertiesLabels`, required. Every text and accessible name; no English default. The example values: "Font weight", Size, "Line height", "Letter spacing", Align left, Align center, Align right, Justify, Top, Middle, Bottom, Fixed, Auto H, Auto W, Truncate, As typed, Uppercase, Lowercase, Title case with the samples Aa, AA, aa, Ab, Details, the notice "This text has N style runs. Changes apply to the whole layer." and Mixed.
 - `limits`: `Partial<Record<TextPropertiesDraftField, TextPropertiesLimit>>`. Per-field range and step from your code (for example, a size is 0 or more, and letter spacing steps 0.1). A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
 - `mixed`: `Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed weight shows the mixed text in the weight select; a mixed segment group has none selected (aria-checked false on every item).
-- `noticeStatus`: `'neutral' | 'warning'`, default `warning`. Look of the style-runs notice: warning (default) or neutral.
+- `noticeStatus`: `'warning' | 'neutral'`, default `warning`. Look of the style-runs notice: warning (default) or neutral.
 - `readOnly`: `Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`. Fields being written or held by another window.
 - `showDetails`: `boolean`, default `true`. true (default) shows the Details button. false hides it, so supply your own typography details trigger through children.
 - `styleRuns`: `number`, default `1`. Number of style runs in the layer; the notice is shown when it is greater than 1.

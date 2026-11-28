@@ -27,7 +27,7 @@
 The default value is marked with *.
 
 - `mode`: inline*, popup.
-- `variant`: solid, subtle, soft, outline*, ghost.
+- `variant`: outline*, solid, subtle, soft, ghost.
 - `addons`: true, false*.
 - `size`: xs, sm, md*, lg.
 

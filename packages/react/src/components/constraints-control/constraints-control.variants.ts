@@ -1,15 +1,15 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, sizeNoneClass, type BlockRadius, type Size } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Disabled is a colour, not opacity: the selects and pins draw their own disabled colours, the box takes the disabled fill
 // and the drawn child frame's edge takes disabled-border.
 // The box and the column share a top edge (owner 2026-10-27: the centred box sat off the selects): the first select lines
 // up with the top of the box, the note runs under the selects.
-export const constraintsControlVariants: (props?: ClassProp | undefined) => string = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
+export const constraintsControlVariants: StaticVariantFn = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
 
 type ConstraintsBoxVariantAxes = {
-  variant?: 'soft' | 'outline' | 'solid' | 'ghost';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
   size?: Size;
   radius?: BlockRadius;
 };
@@ -30,7 +30,7 @@ export const constraintsBoxVariants: VariantFn<ConstraintsBoxVariantAxes> = cva(
   defaultVariants: { variant: 'soft', size: 'md', radius: 'md' },
 });
 
-export const constraintsFrameVariants: (props?: ClassProp | undefined) => string = cva(
+export const constraintsFrameVariants: StaticVariantFn = cva(
   'absolute top-1/2 left-1/2 size-card-tile -translate-x-1/2 -translate-y-1/2 rounded-xs bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-aria-disabled/constraints:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
 );
 
@@ -74,16 +74,18 @@ export const constraintsPinVariants: VariantFn<ConstraintsPinVariantAxes> = cva(
 );
 
 /** The open select list, under its select: one elevation, no edge. It exits with its data-state (the component keeps it mounted while it closes). */
-export const constraintsListboxVariants: (props?: ClassProp | undefined) => string = cva('absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-md data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
+export const constraintsListboxVariants: StaticVariantFn = cva(
+  'absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-md data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top',
+);
 
 /** One option; the selected one inverts (selected utility). */
-export const constraintsOptionVariants: (props?: ClassProp | undefined) => string = cva(
+export const constraintsOptionVariants: StaticVariantFn = cva(
   'flex h-control-md cursor-pointer items-center justify-between gap-8 rounded-sm bg-transparent px-8 text-left outline-none hover:bg-fill-hover focus-visible:shadow-focus aria-selected:not-disabled:selected aria-selected:not-disabled:hover:bg-surface-inverse transition-control press',
 );
 
-export const constraintsColumnVariants: (props?: ClassProp | undefined) => string = cva('grid gap-8');
+export const constraintsColumnVariants: StaticVariantFn = cva('grid gap-8');
 
 /** The select's leading glyph: tertiary, so the icon does not outweigh the constraint name (owner 2026-10-27). */
-export const constraintsGlyphVariants: (props?: ClassProp | undefined) => string = cva('text-text-tertiary in-disabled:text-text-disabled');
+export const constraintsGlyphVariants: StaticVariantFn = cva('text-text-tertiary in-disabled:text-text-disabled');
 
-export const constraintsNoteVariants: (props?: ClassProp | undefined) => string = cva('-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-text-disabled');
+export const constraintsNoteVariants: StaticVariantFn = cva('-mb-px m-0 text-caption text-text-tertiary group-aria-disabled/constraints:text-text-disabled');

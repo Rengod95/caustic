@@ -23,7 +23,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. Look of the old and new values: soft = diff.remove / diff.add fills and texts (the default); solid = danger.solid / success.solid with their on colours; outline = the diff texts in a 1px danger.border / success.border edge; ghost = the diff texts alone.
+- `variant`: soft*, solid, outline, ghost. Look of the old and new values: soft = diff.remove / diff.add fills and texts (the default); solid = danger.solid / success.solid with their on colours; outline = the diff texts in a 1px danger.border / success.border edge; ghost = the diff texts alone.
 - `radius`: none, xs*, sm, md, lg, xl, full. Corner of the value pills; xs is the built-in radius.
 - `size`: xs, sm, md*, lg.
 

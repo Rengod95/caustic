@@ -45,7 +45,8 @@ export const copyLineVariants: VariantFn<CopyLineVariantAxes> = cva('flex min-w-
 type CopyLineTextVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The CopyLine text: one line, never wraps, scrolls sideways. xs and sm use the small code step. */
-export const copyLineText: VariantFn<CopyLineTextVariantAxes> = cva('min-w-0 flex-1 overflow-x-auto whitespace-pre rounded-xs font-mono text-text outline-none focus-visible:shadow-focus', {
+export const copyLineText: VariantFn<CopyLineTextVariantAxes> =
+  cva('min-w-0 flex-1 overflow-x-auto whitespace-pre rounded-xs font-mono text-text outline-none focus-visible:shadow-focus', {
   variants: {
     size: {
       xs: 'text-code-sm',
@@ -75,7 +76,8 @@ type CodeBlockTextVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; wrap?: boole
 
 /** CodeBlock code area: padding by size, 40px kept clear at the end for the floating copy button. The height limit is the
  *  --copy-line-max-h custom property, set inline from the maxHeight prop (CSS custom properties only). */
-export const codeBlockTextVariants: VariantFn<CodeBlockTextVariantAxes> = cva('m-0 max-h-(--copy-line-max-h) overflow-auto rounded-xs font-mono text-text outline-none focus-visible:shadow-focus', {
+export const codeBlockTextVariants: VariantFn<CodeBlockTextVariantAxes> =
+  cva('m-0 max-h-(--copy-line-max-h) overflow-auto rounded-xs font-mono text-text outline-none focus-visible:shadow-focus', {
   variants: {
     size: {
       xs: 'p-8 pe-40 text-code-sm',

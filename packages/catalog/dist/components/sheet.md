@@ -26,7 +26,7 @@
 
 The default value is marked with *.
 
-- `placement`: bottom, left, right*.
+- `placement`: right*, left, bottom.
 - `radius`: none, xs, sm, md, lg, xl.
 - `shadow`: none, sm, md, lg*.
 - `size`: xs, sm, md*, lg.

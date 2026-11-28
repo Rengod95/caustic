@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, shadowClass, subtleEdgeClass, type Size, type Variant, type Radius, type Shadow } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // The toolbar is one opaque capsule (FOUNDATION elevation: no glass, no translucent fill). Each variant value is one class set,
 // so no two classes set the same property. The capsule has no status colour.
@@ -67,7 +67,7 @@ export const floatingBarSeparatorVariants: VariantFn<FloatingBarSeparatorVariant
   defaultVariants: { orientation: 'horizontal' },
 });
 
-type FloatingBarItemVariantAxes = { size?: 'lg' | 'md' | 'sm' | 'xs' };
+type FloatingBarItemVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // Hover and press are overlays (a background image over the item, as on Button), so an item keeps its own fill. A toggled-on
 // or current item keeps its own fill and takes no overlay. Disabled is a colour, not opacity.
@@ -98,7 +98,7 @@ export const floatingBarItemVariants: VariantFn<FloatingBarItemVariantAxes> = cv
   },
 );
 
-type FloatingBarIconVariantAxes = { size?: 'lg' | 'md' | 'sm' | 'xs' };
+type FloatingBarIconVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const floatingBarIconVariants: VariantFn<FloatingBarIconVariantAxes> = cva('inline-flex items-center justify-center [&_svg]:size-full', {
   variants: { size: { lg: 'size-icon-md', md: 'size-icon-sm', sm: 'size-icon-sm', xs: 'size-icon-xs' } },
@@ -119,6 +119,6 @@ export const floatingBarShortcutVariants: VariantFn<FloatingBarShortcutVariantAx
 export type FloatingBarVariantProps = VariantProps<typeof floatingBarVariants>;
 
 /** The count on an item: a small pill on the top end corner, above the icon, in the ink fill (inverse), with no ring. */
-export const floatingBarBadgeVariants: (props?: ClassProp | undefined) => string = cva(
+export const floatingBarBadgeVariants: StaticVariantFn = cva(
   'pointer-events-none absolute -top-2 -end-2 inline-flex h-14 min-w-14 items-center justify-center rounded-full bg-surface-inverse px-2 font-ui text-caption font-semibold tabular-nums text-text-inverse',
 );

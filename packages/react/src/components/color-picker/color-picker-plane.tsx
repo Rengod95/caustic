@@ -42,7 +42,10 @@ const keys = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
  * ColorPicker.Plane: saturation (horizontal) and brightness (vertical) of one hue; drag the thumb or use the arrow keys.
  * ColorPicker renders it for the plane section; it also works on its own.
  */
-export function ColorPickerPlane({ label, valueText, value, defaultValue = { s: 0, v: 1 }, hue = 0, pickedColor, disabled = false, onValueChange, onValueCommit, variant, radius, size, className, style, ...props }: ColorPickerPlaneProps): JSX.Element {
+export function ColorPickerPlane({
+  label, valueText, value, defaultValue = { s: 0, v: 1 }, hue = 0, pickedColor, disabled = false, onValueChange, onValueCommit, variant, radius, size,
+  className, style, ...props
+}: ColorPickerPlaneProps): JSX.Element {
   const [current, setCurrent] = useControllableState<PlaneValue>({ value, defaultValue, onChange: onValueChange });
   const latest = useRef(current); latest.current = current;
   const dragging = useRef(false);

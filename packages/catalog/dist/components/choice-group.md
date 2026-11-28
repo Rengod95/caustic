@@ -29,7 +29,7 @@ The default value is marked with *.
 
 - `layout`: answer*, card. The item layout: answer (the default: rows of an indicator, a label and a hint under a question) or card (whole-card options with a title, description and price). Equal tiles are the separate ChoiceTiles component.
 - `columns`: auto*, 1, 2, 3, 4, 5.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between items. auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `variant`: solid, subtle, soft, outline*, ghost. The item face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of every item by radius token (composite: no full).
 - `selection`: invert*, tint. How the chosen item is marked. invert (default): an ink face with paper text, and the indicator inverts with it. tint: no inversion; the chosen item takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). A neutral indicator is an ink disc with a paper dot. Disabled items drop the marking under both values.

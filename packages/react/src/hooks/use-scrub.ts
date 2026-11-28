@@ -17,7 +17,20 @@ export interface ScrubOptions {
   onCancel?: (() => void) | undefined;
 }
 
-export function useScrub(get: () => number, set: (v: number) => void, step = 1, options: ScrubOptions = {}): { scrubbing: boolean; handlers: { onPointerDown: (e: PointerEvent<HTMLElement>) => void; onPointerMove: (e: PointerEvent<HTMLElement>) => void; onPointerUp: (e: PointerEvent<HTMLElement>) => void; onPointerCancel: (e: PointerEvent<HTMLElement>) => void } } {
+/** The pointer handlers to spread on the element that scrubs. */
+export interface ScrubHandlers {
+  onPointerDown: (e: PointerEvent<HTMLElement>) => void;
+  onPointerMove: (e: PointerEvent<HTMLElement>) => void;
+  onPointerUp: (e: PointerEvent<HTMLElement>) => void;
+  onPointerCancel: (e: PointerEvent<HTMLElement>) => void;
+}
+
+export interface ScrubResult {
+  scrubbing: boolean;
+  handlers: ScrubHandlers;
+}
+
+export function useScrub(get: () => number, set: (v: number) => void, step = 1, options: ScrubOptions = {}): ScrubResult {
   const origin = useRef<{ x: number; v: number; moved: boolean } | null>(null);
   const [scrubbing, setScrubbing] = useState(false);
   const opts = useRef(options); opts.current = options;

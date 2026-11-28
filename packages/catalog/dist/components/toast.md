@@ -37,7 +37,7 @@ The default value is marked with *.
 - `description`: `ReactNode`. One line of detail.
 - `dismissLabel`: `string`. aria-label of an optional trailing close button (IconButton xs) for pointer users; omit for none (the default: Escape and the timer still dismiss). Clicking it calls onDismiss.
 - `duration`: `number`. Milliseconds before auto-dismiss; 0 keeps it until dismissed. Default by tone: 4000, or 8000 for warning and for a toast with an action; danger never auto-dismisses. Paused while the pointer moves over it or focus is inside; a toast that appears under a resting pointer keeps counting.
-- `iconAlign`: `'center' | 'start'`, default `start`. Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.
+- `iconAlign`: `'start' | 'center'`, default `start`. Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.
 - `inline`: `boolean`, default `false`. Render in place (no Toaster, no fixed positioning, no auto-dismiss).
 - `statusLabel`: `string`. Hidden status word read before the title, e.g. "Failed". Use it with tone="danger".
 - `title`: `ReactNode`, required. What happened.

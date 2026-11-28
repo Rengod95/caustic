@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Common props (lib/common-props.ts); each axis' default is the trail's own look and adds no class:
 //   variant  the face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border;
@@ -14,7 +14,7 @@ const rowCorner: Record<BlockRadius, string> = {
 };
 
 type BreadcrumbVariantAxes = {
-  variant?: 'ghost' | 'soft' | 'outline' | 'solid';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
   size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: BlockRadius;
 };
@@ -45,9 +45,9 @@ export const breadcrumbItem: VariantFn<BreadcrumbItemVariantAxes> = cva(
   { variants: { size: pad, radius: blockRadiusClass }, defaultVariants: { size: 'md', radius: 'sm' } },
 );
 
-export const breadcrumbIcon: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
+export const breadcrumbIcon: StaticVariantFn = cva('inline-flex size-icon-sm flex-none items-center justify-center [&_svg]:size-full');
 
-export const breadcrumbSeparator: (props?: ClassProp | undefined) => string = cva('inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
+export const breadcrumbSeparator: StaticVariantFn = cva('inline-flex size-icon-sm flex-none items-center justify-center text-text-tertiary [&_svg]:size-full');
 
 type BreadcrumbCurrentVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; radius?: BlockRadius };
 

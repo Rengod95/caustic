@@ -29,7 +29,7 @@ The default value is marked with *.
 
 ## Props of `Tooltip`
 
-- `align`: `'center' | 'start' | 'end'`, default `center`. Alignment against the trigger.
+- `align`: `'start' | 'center' | 'end'`, default `center`. Alignment against the trigger.
 - `alignOffset`: `number`.
 - `aria-label`: `string`. A more descriptive label for accessibility purpose
 - `arrow`: `boolean`, default `false`. Show the 8px arrow. Off by default. The bubble sits 6px from the trigger without the arrow, and 10px with it.
@@ -47,7 +47,7 @@ The default value is marked with *.
 - `inline`: `boolean`, default `false`. Render the bubble in place without a portal (docs, previews).
 - `open`: `boolean`. Controlled open state.
 - `shortcut`: `string`. Chord shown in a Kbd after the text, e.g. ⌘Z.
-- `side`: `'top' | 'bottom' | 'left' | 'right'`, default `top`. Preferred side; flips on collision.
+- `side`: `'top' | 'right' | 'bottom' | 'left'`, default `top`. Preferred side; flips on collision.
 - `sideOffset`: `number`. Distance between trigger and bubble in px: 6 without the arrow, 10 with it (includes the 4px arrow).
 - `skipDelayDuration`: `number`, default `300`. After one tooltip closes, the window in ms in which the next tooltip opens with no delay (moving along a toolbar).
 - `sticky`: `'always' | 'partial'`.

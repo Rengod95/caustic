@@ -1,6 +1,6 @@
 import { optionRowSize } from '../menu/menu.variants.ts';
 import { cva } from 'class-variance-authority';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ComboboxVariantAxes = { mode?: 'inline' | 'popup'; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -43,7 +43,7 @@ export const comboboxListboxVariants: VariantFn<ComboboxListboxVariantAxes> = cv
 });
 
 /** One group: heading, then its options 4px apart (the surface padding). */
-export const comboboxGroupVariants: (props?: ClassProp | undefined) => string = cva('grid gap-4');
+export const comboboxGroupVariants: StaticVariantFn = cva('grid gap-4');
 
 /**
  * Option state on top of the menu item anatomy: the chosen option takes the light fill-selected and keeps its text
@@ -52,7 +52,7 @@ export const comboboxGroupVariants: (props?: ClassProp | undefined) => string = 
  * fill-hover over fill-selected. A disabled chosen option is surface-muted. The row is at least the menu item height and
  * grows with two-line content (renderOption). Applied after the menu item classes.
  */
-export const comboboxOptionVariants: (props?: ClassProp | undefined) => string = cva([
+export const comboboxOptionVariants: StaticVariantFn = cva([
   // Height, padding and gap come from the option row scale (menuItemVariants size = optionRowSize); the row grows from its
   // min-height with two-line content. Selected is the same fill-selected as Menu and Select.
   'data-[selected]:not-data-[disabled]:bg-fill-selected',
@@ -61,15 +61,19 @@ export const comboboxOptionVariants: (props?: ClassProp | undefined) => string =
 ]);
 
 /** Leading swatch, icon or tile: 16px icons. Tertiary; secondary on the chosen option; disabled on a disabled option, which never takes the chosen colour. Direct icons only, so a tile keeps its own glyph size. */
-export const comboboxLeadingVariants: (props?: ClassProp | undefined) => string = cva('inline-flex shrink-0 items-center justify-center text-text-tertiary group-data-[selected]:not-group-data-[disabled]:text-text-secondary group-data-[disabled]:text-text-disabled [&>svg]:size-icon-md');
+export const comboboxLeadingVariants: StaticVariantFn = cva(
+  'inline-flex shrink-0 items-center justify-center text-text-tertiary group-data-[selected]:not-group-data-[disabled]:text-text-secondary group-data-[disabled]:text-text-disabled [&>svg]:size-icon-md',
+);
 
 /** Label and description on one baseline (owner 2026-10-28, model menu): the label keeps its width, the description truncates first. */
-export const comboboxTextVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 flex-1 items-baseline gap-8');
+export const comboboxTextVariants: StaticVariantFn = cva('flex min-w-0 flex-1 items-baseline gap-8');
 
-export const comboboxLabelVariants: (props?: ClassProp | undefined) => string = cva('max-w-full shrink-0 truncate');
+export const comboboxLabelVariants: StaticVariantFn = cva('max-w-full shrink-0 truncate');
 
 /** One-line summary after the label. Tertiary; secondary on the chosen option; disabled on a disabled option, which never takes the chosen colour. */
-export const comboboxDescriptionVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate text-caption text-text-tertiary group-data-[selected]:not-group-data-[disabled]:text-text-secondary group-data-[disabled]:text-text-disabled');
+export const comboboxDescriptionVariants: StaticVariantFn = cva(
+  'min-w-0 truncate text-caption text-text-tertiary group-data-[selected]:not-group-data-[disabled]:text-text-secondary group-data-[disabled]:text-text-disabled',
+);
 
 type ComboboxCheckVariantAxes = { end?: boolean };
 
@@ -80,12 +84,14 @@ export const comboboxCheckVariants: VariantFn<ComboboxCheckVariantAxes> = cva('i
 });
 
 /** Right-aligned type or hint (color, dimension). Tertiary; secondary on the chosen option, and never on a disabled one. */
-export const comboboxMetaVariants: (props?: ClassProp | undefined) => string = cva('ml-auto shrink-0 text-caption text-text-tertiary group-data-[selected]:not-group-data-[disabled]:text-text-secondary');
+export const comboboxMetaVariants: StaticVariantFn = cva(
+  'ml-auto shrink-0 text-caption text-text-tertiary group-data-[selected]:not-group-data-[disabled]:text-text-secondary',
+);
 
 /** Trailing badge (Project, Missing) of an option that is not chosen; the check takes its place on the chosen one. */
-export const comboboxBadgeVariants: (props?: ClassProp | undefined) => string = cva('inline-flex shrink-0 items-center');
+export const comboboxBadgeVariants: StaticVariantFn = cva('inline-flex shrink-0 items-center');
 
-type ComboboxEmptyVariantAxes = { size?: 'md' | 'sm' | 'lg' | 'xs' };
+type ComboboxEmptyVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const comboboxEmptyVariants: VariantFn<ComboboxEmptyVariantAxes> = cva('flex items-center text-body text-text-tertiary', {
   variants: { size: optionRowSize },
@@ -109,12 +115,12 @@ export const comboboxPanelVariants: VariantFn<ComboboxPanelVariantAxes> = cva('f
 });
 
 /** The search Input wrapper, 4px above the list. */
-export const comboboxSearchVariants: (props?: ClassProp | undefined) => string = cva('mb-4 text-body');
+export const comboboxSearchVariants: StaticVariantFn = cva('mb-4 text-body');
 
 /** Footer rows after the listbox, 2px apart and 2px under it. */
-export const comboboxFooterVariants: (props?: ClassProp | undefined) => string = cva('grid gap-4');
+export const comboboxFooterVariants: StaticVariantFn = cva('grid gap-4');
 
-type ComboboxRowVariantAxes = { size?: 'md' | 'sm' | 'lg' | 'xs' };
+type ComboboxRowVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /**
  * A footer action row (model menu "Connect provider…"): the option box in tertiary text. It is a Tab stop, so focus
@@ -143,4 +149,6 @@ export const comboboxRowLabelVariants: VariantFn<ComboboxRowLabelVariantAxes> = 
  * 18px tile with one centred capital or a 12px glyph, on the track fill with a secondary glyph. Disabled fill and text on a
  * disabled option.
  */
-export const comboboxTileVariants: (props?: ClassProp | undefined) => string = cva('inline-grid size-check shrink-0 place-items-center rounded-sm bg-fill-pressed text-caption font-semibold text-text-secondary group-data-[disabled]:bg-surface-muted group-data-[disabled]:text-text-disabled [&_svg]:size-icon-xs');
+export const comboboxTileVariants: StaticVariantFn = cva(
+  'inline-grid size-check shrink-0 place-items-center rounded-sm bg-fill-pressed text-caption font-semibold text-text-secondary group-data-[disabled]:bg-surface-muted group-data-[disabled]:text-text-disabled [&_svg]:size-icon-xs',
+);

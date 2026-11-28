@@ -33,12 +33,12 @@ The default value is marked with *.
 - `size`: xs, sm, md*, lg.
 
 On `NavListItem`:
-- `status`: done, review, running, failed.
+- `status`: running, review, failed, done.
 
 ## Props of `NavList`
 
 - `aria-label`: `string`, required. Accessible name of the landmark ("Workspace").
-- `as`: `'div' | 'nav'`, default `nav`. Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).
+- `as`: `'nav' | 'div'`, default `nav`. Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).
 
 ## Events
 

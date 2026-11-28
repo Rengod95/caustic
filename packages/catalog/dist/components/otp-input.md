@@ -25,7 +25,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft, outline*, ghost. Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top.
+- `variant`: outline*, soft, solid, ghost. Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top.
 - `radius`: none, xs, sm, md*, lg, xl, full. Corner radius of every cell by radius token. Default md. The root is a bare row.
 - `size`: xs, sm, md*, lg.
 
@@ -35,7 +35,7 @@ The default value is marked with *.
 - `cellLabel`: `(index: number, length: number) => string`. aria-label of each cell from its 0-based index and the length, so it can be translated. Default `Digit ${index + 1}`.
 - `defaultValue`: `string`, default ``. Uncontrolled initial code.
 - `disabled`: `boolean`, default `false`. Disables every cell; disabled fill, edge and text.
-- `inputMode`: `'text' | 'numeric'`, default `numeric`. numeric accepts digits only; text accepts letters and digits.
+- `inputMode`: `'numeric' | 'text'`, default `numeric`. numeric accepts digits only; text accepts letters and digits.
 - `invalid`: `boolean`, default `false`. Danger border-strong edge on every cell; also taken from an enclosing Field with an error. Dropped while disabled.
 - `length`: `number`, default `6`. Number of cells.
 - `separatorAfter`: `number`. Insert the dash after this many cells (3 for a 3–3 split). No dash when omitted.

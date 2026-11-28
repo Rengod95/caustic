@@ -22,8 +22,15 @@ const fixture: Fixture = defineFixture({
     <CodeDiff aria-label="Changes to PricingCard.tsx" filename="PricingCard.tsx" added={3} removed={2} {...props}>
       {decision !== undefined || header !== undefined
         ? (
-          <CodeDiffHunk header={typeof header === 'string' ? header : '@@ -12,5 +12,6 @@ PricingCard'} decision={(decision as CodeDiffDecision | undefined) ?? 'pending'} {...defined({ onDecide: onDecide as ((d: 'accepted' | 'rejected') => void) | undefined })}>
-            <CodeDiffLine number={12} commentLabel="Comment on line 12" {...defined({ onComment: onComment as (() => void) | undefined })}><T syntax="keyword">export function</T> PricingCard({'{ plan }'}) {'{'}</CodeDiffLine>
+          <CodeDiffHunk
+            header={typeof header === 'string' ? header : '@@ -12,5 +12,6 @@ PricingCard'} decision={(decision as CodeDiffDecision | undefined) ?? 'pending'}
+            {...defined({ onDecide: onDecide as ((d: 'accepted' | 'rejected') => void) | undefined })}
+          >
+            <CodeDiffLine
+              number={12} commentLabel="Comment on line 12" {...defined({ onComment: onComment as (() => void) | undefined })}
+            >
+              <T syntax="keyword">export function</T> PricingCard({'{ plan }'}) {'{'}
+            </CodeDiffLine>
             <CodeDiffComment author="Mina">Bind the radius to the card token.</CodeDiffComment>
             <CodeDiffLine number={13} kind="add">{'  '}<T syntax="keyword">return</T> &lt;Card <T syntax="property">radius</T>=<T syntax="string">"card"</T>&gt;</CodeDiffLine>
           </CodeDiffHunk>

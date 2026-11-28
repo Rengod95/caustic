@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Variant, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
 // elevation, never glass. The variant is the surface emphasis; there is no status colour axis:
@@ -73,7 +73,7 @@ export const listDescriptionRow: VariantFn<ListDescriptionRowVariantAxes> = cva(
   },
 );
 
-export const listDescriptionTerm: (props?: ClassProp | undefined) => string = cva('m-0 font-ui text-text-tertiary max-[480px]:col-span-full');
+export const listDescriptionTerm: StaticVariantFn = cva('m-0 font-ui text-text-tertiary max-[480px]:col-span-full');
 
 type ListDescriptionValueVariantAxes = { code?: boolean };
 
@@ -82,8 +82,8 @@ export const listDescriptionValue: VariantFn<ListDescriptionValueVariantAxes> = 
   defaultVariants: { code: false },
 });
 
-export const listDescriptionValueText: (props?: ClassProp | undefined) => string = cva('block min-w-0 flex-1 truncate');
+export const listDescriptionValueText: StaticVariantFn = cva('block min-w-0 flex-1 truncate');
 
-export const listDescriptionAction: (props?: ClassProp | undefined) => string = cva(
+export const listDescriptionAction: StaticVariantFn = cva(
   'flex flex-none items-center opacity-0 transition-control group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100',
 );

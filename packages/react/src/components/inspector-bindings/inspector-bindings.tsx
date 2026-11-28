@@ -1,6 +1,9 @@
 'use client';
 import { ChevronDown, Link2, Plus, Unlink } from '../../icons/index.ts';
-import { cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type MouseEvent, type ReactElement, type ReactNode, useContext, type JSX } from 'react';
+import {
+  cloneElement, createContext, Fragment, isValidElement, type ComponentProps, type MouseEvent, type ReactElement, type ReactNode, useContext,
+  type JSX,
+} from 'react';
 import { cn } from '../../lib/cn.ts';
 import { Badge } from '../badge/badge.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -77,7 +80,9 @@ export interface InspectorBindingsProps extends ComponentProps<'div'> {
 }
 
 /** The stack of binding rows, ending with a dashed row to bind another property. */
-export function InspectorBindings({ addLabel, addDisabled = false, onAdd, variant, radius, size, className, children, ...props }: InspectorBindingsProps): JSX.Element {
+export function InspectorBindings({
+  addLabel, addDisabled = false, onAdd, variant, radius, size, className, children, ...props
+}: InspectorBindingsProps): JSX.Element {
   return (
     <BindingsContext.Provider value={{ variant, radius, size }}>
       <div data-slot="inspector-bindings" className={cn(inspectorBindingsVariants(), className)} {...props}>

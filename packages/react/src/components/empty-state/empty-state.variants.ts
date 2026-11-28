@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { radiusClass, type Radius, type Tone } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type EmptyStateVariantAxes = {
   variant?: 'plain' | 'dashed';
@@ -65,7 +65,7 @@ export const emptyStateTitle: VariantFn<EmptyStateTitleVariantAxes> = cva('text-
 });
 
 /** Reason and next step: secondary body text at 40ch. */
-export const emptyStateDescription: (props?: ClassProp | undefined) => string = cva('m-0 max-w-[40ch] text-body text-text-secondary');
+export const emptyStateDescription: StaticVariantFn = cva('m-0 max-w-[40ch] text-body text-text-secondary');
 
 type EmptyStateTextVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -91,6 +91,6 @@ export const emptyStateMedia: VariantFn<EmptyStateMediaVariantAxes> = cva('flex 
 });
 
 /** One to three buttons, centred, wrapping, 8px gap. */
-export const emptyStateActions: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-center justify-center gap-8');
+export const emptyStateActions: StaticVariantFn = cva('flex flex-wrap items-center justify-center gap-8');
 
 export type EmptyStateVariantProps = VariantProps<typeof emptyStateVariants>;

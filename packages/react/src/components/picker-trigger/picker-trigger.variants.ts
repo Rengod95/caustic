@@ -7,7 +7,7 @@ import type { VariantFn } from '../../lib/cva-types.ts';
 export type PickerTriggerSize = Exclude<Size, 'xl'>;
 
 type PickerTriggerVariantAxes = {
-  variant?: 'solid' | 'outline' | 'subtle' | 'soft' | 'ghost' | 'bare';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'bare';
   size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: Radius;
 };

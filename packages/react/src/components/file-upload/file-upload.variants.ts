@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { gapClass, type Gap } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type FileUploadVariantAxes = { gap?: Gap };
 
@@ -15,7 +15,7 @@ export const fileUploadVariants: VariantFn<FileUploadVariantAxes> = cva('grid mi
 // The ghost dropzone: no fill. Its dashed edge is an outline (inside the box, no layout shift), border.default at rest so the target
 // is still found, border-strong with the hover fill on hover, and on drag-over the fill and the strongest edge.
 // Disabled is a colour (disabled text and edge), not opacity.
-export const dropzoneVariants: (props?: ClassProp | undefined) => string = cva([
+export const dropzoneVariants: StaticVariantFn = cva([
   'group grid cursor-pointer justify-items-center gap-6 rounded-lg px-16 py-24 text-center text-body text-text',
   'outline-[1.5px] outline-dashed outline-border -outline-offset-[1.5px]',
   'transition-control',
@@ -27,7 +27,9 @@ export const dropzoneVariants: (props?: ClassProp | undefined) => string = cva([
 ]);
 
 /** The upload glyph alone, no tile (owner 2026-10-27): 20px, secondary; disabled.text when disabled. */
-export const dropzoneIconVariants: (props?: ClassProp | undefined) => string = cva('inline-flex text-text-secondary transition-transform duration-base motion-reduce:transition-none group-hover:-translate-y-2 group-data-[dragging]:-translate-y-2 group-data-[disabled]:text-text-disabled [&_svg]:size-icon-lg');
+export const dropzoneIconVariants: StaticVariantFn = cva(
+  'inline-flex text-text-secondary transition-transform duration-base motion-reduce:transition-none group-hover:-translate-y-2 group-data-[dragging]:-translate-y-2 group-data-[disabled]:text-text-disabled [&_svg]:size-icon-lg',
+);
 
 type FileItemVariantAxes = { status?: 'done' | 'uploading' | 'warning' | 'error'; enter?: boolean };
 

@@ -24,7 +24,7 @@
 
 The default value is marked with *.
 
-- `variant`: soft, outline, surface*. The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.
+- `variant`: surface*, soft, outline. The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.
 - `radius`: none, xs, sm, md*, lg, xl. Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0).
 - `shadow`: none*, sm, md, lg. Shell elevation. An elevation replaces the resting line of the surface variant (one depth cue).
 - `size`: xs, sm, md*, lg.

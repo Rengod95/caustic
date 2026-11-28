@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { blockRadiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour, not the page colour.
 const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)]';
@@ -127,8 +127,8 @@ export const menuIconVariants: VariantFn<MenuIconVariantAxes> = cva(
 );
 
 /** Trailing meta text, shortcut chord or check, pushed to the end. Tertiary (the selected item keeps it); disabled colour. */
-export const menuEndVariants: (props?: ClassProp | undefined) => string = cva('ml-auto flex shrink-0 items-center gap-4 text-text-tertiary group-data-[disabled]:text-text-disabled');
+export const menuEndVariants: StaticVariantFn = cva('ml-auto flex shrink-0 items-center gap-4 text-text-tertiary group-data-[disabled]:text-text-disabled');
 
 /** A 1px rule. The list gap (4px) spaces it from the rows, so it has no vertical margin of its own. */
-export const menuSeparatorVariants: (props?: ClassProp | undefined) => string = cva('mx-8 h-px shrink-0 bg-border-subtle');
+export const menuSeparatorVariants: StaticVariantFn = cva('mx-8 h-px shrink-0 bg-border-subtle');
 

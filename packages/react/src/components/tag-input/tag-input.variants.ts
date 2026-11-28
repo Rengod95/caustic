@@ -4,7 +4,7 @@ import { fieldFaceVarClass, fieldMinHeightClass } from '../../lib/field-face.ts'
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 type TagInputVariantAxes = {
-  variant?: 'outline' | 'subtle' | 'soft';
+  variant?: 'subtle' | 'soft' | 'outline';
   size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: Radius;
   gap?: Gap;

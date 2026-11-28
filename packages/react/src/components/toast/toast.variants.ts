@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, shadowClass, subtleEdgeClass, type Tone, type Radius, type Shadow } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ToastVariantAxes = {
   variant?: 'solid' | 'subtle' | 'soft' | 'outline';
@@ -102,7 +102,7 @@ export const toastMark: VariantFn<ToastMarkVariantAxes> = cva('grid flex-none pl
   defaultVariants: { tone: 'success', align: 'start', size: 'md' },
 });
 
-export const toastViewport: (props?: ClassProp | undefined) => string = cva(
+export const toastViewport: StaticVariantFn = cva(
   'fixed end-16 bottom-16 z-(--cs-z-toast) grid w-toast-w max-w-full gap-8',
 );
 

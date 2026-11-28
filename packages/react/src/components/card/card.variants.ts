@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, shadowFlatClass, subtleEdgeClass, type Size, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 /** Card size: the common scale (xs, sm, md, lg). */
 export type CardSize = Exclude<Size, 'xl'>;
@@ -16,7 +16,7 @@ const SOLID_PARTS = [
 
 type CardVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
-  variant?: 'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'surface';
   radius?: BlockRadius;
   shadow?: Shadow;
   flush?: boolean;
@@ -69,7 +69,7 @@ export const cardVariants: VariantFn<CardVariantAxes> = cva(
 );
 
 /** The static surface card is for reading: its body reads in text. Every other skin keeps text-secondary. */
-export const cardReadingVariants: (props?: ClassProp | undefined) => string = cva('[&_[data-slot=card-body]]:text-text');
+export const cardReadingVariants: StaticVariantFn = cva('[&_[data-slot=card-body]]:text-text');
 
 type CardHeaderVariantAxes = { headerAlign?: 'start' | 'center' };
 
@@ -79,9 +79,11 @@ export const cardHeaderVariants: VariantFn<CardHeaderVariantAxes> = cva('flex ga
 });
 
 /** The leading tile: a square box with the 18px glyph centred in it. */
-export const cardIconVariants: (props?: ClassProp | undefined) => string = cva('inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted text-text [&_svg]:size-card-glyph');
+export const cardIconVariants: StaticVariantFn = cva(
+  'inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted text-text [&_svg]:size-card-glyph',
+);
 
-export const cardTitleVariants: (props?: ClassProp | undefined) => string = cva('block font-ui text-title-sm text-text');
+export const cardTitleVariants: StaticVariantFn = cva('block font-ui text-title-sm text-text');
 
 type CardFooterVariantAxes = { footer?: 'start' | 'end' | 'divided' | 'block' };
 

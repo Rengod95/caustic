@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { sizeNoneClass, type Size } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ChannelSliderVariantAxes = { variant?: 'solid' | 'soft' | 'outline' | 'ghost'; size?: Size };
 
@@ -31,10 +31,11 @@ export const channelSliderWellVariants: VariantFn<ChannelSliderWellVariantAxes> 
 type ChannelSliderReadoutVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The readout: one pair per channel (letter, value), ui type with tabular figures, 10px apart. */
-export const channelSliderReadoutVariants: VariantFn<ChannelSliderReadoutVariantAxes> = cva('flex min-w-0 flex-wrap items-baseline gap-x-10 font-medium tabular-nums text-text', {
+export const channelSliderReadoutVariants: VariantFn<ChannelSliderReadoutVariantAxes> =
+  cva('flex min-w-0 flex-wrap items-baseline gap-x-10 font-medium tabular-nums text-text', {
   variants: { size: { xs: 'text-caption', sm: 'text-small font-medium', md: 'text-body font-medium', lg: 'text-body font-medium' } },
   defaultVariants: { size: 'md' },
 });
 
 /** The channel letter of a readout pair: tertiary, regular weight. */
-export const channelSliderChannelVariants: (props?: ClassProp | undefined) => string = cva('font-normal text-text-tertiary');
+export const channelSliderChannelVariants: StaticVariantFn = cva('font-normal text-text-tertiary');

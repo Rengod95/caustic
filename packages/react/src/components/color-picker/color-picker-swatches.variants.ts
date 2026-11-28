@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ColorPickerSwatchesVariantAxes = {
   swatchVariant?: 'outline' | 'solid' | 'soft' | 'ghost';
@@ -13,7 +13,8 @@ type ColorPickerSwatchesVariantAxes = {
 // hairline swatches on a neutral.well tray (6px padding); ghost = bare colour, the hairline only under the pointer.
 // Selection is the check alone in every variant, no ring (owner 2026-10-28). size steps the gap; radius sets the swatch
 // corner. The strip (tray) carries no elevation.
-export const colorPickerSwatchesVariants: VariantFn<ColorPickerSwatchesVariantAxes> = cva('grid grid-cols-(--swatch-cols) gap-6 [--dot-solid:var(--cs-color-surface-inverse)]', {
+export const colorPickerSwatchesVariants: VariantFn<ColorPickerSwatchesVariantAxes> =
+  cva('grid grid-cols-(--swatch-cols) gap-6 [--dot-solid:var(--cs-color-surface-inverse)]', {
   variants: {
     swatchVariant: { outline: '', solid: '', soft: 'rounded-sm bg-bg-sunken p-6', ghost: '' },
     swatchGap: { xs: 'gap-4', sm: 'gap-4', md: '', lg: 'gap-8' },
@@ -50,6 +51,6 @@ export const colorPickerSwatchVariants: VariantFn<ColorPickerSwatchVariantAxes> 
   },
 );
 
-export const colorPickerSwatchDotVariants: (props?: ClassProp | undefined) => string = cva(
+export const colorPickerSwatchDotVariants: StaticVariantFn = cva(
   'pointer-events-none absolute -right-2 -bottom-2 size-swatch-dot rounded-full bg-(--dot-solid) ring-[1.5px] ring-surface',
 );

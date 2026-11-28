@@ -1720,7 +1720,7 @@ Compare the components before you pick one: read the "When not to use" list of e
 The default value is marked with *.
 
 - `variant`: flush*, separated, solid, subtle, soft, outline, ghost. flush = hairline rows; separated = one card per item on the surface with a hairline edge. solid, subtle, soft, outline and ghost (the common emphasis values, strongest first) = cards with the separated geometry: solid = the tone solid face with its on text (neutral is ink); subtle = the soft face plus a 1px inside tone edge; soft = the tone wash; outline = no face, a 1px tone edge; ghost = no face or edge, tone text only.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `radius`: none, xs, sm, md, lg, xl. Item corner radius (BlockRadius2: items are containers, so no full). Cards default to md; flush rows are none unless set.
 - `shadow`: none*, sm, md, lg. Item elevation (2.0 height shadows). Default none: the hairline is the only depth cue. An elevation replaces the separated hairline (both are box-shadow).
 - `size`: xs, sm, md*, lg.
@@ -1821,7 +1821,7 @@ The default value is marked with *.
 
 - `variant`: subtle, soft, outline, ghost*. ghost (default) = the bare tree, no box. soft = the surface.muted fill, 12px padding. subtle = the soft face plus a 1px inside border; use it when the box needs its edge. outline = no fill, a 1px border edge. The rows keep their own text colours. The tree has no tone. solid is not offered: a tree box is a tint or an edge, never a solid face.
 - `radius`: none, xs, sm, md*, lg, xl. Box corner radius (BlockRadius2: a container takes no full). Default md. It shows on a boxed variant; a bare tree has no box.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between the rows. auto keeps the rows flush; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. Calls under a step are rows too.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between the rows. auto keeps the rows flush; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. Calls under a step are rows too.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ActivityTree`
@@ -1914,7 +1914,7 @@ The default value is marked with *.
 - `radius`: none, xs, sm, md*, lg, xl. Root corner (a composite takes BlockRadius2; full is for single-piece components only). Unset keeps the kind's own: proposal md, review lg, permission and question md, record md.
 - `shadow`: none*, sm, md, lg. Elevation of the root (floating only). Unset: lg for a review panel (none on ghost), none for the resting kinds, which keep their 1px hairline. A set level on a resting kind takes the hairline's place, so the card has one depth cue.
 - `status`: pending*, answered, allowed, denied. pending = the question; answered, allowed and denied collapse it into the one-line record (check on success; denied: x on the neutral track).
-- `kind`: proposal*, question, review, permission. proposal = the plan-mode proposal; review = the batch review panel; permission = the permission prompt; question = the agent asks the person: the permission card with an info message tile, a free body for the choices (ChoiceGroup layout answer, an Input) and the default actions Deny and Answer. Sets the lead (orb or tile), the layout, the role and the default actions.
+- `kind`: proposal*, review, permission, question. proposal = the plan-mode proposal; review = the batch review panel; permission = the permission prompt; question = the agent asks the person: the permission card with an info message tile, a free body for the choices (ChoiceGroup layout answer, an Input) and the default actions Deny and Answer. Sets the lead (orb or tile), the layout, the role and the default actions.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `AgentRequest`
@@ -2022,7 +2022,7 @@ Built from [badge](badge.md), [button](button.md), [card](card.md).
 
 The default value is marked with *.
 
-- `variant`: subtle, soft, outline*, ghost. outline (the default) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. The default is a bordered surface. Solid and ghost values are not offered.
+- `variant`: outline*, subtle, soft, ghost. outline (the default) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. The default is a bordered surface. Solid and ghost values are not offered.
 - `tone`: neutral, success, warning, danger, info*. Status. Sets the edge (-edge), the icon colour, and on soft the wash fill and -text ink. neutral uses border-strong, text-tertiary and surface-muted.
 - `size`: xs, sm, md*, lg.
 
@@ -2106,7 +2106,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 The default value is marked with *.
 
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between an arrow and its chip: auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between an arrow and its chip: auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 
 ## Props of `AliasChain`
 
@@ -2540,10 +2540,10 @@ Built from [alignment-pad](alignment-pad.md), [button](button.md), [grid-tracks]
 
 The default value is marked with *.
 
-- `kind`: agent, person*.
-- `color`: amber, slate, coral*, iris, mint. Identity color for people.
+- `kind`: person*, agent.
+- `color`: coral*, iris, mint, amber, slate. Identity color for people.
 - `variant`: solid*, soft, outline, ghost. solid with tone neutral = the identity colour. soft = tone soft fill with tone text; outline = a 1px tone border, no fill; ghost = the initials alone in the tone text. These replace the identity fill.
-- `tone`: neutral*, success, warning, danger, info, agent, accent. neutral keeps the identity colour in the solid variant; any other tone replaces it with the tone family (solid = tone solid with on initials).
+- `tone`: neutral*, accent, success, warning, danger, info, agent. neutral keeps the identity colour in the solid variant; any other tone replaces it with the tone family (solid = tone solid with on initials).
 - `radius`: none, xs, sm, md, lg, xl, full*. Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it.
 - `size`: xs, sm*, md, lg.
 
@@ -2679,7 +2679,7 @@ Used by [agent-request](agent-request.md), [alias-chain](alias-chain.md), [inspe
 
 The default value is marked with *.
 
-- `variant`: solid, soft, outline, ghost*. The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.
+- `variant`: ghost*, soft, outline, solid. The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.
 - `radius`: none, xs, sm*, md, lg, xl. Item and current-page corner radius; default sm. The row corners sit one step up.
 - `size`: xs, sm, md*, lg.
 
@@ -3081,7 +3081,7 @@ Used by [date-picker](date-picker.md).
 
 The default value is marked with *.
 
-- `author`: agent, human*. human = coral pin with initials; agent = ink pin with the orb.
+- `author`: human*, agent. human = coral pin with initials; agent = ink pin with the orb.
 - `variant`: solid*, soft, outline, ghost. Fill of a human pin. solid (default) = the author identity colour (identity.coral with identity.on-coral); soft = neutral.track with text.primary; outline = surface.base with text.primary (the ring is the edge); ghost = no fill, only the ring. The agent pin stays ink with the orb in every variant. On CanvasCommentBubble: the surface (solid = thick floating material; outline = surface.base with a border.default inset hairline, flat; soft = neutral.track, flat; ghost = none).
 - `shadow`: none, sm, md*, lg. Elevation under the ring. Default 3; none leaves only the ring. On CanvasCommentBubble: the material shadow on solid (default 3), added elevation on the other surfaces.
 - `size`: xs, sm, md*, lg.
@@ -3223,7 +3223,7 @@ The default value is marked with *.
 
 - `orientation`: horizontal*, vertical, corner. Which strip.
 - `radius`: none*, xs, sm, md, lg, xl, full. Corner radius of the strip; none (its own) draws square ends.
-- `variant`: solid, soft*, outline, ghost. Band emphasis: soft = tint + end lines (default); outline = lines only; ghost = tint only; solid = 2px lines.
+- `variant`: soft*, outline, ghost, solid. Band emphasis: soft = tint + end lines (default); outline = lines only; ghost = tint only; solid = 2px lines.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `CanvasRuler`
@@ -3268,8 +3268,8 @@ The default value is marked with *.
 
 The default value is marked with *.
 
-- `mode`: select*, marquee, hover, draw. select = outline, handles, label; hover = ring only; marquee = dashed selection rectangle; draw = dashed ghost of a shape being created.
-- `variant`: solid, soft, outline*, ghost. outline = line only (the select and hover default); soft = line + canvas.marquee tint (the marquee and draw default); solid = 2px line; ghost = no line (handles only; the tint only for marquee and draw).
+- `mode`: select*, hover, marquee, draw. select = outline, handles, label; hover = ring only; marquee = dashed selection rectangle; draw = dashed ghost of a shape being created.
+- `variant`: outline*, soft, solid, ghost. outline = line only (the select and hover default); soft = line + canvas.marquee tint (the marquee and draw default); solid = 2px line; ghost = no line (handles only; the tint only for marquee and draw).
 - `radius`: none, xs, sm, md, lg, xl, full. Root corner radius by radius token; 2xs (the default) keeps each mode its own corners (marquee square, the others 2xs).
 - `size`: xs, sm, md*, lg.
 
@@ -3277,7 +3277,7 @@ The default value is marked with *.
 
 - `children`: `ReactNode`. A custom label part (CanvasSelectionLabel with its own variant, radius or shadow), drawn in place of the chip. Not in hover.
 - `dragging`: `boolean`, default `false`. A handle is being dragged: the size chip stays visible and the handles keep the pressed state.
-- `handles`: `'none' | 'all' | 'corners'`, default `all`. Which resize handles (select only): all eight, the four corners, or none (a locked object).
+- `handles`: `'all' | 'corners' | 'none'`, default `all`. Which resize handles (select only): all eight, the four corners, or none (a locked object).
 - `label`: `ReactNode`. Size chip text, e.g. "180 × 44" (select, marquee, draw). Omit to hide it.
 - `objectRadius`: `number`. Corner radius of the hovered or selected object in px (the hover ring follows it). Wins over radius.
 - `rect`: `OverlayRect`. The object (or dragged rectangle) bounds in px from the canvas host origin. Applied as CSS custom properties.
@@ -3401,7 +3401,7 @@ The default value is marked with *.
 
 ## Props of `Caption`
 
-- `as`: `'div' | 'p' | 'span'`, default `p`. Element to render. Default p.
+- `as`: `'p' | 'div' | 'span'`, default `p`. Element to render. Default p.
 - `children`: `ReactNode`. The text: one or two sentences.
 - `role`: `AriaRole`. Passes through to the element. role="alert" for error text that appears after an action; it follows the same colour rule.
 
@@ -3454,7 +3454,7 @@ Captions:
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline, ghost, surface*. Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge.
+- `variant`: surface*, solid, subtle, soft, outline, ghost. Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge.
 - `radius`: none, xs, sm, md*, lg, xl. Root corner radius by radius token. md (14) is the card default. Cards take no full corner.
 - `shadow`: none*, sm, md, lg. Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); the subtle and outline edges still show.
 - `flush`: true, false*.
@@ -3462,10 +3462,10 @@ The default value is marked with *.
 - `size`: xs, sm, md*, lg.
 
 On `CardHeader`:
-- `headerAlign`: center, start*.
+- `headerAlign`: start*, center.
 
 On `CardFooter`:
-- `footer`: start*, end, block, divided.
+- `footer`: start*, end, divided, block.
 
 ## Props of `Card`
 
@@ -3575,12 +3575,12 @@ Used by [agent-request](agent-request.md).
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. Emphasis of the kind tags, in their kind colour: soft (default), solid, outline (border ring, no fill) or ghost (text only).
+- `variant`: soft*, solid, outline, ghost. Emphasis of the kind tags, in their kind colour: soft (default), solid, outline (border ring, no fill) or ghost (text only).
 - `radius`: none*, xs, sm, md, lg, xl. Corner radius of the list; none is its own (the list has no fill, so it shows only with an elevation).
 - `size`: xs, sm, md*, lg.
 
 On `ChangeDetailItem`:
-- `kind`: del, mod*, add. Kind of change: modified, added, deleted.
+- `kind`: mod*, add, del. Kind of change: modified, added, deleted.
 
 ## Props of `ChangeDetail`
 
@@ -3607,7 +3607,9 @@ Change detail:
 ```tsx
 const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<ChangeDetailItemProps>, 'kind'>) => (
   <ChangeDetail aria-label="Changes in this revision" {...props}>
-    <ChangeDetailItem {...defined({ kind })} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)" />
+    <ChangeDetailItem
+      {...defined({ kind })} path="Pro › fill" from="2B1D14" fromSwatch="#2b1d14" to="accent/solid" toSwatch="var(--cs-color-surface-inverse)"
+    />
     <ChangeDetailItem path="Cards › radius" from="12" to="20" />
     <ChangeDetailItem kind="add" path="Pro › Badge" to="Popular" />
     <ChangeDetailItem kind="del" path="Team › Divider" from="Rectangle 14" />
@@ -3824,7 +3826,7 @@ Used by [table](table.md).
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft*, outline, ghost, surface, dashed. The emphasis (common axis). solid = ink fill (surface-inverse, text-inverse); subtle = muted fill plus a 1px inside edge in the tone (border when neutral); soft = muted fill; outline = 1px inner edge; ghost = no fill or edge until hover. dashed and surface are the chip's own: dashed is the add-new affordance, a dashed edge in text-tertiary that reads quieter than the outline; surface is the token form's face, an opaque surface with a hairline edge. A neutral on chip inverts to ink; surface inverts in every status tone. A category chip never inverts: on, it keeps its hue.
+- `variant`: solid, subtle, soft*, outline, ghost, dashed, surface. The emphasis (common axis). solid = ink fill (surface-inverse, text-inverse); subtle = muted fill plus a 1px inside edge in the tone (border when neutral); soft = muted fill; outline = 1px inner edge; ghost = no fill or edge until hover. dashed and surface are the chip's own: dashed is the add-new affordance, a dashed edge in text-tertiary that reads quieter than the outline; surface is the token form's face, an opaque surface with a hairline edge. A neutral on chip inverts to ink; surface inverts in every status tone. A category chip never inverts: on, it keeps its hue.
 - `tone`: neutral*, success, warning, danger, info, category. Status hue (common axis). neutral is ink and carries no status. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status. A hued chip keeps its hue in every state: soft and ghost on take the wash, outline on takes the wash and a 1.5px mark edge, dashed on takes the wash and mark dashes.
 - `live`: true, false*.
 - `size`: xs, sm*, md, lg.
@@ -3952,7 +3954,7 @@ The default value is marked with *.
 
 - `layout`: answer*, card. The item layout: answer (the default: rows of an indicator, a label and a hint under a question) or card (whole-card options with a title, description and price). Equal tiles are the separate ChoiceTiles component.
 - `columns`: auto*, 1, 2, 3, 4, 5.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between items. auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `variant`: solid, subtle, soft, outline*, ghost. The item face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of every item by radius token (composite: no full).
 - `selection`: invert*, tint. How the chosen item is marked. invert (default): an ink face with paper text, and the indicator inverts with it. tint: no inversion; the chosen item takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). A neutral indicator is an ink disc with a paper dot. Disabled items drop the marking under both values.
@@ -4054,7 +4056,7 @@ More examples: Choice cards choice cards. Read them with `caustic show choice-gr
 The default value is marked with *.
 
 - `columns`: 1, 2, 3, 4*, 5.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between tiles. auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between tiles. auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `variant`: solid, subtle, soft, outline*, ghost. The tile face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face. ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of every tile by radius token (composite: no full).
 - `shadow`: none*, sm, md, lg. Elevation of every tile. Default none: one depth cue, the edge; an elevation replaces the edge.
@@ -4176,10 +4178,10 @@ The default value is marked with *.
 - `size`: xs, sm, md*, lg.
 
 On `CodeDiffLine`:
-- `kind`: add, context*, remove. CodeDiffLine kind. add = success wash with a + sign; remove = danger wash with a − sign.
+- `kind`: context*, add, remove. CodeDiffLine kind. add = success wash with a + sign; remove = danger wash with a − sign.
 
 On `CodeDiffToken`:
-- `syntax`: string, property, keyword*, comment. CodeDiffToken kind.
+- `syntax`: keyword*, string, property, comment. CodeDiffToken kind.
 
 ## Props of `CodeDiff`
 
@@ -4302,7 +4304,7 @@ The default value is marked with *.
 - `invalid`: `Partial<Record<'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV', boolean>>`. Fields your code marks as invalid, for example after it rejects a commit, or a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. The draft and value stay. This is separate from the rejection the part tracks itself when onFieldCommit returns false.
 - `labels`: `ColorPickerLabels`, required. Every text and accessible name of the part and of its parts (the ColorPicker.Plane label and valueText); no English default. The example values: "Color picker", Custom, Tokens, Close, Solid, Linear, Radial, Angular, Diamond, Image, "Saturation and brightness", Eyedropper, Hue, Alpha, Hex, "On this page", "Add swatch", Mixed. The swatch labels already come from swatches[].label.
 - `mode`: `'custom' | 'tokens'`, default `custom`. Header tab: custom or tokens. Defaults to custom. The picker draws no body for the Tokens tab, except when embedded.
-- `paintType`: `'image' | 'solid' | 'linear' | 'radial' | 'angular' | 'diamond'`. Selected paint type. When omitted, no type is selected. The examples pass "solid".
+- `paintType`: `'solid' | 'linear' | 'radial' | 'angular' | 'diamond' | 'image'`. Selected paint type. When omitted, no type is selected. The examples pass "solid".
 - `readOnly`: `Partial<Record<'plane' | 'hue' | 'alpha' | 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV' | 'paintType' | 'mode' | 'eyedropper' | 'swatches', boolean>>`. Parts being written or held by another window.
 - `sections`: `ColorPickerSection[]`. Which blocks render. The dialog shows all but hsv by default; embedded shows plane, hue, alpha, and fields by default. hsv adds three NumberFields H, S and V (0 to 360, 0 to 100, 0 to 100) under the hex row (labels.hsv). The order is fixed.
 - `swatches`: `SwatchItem[]`, default `[]`. Colors used on the page, shown in the footer strip.
@@ -4594,7 +4596,7 @@ Used by [gradient-editor](gradient-editor.md), [paint-well](paint-well.md), [pro
 The default value is marked with *.
 
 - `mode`: inline*, popup.
-- `variant`: solid, subtle, soft, outline*, ghost.
+- `variant`: outline*, solid, subtle, soft, ghost.
 - `addons`: true, false*.
 - `size`: xs, sm, md*, lg.
 
@@ -4934,7 +4936,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.
+- `variant`: soft*, outline, solid, ghost. The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.
 - `radius`: none, xs, sm, md*, lg, xl. Box corner radius token. Default lg.
 - `size`: xs, sm, md*, lg.
 
@@ -5056,7 +5058,7 @@ Built from [picker-trigger](picker-trigger.md).
 
 The default value is marked with *.
 
-- `series`: tokens, scene*, transcript, tools, free.
+- `series`: scene*, tokens, transcript, tools, free.
 - `radius`: none, xs, sm*, md, lg, xl. Corner radius of the round columns (BlockRadius2: a container takes no full). The output share inherits it. Default sm, so the squircle corner reads.
 
 ## Props of `ContextAnalytics`
@@ -5665,7 +5667,7 @@ Built from [number-field](number-field.md).
 
 The default value is marked with *.
 
-- `variant`: dashed, plain*. Outline of the region. plain (default) = no outline and no fill; dashed = a 1px dashed border-strong outline drawn inside the edge. The empty region has no emphasis scale, so the emphasis values (solid, subtle, soft, outline, ghost) do not apply.
+- `variant`: plain*, dashed. Outline of the region. plain (default) = no outline and no fill; dashed = a 1px dashed border-strong outline drawn inside the edge. The empty region has no emphasis scale, so the emphasis values (solid, subtle, soft, outline, ghost) do not apply.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the region (the dashed outline, when set, follows it). A container takes a block radius; full is not offered. Unset = md.
 - `tone`: neutral*, success, warning, danger, info. Colour of the icon glyph: neutral is text-secondary; a status tone takes its -text colour.
 - `size`: xs, sm, md*, lg.
@@ -5843,7 +5845,7 @@ Used by [combobox](combobox.md), [date-picker](date-picker.md), [input](input.md
 
 The default value is marked with *.
 
-- `gap`: none, xs, sm, md, lg, xl, auto*.
+- `gap`: auto*, none, xs, sm, md, lg, xl.
 
 ## Props of `FileUpload`
 
@@ -6615,7 +6617,7 @@ The default value is marked with *.
 - `size`: xs, sm, md*, lg.
 
 On `InspectorBindingsRow`:
-- `binding`: mixed, bound*. mixed: the selection uses several values. The selector gets a warning tint, and a count badge replaces Unbind.
+- `binding`: bound*, mixed. mixed: the selection uses several values. The selector gets a warning tint, and a count badge replaces Unbind.
 
 ## Props of `InspectorBindings`
 
@@ -6931,14 +6933,14 @@ More examples: Layers. Read them with `caustic show layer-tree --depth full`.
 
 The default value is marked with *.
 
-- `variant`: subtle, soft, outline, ghost, grouped*, opaque. List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.
+- `variant`: grouped*, opaque, subtle, soft, outline, ghost. List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface by radius token. Default md (14).
 - `rowSize`: xs, sm, md*, lg. Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop).
 - `dividers`: true*, false.
 - `reorder`: true, false*.
 
 On `ListRow`:
-- `tint`: amber, slate, coral, iris*, mint.
+- `tint`: coral, iris*, mint, amber, slate.
 
 ## Props of `List`
 
@@ -6951,7 +6953,7 @@ On `ListRow`:
 - `heading`: `ReactNode`. List prop. Caption inside the surface above the rows; also the accessible name.
 - `headingBand`: `boolean`, default `false`. List prop. Puts the heading on a bg-sunken band so it reads apart from the first row. Default off.
 - `headingEnd`: `ReactNode`. List prop. Count, meta or one IconButton xs at the end of the heading.
-- `indicator`: `'radio' | 'check'`, default `check`. List prop, single mode only: check = the tick at the end of the checked row; radio = an 18px radio circle at the start of every row. Multiple mode always shows the box.
+- `indicator`: `'check' | 'radio'`, default `check`. List prop, single mode only: check = the tick at the end of the checked row; radio = an 18px radio circle at the start of every row. Multiple mode always shows the box.
 - `instructions`: `string`, default ``. List prop, required when reorderable. The hidden instruction the handles are described by. No built-in default.
 - `numbered`: `boolean`, default `false`. List prop. Show the position badge on reorderable rows.
 - `order`: `string[]`. List prop. Controlled order: the row itemValues from first to last.
@@ -7079,7 +7081,7 @@ Built from [icon-button](icon-button.md).
 The default value is marked with *.
 
 - `variant`: solid, subtle, soft, outline*, ghost. Surface emphasis, strongest first. outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.
-- `termWidth`: sm, md, lg, auto*. Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.
+- `termWidth`: auto*, sm, md, lg. Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.
 - `flush`: true, false*.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface. A container takes no full corner. Unset keeps md, as List.
 - `size`: xs, sm, md*, lg.
@@ -7336,7 +7338,7 @@ The default value is marked with *.
 
 ## Props of `Menu`
 
-- `align`: `'center' | 'start' | 'end'`, default `start`. Alignment against the trigger.
+- `align`: `'start' | 'center' | 'end'`, default `start`. Alignment against the trigger.
 - `defaultOpen`: `boolean`. Uncontrolled initial state.
 - `inline`: `boolean`, default `false`. Render the surface in place, open, without portal, positioning or dismissal on outside press. For documentation pages.
 - `open`: `boolean`. Controlled open state.
@@ -7444,7 +7446,7 @@ Used by [combobox](combobox.md), [list-row-button](list-row-button.md), [nav-lis
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft*, outline. The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered.
+- `variant`: solid, soft*, subtle, outline. The shared look of the bubble. soft (default) = fill-pressed face, no edge; subtle = the soft face plus a 1px border edge; outline = no face and a 1px border-strong edge; solid = the ink face (surface-inverse) with text-inverse. ghost is not offered.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the bubble. A container radius: full is not offered.
 - `streaming`: true, false*.
 - `size`: sm, md*, lg.
@@ -7536,12 +7538,12 @@ The default value is marked with *.
 - `size`: xs, sm, md*, lg.
 
 On `NavListItem`:
-- `status`: done, review, running, failed.
+- `status`: running, review, failed, done.
 
 ## Props of `NavList`
 
 - `aria-label`: `string`, required. Accessible name of the landmark ("Workspace").
-- `as`: `'div' | 'nav'`, default `nav`. Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).
+- `as`: `'nav' | 'div'`, default `nav`. Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).
 
 ## Events
 
@@ -7767,7 +7769,7 @@ Used by [auto-layout](auto-layout.md), [color-picker](color-picker.md), [corner-
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.
+- `variant`: outline*, subtle, soft, solid, ghost. Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `NumberStepper`
@@ -7874,7 +7876,7 @@ Built from [field](field.md), [input](input.md).
 
 The default value is marked with *.
 
-- `variant`: solid, soft, outline*, ghost. Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top.
+- `variant`: outline*, soft, solid, ghost. Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top.
 - `radius`: none, xs, sm, md*, lg, xl, full. Corner radius of every cell by radius token. Default md. The root is a bare row.
 - `size`: xs, sm, md*, lg.
 
@@ -7884,7 +7886,7 @@ The default value is marked with *.
 - `cellLabel`: `(index: number, length: number) => string`. aria-label of each cell from its 0-based index and the length, so it can be translated. Default `Digit ${index + 1}`.
 - `defaultValue`: `string`, default ``. Uncontrolled initial code.
 - `disabled`: `boolean`, default `false`. Disables every cell; disabled fill, edge and text.
-- `inputMode`: `'text' | 'numeric'`, default `numeric`. numeric accepts digits only; text accepts letters and digits.
+- `inputMode`: `'numeric' | 'text'`, default `numeric`. numeric accepts digits only; text accepts letters and digits.
 - `invalid`: `boolean`, default `false`. Danger border-strong edge on every cell; also taken from an enclosing Field with an error. Dropped while disabled.
 - `length`: `number`, default `6`. Number of cells.
 - `separatorAfter`: `number`. Insert the dash after this many cells (3 for a 3–3 split). No dash when omitted.
@@ -8158,7 +8160,7 @@ Used by [stroke-editor](stroke-editor.md).
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost, bare. bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).
+- `variant`: solid, outline*, subtle, soft, ghost, bare. bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).
 - `radius`: none, xs, sm, md, lg, xl, full. Corner radius of the field by radius token. xl (the default) keeps the box radius: xl for the field variants, the size radius for soft; any other value replaces it.
 - `size`: xs, sm, md*, lg.
 
@@ -8251,7 +8253,7 @@ Used by [auto-layout](auto-layout.md), [combobox](combobox.md), [constraints-con
 The default value is marked with *.
 
 On `PolicyFindingsItem`:
-- `severity`: warning, pass, error*. Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.
+- `severity`: error*, warning, pass. Row prop (PolicyFindingsItem). Finding severity: the colour of the severity line (danger, warning, success solid) and the hidden word.
 
 ## Props of `PolicyFindings`
 
@@ -8362,7 +8364,7 @@ The default value is marked with *.
 
 ## Props of `Popover`
 
-- `align`: `'center' | 'start' | 'end'`, default `start`. Alignment against the anchor.
+- `align`: `'start' | 'center' | 'end'`, default `start`. Alignment against the anchor.
 - `anchor`: `ReactNode`. The element the panel hangs from (rendered with asChild).
 - `arrow`: `boolean`, default `false`. Show the pointer arrow. Off by default: a panel floats clear of its anchor.
 - `children`: `ReactNode`.
@@ -8471,17 +8473,17 @@ Used by [calendar](calendar.md), [property-stack](property-stack.md).
 - `disabled`: `boolean | PositionSizeFieldFlags`, default `false`. true disables every control (a locked or mixed-type selection); a record disables the named fields only.
 - `flipX`: `boolean | null`, default `false`. Horizontal flip is on.
 - `flipY`: `boolean | null`, default `false`. Vertical flip is on.
-- `heightMode`: `'fill' | 'fixed' | 'hug'`, default `fixed`. Vertical sizing.
+- `heightMode`: `'fixed' | 'hug' | 'fill'`, default `fixed`. Vertical sizing.
 - `invalid`: `PositionSizeFieldFlags`. Fields the host app marks invalid, for example after a rejected commit or for a bound value that needs an explicit local edit. Sets aria-invalid="true", data-invalid and the danger edge on that field only. Its draft and value stay. Separate from a rejection the component tracks itself when onFieldCommit returns false.
 - `labels`: `PositionSizeLabels`, required. Every text and accessible name. Required, with no built-in English text. x, y, width, height and rotation are the aria-labels. xShort, yShort, widthShort and heightShort are the scrub letters ("X", "Y", "W", "H"). flipXShort and flipYShort are the chip text ("H", "V"). mode is the pill text. widthSizing and heightSizing give the aria-label of a pill (for example "Width sizing: Fill"). mixed is the mixed placeholder.
 - `limits`: `Partial<Record<PositionSizeDraftField, PositionSizeLimit>>`. Min, max and step for each field, keyed by x, y, width, height or rotation. The component sets no limits by default. A typed value outside the range reports a range error in release mode and is clamped in live mode.
 - `lockRatio`: `boolean | null`, default `false`. Aspect-ratio lock. While on, editing W changes H by the same ratio and vice versa.
 - `mixed`: `PositionSizeFieldFlags`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never shows the first value instead. A null in value is the same as mixed for that number.
-- `modeControl`: `'select' | 'pill'`, default `pill`. pill (default) shows the pill only for hug and fill. Pressing it opens the sizing menu and raises onModeOpen. select renders a Select trigger (role combobox, aria-label labels.widthSizing(mode) or labels.heightSizing(mode)) under the W and H field, always rendered, listing sizingModes. Choosing an option raises onModeChange and onFieldCommit. A mixed mode shows labels.mixed.
+- `modeControl`: `'pill' | 'select'`, default `pill`. pill (default) shows the pill only for hug and fill. Pressing it opens the sizing menu and raises onModeOpen. select renders a Select trigger (role combobox, aria-label labels.widthSizing(mode) or labels.heightSizing(mode)) under the W and H field, always rendered, listing sizingModes. Choosing an option raises onModeChange and onFieldCommit. A mixed mode shows labels.mixed.
 - `readOnly`: `PositionSizeFieldFlags`. Fields being written or held by another window.
 - `sizingModes`: `Partial<Record<SizeAxis, SizingMode[]>>`. The sizing modes the menu or select offers for each axis. The host app filters Hug and Fill per selection. The current mode is always listed. Default: all three. With a single mode the control is not interactive.
 - `value`: `Geometry`. Controlled geometry. null shows Mixed in that field (multi-selection with differing values).
-- `widthMode`: `'fill' | 'fixed' | 'hug'`, default `fixed`. Horizontal sizing. hug and fill show the pill and, while derivedReadOnly is true, make the field read-only (the number is then the computed size).
+- `widthMode`: `'fixed' | 'hug' | 'fill'`, default `fixed`. Horizontal sizing. hug and fill show the pill and, while derivedReadOnly is true, make the field read-only (the number is then the computed size).
 
 ## Events
 
@@ -8618,7 +8620,7 @@ The default value is marked with *.
 
 - `decorative`: `boolean`, default `false`. aria-hidden with no role; use inside a control that already says it is busy (e.g. a loading Button).
 - `high`: `number`. Meter only: a value at or over this reads warning (a budget half spent: pass 50% of max).
-- `kind`: `'meter' | 'progress'`. progress is work that is running (role progressbar). meter is a measurement against a limit (role meter): its tone follows low, high and max unless tone is set.
+- `kind`: `'progress' | 'meter'`. progress is work that is running (role progressbar). meter is a measurement against a limit (role meter): its tone follows low, high and max unless tone is set.
 - `label`: `string`. Accessible name (aria-label); or use aria-labelledby.
 - `low`: `number`. Meter only: a value at or under this reads warning (a quota that is running out).
 - `max`: `number`, default `100`. Upper bound. With kind="meter", a value at or over max reads danger.
@@ -8822,7 +8824,7 @@ Built from [button](button.md), [color-well](color-well.md), [icon-button](icon-
 The default value is marked with *.
 
 - `orientation`: horizontal, vertical*.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between items. auto keeps the gap of the size and orientation (vertical 4, 6, 8, 10; horizontal 8, 10, 12, 16 for xs, sm, md, lg); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto keeps the gap of the size and orientation (vertical 4, 6, 8, 10; horizontal 8, 10, 12, 16 for xs, sm, md, lg); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `tone`: neutral*, success, warning, danger, info. Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.
 - `variant`: solid*, subtle, soft, outline, ghost. Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); subtle = soft plus a 1px tone edge (neutral: border), tone text dot; soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.
 - `size`: xs, sm, md*, lg.
@@ -8986,7 +8988,7 @@ Built from [badge](badge.md).
 
 The default value is marked with *.
 
-- `orientation`: horizontal, vertical*. Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.
+- `orientation`: vertical*, horizontal. Orientation of the bar itself (the aria-orientation value). vertical: a vertical bar that resizes a width. horizontal: a horizontal bar that resizes a height.
 - `disabled`: false*, true.
 
 ## Props of `ResizeHandle`
@@ -9122,7 +9124,7 @@ Used by [side-panel](side-panel.md).
 The default value is marked with *.
 
 - `scrollbar`: hover*, always.
-- `orientation`: both, horizontal, vertical*. Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.
+- `orientation`: vertical*, horizontal, both. Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.
 - `fade`: true, false*.
 
 ## Props of `ScrollArea`
@@ -9436,7 +9438,7 @@ Used by [auto-layout](auto-layout.md), [channel-slider](channel-slider.md), [col
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.
+- `variant`: outline*, solid, subtle, soft, ghost. Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Select`
@@ -9625,7 +9627,7 @@ The default value is marked with *.
 
 - `variant`: solid, subtle, soft, outline*, ghost. Surface emphasis, strongest first. outline (default): the surface fill with a 1px border-subtle hairline (hued: the tone edge). subtle: the soft face with a 1px inside edge (neutral: border). soft: the soft face (neutral: surface-muted), no edge. solid: the surface, no edge (hued: the tone edge). ghost: no face and no edge; the row dividers stay.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface (a container takes no full corner). Unset keeps md, the List corner.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `size`: xs, sm, md*, lg.
 
 On `SettingsRow`:
@@ -9698,7 +9700,7 @@ On `SettingsNote`:
 
 The default value is marked with *.
 
-- `placement`: bottom, left, right*.
+- `placement`: right*, left, bottom.
 - `radius`: none, xs, sm, md, lg, xl.
 - `shadow`: none, sm, md, lg*.
 - `size`: xs, sm, md*, lg.
@@ -10041,7 +10043,7 @@ The default value is marked with *.
 
 The default value is marked with *.
 
-- `variant`: solid*, soft, outline, ghost, alpha, gradient, ruler, dots, bars. Track. solid = neutral.track bar with the tone solid range (default); soft = the tone soft bar; outline = a 1px tone border edge, no bar fill; ghost = the range alone. Continuous tracks: gradient = any colour ramp (hue, channel), alpha = gradient over a checkerboard, ruler = tick marks with a line thumb. Discrete forms: dots = a radio row of dots, bars = a compact trigger with a three-bar glyph and the level name. Levels use the solid, soft, outline or ghost bar; the continuous tracks always draw solid.
+- `variant`: solid*, soft, outline, ghost, gradient, alpha, ruler, dots, bars. Track. solid = neutral.track bar with the tone solid range (default); soft = the tone soft bar; outline = a 1px tone border edge, no bar fill; ghost = the range alone. Continuous tracks: gradient = any colour ramp (hue, channel), alpha = gradient over a checkerboard, ruler = tick marks with a line thumb. Discrete forms: dots = a radio row of dots, bars = a compact trigger with a three-bar glyph and the level name. Levels use the solid, soft, outline or ghost bar; the continuous tracks always draw solid.
 - `tone`: neutral*, success, warning, danger, info. Colour of the range, the ruler line and knob, the filled and current marks, the current dot and the lit bars (neutral, the ink, by default). The thumb stays the control thumb.
 - `radius`: none, xs, sm, md, lg, xl. Track corner (the bars button corner for bars). xs (the default) keeps the built-in corner of each track (xs bar, sm gradient / alpha, lg at lg, none ruler, md bars); another value sets it.
 - `size`: xs, sm, md*, lg.
@@ -10171,7 +10173,7 @@ The default value is marked with *.
 - `variant`: solid, soft, outline, ghost*. Row emphasis: ghost = no fill until hover (default); soft = the muted row; outline = a 1px border edge; solid = a raised control row with the control edge.
 - `radius`: none, xs, sm*, md, lg, xl. Row radius; unset keeps md.
 - `shadow`: none*, sm, md, lg. Row elevation; unset is flat.
-- `lead`: icon, swatch*. swatch = a ColorWell sm before the label (paints); icon = a 20px icon tile (effects).
+- `lead`: swatch*, icon. swatch = a ColorWell sm before the label (paints); icon = a 20px icon tile (effects).
 - `actions`: hover*, always. hover = actions fade in on row hover or focus (always shown on a coarse pointer); always = actions are always shown (effects stack).
 - `size`: xs, sm, md*, lg.
 
@@ -10259,7 +10261,7 @@ Used by [property-stack](property-stack.md).
 
 The default value is marked with *.
 
-- `stepGap`: none, xs, sm, md, lg, xl, auto*.
+- `stepGap`: auto*, none, xs, sm, md, lg, xl.
 - `orientation`: horizontal*, vertical. Equal columns with the rail over the heads, or a column with the rail down the start edge.
 - `size`: xs, sm, md*, lg.
 
@@ -10355,7 +10357,7 @@ More examples: Stepper sizes; Stepper gap. Read them with `caustic show stepper 
 
 The default value is marked with *.
 
-- `variant`: solid, soft, outline, ghost*. Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.
+- `variant`: ghost*, soft, outline, solid. Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.
 - `radius`: none*, xs, sm, md, lg, xl. Container corner. none (the default) gives square corners.
 - `size`: xs, sm, md*, lg.
 
@@ -10598,7 +10600,7 @@ Built from [button](button.md).
 
 The default value is marked with *.
 
-- `variant`: subtle, soft, outline*, ghost. Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the default). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone.
+- `variant`: outline*, subtle, soft, ghost. Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the default). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone.
 - `radius`: none, xs, sm, md*, lg, xl. Container corner by radius token. md is the card corner.
 - `dividers`: true*, false.
 - `size`: sm, md*, lg, xl.
@@ -10782,9 +10784,9 @@ The default value is marked with *.
 
 The default value is marked with *.
 
-- `variant`: subtle, soft, outline*. The field face. outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).
+- `variant`: outline*, subtle, soft. The field face. outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).
 - `radius`: none, xs, sm, md*, lg, xl, full. Field corner by radius token. The field is one input, so full is a pill; the tags sit one step under it.
-- `gap`: none, xs, sm, md, lg, xl, auto*. Space between the tags. auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between the tags. auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `TagInput`
@@ -10873,7 +10875,7 @@ Built from [chip](chip.md), [field](field.md).
 
 The default value is marked with *.
 
-- `variant`: solid, soft, outline, ghost*. Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.
+- `variant`: ghost*, soft, outline, solid. Section container: ghost = none (the default; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.
 - `radius`: none*, xs, sm, md, lg, xl. Container corner. none (the default) gives square corners.
 - `size`: xs, sm, md*, lg.
 
@@ -10889,7 +10891,7 @@ The default value is marked with *.
 - `labels`: `TextPropertiesLabels`, required. Every text and accessible name; no English default. The example values: "Font weight", Size, "Line height", "Letter spacing", Align left, Align center, Align right, Justify, Top, Middle, Bottom, Fixed, Auto H, Auto W, Truncate, As typed, Uppercase, Lowercase, Title case with the samples Aa, AA, aa, Ab, Details, the notice "This text has N style runs. Changes apply to the whole layer." and Mixed.
 - `limits`: `Partial<Record<TextPropertiesDraftField, TextPropertiesLimit>>`. Per-field range and step from your code (for example, a size is 0 or more, and letter spacing steps 0.1). A typed value outside the range is a range error in release mode and is clamped on commit in live mode.
 - `mixed`: `Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`. Fields whose selection values differ; each shows labels.mixed in place of a value (text fields as placeholder, toggles with aria-pressed "mixed", selects as the select value) and never a substituted first value. A mixed weight shows the mixed text in the weight select; a mixed segment group has none selected (aria-checked false on every item).
-- `noticeStatus`: `'neutral' | 'warning'`, default `warning`. Look of the style-runs notice: warning (default) or neutral.
+- `noticeStatus`: `'warning' | 'neutral'`, default `warning`. Look of the style-runs notice: warning (default) or neutral.
 - `readOnly`: `Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>>`. Fields being written or held by another window.
 - `showDetails`: `boolean`, default `true`. true (default) shows the Details button. false hides it, so supply your own typography details trigger through children.
 - `styleRuns`: `number`, default `1`. Number of style runs in the layer; the notice is shown when it is greater than 1.
@@ -11201,7 +11203,7 @@ const Gallery = ({ checked, ...props }: Partial<ThemeGalleryProps> & { checked?:
 - `defaultOpen`: `boolean`, default `false`. Uncontrolled initial state.
 - `label`: `string`, default `Thinking`. The word of the head.
 - `open`: `boolean`. Controlled open state.
-- `status`: `'done' | 'thinking'`, default `done`. thinking moves the orb and shimmers the word.
+- `status`: `'thinking' | 'done'`, default `done`. thinking moves the orb and shimmers the word.
 
 ## Events
 
@@ -11383,7 +11385,7 @@ The default value is marked with *.
 - `description`: `ReactNode`. One line of detail.
 - `dismissLabel`: `string`. aria-label of an optional trailing close button (IconButton xs) for pointer users; omit for none (the default: Escape and the timer still dismiss). Clicking it calls onDismiss.
 - `duration`: `number`. Milliseconds before auto-dismiss; 0 keeps it until dismissed. Default by tone: 4000, or 8000 for warning and for a toast with an action; danger never auto-dismisses. Paused while the pointer moves over it or focus is inside; a toast that appears under a resting pointer keeps counting.
-- `iconAlign`: `'center' | 'start'`, default `start`. Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.
+- `iconAlign`: `'start' | 'center'`, default `start`. Vertical alignment of the leading glyph. start centres it on the first text line (the title); center centres it on the whole text block (title and detail). Same as start without a description; neutral has no glyph.
 - `inline`: `boolean`, default `false`. Render in place (no Toaster, no fixed positioning, no auto-dismiss).
 - `statusLabel`: `string`. Hidden status word read before the title, e.g. "Failed". Use it with tone="danger".
 - `title`: `ReactNode`, required. What happened.
@@ -11466,7 +11468,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. Track: soft = inset fill with a border.subtle hairline (the default); outline = transparent with a border.default hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge.
+- `variant`: soft*, outline, solid, ghost. Track: soft = inset fill with a border.subtle hairline (the default); outline = transparent with a border.default hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge.
 - `orientation`: horizontal*, vertical.
 - `radius`: none, xs, sm, md*, lg, xl. Track corner; xl is the built-in radius (the items keep md, track minus padding).
 - `size`: xs, sm, md*, lg.
@@ -11566,7 +11568,7 @@ Built from [tooltip](tooltip.md).
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. Look of the old and new values: soft = diff.remove / diff.add fills and texts (the default); solid = danger.solid / success.solid with their on colours; outline = the diff texts in a 1px danger.border / success.border edge; ghost = the diff texts alone.
+- `variant`: soft*, solid, outline, ghost. Look of the old and new values: soft = diff.remove / diff.add fills and texts (the default); solid = danger.solid / success.solid with their on colours; outline = the diff texts in a 1px danger.border / success.border edge; ghost = the diff texts alone.
 - `radius`: none, xs*, sm, md, lg, xl, full. Corner of the value pills; xs is the built-in radius.
 - `size`: xs, sm, md*, lg.
 
@@ -11639,7 +11641,7 @@ export const specimenRows: TokenDiffRow[] = [
 
 The default value is marked with *.
 
-- `status`: done*, running, failed, waiting, blocked. The state of the call. Each has its own bare icon.
+- `status`: running, waiting, done*, failed, blocked. The state of the call. Each has its own bare icon.
 
 ## Props of `ToolCall`
 
@@ -11650,7 +11652,7 @@ The default value is marked with *.
 - `open`: `boolean`. Controlled open state.
 - `statusLabel`: `string`. Text beside the status icon: elapsed time while running or waiting; the reason when failed or blocked (required for those).
 - `target`: `string`. A path, a command or a short text.
-- `targetKind`: `'path' | 'text' | 'command'`, default `text`. How the target is drawn.
+- `targetKind`: `'text' | 'path' | 'command'`, default `text`. How the target is drawn.
 - `verb`: `string`, required. What the tool does, one word.
 
 ## Events
@@ -11736,7 +11738,7 @@ The default value is marked with *.
 
 ## Props of `Tooltip`
 
-- `align`: `'center' | 'start' | 'end'`, default `center`. Alignment against the trigger.
+- `align`: `'start' | 'center' | 'end'`, default `center`. Alignment against the trigger.
 - `alignOffset`: `number`.
 - `aria-label`: `string`. A more descriptive label for accessibility purpose
 - `arrow`: `boolean`, default `false`. Show the 8px arrow. Off by default. The bubble sits 6px from the trigger without the arrow, and 10px with it.
@@ -11754,7 +11756,7 @@ The default value is marked with *.
 - `inline`: `boolean`, default `false`. Render the bubble in place without a portal (docs, previews).
 - `open`: `boolean`. Controlled open state.
 - `shortcut`: `string`. Chord shown in a Kbd after the text, e.g. ⌘Z.
-- `side`: `'top' | 'bottom' | 'left' | 'right'`, default `top`. Preferred side; flips on collision.
+- `side`: `'top' | 'right' | 'bottom' | 'left'`, default `top`. Preferred side; flips on collision.
 - `sideOffset`: `number`. Distance between trigger and bubble in px: 6 without the arrow, 10 with it (includes the 4px arrow).
 - `skipDelayDuration`: `number`, default `300`. After one tooltip closes, the window in ms in which the next tooltip opens with no delay (moving along a toolbar).
 - `sticky`: `'always' | 'partial'`.
@@ -11821,7 +11823,7 @@ Used by [toggle-group](toggle-group.md).
 
 The default value is marked with *.
 
-- `variant`: soft, outline, surface*. The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.
+- `variant`: surface*, soft, outline. The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.
 - `radius`: none, xs, sm, md*, lg, xl. Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0).
 - `shadow`: none*, sm, md, lg. Shell elevation. An elevation replaces the resting line of the surface variant (one depth cue).
 - `size`: xs, sm, md*, lg.

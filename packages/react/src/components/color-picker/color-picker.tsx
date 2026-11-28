@@ -453,7 +453,9 @@ export interface ColorPickerPopoverProps extends ColorPickerProps {
 }
 
 /** ColorPicker anchored to an element: opens on press, closes on Escape or outside press. */
-export function ColorPickerPopover({ anchor, open, defaultOpen, onOpenChange, side = 'bottom', align = 'start', onClose, ...props }: ColorPickerPopoverProps): JSX.Element {
+export function ColorPickerPopover({
+  anchor, open, defaultOpen, onOpenChange, side = 'bottom', align = 'start', onClose, ...props
+}: ColorPickerPopoverProps): JSX.Element {
   return (
     <P.Root {...defined({ open, defaultOpen, onOpenChange })}>
       <P.Trigger asChild>{anchor}</P.Trigger>

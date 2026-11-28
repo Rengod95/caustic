@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ColorTileVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; radius?: BlockRadius };
 
@@ -28,12 +28,12 @@ export const colorTileNameVariants: VariantFn<ColorTileNameVariantAxes> = cva('m
 });
 
 /** Value on the left, audit on the right, on one baseline at the bottom. */
-export const colorTileFooterVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2');
+export const colorTileFooterVariants: StaticVariantFn = cva('flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2');
 
 /** The colour value as written, serif italic with tabular figures. */
-export const colorTileValueVariants: (props?: ClassProp | undefined) => string = cva('font-serif text-body italic tabular-nums');
+export const colorTileValueVariants: StaticVariantFn = cva('font-serif text-body italic tabular-nums');
 
-export const colorTileAuditVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-baseline gap-x-10 gap-y-2 font-serif text-small tabular-nums');
+export const colorTileAuditVariants: StaticVariantFn = cva('flex flex-wrap items-baseline gap-x-10 gap-y-2 font-serif text-small tabular-nums');
 
 type ColorTileMarkVariantAxes = { result?: 'pass' | 'fail' };
 

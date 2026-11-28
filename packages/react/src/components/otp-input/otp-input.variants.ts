@@ -1,9 +1,9 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, type Radius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type OtpCellVariantAxes = {
-  variant?: 'outline' | 'soft' | 'solid' | 'ghost';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
   radius?: Radius;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
@@ -51,7 +51,7 @@ export const otpCellVariants: VariantFn<OtpCellVariantAxes> = cva([
 });
 
 /** The box around a cell: the caret bar is positioned against it. */
-export const otpBoxVariants: (props?: ClassProp | undefined) => string = cva('relative inline-flex min-w-0 shrink');
+export const otpBoxVariants: StaticVariantFn = cva('relative inline-flex min-w-0 shrink');
 
 type OtpCaretVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 

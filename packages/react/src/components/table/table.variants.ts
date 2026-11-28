@@ -10,7 +10,7 @@ export type TableVariant = (typeof TABLE_VARIANTS)[number];
 const TABLE_SIZES = ['sm', 'md', 'lg', 'xl'] as const;
 export type TableSize = (typeof TABLE_SIZES)[number];
 
-type TableVariantAxes = { variant?: 'outline' | 'subtle' | 'soft' | 'ghost'; radius?: Radius };
+type TableVariantAxes = { variant?: 'subtle' | 'soft' | 'outline' | 'ghost'; radius?: Radius };
 
 // The container. variant picks the face:
 //   outline  surface fill + 1px inset edge (border-subtle)
@@ -33,7 +33,7 @@ export const tableVariants: VariantFn<TableVariantAxes> = cva('w-full overflow-h
 });
 
 type TableHeadingVariantAxes = {
-  variant?: 'outline' | 'subtle' | 'soft' | 'ghost';
+  variant?: 'subtle' | 'soft' | 'outline' | 'ghost';
   size?: 'sm' | 'md' | 'lg' | 'xl';
   dividers?: boolean;
 };

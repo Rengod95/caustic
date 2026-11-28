@@ -7,7 +7,7 @@ type AvatarVariantAxes = {
   color?: 'coral' | 'iris' | 'mint' | 'amber' | 'slate';
   size?: 'xs' | 'sm' | 'md' | 'lg';
   variant?: 'solid' | 'soft' | 'outline' | 'ghost';
-  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'agent';
+  tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'accent' | 'agent';
   radius?: Radius;
 };
 

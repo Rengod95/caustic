@@ -58,7 +58,10 @@ export interface AccordionProps extends Omit<ComponentProps<'div'>, 'defaultValu
 }
 
 /** Collapsible sections: flush hairline rows or cards. Compose with AccordionItem, AccordionTrigger and AccordionContent. */
-export function Accordion({ type = 'single', variant, radius, shadow, size, gap, value, defaultValue, onValueChange, collapsible = true, disabled = false, className, children, ...props }: AccordionProps): JSX.Element {
+export function Accordion({
+  type = 'single', variant, radius, shadow, size, gap, value, defaultValue, onValueChange, collapsible = true, disabled = false, className, children,
+  ...props
+}: AccordionProps): JSX.Element {
   const v = variant ?? 'flush';
   const [open, setOpen] = useControllableState<string[]>({
     value: value === undefined ? undefined : toOpenList(value),

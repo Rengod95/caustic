@@ -1,9 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ToggleGroupVariantAxes = {
-  variant?: 'soft' | 'outline' | 'solid' | 'ghost';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
   orientation?: 'horizontal' | 'vertical';
   radius?: BlockRadius;
 };
@@ -60,7 +60,7 @@ export const toggleGroupItem: VariantFn<ToggleGroupItemVariantAxes> = cva(
  * group has data-moving; it stays up until the item's fill is back (the opacity delay). A disabled on item takes the
  * disabled look.
  */
-export const toggleGroupThumb: (props?: ClassProp | undefined) => string = cva([
+export const toggleGroupThumb: StaticVariantFn = cva([
   'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] opacity-0',
   '[transition-property:translate,width,height,opacity] ease-snappy',
   '[transition-duration:var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-instant)]',

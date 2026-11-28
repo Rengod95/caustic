@@ -26,7 +26,7 @@
 
 The default value is marked with *.
 
-- `stepGap`: none, xs, sm, md, lg, xl, auto*.
+- `stepGap`: auto*, none, xs, sm, md, lg, xl.
 - `orientation`: horizontal*, vertical. Equal columns with the rail over the heads, or a column with the rail down the start edge.
 - `size`: xs, sm, md*, lg.
 

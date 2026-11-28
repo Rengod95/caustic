@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { gapClass, radiusClass, sizeNoneClass, subtleEdgeClass, type Variant, type Radius, type Gap, type Size } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Settings list. A section is a header over a surface; the surface holds rows (label on the left, control on the right)
 // and notes. Axes on the list:
@@ -23,19 +23,19 @@ const OVERLAY_HOVER = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover
 const OVERLAY_FOCUS = 'focus-within:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 
 /** Root of a section: the header and the surface, separated by 8. The page sets the space between sections (gap), not a margin. */
-export const settingsListSectionVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 gap-8 font-ui text-text');
+export const settingsListSectionVariants: StaticVariantFn = cva('grid min-w-0 gap-8 font-ui text-text');
 
 /** Header: the title row over the description. */
-export const settingsListHeaderVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 gap-2');
+export const settingsListHeaderVariants: StaticVariantFn = cva('grid min-w-0 gap-2');
 
 /** Title row: at least 28 high, the title takes the free width and the end action sits at the right. */
-export const settingsListTitleRowVariants: (props?: ClassProp | undefined) => string = cva('flex min-h-28 min-w-0 items-center gap-8');
+export const settingsListTitleRowVariants: StaticVariantFn = cva('flex min-h-28 min-w-0 items-center gap-8');
 
-export const settingsListTitleVariants: (props?: ClassProp | undefined) => string = cva('m-0 min-w-0 flex-1 font-ui text-title-sm text-text');
+export const settingsListTitleVariants: StaticVariantFn = cva('m-0 min-w-0 flex-1 font-ui text-title-sm text-text');
 
-export const settingsListEndVariants: (props?: ClassProp | undefined) => string = cva('ms-auto flex flex-none items-center');
+export const settingsListEndVariants: StaticVariantFn = cva('ms-auto flex flex-none items-center');
 
-export const settingsListDescriptionVariants: (props?: ClassProp | undefined) => string = cva('m-0 min-w-0 font-ui text-body text-text-tertiary');
+export const settingsListDescriptionVariants: StaticVariantFn = cva('m-0 min-w-0 font-ui text-body text-text-tertiary');
 
 type SettingsListSurfaceVariantAxes = { variant?: Variant; radius?: Radius; gap?: Gap; size?: Size };
 
@@ -80,7 +80,8 @@ type SettingsRowVariantAxes = {
  * vertical inset 4, 6, 8, 8, or 8, 10, 12, 12 when stacked. The hover and focus-within overlay is off on a disabled
  * row (interactive false).
  */
-export const settingsRowVariants: VariantFn<SettingsRowVariantAxes> = cva('group/settings-list-row grid min-w-0 gap-8 font-ui text-text transition-colors duration-quick ease-standard', {
+export const settingsRowVariants: VariantFn<SettingsRowVariantAxes> =
+  cva('group/settings-list-row grid min-w-0 gap-8 font-ui text-text transition-colors duration-quick ease-standard', {
   variants: {
     size: {
       xs: 'min-h-control-lg px-12',
@@ -123,13 +124,13 @@ export const settingsRowMainVariants: VariantFn<SettingsRowMainVariantAxes> = cv
 });
 
 /** The label block: the label line and, under it, the description. */
-export const settingsRowLabelVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 flex-1 flex-col justify-center gap-2');
+export const settingsRowLabelVariants: StaticVariantFn = cva('flex min-w-0 flex-1 flex-col justify-center gap-2');
 
 /** The label line: label and info, then badges, with a 6px gap between items. */
-export const settingsRowLineVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 flex-wrap items-center gap-x-6');
+export const settingsRowLineVariants: StaticVariantFn = cva('flex min-w-0 flex-wrap items-center gap-x-6');
 
 /** The label and its info mark, as one pair (4px apart). */
-export const settingsRowLabelGroupVariants: (props?: ClassProp | undefined) => string = cva('inline-flex min-w-0 items-center gap-4');
+export const settingsRowLabelGroupVariants: StaticVariantFn = cva('inline-flex min-w-0 items-center gap-4');
 
 type SettingsRowLabelTextVariantAxes = { disabled?: boolean };
 
@@ -140,9 +141,9 @@ export const settingsRowLabelTextVariants: VariantFn<SettingsRowLabelTextVariant
   defaultVariants: { disabled: false },
 });
 
-export const settingsRowInfoVariants: (props?: ClassProp | undefined) => string = cva('inline-flex items-center');
+export const settingsRowInfoVariants: StaticVariantFn = cva('inline-flex items-center');
 
-export const settingsRowBadgesVariants: (props?: ClassProp | undefined) => string = cva('inline-flex min-w-0 flex-wrap items-center gap-6');
+export const settingsRowBadgesVariants: StaticVariantFn = cva('inline-flex min-w-0 flex-wrap items-center gap-6');
 
 type SettingsRowDescriptionVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; disabled?: boolean };
 
@@ -155,9 +156,9 @@ export const settingsRowDescriptionVariants: VariantFn<SettingsRowDescriptionVar
 });
 
 /** The end group of the top line: lead, then control (inline). */
-export const settingsRowEndVariants: (props?: ClassProp | undefined) => string = cva('flex flex-none items-center gap-8');
+export const settingsRowEndVariants: StaticVariantFn = cva('flex flex-none items-center gap-8');
 
-export const settingsRowLeadVariants: (props?: ClassProp | undefined) => string = cva('flex flex-none items-center');
+export const settingsRowLeadVariants: StaticVariantFn = cva('flex flex-none items-center');
 
 type SettingsRowControlVariantAxes = { layout?: 'inline' | 'stacked' };
 
@@ -170,20 +171,21 @@ export const settingsRowControlVariants: VariantFn<SettingsRowControlVariantAxes
 });
 
 /** The notes under a row: 4px apart. */
-export const settingsRowNotesVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 gap-4');
+export const settingsRowNotesVariants: StaticVariantFn = cva('grid min-w-0 gap-4');
 
 /** A note: the icon and text line, then the actions. */
-export const settingsNoteVariants: (props?: ClassProp | undefined) => string = cva('grid min-w-0 gap-6 font-ui');
+export const settingsNoteVariants: StaticVariantFn = cva('grid min-w-0 gap-6 font-ui');
 
 /**
  * The icon and the text share a line: items-start, the icon box is one line high (h-lh) so the glyph centres on the first
  * line. The text is 13 / 18 secondary; only the icon takes the status colour.
  */
-export const settingsNoteTextVariants: (props?: ClassProp | undefined) => string = cva('flex min-w-0 items-start gap-6 text-body');
+export const settingsNoteTextVariants: StaticVariantFn = cva('flex min-w-0 items-start gap-6 text-body');
 
 type SettingsNoteIconVariantAxes = { status?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
 
-export const settingsNoteIconVariants: VariantFn<SettingsNoteIconVariantAxes> = cva('inline-flex h-lh w-icon-sm flex-none items-center justify-center [&_svg]:size-icon-sm', {
+export const settingsNoteIconVariants: VariantFn<SettingsNoteIconVariantAxes> =
+  cva('inline-flex h-lh w-icon-sm flex-none items-center justify-center [&_svg]:size-icon-sm', {
   variants: {
     status: {
       neutral: 'text-text-tertiary',
@@ -197,4 +199,4 @@ export const settingsNoteIconVariants: VariantFn<SettingsNoteIconVariantAxes> = 
 });
 
 /** The actions line: indented to the text start (icon 14 + gap 6). */
-export const settingsNoteActionVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-center gap-8 ps-20');
+export const settingsNoteActionVariants: StaticVariantFn = cva('flex flex-wrap items-center gap-8 ps-20');

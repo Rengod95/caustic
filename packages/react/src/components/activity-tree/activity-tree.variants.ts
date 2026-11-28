@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { gapClass, radiusClass, subtleEdgeClass, type Variant, type Radius, type Gap } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type ActivityTreeVariantAxes = { variant?: 'subtle' | 'soft' | 'outline' | 'ghost'; radius?: Radius };
 
@@ -91,9 +91,11 @@ export const activityStepGlyphVariants: VariantFn<ActivityStepGlyphVariantAxes> 
   defaultVariants: { state: 'done' },
 });
 /** The 16px box of a status mark in the glyph column; it holds the 12px DotOrb of the active step, centred like the glyphs. */
-export const activityOrbVariants: (props?: ClassProp | undefined) => string = cva('grid size-icon-md place-items-center');
+export const activityOrbVariants: StaticVariantFn = cva('grid size-icon-md place-items-center');
 /** A collapsible step's label: a bare button in the label column with a trailing chevron that turns when the step is open. */
-export const activityToggleVariants: (props?: ClassProp | undefined) => string = cva('inline-flex min-w-0 cursor-pointer items-center gap-4 justify-self-start rounded-sm text-start outline-none focus-visible:shadow-focus');
+export const activityToggleVariants: StaticVariantFn = cva(
+  'inline-flex min-w-0 cursor-pointer items-center gap-4 justify-self-start rounded-sm text-start outline-none focus-visible:shadow-focus',
+);
 type ActivityChevronVariantAxes = { open?: boolean };
 
 export const activityChevronVariants: VariantFn<ActivityChevronVariantAxes> = cva('size-icon-sm shrink-0 text-text-tertiary transition-control', {

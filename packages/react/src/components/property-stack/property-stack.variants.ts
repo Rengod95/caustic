@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, shadowFlatClass, sizeNoneClass, type BlockRadius, type Shadow, type Size } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type PropertyStackVariantAxes = {
   variant?: 'solid' | 'soft' | 'outline' | 'ghost';
@@ -15,7 +15,8 @@ type PropertyStackVariantAxes = {
  * surface.muted, outline draws a 1px border edge. radius and shadow shape that panel. size sets the section rhythm
  * itself: xs 8 / 6, sm 10 / 8, lg 16 / 12 (padding / gap); md (default) is 12 / 8.
  */
-export const propertyStackVariants: VariantFn<PropertyStackVariantAxes> = cva('grid content-start gap-8 border-b border-border-subtle bg-inherit p-12 last:border-b-0', {
+export const propertyStackVariants: VariantFn<PropertyStackVariantAxes> =
+  cva('grid content-start gap-8 border-b border-border-subtle bg-inherit p-12 last:border-b-0', {
   variants: {
     variant: { solid: 'bg-surface-raised', soft: 'bg-surface-muted', outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]', ghost: '' },
     radius: blockRadiusClass,
@@ -62,12 +63,12 @@ export const propertyStackListVariants: VariantFn<PropertyStackListVariantAxes> 
 
 /** The section title in the inspector caption style (owner 2026-10-28): uppercase caption type
  *  with the caption tracking, text.tertiary, at every size. */
-export const propertyStackTitleVariants: (props?: ClassProp | undefined) => string = cva('text-caption font-medium uppercase text-text-tertiary');
+export const propertyStackTitleVariants: StaticVariantFn = cva('text-caption font-medium uppercase text-text-tertiary');
 
 /** The item being edited (aria-current): the selected inversion (ink fill, paper text; the utility re-points the text
  *  tokens so the name, meta and actions invert with it), and the icon tile drops its track fill so it does not sit as a
  *  pale square on the ink. Owner 2026-10-27: the preview filled the row in the text colour; the text must invert. */
-export const propertyStackRowSelectedVariants: (props?: ClassProp | undefined) => string = cva('selected hover:bg-surface-inverse [&_[data-slot=stack-row-icon]]:bg-transparent');
+export const propertyStackRowSelectedVariants: StaticVariantFn = cva('selected hover:bg-surface-inverse [&_[data-slot=stack-row-icon]]:bg-transparent');
 
 type PropertyStackRowMotionVariantAxes = { enter?: boolean; leaving?: boolean };
 
@@ -84,4 +85,5 @@ export const propertyStackRowMotionVariants: VariantFn<PropertyStackRowMotionVar
 type PropertyStackDetailVariantAxes = { enter?: boolean };
 
 /** The open inline editor under its row: a grid, 8px gap. It mounts when it opens and rises once (a keyboard open is instant). */
-export const propertyStackDetailVariants: VariantFn<PropertyStackDetailVariantAxes> = cva('grid gap-8', { variants: { enter: { true: 'animate-rise', false: '' } }, defaultVariants: { enter: false } });
+export const propertyStackDetailVariants: VariantFn<PropertyStackDetailVariantAxes> =
+  cva('grid gap-8', { variants: { enter: { true: 'animate-rise', false: '' } }, defaultVariants: { enter: false } });

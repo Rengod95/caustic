@@ -1,9 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type TextPropertiesVariantAxes = {
-  variant?: 'ghost' | 'soft' | 'outline' | 'solid';
+  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
   size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: BlockRadius;
 };
@@ -26,13 +26,14 @@ export const textPropertiesVariants: VariantFn<TextPropertiesVariantAxes> = cva(
   defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
 });
 
-export const textPropertiesTwoColumnVariants: (props?: ClassProp | undefined) => string = cva('grid grid-cols-2 gap-6');
+export const textPropertiesTwoColumnVariants: StaticVariantFn = cva('grid grid-cols-2 gap-6');
 
-export const textPropertiesRowVariants: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between gap-8');
+export const textPropertiesRowVariants: StaticVariantFn = cva('flex items-center justify-between gap-8');
 
 type TextPropertiesNoticeVariantAxes = { status?: 'warning' | 'neutral' };
 
-export const textPropertiesNoticeVariants: VariantFn<TextPropertiesNoticeVariantAxes> = cva('grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text', {
+export const textPropertiesNoticeVariants: VariantFn<TextPropertiesNoticeVariantAxes> =
+  cva('grid grid-cols-[auto_1fr] gap-8 rounded-md px-10 py-8 text-caption text-text', {
   variants: { status: { warning: 'bg-warning-wash', neutral: 'bg-surface-muted' } },
   defaultVariants: { status: 'warning' },
 });

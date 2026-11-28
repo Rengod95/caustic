@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { blockRadiusClass, shadowClass, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
-import type { ClassProp, VariantFn } from '../../lib/cva-types.ts';
+import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 type CalendarVariantAxes = {
   variant?: 'solid' | 'soft' | 'outline' | 'ghost';
@@ -37,17 +37,17 @@ export const calendarVariants: VariantFn<CalendarVariantAxes> = cva('relative gr
   defaultVariants: { variant: 'solid', radius: 'md', shadow: 'lg' },
 });
 
-export const calendarHeaderVariants: (props?: ClassProp | undefined) => string = cva('flex items-center justify-between px-2');
+export const calendarHeaderVariants: StaticVariantFn = cva('flex items-center justify-between px-2');
 
 /** The title is a button that opens the month/year picker: the month title plus a small chevron, neutral.hover on hover. */
-export const calendarTitleVariants: (props?: ClassProp | undefined) => string = cva(
+export const calendarTitleVariants: StaticVariantFn = cva(
   'group inline-flex h-control-sm items-center gap-4 rounded-sm px-6 text-body font-medium text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[state=open]:bg-fill-hover',
 );
 
 /** No column gap: the range span is one continuous box per week. The rows keep a 2px gap. */
-export const calendarGridVariants: (props?: ClassProp | undefined) => string = cva('grid grid-cols-7 gap-x-0 gap-y-2 text-center');
+export const calendarGridVariants: StaticVariantFn = cva('grid grid-cols-7 gap-x-0 gap-y-2 text-center');
 
-export const calendarWeekdayVariants: (props?: ClassProp | undefined) => string = cva('grid h-control-sm place-items-center text-caption font-medium text-text-tertiary');
+export const calendarWeekdayVariants: StaticVariantFn = cva('grid h-control-sm place-items-center text-caption font-medium text-text-tertiary');
 
 type CalendarDayVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -81,15 +81,17 @@ export const calendarDayVariants: VariantFn<CalendarDayVariantAxes> = cva(
 );
 
 /** Shortcut row: hairline on top, 12px above the chips = the panel's 12px below them. */
-export const calendarFooterVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap gap-6 border-t border-border-subtle pt-12');
+export const calendarFooterVariants: StaticVariantFn = cva('flex flex-wrap gap-6 border-t border-border-subtle pt-12');
 
 /** Month/year picker (inside a Popover size xs): two scrolling columns side by side. */
-export const calendarPickerVariants: (props?: ClassProp | undefined) => string = cva('grid grid-cols-2 gap-4');
+export const calendarPickerVariants: StaticVariantFn = cva('grid grid-cols-2 gap-4');
 
 /** One column: a listbox that scrolls (max 220px); 4px padding keeps the option focus ring inside the scroll clip. */
-export const calendarPickerColumnVariants: (props?: ClassProp | undefined) => string = cva('relative grid max-h-listbox-max content-start gap-2 overflow-y-auto overscroll-contain p-4 outline-none');
+export const calendarPickerColumnVariants: StaticVariantFn = cva(
+  'relative grid max-h-listbox-max content-start gap-2 overflow-y-auto overscroll-contain p-4 outline-none',
+);
 
 /** A month or year row: 32px, md radius, neutral.hover on hover; the shown month and year use the selected utility. */
-export const calendarPickerOptionVariants: (props?: ClassProp | undefined) => string = cva(
+export const calendarPickerOptionVariants: StaticVariantFn = cva(
   'flex h-control-lg shrink-0 cursor-default select-none items-center rounded-sm px-10 text-body tabular-nums text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[selected]:selected data-[selected]:hover:bg-surface-inverse',
 );
