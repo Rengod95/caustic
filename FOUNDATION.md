@@ -143,9 +143,8 @@ The build blocks only the pairs that must pass, and reports the rest.
 
 **Radius.** There are seven tokens: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. Cards use `radius-md`.
 
-- **Goal: one vocabulary, which is the token name.** A component's `radius` prop accepts only `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Do not add new values.
-- **The vocabulary is currently split in two.** The 1.0 shared prop (`RADII` in `lib/common-props.ts`) accepts `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, and `4xl`, and `radiusClass` maps each to a token name when drawing (for example, `md` becomes `rounded-sm`, and `4xl` becomes `rounded-xl`). The same name points to different sizes in the tokens and in the prop. The 2.0 shared set (`RADII_2`, `radius2Class`) already uses the token names. Component files that still use 1.0 names such as `2xs`, `3xl`, and `4xl` remain in 28 components.
-- **Migration.** Moving each component to `RADII_2` and removing the 1.0 names belongs to steps 2 and 3 of PLAN-release.md. When moving a component, check which token its 1.0 name's actual size maps to. Confirm by comparing docs site screenshots before and after that the screens do not change.
+- **One vocabulary, which is the token name.** A component's `radius` prop accepts only `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Do not add new values.
+- **Shared maps.** `RADII`, `radiusClass` and `blockRadiusClass` in `lib/common-props.ts` define the values and their classes; each value draws the token of its own name (`md` draws `rounded-md`). A container or composite uses `BlockRadius` and `blockRadiusClass`. A component writes its own map only for a value that really draws something else, as a spread over the shared one.
 - `full` is accepted only by single-piece components (buttons, icon buttons, badges, chips, inputs, skeletons). Containers that hold several items and composite components do not accept it.
 
 **Squircle (decision D3).** Corner smoothing is a core visual principle.
