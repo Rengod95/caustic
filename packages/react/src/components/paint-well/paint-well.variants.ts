@@ -37,7 +37,7 @@ export const paintWellSwatchVariants = cva('shrink-0 rounded-sm', {
 
 /** The alpha column steps with the field: 64, 68, 72, 80 (room for "100" and the % suffix at each type step). */
 export const paintWellAlphaVariants = cva('', {
-  variants: { size: { xs: 'w-64', sm: 'w-68', md: 'w-72', lg: 'w-80' } },
+  variants: { size: { xs: 'w-64', sm: 'w-paint-well-sm', md: 'w-paint-well-md', lg: 'w-80' } },
   defaultVariants: { size: 'md' },
 });
 

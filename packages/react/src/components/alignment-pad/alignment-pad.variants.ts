@@ -18,7 +18,7 @@ export const alignmentPadVariants = cva(
         ghost: 'bg-transparent',
       },
       radius: blockRadiusClass,
-      size: { xs: 'size-48 gap-px p-4', sm: 'size-64 gap-2 p-4', md: 'size-72 gap-2 p-6', lg: 'size-pad-box gap-2 p-6' },
+      size: { xs: 'size-48 gap-px p-4', sm: 'size-64 gap-2 p-4', md: 'size-pad-box-md gap-2 p-6', lg: 'size-pad-box gap-2 p-6' },
     },
     defaultVariants: { variant: 'soft', radius: 'md', size: 'lg' },
   },

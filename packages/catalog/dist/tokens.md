@@ -23,11 +23,14 @@
 | `text-tertiary` | `#696969` | `#8c8c8c` | Metadata, placeholders and hints. Use as `text-text-tertiary`. |
 | `text-disabled` | `#8c8c8c` | `#696969` | Text and icons of a disabled control. It is not measured for contrast. |
 | `text-inverse` | `#fdfdfd` | `#070707` | Text and icons on `surface-inverse` and other deep fills. |
+| `text-inverse-secondary` | `#fdfdfdbf` | `#070707bf` | Secondary text and icons on `surface-inverse` and other deep fills. |
 
 ## Lines and state layers
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
+| `fill-inverse` | `#fdfdfd26` | `#07070726` | Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`. |
+| `track-off` | `#696969` | `#585858` | Track of a switch that is off. |
 | `border-subtle` | `#0707070d` | `#ffffff0d` | Faintest line: dividers inside a surface and the resting edge of a card. |
 | `border` | `#07070714` | `#ffffff14` | Default line: field outlines, table rules and separators. |
 | `border-strong` | `#0707071f` | `#ffffff1f` | Emphasized line: a focused edge, a selected outline or a divider that must stay visible. |
@@ -71,30 +74,39 @@
 |---|---|---|---|
 | `category-green` | `#25d367` | `#25d367` | Mark for the green category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-green-face` | `#7bee98` | `#7bee98` | Pale face of a green category chip or tile. |
+| `category-green-edge` | `#25d36766` | `#25d36766` | Border of a green category chip or tile. |
 | `category-green-ink` | `#054a20` | `#054a20` | Ink on `category-green-face`. |
 | `category-yellow` | `#d9aa17` | `#d9aa17` | Mark for the yellow category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-yellow-face` | `#fdca3a` | `#fdca3a` | Pale face of a yellow category chip or tile. |
+| `category-yellow-edge` | `#d9aa1766` | `#d9aa1766` | Border of a yellow category chip or tile. |
 | `category-yellow-ink` | `#4d3a02` | `#4d3a02` | Ink on `category-yellow-face`. |
 | `category-coral` | `#ec4e2f` | `#ec4e2f` | Mark for the coral category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-coral-face` | `#ffa28d` | `#ffa28d` | Pale face of a coral category chip or tile. |
+| `category-coral-edge` | `#ec4e2f66` | `#ec4e2f66` | Border of a coral category chip or tile. |
 | `category-coral-ink` | `#721503` | `#721503` | Ink on `category-coral-face`. |
 | `category-blue` | `#1cb8fc` | `#1cb8fc` | Mark for the blue category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-blue-face` | `#9edafe` | `#9edafe` | Pale face of a blue category chip or tile. |
+| `category-blue-edge` | `#1cb8fc66` | `#1cb8fc66` | Border of a blue category chip or tile. |
 | `category-blue-ink` | `#04435e` | `#04435e` | Ink on `category-blue-face`. |
 | `category-purple` | `#8a70fc` | `#8a70fc` | Mark for the purple category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-purple-face` | `#b4abfd` | `#b4abfd` | Pale face of a purple category chip or tile. |
+| `category-purple-edge` | `#8a70fc66` | `#8a70fc66` | Border of a purple category chip or tile. |
 | `category-purple-ink` | `#3d2b7c` | `#3d2b7c` | Ink on `category-purple-face`. |
 | `category-cobalt` | `#4187fc` | `#4187fc` | Mark for the cobalt category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-cobalt-face` | `#8eb8fd` | `#8eb8fd` | Pale face of a cobalt category chip or tile. |
+| `category-cobalt-edge` | `#4187fc66` | `#4187fc66` | Border of a cobalt category chip or tile. |
 | `category-cobalt-ink` | `#0b3880` | `#0b3880` | Ink on `category-cobalt-face`. |
 | `category-teal` | `#1ac6de` | `#1ac6de` | Mark for the teal category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-teal-face` | `#59e7fe` | `#59e7fe` | Pale face of a teal category chip or tile. |
+| `category-teal-edge` | `#1ac6de66` | `#1ac6de66` | Border of a teal category chip or tile. |
 | `category-teal-ink` | `#05454e` | `#05454e` | Ink on `category-teal-face`. |
 | `category-orange` | `#fd8d18` | `#fd8d18` | Mark for the orange category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-orange-face` | `#fec397` | `#fec397` | Pale face of a orange category chip or tile. |
+| `category-orange-edge` | `#fd8d1866` | `#fd8d1866` | Border of a orange category chip or tile. |
 | `category-orange-ink` | `#5d3003` | `#5d3003` | Ink on `category-orange-face`. |
 | `category-pink` | `#e253ae` | `#e253ae` | Mark for the pink category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-pink-face` | `#ffa2d7` | `#ffa2d7` | Pale face of a pink category chip or tile. |
+| `category-pink-edge` | `#e253ae66` | `#e253ae66` | Border of a pink category chip or tile. |
 | `category-pink-ink` | `#68154c` | `#68154c` | Ink on `category-pink-face`. |
 
 ## Syntax highlighting

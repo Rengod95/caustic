@@ -63,7 +63,7 @@ export const sliderTrack = cva('relative grow', {
     radius: blockRadiusClass,
   },
   compoundVariants: [
-    { variant: ['gradient', 'alpha'], size: 'lg', className: 'h-18 rounded-md' },
+    { variant: ['gradient', 'alpha'], size: 'lg', className: 'h-slider-track-lg rounded-md' },
     { variant: ['solid', 'soft', 'outline', 'ghost'], size: 'xs', className: 'h-2' },
     // lg: a 6px bar so the 26px control does not look empty around a 4px line.
     { variant: ['solid', 'soft', 'outline', 'ghost'], size: 'lg', className: 'h-6' },
@@ -93,7 +93,7 @@ export const sliderRange = cva('absolute inset-y-0 data-[disabled]:bg-text-disab
 });
 
 /** Ruler only: the 12px dot above the line thumb, in the tone solid with the thumb shadow, no ring. */
-export const sliderKnob = cva('absolute -top-5 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled', {
+export const sliderKnob = cva('absolute -top-4 left-1/2 size-12 -translate-x-1/2 rounded-full shadow-thumb group-data-[disabled]:bg-text-disabled', {
   variants: {
     tone: {
       neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid',
@@ -239,7 +239,7 @@ export const sliderDotsVariants = cva('flex items-center gap-10');
 /** One dot (radio): neutral.track at rest, the current dot in the tone and scaled 1.25; hit area extended past it. */
 export const sliderStepVariants = cva(
   [
-    'relative rounded-full bg-fill-pressed outline-none transition-control before:absolute before:-inset-7',
+    'relative rounded-full bg-fill-pressed outline-none transition-control before:absolute before:-inset-8',
     'focus-visible:shadow-focus data-[state=checked]:scale-125 data-[state=checked]:bg-(--tone-solid)',
     'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:data-[state=checked]:bg-text-disabled',
   ],
@@ -265,9 +265,9 @@ export const sliderBarsVariants = cva(
 /** Bars glyph: three ascending bars (5, 8, 12px), lit in the tone up to the level. */
 export const sliderGlyphVariants = cva('inline-flex h-12 items-end gap-2');
 export const sliderBarVariants = cva(
-  'block w-3 rounded-xs bg-fill-pressed transition-control data-[state=on]:bg-(--tone-solid) group-disabled:bg-surface-muted group-disabled:data-[state=on]:bg-text-disabled',
+  'block w-level-w rounded-xs bg-fill-pressed transition-control data-[state=on]:bg-(--tone-solid) group-disabled:bg-surface-muted group-disabled:data-[state=on]:bg-text-disabled',
   {
-    variants: { level: { 0: 'h-5', 1: 'h-8', 2: 'h-12' } },
+    variants: { level: { 0: 'h-level-0', 1: 'h-8', 2: 'h-12' } },
     defaultVariants: { level: 0 },
   },
 );

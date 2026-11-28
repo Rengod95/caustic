@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { Collector, type Finding } from './report.ts';
 import { componentsDir } from './paths.ts';
 import { g0 } from './checks/g0-foundation.ts';
-import { g2 } from './checks/g2-static.ts';
+import { g2, g2Principles } from './checks/g2-static.ts';
 
 const args = process.argv.slice(2);
 const json = args.includes('--json');
@@ -31,6 +31,11 @@ const rows: Row[] = g0c.findings.map(f => ({ id: 'foundation', f }));
 const g2Run = g0c.blocking.length === 0;
 const ids = g2Run ? (named.length ? named : allIds()) : [];
 if (g2Run) {
+  if (!named.length) {
+    const pc = new Collector('principles');
+    g2Principles(pc);
+    rows.push(...pc.findings.map(f => ({ id: 'principles', f })));
+  }
   for (const id of ids) {
     const c = new Collector(id);
     await g2(c, id).catch((e: unknown) => c.fail({ gate: 'G2', check: 'crash', message: errorText(e) }));

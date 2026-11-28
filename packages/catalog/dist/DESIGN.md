@@ -16,6 +16,9 @@ colors:
     text-tertiary: "#696969"
     text-disabled: "#8c8c8c"
     text-inverse: "#fdfdfd"
+    text-inverse-secondary: "#fdfdfdbf"
+    fill-inverse: "#fdfdfd26"
+    track-off: "#696969"
     border-subtle: "#0707070d"
     border: "#07070714"
     border-strong: "#0707071f"
@@ -49,30 +52,39 @@ colors:
     info-on: "#04435e"
     category-green: "#25d367"
     category-green-face: "#7bee98"
+    category-green-edge: "#25d36766"
     category-green-ink: "#054a20"
     category-yellow: "#d9aa17"
     category-yellow-face: "#fdca3a"
+    category-yellow-edge: "#d9aa1766"
     category-yellow-ink: "#4d3a02"
     category-coral: "#ec4e2f"
     category-coral-face: "#ffa28d"
+    category-coral-edge: "#ec4e2f66"
     category-coral-ink: "#721503"
     category-blue: "#1cb8fc"
     category-blue-face: "#9edafe"
+    category-blue-edge: "#1cb8fc66"
     category-blue-ink: "#04435e"
     category-purple: "#8a70fc"
     category-purple-face: "#b4abfd"
+    category-purple-edge: "#8a70fc66"
     category-purple-ink: "#3d2b7c"
     category-cobalt: "#4187fc"
     category-cobalt-face: "#8eb8fd"
+    category-cobalt-edge: "#4187fc66"
     category-cobalt-ink: "#0b3880"
     category-teal: "#1ac6de"
     category-teal-face: "#59e7fe"
+    category-teal-edge: "#1ac6de66"
     category-teal-ink: "#05454e"
     category-orange: "#fd8d18"
     category-orange-face: "#fec397"
+    category-orange-edge: "#fd8d1866"
     category-orange-ink: "#5d3003"
     category-pink: "#e253ae"
     category-pink-face: "#ffa2d7"
+    category-pink-edge: "#e253ae66"
     category-pink-ink: "#68154c"
     syntax-keyword: "#b82989"
     syntax-string: "#027835"
@@ -106,6 +118,9 @@ colors:
     text-tertiary: "#8c8c8c"
     text-disabled: "#696969"
     text-inverse: "#070707"
+    text-inverse-secondary: "#070707bf"
+    fill-inverse: "#07070726"
+    track-off: "#585858"
     border-subtle: "#ffffff0d"
     border: "#ffffff14"
     border-strong: "#ffffff1f"
@@ -139,30 +154,39 @@ colors:
     info-on: "#04435e"
     category-green: "#25d367"
     category-green-face: "#7bee98"
+    category-green-edge: "#25d36766"
     category-green-ink: "#054a20"
     category-yellow: "#d9aa17"
     category-yellow-face: "#fdca3a"
+    category-yellow-edge: "#d9aa1766"
     category-yellow-ink: "#4d3a02"
     category-coral: "#ec4e2f"
     category-coral-face: "#ffa28d"
+    category-coral-edge: "#ec4e2f66"
     category-coral-ink: "#721503"
     category-blue: "#1cb8fc"
     category-blue-face: "#9edafe"
+    category-blue-edge: "#1cb8fc66"
     category-blue-ink: "#04435e"
     category-purple: "#8a70fc"
     category-purple-face: "#b4abfd"
+    category-purple-edge: "#8a70fc66"
     category-purple-ink: "#3d2b7c"
     category-cobalt: "#4187fc"
     category-cobalt-face: "#8eb8fd"
+    category-cobalt-edge: "#4187fc66"
     category-cobalt-ink: "#0b3880"
     category-teal: "#1ac6de"
     category-teal-face: "#59e7fe"
+    category-teal-edge: "#1ac6de66"
     category-teal-ink: "#05454e"
     category-orange: "#fd8d18"
     category-orange-face: "#fec397"
+    category-orange-edge: "#fd8d1866"
     category-orange-ink: "#5d3003"
     category-pink: "#e253ae"
     category-pink-face: "#ffa2d7"
+    category-pink-edge: "#e253ae66"
     category-pink-ink: "#68154c"
     syntax-keyword: "#e253ae"
     syntax-string: "#45e77a"
@@ -327,8 +351,8 @@ Read the values in this file, then use the utilities of the same names (`bg-surf
 Every color is a semantic token with a light and a dark value (Caustic 2.0.0-draft). Components read only these tokens. The theme changes the value; the name stays. Never use a `dark:` variant.
 
 - **Surfaces.** Four depths: `bg-sunken` below `bg` below `surface`, which is level with `surface-raised`. Two fills: the pale `surface-muted` and the deep `surface-inverse`.
-- **Text.** `text`, `text-secondary`, `text-tertiary`, `text-disabled`, `text-inverse`. Use `text` for primary text, `text-secondary` for descriptions and `text-tertiary` for metadata.
-- **Lines and states.** `border-subtle`, `border`, `border-strong`, `fill-hover`, `fill-pressed`, `fill-selected`, `focus-ring`. Hover, pressed and selected are translucent layers over the surface below; never define a hover color per surface.
+- **Text.** `text`, `text-secondary`, `text-tertiary`, `text-disabled`, `text-inverse`, `text-inverse-secondary`. Use `text` for primary text, `text-secondary` for descriptions and `text-tertiary` for metadata.
+- **Lines and states.** `fill-inverse`, `track-off`, `border-subtle`, `border`, `border-strong`, `fill-hover`, `fill-pressed`, `fill-selected`, `focus-ring`. Hover, pressed and selected are translucent layers over the surface below; never define a hover color per surface.
 - **Status.** `success`, `warning`, `danger` and `info`, each with a mark, `-text`, `-wash`, `-edge`, `-solid` and `-on` token. Status colors show state and nothing else.
 - **Category.** Nine hues, each with a mark, `-face` and `-ink` token, for dots, tiles and chips that name a category. The name beside a dot is set in `text`.
 - **Primary.** `primary` is the ink fill, the same value as `surface-inverse` in each theme.
@@ -354,11 +378,14 @@ Every color is a semantic token with a light and a dark value (Caustic 2.0.0-dra
 | `text-tertiary` | `#696969` | `#8c8c8c` | Metadata, placeholders and hints. Use as `text-text-tertiary`. |
 | `text-disabled` | `#8c8c8c` | `#696969` | Text and icons of a disabled control. It is not measured for contrast. |
 | `text-inverse` | `#fdfdfd` | `#070707` | Text and icons on `surface-inverse` and other deep fills. |
+| `text-inverse-secondary` | `#fdfdfdbf` | `#070707bf` | Secondary text and icons on `surface-inverse` and other deep fills. |
 
 ### Lines and state layers
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
+| `fill-inverse` | `#fdfdfd26` | `#07070726` | Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`. |
+| `track-off` | `#696969` | `#585858` | Track of a switch that is off. |
 | `border-subtle` | `#0707070d` | `#ffffff0d` | Faintest line: dividers inside a surface and the resting edge of a card. |
 | `border` | `#07070714` | `#ffffff14` | Default line: field outlines, table rules and separators. |
 | `border-strong` | `#0707071f` | `#ffffff1f` | Emphasized line: a focused edge, a selected outline or a divider that must stay visible. |
@@ -402,30 +429,39 @@ Every color is a semantic token with a light and a dark value (Caustic 2.0.0-dra
 |---|---|---|---|
 | `category-green` | `#25d367` | `#25d367` | Mark for the green category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-green-face` | `#7bee98` | `#7bee98` | Pale face of a green category chip or tile. |
+| `category-green-edge` | `#25d36766` | `#25d36766` | Border of a green category chip or tile. |
 | `category-green-ink` | `#054a20` | `#054a20` | Ink on `category-green-face`. |
 | `category-yellow` | `#d9aa17` | `#d9aa17` | Mark for the yellow category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-yellow-face` | `#fdca3a` | `#fdca3a` | Pale face of a yellow category chip or tile. |
+| `category-yellow-edge` | `#d9aa1766` | `#d9aa1766` | Border of a yellow category chip or tile. |
 | `category-yellow-ink` | `#4d3a02` | `#4d3a02` | Ink on `category-yellow-face`. |
 | `category-coral` | `#ec4e2f` | `#ec4e2f` | Mark for the coral category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-coral-face` | `#ffa28d` | `#ffa28d` | Pale face of a coral category chip or tile. |
+| `category-coral-edge` | `#ec4e2f66` | `#ec4e2f66` | Border of a coral category chip or tile. |
 | `category-coral-ink` | `#721503` | `#721503` | Ink on `category-coral-face`. |
 | `category-blue` | `#1cb8fc` | `#1cb8fc` | Mark for the blue category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-blue-face` | `#9edafe` | `#9edafe` | Pale face of a blue category chip or tile. |
+| `category-blue-edge` | `#1cb8fc66` | `#1cb8fc66` | Border of a blue category chip or tile. |
 | `category-blue-ink` | `#04435e` | `#04435e` | Ink on `category-blue-face`. |
 | `category-purple` | `#8a70fc` | `#8a70fc` | Mark for the purple category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-purple-face` | `#b4abfd` | `#b4abfd` | Pale face of a purple category chip or tile. |
+| `category-purple-edge` | `#8a70fc66` | `#8a70fc66` | Border of a purple category chip or tile. |
 | `category-purple-ink` | `#3d2b7c` | `#3d2b7c` | Ink on `category-purple-face`. |
 | `category-cobalt` | `#4187fc` | `#4187fc` | Mark for the cobalt category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-cobalt-face` | `#8eb8fd` | `#8eb8fd` | Pale face of a cobalt category chip or tile. |
+| `category-cobalt-edge` | `#4187fc66` | `#4187fc66` | Border of a cobalt category chip or tile. |
 | `category-cobalt-ink` | `#0b3880` | `#0b3880` | Ink on `category-cobalt-face`. |
 | `category-teal` | `#1ac6de` | `#1ac6de` | Mark for the teal category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-teal-face` | `#59e7fe` | `#59e7fe` | Pale face of a teal category chip or tile. |
+| `category-teal-edge` | `#1ac6de66` | `#1ac6de66` | Border of a teal category chip or tile. |
 | `category-teal-ink` | `#05454e` | `#05454e` | Ink on `category-teal-face`. |
 | `category-orange` | `#fd8d18` | `#fd8d18` | Mark for the orange category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-orange-face` | `#fec397` | `#fec397` | Pale face of a orange category chip or tile. |
+| `category-orange-edge` | `#fd8d1866` | `#fd8d1866` | Border of a orange category chip or tile. |
 | `category-orange-ink` | `#5d3003` | `#5d3003` | Ink on `category-orange-face`. |
 | `category-pink` | `#e253ae` | `#e253ae` | Mark for the pink category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-pink-face` | `#ffa2d7` | `#ffa2d7` | Pale face of a pink category chip or tile. |
+| `category-pink-edge` | `#e253ae66` | `#e253ae66` | Border of a pink category chip or tile. |
 | `category-pink-ink` | `#68154c` | `#68154c` | Ink on `category-pink-face`. |
 
 ### Syntax highlighting

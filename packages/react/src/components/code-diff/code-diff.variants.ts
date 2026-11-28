@@ -46,7 +46,7 @@ export const codeDiffLine = cva(
   {
     variants: {
       kind: { context: '', add: 'bg-success-wash', remove: 'bg-danger-wash' },
-      lineSize: { xs: 'h-16 font-mono text-code-sm', sm: 'h-18 font-mono text-code-sm', md: 'h-20 font-mono text-code', lg: 'h-24 font-mono text-code' },
+      lineSize: { xs: 'h-16 font-mono text-code-sm', sm: 'h-code-line-sm font-mono text-code-sm', md: 'h-20 font-mono text-code', lg: 'h-24 font-mono text-code' },
     },
     defaultVariants: { kind: 'context', lineSize: 'md' },
   },

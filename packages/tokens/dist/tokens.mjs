@@ -12,6 +12,9 @@ export default {
     "text-tertiary": "Metadata, placeholders and hints. Use as `text-text-tertiary`.",
     "text-disabled": "Text and icons of a disabled control. It is not measured for contrast.",
     "text-inverse": "Text and icons on `surface-inverse` and other deep fills.",
+    "text-inverse-secondary": "Secondary text and icons on `surface-inverse` and other deep fills.",
+    "fill-inverse": "Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`.",
+    "track-off": "Track of a switch that is off.",
     "border-subtle": "Faintest line: dividers inside a surface and the resting edge of a card.",
     "border": "Default line: field outlines, table rules and separators.",
     "border-strong": "Emphasized line: a focused edge, a selected outline or a divider that must stay visible.",
@@ -63,30 +66,39 @@ export default {
     "info-on": "Label and icon color on `info-solid`.",
     "category-green": "Mark for the green category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-green-face": "Pale face of a green category chip or tile.",
+    "category-green-edge": "Border of a green category chip or tile.",
     "category-green-ink": "Ink on `category-green-face`.",
     "category-yellow": "Mark for the yellow category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-yellow-face": "Pale face of a yellow category chip or tile.",
+    "category-yellow-edge": "Border of a yellow category chip or tile.",
     "category-yellow-ink": "Ink on `category-yellow-face`.",
     "category-coral": "Mark for the coral category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-coral-face": "Pale face of a coral category chip or tile.",
+    "category-coral-edge": "Border of a coral category chip or tile.",
     "category-coral-ink": "Ink on `category-coral-face`.",
     "category-blue": "Mark for the blue category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-blue-face": "Pale face of a blue category chip or tile.",
+    "category-blue-edge": "Border of a blue category chip or tile.",
     "category-blue-ink": "Ink on `category-blue-face`.",
     "category-purple": "Mark for the purple category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-purple-face": "Pale face of a purple category chip or tile.",
+    "category-purple-edge": "Border of a purple category chip or tile.",
     "category-purple-ink": "Ink on `category-purple-face`.",
     "category-cobalt": "Mark for the cobalt category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-cobalt-face": "Pale face of a cobalt category chip or tile.",
+    "category-cobalt-edge": "Border of a cobalt category chip or tile.",
     "category-cobalt-ink": "Ink on `category-cobalt-face`.",
     "category-teal": "Mark for the teal category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-teal-face": "Pale face of a teal category chip or tile.",
+    "category-teal-edge": "Border of a teal category chip or tile.",
     "category-teal-ink": "Ink on `category-teal-face`.",
     "category-orange": "Mark for the orange category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-orange-face": "Pale face of a orange category chip or tile.",
+    "category-orange-edge": "Border of a orange category chip or tile.",
     "category-orange-ink": "Ink on `category-orange-face`.",
     "category-pink": "Mark for the pink category: a dot, tile or chip accent. The name beside a dot is set in `text`.",
     "category-pink-face": "Pale face of a pink category chip or tile.",
+    "category-pink-edge": "Border of a pink category chip or tile.",
     "category-pink-ink": "Ink on `category-pink-face`."
   },
   "semanticGroups": {
@@ -111,6 +123,9 @@ export default {
     "text-tertiary": "text",
     "text-disabled": "text",
     "text-inverse": "text",
+    "text-inverse-secondary": "text",
+    "fill-inverse": "line",
+    "track-off": "line",
     "border-subtle": "line",
     "border": "line",
     "border-strong": "line",
@@ -144,30 +159,39 @@ export default {
     "info-on": "status",
     "category-green": "category",
     "category-green-face": "category",
+    "category-green-edge": "category",
     "category-green-ink": "category",
     "category-yellow": "category",
     "category-yellow-face": "category",
+    "category-yellow-edge": "category",
     "category-yellow-ink": "category",
     "category-coral": "category",
     "category-coral-face": "category",
+    "category-coral-edge": "category",
     "category-coral-ink": "category",
     "category-blue": "category",
     "category-blue-face": "category",
+    "category-blue-edge": "category",
     "category-blue-ink": "category",
     "category-purple": "category",
     "category-purple-face": "category",
+    "category-purple-edge": "category",
     "category-purple-ink": "category",
     "category-cobalt": "category",
     "category-cobalt-face": "category",
+    "category-cobalt-edge": "category",
     "category-cobalt-ink": "category",
     "category-teal": "category",
     "category-teal-face": "category",
+    "category-teal-edge": "category",
     "category-teal-ink": "category",
     "category-orange": "category",
     "category-orange-face": "category",
+    "category-orange-edge": "category",
     "category-orange-ink": "category",
     "category-pink": "category",
     "category-pink-face": "category",
+    "category-pink-edge": "category",
     "category-pink-ink": "category",
     "syntax-keyword": "syntax",
     "syntax-string": "syntax",
@@ -3575,6 +3599,18 @@ export default {
       "gray-50",
       "gray-900"
     ],
+    "text-inverse-secondary": [
+      "gray-50/0.75",
+      "gray-900/0.75"
+    ],
+    "fill-inverse": [
+      "gray-50/0.15",
+      "gray-900/0.15"
+    ],
+    "track-off": [
+      "gray-500",
+      "gray-600"
+    ],
     "border-subtle": [
       "gray-900/0.05",
       "white/0.05"
@@ -3707,6 +3743,10 @@ export default {
       "green-100",
       "green-100"
     ],
+    "category-green-edge": [
+      "green-300/0.4",
+      "green-300/0.4"
+    ],
     "category-green-ink": [
       "green-700",
       "green-700"
@@ -3718,6 +3758,10 @@ export default {
     "category-yellow-face": [
       "yellow-100",
       "yellow-100"
+    ],
+    "category-yellow-edge": [
+      "yellow-300/0.4",
+      "yellow-300/0.4"
     ],
     "category-yellow-ink": [
       "yellow-700",
@@ -3731,6 +3775,10 @@ export default {
       "coral-100",
       "coral-100"
     ],
+    "category-coral-edge": [
+      "coral-300/0.4",
+      "coral-300/0.4"
+    ],
     "category-coral-ink": [
       "coral-700",
       "coral-700"
@@ -3742,6 +3790,10 @@ export default {
     "category-blue-face": [
       "blue-100",
       "blue-100"
+    ],
+    "category-blue-edge": [
+      "blue-300/0.4",
+      "blue-300/0.4"
     ],
     "category-blue-ink": [
       "blue-700",
@@ -3755,6 +3807,10 @@ export default {
       "purple-100",
       "purple-100"
     ],
+    "category-purple-edge": [
+      "purple-300/0.4",
+      "purple-300/0.4"
+    ],
     "category-purple-ink": [
       "purple-700",
       "purple-700"
@@ -3766,6 +3822,10 @@ export default {
     "category-cobalt-face": [
       "cobalt-100",
       "cobalt-100"
+    ],
+    "category-cobalt-edge": [
+      "cobalt-300/0.4",
+      "cobalt-300/0.4"
     ],
     "category-cobalt-ink": [
       "cobalt-700",
@@ -3779,6 +3839,10 @@ export default {
       "teal-100",
       "teal-100"
     ],
+    "category-teal-edge": [
+      "teal-300/0.4",
+      "teal-300/0.4"
+    ],
     "category-teal-ink": [
       "teal-700",
       "teal-700"
@@ -3791,6 +3855,10 @@ export default {
       "orange-100",
       "orange-100"
     ],
+    "category-orange-edge": [
+      "orange-300/0.4",
+      "orange-300/0.4"
+    ],
     "category-orange-ink": [
       "orange-700",
       "orange-700"
@@ -3802,6 +3870,10 @@ export default {
     "category-pink-face": [
       "pink-100",
       "pink-100"
+    ],
+    "category-pink-edge": [
+      "pink-300/0.4",
+      "pink-300/0.4"
     ],
     "category-pink-ink": [
       "pink-700",
@@ -3895,6 +3967,9 @@ export default {
       "text-tertiary": "gray-500",
       "text-disabled": "gray-400",
       "text-inverse": "gray-50",
+      "text-inverse-secondary": "gray-50/0.75",
+      "fill-inverse": "gray-50/0.15",
+      "track-off": "gray-500",
       "border-subtle": "gray-900/0.05",
       "border": "gray-900/0.08",
       "border-strong": "gray-900/0.12",
@@ -3928,30 +4003,39 @@ export default {
       "info-on": "blue-700",
       "category-green": "green-300",
       "category-green-face": "green-100",
+      "category-green-edge": "green-300/0.4",
       "category-green-ink": "green-700",
       "category-yellow": "yellow-300",
       "category-yellow-face": "yellow-100",
+      "category-yellow-edge": "yellow-300/0.4",
       "category-yellow-ink": "yellow-700",
       "category-coral": "coral-300",
       "category-coral-face": "coral-100",
+      "category-coral-edge": "coral-300/0.4",
       "category-coral-ink": "coral-700",
       "category-blue": "blue-300",
       "category-blue-face": "blue-100",
+      "category-blue-edge": "blue-300/0.4",
       "category-blue-ink": "blue-700",
       "category-purple": "purple-300",
       "category-purple-face": "purple-100",
+      "category-purple-edge": "purple-300/0.4",
       "category-purple-ink": "purple-700",
       "category-cobalt": "cobalt-300",
       "category-cobalt-face": "cobalt-100",
+      "category-cobalt-edge": "cobalt-300/0.4",
       "category-cobalt-ink": "cobalt-700",
       "category-teal": "teal-300",
       "category-teal-face": "teal-100",
+      "category-teal-edge": "teal-300/0.4",
       "category-teal-ink": "teal-700",
       "category-orange": "orange-300",
       "category-orange-face": "orange-100",
+      "category-orange-edge": "orange-300/0.4",
       "category-orange-ink": "orange-700",
       "category-pink": "pink-300",
       "category-pink-face": "pink-100",
+      "category-pink-edge": "pink-300/0.4",
       "category-pink-ink": "pink-700",
       "syntax-keyword": "pink-500",
       "syntax-string": "green-500",
@@ -3985,6 +4069,9 @@ export default {
       "text-tertiary": "gray-400",
       "text-disabled": "gray-500",
       "text-inverse": "gray-900",
+      "text-inverse-secondary": "gray-900/0.75",
+      "fill-inverse": "gray-900/0.15",
+      "track-off": "gray-600",
       "border-subtle": "white/0.05",
       "border": "white/0.08",
       "border-strong": "white/0.12",
@@ -4018,30 +4105,39 @@ export default {
       "info-on": "blue-700",
       "category-green": "green-300",
       "category-green-face": "green-100",
+      "category-green-edge": "green-300/0.4",
       "category-green-ink": "green-700",
       "category-yellow": "yellow-300",
       "category-yellow-face": "yellow-100",
+      "category-yellow-edge": "yellow-300/0.4",
       "category-yellow-ink": "yellow-700",
       "category-coral": "coral-300",
       "category-coral-face": "coral-100",
+      "category-coral-edge": "coral-300/0.4",
       "category-coral-ink": "coral-700",
       "category-blue": "blue-300",
       "category-blue-face": "blue-100",
+      "category-blue-edge": "blue-300/0.4",
       "category-blue-ink": "blue-700",
       "category-purple": "purple-300",
       "category-purple-face": "purple-100",
+      "category-purple-edge": "purple-300/0.4",
       "category-purple-ink": "purple-700",
       "category-cobalt": "cobalt-300",
       "category-cobalt-face": "cobalt-100",
+      "category-cobalt-edge": "cobalt-300/0.4",
       "category-cobalt-ink": "cobalt-700",
       "category-teal": "teal-300",
       "category-teal-face": "teal-100",
+      "category-teal-edge": "teal-300/0.4",
       "category-teal-ink": "teal-700",
       "category-orange": "orange-300",
       "category-orange-face": "orange-100",
+      "category-orange-edge": "orange-300/0.4",
       "category-orange-ink": "orange-700",
       "category-pink": "pink-300",
       "category-pink-face": "pink-100",
+      "category-pink-edge": "pink-300/0.4",
       "category-pink-ink": "pink-700",
       "syntax-keyword": "pink-300",
       "syntax-string": "green-200",
@@ -4111,6 +4207,18 @@ export default {
       },
       "text-inverse": {
         "hex": "#fdfdfd",
+        "alpha": 1
+      },
+      "text-inverse-secondary": {
+        "hex": "#fdfdfd",
+        "alpha": 0.75
+      },
+      "fill-inverse": {
+        "hex": "#fdfdfd",
+        "alpha": 0.15
+      },
+      "track-off": {
+        "hex": "#696969",
         "alpha": 1
       },
       "border-subtle": {
@@ -4245,6 +4353,10 @@ export default {
         "hex": "#7bee98",
         "alpha": 1
       },
+      "category-green-edge": {
+        "hex": "#25d367",
+        "alpha": 0.4
+      },
       "category-green-ink": {
         "hex": "#054a20",
         "alpha": 1
@@ -4256,6 +4368,10 @@ export default {
       "category-yellow-face": {
         "hex": "#fdca3a",
         "alpha": 1
+      },
+      "category-yellow-edge": {
+        "hex": "#d9aa17",
+        "alpha": 0.4
       },
       "category-yellow-ink": {
         "hex": "#4d3a02",
@@ -4269,6 +4385,10 @@ export default {
         "hex": "#ffa28d",
         "alpha": 1
       },
+      "category-coral-edge": {
+        "hex": "#ec4e2f",
+        "alpha": 0.4
+      },
       "category-coral-ink": {
         "hex": "#721503",
         "alpha": 1
@@ -4280,6 +4400,10 @@ export default {
       "category-blue-face": {
         "hex": "#9edafe",
         "alpha": 1
+      },
+      "category-blue-edge": {
+        "hex": "#1cb8fc",
+        "alpha": 0.4
       },
       "category-blue-ink": {
         "hex": "#04435e",
@@ -4293,6 +4417,10 @@ export default {
         "hex": "#b4abfd",
         "alpha": 1
       },
+      "category-purple-edge": {
+        "hex": "#8a70fc",
+        "alpha": 0.4
+      },
       "category-purple-ink": {
         "hex": "#3d2b7c",
         "alpha": 1
@@ -4304,6 +4432,10 @@ export default {
       "category-cobalt-face": {
         "hex": "#8eb8fd",
         "alpha": 1
+      },
+      "category-cobalt-edge": {
+        "hex": "#4187fc",
+        "alpha": 0.4
       },
       "category-cobalt-ink": {
         "hex": "#0b3880",
@@ -4317,6 +4449,10 @@ export default {
         "hex": "#59e7fe",
         "alpha": 1
       },
+      "category-teal-edge": {
+        "hex": "#1ac6de",
+        "alpha": 0.4
+      },
       "category-teal-ink": {
         "hex": "#05454e",
         "alpha": 1
@@ -4329,6 +4465,10 @@ export default {
         "hex": "#fec397",
         "alpha": 1
       },
+      "category-orange-edge": {
+        "hex": "#fd8d18",
+        "alpha": 0.4
+      },
       "category-orange-ink": {
         "hex": "#5d3003",
         "alpha": 1
@@ -4340,6 +4480,10 @@ export default {
       "category-pink-face": {
         "hex": "#ffa2d7",
         "alpha": 1
+      },
+      "category-pink-edge": {
+        "hex": "#e253ae",
+        "alpha": 0.4
       },
       "category-pink-ink": {
         "hex": "#68154c",
@@ -4465,6 +4609,18 @@ export default {
       },
       "text-inverse": {
         "hex": "#070707",
+        "alpha": 1
+      },
+      "text-inverse-secondary": {
+        "hex": "#070707",
+        "alpha": 0.75
+      },
+      "fill-inverse": {
+        "hex": "#070707",
+        "alpha": 0.15
+      },
+      "track-off": {
+        "hex": "#585858",
         "alpha": 1
       },
       "border-subtle": {
@@ -4599,6 +4755,10 @@ export default {
         "hex": "#7bee98",
         "alpha": 1
       },
+      "category-green-edge": {
+        "hex": "#25d367",
+        "alpha": 0.4
+      },
       "category-green-ink": {
         "hex": "#054a20",
         "alpha": 1
@@ -4610,6 +4770,10 @@ export default {
       "category-yellow-face": {
         "hex": "#fdca3a",
         "alpha": 1
+      },
+      "category-yellow-edge": {
+        "hex": "#d9aa17",
+        "alpha": 0.4
       },
       "category-yellow-ink": {
         "hex": "#4d3a02",
@@ -4623,6 +4787,10 @@ export default {
         "hex": "#ffa28d",
         "alpha": 1
       },
+      "category-coral-edge": {
+        "hex": "#ec4e2f",
+        "alpha": 0.4
+      },
       "category-coral-ink": {
         "hex": "#721503",
         "alpha": 1
@@ -4634,6 +4802,10 @@ export default {
       "category-blue-face": {
         "hex": "#9edafe",
         "alpha": 1
+      },
+      "category-blue-edge": {
+        "hex": "#1cb8fc",
+        "alpha": 0.4
       },
       "category-blue-ink": {
         "hex": "#04435e",
@@ -4647,6 +4819,10 @@ export default {
         "hex": "#b4abfd",
         "alpha": 1
       },
+      "category-purple-edge": {
+        "hex": "#8a70fc",
+        "alpha": 0.4
+      },
       "category-purple-ink": {
         "hex": "#3d2b7c",
         "alpha": 1
@@ -4658,6 +4834,10 @@ export default {
       "category-cobalt-face": {
         "hex": "#8eb8fd",
         "alpha": 1
+      },
+      "category-cobalt-edge": {
+        "hex": "#4187fc",
+        "alpha": 0.4
       },
       "category-cobalt-ink": {
         "hex": "#0b3880",
@@ -4671,6 +4851,10 @@ export default {
         "hex": "#59e7fe",
         "alpha": 1
       },
+      "category-teal-edge": {
+        "hex": "#1ac6de",
+        "alpha": 0.4
+      },
       "category-teal-ink": {
         "hex": "#05454e",
         "alpha": 1
@@ -4683,6 +4867,10 @@ export default {
         "hex": "#fec397",
         "alpha": 1
       },
+      "category-orange-edge": {
+        "hex": "#fd8d18",
+        "alpha": 0.4
+      },
       "category-orange-ink": {
         "hex": "#5d3003",
         "alpha": 1
@@ -4694,6 +4882,10 @@ export default {
       "category-pink-face": {
         "hex": "#ffa2d7",
         "alpha": 1
+      },
+      "category-pink-edge": {
+        "hex": "#e253ae",
+        "alpha": 0.4
       },
       "category-pink-ink": {
         "hex": "#68154c",
@@ -5208,7 +5400,53 @@ export default {
       "popover-arrow": 12,
       "calendar": 284,
       "calendar-day": 36,
-      "icon-send": 15
+      "icon-send": 15,
+      "dial-tick": 3,
+      "app-tile-min": 132,
+      "auto-layout-h-c": 18,
+      "canvas-handle": 7,
+      "guide-arm": 9,
+      "rotate-handle-offset": 26,
+      "card-bleed-xs": 7,
+      "card-bleed-lg": 19,
+      "tile-h-lg": 76,
+      "tile-glyph-sm": 60,
+      "tile-glyph-md": 68,
+      "code-line-sm": 18,
+      "plane-thumb-active": 18,
+      "swatch-dot": 7,
+      "color-tile-xs": 104,
+      "color-tile-sm": 136,
+      "color-tile-md": 176,
+      "color-tile-lg": 224,
+      "composer-max-h": 240,
+      "thinking-max-h": 240,
+      "tool-call-max-h": 320,
+      "pin-stroke-sm": 3,
+      "pin-stroke-lg": 5,
+      "gradient-track-md": 26,
+      "stop-handle": 18,
+      "kbd-icon-xs": 11,
+      "kbd-icon-md": 13,
+      "kbd-icon-lg": 15,
+      "tree-row-sm": 26,
+      "list-badge-w": 72,
+      "otp-caret-sm": 18,
+      "otp-caret-md": 22,
+      "otp-caret-lg": 26,
+      "paint-well-sm": 68,
+      "paint-well-md": 72,
+      "severity-w": 3,
+      "order-badge": 18,
+      "slider-track-lg": 18,
+      "level-w": 3,
+      "level-0": 5,
+      "theme-swatches-h": 18,
+      "toast-line": 18,
+      "pad-box-md": 72,
+      "tree-pad-1": 24,
+      "tree-pad-2": 30,
+      "tree-pad-3": 36
     },
     "hit-min": 24,
     "row": {

@@ -23,6 +23,9 @@ const fixed = {
   'text-tertiary': 'Metadata, placeholders and hints. Use as `text-text-tertiary`.',
   'text-disabled': 'Text and icons of a disabled control. It is not measured for contrast.',
   'text-inverse': 'Text and icons on `surface-inverse` and other deep fills.',
+  'text-inverse-secondary': 'Secondary text and icons on `surface-inverse` and other deep fills.',
+  'fill-inverse': 'Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`.',
+  'track-off': 'Track of a switch that is off.',
   'border-subtle': 'Faintest line: dividers inside a surface and the resting edge of a card.',
   border: 'Default line: field outlines, table rules and separators.',
   'border-strong': 'Emphasized line: a focused edge, a selected outline or a divider that must stay visible.',
@@ -68,6 +71,7 @@ for (const tone of Object.keys(tones)) for (const suffix of ['', 'text', 'wash',
 for (const h of categoryHues) {
   entries[`category-${h}`] = `Mark for the ${h} category: a dot, tile or chip accent. The name beside a dot is set in \`text\`.`;
   entries[`category-${h}-face`] = `Pale face of a ${h} category chip or tile.`;
+  entries[`category-${h}-edge`] = `Border of a ${h} category chip or tile.`;
   entries[`category-${h}-ink`] = `Ink on \`category-${h}-face\`.`;
 }
 
@@ -86,7 +90,7 @@ export const semanticGroups = {
 export function semanticGroupOf(name) {
   if (/^(bg|surface|scrim)(-|$)/.test(name)) return 'surface';
   if (name.startsWith('text')) return 'text';
-  if (/^(border|fill|focus-ring)/.test(name)) return 'line';
+  if (/^(border|fill|focus-ring|track)/.test(name)) return 'line';
   if (/^(success|warning|danger|info)(-|$)/.test(name)) return 'status';
   if (name.startsWith('category-')) return 'category';
   if (name.startsWith('syntax-')) return 'syntax';

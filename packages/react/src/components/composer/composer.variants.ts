@@ -14,7 +14,7 @@ export const composerVariants = cva([
 
 /** The text: 12px start and end, 12px above and none below (the footer owns the space under it), 13px body. */
 export const composerInputVariants = cva(
-  'block max-h-240 min-h-48 w-full resize-none border-0 bg-transparent px-12 pt-12 pb-0 [[data-slot=composer-context]+&]:pt-16 text-body text-text outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+  'block max-h-composer-max-h min-h-48 w-full resize-none border-0 bg-transparent px-12 pt-12 pb-0 [[data-slot=composer-context]+&]:pt-16 text-body text-text outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
 );
 
 /** The attachment block at the top inside the box: the image row, then the file-chip row below it, 10px apart; 12px start, end and top like the text. The text below it gets 16px top padding, a clear break from the attachments. */
@@ -39,7 +39,7 @@ export const composerSubmitVariants = cva('flex shrink-0 items-center gap-6');
 /** An image attachment above the box: a 56px rounded thumbnail (object-cover) with the remove button on its corner. */
 export const composerImageVariants = cva('group/image relative inline-block size-56 shrink-0 overflow-hidden rounded-lg bg-surface-muted shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]');
 export const composerImageImgVariants = cva('size-full object-cover');
-export const composerImageRemoveVariants = cva('absolute end-4 top-4 inline-grid size-20 place-items-center rounded-full bg-surface-inverse text-text-inverse outline-none transition-control hover:opacity-80 focus-visible:shadow-focus [&_svg]:size-icon-xs');
+export const composerImageRemoveVariants = cva('absolute end-4 top-4 inline-grid size-20 place-items-center rounded-full bg-surface-inverse text-text-inverse outline-none transition-control hover:opacity-64 focus-visible:shadow-focus [&_svg]:size-icon-xs');
 
 /** The chips of the footer (a ghost sm Button): 13px normal weight tertiary, 8px sides, 14px glyphs, hover only fills. */
 export const composerChipVariants = cva('min-w-0 gap-4 px-8 font-normal text-text-tertiary hover:text-text-secondary [&_svg]:size-icon-sm [&_svg]:shrink-0');

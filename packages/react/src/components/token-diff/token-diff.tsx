@@ -24,7 +24,7 @@ export function TokenDiff({ rows, variant, radius, size, className, ...props }: 
       {rows.map((row, i) => (
         <div key={row.name} role="listitem" data-slot="token-diff-row" data-stripe={i % 2 === 1 ? '' : undefined} aria-label={`${row.name} changed from ${row.from} to ${row.to}`} className="contents">
           <span data-slot="token-diff-key" className={tokenDiffKeyVariants({ stripe: i % 2 === 1 })}>
-            <span data-slot="token-diff-name" className="min-w-0 truncate font-mono">{row.name}</span>
+            <span data-slot="token-diff-name" className="min-w-0 truncate tabular-nums">{row.name}</span>
             <span data-slot="token-diff-leader" aria-hidden className={tokenDiffLeaderVariants()} />
           </span>
           <del data-slot="token-diff-from" className={cn(tokenDiffFromVariants({ variant, radius }))}>{row.from}</del>

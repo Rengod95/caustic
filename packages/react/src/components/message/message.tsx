@@ -53,7 +53,7 @@ export function Message({ variant, radius, size, streaming = false, meta, onCopy
     <div data-slot="message" data-variant={variant ?? 'soft'} aria-busy={busy} className={cn('group/message', messageVariants({ variant, radius, size }), className)} {...props}>
       <div data-slot="message-body" data-streaming={streaming || undefined} className={messageBodyVariants({ streaming })}>{children}</div>
       {hasMeta && (
-        <div data-slot="message-meta" className="flex items-start gap-6 text-caption tracking-[var(--cs-text-prose-tracking)] text-text-tertiary group-data-[variant=solid]/message:text-text-inverse/70">
+        <div data-slot="message-meta" className="flex items-start gap-6 text-caption tracking-[var(--cs-text-prose-tracking)] text-text-tertiary group-data-[variant=solid]/message:text-text-inverse-secondary">
           {/* The identity mark is the ink DotOrb: it moves while the turn streams and stays still when done. */}
           <span data-slot="message-orb" aria-hidden className={messageOrbVariants()}>
             <DotOrb state="working" tone={variant === 'solid' ? 'current' : 'ink'} kind="progress" size={12} live={streaming} />
@@ -79,5 +79,5 @@ export type MessageCodeProps = ComponentProps<'code'>;
 
 /** Inline code inside agent prose. */
 export function MessageCode({ className, ...props }: MessageCodeProps) {
-  return <code data-slot="message-code" className={cn('rounded-sm bg-fill-pressed px-6 py-2 font-mono text-code group-data-[variant=solid]/message:bg-text-inverse/15', className)} {...props} />;
+  return <code data-slot="message-code" className={cn('rounded-sm bg-fill-pressed px-6 py-2 font-mono text-code group-data-[variant=solid]/message:bg-fill-inverse', className)} {...props} />;
 }

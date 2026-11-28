@@ -75,6 +75,85 @@
       "$type": "color",
       "$value": "{color.gray.50}",
       "$description": "Text and icons on `surface-inverse` and other deep fills."
+    },
+    "inverse-secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.995,
+          0,
+          0
+        ],
+        "alpha": 0.75,
+        "hex": "#fdfdfd"
+      },
+      "$description": "Secondary text and icons on `surface-inverse` and other deep fills."
+    }
+  },
+  "fill": {
+    "inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.995,
+          0,
+          0
+        ],
+        "alpha": 0.15,
+        "hex": "#fdfdfd"
+      },
+      "$description": "Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`."
+    },
+    "hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.13,
+          0,
+          0
+        ],
+        "alpha": 0.05,
+        "hex": "#070707"
+      },
+      "$description": "Translucent layer over any surface while the pointer is over it. Never define a separate hover color."
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.13,
+          0,
+          0
+        ],
+        "alpha": 0.08,
+        "hex": "#070707"
+      },
+      "$description": "Translucent layer over any surface while it is pressed."
+    },
+    "selected": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.13,
+          0,
+          0
+        ],
+        "alpha": 0.12,
+        "hex": "#070707"
+      },
+      "$description": "Translucent layer over a selected row, item or tab."
+    }
+  },
+  "track": {
+    "off": {
+      "$type": "color",
+      "$value": "{color.gray.500}",
+      "$description": "Track of a switch that is off."
     }
   },
   "border": {
@@ -119,50 +198,6 @@
         "hex": "#070707"
       },
       "$description": "Emphasized line: a focused edge, a selected outline or a divider that must stay visible."
-    }
-  },
-  "fill": {
-    "hover": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.13,
-          0,
-          0
-        ],
-        "alpha": 0.05,
-        "hex": "#070707"
-      },
-      "$description": "Translucent layer over any surface while the pointer is over it. Never define a separate hover color."
-    },
-    "pressed": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.13,
-          0,
-          0
-        ],
-        "alpha": 0.08,
-        "hex": "#070707"
-      },
-      "$description": "Translucent layer over any surface while it is pressed."
-    },
-    "selected": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "oklch",
-        "components": [
-          0.13,
-          0,
-          0
-        ],
-        "alpha": 0.12,
-        "hex": "#070707"
-      },
-      "$description": "Translucent layer over a selected row, item or tab."
     }
   },
   "focus": {
@@ -311,6 +346,20 @@
       "$value": "{color.green.100}",
       "$description": "Pale face of a green category chip or tile."
     },
+    "green-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.76,
+          0.2,
+          150
+        ],
+        "alpha": 0.4,
+        "hex": "#25d367"
+      },
+      "$description": "Border of a green category chip or tile."
+    },
     "green-ink": {
       "$type": "color",
       "$value": "{color.green.700}",
@@ -325,6 +374,20 @@
       "$type": "color",
       "$value": "{color.yellow.100}",
       "$description": "Pale face of a yellow category chip or tile."
+    },
+    "yellow-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.76,
+          0.151,
+          88
+        ],
+        "alpha": 0.4,
+        "hex": "#d9aa17"
+      },
+      "$description": "Border of a yellow category chip or tile."
     },
     "yellow-ink": {
       "$type": "color",
@@ -341,6 +404,20 @@
       "$value": "{color.coral.100}",
       "$description": "Pale face of a coral category chip or tile."
     },
+    "coral-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.64,
+          0.2,
+          33
+        ],
+        "alpha": 0.4,
+        "hex": "#ec4e2f"
+      },
+      "$description": "Border of a coral category chip or tile."
+    },
     "coral-ink": {
       "$type": "color",
       "$value": "{color.coral.700}",
@@ -355,6 +432,20 @@
       "$type": "color",
       "$value": "{color.blue.100}",
       "$description": "Pale face of a blue category chip or tile."
+    },
+    "blue-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.74,
+          0.152,
+          235
+        ],
+        "alpha": 0.4,
+        "hex": "#1cb8fc"
+      },
+      "$description": "Border of a blue category chip or tile."
     },
     "blue-ink": {
       "$type": "color",
@@ -371,6 +462,20 @@
       "$value": "{color.purple.100}",
       "$description": "Pale face of a purple category chip or tile."
     },
+    "purple-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.64,
+          0.199,
+          288
+        ],
+        "alpha": 0.4,
+        "hex": "#8a70fc"
+      },
+      "$description": "Border of a purple category chip or tile."
+    },
     "purple-ink": {
       "$type": "color",
       "$value": "{color.purple.700}",
@@ -385,6 +490,20 @@
       "$type": "color",
       "$value": "{color.cobalt.100}",
       "$description": "Pale face of a cobalt category chip or tile."
+    },
+    "cobalt-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.64,
+          0.1875,
+          260
+        ],
+        "alpha": 0.4,
+        "hex": "#4187fc"
+      },
+      "$description": "Border of a cobalt category chip or tile."
     },
     "cobalt-ink": {
       "$type": "color",
@@ -401,6 +520,20 @@
       "$value": "{color.teal.100}",
       "$description": "Pale face of a teal category chip or tile."
     },
+    "teal-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.76,
+          0.128,
+          210
+        ],
+        "alpha": 0.4,
+        "hex": "#1ac6de"
+      },
+      "$description": "Border of a teal category chip or tile."
+    },
     "teal-ink": {
       "$type": "color",
       "$value": "{color.teal.700}",
@@ -416,6 +549,20 @@
       "$value": "{color.orange.100}",
       "$description": "Pale face of a orange category chip or tile."
     },
+    "orange-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.75,
+          0.174,
+          58
+        ],
+        "alpha": 0.4,
+        "hex": "#fd8d18"
+      },
+      "$description": "Border of a orange category chip or tile."
+    },
     "orange-ink": {
       "$type": "color",
       "$value": "{color.orange.700}",
@@ -430,6 +577,20 @@
       "$type": "color",
       "$value": "{color.pink.100}",
       "$description": "Pale face of a pink category chip or tile."
+    },
+    "pink-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.66,
+          0.2,
+          345
+        ],
+        "alpha": 0.4,
+        "hex": "#e253ae"
+      },
+      "$description": "Border of a pink category chip or tile."
     },
     "pink-ink": {
       "$type": "color",
