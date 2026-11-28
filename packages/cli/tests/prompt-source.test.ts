@@ -1,12 +1,18 @@
 // `caustic prompt` source lookup: the app's own copy (caustic.json), the package's source, a registry folder.
 //   pnpm -s test:check
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { readComponentSource } from '../src/prompt.ts';
 import { sha256 } from '../src/registry/item.ts';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const bin = join(here, '../src/bin.ts');
+const tsx = join(here, '../../../node_modules/.bin/tsx');
 
 const tmp = () => mkdtempSync(join(tmpdir(), 'caustic-prompt-'));
 const config = (dir: string, installed: Record<string, unknown>) =>
@@ -41,5 +47,24 @@ describe('readComponentSource', () => {
   });
   it('returns undefined when nothing has the component', () => {
     assert.equal(readComponentSource('zz-nothing', tmp()), undefined);
+  });
+  it('reports a caustic.json that is not valid JSON, naming the file, instead of skipping it', () => {
+    const app = tmp();
+    writeFileSync(join(app, 'caustic.json'), '{ "formatVersion": ');
+    assert.throws(() => readComponentSource('button', app), /caustic\.json is not valid JSON/);
+  });
+  it('reports a caustic.json that exists but cannot be read, naming the file', () => {
+    const app = tmp();
+    mkdirSync(join(app, 'caustic.json'));
+    assert.throws(() => readComponentSource('button', app), /caustic\.json cannot be read/);
+  });
+  it('prints the error and exits 1 from the prompt command', () => {
+    const app = tmp();
+    writeFileSync(join(app, 'caustic.json'), '{ "formatVersion": ');
+    // The app folder is outside the repo, so tsx is run from the repo's node_modules, with the app as the working directory.
+    const r = spawnSync(tsx, [bin, 'prompt', 'button'], { encoding: 'utf8', cwd: app });
+    assert.equal(r.status, 1, r.stderr);
+    assert.match(r.stderr, /caustic: caustic\.json is not valid JSON/);
+    assert.equal(r.stdout, '');
   });
 });
