@@ -13,4 +13,4 @@ for (const file of ['styles.css', 'icons/drawn-check.css']) {
   mkdirSync(dirname(join(root, 'dist', file)), { recursive: true });
   cpSync(join(root, 'src', file), join(root, 'dist', file));
 }
-console.log('built packages/react/dist');
+process.stdout.write('built packages/react/dist\n');

@@ -69,6 +69,23 @@ const pageCurrent = 'bg-surface-raised font-semibold text-text shadow-[inset_0_0
 const noSelectedKeys: string[] = [];
 const colWidth = (w?: number): CSSProperties | undefined => (w === null || w === undefined ? undefined : cssVars({ '--col-w': `${w}px` }));
 
+/**
+ * Text of a cell value. Primitives read as String() gives them, null and undefined as nothing. A Date keeps its own
+ * toString; other objects and arrays are written as JSON, since their default text is "[object Object]". JSON throws on
+ * a circular value or a nested BigInt, so those fall back to the default object text.
+ */
+function cellText(value: unknown): string {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint' || typeof value === 'symbol') return String(value);
+  if (value instanceof Date) return value.toString();
+  try {
+    return JSON.stringify(value) ?? '';
+  } catch {
+    return Object.prototype.toString.call(value);
+  }
+}
+
 /** Data table: toolbar, row selection, sortable columns, row actions and a footer with summary and pager. */
 export function Table({
   columns, rows, renderCell, rowLabel, rowActions, toolbar, selectable = false, selectionMode = 'none', onRowActivate, dividers = true, selectedKeys, defaultSelectedKeys = noSelectedKeys, onSelectedKeysChange,
@@ -77,7 +94,7 @@ export function Table({
   const [selected, setSelected] = useControllableState<string[]>({ value: selectedKeys, defaultValue: defaultSelectedKeys, onChange: onSelectedKeysChange });
   const allOn = rows.length > 0 && rows.every(r => selected.includes(r.id));
   const someOn = rows.some(r => selected.includes(r.id));
-  const nameOf = (row: TableRow) => rowLabel?.(row) ?? String(row[columns[0]?.key ?? 'id'] ?? row.id);
+  const nameOf = (row: TableRow) => rowLabel?.(row) ?? cellText(row[columns[0]?.key ?? 'id'] ?? row.id);
   const toggleRow = (id: string) => setSelected(selected.includes(id) ? selected.filter(k => k !== id) : [...selected, id]);
   const single = selectionMode === 'single';
   const pickable = single || onRowActivate !== undefined;
@@ -171,7 +188,7 @@ export function Table({
                   )}
                   {columns.map(col => (
                     <td key={col.key} data-slot="table-cell" className={cn(cell, col.align === 'end' ? 'text-end tabular-nums' : 'text-start')}>
-                      {renderCell ? renderCell(row, col) : String(row[col.key] ?? '')}
+                      {renderCell ? renderCell(row, col) : cellText(row[col.key])}
                     </td>
                   ))}
                   {rowActions && <td data-slot="table-cell" className={cell}>{rowActions(row)}</td>}
