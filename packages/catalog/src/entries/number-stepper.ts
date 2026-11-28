@@ -33,7 +33,7 @@ export default defineEntry({
     notes: [
       'The input is a spinbutton named by Field (or aria-label). The buttons are named by decrementLabel and incrementLabel (default Decrease and Increase) and stay out of the tab order: the arrow keys step.',
       'aria-invalid is always written: "true" while the text is an invalid draft or invalid is set, "false" otherwise.',
-      'reserved sets aria-busy="true" and keeps the input focusable (aria-readonly="true"); disabled uses the native disabled attribute.',
+      'readOnly keeps the input focusable with readOnly and aria-readonly="true" and disables the step buttons; disabled uses the native disabled attribute.',
     ],
   },
   props: {

@@ -29,7 +29,8 @@ export default defineEntry({
     ],
   },
   props: {
-    tracks: 'Controlled tracks. size is null for auto. When uncontrolled, the list starts as 1fr, 240px, Auto.',
+    tracks: 'Controlled tracks. size is null for auto.',
+    defaultTracks: 'Uncontrolled initial tracks; unset starts as 1fr, 240px, Auto.',
     heading: 'Optional heading above the list.',
     footer: 'Layout space under the list for your own action, such as a Button "Add column". The component draws no add action.',
     trackLabel: 'aria-label of the size field of track index (1-based), e.g. n => "Track " + n. Required; no built-in default.',

@@ -20997,7 +20997,7 @@
             }
           ],
           "required": false,
-          "description": "Uncontrolled initial tracks: 1fr, 240px, Auto."
+          "description": "Uncontrolled initial tracks; unset starts as 1fr, 240px, Auto."
         },
         "disabled": {
           "type": "boolean",
@@ -21040,7 +21040,7 @@
         "tracks": {
           "type": "TrackList",
           "required": false,
-          "description": "Controlled tracks. size is null for auto. When uncontrolled, the list starts as 1fr, 240px, Auto."
+          "description": "Controlled tracks. size is null for auto."
         },
         "unitLabel": {
           "type": "(index: number) => string",
@@ -21072,7 +21072,7 @@
               }
             ],
             "required": false,
-            "description": "Uncontrolled initial tracks: 1fr, 240px, Auto."
+            "description": "Uncontrolled initial tracks; unset starts as 1fr, 240px, Auto."
           },
           "disabled": {
             "type": "boolean",
@@ -21120,7 +21120,7 @@
           "tracks": {
             "type": "TrackList",
             "required": false,
-            "description": "Controlled tracks. size is null for auto. When uncontrolled, the list starts as 1fr, 240px, Auto."
+            "description": "Controlled tracks. size is null for auto."
           },
           "unitLabel": {
             "type": "(index: number) => string",
@@ -27663,7 +27663,7 @@
         "notes": [
           "The input is a spinbutton named by Field (or aria-label). The buttons are named by decrementLabel and incrementLabel (default Decrease and Increase) and stay out of the tab order: the arrow keys step.",
           "aria-invalid is always written: \"true\" while the text is an invalid draft or invalid is set, \"false\" otherwise.",
-          "reserved sets aria-busy=\"true\" and keeps the input focusable (aria-readonly=\"true\"); disabled uses the native disabled attribute."
+          "readOnly keeps the input focusable with readOnly and aria-readonly=\"true\" and disables the step buttons; disabled uses the native disabled attribute."
         ]
       },
       "flags": {
@@ -28561,7 +28561,7 @@
           "type": "'solid' | 'soft' | 'outline' | 'ghost'",
           "default": "ghost",
           "required": false,
-          "description": "ghost (default) is the bare row. solid is a surface.raised panel with a border.subtle hairline (for a hue, its border 6). soft is the tone soft 3 panel. outline has no fill and a tone border 6 edge. Every panel insets the row by 6px.",
+          "description": "ghost (default) is the bare row. solid is a raised surface panel with a subtle hairline. soft is a muted surface panel with no edge. outline has no fill and a border edge. Every panel insets the row by 6px.",
           "values": [
             "solid",
             "soft",
@@ -28745,7 +28745,7 @@
             "type": "'solid' | 'soft' | 'outline' | 'ghost'",
             "default": "ghost",
             "required": false,
-            "description": "ghost (default) is the bare row. solid is a surface.raised panel with a border.subtle hairline (for a hue, its border 6). soft is the tone soft 3 panel. outline has no fill and a tone border 6 edge. Every panel insets the row by 6px.",
+            "description": "ghost (default) is the bare row. solid is a raised surface panel with a subtle hairline. soft is a muted surface panel with no edge. outline has no fill and a border edge. Every panel insets the row by 6px.",
             "values": [
               "solid",
               "soft",
@@ -28764,7 +28764,7 @@
             "ghost"
           ],
           "default": "ghost",
-          "description": "ghost (default) is the bare row. solid is a surface.raised panel with a border.subtle hairline (for a hue, its border 6). soft is the tone soft 3 panel. outline has no fill and a tone border 6 edge. Every panel insets the row by 6px."
+          "description": "ghost (default) is the bare row. solid is a raised surface panel with a subtle hairline. soft is a muted surface panel with no edge. outline has no fill and a border edge. Every panel insets the row by 6px."
         },
         "radius": {
           "values": [

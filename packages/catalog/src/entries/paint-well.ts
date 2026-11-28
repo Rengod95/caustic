@@ -32,7 +32,7 @@ export default defineEntry({
     ],
   },
   props: {
-    variant: 'ghost (default) is the bare row. solid is a surface.raised panel with a border.subtle hairline (for a hue, its border 6). soft is the tone soft 3 panel. outline has no fill and a tone border 6 edge. Every panel insets the row by 6px.',
+    variant: 'ghost (default) is the bare row. solid is a raised surface panel with a subtle hairline. soft is a muted surface panel with no edge. outline has no fill and a border edge. Every panel insets the row by 6px.',
     radius: 'Corner radius of the row panel, by radius token. Default none (a bare row).',
     size: 'Row height: xs 32, sm 36, md 40, lg 44 (the Input heights). The hex Input and the alpha NumberField use the same size and type step: xs 12px medium, sm and md 13px, lg 15px, all in the sans face, with the hex text uppercase. The swatch is 16, 20, 20, 24px. The Detach button stays xs, except at lg, where it is sm.',
     describedBy: 'Id of the error or hint text for each field, set by your code (aria-describedby on the field input).',
@@ -62,7 +62,7 @@ export default defineEntry({
     onDetach: 'Detach is pressed on a bound row.',
   },
   variants: {
-    variant: 'ghost (default) is the bare row. solid is a surface.raised panel with a border.subtle hairline (for a hue, its border 6). soft is the tone soft 3 panel. outline has no fill and a tone border 6 edge. Every panel insets the row by 6px.',
+    variant: 'ghost (default) is the bare row. solid is a raised surface panel with a subtle hairline. soft is a muted surface panel with no edge. outline has no fill and a border edge. Every panel insets the row by 6px.',
     radius: 'Corner radius of the row panel, by radius token. Default none (a bare row).',
   },
 });
