@@ -129,6 +129,11 @@ describe('axe', () => {
     if (!harness) throw new Error('harness is not started');
     const page = await harness.newPage({ theme });
     const rows: Row[] = [];
+    // React reports unknown DOM props and event handlers as console errors: a render that logs one is a failure (rule react-warning).
+    const warnings: string[] = [];
+    page.on('console', message => {
+      if (message.type() === 'error' || message.type() === 'warning') warnings.push(message.text().split('\n')[0] ?? '');
+    });
     try {
       await page.addScriptTag({ path: AXE_PATH });
       const waived = waivedSlots(id);
@@ -146,6 +151,7 @@ describe('axe', () => {
           rows.push(errorRow(id, theme, where, error));
         }
       }
+      for (const text of new Set(warnings)) rows.push({ id, theme, where: 'console', rule: 'react-warning', status: 'blocking', target: text });
     } finally {
       await page.close();
     }
