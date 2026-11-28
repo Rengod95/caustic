@@ -111,33 +111,226 @@ Caustic의 정보는 아래 원본에 나뉘어 있다. 에이전트는 위에�
 
 ### 3.2 상황에서 컴포넌트로
 
-| 상황 | 컴포넌트 |
+세 단계로 좁힌다. 먼저 하려는 일의 큰 갈래(의도)를 고르고, 그 갈래의 표에서 가장 가까운 상황을 찾고, 그 줄의 후보 묶음에서 가르는 신호로 하나를 정한다. 후보 묶음은 답이 아니라 살펴볼 범위다. 묶음 안의 컴포넌트는 `caustic show <id…>`로 나란히 놓고 `consider`의 `when`을 읽은 뒤 정한다.
+
+같은 묶음은 CLI로도 얻는다. `caustic find "<일>"`은 일을 말로 적으면 후보를 순위로 돌려주고, `caustic roles <역할>`은 그 역할을 맡는 컴포넌트와 그 역할에도 맞는 컴포넌트를 모두 보여 준다. 아래 표와 CLI가 다르면 CLI를 따른다.
+
+#### 1단계: 의도
+
+| 의도 | 볼 곳 | 역할(`caustic roles <역할>`) | 마지막 판단표 |
+|---|---|---|---|
+| 명령을 실행하게 한다 | 가 | `action.primary`, `action.secondary`, `action.icon`, `action.group` | 3.3 명령 |
+| 여럿 가운데 고르게 한다 | 나 | `choice.single`, `choice.multi`, `choice.toggle`, `input.pick` | 3.3 선택 |
+| 값을 적어 넣게 한다 | 다 | `input.text`, `input.number`, `input.date`, `input.color`, `input.file`, `layout.form` | 3.3 글 입력, 3.3 숫자 |
+| 정보를 보여 준다 | 라 | `display.status`, `display.identity`, `display.metric`, `display.data`, `display.code`, `display.change`, `collection.list`, `collection.tree` | 3.3 목록과 표 |
+| 상태를 알리거나 기다리게 한다 | 마 | `feedback.inline`, `feedback.transient`, `feedback.progress`, `feedback.empty`, `feedback.findings` | 3.3 알림과 기다림 |
+| 다른 곳으로 옮겨 가게 한다 | 바 | `navigation.global`, `navigation.local`, `navigation.steps` | 3.3 이동 |
+| 내용 위에 띄운다 | 사 | `overlay.modal`, `overlay.anchored`, `overlay.hint` | 3.3 오버레이 |
+| 내용을 담고 나눈다 | 아 | `layout.container`, `layout.structure` | 3.3 묶음 |
+| 에이전트와 함께 일한다 | 자 | `agent.conversation`, `agent.plan`, `agent.request` | |
+| 디자인을 편집한다 | 차 | `property.editor`, `property.panel`, `display.token`, `canvas.annotation`, `canvas.control` | |
+
+한 화면 요소가 두 의도에 걸치면 사람이 그 요소로 무엇을 하는지를 먼저 본다. 누르면 무언가 실행되면 명령이고, 값이 남으면 선택이나 입력이고, 보이는 내용이 바뀌면 이동이다.
+
+#### 2단계: 상황과 후보 묶음
+
+**가. 명령을 실행하게 한다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 영역의 주 동작 하나(저장, 실행, 만들기) | `button`, `icon-button` | 글 라벨이 있어야 뜻이 통하는가. 주 동작은 한 영역에 하나만 `solid`로 둔다. |
+| 주 동작 옆의 보조 동작(취소, 뒤로, 더 보기) | `button`, `icon-button`, `menu` | 보조 동작이 몇 개인가. 둘까지는 나란히 두고, 그보다 많으면 접는다. |
+| 도구 줄이나 행 안의 조용한 명령 | `icon-button`, `button`, `button-group`, `toggle-group` | 아이콘만으로 뜻이 통하는가. 누른 뒤 눌린 상태가 남는가. |
+| 관련 명령 여럿을 한 덩어리로 묶는다 | `button-group`, `toggle-group`, `floating-bar`, `menu` | 상태가 남는가. 내용 위에 떠 있는가. 모두 늘 보여야 하는가. |
+| 한 대상에 딸린 명령 목록 | `menu`, `popover`, `button-group` | 목록인가, 조작하는 패널인가. 자주 쓰는 명령이 한둘뿐인가. |
+| 어디서나 명령을 찾아 실행한다 | `command-palette`, `menu`, `combobox` | 앱 전체의 명령인가, 대상 하나의 명령인가. 고른 것이 값으로 남는가. |
+| 줄이나 카드 전체를 눌러 열거나 이동한다 | `list-row-button`, `list`, `app-tile`, `list-navigation` | 한 줄인가 묶음인가. 카드 모양인가. 갈 곳의 목록인가. |
+| 값을 복사하게 한다 | `copy-line`, `list-description`, `icon-button` | 복사할 값 자체가 내용인가, 사실 목록의 한 값인가. |
+| 되돌리기 어려운 동작을 확인받는다 | `dialog`, `popover`, `toast`, `button` | 하던 일을 멈추고 물어야 하는가. 실행한 뒤 되돌리기를 줄 수 있는가. |
+| 빠른 선택지나 제안을 눌러 실행한다 | `chip`, `button`, `choice-group` | 누르면 실행되는가, 켜진 상태로 남는가. 선택지에 설명이 붙는가. |
+
+**나. 여럿 가운데 고르게 한다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 하나를 고르고 선택지가 적다 | `segmented-control`, `radio-group`, `choice-group`, `choice-tiles`, `toggle-group`, `select` | 선택지가 늘 보여야 하는가. 설명이 붙는가. 자리가 얼마나 좁은가. |
+| 하나를 고르고 선택지가 많다 | `select`, `combobox`, `list`, `menu`, `command-palette` | 일곱 개쯤을 넘는가. 적어서 걸러야 하는가. 고른 것이 값인가 명령인가. |
+| 여럿을 고른다 | `checkbox`, `choice-group`, `choice-tiles`, `toggle-group`, `chip`, `tag-input`, `list` | 선택지가 정해져 있는가, 자유로 적는가. 글인가 아이콘인가. 줄마다 내용이 많은가. |
+| 하나를 켜고 끈다 | `switch`, `checkbox`, `icon-button`, `chip`, `toggle-group` | 바로 적용되는가, 저장할 때 적용되는가. 양식인가 도구 줄인가. |
+| 보기나 모드를 바꾼다 | `segmented-control`, `tabs`, `toggle-group`, `select` | 같은 내용의 보기만 바뀌는가, 아래 패널 전체가 바뀌는가. |
+| 목록을 거른다 | `chip`, `segmented-control`, `select`, `combobox`, `checkbox`, `input` | 기준이 몇 개인가. 여러 기준을 함께 켜는가. 글로 찾는가. |
+| 선택지마다 설명, 값, 그림이 붙는다 | `choice-group`, `choice-tiles`, `radio-group`, `list`, `theme-gallery` | 한 줄 설명인가, 같은 크기 타일인가, 미리보기 그림인가. |
+| 행을 골라 한꺼번에 처리한다 | `table`, `list`, `checkbox`, `floating-bar` | 열을 비교하는가. 고른 뒤의 명령을 어디에 띄우는가. |
+| 좁은 자리에서 열어서 고른다 | `select`, `combobox`, `picker-trigger`, `menu`, `date-picker` | 목록이 내장돼 있는가, 내가 만든 패널을 여는가. |
+| 아이콘으로 정렬이나 서식을 고른다 | `toggle-group`, `segmented-control`, `icon-button`, `alignment-pad` | 하나만 켜지는가, 여럿이 켜지는가. 격자 위치를 고르는가. |
+| 범위 안의 몇 단계 가운데 고른다 | `slider`, `segmented-control`, `radio-group` | 단계의 이름을 모두 읽혀야 하는가, 위치로 가늠하면 되는가. |
+| 에이전트가 낸 질문에 답을 고른다 | `choice-group`, `agent-request`, `radio-group`, `chip` | 고르면 바로 진행되는가. 승인과 거절이 함께 있는가. |
+
+**다. 값을 적어 넣게 한다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 짧은 글 한 줄 | `input`, `combobox`, `number-field`, `tag-input` | 자유로운 글인가. 제안 목록에서 맞춰야 하는가. 숫자인가. 값이 여럿인가. |
+| 긴 글 | `textarea`, `composer`, `input` | 양식의 한 칸인가, 에이전트에게 보내는 말인가. 한 줄에 들어가는가. |
+| 짧은 값 여러 개 | `tag-input`, `combobox`, `chip`, `textarea` | 자유로 적는가, 정해진 목록에서 고르는가. 보여 주기만 하는가. |
+| 정확한 숫자 | `number-field`, `number-stepper`, `input`, `slider` | 단위가 있는가. 끌거나 화살표로 바꾸는가. 단추로 한 단계씩 바꾸는가. 숫자 모양의 글(전화번호)인가. |
+| 범위에서 가늠하는 숫자 | `slider`, `number-field`, `number-stepper`, `angle-dial` | 느낌이 중요한가, 정확한 값이 중요한가. 각도인가. |
+| 자릿수가 정해진 코드 | `otp-input`, `input` | 칸이 자릿수대로 나뉘어야 하는가. |
+| 날짜나 기간 | `date-picker`, `calendar`, `input` | 양식 칸에서 여는가, 달력을 펼쳐 두는가. |
+| 색 | `color-picker`, `color-well`, `paint-well`, `channel-slider`, `gradient-editor`, `input` | 색을 고르는 패널인가, 지금 색을 보이는 칸인가. 채널마다 조절하는가. 그라디언트인가. |
+| 파일 | `file-upload`, `composer`, `button` | 올리는 진행을 줄마다 보여야 하는가. 대화에 붙이는 첨부인가. |
+| 검색어 | `input`, `combobox`, `command-palette` | 결과가 아래 목록으로 붙는가. 값을 고르는가, 명령을 실행하는가. |
+| 칸에 라벨, 도움말, 오류를 붙인다 | `field`, `caption`, `alert`, `section-header` | 칸 하나에 관한 것인가, 양식 전체에 관한 것인가. |
+| 설정 화면에서 라벨과 컨트롤을 짝짓는다 | `settings-list`, `list`, `field`, `section-header` | 행으로 이어지는 설정인가, 위에서 아래로 채우는 양식인가. |
+| 에이전트에게 보낼 말 | `composer`, `textarea`, `chip` | 보내기, 첨부, 모드 선택이 함께 있는가. 제안 문구를 눌러 채우는가. |
+
+**라. 정보를 보여 준다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 짧은 상태, 분류, 개수 | `badge`, `chip`, `kbd`, `avatar` | 읽기만 하는가, 누르거나 지울 수 있는가. 키인가. 사람인가. |
+| 누구인지 | `avatar`, `badge`, `list-description`, `message` | 그림으로 충분한가. 이름과 역할을 글로 적어야 하는가. |
+| 한 대상의 사실 여러 개 | `list-description`, `table`, `card`, `well-card`, `settings-list` | 이름과 값의 짝인가. 숫자 하나가 중심인가. 값을 바꿀 수 있는가. |
+| 여러 대상을 비교한다 | `table`, `list`, `card`, `app-tile` | 열이 여럿인가. 정렬하거나 골라야 하는가. 카드 하나가 한 대상인가. |
+| 같은 모양의 항목이 이어진다 | `list`, `table`, `list-navigation`, `timeline`, `settings-list` | 항목이 내용인가, 갈 곳인가, 시간 순서인가, 설정인가. |
+| 중첩된 계층 | `activity-tree`, `layer-tree`, `list-navigation`, `accordion` | 무엇의 계층인가(실행 단계, 디자인 레이어, 갈 곳, 접는 구역). |
+| 숫자 하나를 강조한다 | `well-card`, `card`, `progress`, `badge`, `context-analytics` | 한도에 대한 측정인가. 추세나 맥락이 붙는가. 한 줄 안의 작은 숫자인가. |
+| 시간 순서의 기록 | `timeline`, `activity-tree`, `list`, `change-detail`, `stepper` | 이미 일어난 일인가, 앞으로 할 단계인가. 지금 진행 중인 실행인가. |
+| 코드나 명령 | `code-diff`, `copy-line`, `tool-call`, `kbd` | 바뀐 줄을 검토하는가. 복사할 한 줄인가. 실행된 도구의 결과인가. |
+| 바뀐 것의 전과 후 | `code-diff`, `token-diff`, `change-detail`, `timeline` | 코드인가, 토큰 값인가, 속성 변경 목록인가, 개정의 이력인가. |
+| 단축키 | `kbd`, `tooltip`, `menu` | 글 속에 적는가, 컨트롤에 올렸을 때 보이는가, 메뉴 항목 옆에 붙는가. |
+| 설명 문장 | `caption`, `section-header`, `field`, `tooltip`, `alert` | 늘 보이는가, 올렸을 때만 보이는가. 칸에 딸렸는가. 주의를 끌어야 하는가. |
+| 긴 내용을 나눠 보여 준다 | `pagination`, `scroll-area`, `table`, `accordion`, `tabs` | 쪽으로 끊는가, 이어서 스크롤하는가, 구역으로 접는가. |
+| 검사 결과 | `policy-findings`, `reading-order`, `alert`, `list`, `badge` | 심각도와 고치는 동작이 줄마다 붙는가. 결과가 하나뿐인가. |
+
+**마. 상태를 알리거나 기다리게 한다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 지금 맥락의 알림이 남아 있어야 한다 | `alert`, `field`, `badge`, `policy-findings` | 영역 전체에 관한 것인가, 칸 하나나 항목 하나에 관한 것인가. 여러 건인가. |
+| 방금 한 일의 결과를 알린다 | `toast`, `alert`, `badge`, `system-row` | 스스로 사라져도 되는가. 대화 기록의 한 줄로 남아야 하는가. |
+| 알리면서 결정을 받는다 | `dialog`, `agent-request`, `alert`, `popover` | 하던 일을 멈춰야 하는가. 묻는 쪽이 에이전트인가. 동작 단추 하나로 충분한가. |
+| 아직 아무것도 없다 | `empty-state`, `skeleton`, `alert`, `caption` | 정말 비어 있는가, 오는 중인가, 실패했는가. 다음 할 일을 줄 수 있는가. |
+| 기다리게 하고, 얼마나 됐는지 안다 | `progress`, `stepper`, `file-upload`, `activity-tree` | 양인가, 이름 붙은 단계인가. 항목마다 진행이 따로인가. |
+| 기다리게 하고, 얼마나 걸릴지 모른다 | `loading-indicator`, `skeleton`, `shimmer-text`, `thinking` | 올 내용의 배치를 아는가. 글 한 줄로 조용히 알리는가. 에이전트의 생각인가. |
+| 컨트롤 안에서 진행을 보인다 | `loading-indicator`, `button`, `shimmer-text` | 컨트롤이 바쁨 상태를 스스로 알리는가. 표시가 장식인가. |
+| 항목 하나의 상태 | `badge`, `chip`, `progress`, `tool-call`, `list` | 짧은 말인가, 진행 정도인가. 그 컴포넌트가 행의 상태 prop을 가졌는가. |
+| 한도에 대한 측정 | `progress`, `context-analytics`, `well-card`, `badge` | 막대나 고리로 보이는가. 구성 내역이 필요한가. |
+| 입력값을 검증한 결과 | `field`, `alert`, `toast`, `input` | 칸 옆에 붙는가, 양식 위에 모으는가. 보낸 뒤에 알게 되는가. |
+| 에이전트가 일하는 중이다 | `thinking`, `tool-call`, `shimmer-text`, `activity-tree`, `loading-indicator` | 생각인가, 도구 실행인가, 여러 단계의 계획인가. |
+
+**바. 다른 곳으로 옮겨 가게 한다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 앱의 큰 영역 사이 | `list-navigation`, `side-panel`, `tabs`, `command-palette` | 갈 곳이 몇 개인가. 옆 기둥에 늘 보이는가. 단축키로 건너뛰는가. |
+| 한 영역 안의 형제 보기 사이 | `tabs`, `segmented-control`, `list-navigation`, `accordion` | 패널 전체가 바뀌는가. 보기만 바뀌는가. 여러 구역을 함께 펴 두는가. |
+| 계층의 위와 아래 | `breadcrumb`, `screen-header`, `list-row-button`, `list-navigation` | 여러 단계를 거슬러 오르는가, 한 단계 뒤로만 가는가. 아래로 들어가는 줄인가. |
+| 긴 결과를 넘긴다 | `pagination`, `scroll-area`, `table` | 쪽 번호가 뜻이 있는가. 이어서 읽는 편이 나은가. |
+| 순서가 정해진 단계 | `stepper`, `tabs`, `timeline`, `progress` | 순서대로만 가는가, 자유로 오가는가. 지난 일의 기록인가. |
+| 다른 화면으로 가는 카드나 줄 | `app-tile`, `list-row-button`, `list`, `card` | 전체가 누를 대상 하나인가. 안에 다른 컨트롤이 있는가. |
+| 긴 쪽 안의 구역 사이 | `accordion`, `tabs`, `section-header`, `list-navigation` | 한 번에 한 구역만 보는가. 제목만 두고 이어서 읽는가. |
+
+**사. 내용 위에 띄운다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 컨트롤의 이름이나 짧은 힌트 | `tooltip`, `popover`, `kbd`, `caption` | 읽기만 하는가. 터치에서도 보여야 하는가. 늘 보여도 되는가. |
+| 트리거 옆의 작은 조작 패널 | `popover`, `menu`, `date-picker`, `color-picker`, `picker-trigger` | 안에 든 것이 목록인가 컨트롤인가. 그 용도의 선택기가 이미 있는가. |
+| 명령이나 선택지의 목록 | `menu`, `select`, `combobox`, `command-palette` | 명령인가 값인가. 검색이 필요한가. 트리거에 붙는가, 전역인가. |
+| 흐름을 멈추고 결정이나 입력을 받는다 | `dialog`, `sheet`, `agent-request`, `popover` | 뒤 화면을 가려야 하는가. 흐름 안에 두어도 되는가. |
+| 곁에서 하는 보조 작업 | `sheet`, `side-panel`, `dialog`, `popover` | 잠깐 열었다 닫는가, 계속 붙어 있는가. 뒤 화면을 보면서 하는가. |
+| 작업면 위에 떠 있는 도구 | `floating-bar`, `button-group`, `number-stepper`, `toggle-group` | 떠 있는 틀인가, 그 안에 놓는 컨트롤인가. |
+| 떠올랐다 사라지는 알림 | `toast`, `alert`, `tooltip` | 사람이 한 동작의 결과인가. 남아 있어야 하는가. |
+
+**아. 내용을 담고 나눈다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 화면이나 구역에 제목을 붙인다 | `screen-header`, `section-header`, `caption`, `breadcrumb` | 화면 맨 위인가, 구역 위인가. 뒤로 가기와 주 동작이 함께 있는가. |
+| 관련 내용을 한 덩어리로 묶는다 | `card`, `well-card`, `list`, `accordion`, `section-header` | 면이 있어야 읽히는가. 숫자 하나가 중심인가. 같은 모양의 행인가. 접어야 하는가. |
+| 카드를 격자로 놓는다 | `card`, `app-tile`, `choice-tiles`, `well-card`, `theme-gallery` | 누르면 이동하는가, 선택되는가, 읽기만 하는가. |
+| 접었다 편다 | `accordion`, `tabs`, `side-panel`, `sheet` | 쪽 안의 구역인가, 화면 옆의 영역인가. 여러 개를 함께 펴는가. |
+| 화면 옆의 영역 | `side-panel`, `sheet`, `resize-handle`, `list-navigation` | 붙어 있는가, 떠서 열리는가. 너비를 끌어서 바꾸는가. |
+| 영역을 나눈다 | `separator`, `section-header`, `resize-handle` | 간격만으로 나뉘는가. 선이 필요한가. 경계를 끌어야 하는가. |
+| 넘치는 내용을 담는다 | `scroll-area`, `pagination`, `accordion`, `tabs` | 이어서 읽는가, 끊어서 보는가, 나눠서 숨기는가. |
+| 양식을 배치한다 | `field`, `settings-list`, `section-header`, `separator` | 라벨이 칸 위에 오는가, 행의 왼쪽에 오는가. 묶음마다 제목이 필요한가. |
+
+**자. 에이전트와 함께 일한다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 말을 주고받는다 | `composer`, `message`, `system-row`, `avatar` | 사람이 적는 곳인가, 한 차례의 말인가, 시스템이 한 일의 기록인가. |
+| 에이전트가 지금 하는 일을 보인다 | `thinking`, `tool-call`, `activity-tree`, `shimmer-text`, `loading-indicator` | 생각인가, 도구 하나의 실행인가, 계획 아래 여러 실행인가. |
+| 에이전트가 승인이나 결정을 구한다 | `agent-request`, `choice-group`, `dialog`, `alert`, `code-diff`, `token-diff` | 대화 흐름 안에서 묻는가. 검토할 변경이 붙는가. 선택지 가운데 고르는가. |
+| 에이전트의 계획과 지난 기록 | `activity-tree`, `timeline`, `stepper`, `change-detail` | 진행 중인 실행인가, 끝난 이력인가, 앞으로의 단계인가. |
+| 에이전트가 만든 결과를 검토한다 | `code-diff`, `token-diff`, `change-detail`, `card`, `message` | 결과의 종류가 코드인가, 토큰인가, 속성 변경인가, 글인가. |
+| 다음에 할 일을 제안받는다 | `chip`, `choice-group`, `button`, `policy-findings` | 눌러서 입력창을 채우는가, 바로 실행하는가. 검사에서 나온 제안인가. |
+| 세션의 사용량을 보인다 | `context-analytics`, `progress`, `badge` | 구성 내역까지 보이는가, 한 줄 측정으로 충분한가. |
+| 세션 목록을 보인다 | `list-navigation`, `list`, `side-panel` | 세션 사이를 옮겨 가는가. 상태 표시가 줄마다 붙는가. |
+
+에이전트가 말하고, 계획하고, 묻고, 실행한 것에는 이 갈래의 컴포넌트를 먼저 본다. 범용 컴포넌트에 색을 입혀 에이전트를 나타내지 않는다.
+
+**차. 디자인을 편집한다**
+
+| 상황 | 후보 묶음 | 가르는 신호 |
+|---|---|---|
+| 위치, 크기, 배치 속성 | `position-size`, `auto-layout`, `alignment-pad`, `constraints-control`, `grid-tracks`, `number-field` | 속성 한 묶음을 통째로 다루는가, 값 하나만 다루는가. |
+| 모서리와 선 | `corner-radius`, `stroke-editor`, `number-field`, `slider` | 네 모서리나 네 변을 따로 다루는가. 값 하나인가. |
+| 색과 칠 | `color-picker`, `color-well`, `paint-well`, `channel-slider`, `gradient-editor`, `property-stack`, `stack-row` | 고르는 패널인가, 한 줄의 칠인가, 칠이 여러 겹인가. |
+| 글 속성 | `text-properties`, `font-options`, `select`, `number-field` | 글 구역 전체인가, 글꼴 축만인가, 값 하나인가. |
+| 움직임과 방향 | `easing-curve`, `angle-dial`, `number-field`, `slider` | 곡선을 그림으로 다루는가. 각도인가. |
+| 속성 묶음을 패널에 쌓는다 | `property-stack`, `stack-row`, `accordion`, `section-header`, `side-panel`, `inspector-bindings` | 겹이 쌓이는 목록인가, 접는 구역인가. 토큰과 묶인 값을 보이는가. |
+| 디자인 토큰을 보인다 | `color-tile`, `alias-chain`, `token-diff`, `inspector-bindings`, `badge` | 값과 대비인가, 가리키는 사슬인가, 바뀐 전후인가, 묶인 속성인가. |
+| 테마를 고른다 | `theme-gallery`, `choice-tiles`, `select` | 미리보기 그림이 필요한가. 이름만으로 고르는가. |
+| 검사와 접근성 | `policy-findings`, `reading-order`, `color-tile`, `alert` | 여러 건의 결과인가. 읽는 순서를 바꾸는가. 대비 값 하나인가. |
+| 캔버스 위의 표시 | `canvas-selection`, `canvas-guide`, `canvas-ruler`, `frame-label`, `canvas-comment` | 선택인가, 안내선인가, 눈금인가, 이름표인가, 사람이나 에이전트의 말인가. |
+| 캔버스 위의 조작 도구 | `floating-bar`, `number-stepper`, `icon-button`, `toggle-group` | 떠 있는 틀인가. 확대 비율인가. 도구 하나를 고르는가. |
+| 레이어 구조 | `layer-tree`, `list`, `list-navigation` | 캔버스 객체의 계층인가. 숨김, 잠금, 순서 바꾸기가 필요한가. |
+
+#### 3단계: 하나로 정하기
+
+- 후보가 둘 이상 남으면 3.3절의 판단표를 본다. 판단표가 없는 갈래는 후보를 `caustic show <id…> --depth full`로 펼쳐 `consider`와 `guidance`를 읽는다.
+- 후보 묶음에 범용 프리미티브와 그 상황을 위한 복합 컴포넌트가 함께 있으면 복합 컴포넌트를 먼저 본다(3.1절의 4).
+- 정한 뒤에는 놓일 자리를 확인한다. `caustic list --placement <자리>`로 그 자리에 흔히 놓이는 컴포넌트인지 본다.
+
+#### 표에 없는 상황에 응용하기
+
+표의 상황과 똑같지 않아도 된다. 가장 가까운 줄을 찾고, 아래 질문에 내 상황을 대입하면 같은 갈래의 다른 상황에서도 후보를 가를 수 있다. 가르는 신호는 대부분 이 질문들의 변형이다.
+
+| 질문 | 답에 따라 갈리는 쪽 |
 |---|---|
-| 명령 하나를 실행한다 | 글 라벨이 있으면 `button`, 아이콘만이면 `icon-button`, 관련 명령 여럿을 한 줄에 묶으면 `button-group`, 명령이 많아 접어 두면 `menu` |
-| 줄 전체가 단추인 목록 행 | `list-row-button` |
-| 한 줄 글을 받는다 | `input`. 라벨, 도움말, 오류는 `field`로 감싼다 |
-| 여러 줄 글을 받는다 | `textarea`. 에이전트에게 보내는 입력창은 `composer` |
-| 숫자를 받는다 | 3.3절의 숫자 표 |
-| 여럿 가운데 고른다 | 3.3절의 선택 표 |
-| 날짜를 고른다 | 양식 칸에서 열면 `date-picker`, 달력을 펼쳐 두면 `calendar` |
-| 파일을 받는다 | `file-upload` |
-| 짧은 상태나 개수를 붙인다 | `badge`. 누르거나 지울 수 있으면 `chip` |
-| 단축키를 보여 준다 | `kbd` |
-| 사람이나 에이전트를 나타낸다 | `avatar` |
-| 한 대상의 사실을 이름과 값으로 보여 준다 | `list-description` |
-| 여러 대상을 열로 비교한다 | `table` |
-| 시간 순서의 기록을 보여 준다 | `timeline` |
-| 복사할 명령이나 값을 보여 준다 | `copy-line` |
-| 무언가를 알린다, 기다리게 한다 | 3.3절의 알림 표 |
-| 다른 곳으로 옮겨 간다 | 3.3절의 이동 표 |
-| 내용 위에 띄운다 | 3.3절의 오버레이 표 |
-| 내용을 묶는다 | 3.3절의 묶음 표 |
-| 화면이나 구역에 제목을 붙인다 | 화면 맨 위는 `screen-header`, 구역 위는 `section-header`, 제목 아래 설명 한두 문장은 `caption` |
-| 영역을 나눈다 | 선은 `separator`, 끌어서 크기를 바꾸는 경계는 `resize-handle`, 스크롤 영역은 `scroll-area` |
-| 에이전트와 대화한다 | 입력은 `composer`, 한 차례의 말은 `message`, 생각은 `thinking`, 도구 실행은 `tool-call`, 승인이나 결정 요청은 `agent-request`, 실행 계획과 진행은 `activity-tree`, 시스템이 한 일 한 줄은 `system-row` |
-| 코드나 토큰이 바뀐 것을 보여 준다 | 코드는 `code-diff`, 토큰 값은 `token-diff`, 한 개정의 변경 목록은 `change-detail` |
+| 누른 뒤에 무엇이 남는가 | 아무것도 남지 않으면 명령, 값이 남으면 선택이나 입력, 보이는 내용이 바뀌면 이동이다. |
+| 몇 개인가 | 적으면 모두 펼쳐 보이고, 많으면 닫아 두거나 검색하게 한다. 선택지는 다섯 개와 일곱 개쯤이 경계다. |
+| 늘 보여야 하는가 | 늘 보이면 그 자리에 놓는 컴포넌트, 필요할 때만이면 오버레이나 접는 컴포넌트다. |
+| 언제 적용되는가 | 바로 적용되면 스위치나 토글 계열, 저장할 때 적용되면 양식 컨트롤이다. |
+| 얼마나 남아 있는가 | 상황이 바뀔 때까지 남으면 그 자리의 알림, 스스로 사라지면 떠오르는 알림이다. |
+| 하던 일을 멈춰야 하는가 | 멈춰야 하면 화면을 가리는 오버레이, 아니면 흐름 안이나 옆에 둔다. |
+| 내용의 모양이 무엇인가 | 한 줄, 이름과 값의 짝, 여러 열, 계층, 시간 순서에 따라 표시 컴포넌트가 갈린다. |
+| 어디에 놓이는가 | 양식, 도구 줄, 행 안, 옆 패널, 작업면 위에 따라 같은 일도 다른 컴포넌트가 맞는다. |
+| 양을 아는가 | 알면 진행 정도를, 모르면 도는 표시나 자리 표시를 쓴다. |
+| 범위가 어디까지인가 | 칸 하나, 항목 하나, 영역, 화면 전체에 따라 알림과 라벨을 붙이는 곳이 달라진다. |
+| 누가 만든 내용인가 | 에이전트가 만들거나 묻는 것이면 에이전트 갈래를 먼저 본다. |
+| 그 상황을 위한 컴포넌트가 이미 있는가 | 있으면 프리미티브를 조립하지 않는다. `caustic find`로 한 번 더 찾는다. |
+
+질문에 답해도 후보가 없으면 6.4절로 간다.
 
 ### 3.3 헷갈리는 묶음
+
+3.2절에서 후보 묶음까지 좁힌 뒤, 마지막 하나를 가를 때 보는 표다. 표의 한 줄은 그 상황에서 먼저 볼 컴포넌트이고, 카탈로그의 `consider`가 같은 판단을 컴포넌트마다 적어 둔다.
+
+**명령.**
+
+| 상황 | 컴포넌트 |
+|---|---|
+| 글 라벨이 있어야 뜻이 통한다 | `button` |
+| 아이콘만으로 뜻이 통하고 자리가 좁다 | `icon-button` |
+| 관련 명령 몇 개가 한 줄에 늘 보여야 하고, 눌린 상태는 남지 않는다 | `button-group` |
+| 누르면 켜진 상태로 남는다 | 명령이 아니라 선택이다. `toggle-group` |
+| 명령이 많거나 가끔 쓰여서 접어 둔다 | `menu` |
+| 줄 전체가 누를 대상이다 | `list-row-button` |
+| 작업면 위에 떠 있는 도구 줄이다 | `floating-bar` |
+| 앱 전체의 명령을 검색해 실행한다 | `command-palette` |
 
 **오버레이.** 위에서부터 묻고, 처음 "그렇다"가 나오는 줄을 쓴다.
 
@@ -171,6 +364,19 @@ Caustic의 정보는 아래 원본에 나뉘어 있다. 에이전트는 위에�
 | 자유로운 값 여럿을 적어 넣는다 | `tag-input` |
 | 고르면 아래 내용 전체가 바뀐다 | 선택이 아니라 이동이다. `tabs` |
 
+**글 입력.**
+
+| 상황 | 컴포넌트 |
+|---|---|
+| 자유로운 글 한 줄 | `input` |
+| 한 줄을 넘을 수 있는 글 | `textarea` |
+| 적은 글을 목록의 제안과 맞춘다 | `combobox` |
+| 짧은 값을 여러 개 적어 넣는다 | `tag-input` |
+| 자릿수마다 칸이 나뉜 코드 | `otp-input` |
+| 에이전트에게 보내는 말이고 보내기, 첨부, 모드가 붙는다 | `composer` |
+
+라벨, 도움말, 오류는 어느 쪽이든 `field`로 감싸서 붙인다.
+
 **숫자.**
 
 | 상황 | 컴포넌트 |
@@ -178,7 +384,7 @@ Caustic의 정보는 아래 원본에 나뉘어 있다. 에이전트는 위에�
 | 정확한 값을 적거나 끌어서 바꾼다 | `number-field` |
 | 작은 수량을 빼기와 더하기 단추로 바꾼다 | `number-stepper` |
 | 범위 안에서 위치로 가늠해 고른다 | `slider` |
-| 자릿수마다 칸이 나뉜 인증 번호 | `otp-input` |
+| 방향이나 회전을 돌려서 정한다 | `angle-dial` |
 
 **알림과 기다림.**
 
@@ -205,6 +411,19 @@ Caustic의 정보는 아래 원본에 나뉘어 있다. 에이전트는 위에�
 | 긴 결과를 쪽으로 넘긴다 | `pagination` |
 | 정해진 순서의 단계를 보여 준다 | `stepper`. 이미 일어난 일의 기록이면 `timeline` |
 
+**목록과 표.**
+
+| 상황 | 컴포넌트 |
+|---|---|
+| 한 대상의 사실을 이름과 값으로 보여 준다 | `list-description` |
+| 여러 대상을 열로 비교하거나 정렬한다 | `table` |
+| 같은 모양의 행이 이어지고 열이 필요 없다 | `list` |
+| 행이 갈 곳이다 | 표시가 아니라 이동이다. `list-navigation` |
+| 시간 순서가 뜻이 있다 | `timeline` |
+| 계층이 있다 | 실행 단계는 `activity-tree`, 디자인 레이어는 `layer-tree` |
+| 행마다 라벨과 컨트롤이 짝을 이룬다 | `settings-list` |
+| 짧은 상태나 개수를 한 항목에 붙인다 | `badge`. 누르거나 지울 수 있으면 `chip` |
+
 **묶음.**
 
 | 상황 | 컴포넌트 |
@@ -213,8 +432,8 @@ Caustic의 정보는 아래 원본에 나뉘어 있다. 에이전트는 위에�
 | 관련 내용을 머리, 본문, 바닥이 있는 한 면에 묶는다 | `card` |
 | 숫자 하나나 짧은 목록을 안쪽으로 파인 판에 강조한다 | `well-card` |
 | 카드 전체가 링크 하나이거나 동작 하나다 | `app-tile` |
-| 같은 모양의 행이 이어진다 | `list`. 열을 비교해야 하면 `table` |
-| 라벨과 컨트롤을 짝지은 설정 행이 이어진다 | `settings-list` |
+| 같은 모양의 행이 이어진다 | 묶음이 아니라 목록이다. 위의 목록과 표를 본다 |
+| 카드가 선택지다 | 묶음이 아니라 선택이다. `choice-group`이나 `choice-tiles` |
 | 긴 내용을 제목 달린 구역으로 접는다 | `accordion` |
 | 화면 옆에 붙은 영역의 틀이다 | `side-panel` |
 
@@ -489,9 +708,3 @@ Caustic은 `Box`나 `Stack` 같은 배치 전용 컴포넌트를 두지 않는�
 | 움직임이 토큰을 쓰고 움직임 줄이기에서 멈추는가 | B20 |
 | 두 번째로 쓰일 화면이 있는가. 같은 계열과 나란히 놓아도 어울리는가 | B21, B22 |
 | 카탈로그 항목(`intent`, `roles`, `consider`)을 썼는가 | CONTRIBUTING.md |
-
-## 분류와 어휘의 근거
-
-- **기능 분류.** 일곱 갈래는 MUI(Inputs, Data display, Feedback, Surface, Navigation, Layout), Ant Design(General, Layout, Navigation, Data Entry, Data Display, Feedback), Chakra UI, Mantine, Primer, Polaris, Atlassian, Material 3의 분류에 공통으로 나오는 갈래다. 도메인 묶음을 핵심 분류와 따로 두는 것은 MUI X와 Vercel AI Elements의 방식과 같다.
-- **계층.** 프리미티브와 복합 컴포넌트의 구분은 atomic design의 atom, molecule과 organism, shadcn 레지스트리의 `registry:ui`와 `registry:block`, Primer의 Components와 UI Patterns 구분을 따른다.
-- **축의 어휘.** `variant` 값은 Radix Themes(solid, soft, surface, outline, ghost)와 Chakra UI(solid, subtle, surface, outline, ghost)처럼 면을 그리는 방식으로 이름을 붙인다. 상태 색 축의 이름 `tone`은 Polaris와 같다.
