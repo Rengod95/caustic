@@ -8,7 +8,7 @@ This guide is written for agents (and people) adding or fixing components. The d
 
 Implementation follows these sources; it never leads them. The gateway (`pnpm gate`) is how that is enforced.
 
-Two documents say what the sources mean. [FOUNDATION.md](FOUNDATION.md) is the design language: the values and the shared prop vocabulary. [PRINCIPLES.md](PRINCIPLES.md) says what a component is allowed to have: its kind, the 18 rules and the review checklist. Read the kind table (section 2) and the rules before writing a component, and run the checklist (section 6) before you hand it back. If this guide, FOUNDATION and PRINCIPLES disagree, stop and report it; do not pick one.
+Two documents say what the sources mean. [FOUNDATION.md](FOUNDATION.md) is the design language: the values and the shared prop vocabulary. [PRINCIPLES.md](PRINCIPLES.md) is written first for people and agents who build product UI with Caustic: how to find, choose, check and compose components (sections 1 to 6). Its section 7 holds the building rules for contributors (B1 to B22) and their checklist. Before writing a component, read section 2 (the classification and the two layers, primitive and composite), section 4.2 (which layer carries which style axes) and section 7; run the checklist (7.5) before you hand it back. If this guide, FOUNDATION and PRINCIPLES disagree, stop and report it; do not pick one.
 
 ## Roles
 
@@ -41,8 +41,10 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
 
 - **React 19.** `ref` is a regular prop; no `forwardRef`. Extend `ComponentProps<'el'>` (omit conflicting keys) and spread `...props` last onto the root.
 - **Slots.** Every spec slot is rendered with `data-slot`. The root carries `data-slot="<id>"`, and other slots carry `data-slot="<id>-<slot>"`. Expose variant state as `data-*` attributes where the spec names them, for example `data-tone` or `data-state`.
-- **Props.** Keep only the axes the component's kind owns (PRINCIPLES section 2). In short:
-  - `tone` only on status and feedback components. A status that belongs to one row is a prop of that row, not a tone on the container. Controls that need a danger look wait for the owner's decision (PLAN-release.md, decision 3).
+- **Props.** Keep only the axes the component's layer carries (PRINCIPLES section 4.2). In short:
+  - A primitive with a face (button, input, select, badge, chip and the like) supports the whole shared `variant` set: `solid`, `subtle`, `soft`, `outline`, `ghost`. Leave a value out only when it cannot be drawn differently on that component, and say why in the spec.
+  - A composite (card, composer, date picker, property editors and the like) has one default design and no `variant` axis. Do not fold several designs into one component.
+  - `tone` only on components that report status (the feedback components and `badge`). A status that belongs to one row is a prop of that row, not a tone on the container. Whether controls keep a `tone` for a danger look is undecided (PLAN-release.md, decision 3).
   - `shadow` only on components that float (popover, menu, dialog, sheet, toast, floating-bar).
   - `radius` takes the radius token names only: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `full`. Do not add the 1.0 names (`2xs`, `2xl`, `3xl`, `4xl`) to new code. `full` is for single-piece components.
   - `variant` changes the look only. Placement, padding and elevation are separate props.
@@ -59,8 +61,8 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
   - Alpha modifiers (`/50`) are not allowed; use the alpha tokens instead.
   - Use `font-mono` only where the component shows code. Everything else inherits the parent font.
   - Never put a middle dot in rendered text as a separator. Join pieces with layout (gap) or with a slot such as `trailing`.
-  - Put an icon next to text in a box as tall as the text's line height (PRINCIPLES section 4). Do not centre an icon on a multi-line block.
-  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target unless the owner has decided otherwise (FOUNDATION, motion).
+  - Put an icon next to text in a box as tall as the text's line height (PRINCIPLES B17 and section 5.2). Do not centre an icon on a multi-line block.
+  - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target. Whether overshoot is allowed at all is undecided (PLAN-release.md, decision 4).
 - **Materials:** FOUNDATION says surfaces are opaque and depth is one mark: `shadow-edge` for a surface that sits, one height shadow for a surface that floats. Do not add new uses of `glass`, `glass-thin`, `glass-thick`, `frost`, `agent-rim`, `agent-glow` or `spectrum-*`. `focus-ring` and `focus-field` stay. The policies below still constrain whatever uses remain.
 - **Behavior:**
   - Use `useControllableState` for value, open and checked props: `value` / `defaultValue` / `onValueChange`, and the same pattern for `open` and `checked`.
@@ -77,7 +79,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
 | P1 | Glass only on things that float (spec `flags.floating`). Inline surfaces are opaque. |
 | P2 | Spectrum light (`agent-rim`, `orb`, `shimmer`, `spectrum-*`) means the agent. Use it only where `flags.agent` allows. |
 | P3 | Buttons are flat: no gradients, sheen or bevel. At most one accent fill per view. |
-| P4 | Two voices: `font-ui` for interface, `font-mono` for code. The gate checks that a mono text size comes with `font-mono`; it does not yet reject `font-mono` on non-code text. PRINCIPLES rule 12 does, and stage 2 of PLAN-release.md adds the script. |
+| P4 | Two voices: `font-ui` for interface, `font-mono` for code. The gate checks that a mono text size comes with `font-mono`; it does not yet reject `font-mono` on non-code text. PRINCIPLES B15 does, and stage 2 of PLAN-release.md adds the script. |
 | P5 | Concentric corners: inner radius = outer radius − inset. |
 | P6 | Every text/background pair passes the contrast gate. |
 | P7 | Human and agent are distinguishable on canvas. |
@@ -167,27 +169,28 @@ component or change what it is for, update `packages/catalog/src/entries/<id>.ts
 |---|---|---|
 | Agent-facing (shipped) | consumer agents and people | `skills/caustic/` (SKILL.md and `reference/`), the `caustic` CLI output, `packages/catalog/dist/` (catalog.json, llms.txt), `packages/react/AGENTS.md`, the docs site "For agents" page |
 | Authoring source | contributors | `packages/catalog/src/` (schema, roles, entries, recipes), `packages/spec/src/specs/` |
-| Internal | contributors | root `*.md` (this guide, FOUNDATION, PLAN*, PROPOSAL*), spec `usage` notes, the gateway and its reports |
+| Repo guides | people and agents working with this repo at hand | `PRINCIPLES.md` (sections 1 to 6 are usage rules, section 7 is for contributors), `FOUNDATION.md` |
+| Internal | contributors | this guide, PLAN*, PROPOSAL*, spec `usage` notes, the gateway and its reports |
 
 Agent-facing docs are written for an agent that has never seen this repo: no internal paths it cannot reach, no
 history, no gates. Internal docs may reference anything.
 
 ## Review checklist
 
-Before you hand a component back, answer the checklist in PRINCIPLES.md section 6 (twenty questions, each tied to a rule). The checks that `grep` can answer are:
+Before you hand a component back, answer the checklist in PRINCIPLES.md section 7.5 (each question names its building rule). The checks that `grep` can answer are:
 
 ```sh
-# tone prop (rule 10)
+# tone prop (B11)
 grep -lE "^\s*tone\??:" packages/react/src/components/*/*.tsx
-# shadow prop (rule 11)
+# shadow prop (B14)
 grep -lE "shadow\??:" packages/react/src/components/*/*.tsx
-# font-mono outside code (rule 12)
+# font-mono outside code (B15)
 grep -l "font-mono" packages/react/src/components/*/*.ts packages/react/src/components/*/*.tsx | grep -v fixture
-# middle dot as a separator in rendered text (rule 9)
+# middle dot as a separator in rendered text (B19)
 grep -rn "$(printf '\302\267')" packages/react/src/components --include=*.tsx | grep -v fixture | grep -vE "^\S+:[0-9]+:\s*(//|\*|/\*)"
 ```
 
-Each command lists files that need a reason or a fix. A hit on a status component, a floating component or a code component is fine.
+Each command lists files that need a reason or a fix. A hit on a component that reports status, a floating component or a code component is fine.
 
 ## When checks run
 
