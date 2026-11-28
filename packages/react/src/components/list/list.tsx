@@ -166,7 +166,8 @@ export function List(props: ListProps): JSX.Element {
   const surface: Surface = variant === 'opaque' ? 'opaque' : 'grouped';
 
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const nodes = Children.toArray(children);
+  // Memoized on children: usePresence compares items by identity, and toArray returns new elements on every call.
+  const nodes = useMemo(() => Children.toArray(children), [children]);
   // Rows that were there at the first paint do not rise; rows added after it do (EnterContext).
   const [mounted] = useState(() => new Set(nodes.map(nodeKey)));
   // A removed row stays drawn, leaving, until its exit has played (usePresence). A list with an external reorder cannot keep a

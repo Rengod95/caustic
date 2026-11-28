@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, MouseEvent, ReactNode, JSX } from 'react';
+import { useMemo, type ComponentProps, type MouseEvent, type ReactNode, type JSX } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { cn } from '../../lib/cn.ts';
@@ -55,7 +55,11 @@ export function CanvasComment({
   const thread = (children !== null && children !== undefined) || (body !== null && body !== undefined);
   const name = label ?? (authorName ? `Comment by ${authorName}` : author === 'agent' ? 'Comment by agent' : 'Comment');
   // The default bubble stays mounted while it closes, so its exit plays. A custom bubble (children) is shown while open.
-  const bubbles = usePresence(open && (children === null || children === undefined) && body !== null && body !== undefined ? [{ authorName, size, body }] : [], () => 'bubble');
+  const bubbleItems = useMemo(
+    () => (open && (children === null || children === undefined) && body !== null && body !== undefined ? [{ authorName, size, body }] : []),
+    [open, children, body, authorName, size],
+  );
+  const bubbles = usePresence(bubbleItems, () => 'bubble');
   return (
     <div
       data-slot="canvas-comment"

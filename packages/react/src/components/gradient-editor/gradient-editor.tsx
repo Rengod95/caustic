@@ -1,6 +1,6 @@
 'use client';
 import { ChevronRight, FlipHorizontal2, Link2, Minus, Plus, RotateCw } from '../../icons/index.ts';
-import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type SyntheticEvent, type JSX } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentProps, type KeyboardEvent, type PointerEvent, type SyntheticEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
@@ -263,15 +263,17 @@ export function GradientEditor({
   const [keys, setKeys] = useState<StopKeys>({ stops: [], ids: [], last: 0 });
   const nextKeys = stopKeysFor(keys, stops);
   if (!sameStops(keys.stops, stops)) setKeys(nextKeys);
-  const ids = nextKeys.ids;
+  // The kept ids while the stops are unchanged, so the row items below keep their identity between renders (usePresence).
+  const ids = sameStops(keys.stops, stops) ? keys.ids : nextKeys.ids;
   const [initial] = useState<ReadonlySet<number>>(() => new Set(ids));
   const rowsRef = useRef<HTMLDivElement>(null);
   useFlip(rowsRef, '[data-slot="gradient-editor-row"]', 'stopId');
-  const { entries: stopRows, exited } = usePresence(stops.map((stop, index) => {
+  const stopItems = useMemo(() => stops.map((stop, index) => {
     const id = ids[index];
     if (id === undefined) throw new Error('GradientEditor: a stop has no row id');
     return { id, stop, index };
-  }), r => String(r.id));
+  }), [stops, ids]);
+  const { entries: stopRows, exited } = usePresence(stopItems, r => String(r.id));
   const isReadOnly = (f: GradientEditorField) => flagged(readOnly, f);
   const isMixed = (f: GradientEditorField) => flagged(mixed, f);
   const isDisabled = (f: GradientEditorField) => flagged(disabled, f);

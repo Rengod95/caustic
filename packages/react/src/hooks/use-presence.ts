@@ -33,14 +33,13 @@ function keepGone<T>(gone: ReadonlySet<string>, entries: readonly PresenceEntry<
 }
 
 /**
- * Whether two entry lists hold the same keys in the same state. Items are not compared: callers build fresh item objects on
- * every render, and the render pass that follows a state update would then never settle. A leaving entry therefore shows the
- * item it had when the list of keys last changed.
+ * Whether two entry lists hold the same keys, in the same state, with the same items (Object.is). Comparing items keeps
+ * `shown` on the latest render, so a leaving entry shows the item it had in the last render before it left.
  */
 function sameEntries<T>(a: readonly PresenceEntry<T>[], b: readonly PresenceEntry<T>[]): boolean {
   return a.length === b.length && a.every((entry, i) => {
     const other = b[i];
-    return other !== undefined && other.key === entry.key && other.present === entry.present;
+    return other !== undefined && other.key === entry.key && other.present === entry.present && Object.is(other.item, entry.item);
   });
 }
 
@@ -50,6 +49,9 @@ function sameEntries<T>(a: readonly PresenceEntry<T>[], b: readonly PresenceEntr
  * place it had, with `present: false`. Call `exited(key)` from the leaving element's `onAnimationEnd` (check
  * `event.target === event.currentTarget`); a guard drops it after `duration-slow` if no animation ends. Pair with
  * `useFlip` so the rows after it slide up once it is gone.
+ *
+ * `items` must keep their identity between renders while they do not change (props, state, or `useMemo`). An item object
+ * built afresh in every render never matches the last one, and the update this hook makes during render never settles.
  */
 export function usePresence<T>(items: readonly T[], keyOf: (item: T) => string): { entries: PresenceEntry<T>[]; exited: (key: string) => void } {
   const [gone, setGone] = useState<ReadonlySet<string>>(NO_KEYS);

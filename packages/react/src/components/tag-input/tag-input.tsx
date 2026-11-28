@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
+import { useMemo, useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Gap, Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -60,7 +60,8 @@ export function TagInput({
   // Tags there at the first paint do not rise (a list that loads with tags stays still); a tag added later does.
   const [mounted] = useState(() => new Set(tags.map((_, i) => keyOf(tags, i))));
   // A removed tag stays drawn, leaving, until its exit has played; the tags after it then slide over the gap (useFlip).
-  const { entries, exited } = usePresence(tags.map((tag, i) => ({ key: keyOf(tags, i), tag, index: i })), t => t.key);
+  const tagItems = useMemo(() => tags.map((tag, i) => ({ key: keyOf(tags, i), tag, index: i })), [tags]);
+  const { entries, exited } = usePresence(tagItems, t => t.key);
   useFlip(root, ':scope > [data-flip-id]', 'flipId');
   const keys: readonly string[] = typeof delimiters === 'string' ? [delimiters] : delimiters;
   const isInvalid = invalid ?? field?.invalid ?? false;
