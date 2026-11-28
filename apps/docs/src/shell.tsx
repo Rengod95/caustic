@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { House, Menu, Palette, Search, Terminal, X } from 'lucide-react';
 import { IconButton, Input, NavList, NavListGroup, NavListItem } from '@caustic/react';
-import { componentGroups, foundationPages, specs, componentIds } from './data.ts';
+import { componentGroups, componentIds, foundationPages } from './data.ts';
 import { hrefFor, type Route } from './router.ts';
 import { Controls } from './settings.tsx';
 
@@ -85,7 +85,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
           <Input aria-label="Search components" placeholder="Search components" prefix={<Search />} value={query} onValueChange={setQuery} />
           <div className="grid gap-12 min-[1100px]:hidden"><Controls stacked /></div>
           <Nav route={route} query={query} />
-          <p className="m-0 px-8 font-ui text-small text-text-tertiary">{Object.keys(specs).length} components · spec-first, gated</p>
+          <p className="m-0 px-8 font-ui text-small text-text-tertiary">{componentIds.length} components</p>
         </aside>
         <main className="min-w-0">{children}</main>
       </div>

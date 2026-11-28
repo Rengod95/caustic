@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Badge, Table, type TableColumn, type TableRow } from '@caustic/react';
+import { catalog, categoryNames, componentIds } from '../data.ts';
 import { Bullets, Mono, Page, PageHeader, Section } from '../ui.tsx';
 
 // "For agents": how a coding agent builds with Caustic. Consumer-facing; it describes the CLI and the skill, never
@@ -33,13 +34,13 @@ const renderCommand = (row: TableRow, column: TableColumn): ReactNode =>
   column.key === 'command' ? <Mono>{String(row.command)}</Mono> : <span className="text-text-secondary">{String(row.gives)}</span>;
 
 const session = `$ caustic
-Caustic catalog 1.0.0 · 106 components · 46 roles · 7 recipes · 11 categories
+Caustic catalog ${catalog.version} · ${componentIds.length} components · ${Object.keys(catalog.roles).length} roles · ${Object.keys(catalog.recipes).length} recipes · ${categoryNames.length} categories
 next:
   caustic list --tree               the whole component set by category and role
   caustic find "<need>"             route a need to fitting components
   caustic show <id…> --depth api    props, variants, events (full: + example code)
   caustic roles | recipes | tokens  the role taxonomy, screen layouts, token utilities
-  caustic check <files…>            check code against the tokens and the component specs
+  caustic check <files…>            check code against the tokens and the component API
 
 $ caustic recipes design-editor
 Design editor (design-editor)
