@@ -19,7 +19,8 @@ interface RuleCase { rule: RuleId; name: string; id?: string; src?: Source[]; cs
 const css = (text: string, on: string, soft: string, graphic: string) => `:root {\n  --cs-color-surface: oklch(1 0 0);\n  --cs-danger-text: ${text};\n  --cs-danger-soft: oklch(0.935 0.034 25);\n  --cs-danger-soft-hover: ${soft};\n  --cs-danger-solid: oklch(0.54 0.13 25);\n  --cs-danger-on: ${on};\n  --cs-danger-graphic: ${graphic};\n}\n`;
 const ruleCases: RuleCase[] = [
   { rule: 'CL1', hit: false, name: 'slot tokens only', src: v("export const x = cva('bg-danger-wash text-danger-text hover:bg-danger-wash shadow-[inset_0_0_0_1px_var(--cs-danger-border)]');") },
-  { rule: 'CL1', hit: true, name: 'legacy alias fill-pressed', src: v("export const x = cva('bg-transparent hover:bg-fill-pressed');") },
+  { rule: 'CL1', hit: true, name: 'legacy alias material-rim', src: v("export const x = cva('bg-transparent hover:bg-material-rim');") },
+  { rule: 'CL1', hit: false, name: 'interaction fill is a live token', src: v("export const x = cva('bg-transparent hover:bg-fill-pressed text-text-disabled');") },
   { rule: 'CL1', hit: true, name: 'ramp step read directly', src: v("export const x = cva('shadow-[inset_0_0_0_1px_var(--cs-danger-light-7)]');") },
   { rule: 'CL2', hit: false, name: 'disabled as colour', src: v("export const x = cva('disabled:bg-surface-muted disabled:text-text-disabled data-[disabled]:pointer-events-none');") },
   { rule: 'CL2', hit: true, name: 'disabled:opacity-42', src: v("export const x = cva('disabled:pointer-events-none disabled:opacity-42');") },

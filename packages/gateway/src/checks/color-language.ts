@@ -60,13 +60,14 @@ const TONES = 'accent|neutral|success|warning|danger|info|agent|ink';
 const SLOT_RE = new RegExp(`^(${TONES})-(tint|soft|soft-hover|soft-pressed|border|border-strong|graphic|solid|solid-hover|text|on|on-muted)$`);
 const NEUTRAL_RE = /^neutral-(hover|pressed|selected|selected-hover|track|well)$/;
 const RAMP_RE = /^(?:(?:neutral|accent|success|warning|danger|info|agent(?:-\d)?|extra-\d|canvas-guide|mint|amber|coral|iris)-(?:light|dark)-\d{1,2}|(?:neutral|accent|mint|amber|coral|iris|white|black)-\d{1,3})$/;
-/** Legacy name → the slot that replaces it (§3 old → new). Same-name aliases (danger-soft, accent-tint…) are slots, not legacy. */
+/** Legacy name → the slot that replaces it (§3 old → new). Same-name aliases (danger-soft, accent-tint…) are slots, not legacy.
+ *  Only names the token build no longer defines belong here: fill-hover, fill-pressed, fill-selected and text-disabled are the
+ *  current interaction and text tokens (FOUNDATION colour list; theme.css --color-*), so they are not legacy. */
 export const LEGACY: Record<string, string> = {
   'accent-fill': 'accent-solid', 'accent-fill-hover': 'accent-solid-hover', 'accent-hover': 'accent-solid-hover',
   'accent-glow': 'agent-glow (agent family)', 'ink-hover': 'ink-solid-hover',
-  'fill-hover': 'neutral-hover', 'fill-pressed': 'neutral-pressed (neutral-hover when it is a hover, neutral-well or neutral-track at rest)',
-  'fill-selected': 'neutral-selected', 'diff-add': 'diff-add-bg', 'diff-remove': 'diff-remove-bg',
-  'material-rim': 'nothing (material-rim is transparent in both modes and is deleted)', 'text-disabled': 'disabled-text',
+  'diff-add': 'diff-add-bg', 'diff-remove': 'diff-remove-bg',
+  'material-rim': 'nothing (material-rim is transparent in both modes and is deleted)',
   'spectrum-1': 'agent-stop-1', 'spectrum-2': 'agent-stop-2', 'spectrum-3': 'agent-stop-3',
 };
 const COLOR_PROP = /^-?(bg|text|border(?:-[xytrblse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to|decoration|accent|caret|divide|placeholder|shadow|inset-shadow|inset-ring)-(.+)$/;
