@@ -145,7 +145,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 
 - `alias-chain`: 화살표를 Fresnel이 쓰는 Solar `ArrowRight` 아이콘(tertiary)으로 바꿨고, 이름 칸은 `Badge`의 mono 칩을 그대로 쓴다. 마지막 칩은 같은 칩에 medium 굵기와 border.strong 테두리만 더한다. `tone`, `variant`, `radius`, `shadow`를 지웠다. 화살표와 칩 사이는 `gap`(auto 6, none, xs, sm, md, lg, xl)으로 정한다. 화살표는 자기가 이어 주는 칩 앞에 놓여서 줄이 바뀌어도 줄 끝에 화살표가 남지 않는다.
 - `file-upload`: `tone`, `variant`, `radius`, `shadow`, `size`를 지웠다. 놓는 자리는 ghost 모양 하나(배경 없음, 점선 테두리는 border.default, 호버와 끌어 놓기에서 border.strong과 배경)다. 파일 줄의 상태(`uploading`, `done`, `warning`, `error`)는 줄마다 `FileUploadItem.status`로 받는다. 놓는 자리와 목록 사이는 `gap`으로 정한다. 경고와 오류 줄 테두리를 다른 줄과 같은 안쪽 1px로 맞췄다.
-- `font-options`: 맨 아래 줄(`+ Tag` 추가 칩)과 `onAddFeature`를 지우고, 기능 토글 줄을 견본과 축 사이로 옮겼다. `tone`, `variant`, `shadow`, `size`를 지웠고 `radius`는 견본 무대만 정한다. 무대는 테두리 있는 표면 카드로 바꿨다. 켜진 토글의 태그(`liga`)가 잉크 위에 잉크색으로 칠해져 안 보이던 것을 고쳤다.
+- `font-options`: 맨 아래 줄(`+ Tag` 추가 칩)과 `onAddFeature`를 지우고, 기능 토글 줄을 견본과 축 사이로 옮겼다. `tone`, `variant`, `shadow`, `size`를 지웠고 `radius`는 견본 무대만 정한다. 무대는 테두리 있는 표면 카드로 바꿨다. 켜진 토글의 태그(`liga`)가 잉크 위에 잉크색으로 칠해져 안 보이던 것을 고쳤다. 기능 토글 줄(`features`, `defaultFeatures`, 값의 `features`)을 지웠다. 필요한 쪽이 `Switch`를 직접 조합한다.
 - `otp-input`: `tone`, `shadow`를 지웠다. 칸을 채우면 짧게 튀어 오르고(240ms), 다음 칸 캐럿은 별도 막대가 부드럽게 깜빡이며, 잘못된 코드는 칸마다 시차를 둔 흔들림(360ms)이 한 번 돈다. 시스템이나 `data-motion="reduce"`의 움직임 줄이기를 지킨다. 잘못됨(`invalid`)은 variant의 바탕을 그대로 두고 테두리만 danger로 바꾼다(outline과 soft는 1px, solid는 1.5px, ghost는 아래 2px). 채운 칸은 잉크를 유지한 채 danger 테두리가 얹힌다. 기본 모서리는 md다.
 - `property-stack`: 칠 줄의 왼쪽 아이콘이 줄 가운데에서 2px 아래로 어긋나던 원인은 불투명도 칸(NumberField md 40px)이 줄(36px)보다 커서 격자 줄이 늘어난 것이었다. 칸 크기를 줄 크기에 맞춰 한 단계씩 낮췄다(줄 32, 32, 36, 40에 칸 32, 32, 36, 40). `row-sizes` 예시를 더했다.
 
@@ -162,7 +162,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 
 컴포넌트를 더하거나 빼지 않고 prop만 정리했다. 구성 요소의 성격에 맞지 않는 축은 지웠고, 행 단위 상태와 컨테이너 단위 설정을 나눴다.
 
-- `auto-layout`: `tone`을 지웠다. `commitMode`는 남겼다. `live`는 값이 바뀔 때마다 `onValueChange`를 부르고, `release`는 끌기와 스크럽 동안 `onPreviewChange`만 부르며 손을 뗄 때 한 번만 커밋한다. 캔버스처럼 한 번에 한 번만 적용해야 하는 호스트가 쓰는 실제 동작이다. 트랙 목록 아래의 열 추가 단추는 `GridTracks`의 `footer` 자리에 둔 `Button`이다.
+- `auto-layout`: `tone`을 지웠다. `commitMode`는 남겼다. `live`는 값이 바뀔 때마다 `onValueChange`를 부르고, `release`는 끌기와 스크럽 동안 `onPreviewChange`만 부르며 손을 뗄 때 한 번만 커밋한다. 캔버스처럼 한 번에 한 번만 적용해야 하는 호스트가 쓰는 실제 동작이다. 트랙 목록 아래의 열 추가 단추는 `GridTracks`의 `footer` 자리에 둔 `Button`이다. `variant`, `radius`, `shadow`를 지웠다(면이 없는 블록 하나만 남는다).
 - `avatar`: `radius`를 `full`, `md`, `none` 세 가지로 줄였다.
 - `breadcrumb`: `shadow`와 `tone`을 지웠다. `variant`가 현재 쪽만이 아니라 줄 전체(nav)의 면을 정한다. 기본은 `ghost`이고, `solid`는 면, 테두리, 작은 그림자를 가진 띄운 막대다. 그림자는 이 변형의 일부이고 prop이 아니다.
 - `button-group`: `tone`, `density`, `shadow`를 지웠다. 트랙 안쪽 여백은 2px로 고정했다.

@@ -6,7 +6,7 @@ export default defineSpec({
   category: 'inspector',
   status: 'ready',
   purpose: 'The text section of the inspector: weight and size, line height and letter spacing, horizontal and vertical alignment, how the box resizes, letter case, a Details button for more, and a notice when the text has several style runs.',
-  description: 'Pure composition of seven rows: PickerTrigger (variant soft), NumberField, SegmentedControl xs (icons or words), a ghost Button and a small notice. It edits the whole text layer; the font family has its own font Combobox (mode popup) and the variable axes and OpenType features are in FontOptions. The notice appears only when the layer has more than one style run, because the controls then apply to the whole layer.',
+  description: 'Pure composition of seven rows: PickerTrigger (variant soft), NumberField, SegmentedControl xs (icons or words), a ghost Button and a small notice. It edits the whole text layer; the font family has its own font Combobox (mode popup) and the variable axes are in FontOptions. The notice appears only when the layer has more than one style run, because the controls then apply to the whole layer.',
   role: null,
   slots: [
     { name: 'root', el: 'div', description: 'Vertical stack, 8px gap.' },

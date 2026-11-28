@@ -3723,49 +3723,6 @@
           "required": false,
           "description": "Uncontrolled initial layout; the default is the specimen state."
         },
-        "variant": {
-          "type": "'solid' | 'soft' | 'outline' | 'ghost'",
-          "default": "ghost",
-          "required": false,
-          "description": "Box emphasis (ghost = bare).",
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'",
-          "required": false,
-          "description": "Box radius. Unset keeps xl.",
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | '1' | '2' | '3' | '4' | '5'",
-          "required": false,
-          "description": "Box elevation. Unset keeps none.",
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ]
-        },
         "size": {
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
@@ -3929,41 +3886,10 @@
             "required": false,
             "description": "Shows the live preview above the tracks (docs and onboarding; the studio inspector omits it)."
           },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
-            "required": false,
-            "description": "Box radius. Unset keeps xl.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full",
-              "2xs",
-              "2xl",
-              "3xl",
-              "4xl"
-            ]
-          },
           "reserved": {
             "type": "Partial<Record<'flow' | 'align' | 'gap' | 'columnGap' | 'rowGap' | 'distribution' | 'wrap' | 'paddingMode' | 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' | 'clip' | 'tracks', boolean>>",
             "required": false,
             "description": "Fields that are being written or held by another window: read-only, aria-busy=\"true\", data-reserved, focus and draft kept, no event while reserved."
-          },
-          "shadow": {
-            "type": "\"none\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\"",
-            "required": false,
-            "description": "Box elevation. Unset keeps none.",
-            "values": [
-              "none",
-              "1",
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
           },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
@@ -3981,62 +3907,10 @@
             "type": "AutoLayoutValue",
             "required": false,
             "description": "Controlled layout. K2e: columnGap and rowGap, when present and flow is grid, replace the single gap field by two fields (Column gap, Row gap). align is an AlignmentPad value (\"middle-left\"). Padding is always four sides; the mode only decides how the fields edit it."
-          },
-          "variant": {
-            "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "ghost",
-            "required": false,
-            "description": "Box emphasis (ghost = bare).",
-            "values": [
-              "solid",
-              "soft",
-              "outline",
-              "ghost"
-            ]
           }
         }
       },
-      "variants": {
-        "variant": {
-          "values": [
-            "solid",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "ghost",
-          "description": "ghost = the bare block (own). solid / soft / outline box it with 12px padding and an xl radius: solid = an opaque surface (surface.base), soft = the muted surface, outline = a 1px border, no fill. The controls keep their own colours."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "2xs",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "3xl",
-            "4xl",
-            "full"
-          ],
-          "default": "xl",
-          "description": "Box radius; default xl (a bare block shows none)."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "1",
-            "2",
-            "3",
-            "4",
-            "5"
-          ],
-          "default": "none",
-          "description": "Box elevation; default none."
-        }
-      },
+      "variants": {},
       "sizes": {
         "values": [
           "xs",
@@ -18097,24 +17971,20 @@
       "name": "FontOptions",
       "category": "inspector",
       "status": "ready",
-      "intent": "Tune a font's variable axes and OpenType features, with a live sample set in the current face.",
+      "intent": "Tune a font's variable axes, with a live sample set in the current face.",
       "roles": [
         "property.editor"
       ],
-      "alsoFits": [
-        "choice.multi"
-      ],
+      "alsoFits": [],
       "placement": [
         "inspector",
         "overlay"
       ],
       "keywords": [
         "variable font",
-        "opentype",
-        "font features",
-        "ligatures",
-        "tabular numbers",
         "font axes",
+        "weight axis",
+        "optical size",
         "typography"
       ],
       "pairs": [
@@ -18129,7 +17999,7 @@
         }
       ],
       "guidance": [
-        "Axes and features come from your font data; list only those the face actually supports."
+        "Axes come from your font data; list only those the face actually supports. OpenType feature toggles are not part of it: compose Switch yourself."
       ],
       "import": "import { FontOptions } from '@caustic/react';",
       "exports": [
@@ -18169,38 +18039,27 @@
           "required": true,
           "description": "Variable axes of the font. label names the axis for assistive tech (\"Weight\", \"Optical size\")."
         },
-        "features": {
-          "type": "{ tag: string; label: string }[]",
-          "required": true,
-          "description": "Available OpenType features."
-        },
         "value": {
-          "type": "{ axes: Record<string, number>; features: string[] }",
+          "type": "{ axes: Record<string, number> }",
           "required": false,
-          "description": "Controlled axis values and the enabled feature tags."
+          "description": "Controlled axis values."
         },
         "defaultValue": {
-          "type": "{ axes: Record<string, number>; features: string[] }",
+          "type": "{ axes: Record<string, number> }",
           "default": {
             "axes": {
               "wght": 600,
               "opsz": 36
-            },
-            "features": []
+            }
           },
           "required": false,
-          "description": "Uncontrolled initial value: the specimen axes with no feature on (the specimen turns Ligatures on through defaultFeatures)."
-        },
-        "defaultFeatures": {
-          "type": "string[]",
-          "required": false,
-          "description": "Shorthand for the initial enabled feature tags."
+          "description": "Uncontrolled initial value: the specimen axes."
         },
         "disabled": {
           "type": "boolean",
           "default": false,
           "required": false,
-          "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look), the feature toggles (disabled fill, text and border, on or off; the accent drops out). Colour, not opacity."
+          "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look). Colour, not opacity."
         }
       },
       "exportProps": {
@@ -18215,33 +18074,22 @@
             "required": false,
             "description": "font-family of the sample (data), e.g. \"Newsreader, serif\"."
           },
-          "defaultFeatures": {
-            "type": "string[]",
-            "required": false,
-            "description": "Shorthand for the initial enabled feature tags."
-          },
           "defaultValue": {
             "type": "FontOptionsValue",
             "default": {
               "axes": {
                 "wght": 600,
                 "opsz": 36
-              },
-              "features": []
+              }
             },
             "required": false,
-            "description": "Uncontrolled initial value: the specimen axes with no feature on (the specimen turns Ligatures on through defaultFeatures)."
+            "description": "Uncontrolled initial value: the specimen axes."
           },
           "disabled": {
             "type": "boolean",
             "default": false,
             "required": false,
-            "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look), the feature toggles (disabled fill, text and border, on or off; the accent drops out). Colour, not opacity."
-          },
-          "features": {
-            "type": "FontFeature[]",
-            "required": true,
-            "description": "Available OpenType features."
+            "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look). Colour, not opacity."
           },
           "onValueChange": {
             "type": "(value: FontOptionsValue) => void",
@@ -18272,7 +18120,7 @@
           "value": {
             "type": "FontOptionsValue",
             "required": false,
-            "description": "Controlled axis values and the enabled feature tags."
+            "description": "Controlled axis values."
           }
         }
       },
@@ -18294,21 +18142,18 @@
       "parts": [],
       "events": {
         "onValueChange": {
-          "payload": "{ axes: Record<string, number>; features: string[] }",
-          "when": "an axis changes or a feature is toggled"
+          "payload": "{ axes: Record<string, number> }",
+          "when": "an axis changes"
         }
       },
       "keyboard": {
-        "Tab": "slider, field per axis, then the features in order",
-        "Arrow keys": "on an axis slider: ± one step (Shift: ten)",
-        "Space": "toggle the focused feature",
-        "Enter": "toggle the focused feature"
+        "Tab": "slider, then field, per axis",
+        "Arrow keys": "on an axis slider: ± one step (Shift: ten)"
       },
       "a11y": {
         "labelRequired": true,
         "notes": [
           "Each axis slider has an aria-label (\"Weight axis\") shared with its field.",
-          "Feature toggles are buttons with aria-pressed; the visible tag (\"liga\") is part of the label.",
           "The sample is decorative: it repeats text that already exists in the preview; mark it aria-hidden or give it a role=\"img\" label."
         ]
       },
@@ -18325,8 +18170,8 @@
       "examples": [
         {
           "id": "variable-axes-and-opentype",
-          "title": "Variable axes & OpenType",
-          "code": "const axes: FontAxis[] = [\n  { tag: 'wght', label: 'Weight', min: 200, max: 800 },\n  { tag: 'opsz', label: 'Optical size', min: 6, max: 72 },\n];\n\nconst features: FontFeature[] = [\n  { tag: 'liga', label: 'Ligatures' },\n  { tag: 'tnum', label: 'Tabular' },\n  { tag: 'frac', label: 'Fractions' },\n  { tag: 'smcp', label: 'Small caps' },\n];\n\n<FontOptions cssFamily=\"Newsreader, serif\" axes={axes} features={features} defaultFeatures={['liga']} />"
+          "title": "Variable axes",
+          "code": "const axes: FontAxis[] = [\n  { tag: 'wght', label: 'Weight', min: 200, max: 800 },\n  { tag: 'opsz', label: 'Optical size', min: 6, max: 72 },\n];\n\n<FontOptions cssFamily=\"Newsreader, serif\" axes={axes} />"
         }
       ]
     },
@@ -19819,7 +19664,6 @@
         "list-description",
         "list-navigation",
         "message",
-        "pagination",
         "paint-well",
         "position-size",
         "property-stack",
@@ -25713,7 +25557,7 @@
       "name": "Pagination",
       "category": "navigation",
       "status": "ready",
-      "intent": "Move between pages of a long result, with page numbers or a compact range and arrows.",
+      "intent": "Move between pages of a long result, with page numbers and Prev and Next.",
       "roles": [
         "navigation.local"
       ],
@@ -25744,9 +25588,7 @@
           "when": "the result reads better as one continuous scroll"
         }
       ],
-      "guidance": [
-        "The compact layout is the dense form (small summary, xs arrows) for tables and lists where only forward and back matter."
-      ],
+      "guidance": [],
       "import": "import { Pagination } from '@caustic/react';",
       "exports": [
         "Pagination",
@@ -25789,7 +25631,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md (compact control steps). The compact arrows are xs (sm at lg).",
+          "description": "Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md.",
           "values": [
             "xs",
             "sm",
@@ -25811,44 +25653,19 @@
         "pageCount": {
           "type": "number",
           "required": false,
-          "description": "Total pages (numbered). Derived from total and pageSize in compact."
-        },
-        "layout": {
-          "type": "'numbered' | 'compact'",
-          "default": "numbered",
-          "required": false,
-          "description": "Numbered pages or the compact range form.",
-          "values": [
-            "numbered",
-            "compact"
-          ]
+          "description": "Total pages."
         },
         "siblingCount": {
           "type": "number",
           "default": 1,
           "required": false,
-          "description": "Numbered: page numbers shown on each side of the current page."
-        },
-        "total": {
-          "type": "number",
-          "required": false,
-          "description": "Compact: total item count."
-        },
-        "pageSize": {
-          "type": "number",
-          "required": false,
-          "description": "Compact: items per page."
-        },
-        "itemLabel": {
-          "type": "string",
-          "required": false,
-          "description": "Compact: plural noun after the total, for example \"tokens\"."
+          "description": "Page numbers shown on each side of the current page."
         },
         "stepLabel": {
           "type": "'text' | 'icon'",
           "default": "text",
           "required": false,
-          "description": "Numbered: Prev and Next as chevron and word (text) or as square chevron-only buttons (icon), keeping aria-label \"Previous page\" / \"Next page\".",
+          "description": "Prev and Next as chevron and word (text) or as square chevron-only buttons (icon), keeping aria-label \"Previous page\" / \"Next page\".",
           "values": [
             "text",
             "icon"
@@ -25863,21 +25680,6 @@
             "required": false,
             "description": "Uncontrolled initial page."
           },
-          "itemLabel": {
-            "type": "string",
-            "required": false,
-            "description": "Compact: plural noun after the total, for example \"tokens\"."
-          },
-          "layout": {
-            "type": "\"numbered\" | \"compact\"",
-            "default": "numbered",
-            "required": false,
-            "description": "Numbered pages or the compact range form.",
-            "values": [
-              "numbered",
-              "compact"
-            ]
-          },
           "onValueChange": {
             "type": "(value: number) => void",
             "required": false,
@@ -25886,12 +25688,7 @@
           "pageCount": {
             "type": "number",
             "required": false,
-            "description": "Total pages (numbered). Derived from total and pageSize in compact."
-          },
-          "pageSize": {
-            "type": "number",
-            "required": false,
-            "description": "Compact: items per page."
+            "description": "Total pages."
           },
           "radius": {
             "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\" | \"2xs\" | \"2xl\" | \"3xl\" | \"4xl\"",
@@ -25916,13 +25713,13 @@
             "type": "number",
             "default": 1,
             "required": false,
-            "description": "Numbered: page numbers shown on each side of the current page."
+            "description": "Page numbers shown on each side of the current page."
           },
           "size": {
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md (compact control steps). The compact arrows are xs (sm at lg).",
+            "description": "Button height, minimum width and type: xs 22 / ui-xs · sm 24 / ui-sm · md 28 / ui · lg 36 / ui-md.",
             "values": [
               "xs",
               "sm",
@@ -25934,16 +25731,11 @@
             "type": "\"text\" | \"icon\"",
             "default": "text",
             "required": false,
-            "description": "Numbered: Prev and Next as chevron and word (text) or as square chevron-only buttons (icon), keeping aria-label \"Previous page\" / \"Next page\".",
+            "description": "Prev and Next as chevron and word (text) or as square chevron-only buttons (icon), keeping aria-label \"Previous page\" / \"Next page\".",
             "values": [
               "text",
               "icon"
             ]
-          },
-          "total": {
-            "type": "number",
-            "required": false,
-            "description": "Compact: total item count."
           },
           "value": {
             "type": "number",
@@ -25992,21 +25784,13 @@
           "default": "md",
           "description": "Corner radius of every button by radius token. Default md. The root is a bare row."
         },
-        "layout": {
-          "values": [
-            "numbered",
-            "compact"
-          ],
-          "default": "numbered",
-          "description": "numbered = Prev, pages, Next; compact = range summary and arrow buttons."
-        },
         "stepLabel": {
           "values": [
             "text",
             "icon"
           ],
           "default": "text",
-          "description": "Numbered Prev and Next (owner 2026-10-28, proposal A as an option): text = chevron and word; icon = the chevron alone in a square button the height of the page buttons. The aria-labels stay."
+          "description": "Prev and Next (owner 2026-10-28, proposal A as an option): text = chevron and word; icon = the chevron alone in a square button the height of the page buttons. The aria-labels stay."
         }
       },
       "sizes": {
@@ -26022,7 +25806,7 @@
       "events": {
         "onValueChange": {
           "payload": "number",
-          "when": "a page number, Prev / Next or an arrow button changes the page"
+          "when": "a page number or Prev / Next changes the page"
         }
       },
       "keyboard": {
@@ -26043,15 +25827,13 @@
         "floating": false,
         "field": false
       },
-      "uses": [
-        "icon-button"
-      ],
+      "uses": [],
       "usedBy": [],
       "examples": [
         {
           "id": "pagination",
           "title": "Pagination",
-          "code": "<>\n  <Pagination pageCount={12} value={2} />\n  <Pagination layout=\"compact\" total={236} pageSize={20} itemLabel=\"tokens\" value={2} />\n</>"
+          "code": "<Pagination pageCount={12} value={2} />"
         },
         {
           "id": "pagination-icon-steps",
@@ -26979,11 +26761,14 @@
       ],
       "guidance": [
         "Give the Fix action only to findings an agent can repair; the rest get a quiet Show or Migrate.",
-        "List violations first and passes last."
+        "List violations first and passes last.",
+        "PolicyFindingsSummary and PolicyFindingsList are separate parts: render only the counts, only the list, or both inside PolicyFindings."
       ],
-      "import": "import { PolicyFindings, PolicyFindingsItem } from '@caustic/react';",
+      "import": "import { PolicyFindings, PolicyFindingsSummary, PolicyFindingsList, PolicyFindingsItem } from '@caustic/react';",
       "exports": [
         "PolicyFindings",
+        "PolicyFindingsSummary",
+        "PolicyFindingsList",
         "PolicyFindingsItem",
         "policyFindingsVariants",
         "policyFindingsFindingVariants",
@@ -26995,7 +26780,7 @@
           "type": "'xs' | 'sm' | 'md' | 'lg'",
           "default": "md",
           "required": false,
-          "description": "Finding rows: block padding and type xs 6 / ui-xs · sm 8 / ui-sm · md 10 / ui-dense · lg 12 / ui; the title steps ui-xs / ui-strong / ui-md / ui-lg and the location ui-xs / ui-xs / footnote / footnote.",
+          "description": "PolicyFindingsList prop. Finding rows: block padding and type xs 6 / ui-xs · sm 8 / ui-sm · md 10 / ui-dense · lg 12 / ui; the title steps ui-xs / ui-strong / ui-md / ui-lg and the location ui-xs / ui-xs / footnote / footnote.",
           "values": [
             "xs",
             "sm",
@@ -27003,15 +26788,15 @@
             "lg"
           ]
         },
-        "summary": {
+        "counts": {
           "type": "{ errors: number; warnings: number; passes: number }",
           "required": true,
-          "description": "Counts shown in the summary chips."
+          "description": "PolicyFindingsSummary prop. Counts shown in the summary chips."
         },
         "aria-label": {
           "type": "string",
           "required": false,
-          "description": "Accessible name of the findings list."
+          "description": "PolicyFindingsList prop. Accessible name of the findings list."
         },
         "severity": {
           "type": "'error' | 'warning' | 'pass'",
@@ -27041,12 +26826,15 @@
         }
       },
       "exportProps": {
-        "PolicyFindings": {
-          "aria-label": {
-            "type": "string",
-            "required": false,
-            "description": "Accessible name of the findings list."
-          },
+        "PolicyFindings": {},
+        "PolicyFindingsSummary": {
+          "counts": {
+            "type": "{ errors: number; warnings: number; passes: number; }",
+            "required": true,
+            "description": "PolicyFindingsSummary prop. Counts shown in the summary chips."
+          }
+        },
+        "PolicyFindingsList": {
           "children": {
             "type": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...>",
             "required": false,
@@ -27056,18 +26844,13 @@
             "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
             "default": "md",
             "required": false,
-            "description": "Finding rows: block padding and type xs 6 / ui-xs · sm 8 / ui-sm · md 10 / ui-dense · lg 12 / ui; the title steps ui-xs / ui-strong / ui-md / ui-lg and the location ui-xs / ui-xs / footnote / footnote.",
+            "description": "PolicyFindingsList prop. Finding rows: block padding and type xs 6 / ui-xs · sm 8 / ui-sm · md 10 / ui-dense · lg 12 / ui; the title steps ui-xs / ui-strong / ui-md / ui-lg and the location ui-xs / ui-xs / footnote / footnote.",
             "values": [
               "xs",
               "sm",
               "md",
               "lg"
             ]
-          },
-          "summary": {
-            "type": "{ errors: number; warnings: number; passes: number; }",
-            "required": true,
-            "description": "Counts shown in the summary chips."
           }
         },
         "PolicyFindingsItem": {
@@ -27121,6 +26904,22 @@
       },
       "parts": [
         {
+          "name": "PolicyFindingsSummary",
+          "slot": "summary",
+          "el": "div",
+          "parent": "PolicyFindings",
+          "required": false,
+          "description": "PolicyFindingsSummary. Counts: a wrapping row, 8px gap, of three Chip sm: \"1 error\" (danger), \"2 warnings\" (warning), \"38 pass\" (success). aria-label \"Summary\"."
+        },
+        {
+          "name": "PolicyFindingsList",
+          "slot": "list",
+          "el": "ul",
+          "parent": "PolicyFindings",
+          "required": false,
+          "description": "PolicyFindingsList. The findings. Explicit role list."
+        },
+        {
           "name": "PolicyFindingsItem",
           "slot": "",
           "el": "",
@@ -27156,7 +26955,12 @@
         {
           "id": "policy-findings",
           "title": "Policy findings",
-          "code": "const summary = { errors: 1, warnings: 2, passes: 38 };\n\nconst findings = (severity?: PolicyFindingsItemProps['severity']) => (\n  <>\n    <PolicyFindingsItem\n      severity={severity} title=\"Literal color in a component\" location=\"Button / Ghost › hover › fill\"\n      action={<Button variant=\"soft\" size=\"xs\" aria-label=\"Fix: Literal color in a component\">Fix</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Radius not concentric\" location=\"Card › Media, 16 inside 12\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Show: Radius not concentric\">Show</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Deprecated token in use\" location=\"color/brand/legacy × 4\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Migrate: Deprecated token in use\">Migrate</Button>}\n    />\n    <PolicyFindingsItem severity=\"pass\" title=\"All text meets AA\" location=\"42 pairs, 3 themes\" />\n  </>\n);\n\n<PolicyFindings summary={summary} aria-label=\"Policy findings\">{findings()}</PolicyFindings>"
+          "code": "const counts = { errors: 1, warnings: 2, passes: 38 };\n\nconst findings = (severity?: PolicyFindingsItemProps['severity']) => (\n  <>\n    <PolicyFindingsItem\n      severity={severity} title=\"Literal color in a component\" location=\"Button / Ghost › hover › fill\"\n      action={<Button variant=\"soft\" size=\"xs\" aria-label=\"Fix: Literal color in a component\">Fix</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Radius not concentric\" location=\"Card › Media, 16 inside 12\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Show: Radius not concentric\">Show</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Deprecated token in use\" location=\"color/brand/legacy × 4\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Migrate: Deprecated token in use\">Migrate</Button>}\n    />\n    <PolicyFindingsItem severity=\"pass\" title=\"All text meets AA\" location=\"42 pairs, 3 themes\" />\n  </>\n);\n\n<PolicyFindings>\n  <PolicyFindingsSummary counts={counts} />\n  <PolicyFindingsList aria-label=\"Policy findings\">{findings()}</PolicyFindingsList>\n</PolicyFindings>"
+        },
+        {
+          "id": "policy-findings-parts",
+          "title": "Summary and list apart",
+          "code": "const counts = { errors: 1, warnings: 2, passes: 38 };\n\nconst findings = (severity?: PolicyFindingsItemProps['severity']) => (\n  <>\n    <PolicyFindingsItem\n      severity={severity} title=\"Literal color in a component\" location=\"Button / Ghost › hover › fill\"\n      action={<Button variant=\"soft\" size=\"xs\" aria-label=\"Fix: Literal color in a component\">Fix</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Radius not concentric\" location=\"Card › Media, 16 inside 12\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Show: Radius not concentric\">Show</Button>}\n    />\n    <PolicyFindingsItem\n      severity=\"warning\" title=\"Deprecated token in use\" location=\"color/brand/legacy × 4\"\n      action={<Button tone=\"neutral\" variant=\"soft\" size=\"xs\" aria-label=\"Migrate: Deprecated token in use\">Migrate</Button>}\n    />\n    <PolicyFindingsItem severity=\"pass\" title=\"All text meets AA\" location=\"42 pairs, 3 themes\" />\n  </>\n);\n\n<div className=\"grid gap-24\">\n  <PolicyFindingsSummary counts={counts} />\n  <PolicyFindingsList aria-label=\"Findings without the summary\">{findings()}</PolicyFindingsList>\n</div>"
         }
       ]
     },

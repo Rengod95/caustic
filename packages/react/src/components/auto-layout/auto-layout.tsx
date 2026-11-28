@@ -96,8 +96,8 @@ const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true }
 /** Attributes of a switch that shows a mixed selection: a pressed-state button, since a switch has no mixed state. */
 const mixedSwitch = { role: 'button', 'aria-pressed': 'mixed', 'aria-checked': undefined } as const;
 
-/** Common props: variant / radius / shadow box the block; size steps its spacing. */
-export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Omit<CommonProps, 'tone'> {
+/** The bare block (no face of its own); size steps its spacing. */
+export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'size'> {
   /** Controlled layout. */
   value?: AutoLayoutValue | undefined;
   /** Uncontrolled initial layout: the specimen state. */
@@ -134,7 +134,7 @@ export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultVal
 /** The auto-layout block of the inspector: flow, alignment pad, gap, distribution, wrap, padding, clip and grid tracks. */
 export function AutoLayout({
   value, defaultValue = defaultAutoLayout, onValueChange, preview = false, disabled = false, commitMode = 'live', mixed, reserved, labels,
-  onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, shadow, size, className, children, ...props
+  onDraftChange, onPreviewChange, invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, size, className, children, ...props
 }: AutoLayoutProps) {
   const contract = useFieldContract<AutoLayoutChange, AutoLayoutField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [v, setV] = useControllableState<AutoLayoutValue>({ value, defaultValue, onChange: onValueChange });
@@ -196,7 +196,7 @@ export function AutoLayout({
   const tracksInert = isDisabled('tracks');
 
   return (
-    <div data-slot="auto-layout" aria-disabled={disabled === true || undefined} className={cn(autoLayoutVariants({ variant, radius, shadow, size }), className)} {...props}>
+    <div data-slot="auto-layout" aria-disabled={disabled === true || undefined} className={cn(autoLayoutVariants({ size }), className)} {...props}>
       <div data-slot="auto-layout-controls" className={autoLayoutColumn({ size })}>
         <SegmentedControl
           data-slot="auto-layout-flow" aria-label={labels.flowGroup} className="w-full" value={isMixed('flow') ? '' : v.flow} disabled={isDisabled('flow')}
