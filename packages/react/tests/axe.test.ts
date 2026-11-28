@@ -46,6 +46,21 @@ function waivedSlots(id: string): string[] {
   return isRecord(entry) ? stringArray(entry.slots) : [];
 }
 
+const RENDER_LIMIT_MS = 45_000;
+
+/** Rejects when the work takes longer than the limit, so a hung page ends as an error row instead of stalling the sweep. */
+async function withTimeout<T>(ms: number, what: string, work: () => Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${what} took longer than ${ms} ms`)), ms);
+  });
+  try {
+    return await Promise.race([work(), limit]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Waits until the fractional opacities on the page stop changing: a surface that is still fading in has a text colour axe would measure half-way. */
 async function settle(page: Page): Promise<void> {
   await page.evaluate(async () => {
@@ -142,7 +157,14 @@ describe('axe', () => {
 
   async function runSweep(theme: Theme): Promise<Row[]> {
     const rows: Row[] = [];
-    for (const id of fixtureIds()) rows.push(...(await sweepFixture(id, theme)));
+    // One fixture that hangs or crashes its page must cost only its own rows: the sweep of the theme is shared by every test of it.
+    for (const id of fixtureIds()) {
+      try {
+        rows.push(...(await sweepFixture(id, theme)));
+      } catch (error) {
+        rows.push(errorRow(id, theme, 'sweep', error));
+      }
+    }
     collected.push(...rows);
     return rows;
   }
@@ -169,8 +191,11 @@ describe('axe', () => {
       }
       for (const where of ['default', ...examples]) {
         try {
-          await renderFixture(page, id, { ex: where === 'default' ? undefined : where });
-          for (const violation of await scan(page)) rows.push(rowFor(id, theme, where, violation, waived));
+          const violations = await withTimeout(RENDER_LIMIT_MS, `render and scan of ${where}`, async () => {
+            await renderFixture(page, id, { ex: where === 'default' ? undefined : where });
+            return scan(page);
+          });
+          for (const violation of violations) rows.push(rowFor(id, theme, where, violation, waived));
         } catch (error) {
           rows.push(errorRow(id, theme, where, error));
         }
