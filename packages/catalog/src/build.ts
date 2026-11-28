@@ -11,7 +11,7 @@ import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { z } from 'zod';
-import { wordingProblems } from './wording.ts';
+import { wordingProblems, wordingSelfCheck } from './wording.ts';
 import { placements, roles, type Placement, type Role } from './roles.ts';
 import { CatalogEntry, Recipe, type Catalog, type CatalogComponent, type CatalogPart, type CatalogProp, type CatalogSlot } from './schema.ts';
 
@@ -925,6 +925,7 @@ function deriveTokens(): Record<string, string[]> {
 // ---- assembly ----
 
 async function build() {
+  problems.invalid.push(...wordingSelfCheck());
   const entries = await loadAuthored<CatalogEntry>(join(here, 'entries'), CatalogEntry, 'entry');
   const recipes = await loadAuthored<Recipe>(join(here, 'recipes'), Recipe, 'recipe');
   // A component folder is known when it has an index.ts or an entry.
