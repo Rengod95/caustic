@@ -7,7 +7,7 @@ export interface Finding {
   message: string;
   expected?: string;
   actual?: string;
-  where?: string;          // file:line, slot or case
+  where?: string | undefined;          // file:line, slot or case
   fix?: string;            // one-line direction
   artifact?: string;       // path to a diff image or log
 }

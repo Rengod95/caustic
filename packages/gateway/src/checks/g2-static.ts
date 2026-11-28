@@ -435,7 +435,7 @@ export function literalColorHits(rel: string, text: string): Hit[] {
 }
 
 // The P rules read the class strings of each file with the variant ("axis=value") and the cva constant they sit in.
-interface ScopedUse { cls: string; where: string; literal: string; variant?: string; cva?: string }
+interface ScopedUse { cls: string; where: string; literal: string; variant?: string | undefined; cva?: string | undefined }
 
 function scopedUses(rel: string, text: string): ScopedUse[] {
   const sf = sourceFile(rel, text);
