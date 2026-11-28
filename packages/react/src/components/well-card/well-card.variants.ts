@@ -49,17 +49,15 @@ export const wellCardVariants = cva(
 );
 
 /**
- * Shell header: a centred row on the shell, its text centred at every size. The padding is the same on the sides and
+ * Shell header: a row on the shell, its items vertically centred (align, not justify) at every size. The padding is the same on the sides and
  * below (xs 4, sm 6, md 8, lg 12); the top is half of that (xs 2, sm 3, md 4, lg 6), so the title does not float far
- * below the shell edge while the gap to the panel stays. A CardTrailing sits at the end edge without moving the title
- * off the centre. The title is one step lighter (text-secondary) and steps with the size (xs 12, sm 13, md 15, lg 17).
+ * below the shell edge while the gap to the panel stays. The title is one step lighter (text-secondary) and steps with the size (xs 12, sm 13, md 15, lg 17).
  */
 export const wellCardHeaderVariants = cva([
-  'relative flex items-center justify-center gap-12 px-8 pb-8 pt-4 text-center [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:text-center [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-medium [&_[data-slot=card-title]]:leading-18!',
-  '[&_[data-slot=card-trailing]]:absolute [&_[data-slot=card-trailing]]:inset-e-8',
-  'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-4 group-data-[size=xs]/well:pt-2 group-data-[size=xs]/well:gap-8 group-data-[size=xs]/well:[&_[data-slot=card-trailing]]:inset-e-4 group-data-[size=xs]/well:[&_[data-slot=card-title]]:text-small group-data-[size=xs]/well:[&_[data-slot=card-title]]:font-semibold',
-  'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-6 group-data-[size=sm]/well:pt-3 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-trailing]]:inset-e-6 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-semibold',
-  'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-12 group-data-[size=lg]/well:pt-6 group-data-[size=lg]/well:[&_[data-slot=card-trailing]]:inset-e-12 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20!',
+  'flex items-center gap-12 px-8 pb-8 pt-4 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-medium [&_[data-slot=card-title]]:leading-18!',
+  'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-4 group-data-[size=xs]/well:pt-2 group-data-[size=xs]/well:gap-8 group-data-[size=xs]/well:[&_[data-slot=card-title]]:text-small group-data-[size=xs]/well:[&_[data-slot=card-title]]:font-semibold',
+  'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-6 group-data-[size=sm]/well:pt-3 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-semibold',
+  'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-12 group-data-[size=lg]/well:pt-6 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20!',
 ]);
 
 /**
@@ -83,12 +81,11 @@ export const wellCardPanelVariants = cva(
 );
 
 /**
- * Shell footer: a wrapping row on the shell, its text centred at every size. The padding is the same on the sides and
- * above (xs 4, sm 6, md 8, lg 12); the bottom is half of that, mirroring the header. A CardSpacer is hidden, so the meta
- * lines stay in the middle; the meta text steps with the size (xs 11, sm 12, md 12, lg 13).
+ * Shell footer: a wrapping row on the shell, its items vertically centred at every size. The padding is the same on the sides and
+ * above (xs 4, sm 6, md 8, lg 12); the bottom is half of that, mirroring the header; the meta text steps with the size (xs 11, sm 12, md 12, lg 13).
  */
 export const wellCardFooterVariants = cva([
-  'flex flex-wrap items-center justify-center gap-8 px-8 pb-4 pt-8 text-center [&_[data-slot=card-spacer]]:hidden',
+  'flex flex-wrap items-center gap-8 px-8 pb-4 pt-8',
   'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-2 group-data-[size=xs]/well:pt-4 group-data-[size=xs]/well:[&_[data-slot=card-meta]]:text-caption',
   'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-3 group-data-[size=sm]/well:pt-6',
   'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-6 group-data-[size=lg]/well:pt-12 group-data-[size=lg]/well:[&_[data-slot=card-meta]]:text-body',

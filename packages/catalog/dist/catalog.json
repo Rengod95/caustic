@@ -39119,7 +39119,7 @@
           "el": "div",
           "parent": "WellCard",
           "required": true,
-          "description": "Row on the shell, text centred, padding 4 / 6 / 8 / 12 by size on the sides and below and half of that above (2 / 3 / 4 / 6). Holds a CardTitle (centred, text-secondary; 12, 13, 15, 17 by size; semibold at xs and sm, medium at md and lg; md and lg use a tight 18 / 20 line so the first line sits close to the top padding) and optionally a CardMeta or Badge beside it, and a CardTrailing at the end edge."
+          "description": "Row on the shell, items vertically centred, padding 4 / 6 / 8 / 12 by size on the sides and below and half of that above (2 / 3 / 4 / 6). Holds a CardTitle (flexible, start-aligned, text-secondary; 12, 13, 15, 17 by size; semibold at xs and sm, medium at md and lg; md and lg use a tight 18 / 20 line so the first line sits close to the top padding) and optionally a CardMeta, CardTrailing or Badge."
         },
         {
           "name": "WellCardPanel",
@@ -39135,7 +39135,7 @@
           "el": "div",
           "parent": "WellCard",
           "required": false,
-          "description": "Row on the shell, wraps, content centred, 8px gap, padding as the header but half of it below instead of above. Holds CardMeta lines; a CardSpacer is hidden."
+          "description": "Row on the shell, wraps, items vertically centred, 8px gap, padding as the header but half of it below instead of above. Holds CardMeta lines and a CardSpacer."
         }
       ],
       "events": {},

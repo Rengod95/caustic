@@ -17,8 +17,11 @@ export const composerInputVariants = cva(
   'block max-h-240 min-h-48 w-full resize-none border-0 bg-transparent px-12 pt-12 pb-0 [[data-slot=composer-context]+&]:pt-8 text-body text-text outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
 );
 
-/** The attachment row at the top inside the box (image thumbnails and file chips, centred): 12px start, end and top like the text, 6px between them. The text below it drops its top padding to 8px. */
-export const composerContextVariants = cva('flex flex-wrap items-center gap-6 px-12 pt-12');
+/** The attachment block at the top inside the box: the image row, then the file-chip row below it, 6px apart; 12px start, end and top like the text. The text below it drops its top padding to 8px. */
+export const composerContextVariants = cva('flex flex-col gap-6 px-12 pt-12');
+
+/** One attachment row (images, or file chips): wraps, items centred, 6px between them. */
+export const composerContextRowVariants = cva('flex flex-wrap items-center gap-6');
 
 /** A notice above the box: a sunken band, 56px at least, the text one medium body line. */
 export const composerNoticeVariants = cva('flex min-h-56 items-center gap-12 rounded-lg bg-bg-sunken px-16 py-12 text-body font-medium text-text');

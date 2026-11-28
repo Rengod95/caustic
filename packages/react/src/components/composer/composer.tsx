@@ -1,12 +1,12 @@
 'use client';
 import { ArrowUp, LoaderCircle, Plus, X } from '../../icons/index.ts';
-import { useRef, type ComponentProps, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
+import { Children, Fragment, isValidElement, useRef, type ComponentProps, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Button, type ButtonProps } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
-  composerActionsVariants, composerChipsVariants, composerChipVariants, composerImageImgVariants, composerImageRemoveVariants, composerImageVariants, composerSubmitVariants, composerContextVariants, composerControlsVariants, composerFooterVariants, composerInputVariants, composerNoticeVariants,
+  composerActionsVariants, composerChipsVariants, composerChipVariants, composerContextRowVariants, composerImageImgVariants, composerImageRemoveVariants, composerImageVariants, composerSubmitVariants, composerContextVariants, composerControlsVariants, composerFooterVariants, composerInputVariants, composerNoticeVariants,
   composerVariants,
 } from './composer.variants.ts';
 
@@ -35,7 +35,7 @@ export interface ComposerProps extends Omit<ComponentProps<'form'>, 'onSubmit' |
   disabled?: boolean;
   /** Disables send and Enter only. */
   sendDisabled?: boolean | undefined;
-  /** Inside the box, above the text: ComposerImage thumbnails for images, Chip (size sm) for other files and one-shot picks. Nothing renders without it. */
+  /** Inside the box, above the text: ComposerImage thumbnails for images, Chip (size sm) for other files and one-shot picks. Images take the first row, every other item the row below. Nothing renders without it. */
   context?: ReactNode;
   /** A band above the box, for the reason the box is closed (the conversation ended, someone else is driving). */
   notice?: ReactNode;
@@ -91,11 +91,20 @@ export function Composer({
     else if (inputRefProp) inputRefProp.current = el;
   };
 
+  // Image thumbnails always take the first row and every other attachment (file chips) the row below.
+  const items = flattenAttachments(context);
+  const images = items.filter((it) => isValidElement(it) && it.type === ComposerImage);
+  const files = items.filter((it) => !(isValidElement(it) && it.type === ComposerImage));
   return (
     <form data-slot="composer" data-disabled={disabled || undefined} data-running={running || undefined} className={cn('grid min-w-0 gap-6', className)} onSubmit={handleSubmit} onMouseDown={handleMouseDown} {...props}>
       {notice != null && <div data-slot="composer-notice" role="status" className={composerNoticeVariants()}>{notice}</div>}
       <div data-slot="composer-box" data-disabled={disabled || undefined} className={composerVariants()}>
-        {context != null && <div data-slot="composer-context" inert={disabled || undefined} className={composerContextVariants()}>{context}</div>}
+        {context != null && (
+          <div data-slot="composer-context" inert={disabled || undefined} className={composerContextVariants()}>
+            {images.length > 0 && <div data-slot="composer-images" className={composerContextRowVariants()}>{images}</div>}
+            {files.length > 0 && <div data-slot="composer-files" className={composerContextRowVariants()}>{files}</div>}
+          </div>
+        )}
         <textarea
           ref={setInput} data-slot="composer-input" aria-label={inputLabel} rows={1} placeholder={placeholder}
           value={text} disabled={disabled} className={composerInputVariants()}
@@ -139,6 +148,14 @@ export interface ComposerImageProps extends Omit<ComponentProps<'span'>, 'childr
   onRemove?: (event: MouseEvent<HTMLButtonElement>) => void;
   /** aria-label of the remove button; the alt is appended. */
   removeLabel?: string;
+}
+
+/** The attachments as one flat list, unwrapping fragments, so a fragment of thumbnails and chips still splits into rows. */
+function flattenAttachments(node: ReactNode): ReactNode[] {
+  return Children.toArray(node).flatMap((it) => {
+    if (isValidElement<{ children?: ReactNode }>(it) && it.type === Fragment) return flattenAttachments(it.props.children);
+    return [it];
+  });
 }
 
 /** An image attachment of the composer: a rounded thumbnail with the remove button, in the context row inside the box. Other files stay a Chip. */
