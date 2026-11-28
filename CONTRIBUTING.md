@@ -141,7 +141,7 @@ A full pass records the component in `packages/spec/gated.json`. Never edit that
 
 Baselines are now recorded from the React render (`source: "react"` in each `baselines/<id>/<example>.json`); the HTML specimens were the reference until every component matched them. To change a component's look on purpose: change the spec, get it approved, then re-record with `pnpm baseline:react <id>` (main session only).
 
-`pnpm gate:all` runs the whole gate in parallel shards (all 105 components; heavy, so day to day gate the ids you changed with `just gate <id…>`). `pnpm docs:dev` serves the docs app (apps/docs, port 5180); `pnpm docs:build` builds it.
+`pnpm gate:all` runs the whole gate in parallel shards (all 105 components; heavy, so day to day gate the ids you changed with `pnpm gate <id…>`). `pnpm docs:dev` serves the docs app (apps/docs, port 5180); `pnpm docs:build` builds it.
 
 After changing the gateway, run `pnpm gate:selftest`. It applies known-bad mutations to Button and fails if any one slips through.
 
@@ -197,6 +197,6 @@ Each command lists files that need a reason or a fix. A hit on a component named
 The gate is slow (the full set takes over ten minutes), so it does not run on every change. Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `just` and `mise` are optional conveniences.
 
 - **While working:** `pnpm typecheck`, `pnpm tokens:check`, `pnpm catalog:check`, `pnpm test:check`, and `pnpm gate <id>` for the specs you changed.
-- **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). They report warnings only for now.
+- **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). `lint` and `depcruise` run in warn mode; `fmt:check` and `knip` still fail on existing code until the cleanup in PLAN-release.md stage 3. None of them is required yet.
 - **Right before merging a PR, and only then:** `pnpm gate:all`, run by the maintainer.
-- **CI** runs on every pull request: install, `typecheck`, `tokens:check`, `catalog:check`, `test:check` and `lint`.
+- **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `test:check` and `lint`.

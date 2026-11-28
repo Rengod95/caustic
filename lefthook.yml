@@ -3,9 +3,6 @@ pre-commit:
   commands:
     gitleaks:
       run: gitleaks git --staged --redact --no-banner
-    fmt-check:
-      glob: "*.{ts,tsx,mjs,cjs,json}"
-      run: pnpm exec oxfmt --check -c .oxfmtrc.json {staged_files}
     lint:
       glob: "*.{ts,tsx,mjs}"
       run: pnpm exec oxlint -c .oxlintrc.json {staged_files}

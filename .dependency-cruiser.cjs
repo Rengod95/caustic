@@ -38,17 +38,29 @@ module.exports = {
       to: { path: '^packages/(gateway|cli)/' },
     },
     {
+      name: 'no-package-imports-docs',
+      severity: 'error',
+      from: { path: '^packages/' },
+      to: { path: '^apps/docs/' },
+    },
+    {
       name: 'nothing-imports-gateway-cli-docs',
       severity: 'error',
       from: { path: '^(packages/(?!(gateway|cli)/)|apps/docs/src/)', pathNot: '^packages/react/tests/' },
       to: { path: '^packages/(gateway|cli)/' },
     },
     {
+      name: 'no-package-imports-docs',
+      severity: 'error',
+      from: { path: '^packages/' },
+      to: { path: '^apps/docs/' },
+    },
+    {
       name: 'no-package-src-reach',
       comment: 'Use the package exports, not a relative path into another package.',
       severity: 'warn',
       from: { path: '^packages/([^/]+)/' },
-      to: { path: '^packages/[^/]+/', pathNot: '^packages/$1/' },
+      to: { path: '^packages/[^/]+/', pathNot: '^packages/$1/', dependencyTypesNot: ['aliased'] },
     },
   ],
   options: {

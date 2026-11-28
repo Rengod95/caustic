@@ -11,7 +11,7 @@ Node and pnpm versions come from `package.json` (`engines`, `packageManager`). T
 - `pnpm tokens` / `pnpm tokens:check`: build or verify the design tokens.
 - `pnpm registry`, `pnpm catalog` / `pnpm catalog:check`: regenerate or verify the component registry and the agent catalog.
 - `pnpm test:check`: unit tests.
-- `pnpm lint`, `pnpm fmt:check`, `pnpm knip`, `pnpm depcruise`: code quality (lint and boundaries are in warn mode while the codebase is being cleaned up).
+- `pnpm lint`, `pnpm fmt:check`, `pnpm knip`, `pnpm depcruise`: code quality (`lint` and `depcruise` are in warn mode; `fmt:check` and `knip` still fail on existing code; none is required until the stage 3 cleanup).
 - `pnpm docs:dev` / `pnpm docs:build`: documentation site.
 
 ## Rules

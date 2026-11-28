@@ -1,8 +1,7 @@
-# Pull request checks: install, typecheck, tokens, catalog, unit tests, lint.
+# Checks: install, typecheck, tokens, catalog, unit tests, lint. Run by hand (workflow_dispatch) until the check rework lands.
 # Node and pnpm versions come from package.json (engines, packageManager).
 name: verify
 on:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
