@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'section-header',
   intent: 'Open a page, section or grouped list with a title, one sentence of description and one action.',
   roles: ['layout.structure'],
@@ -31,4 +31,3 @@ const entry: CatalogEntryInput = defineEntry({
     divided: 'Bottom divider (shadow-divider) with 12px padding below.',
   },
 });
-export default entry;

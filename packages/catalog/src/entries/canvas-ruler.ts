@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'canvas-ruler',
   intent: 'The measuring strips along the top and left of the canvas, with the range of the current selection.',
   roles: ['canvas.annotation'],
@@ -35,4 +35,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the strip; none (its own) draws square ends.',
   },
 });
-export default entry;

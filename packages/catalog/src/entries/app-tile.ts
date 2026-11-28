@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'app-tile',
   intent: 'A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.',
   roles: ['navigation.local'],
@@ -48,4 +48,3 @@ const entry: CatalogEntryInput = defineEntry({
     onClick: 'the tile is activated by pointer, Enter or Space',
   },
 });
-export default entry;

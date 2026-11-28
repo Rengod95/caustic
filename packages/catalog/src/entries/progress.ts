@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'progress',
   intent: 'Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.',
   roles: ['feedback.progress', 'display.metric'],
@@ -44,4 +44,3 @@ const entry: CatalogEntryInput = defineEntry({
     variant: 'Track emphasis: solid = fill-pressed track (a bar adds a 1px border-subtle edge); subtle = the soft track with a 1px edge in the tone (border for neutral); soft = the tone wash track (surface-muted for neutral); outline = the tone edge (bar) or edge track (ring), no fill; ghost = no track. The fill keeps the tone solid.',
   },
 });
-export default entry;

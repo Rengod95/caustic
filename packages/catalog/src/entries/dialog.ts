@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'dialog',
   intent: 'Ask for a decision, a short input or a form on top of the page, centred.',
   roles: ['overlay.modal'],
@@ -68,4 +68,3 @@ const entry: CatalogEntryInput = defineEntry({
     shadow: 'Height shadow of the surface; none removes it. The surface is always the opaque surface-raised fill.',
   },
 });
-export default entry;

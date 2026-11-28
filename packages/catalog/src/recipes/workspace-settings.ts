@@ -1,6 +1,6 @@
 import { defineRecipe, type RecipeInput } from '../schema.ts';
 
-const recipe: RecipeInput = defineRecipe({
+export const recipe: RecipeInput = defineRecipe({
   id: 'workspace-settings',
   title: 'Workspace settings',
   intent: 'A settings page for a team: section navigation, forms, members, plan and billing, notifications and a danger zone.',
@@ -55,4 +55,3 @@ const recipe: RecipeInput = defineRecipe({
     'Destructive actions use the danger tone and confirm in a Dialog; nothing else needs a modal.',
   ],
 });
-export default recipe;

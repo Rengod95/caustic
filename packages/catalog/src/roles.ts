@@ -2,6 +2,14 @@
 // Roles are deliberately broad: an agent routes a need to a role, then picks among that role's components.
 // Changing an id here is a breaking change for consumers (skills, prompts, recipes); add rather than rename.
 
+/** The ids a guard accepts out of the keys of a table, as the non-empty tuple `z.enum` takes. A table literal always has
+ *  keys, so the throw only fires on a broken table. */
+function idTuple<K extends string>(keys: string[], isId: (id: string) => id is K): [K, ...K[]] {
+  const [first, ...rest] = keys.filter(isId);
+  if (first === undefined) throw new Error('an id table has no ids');
+  return [first, ...rest];
+}
+
 export const roles = {
   'action.primary': 'The main thing to do in a region: submit, run, create, apply.',
   'action.secondary': 'Other commands next to the main one, or quiet commands in rows and toolbars.',
@@ -51,7 +59,8 @@ export const roles = {
   'canvas.control': 'Controls floating over the canvas: zoom, floating bars.',
 } as const;
 export type Role = keyof typeof roles;
-export const roleIds = Object.keys(roles) as [Role, ...Role[]];
+const isRole = (id: string): id is Role => Object.hasOwn(roles, id);
+export const roleIds: [Role, ...Role[]] = idTuple(Object.keys(roles), isRole);
 
 export const placements = {
   titlebar: 'The app titlebar band.',
@@ -69,4 +78,5 @@ export const placements = {
   inline: 'Inline with text or other controls; fits anywhere.',
 } as const;
 export type Placement = keyof typeof placements;
-export const placementIds = Object.keys(placements) as [Placement, ...Placement[]];
+const isPlacement = (id: string): id is Placement => Object.hasOwn(placements, id);
+export const placementIds: [Placement, ...Placement[]] = idTuple(Object.keys(placements), isPlacement);

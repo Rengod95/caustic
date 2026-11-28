@@ -72,14 +72,15 @@ export function DesignLanguagePage(): JSX.Element {
   );
 }
 
-const installSections = ['Requirements', 'Install from npm', 'Install with the registry', 'Set up your coding agent'];
+const installSections = new Set(['Requirements', 'Install from npm', 'Install with the registry', 'Set up your coding agent']);
 
 const kindLabels: Record<string, string> = { component: 'components', recipe: 'screen recipes', lib: 'shared helpers', tokens: 'style and token files' };
-const kindCounts = registryIndex.items.reduce<Record<string, number>>((acc, item) => ({ ...acc, [item.kind]: (acc[item.kind] ?? 0) + 1 }), {});
+const kindCounts: Record<string, number> = {};
+for (const item of registryIndex.items) kindCounts[item.kind] = (kindCounts[item.kind] ?? 0) + 1;
 
 export function InstallPage(): JSX.Element {
   const doc = splitIntro(readmeSource);
-  const sections = splitSections(doc.rest).filter(s => installSections.includes(s.title));
+  const sections = splitSections(doc.rest).filter(s => installSections.has(s.title));
   return (
     <Page>
       <PageHeader title="Install" lead={<Markdown source={doc.lead} inline />} />

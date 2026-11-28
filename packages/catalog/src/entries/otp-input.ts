@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'otp-input',
   intent: 'Enter a short verification code one character per cell; pasting fills every cell.',
   roles: ['input.text'],
@@ -60,4 +60,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of every cell by radius token. Default md. The root is a bare row.',
   },
 });
-export default entry;

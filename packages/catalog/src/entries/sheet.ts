@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'sheet',
   intent: 'A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.',
   roles: ['overlay.modal'],
@@ -55,4 +55,3 @@ const entry: CatalogEntryInput = defineEntry({
     onOpenChange: 'Escape, the close control, the overlay or a footer action closes it',
   },
 });
-export default entry;

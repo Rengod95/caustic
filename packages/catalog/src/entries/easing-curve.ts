@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'easing-curve',
   intent: 'Edit a cubic-bezier easing by dragging handles on a graph, with the four cubic-bezier control point fields and the duration below it.',
   roles: ['property.editor'],
@@ -51,4 +51,3 @@ const entry: CatalogEntryInput = defineEntry({
     onValueChange: 'a handle is dragged or nudged, or the duration commits',
   },
 });
-export default entry;

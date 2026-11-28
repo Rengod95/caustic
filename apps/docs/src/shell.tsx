@@ -13,7 +13,7 @@ const isCurrent = (route: Route, key: string) =>
 function Nav({ route, query }: { route: Route; query: string }) {
   const q = query.trim().toLowerCase();
   const groups = useMemo(() => componentGroups
-    .map(g => ({ ...g, items: q ? g.items.filter(s => s.name.toLowerCase().includes(q) || s.id.includes(q)) : g.items }))
+    .map(g => ({ title: g.title, items: q ? g.items.filter(s => s.name.toLowerCase().includes(q) || s.id.includes(q)) : g.items }))
     .filter(g => g.items.length > 0), [q]);
   const showFoundation = !q || 'foundation color semantic contrast typography space radius sizes elevation surfaces motion icons'.includes(q);
   return (
@@ -54,9 +54,14 @@ function Nav({ route, query }: { route: Route; query: string }) {
 export function Shell({ route, children }: { route: Route; children: ReactNode }): JSX.Element {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  useEffect(() => { setOpen(false); }, [route]);
+  // The navigation closes when the route changes. The comparison runs during render, so no effect sets state.
+  const [shownRoute, setShownRoute] = useState(route);
+  if (shownRoute !== route) {
+    setShownRoute(route);
+    setOpen(false);
+  }
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
     const on = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);

@@ -62,10 +62,15 @@ function ChoiceControl({ choice, value, onChange }: { choice: Choice; value: str
   );
 }
 
+/** Text for a value JSON cannot write: functions, symbols and bigints by their own text, objects by their type tag. */
+const fallbackText = (v: unknown): string =>
+  typeof v === 'function' || typeof v === 'symbol' || typeof v === 'bigint' ? String(v) : Object.prototype.toString.call(v);
+
 const brief = (v: unknown): string => {
   if (v && typeof v === 'object' && 'nativeEvent' in v) return 'type' in v && typeof v.type === 'string' ? v.type : 'event';
   if (v === undefined) return '';
-  try { return typeof v === 'string' ? `"${v}"` : JSON.stringify(v)?.slice(0, 40) ?? String(v); } catch { return String(v); }
+  if (typeof v === 'string') return `"${v}"`;
+  try { return JSON.stringify(v)?.slice(0, 40) ?? fallbackText(v); } catch { return fallbackText(v); }
 };
 
 function Playground({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
@@ -74,8 +79,9 @@ function Playground({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
   const eventNames = useMemo(() => rootEventsOf(entry), [entry]);
   const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(choices.map(c => [c.name, c.default])));
   const [flags, setFlags] = useState<Record<string, boolean>>({});
-  const [log, setLog] = useState<string[]>([]);
-  const recorders = useMemo(() => Object.fromEntries(eventNames.map(name => [name, (...args: unknown[]) => setLog(l => [`${name}(${args.map(brief).filter(Boolean).join(', ')})`, ...l].slice(0, 6))])), [eventNames]);
+  // Each entry gets the next id after the newest one, so ids stay unique while the list only grows at the front.
+  const [log, setLog] = useState<{ id: number; text: string }[]>([]);
+  const recorders = useMemo(() => Object.fromEntries(eventNames.map(name => [name, (...args: unknown[]) => setLog(l => [{ id: (l[0]?.id ?? 0) + 1, text: `${name}(${args.map(brief).filter(Boolean).join(', ')})` }, ...l].slice(0, 6))])), [eventNames]);
   const props: Record<string, unknown> = { ...recorders, ...Object.fromEntries(Object.entries(values).filter(([, v]) => v !== UNSET)), ...flags };
   if (choices.length === 0 && switches.length === 0 && eventNames.length === 0) {
     return <Specimen title="Default"><Boundary label={`${entry.id} playground`}>{frameOf(fx)(fx.render({}))}</Boundary></Specimen>;
@@ -102,7 +108,7 @@ function Playground({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
           <div className="grid gap-6">
             <div className="flex items-center justify-between"><span className="font-ui text-caption font-medium uppercase text-text-tertiary">Events</span><Button size="xs" variant="ghost" onClick={() => setLog([])}>Clear</Button></div>
             <ol aria-live="polite" className="m-0 grid min-h-56 list-none gap-2 rounded-md bg-bg-sunken p-8 font-mono text-code-sm text-text-secondary">
-              {log.length === 0 ? <li className="text-text-tertiary">Interact with the component.</li> : log.map((l, i) => <li key={i} className="break-all">{l}</li>)}
+              {log.length === 0 ? <li className="text-text-tertiary">Interact with the component.</li> : log.map(item => <li key={item.id} className="break-all">{item.text}</li>)}
             </ol>
           </div>
         ) : null}
@@ -130,8 +136,8 @@ function slotTree(slots: CatalogSlot[]): SlotNode[] {
 function SlotList({ nodes, nested = false }: { nodes: SlotNode[]; nested?: boolean }) {
   return (
     <ul className={`m-0 grid list-none gap-8 p-0 ${nested ? 'ml-12 border-l border-border pl-16' : ''}`}>
-      {nodes.map(({ slot, children }, i) => (
-        <li key={`${slot.dataSlot}-${i}`} className="grid gap-4">
+      {nodes.map(({ slot, children }) => (
+        <li key={`${slot.slot}-${slot.dataSlot}`} className="grid gap-4">
           <div className="flex flex-wrap items-center gap-6">
             <Mono>data-slot="{slot.dataSlot}"</Mono>
             <Chip>{slot.el === 'any' ? 'any element' : `<${slot.el}>`}</Chip>
@@ -195,8 +201,7 @@ function CopyPrompt({ id }: { id: string }) {
       if (!prompt) throw new Error(`no prompt for ${id}`);
       await navigator.clipboard.writeText(prompt.text);
       setState('copied');
-    } catch (e) {
-      console.error(`[docs] copying the prompt for ${id} failed:`, e);
+    } catch {
       setState('failed');
     }
     window.setTimeout(() => setState('idle'), 2000);
@@ -219,7 +224,15 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
   const [loadError, setLoadError] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    loadFixture(id).then(f => { if (live) setFx(f); }, e => { console.error(`[docs] fixture for ${id} failed to load:`, e); if (live) { setLoadError(String(e)); setFx(undefined); } });
+    const load = async () => {
+      try {
+        const fixture = await loadFixture(id);
+        if (live) setFx(fixture);
+      } catch (e) {
+        if (live) { setLoadError(String(e)); setFx(undefined); }
+      }
+    };
+    void load();
     return () => { live = false; };
   }, [id]);
 
@@ -280,7 +293,7 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
             <dl className="m-0 grid gap-6">
               {keyboard.map(([k, action]) => (
                 <div key={k} className="grid items-center gap-x-16 gap-y-4 border-b border-border-subtle py-6 min-[700px]:grid-cols-[14rem_1fr]">
-                  <dt className="flex flex-wrap items-center gap-4">{k.split('+').map((part, i) => <span key={i} className="inline-flex items-center gap-4">{i > 0 ? <span className="text-text-tertiary">+</span> : null}<Kbd>{part.trim()}</Kbd></span>)}</dt>
+                  <dt className="flex flex-wrap items-center gap-4">{k.split('+').map((part, i) => <span key={part.trim()} className="inline-flex items-center gap-4">{i > 0 ? <span className="text-text-tertiary">+</span> : null}<Kbd>{part.trim()}</Kbd></span>)}</dt>
                   <dd className="m-0 font-ui text-body text-text-secondary">{action}</dd>
                 </div>
               ))}
@@ -306,7 +319,7 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
         <CopyPrompt id={id} />
         <p className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">Install it with <Mono>{entry.import}</Mono> or copy the source with <Mono>{`caustic add ${id}`}</Mono>. The prompt holds both paths, the rules for fitting it in, what not to change, the checks and the source.</p>
         {entry.guidance.length > 0 ? <Bullets items={entry.guidance} /> : <p className="m-0 font-ui text-body text-text-tertiary">No guidance written yet.</p>}
-        {details.map((p, i) => <p key={i} className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">{p}</p>)}
+        {details.map(p => <p key={p} className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">{p}</p>)}
         {entry.keywords.length > 0 ? (
           <div className="grid gap-8">
             <span className="font-ui text-caption font-medium uppercase text-text-tertiary">Keywords</span>

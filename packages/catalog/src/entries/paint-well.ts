@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'paint-well',
   intent: 'One solid paint in a row: a color swatch, its hex digits and alpha, with token-bound, mixed and invalid looks.',
   roles: ['input.color', 'property.editor'],
@@ -66,4 +66,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the row panel, by radius token. Default none (a bare row).',
   },
 });
-export default entry;

@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'accordion',
   intent: 'Fold a long page, FAQ or settings group into titled sections that open in place.',
   roles: ['layout.container'],
@@ -66,4 +66,3 @@ const entry: CatalogEntryInput = defineEntry({
     gap: 'Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
   },
 });
-export default entry;

@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'choice-group',
   intent: 'Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.',
   roles: ['choice.single', 'choice.multi'],
@@ -68,4 +68,3 @@ const entry: CatalogEntryInput = defineEntry({
     selection: 'How the chosen item is marked. invert (default): an ink face with paper text, and the indicator inverts with it. tint: no inversion; the chosen item takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). A neutral indicator is an ink disc with a paper dot. Disabled items drop the marking under both values.',
   },
 });
-export default entry;

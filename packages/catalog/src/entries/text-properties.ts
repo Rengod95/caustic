@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'text-properties',
   intent: 'The text section of an inspector: weight and size, line height, letter spacing, alignment, resizing and case.',
   roles: ['property.editor', 'property.panel'],
@@ -64,4 +64,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Container corner. none (the default) gives square corners.',
   },
 });
-export default entry;

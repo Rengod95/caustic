@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'angle-dial',
   intent: 'Set a direction or rotation by dragging a needle around a small dial, next to an angle field.',
   roles: ['input.number', 'property.editor'],
@@ -58,4 +58,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Face radius; default full (the circle).',
   },
 });
-export default entry;

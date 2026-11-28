@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'file-upload',
   intent: 'Collect files through a drop zone and list each one with its upload progress, completion or failure.',
   roles: ['input.file'],
@@ -52,4 +52,3 @@ const entry: CatalogEntryInput = defineEntry({
     status: 'Row status, a ROW prop (FileUploadItem.status), never a container prop: each row takes its own (warning = uploaded with a caveat). The fixture renders one row of the chosen status.',
   },
 });
-export default entry;

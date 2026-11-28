@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'loading-indicator',
   intent: 'Show that work is running when the amount is unknown: a bar with a sliding fill, or a small ring.',
   roles: ['feedback.progress'],
@@ -35,4 +35,3 @@ const entry: CatalogEntryInput = defineEntry({
     tone: 'Colour of the fill (bar) or the orb (ring). neutral is the ink: surface-inverse on a bar, the ink orb on a ring; each status tone takes its status solid.',
   },
 });
-export default entry;

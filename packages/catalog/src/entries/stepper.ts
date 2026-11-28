@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'stepper',
   intent: 'Show progress through a sequence of steps, such as a wizard or onboarding.',
   roles: ['navigation.steps'],
@@ -52,4 +52,3 @@ const entry: CatalogEntryInput = defineEntry({
     orientation: 'Equal columns with the rail over the heads, or a column with the rail down the start edge.',
   },
 });
-export default entry;

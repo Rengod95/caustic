@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'color-well',
   intent: 'A swatch of the current paint: flat colour, gradient or translucent colour, with a mixed look for multi-selections.',
   roles: ['input.color'],
@@ -43,4 +43,3 @@ const entry: CatalogEntryInput = defineEntry({
     onClick: 'pressed; providing the handler makes the swatch a button with a pointer cursor',
   },
 });
-export default entry;

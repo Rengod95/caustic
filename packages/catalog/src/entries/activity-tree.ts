@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'activity-tree',
   intent: 'Show an agent run as its plan steps with each tool call nested under the step that made it.',
   roles: ['agent.plan', 'collection.tree'],
@@ -53,4 +53,3 @@ const entry: CatalogEntryInput = defineEntry({
     gap: 'Space between the rows. auto keeps the rows flush; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. Calls under a step are rows too.',
   },
 });
-export default entry;

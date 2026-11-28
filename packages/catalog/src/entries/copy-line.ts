@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'copy-line',
   intent: 'Text the person copies in one go: a command, a URL or a key name on one line, or a block of code.',
   roles: ['display.code'],
@@ -54,4 +54,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the well (a container takes no full corner). CopyLine also accepts full, because it is a single piece: a pill. CodeBlock takes the block set only.',
   },
 });
-export default entry;

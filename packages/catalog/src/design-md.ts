@@ -30,12 +30,22 @@ const scalar = (v: string | number) => (typeof v === 'number' ? String(v) : JSON
 
 function yaml(tree: Tree, indent = 0): string[] {
   const pad = '  '.repeat(indent);
-  return Object.entries(tree).flatMap(([k, v]) => (typeof v === 'object' ? [`${pad}${key(k)}:`, ...yaml(v, indent + 1)] : [`${pad}${key(k)}: ${scalar(v)}`]));
+  const out: string[] = [];
+  for (const [k, v] of Object.entries(tree)) {
+    if (typeof v === 'object') out.push(`${pad}${key(k)}:`, ...yaml(v, indent + 1));
+    else out.push(`${pad}${key(k)}: ${scalar(v)}`);
+  }
+  return out;
 }
 
 /** Leaf paths of a tree, dot separated, with their values. */
 function leaves(tree: Tree, prefix = ''): [string, string | number][] {
-  return Object.entries(tree).flatMap(([k, v]) => (typeof v === 'object' ? leaves(v, `${prefix}${k}.`) : [[`${prefix}${k}`, v] as [string, string | number]]));
+  const out: [string, string | number][] = [];
+  for (const [k, v] of Object.entries(tree)) {
+    if (typeof v === 'object') out.push(...leaves(v, `${prefix}${k}.`));
+    else out.push([`${prefix}${k}`, v]);
+  }
+  return out;
 }
 
 /** Every `{path}` reference must name a leaf; a reference to a group, or to nothing, is an error. */
@@ -68,14 +78,16 @@ const motionPurposes: Record<string, { duration: string; easing: string }> = {
 };
 
 export function designTree(catalog: Catalog, t: TokensSource): Tree {
-  const colors: Tree = { light: {}, dark: {} };
+  const light: Tree = {};
+  const dark: Tree = {};
   for (const [name, tok] of Object.entries(catalog.semantic.tokens)) {
-    (colors.light as Tree)[name] = tok.light.css;
-    (colors.dark as Tree)[name] = tok.dark.css;
+    light[name] = tok.light.css;
+    dark[name] = tok.dark.css;
   }
   // The emphasis color is the ink fill; the primary palette of the format points at it in each theme.
-  (colors.light as Tree).primary = '{colors.light.surface-inverse}';
-  (colors.dark as Tree).primary = '{colors.dark.surface-inverse}';
+  light.primary = '{colors.light.surface-inverse}';
+  dark.primary = '{colors.dark.surface-inverse}';
+  const colors: Tree = { light, dark };
 
   const typography: Tree = {};
   for (const [name, [fam, size, lh, weight, tracking]] of Object.entries(t.type)) {
@@ -116,11 +128,14 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
 
   const front = ['---', 'version: alpha', `name: ${s.name}`, `description: ${JSON.stringify('A calm, neutral design language for product screens and agent tools. Emphasis is ink, color means state or category, depth has one cue per element.')}`, ...yaml(tree), '---'];
 
-  const colorTables = Object.entries(s.groups).flatMap(([group, title]) => {
+  const colorTables: string[] = [];
+  for (const [group, title] of Object.entries(s.groups)) {
     const members = Object.entries(s.tokens).filter(([, v]) => v.group === group);
-    if (!members.length) return [];
-    return [`### ${title}`, '', '| Token | Light | Dark | Use |', '|---|---|---|---|', ...members.map(([name, v]) => `| ${inline(name)} | ${inline(v.light.css)} | ${inline(v.dark.css)} | ${v.use.replace(/\|/g, '\\|')} |`), ''];
-  });
+    if (!members.length) continue;
+    colorTables.push(`### ${title}`, '', '| Token | Light | Dark | Use |', '|---|---|---|---|');
+    for (const [name, v] of members) colorTables.push(`| ${inline(name)} | ${inline(v.light.css)} | ${inline(v.dark.css)} | ${v.use.replace(/\|/g, '\\|')} |`);
+    colorTables.push('');
+  }
 
   const body = [
     `# ${s.name} design language`,
@@ -194,5 +209,5 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     '- Do not use the monospace family outside code.',
     '',
   ];
-  return { text: `${[...front, '', ...body].join('\n')}`, problems };
+  return { text: [...front, '', ...body].join('\n'), problems };
 }

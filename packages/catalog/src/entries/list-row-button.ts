@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'list-row-button',
   intent: 'One list row that is a whole button, for opening a view or selecting an item, with an optional value and chevron.',
   roles: ['navigation.local', 'collection.list'],
@@ -59,4 +59,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the row. Default sm (8), concentric inside a md panel. full is not offered.',
   },
 });
-export default entry;

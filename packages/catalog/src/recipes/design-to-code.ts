@@ -1,6 +1,6 @@
 import { defineRecipe, type RecipeInput } from '../schema.ts';
 
-const recipe: RecipeInput = defineRecipe({
+export const recipe: RecipeInput = defineRecipe({
   id: 'design-to-code',
   title: 'Design to code',
   intent: 'An agent turns a frame into code: its phases, the rendered result against the design, and the code it wrote.',
@@ -28,4 +28,3 @@ const recipe: RecipeInput = defineRecipe({
     'Keep the accept action on the diff itself so the decision sits next to the code.',
   ],
 });
-export default recipe;

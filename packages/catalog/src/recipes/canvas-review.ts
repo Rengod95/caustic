@@ -1,6 +1,6 @@
 import { defineRecipe, type RecipeInput } from '../schema.ts';
 
-const recipe: RecipeInput = defineRecipe({
+export const recipe: RecipeInput = defineRecipe({
   id: 'canvas-review',
   title: 'Canvas review',
   intent: 'Review a design change on the canvas: before and after, comments, where the agent worked, and the findings.',
@@ -35,4 +35,3 @@ const recipe: RecipeInput = defineRecipe({
     'Approve or reject through AgentRequest in the panel, close to the findings it depends on.',
   ],
 });
-export default recipe;

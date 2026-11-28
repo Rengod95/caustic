@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'context-analytics',
   intent: 'Show how much of the model context window a session uses, per round and by what fills it.',
   roles: ['display.metric', 'display.data'],
@@ -62,4 +62,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the round columns (BlockRadius2: a container takes no full). The output share inherits it. Default sm, so the squircle corner reads.',
   },
 });
-export default entry;

@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'side-panel',
   intent: 'The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.',
   roles: ['layout.container', 'navigation.global'],
@@ -75,4 +75,3 @@ const entry: CatalogEntryInput = defineEntry({
     shadow: 'Height shadow, as on Card. Default md when floating and none when attached; an explicit value applies to either.',
   },
 });
-export default entry;

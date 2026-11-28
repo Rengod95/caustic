@@ -1,11 +1,11 @@
-import { useMemo, useState, type CSSProperties, type ReactNode, type JSX } from 'react';
+import { Fragment, useMemo, useState, type CSSProperties, type ReactNode, type JSX } from 'react';
 import tokens from '@caustic/tokens/tokens';
 import contrast from '@caustic/tokens/contrast';
 import { Badge, Button, Input, SegmentedControl, SegmentedControlItem, Table, type TableColumn, type TableRow } from '@caustic/react';
 import { CATEGORY_KINDS, DrawnCheck, KindGlyph } from '@caustic/react/icons';
 import { DotOrb, ProgressOrb } from '@caustic/react/orbs';
 import { foundationPages } from '../data.ts';
-import { useSettings } from '../settings.tsx';
+import { isTheme, useSettings } from '../settings.tsx';
 import { Bullets, Chip, Mono, Page, PageHeader, Section } from '../ui.tsx';
 
 const T = tokens;
@@ -74,11 +74,11 @@ function ColorPage() {
         </div>
       </Section>
       <Section id="step-roles" title="Step roles">
-        <Bullets items={Object.entries(stepRole).map(([step, role]) => <><Mono>{step}</Mono> {role}</>)} />
+        <Bullets items={Object.entries(stepRole).map(([step, role]) => <Fragment key={step}><Mono>{step}</Mono> {role}</Fragment>)} />
       </Section>
       <Section title="Usage">
         <Bullets items={[
-          <>Components read semantic tokens (<Mono>bg-surface</Mono>), never primitive steps.</>,
+          <Fragment key="semantic-tokens">Components read semantic tokens (<Mono>bg-surface</Mono>), never primitive steps.</Fragment>,
           'State hues (green, yellow, coral, blue) show state only. Category hues show category only. Do not use either as decoration.',
           'Agents have no color of their own. Do not mark an agent with a hue.',
         ]} />
@@ -143,12 +143,16 @@ function ContrastPage() {
   const all = contrast.results;
   const failing = all.filter(r => !r.pass && !r.warn).length;
   const warning = all.filter(r => !r.pass && r.warn).length;
-  const rows = useMemo<TableRow[]>(() => all.filter(r => r.theme === theme).map((r, i) => ({ id: `${theme}-${i}`, ...r })), [all, theme]);
+  const scoped = useMemo(() => all.filter(r => r.theme === theme).map((r, i) => ({ id: `${theme}-${i}`, r })), [all, theme]);
+  // The table keys rows by id only; renderCell reads each rule from resultById.
+  const rows = useMemo<TableRow[]>(() => scoped.map(({ id }) => ({ id })), [scoped]);
+  const resultById = useMemo(() => new Map(scoped.map(({ id, r }) => [id, r] as const)), [scoped]);
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE));
   const slice = rows.slice((page - 1) * PAGE, page * PAGE);
   const res = T.resolved[theme];
   const renderCell = (row: TableRow, col: TableColumn): ReactNode => {
-    const r = row as unknown as (typeof all)[number];
+    const r = resultById.get(row.id);
+    if (!r) throw new Error(`no contrast rule for row ${row.id}`);
     switch (col.key) {
       case 'pair': return <span className="font-mono text-code">{r.fg} <span className="text-text-tertiary">on</span> {r.bg}</span>;
       case 'sample': {
@@ -165,7 +169,7 @@ function ContrastPage() {
     <>
       <Section id="rules" title="Rules" description={`${all.length} checks across both themes; ${failing === 0 ? 'none fails' : `${failing} fail`}${warning > 0 ? `, ${warning} miss a minimum and are reported as warnings` : ''}. A failing rule stops the token build. A warning is reported and does not.`}>
         <div className="flex flex-wrap items-center gap-12">
-          <SegmentedControl aria-label="Theme" value={theme} onValueChange={v => { setTheme(v as 'light' | 'dark'); setPage(1); }}>
+          <SegmentedControl aria-label="Theme" value={theme} onValueChange={v => { if (isTheme(v)) { setTheme(v); setPage(1); } }}>
             <SegmentedControlItem value="light">Light</SegmentedControlItem>
             <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
           </SegmentedControl>
@@ -241,7 +245,7 @@ function TypographyPage() {
 const specRow = 'grid grid-cols-[8rem_3.5rem_1fr] items-center gap-12 max-[520px]:grid-cols-[9rem_3rem_1fr]';
 
 function SpacePage() {
-  const entries = Object.entries(T.space).sort((a, b) => a[1] - b[1]);
+  const entries = Object.entries(T.space).toSorted((a, b) => a[1] - b[1]);
   const semantic = Object.entries(T.spaceSemantic);
   return (
     <>
@@ -275,21 +279,29 @@ function SpacePage() {
         </div>
       </Section>
       <Section id="lines" title="Line widths" description="Hairlines, inset lines and icon strokes only. Never use them as spacing.">
-        <div className="flex flex-wrap gap-6">{Object.entries(T.stroke).sort((a, b) => a[1] - b[1]).map(([k, px]) => <Chip key={k}>{px}px</Chip>)}</div>
+        <div className="flex flex-wrap gap-6">{Object.entries(T.stroke).toSorted((a, b) => a[1] - b[1]).map(([k, px]) => <Chip key={k}>{px}px</Chip>)}</div>
       </Section>
     </>
   );
 }
 
-function RadiusPage() {
-  const scale = Object.entries(T.radius).sort((a, b) => a[1] - b[1]);
-  const studio = Object.entries(T.studio).filter(([k]) => k.endsWith('radius'));
-  const tile = (name: string, px: number, varName: string) => (
+/** CSS corner-shape is newer than the React style types, so this style type adds it. */
+type CornerStyle = CSSProperties & { cornerShape?: string | undefined };
+
+/** One radius sample: a square with the token as its corner radius. */
+const tile = (name: string, px: number, varName: string) => {
+  const style: CornerStyle = { borderRadius: `var(${varName})`, cornerShape: px === 999 ? undefined : 'squircle' };
+  return (
     <div key={name} className="grid justify-items-start gap-6">
-      <span aria-hidden className="size-72 bg-fill-selected" style={{ borderRadius: `var(${varName})`, cornerShape: px === 999 ? undefined : 'squircle' } as CSSProperties} />
+      <span aria-hidden className="size-72 bg-fill-selected" style={style} />
       <Mono>{name}</Mono><span className="text-code-sm text-text-tertiary tabular-nums">{px === 999 ? 'full' : `${px}px`}</span>
     </div>
   );
+};
+
+function RadiusPage() {
+  const scale = Object.entries(T.radius).toSorted((a, b) => a[1] - b[1]);
+  const studio = Object.entries(T.studio).filter(([k]) => k.endsWith('radius'));
   return (
     <>
       <Section id="scale" title="Scale" description="Cards use md. A corner inside another never exceeds the parent radius minus the parent padding. Where the browser supports CSS corner-shape (Chromium 139+), corners are squircles and the radius is multiplied by 1.2 so they do not look smaller. Elsewhere the multiplier is 0.684. The values shown are the nominal radii.">
@@ -428,6 +440,8 @@ function SurfacesPage() {
 
 const demoDurations = ['quick', 'swift', 'base', 'gentle', 'slow'] as const;
 const demoEasings = ['standard', 'out', 'in-out', 'drawer', 'snappy', 'spring', 'bounce'] as const;
+/** Narrows a control's string value to one of the listed options, so no cast is needed. */
+const isOneOf = <T extends string>(options: readonly T[], value: string): value is T => options.some(o => o === value);
 // A spring has no curve in the source (the build turns it into linear()); its label says how it is set.
 const durationUse: Record<string, string> = {
   instant: 'No motion',
@@ -467,12 +481,12 @@ function MotionPage() {
         <div className={`${card} grid grid-cols-[minmax(0,1fr)] gap-16`}>
           <div className="flex min-w-0 flex-wrap items-center gap-16">
             <div className="max-w-full overflow-x-auto">
-              <SegmentedControl aria-label="Duration" size="xs" value={dur} onValueChange={v => setDur(v as typeof dur)}>
+              <SegmentedControl aria-label="Duration" size="xs" value={dur} onValueChange={v => { if (isOneOf(demoDurations, v)) setDur(v); }}>
                 {demoDurations.map(d => <SegmentedControlItem key={d} value={d}>{d}</SegmentedControlItem>)}
               </SegmentedControl>
             </div>
             <div className="max-w-full overflow-x-auto">
-              <SegmentedControl aria-label="Easing" size="xs" value={ease} onValueChange={v => setEase(v as typeof ease)}>
+              <SegmentedControl aria-label="Easing" size="xs" value={ease} onValueChange={v => { if (isOneOf(demoEasings, v)) setEase(v); }}>
                 {demoEasings.map(d => <SegmentedControlItem key={d} value={d}>{d}</SegmentedControlItem>)}
               </SegmentedControl>
             </div>
