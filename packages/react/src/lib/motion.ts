@@ -3,6 +3,8 @@
 // Bezier y control points stay within 0..1, and the spring is critically damped (bounce 0).
 // Durations match Caustic duration tokens (micro 120 = quick, enter 200 ~ swift 180, layout 280 = gentle).
 
+import type { CSSProperties } from 'react';
+
 export {
   AnimatePresence,
   LayoutGroup,
@@ -75,3 +77,15 @@ export const SPRING: {
   bounce: 0,
   visualDuration: DUR.layout,
 };
+
+/**
+ * The style type of a motion element. Motion takes its own transforms (x, y, z, scale, rotate, perspective) from its
+ * transform props, so its CSS style type leaves those names out. csstype also declares them (SVG x and y, the CSS
+ * scale and rotate), which is why a plain CSSProperties does not fit a motion element under exactOptionalPropertyTypes.
+ */
+export type MotionCss = Omit<CSSProperties, 'rotate' | 'scale' | 'perspective' | 'x' | 'y' | 'z'>;
+
+/** The style object of a motion element. Returns the same object; only its type drops the names above. */
+export function motionStyle(style: CSSProperties | undefined): MotionCss | undefined {
+  return style;
+}

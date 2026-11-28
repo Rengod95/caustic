@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useId, useState, type Component
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
-import { AnimatePresence, motion, useIsPresent } from '../../lib/motion.ts';
+import { AnimatePresence, motion, motionStyle, useIsPresent } from '../../lib/motion.ts';
 import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
@@ -59,11 +59,11 @@ const ITEMS = '[role^="menuitem"]:not([aria-disabled="true"])';
  * The inline surface. It reads its exit state from the AnimatePresence above it: while it fades out it is inert and
  * hidden from assistive tech. Motion's own drag handlers are left out, since they would replace the DOM ones.
  */
-function InlineSurface({ children, ...props }: Omit<ComponentProps<'div'>, 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'>) {
+function InlineSurface({ children, style, ...props }: Omit<ComponentProps<'div'>, 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'>) {
   const present = useIsPresent();
   const reduced = useMotionReduced();
   return (
-    <motion.div variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...props} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
+    <motion.div variants={surfaceVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...defined(props)} {...defined({ style: motionStyle(style) })} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
       {children}
     </motion.div>
   );
@@ -120,7 +120,7 @@ export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom'
 }
 
 /** One action or choice. Compose inside Menu. */
-export function MenuItem({ selected = false, danger = false, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps) {
+export function MenuItem({ selected = false, danger = false, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, style, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps) {
   const ctx = useContext(MenuContext);
   const [highlighted, setHighlighted] = useState(false);
   const checkable = role === 'menuitemradio' || role === 'menuitemcheckbox';
@@ -143,13 +143,13 @@ export function MenuItem({ selected = false, danger = false, disabled = false, i
   if (!ctx.inline) {
     return (
       <DM.Item asChild {...defined({ disabled, onSelect })}>
-        <motion.button type="button" role={role} data-slot="menu-item" variants={itemMotion} onClick={onClick} {...shared} {...props}>{body}</motion.button>
+        <motion.button type="button" role={role} data-slot="menu-item" {...defined({ variants: itemMotion, style: motionStyle(style) })} onClick={onClick} {...shared} {...defined(props)}>{body}</motion.button>
       </DM.Item>
     );
   }
   return (
     <motion.button
-      type="button" role={role} data-slot="menu-item" variants={itemMotion} tabIndex={-1} aria-disabled={disabled || undefined}
+      type="button" role={role} data-slot="menu-item" {...defined({ variants: itemMotion, style: motionStyle(style) })} tabIndex={-1} aria-disabled={disabled || undefined}
       data-disabled={disabled ? '' : undefined}
       data-highlighted={highlighted ? '' : undefined}
       onFocus={e => { setHighlighted(true); props.onFocus?.(e); }}
@@ -163,7 +163,7 @@ export function MenuItem({ selected = false, danger = false, disabled = false, i
         if (!ev.defaultPrevented) ctx.close();
       }}
       {...shared}
-      {...props}
+      {...defined(props)}
     >
       {body}
     </motion.button>

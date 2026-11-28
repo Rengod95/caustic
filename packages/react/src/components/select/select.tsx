@@ -6,7 +6,7 @@ import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
 import type { Variants } from 'motion/react';
-import { AnimatePresence, DUR, EASE, motion, useIsPresent } from '../../lib/motion.ts';
+import { AnimatePresence, DUR, EASE, motion, motionStyle, useIsPresent } from '../../lib/motion.ts';
 import { surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useRovingItems } from '../../hooks/use-roving-items.ts';
@@ -93,11 +93,11 @@ function labelOf(children: ReactNode, value: string): ReactNode {
  * The inline listbox. It reads its exit state from the AnimatePresence above it: while it fades out it is inert and
  * hidden from assistive tech. Motion's own drag handlers are left out, since they would replace the DOM ones.
  */
-function InlineListbox({ children, ...props }: Omit<ComponentProps<'div'>, 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'>) {
+function InlineListbox({ children, style, ...props }: Omit<ComponentProps<'div'>, 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'>) {
   const present = useIsPresent();
   const reduced = useMotionReduced();
   return (
-    <motion.div variants={listboxVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...props} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
+    <motion.div variants={listboxVariantsOf(reduced)} initial="hidden" animate="shown" exit="gone" {...defined(props)} {...defined({ style: motionStyle(style) })} data-state={present ? 'open' : 'closed'} inert={!present || undefined} aria-hidden={!present || undefined}>
       {children}
     </motion.div>
   );
