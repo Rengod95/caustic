@@ -172,8 +172,9 @@ Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `
 
 - **While working:** `pnpm typecheck`, `pnpm tokens:check`, `pnpm catalog:check`, `pnpm check:static <id>` for the components you changed.
 - **Before a PR:** `pnpm check` (G0, G2 and the unit tests; the unit tests take a few minutes because they render every fixture).
-- **Code quality:** `pnpm lint` (oxlint), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). `lint` and `depcruise` run in warn mode; `fmt:check` and `knip` still fail on existing code. None of them is required yet.
-- **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `registry:check`, `test:check`, `test:install`, `pnpm check`, `test:install:next` and `lint` (warn mode).
+- **Code quality:** `pnpm lint:strict` (oxlint, no warnings allowed), `pnpm fmt:check` (oxfmt), `pnpm knip` (unused code), `pnpm depcruise` (package boundaries). All four must pass. Format with `pnpm fmt` or `pnpm exec oxfmt <files>`.
+- **Blame:** repository-wide formatting commits are listed in `.git-blame-ignore-revs`. Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once so `git blame` skips them locally (GitHub reads the file on its own).
+- **CI** is started by hand (`workflow_dispatch`) for now: install, `typecheck`, `tokens:check`, `catalog:check`, `registry:check`, `test:check`, `test:install`, `pnpm check`, `test:install:next`, `lint:strict`, `fmt:check`, `knip` and `depcruise`.
 
 ## Registry
 
