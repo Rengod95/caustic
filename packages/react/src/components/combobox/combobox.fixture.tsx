@@ -37,7 +37,7 @@ const fontRow = (o: ComboboxOptionData) => {
   return (
     <span className="block min-w-0 py-6">
       <span data-italic={f?.italic || undefined} className="block truncate text-title font-normal text-text [font-family:var(--face)] data-[italic]:italic" style={face(f?.css ?? '')}>{o.label}</span>
-      <span className="block text-caption text-text-tertiary">{f?.meta}</span>
+      <span className="block text-caption text-text-tertiary group-data-[selected]:text-text-secondary">{f?.meta}</span>
     </span>
   );
 };
