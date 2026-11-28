@@ -160,8 +160,8 @@ export function CodeDiffHunk({ header, decision = 'pending', onDecide, actions =
         <span data-slot="code-diff-hunk-title" className="min-w-0 break-all">{header}</span>
         {actions && (
           <span data-slot="code-diff-hunk-actions" className={codeDiffHunkActions()}>
-            <Button data-slot="code-diff-hunk-reject" tone="danger" variant={decision === 'rejected' ? 'soft' : 'ghost'} size="xs" aria-pressed={decision === 'rejected'} onClick={() => onDecide?.('rejected')}>Reject</Button>
-            <Button data-slot="code-diff-hunk-accept" tone="success" variant={decision === 'accepted' ? 'soft' : 'solid'} size="xs" aria-pressed={decision === 'accepted'} onClick={() => onDecide?.('accepted')}>Accept</Button>
+            <Button data-slot="code-diff-hunk-reject" tone={decision === 'rejected' ? 'danger' : 'neutral'} variant={decision === 'rejected' ? 'soft' : 'ghost'} size="xs" aria-pressed={decision === 'rejected'} onClick={() => onDecide?.('rejected')}>Reject</Button>
+            <Button data-slot="code-diff-hunk-accept" tone={decision === 'accepted' ? 'success' : 'neutral'} variant={decision === 'accepted' ? 'soft' : 'solid'} size="xs" aria-pressed={decision === 'accepted'} onClick={() => onDecide?.('accepted')}>Accept</Button>
           </span>
         )}
       </span>
