@@ -100,3 +100,10 @@ Durations are named. A number (`duration-200`, `delay-150`) hard-codes a time an
   is needed. An app with its own setting sets `data-motion="reduce"` on the root and gets the same rule.
 - **Transition what moves.** Use `transition-control` on controls. If you write your own list, name `scale`,
   `translate` or `rotate` next to `transform` (Tailwind 4 writes them as their own properties; `motion-property`).
+
+## Values and usage
+
+`caustic tokens --values [group|token]` prints every semantic color with its light and dark value and the job it does
+(`--theme light|dark` keeps one theme, `--json` for data). The same table is `tokens.md` and, with the type, radius,
+spacing and motion tokens, `DESIGN.md` in `@caustic/catalog`. Pick a token by its description, not by its look, and
+never copy the hex value into code.

@@ -17,7 +17,7 @@
     "catalog:check": "tsx packages/catalog/src/build.ts --check",
     "caustic": "tsx packages/cli/src/bin.ts",
     "test": "tsx --test packages/react/tests/*.test.ts packages/react/tests/*.test.tsx packages/cli/tests/check/check.test.ts",
-    "test:check": "tsx --test packages/cli/tests/check/check.test.ts",
+    "test:check": "tsx --test packages/cli/tests/check/check.test.ts packages/cli/tests/agentctx.test.ts",
     "lint": "oxlint -c .oxlintrc.json packages apps",
     "lint:strict": "oxlint --deny-warnings -c .oxlintrc.json packages apps",
     "fmt": "oxfmt -c .oxfmtrc.json .",
