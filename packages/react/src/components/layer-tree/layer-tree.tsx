@@ -7,7 +7,7 @@ import {
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
-import type { CommonProps, Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import {
   layerTreeCaptionVariants, layerTreeChevronVariants, layerTreeCheckVariants, layerTreeDropVariants, layerTreeEndVariants, layerTreeGhostIconVariants, layerTreeGhostVariants,
   layerTreeIconVariants, layerTreeLabelVariants, layerTreeMarkVariants, layerTreeRowRadiusVariants, layerTreeRowVariants, layerTreeTagVariants, layerTreeLockVariants,
@@ -66,7 +66,13 @@ export interface LayerTreeItemProps extends Omit<ComponentProps<'div'>, 'childre
  * Row-level props live on LayerTreeItem: itemId, depth, label, icon, expandable, open, selected, secondary, invisible, locked,
  * component, agent, tag, caption, end and drop.
  */
-export interface LayerTreeProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'value' | 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface LayerTreeProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'value' | 'children'> {
+  /** Emphasis of the drop-inside row: soft (default), solid, outline or ghost. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner radius of the rows (hover, selection and drop shapes). Unset keeps sm. */
+  radius?: Radius | undefined;
+  /** Row height and type step: xs, sm, md (default) and lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Depth step of the nested rows: sm 10px, md 14px (default), lg 18px. */
   indent?: 'sm' | 'md' | 'lg' | undefined;
   /** Accessible name of the tree. */
@@ -122,8 +128,8 @@ interface Ctx {
   lockLabel: LayerTreeProps['lockLabel'];
   stateLabels: LayerTreeProps['stateLabels'];
   /** Common props the rows read: drop emphasis, row size and radius. */
-  variant: Variant | undefined;
-  size: Size | undefined;
+  variant: Exclude<Variant, 'subtle'> | undefined;
+  size: Exclude<Size, 'xl'> | undefined;
   radius: Radius | undefined;
   /** False until the tree's first commit: rows that mount later are new and rise. */
   settled: RefObject<boolean>;

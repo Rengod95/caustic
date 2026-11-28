@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
 // elevation, never glass. The variant is the surface emphasis; there is no status colour axis:
@@ -33,9 +33,9 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font
   defaultVariants: { variant: 'outline', termWidth: 'auto', flush: false },
 });
 
-/** Radius of the surface (BlockRadius2), applied after its classes. Unset keeps md, the List surface corner. */
+/** Radius of the surface (BlockRadius), applied after its classes. Unset keeps md, the List surface corner. */
 export const listDescriptionFrameVariants = cva('', {
-  variants: { radius: radius2Class },
+  variants: { radius: radiusClass },
   defaultVariants: { radius: 'md' },
 });
 
@@ -65,8 +65,8 @@ export const listDescriptionRow = cva(
 export const listDescriptionTerm = cva('m-0 font-ui text-text-tertiary max-[480px]:col-span-full');
 
 export const listDescriptionValue = cva('m-0 flex min-w-0 items-center gap-12 text-text col-span-2', {
-  variants: { mono: { true: 'text-code tabular-nums', false: 'font-ui' } },
-  defaultVariants: { mono: false },
+  variants: { code: { true: 'text-code tabular-nums', false: 'font-ui' } },
+  defaultVariants: { code: false },
 });
 
 export const listDescriptionValueText = cva('block min-w-0 flex-1 truncate');

@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useId, useState, type ComponentPr
 import { X } from '../../icons/index.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -16,11 +16,11 @@ type Align = 'start' | 'center' | 'end';
 
 export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
   /** Panel emphasis: solid (default), subtle, soft, outline or ghost. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius of the panel. Default md. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Elevation of the panel. Default md; a ghost panel defaults to none. */
-  shadow?: Shadow2;
+  shadow?: Shadow;
   /** Panel width and inset. Default md. */
   size?: PopoverSize;
   open?: boolean;

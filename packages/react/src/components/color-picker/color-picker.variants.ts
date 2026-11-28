@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { sizeNoneClass } from '../../lib/common-props.ts';
 
 // Common props this popup supports (lib/common-props.ts): variant = the surface (solid, the default dialog, is the thick
 // floating material; embedded pickers default to ghost: no surface), shadow = the material elevation (glass-shadow;
@@ -18,11 +19,10 @@ export const colorPickerVariants = cva('relative grid max-w-full text-body text-
       outline: 'bg-surface inset-ring inset-ring-border',
       ghost: '',
     },
-    shadow: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4', '5': 'glass-shadow-5' },
-    size: { xs: '', sm: '', md: '', lg: '' },
-    radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
+    shadow: { none: '[--cs-shadow:none]', sm: 'glass-shadow-sm', md: 'glass-shadow-md', lg: 'glass-shadow-lg' },
+    size: sizeNoneClass,
   },
-  defaultVariants: { embedded: false, variant: 'solid', shadow: '4', size: 'md', radius: '2xl' },
+  defaultVariants: { embedded: false, variant: 'solid', shadow: 'lg', size: 'md' },
 });
 
 export const colorPickerHeaderVariants = cva('flex items-center gap-4 px-8 pt-8');

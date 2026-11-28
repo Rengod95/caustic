@@ -4,7 +4,7 @@ import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNod
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Checkbox } from '../checkbox/checkbox.tsx';
-import type { BlockRadius2 } from '../../lib/common-props.ts';
+import type { BlockRadius } from '../../lib/common-props.ts';
 import { tableCellVariants, tableHeadingVariants, tableRowVariants, tableVariants, type TableSize, type TableVariant } from './table.variants.ts';
 
 export interface TableColumn {
@@ -57,7 +57,7 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** outline: surface with a 1px edge, raised header set off by a line (default); subtle: sunken fill with an edge, muted header and a line; soft: sunken fill, tinted header without a line; ghost: no fill, no edge, header with a hairline only. */
   variant?: TableVariant;
   /** Container corner by radius token. Default md, the corner of a card. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Row height and type: sm 28, md 32 (default, row-md), lg 36, xl 40. */
   size?: TableSize;
 }

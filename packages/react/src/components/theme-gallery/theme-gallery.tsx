@@ -2,7 +2,7 @@
 import { Check } from '../../icons/index.ts';
 import { createContext, useContext, useId, useRef, type ComponentProps, type CSSProperties, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Radius, Shadow, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   themeGalleryActionsVariants, themeGalleryActionVariants, themeGalleryCaptionVariants, themeGalleryCheckVariants, themeGalleryHeadingBarVariants,
@@ -11,14 +11,25 @@ import {
   themeGallerySidebarVariants, themeGallerySwatchesVariants, themeGallerySwatchVariants, themeGalleryVariants,
 } from './theme-gallery.variants.ts';
 
-interface Ctx { value: string; select: (id: string) => void; variant?: Variant | undefined; radius?: Radius | undefined; shadow?: Shadow | undefined }
+/** The card emphasis: outline (the hairline, default), solid, soft or ghost. */
+type CardVariant = Exclude<Variant, 'subtle'>;
+
+interface Ctx { value: string; select: (id: string) => void; variant?: CardVariant | undefined; radius?: BlockRadius | undefined; shadow?: Shadow | undefined }
 const GalleryCtx = createContext<Ctx | null>(null);
 
-export interface ThemeGalleryProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Omit<CommonProps, 'tone'> {
+export interface ThemeGalleryProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
   value?: string;
   defaultValue?: string;
   /** Called when a different theme is picked. It previews; the consumer applies. */
   onValueChange?: (value: string) => void;
+  /** Card emphasis, set on every card: outline (default), solid, soft or ghost. */
+  variant?: CardVariant | undefined;
+  /** Card corner: none, xs, sm, md (default), lg or xl. */
+  radius?: BlockRadius | undefined;
+  /** Card elevation: none (default, the hairline stays), sm, md or lg. */
+  shadow?: Shadow | undefined;
+  /** Gap between the cards: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
 }
 
 /** A radiogroup of theme cards: each is a miniature app drawn from the theme's own colors and radius. */

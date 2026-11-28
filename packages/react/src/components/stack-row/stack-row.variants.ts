@@ -1,8 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass, shadowFlatClass } from '../../lib/common-props.ts';
 
 // Common props (owner 2026-10-26). variant is the row emphasis: ghost = no fill until hover (today); soft = the muted
 // row; outline = a 1px border edge; solid = a raised control row with the control edge. radius / shadow shape the row
-// (null when unset keeps md and flat). size steps the row height (field-compact sm / md / lg; control-lg at xs) and the
+// (null when unset keeps the base sm corner and no shadow). size steps the row height (field-compact sm / md / lg; control-lg at xs) and the
 // label type (md = 36px / ui-sm, today).
 export const stackRowVariants = cva(
   'animate-rise transition-control group/stack-row grid grid-cols-[auto_1fr_auto_auto] items-center gap-6 rounded-sm pl-4 pr-2 font-ui',
@@ -14,16 +15,13 @@ export const stackRowVariants = cva(
         outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-fill-hover',
         ghost: 'hover:bg-fill-hover',
       },
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-      },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+      radius: radiusClass,
+      shadow: shadowFlatClass,
       size: { xs: 'h-control-lg', sm: 'h-field-compact-sm', md: 'h-field-compact-md', lg: 'h-field-compact-lg' },
-      // A row that acts as one target (it has an onClick, and is not disabled or reserved) presses like a control.
+      // A row that acts as one target (it has an onClick, and is not disabled or readOnly) presses like a control.
       pressable: { true: 'press', false: '' },
     },
-    defaultVariants: { variant: 'ghost', radius: 'md', shadow: 'none', size: 'md' },
+    defaultVariants: { variant: 'ghost', radius: 'sm', shadow: 'none', size: 'md' },
   },
 );
 

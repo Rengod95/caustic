@@ -3,18 +3,26 @@ import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type CommonProps } from '../../lib/common-props.ts';
+import { radiusClass, shadowClass, type Radius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
 import {
   canvasCommentAuthorVariants, canvasCommentBubbleVariants, canvasCommentOrbVariants, canvasCommentPinVariants, canvasCommentVariants,
 } from './canvas-comment.variants.ts';
 
 /**
- * Common props (lib/common-props.ts) style the pin: variant = human pin fill (default solid: the identity colour),
- * size = 20, 24, 28, 32 (default md 28; it also steps the bubble), radius = corners (2xl, the default, keeps the 14px
- * pin radius; the tail stays xs), shadow = elevation (default 3). The bubble's own common props are on CanvasCommentBubble.
+ * Common props style the pin: variant = human pin fill (default solid: the identity colour), size = 20, 24, 28, 32
+ * (default md 28; it also steps the bubble), radius = corners (md, the default, keeps the 14px pin radius; the tail
+ * stays xs), shadow = elevation (default md). The bubble's own common props are on CanvasCommentBubble.
  */
-export interface CanvasCommentProps extends Omit<ComponentProps<'div'>, 'children' | 'onClick'>, Omit<CommonProps, 'tone'> {
+export interface CanvasCommentProps extends Omit<ComponentProps<'div'>, 'children' | 'onClick'> {
+  /** Fill of a human pin: solid (default) = the author's identity colour; soft, outline or ghost. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Pin size: xs 20, sm 24, md 28 (default), lg 32. */
+  size?: Exclude<Size, 'xl'> | undefined;
+  /** Corner of the pin. Unset keeps md. */
+  radius?: Radius | undefined;
+  /** Elevation of the pin. Unset keeps md. */
+  shadow?: Shadow | undefined;
   /** human = coral pin with initials; agent = ink pin with the orb. */
   author?: 'human' | 'agent';
   /** Initials for the human pin (two letters). */
@@ -63,7 +71,7 @@ export function CanvasComment({
         aria-expanded={thread ? open : undefined}
         className={cn(
           canvasCommentPinVariants({ author, variant, shadow, size }),
-          radius && radius !== '2xl' && radiusClass[radius], radius && radius !== '2xl' && radius !== 'none' && 'rounded-bl-xs',
+          radius && radius !== 'md' && radiusClass[radius], radius && radius !== 'md' && radius !== 'none' && 'rounded-bl-xs',
         )}
         onClick={event => { onClick?.(event); if (!event.defaultPrevented) setOpen(o => !o); }}
       >
@@ -83,11 +91,19 @@ export function CanvasComment({
 }
 
 /**
- * Common props (lib/common-props.ts) of the bubble: variant = surface (default solid: thick floating material),
- * size = padding and type (default md: footnote), radius = corners (2xl, the default, keeps the 14px bubble radius;
- * the tail corner stays square), shadow = elevation (default 3).
+ * Common props of the bubble: variant = surface (default solid: thick floating material), size = padding and type
+ * (default md: footnote), radius = corners (md, the default, keeps the 14px bubble radius; the tail corner stays
+ * square), shadow = elevation (default md).
  */
-export interface CanvasCommentBubbleProps extends ComponentProps<'div'>, Omit<CommonProps, 'tone'> {
+export interface CanvasCommentBubbleProps extends ComponentProps<'div'> {
+  /** Surface: solid (default) = thick floating material; soft, outline or ghost. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Padding and type: xs, sm, md (default), lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
+  /** Corner of the bubble. Unset keeps md. */
+  radius?: Radius | undefined;
+  /** Elevation of the bubble. Unset keeps md. */
+  shadow?: Shadow | undefined;
   /** Author name, on its own line above the message. */
   authorName?: string;
   /** Position in px from the comment root (the pin's top-left), replacing the place beside the pin. Pass left and top. */
@@ -101,9 +117,9 @@ export function CanvasCommentBubble({ authorName, rect, variant, radius, shadow,
   const surface = variant ?? 'solid';
   const cls = cn(
     canvasCommentBubbleVariants({ placed: rect !== undefined, surface, elevation: shadow, bubbleSize: size }),
-    surface !== 'solid' && shadow && shadow !== '3' && shadowClass[shadow],
+    surface !== 'solid' && shadow && shadow !== 'md' && shadowClass[shadow],
     // An explicit radius replaces the bubble radius; the tail corner stays square.
-    radius && radius !== '2xl' && radiusClass[radius], radius && radius !== '2xl' && 'rounded-bl-none',
+    radius && radius !== 'md' && radiusClass[radius], radius && radius !== 'md' && 'rounded-bl-none',
     className,
   );
   return (

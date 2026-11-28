@@ -2,18 +2,18 @@
 import { Children, type ComponentProps, type ReactNode } from 'react';
 import { Command } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { Radius, Tone, Variant } from '../../lib/common-props.ts';
 import { kbdVariants, type KbdSize } from './kbd.variants.ts';
 
 export interface KbdProps extends ComponentProps<'kbd'> {
   /** Colour family of the cap. neutral is the resting key; a status tone colours the cap. */
-  tone?: Tone2;
+  tone?: Tone;
   /** Emphasis: solid ink, subtle (soft face with an edge), soft, outline (the resting key, default), ghost. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Cap height on the tag scale: xs 20 (default), sm 24, md 28, lg 32. The text is 11, 12, 13, 15 and an icon the same px. */
   size?: KbdSize;
   /** Corner radius token. sm by default; full is allowed (a key is one piece). */
-  radius?: Radius2;
+  radius?: Radius;
 }
 
 /** Symbol keys that draw smaller than the letters beside them: modifiers, return, delete, tab and the arrows. */

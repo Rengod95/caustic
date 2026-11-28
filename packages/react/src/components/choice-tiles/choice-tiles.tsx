@@ -2,7 +2,7 @@
 import { Check } from '../../icons/index.ts';
 import { createContext, useContext, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Shadow2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap, Shadow, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { choiceTilesCheckVariants, choiceTilesDescriptionVariants, choiceTilesIconVariants, choiceTilesItemVariants, choiceTilesVariants, type ChoiceTilesSelection } from './choice-tiles.variants.ts';
 
@@ -17,9 +17,9 @@ interface Ctx {
   select: (v: string) => void;
   disabled: boolean;
   check: boolean;
-  variant: Variant2 | undefined;
-  radius: BlockRadius2 | undefined;
-  shadow: Shadow2 | undefined;
+  variant: Variant | undefined;
+  radius: BlockRadius | undefined;
+  shadow: Shadow | undefined;
   size: ChoiceTilesSize | undefined;
   selection: ChoiceTilesSelection;
 }
@@ -40,16 +40,16 @@ export interface ChoiceTilesProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** Disables every tile. */
   disabled?: boolean;
   /** Space between tiles: auto (6) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
-  gap?: Gap2;
-  variant?: Variant2;
+  gap?: Gap;
+  variant?: Variant;
   /** How the chosen tile is marked. invert (default): an ink face with paper text. tint: a soft wash with a stronger edge. */
   selection?: ChoiceTilesSelection;
   /** Equal columns (default 4). */
   columns?: Columns;
   /** Corner check on the chosen tile. false (default): the inversion alone marks it; a chosen disabled tile always shows it. */
   check?: boolean;
-  radius?: BlockRadius2;
-  shadow?: Shadow2;
+  radius?: BlockRadius;
+  shadow?: Shadow;
   size?: ChoiceTilesSize;
 }
 

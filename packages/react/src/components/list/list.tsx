@@ -6,7 +6,7 @@ import {
   type ReactElement, type ReactNode, type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Size2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Size } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { playRowPresence } from '../../lib/motion-presets.tsx';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -26,7 +26,7 @@ import { useRowActions, type ListRowAction, type ListRowActionsMode, type RowAct
 
 type Surface = 'grouped' | 'opaque';
 /** Row sizes: xs, sm, md, lg (the list has no xl). */
-type ListSize = Exclude<Size2, 'xl'>;
+type ListSize = Exclude<Size, 'xl'>;
 /** The List surfaces: grouped (default, inset-grouped), opaque (the inspector collection), and the common subtle, soft, outline, ghost. */
 export type ListVariant = 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost';
 
@@ -82,7 +82,7 @@ interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'on
   /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; subtle, soft, outline, ghost change the surface. */
   variant?: ListVariant;
   /** Corner radius of the surface. Default md. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Caption inside the surface above the rows; also the accessible name. */
   heading?: ReactNode;
   /** Count, meta or one IconButton xs at the end of the heading. */

@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
-import type { CommonProps, Size } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 import { gridTracksFieldBox, gridTracksFieldInput, gridTracksFooter, gridTracksHeading, gridTracksIndex, gridTracksList, gridTracksRow, gridTracksUnit, gridTracksUnitItem, gridTracksVariants } from './grid-tracks.variants.ts';
 
 export type TrackUnit = 'fr' | 'px' | 'auto';
@@ -16,7 +16,9 @@ export type TrackList = Track[];
 const UNITS: TrackUnit[] = ['fr', 'px', 'auto'];
 const DEFAULT_TRACKS: Track[] = [{ size: 1, unit: 'fr' }, { size: 240, unit: 'px' }, { size: null, unit: 'auto' }];
 
-export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, Pick<CommonProps, 'size'> {
+export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
+  /** Row height and type step: xs, sm, md (default) and lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Controlled tracks. size is null for auto. */
   tracks?: TrackList;
   /** Uncontrolled initial tracks: 1fr, 240px, Auto. */
@@ -42,10 +44,10 @@ export function GridTracks({
   tracks, defaultTracks = DEFAULT_TRACKS, onTracksChange, heading, footer, trackLabel, unitLabel, removeLabel, autoLabel, disabled = false,
   size: sizeProp, className, ...props
 }: GridTracksProps) {
-  const size: Size = sizeProp ?? 'md';
+  const size: Exclude<Size, 'xl'> = sizeProp ?? 'md';
   const [list, setList] = useControllableState<Track[]>({ value: tracks, defaultValue: defaultTracks, onChange: onTracksChange });
   const update = (i: number, next: Track) => setList(list.map((t, at) => (at === i ? next : t)));
-  const chooseUnit = (i: number, unit: TrackUnit) => update(i, { unit, size: unit === 'auto' ? null : (list[i]!.size ?? (unit === 'fr' ? 1 : 240)) });
+  const chooseUnit = (i: number, unit: TrackUnit) => update(i, { unit, size: unit === 'auto' ? null : (list[i]?.size ?? (unit === 'fr' ? 1 : 240)) });
   return (
     <div data-slot="grid-tracks" role="group" aria-label="Grid tracks" aria-disabled={disabled || undefined} className={cn(gridTracksVariants({ size }), className)} {...props}>
       {heading != null && <div data-slot="grid-tracks-heading" className={gridTracksHeading()}>{heading}</div>}
@@ -79,7 +81,7 @@ export function GridTracks({
   );
 }
 
-function UnitSwitch({ label, autoLabel, unit, disabled, size, onChoose }: { label: string; autoLabel: string; unit: TrackUnit; disabled: boolean; size: Size | undefined; onChoose: (unit: TrackUnit) => void }) {
+function UnitSwitch({ label, autoLabel, unit, disabled, size, onChoose }: { label: string; autoLabel: string; unit: TrackUnit; disabled: boolean; size: Exclude<Size, 'xl'> | undefined; onChoose: (unit: TrackUnit) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   // Radio group keys: Right / Down next, Left / Up previous, wrapping.
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -89,7 +91,8 @@ function UnitSwitch({ label, autoLabel, unit, disabled, size, onChoose }: { labe
     const at = UNITS.indexOf(unit);
     const next = (at + step + UNITS.length) % UNITS.length;
     ref.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
-    onChoose(UNITS[next]!);
+    const target = UNITS[next];
+    if (target !== undefined) onChoose(target);
   };
   return (
     <div ref={ref} data-slot="grid-tracks-unit" role="radiogroup" aria-label={label} className={gridTracksUnit({ size })} onKeyDown={key}>

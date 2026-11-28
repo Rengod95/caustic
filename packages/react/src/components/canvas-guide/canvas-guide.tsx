@@ -1,12 +1,18 @@
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { overlayRectStyle, type OverlayRect } from '../../lib/overlay-rect.ts';
 import { canvasGuideLabelVariants, canvasGuideVariants } from './canvas-guide.variants.ts';
 
 /** Common props: variant colours the line, radius rounds its box, size sets the stroke (2px at lg). */
-export interface CanvasGuideProps extends Omit<ComponentProps<'div'>, 'children'>, Omit<CommonProps, 'tone' | 'shadow'> {
+export interface CanvasGuideProps extends Omit<ComponentProps<'div'>, 'children'> {
+  /** The line colour: solid (default) = the kind's own colour; soft = border-strong; outline = border; ghost hides the line (a measure keeps its label). */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** The line box. Unset keeps full (round line ends). */
+  radius?: Radius | undefined;
+  /** The stroke: 1px up to md, 2px at lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** smart = canvas guide magenta snap guide, user = info blue guide placed by the person, measure = distance with a value, snap = mark at a snapped corner. */
   kind?: 'smart' | 'user' | 'measure' | 'snap';
   orientation?: 'horizontal' | 'vertical';

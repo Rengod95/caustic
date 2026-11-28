@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // ColorPicker.Swatches. The part's common props map onto axes with their own names (swatchVariant, swatchGap, swatchRadius)
 // so they do not shadow the ColorPicker root axes. The token dot takes the neutral graphic colour (--dot-solid).
@@ -18,8 +19,9 @@ export const colorPickerSwatchVariants = cva(
   [
     'relative aspect-square min-w-0 cursor-pointer rounded-sm bg-(--swatch) outline-none',
     'transition-control',
-    // Checked draws no ring or border of its own: the check alone overlays the swatch (owner 2026-10-28). Keyboard focus
-    // keeps the focus ring, checked or not.
+    // Checked is a 2px ink outline set 2px off the swatch, so the colour stays uncovered. Keyboard focus keeps the focus ring,
+    // checked or not.
+    'outline-2 outline-offset-2 outline-solid outline-transparent aria-checked:outline-surface-inverse',
     'focus-visible:shadow-focus',
   ],
   {
@@ -30,16 +32,11 @@ export const colorPickerSwatchVariants = cva(
         soft: 'inset-ring inset-ring-swatch-edge',
         ghost: 'hover:inset-ring hover:inset-ring-swatch-edge',
       },
-      // The default key keeps the own swatch corner (sm); every other key sets that radius token.
-      swatchRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+      // The default (sm) is the base corner of the swatch; every other token sets its own radius class.
+      swatchRadius: radiusClass,
     },
     defaultVariants: { swatchVariant: 'outline', swatchRadius: 'sm' },
   },
-);
-
-/** The selection check: a bare 14px check (stroke 3) centred on the checked swatch, media.on with a scrim drop shadow so it reads on any user colour (owner 2026-10-27). It pops when it mounts (the swatch was just picked). */
-export const colorPickerSwatchCheckVariants = cva(
-  'pointer-events-none absolute inset-0 m-auto grid size-icon-sm animate-pop place-items-center text-media-on [&_svg]:size-full [&_svg]:[filter:drop-shadow(0_0_1px_var(--cs-color-media-scrim))]',
 );
 
 export const colorPickerSwatchDotVariants = cva(

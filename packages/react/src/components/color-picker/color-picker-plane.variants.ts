@@ -1,13 +1,14 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // ColorPicker.Plane. Common props of the part (lib/common-props.ts): variant = the frame around the paint (axis frame:
 // outline, the default, is the 1px inset edge in swatch.edge; solid a 2px edge in text.tertiary; soft a 3px mat in
 // fill.pressed; ghost none), size = the thumb (thumbSize below; the plane height stays size-color-plane-h); radius is
-// applied by ColorPickerPlane with radiusClass after these classes. The frame colour is fixed per frame.
+// the radiusClass token (default md). The frame colour is fixed per frame.
 // The axes have their own names so they do not shadow the ColorPicker root axes. The paint itself never changes.
 export const colorPickerPlaneVariants = cva(
   [
-    'group/plane relative h-color-plane-h w-full cursor-crosshair touch-none select-none overflow-hidden rounded-md',
+    'group/plane relative h-color-plane-h w-full cursor-crosshair touch-none select-none overflow-hidden',
     'bg-[linear-gradient(0deg,var(--cs-color-media-shade),transparent),linear-gradient(90deg,var(--cs-color-media-on),var(--plane-color))]',
     'data-[disabled]:pointer-events-none data-[disabled]:inset-ring data-[disabled]:inset-ring-border-subtle',
   ],
@@ -19,8 +20,9 @@ export const colorPickerPlaneVariants = cva(
         soft: 'inset-ring-3 inset-ring-fill-pressed',
         ghost: '',
       },
+      radius: radiusClass,
     },
-    defaultVariants: { frame: 'outline' },
+    defaultVariants: { frame: 'outline', radius: 'md' },
   },
 );
 

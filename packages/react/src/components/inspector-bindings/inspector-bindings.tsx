@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn.ts';
 import { Badge } from '../badge/badge.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Select, SelectHeading, SelectOption } from '../select/select.tsx';
-import type { CommonProps, Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import {
   inspectorBindingsActionVariants, inspectorBindingsAddVariants, inspectorBindingsContextVariants, inspectorBindingsFrameVariants, inspectorBindingsGlyphVariants,
   inspectorBindingsNameVariants, inspectorBindingsPropertyIconVariants, inspectorBindingsPropertyVariants, inspectorBindingsRowVariants, inspectorBindingsSelectorVariants,
@@ -13,7 +13,7 @@ import {
 } from './inspector-bindings.variants.ts';
 
 /** The stack's common props, read by its rows. */
-interface BindingsStyle { variant?: Variant | undefined; radius?: Radius | undefined; size?: Size | undefined }
+interface BindingsStyle { variant?: Exclude<Variant, 'subtle'> | undefined; radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined }
 const BindingsContext = createContext<BindingsStyle>({});
 
 export interface BindingOption { value: string; label: ReactNode; disabled?: boolean | undefined; group?: string | undefined }
@@ -33,7 +33,7 @@ export interface InspectorBindingsRowProps extends Omit<ComponentProps<'div'>, '
   /** Disables the selector and Unbind of the row. */
   disabled?: boolean | undefined;
   /** The property is held by another window: selector and Unbind are inert, the row stays readable. */
-  reserved?: boolean | undefined;
+  readOnly?: boolean | undefined;
   /** Text of the Mixed tokens name and the mixed badge aria-label. Required whenever binding can be mixed; no built-in default. */
   mixedLabel?: string | undefined;
   /** Swatch for color tokens: a CSS color (or var()) string, or an element. */
@@ -60,7 +60,13 @@ export interface InspectorBindingsRowProps extends Omit<ComponentProps<'div'>, '
   onPick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-export interface InspectorBindingsProps extends ComponentProps<'div'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface InspectorBindingsProps extends ComponentProps<'div'> {
+  /** Emphasis of the bound-token selectors: soft (default), solid, outline or ghost. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner radius of the cards: every row and the add row. Unset keeps md. */
+  radius?: Radius | undefined;
+  /** Row height and type step: xs, sm, md (default) and lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Label of the add row ("Bind a property"). Required; no built-in default. */
   addLabel: ReactNode;
   /** Disables the add row. */
@@ -86,7 +92,7 @@ export function InspectorBindings({ addLabel, addDisabled = false, onAdd, varian
 
 /** One bound property: its token in a selector, a context line, and Unbind (or a count when the selection is mixed). */
 export function InspectorBindingsRow({
-  binding, property, icon, token, selectorLabel, selectorAsChild = false, disabled = false, reserved = false, mixedLabel, swatch, context, count, unbindLabel, onUnbind, onPick,
+  binding, property, icon, token, selectorLabel, selectorAsChild = false, disabled = false, readOnly = false, mixedLabel, swatch, context, count, unbindLabel, onUnbind, onPick,
   options, value, placeholder, onValueChange, unbindDisabled = false, className, children, ...props
 }: InspectorBindingsRowProps) {
   const { variant, radius, size } = useContext(BindingsContext);
@@ -95,11 +101,11 @@ export function InspectorBindingsRow({
   const glyph = { variant, binding };
   const color = typeof swatch === 'string' ? swatch : undefined;
   const name = typeof property === 'string' ? property : selectorLabel.split(',')[0]?.trim();
-  const inert = disabled || reserved;
+  const inert = disabled || readOnly;
   const selectorProps = {
     'data-slot': 'inspector-bindings-selector',
     'aria-label': selectorLabel,
-    'aria-disabled': reserved || undefined,
+    'aria-disabled': readOnly || undefined,
     disabled: disabled || undefined,
     className: cn(inspectorBindingsSelectorVariants({ variant, binding, size })),
   };
@@ -122,7 +128,7 @@ export function InspectorBindingsRow({
   return (
     <div
       data-slot="inspector-bindings-row" role="group" data-binding={binding ?? 'bound'}
-      aria-label={name} aria-busy={reserved || undefined} data-reserved={reserved || undefined}
+      aria-label={name} aria-busy={readOnly || undefined} data-readonly={readOnly || undefined}
       className={cn(inspectorBindingsRowVariants({ size }), inspectorBindingsFrameVariants({ radius }), className)} {...props}
     >
       <span data-slot="inspector-bindings-property" className={inspectorBindingsPropertyVariants()}>
@@ -132,13 +138,13 @@ export function InspectorBindingsRow({
       <span data-slot="inspector-bindings-action" className={inspectorBindingsActionVariants({ reveal: !mixed })}>
         {mixed
           ? <Badge tone="warning" role={mixedLabel ? 'img' : undefined} aria-label={mixedLabel}>{count}</Badge>
-          : <IconButton size="xs" label={unbindLabel} disabled={disabled || unbindDisabled} onClick={reserved ? undefined : onUnbind}><Unlink /></IconButton>}
+          : <IconButton size="xs" label={unbindLabel} disabled={disabled || unbindDisabled} onClick={readOnly ? undefined : onUnbind}><Unlink /></IconButton>}
       </span>
       {options !== undefined ? (
         <Select
           {...selectorProps} aria-disabled={undefined} aria-busy={undefined}
           value={mixed || value === undefined ? '' : value} placeholder={mixed && mixedLabel ? mixedLabel : placeholder}
-          disabled={disabled || reserved}
+          disabled={disabled || readOnly}
           onValueChange={next => { if (!inert) onValueChange?.(next); }}
           {...({ leading: (
             <>

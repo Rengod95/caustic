@@ -1,7 +1,7 @@
 'use client';
 import { isValidElement, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Size2, Tone2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Tone } from '../../lib/common-props.ts';
 import { Button, type ButtonProps } from '../button/index.ts';
 import {
   emptyStateActions, emptyStateDescription, emptyStateIcon, emptyStateMedia, emptyStateText, emptyStateTitle, emptyStateVariants,
@@ -17,7 +17,7 @@ export interface EmptyStateAction extends Omit<ButtonProps, 'children' | 'iconSt
 export type EmptyStateActions = [EmptyStateAction] | [EmptyStateAction, EmptyStateAction] | [EmptyStateAction, EmptyStateAction, EmptyStateAction];
 
 /** Empty state has no xl step: the region takes the four control-family sizes. */
-export type EmptyStateSize = Exclude<Size2, 'xl'>;
+export type EmptyStateSize = Exclude<Size, 'xl'>;
 /** What sits above the title: the icon glyph (with `icon`), or any node drawn in the media row. */
 export type EmptyStateMark = 'icon';
 /** Outline of the region: plain (default, none) or dashed. */
@@ -27,11 +27,11 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** Padding, icon, gaps and title step: xs inline, sm an empty list result, md (default) an empty page or panel, lg a hero. */
   size?: EmptyStateSize | undefined;
   /** Colour family of the icon glyph. neutral is text.secondary. */
-  tone?: Tone2 | undefined;
+  tone?: Tone | undefined;
   /** Outline of the region: plain (default, none) or dashed. Component-specific: it is the region's own look, not an emphasis ladder. */
   variant?: EmptyStateVariant | undefined;
   /** Corner radius of the region; unset = md. */
-  radius?: BlockRadius2 | undefined;
+  radius?: BlockRadius | undefined;
   /** What sits above the title: 'icon' (the bare glyph of `icon`), any element (drawn in the media row) or null (nothing). Unset is 'icon'. */
   mark?: EmptyStateMark | Exclude<ReactNode, string>;
   /** The glyph above the title, drawn bare (no tile or fill behind it). */

@@ -2,7 +2,7 @@
 import { Check } from '../../icons/index.ts';
 import { createContext, useContext, useId, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   choiceGroupAnswerDescriptionVariants, choiceGroupAnswerIndicatorVariants, choiceGroupAnswerVariants, choiceGroupCardDescriptionVariants,
@@ -21,8 +21,8 @@ interface Ctx {
   value: string | string[];
   select: (v: string) => void;
   disabled: boolean;
-  variant: Variant2 | undefined;
-  radius: BlockRadius2 | undefined;
+  variant: Variant | undefined;
+  radius: BlockRadius | undefined;
   size: ChoiceSize | undefined;
   selection: ChoiceSelection;
 }
@@ -47,14 +47,14 @@ export interface ChoiceGroupProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** Disables every item. */
   disabled?: boolean;
   /** Space between items: auto (the layout's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
-  gap?: Gap2;
-  variant?: Variant2;
+  gap?: Gap;
+  variant?: Variant;
   /** How the chosen item is marked. invert (default): an ink face with paper text. tint: a soft wash with a stronger
    *  edge and no inversion, for a short list of choices where an ink block would be too loud. */
   selection?: ChoiceSelection;
   /** Equal columns. auto = the layout's own: card auto-fit at a 180px minimum, answer 1. */
   columns?: Columns;
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   size?: ChoiceSize;
   /** Labels the group and renders above the items in the voice serif (the agent's question). */
   question?: ReactNode;

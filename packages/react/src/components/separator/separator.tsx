@@ -1,11 +1,13 @@
 'use client';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 import { separatorLabelVariants, separatorLineVariants, separatorVariants } from './separator.variants.ts';
 
-export interface SeparatorProps extends Omit<ComponentProps<'div'>, 'children'>, Pick<CommonProps, 'size'> {
+export interface SeparatorProps extends Omit<ComponentProps<'div'>, 'children'> {
   orientation?: 'horizontal' | 'vertical';
+  /** Line thickness and the label type and gap: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Line strength: solid (default), soft or outline. */
   variant?: 'solid' | 'soft' | 'outline';
   /** Space kept on both sides across the line (above and below a horizontal rule, beside a vertical one): none (default), xs 4, sm 8, md 12, lg 16, xl 24 px. */

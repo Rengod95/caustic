@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). The round columns take variant (solid = ink, subtle = the track with a 1px edge, soft = the track
-// (default), outline = a hairline, ghost = no column) and radius (BlockRadius2, sm by default). The share figure is text.
+// (default), outline = a hairline, ghost = no column) and radius (BlockRadius, sm by default). The share figure is text.
 // The series colours are category tokens: data. The selected round is ringed in ink (surface-inverse).
 export const contextAnalyticsVariants = cva('m-0 grid gap-14 font-ui');
 
@@ -27,7 +27,7 @@ export const contextAnalyticsRound = cva('relative block h-[var(--ca-h)] w-full 
       outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: 'bg-transparent',
     },
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
+    radius: radiusClass,
     selected: { true: 'shadow-[0_0_0_1px_var(--cs-color-surface),0_0_0_3px_var(--cs-color-surface-inverse)]', false: '' },
   },
   defaultVariants: { column: 'soft', radius: 'sm', selected: false },

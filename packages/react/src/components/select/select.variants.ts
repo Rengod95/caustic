@@ -1,5 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { fieldHeightClass } from '../../lib/field-face.ts';
 
 // The trigger wears the Input's faces, state for state (input.variants.ts), so a Select beside an Input in a Field reads as
 // one family: no hover step on an edge or a fill, focus and an open list add the focus ring and keep the face.
@@ -30,7 +31,7 @@ export const selectCheckVariants = cva('ml-auto inline-flex shrink-0 items-cente
  * Hover changes nothing but ghost (fill-hover), as in Input. Focus and an open
  * list keep the face and its edge and add the focus ring.
  * Invalid is the danger edge. Disabled is a colour (surface-muted fill, disabled text, subtle edge), not opacity.
- * size keeps the field heights: xs 32 · sm 36 · md 40 (default) · lg 44.
+ * size keeps the field heights: xs 32, sm 36, md 40 (default), lg 44.
  */
 export const selectTriggerVariants = cva([
   'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none transition-control',
@@ -48,10 +49,10 @@ export const selectTriggerVariants = cva([
       ghost: 'bg-transparent hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus',
     },
     size: {
-      xs: 'h-field-xs px-10 text-body',
-      sm: 'h-field-sm px-12 text-body',
-      md: 'h-field-md px-12 text-body',
-      lg: 'h-field-lg px-12 text-body font-medium',
+      xs: `${fieldHeightClass.xs} px-10 text-body`,
+      sm: `${fieldHeightClass.sm} px-12 text-body`,
+      md: `${fieldHeightClass.md} px-12 text-body`,
+      lg: `${fieldHeightClass.lg} px-12 text-body font-medium`,
     },
   },
   defaultVariants: { variant: 'outline', size: 'md' },

@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass, type Size } from '../../lib/common-props.ts';
+import { shadowFlatClass, subtleEdgeClass, type Size } from '../../lib/common-props.ts';
 
-/** WellCard size: the bezel, the paddings and the type steps move together. */
-export type WellCardSize = Size;
+/** WellCard size: the bezel, the paddings and the type steps move together. No xl. */
+export type WellCardSize = Exclude<Size, 'xl'>;
 
 /** The look of the two surfaces: the shell (outer) and the panel (inner) take opposite faces. */
 export type WellCardVariant = 'surface' | 'soft' | 'outline';
@@ -38,13 +38,13 @@ export const wellCardVariants = cva(
         lg: 'rounded-lg [--well-r:var(--cs-radius-lg)]',
         xl: 'rounded-xl [--well-r:var(--cs-radius-xl)]',
       },
-      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      shadow: shadowFlatClass,
     },
     compoundVariants: [
       // the 1px inside line is the resting edge of the surface shell; an explicit shadow replaces it
       { variant: 'surface', shadow: 'none', class: 'shadow-edge' },
     ],
-    defaultVariants: { size: 'md', variant: 'surface', radius: 'lg', shadow: 'none' },
+    defaultVariants: { size: 'md', variant: 'surface', radius: 'md', shadow: 'none' },
   },
 );
 

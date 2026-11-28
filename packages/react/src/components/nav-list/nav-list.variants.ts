@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
+import { gapClass, radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
 
 // Rows take the option row scale (optionRowSize, shared with Menu and Select): xs 32, sm 36, md 40,
@@ -25,9 +25,9 @@ export const navListVariants = cva('grid w-full gap-2', {
   defaultVariants: { kind: 'navigation', size: 'md' },
 });
 
-/** Radius of the landmark (BlockRadius2); unset = none: the items sit on the sidebar. */
+/** Radius of the landmark (BlockRadius); unset = none: the items sit on the sidebar. */
 export const navListFrameVariants = cva('', {
-  variants: { radius: radius2Class },
+  variants: { radius: radiusClass },
   defaultVariants: { radius: 'none' },
 });
 
@@ -68,7 +68,7 @@ export const navListHeadingAction = cva('flex items-center', {
 export const navListGroup = cva('m-0 grid list-none p-0', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },
-    gap: gap2Class,
+    gap: gapClass,
   },
   compoundVariants: [
     { gap: 'auto', kind: ['navigation', 'pages'], className: 'gap-2' },

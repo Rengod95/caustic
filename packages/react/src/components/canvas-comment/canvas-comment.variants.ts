@@ -8,7 +8,7 @@ export const canvasCommentVariants = cva('relative inline-flex items-start gap-6
 
 /**
  * Speech-bubble pin: 14 radius on three corners, 4 at the bottom-left (the tail); a 2px ring under the elevation, both
- * read from local custom properties (lib/common-props.ts): the ring is canvas.handle, shadow = the elevation (default 3),
+ * read from local custom properties (lib/common-props.ts): the ring is canvas.handle, shadow = the elevation (default md),
  * variant = the fill of a human pin (solid, the default, is the author's identity colour; the agent pin stays ink),
  * size = the pin size. radius is applied by CanvasComment with radiusClass (the tail corner stays xs).
  */
@@ -25,13 +25,12 @@ export const canvasCommentPinVariants = cva(
         agent: 'bg-surface-inverse text-text-inverse',
       },
       variant: { solid: '', soft: '', outline: '', ghost: '' },
+      // The pin's elevation is a custom property (the box shadow reads --pin-elev), so it takes the elevation values, not a class.
       shadow: {
         none: '[--pin-elev:0_0_0_0_transparent]',
-        '1': '[--pin-elev:var(--cs-elevation-1)]',
-        '2': '[--pin-elev:var(--cs-elevation-2)]',
-        '3': '[--pin-elev:var(--cs-elevation-3)]',
-        '4': '[--pin-elev:var(--cs-elevation-4)]',
-        '5': '[--pin-elev:var(--cs-elevation-5)]',
+        sm: '[--pin-elev:var(--cs-elevation-sm)]',
+        md: '[--pin-elev:var(--cs-elevation-md)]',
+        lg: '[--pin-elev:var(--cs-elevation-lg)]',
       },
       size: {
         xs: 'size-control-xs text-caption font-semibold press-sm',
@@ -39,7 +38,6 @@ export const canvasCommentPinVariants = cva(
         md: 'size-control-md text-caption font-semibold press-sm',
         lg: 'size-control-lg text-small font-medium press',
       },
-      radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
     },
     compoundVariants: [
       { author: 'human', variant: 'solid', className: 'bg-category-coral text-category-coral-ink' },
@@ -47,7 +45,7 @@ export const canvasCommentPinVariants = cva(
       { author: 'human', variant: 'outline', className: 'bg-surface text-text' },
       { author: 'human', variant: 'ghost', className: 'bg-transparent text-text' },
     ],
-    defaultVariants: { author: 'human', variant: 'solid', shadow: '3', size: 'md', radius: '2xl' },
+    defaultVariants: { author: 'human', variant: 'solid', shadow: 'md', size: 'md' },
   },
 );
 
@@ -61,7 +59,7 @@ export const canvasCommentOrbVariants = cva('', {
  * The bubble part (formerly CommentBubble): 14 radius (toolbar) on three corners, square (none) at the bottom-left where
  * it points back at the pin, its top 2px above the pin's. CanvasCommentBubble maps its common props onto the bubble
  * axes: variant = the surface (solid, the default, is the thick floating material), shadow = its elevation (glass-shadow
- * on the material; the part adds shadowClass for the other variants), size = padding and type. radius is applied by the
+ * on the material, default md; the part adds shadowClass for the other variants), size = padding and type. radius is applied by the
  * part with radiusClass (the tail corner stays square).
  * placed = a rect relative to the comment root replaces the place beside the pin.
  */
@@ -74,7 +72,7 @@ export const canvasCommentBubbleVariants = cva('animate-enter data-[state=closed
       outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: 'bg-transparent',
     },
-    elevation: { none: '[--cs-shadow:none]', '1': 'glass-shadow-1', '2': 'glass-shadow-2', '3': 'glass-shadow-3', '4': 'glass-shadow-4', '5': 'glass-shadow-5' },
+    elevation: { none: '[--cs-shadow:none]', sm: 'glass-shadow-sm', md: 'glass-shadow-md', lg: 'glass-shadow-lg' },
     bubbleSize: {
       xs: 'px-6 py-4 text-caption font-semibold',
       sm: 'px-8 py-6 text-caption font-medium',
@@ -82,7 +80,7 @@ export const canvasCommentBubbleVariants = cva('animate-enter data-[state=closed
       lg: 'px-12 py-10 text-body',
     },
   },
-  defaultVariants: { placed: false, surface: 'solid', elevation: '3', bubbleSize: 'md' },
+  defaultVariants: { placed: false, surface: 'solid', elevation: 'md', bubbleSize: 'md' },
 });
 
 /**

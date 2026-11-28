@@ -4,14 +4,14 @@ import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import { type BlockRadius2, type Gap2, type Size2 } from '../../lib/common-props.ts';
+import { type BlockRadius, type Gap, type Size } from '../../lib/common-props.ts';
 import {
   activityCallGlyphVariants, activityCallVariants, activityChevronVariants, activityLabelVariants, activityListVariants, activityMetaVariants, activityNameVariants, activityOrbVariants,
   activityStepGlyphVariants, activityStepVariants, activityToggleVariants, activityTreeVariants, type ActivityVariant,
 } from './activity-tree.variants.ts';
 
 /** The row sizes: the tree has no xl step. */
-type RowSize = Exclude<Size2, 'xl'>;
+type RowSize = Exclude<Size, 'xl'>;
 
 export interface ActivityNode {
   id: string;
@@ -53,11 +53,11 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
   bare?: boolean;
   'aria-label'?: string;
   /** Space between the rows: auto (the default) keeps them flush; a token sets none 0, xs 4, sm 8, md 12, lg 16, xl 24. */
-  gap?: Gap2;
+  gap?: Gap;
   /** Box emphasis: ghost (default) is the bare tree; soft, subtle and outline draw the box. */
   variant?: ActivityVariant;
   /** Corner radius of the box (md by default). */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Row height, type and gap: xs 24 / caption, sm 24 / small, md 28 / body (default), lg 32 / prose with the larger name and end text. */
   size?: RowSize;
 }

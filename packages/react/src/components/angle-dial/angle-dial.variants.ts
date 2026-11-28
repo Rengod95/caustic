@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // Common props this dial supports (lib/common-props.ts): variant and radius style the face, size sets the dial and the
 // needle. Each axis' default is the dial's own look and adds no class:
@@ -20,10 +21,7 @@ export const angleDialVariants = cva(
         outline: 'bg-transparent inset-ring inset-ring-border',
         ghost: 'bg-transparent',
       },
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '',
-      },
+      radius: radiusClass,
       size: { xs: 'size-control-sm', sm: 'size-control-md', md: 'size-control-lg', lg: 'size-control-xl' },
     },
     defaultVariants: { variant: 'soft', radius: 'full', size: 'md' },

@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class } from '../../lib/common-props.ts';
+import { gapClass, radiusClass } from '../../lib/common-props.ts';
 
 // Choice group. A bare grid: the items are the visible boxes. layout (answer, card) sets the item skin, the gap and the
 // default columns. Every item reads the common props:
@@ -29,7 +29,7 @@ export const choiceGroupVariants = cva('grid w-full', {
     },
     columns: { auto: '', '1': 'grid-cols-1', '2': 'grid-cols-2', '3': 'grid-cols-3', '4': 'grid-cols-4', '5': 'grid-cols-5' },
     // Space between items (the gap axis). auto is the layout's own gap below.
-    gap: gap2Class,
+    gap: gapClass,
   },
   compoundVariants: [
     { gap: 'auto', layout: 'card', className: 'gap-10' },
@@ -69,7 +69,7 @@ export const choiceGroupCardVariants = cva(
         ghost: 'bg-transparent',
       },
       size: { xs: 'gap-2 p-8', sm: 'gap-4 p-10', md: 'gap-4 p-14', lg: 'gap-6 p-20' },
-      radius: radius2Class,
+      radius: radiusClass,
       selection: {
         // The unchosen hover overlay (every variant) and the ink of a chosen card.
         invert: 'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse data-[state=checked]:not-disabled:inset-ring-transparent',
@@ -170,7 +170,7 @@ export const choiceGroupAnswerVariants = cva(
         ghost: 'bg-transparent',
       },
       size: { xs: 'p-6 text-caption', sm: 'p-8 text-small font-medium', md: 'p-10 text-body', lg: 'p-12 text-body font-medium' },
-      radius: radius2Class,
+      radius: radiusClass,
       selection: {
         // The unchosen hover overlay (every variant) and the ink of a chosen row.
         invert: 'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] data-[state=checked]:not-disabled:bg-surface-inverse data-[state=checked]:not-disabled:text-text-inverse data-[state=checked]:not-disabled:inset-ring-transparent',

@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class } from '../../lib/common-props.ts';
+import { gapClass } from '../../lib/common-props.ts';
 
-// AliasChain has no colour, variant, radius or elevation prop: it is a read-only path of token chips (the mono Badge) joined by
+// AliasChain has no colour, variant, radius or elevation prop: it is a read-only path of token chips (the token Badge) joined by
 // an arrow (the ArrowRight icon, text.tertiary). size is passed to the chips; gap spaces chip and arrow.
 
 const GAP_AUTO = 'gap-6';
@@ -11,7 +11,7 @@ export const aliasChainVariants = cva('m-0 flex list-none flex-wrap items-center
 
 /** A chip with the arrow that leads into it (every item but the first), so a wrapped line starts with its arrow and the arrow never dangles at a line end. The arrow lives inside the li: an ol holds only list items. */
 export const aliasChainItemVariants = cva('inline-flex items-center', {
-  variants: { gap: gap2Class },
+  variants: { gap: gapClass },
   defaultVariants: { gap: 'auto' },
   compoundVariants: [{ gap: 'auto', className: GAP_AUTO }],
 });
@@ -20,7 +20,7 @@ export const aliasChainItemVariants = cva('inline-flex items-center', {
 export const aliasChainArrowVariants = cva('inline-flex flex-none items-center justify-center text-text-tertiary');
 
 /** The resolved chip: one step stronger edge, primary text, medium weight. */
-export const aliasChainResolvedClass = 'font-medium [--tone-edge:var(--cs-color-border-strong)]';
+export const aliasChainResolvedClass = 'font-medium [--chip-edge:var(--cs-color-border-strong)]';
 
-/** The chip has no leading icon or swatch, so the mono form's 4px start inset (made for an icon) would lean the name to the left: the inset is symmetric and equals Badge's chip padding at the same size (6 / 8 / 10 / 12). Height already matches Badge (20 / 24 / 28 / 32). */
+/** The chip has no leading icon or swatch, so the token form's 4px start inset (made for an icon) would lean the name to the left: the inset is symmetric and equals Badge's chip padding at the same size (6 / 8 / 10 / 12). Height already matches Badge (20 / 24 / 28 / 32). */
 export const aliasChainChipPadding = { xs: 'px-6', sm: 'px-8', md: 'px-10', lg: 'px-12' } as const;

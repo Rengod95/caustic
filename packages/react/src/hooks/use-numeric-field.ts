@@ -14,7 +14,7 @@ export interface NumericFieldOptions {
   max?: number | undefined;
   commitMode?: 'live' | 'release' | undefined;
   mixed?: boolean | undefined;
-  reserved?: boolean | undefined;
+  readOnly?: boolean | undefined;
   disabled?: boolean | undefined;
   invalid?: boolean | undefined;
   /** An empty field starts a step from min (the stepper) instead of 0. */
@@ -41,14 +41,14 @@ export const parseNumber = (text: string): number | null => { const n = Number(t
  * clamp, arrow-key and button steps, and the input props that are the same in every field. The look stays in each component.
  */
 export function useNumericField(o: NumericFieldOptions) {
-  const { step = 1, min, max, mixed = false, reserved = false, startFromMin = false, onKeyDown, onBlur } = o;
+  const { step = 1, min, max, mixed = false, readOnly = false, startFromMin = false, onKeyDown, onBlur } = o;
   const format = o.formatValue ?? String;
   const cv = useCommittedValue<number>({
     value: o.value, defaultValue: o.defaultValue, onValueChange: o.onValueChange, onDraftChange: o.onDraftChange,
     parse: o.parse ?? parseNumber, format,
     check: v => !((min !== undefined && v < min) || (max !== undefined && v > max)),
     normalize: v => clampNumber(v, min, max),
-    commitMode: o.commitMode, mixed, reserved, disabled: o.disabled, invalid: o.invalid,
+    commitMode: o.commitMode, mixed, readOnly, disabled: o.disabled, invalid: o.invalid,
   });
   const current = cv.current;
   /** A discrete step (arrow key or stepper button). */
@@ -62,7 +62,7 @@ export function useNumericField(o: NumericFieldOptions) {
   /** The props of the input, the same in every numeric field. `value` is the draft text unless a preview replaces it. */
   const inputProps = (preview: number | null = null) => ({
     'aria-invalid': cv.invalid ? ('true' as const) : ('false' as const),
-    readOnly: reserved, 'aria-readonly': reserved || undefined,
+    readOnly: readOnly, 'aria-readonly': readOnly || undefined,
     value: preview !== null ? format(preview) : cv.text,
     onChange: (e: { target: { value: string } }) => cv.change(e.target.value),
     onKeyDown: keyDown,

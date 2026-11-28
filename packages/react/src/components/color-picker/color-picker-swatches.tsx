@@ -1,10 +1,9 @@
 'use client';
-import { Check } from '../../icons/index.ts';
 import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import { colorPickerSwatchCheckVariants, colorPickerSwatchDotVariants, colorPickerSwatchVariants, colorPickerSwatchesVariants } from './color-picker-swatches.variants.ts';
+import { colorPickerSwatchDotVariants, colorPickerSwatchVariants, colorPickerSwatchesVariants } from './color-picker-swatches.variants.ts';
 
 export interface SwatchItem {
   id: string;
@@ -16,8 +15,14 @@ export interface SwatchItem {
   token?: boolean;
 }
 
-export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'> {
   items: SwatchItem[];
+  /** Swatch frame: outline (default, a hairline on each swatch), solid (bare colour), soft (hairline on a tray) or ghost (hairline under the pointer). */
+  variant?: Exclude<Variant, 'subtle'>;
+  /** Swatch corner radius, by radius token (default sm). */
+  radius?: Radius;
+  /** Gap between swatches: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'>;
   /** Controlled id of the picked swatch. */
   value?: string;
   defaultValue?: string;
@@ -27,7 +32,7 @@ export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'd
 }
 
 /**
- * ColorPicker.Swatches: a radio group of equal palette swatches; the checked one carries a bare check over the colour
+ * ColorPicker.Swatches: a radio group of equal palette swatches; the checked one is marked by a 2px ink outline set 2px off the swatch
  * (no ring), token swatches carry a token dot. ColorPicker renders it in the swatches section; it also works on its own.
  */
 export function ColorPickerSwatches({ items, value, defaultValue = '', onValueChange, columns = 9, variant, radius, size, className, style, onKeyDown, ...props }: ColorPickerSwatchesProps) {
@@ -64,7 +69,6 @@ export function ColorPickerSwatches({ items, value, defaultValue = '', onValueCh
             className={colorPickerSwatchVariants({ swatchVariant: variant, swatchRadius: radius })}
             style={{ '--swatch': item.color } as CSSProperties}
           >
-            {checked ? <span data-slot="color-picker-swatch-check" aria-hidden className={colorPickerSwatchCheckVariants()}><Check /></span> : null}
             {item.token ? <span data-slot="color-picker-swatch-dot" aria-hidden className={colorPickerSwatchDotVariants()} /> : null}
           </button>
         );

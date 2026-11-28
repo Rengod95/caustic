@@ -3,7 +3,7 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import type { ComponentProps, ReactNode } from 'react';
 import { ChevronRight } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2 } from '../../lib/common-props.ts';
+import type { BlockRadius } from '../../lib/common-props.ts';
 import type { OptionRowSize } from '../menu/menu.variants.ts';
 import {
   listRowButtonVariants, listRowIconVariants, listRowPartVariants, type ListRowButtonVariant,
@@ -29,7 +29,7 @@ export interface ListRowButtonProps extends Omit<ComponentProps<'button'>, 'chil
   /** The option-row scale: xs 32 (default), sm 36, md 40, lg 44. */
   size?: OptionRowSize;
   /** Corner radius. Default sm. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Render the child element as the row. Its children become the title, which is then not wrapped, so it does not truncate. */
   asChild?: boolean;
 }

@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // Timeline (foundation 2.0; round 3 merge of checkpoint-timeline, revision-history and list-activity). One vertical spine with
 // one entry per row, newest first. Each entry takes one of three layouts, picked by what it shows:
@@ -236,7 +237,7 @@ export const timelineListVariants = cva('m-0 grid list-none gap-0 p-0');
  *  variant and size are read by every entry through context. */
 export const timelineVariants = cva('grid', {
   variants: {
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
+    radius: radiusClass,
   },
   defaultVariants: { radius: 'none' },
 });

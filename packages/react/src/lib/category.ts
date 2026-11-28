@@ -1,5 +1,5 @@
 // Category colour (D8 tone "category"): nine hues from the base `category-*` tokens (mark, -face, -ink) plus the five
-// plugin kinds Fresnel names (inject, hook, drive, tool, block). A kind is a preset onto a hue; block is neutral.
+// extension kinds (inject, hook, drive, tool, block). A kind is a preset onto a hue; block is neutral.
 // Class strings are written out in full so Tailwind sees them.
 
 export const CATEGORY_HUES = ['green', 'yellow', 'coral', 'blue', 'purple', 'cobalt', 'teal', 'orange', 'pink'] as const;
@@ -8,7 +8,7 @@ export type CategoryHue = (typeof CATEGORY_HUES)[number];
 export const CATEGORY_KINDS = ['inject', 'hook', 'drive', 'tool', 'block'] as const;
 export type CategoryKind = (typeof CATEGORY_KINDS)[number];
 
-/** 1..9 picks a hue in CATEGORY_HUES order (1 green … 9 pink); a kind name picks the hue Fresnel uses for it. */
+/** 1..9 picks a hue in CATEGORY_HUES order (1 green … 9 pink); a kind name picks the hue assigned to it. */
 export type CategoryIndex = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 export type Category = CategoryIndex | CategoryKind;
 

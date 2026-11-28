@@ -37,7 +37,7 @@ const shadowEditor = (
 
 /** A plain panel frame: the opaque surface that stacks sections. */
 const panel = (children: ReactNode) => (
-  <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-3">{children}</div>
+  <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-md">{children}</div>
 );
 
 export default defineFixture({

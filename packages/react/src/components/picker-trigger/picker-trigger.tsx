@@ -3,15 +3,15 @@ import { Slot } from '@radix-ui/react-slot';
 import { ChevronDown, ChevronsUpDown } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Variant2 } from '../../lib/common-props.ts';
+import type { Radius, Variant } from '../../lib/common-props.ts';
 import { pickerTriggerVariants, type PickerTriggerSize } from './picker-trigger.variants.ts';
 
 export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'placeholder'> {
   /** outline (default) and solid: the field face with an edge; soft: the sunken well of an inspector row; ghost: no face until hover; bare: no face or edge (Select brings the field look). */
-  variant?: Exclude<Variant2, 'subtle'> | 'bare';
+  variant?: Exclude<Variant, 'subtle'> | 'bare';
   /** Corner radius. Unset keeps the field corner (md). */
-  radius?: Radius2;
-  /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
+  radius?: Radius;
+  /** Field height: xs 32, sm 36, md 40 (default), lg 44. */
   size?: PickerTriggerSize;
   /** Slot before the value: any icon or chip. The box is one text line high and centres its content. */
   leading?: ReactNode;

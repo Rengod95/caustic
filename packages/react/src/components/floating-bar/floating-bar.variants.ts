@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, shadow2Class, subtleEdgeClass, type Size2 } from '../../lib/common-props.ts';
+import { radiusClass, shadowClass, subtleEdgeClass, type Size } from '../../lib/common-props.ts';
 
-// The toolbar is one opaque capsule (FOUNDATION 깊이: no glass, no translucent fill). Each variant value is one class set,
+// The toolbar is one opaque capsule (FOUNDATION elevation: no glass, no translucent fill). Each variant value is one class set,
 // so no two classes set the same property. The capsule has no status colour.
 //   solid   (default) raised fill (surface-raised) with the height shadow.
 //   subtle  soft face (surface-muted) with a 1px inside edge (border); the face needs a boundary.
@@ -11,7 +11,7 @@ import { radius2Class, shadow2Class, subtleEdgeClass, type Size2 } from '../../l
 // Popover and menu draw a ghost panel raised; a toolbar ghost stays open on purpose, so its items float on the canvas.
 
 /** The bar sizes: 2.0 sizes without xl. */
-export type FloatingBarSize = Exclude<Size2, 'xl'>;
+export type FloatingBarSize = Exclude<Size, 'xl'>;
 
 // The capsule face and the focus gap that matches it (the item focus ring is drawn on the face).
 const raised = 'bg-surface-raised [--cs-color-surface:var(--color-surface-raised)]';
@@ -30,8 +30,8 @@ export const floatingBarVariants = cva(
       },
       orientation: { horizontal: '', vertical: 'flex-col' },
       variant: { solid: raised, subtle: '', soft: '', outline: raised, ghost: 'bg-transparent' },
-      radius: radius2Class,
-      shadow: shadow2Class,
+      radius: radiusClass,
+      shadow: shadowClass,
     },
     compoundVariants: [
       { variant: 'soft', className: face },

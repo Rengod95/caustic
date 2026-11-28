@@ -37,9 +37,9 @@ export default defineFixture({
     // border.default ring.
     'token-chip-long-path': () => (
       <div className="flex flex-col items-start gap-8">
-        <Badge mono size="md" swatch="oklch(0.62 0.16 250)">color.semantic.accent.interactive.solid</Badge>
-        <Badge mono size="md" swatch="oklch(1 0 0)">color.surface.paper</Badge>
-        <Badge mono swatch="oklch(0.98 0.01 90)">color.semantic.surface.paper.raised</Badge>
+        <Badge token size="md" swatch="oklch(0.62 0.16 250)">color.semantic.accent.interactive.solid</Badge>
+        <Badge token size="md" swatch="oklch(1 0 0)">color.surface.paper</Badge>
+        <Badge token swatch="oklch(0.98 0.01 90)">color.semantic.surface.paper.raised</Badge>
       </div>
     ),
     // Lead grade: pass, large-text-only and fail at md, then the solid, outline and ghost emphasis.

@@ -7,7 +7,7 @@ import { Select, SelectOption } from '../select/select.tsx';
 import { ComboboxInPlace } from './combobox-in-place.ts';
 import { Combobox, ComboboxRow, ComboboxTile, type ComboboxGroupData, type ComboboxOptionData } from './combobox.tsx';
 
-// A bare 16px colour dot with the swatch edge. (It was a label-less TokenChip, now Badge mono: the chip's own pill edge drew a second
+// A bare 16px colour dot with the swatch edge. (It was a label-less TokenChip, now Badge token: the chip's own pill edge drew a second
 // ring around the swatch's edge, the doubled ring the owner saw on 2026-10-27.)
 const swatch = (color: string) => <span data-slot="combobox-swatch" className="inline-flex size-icon-md shrink-0 rounded-full bg-(--swatch) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]" style={{ '--swatch': `var(--cs-color-${color})` } as CSSProperties} />;
 const resultsLabel = (n: number) => `${n} results`;
@@ -21,9 +21,9 @@ const tokens = [
 // Font picker (was FontPicker): every family is previewed in its own face (the face is the runtime --face variable).
 const face = (family: string) => ({ '--face': family }) as CSSProperties;
 const FONTS: Record<string, { css: string; meta: string; italic?: boolean }> = {
-  Newsreader: { css: 'Newsreader, serif', meta: 'Variable · opsz wght' },
-  Geist: { css: 'Geist, sans-serif', meta: 'Variable · wght' },
-  'Pretendard Variable': { css: "'Pretendard Variable', sans-serif", meta: 'Pretendard · 9 weights' },
+  Newsreader: { css: 'Newsreader, serif', meta: 'Variable, opsz wght' },
+  Geist: { css: 'Geist, sans-serif', meta: 'Variable, wght' },
+  'Pretendard Variable': { css: "'Pretendard Variable', sans-serif", meta: 'Pretendard, 9 weights' },
   'Tiempos Text': { css: 'Georgia, serif', meta: 'Previewing with Georgia', italic: true },
 };
 const fonts: ComboboxOptionData[] = [

@@ -3,7 +3,7 @@ import { Check, ChevronRight, IconEmphasisProvider, Plus } from '../../icons/ind
 import { cloneElement, createContext, isValidElement, useContext, useEffect, useId, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { BlockRadius2, Gap2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
 import type { OptionRowSize } from '../menu/menu.variants.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
@@ -20,7 +20,7 @@ export type NavListStatus = 'running' | 'review' | 'failed' | 'done';
 
 /** The landmark's kind, variant, size and gap, read by its parts. */
 const NavContext = createContext<{
-  kind?: NavListKind | undefined; variant?: Variant2 | undefined; size?: OptionRowSize | undefined; gap?: Gap2 | undefined;
+  kind?: NavListKind | undefined; variant?: Variant | undefined; size?: OptionRowSize | undefined; gap?: Gap | undefined;
 }>({});
 
 /** Nesting depth of the list an entry sits in: 1 = a top-level item, 2 = a sub-item, 3 = a sub-item of a sub-item (the last level). */
@@ -121,13 +121,13 @@ export interface NavListProps extends ComponentProps<'nav'> {
   /** Root element: a nav landmark (default), or a div with role group for a column that is not site navigation (a session list). */
   as?: 'nav' | 'div';
   /** Emphasis of the hot counts: solid (default), subtle, soft, outline or ghost. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius of the landmark; unset = none. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Row scale (optionRowSize): xs 32, sm 36, md 40, lg 44. */
   size?: OptionRowSize;
   /** Space between the items of a run; auto keeps today's spacing per kind. */
-  gap?: Gap2;
+  gap?: Gap;
 }
 
 const STATUS_WORD: Record<NavListStatus, string> = { running: 'Running', review: 'Needs review', failed: 'Failed', done: 'Done' };

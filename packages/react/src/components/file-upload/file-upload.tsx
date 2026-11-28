@@ -4,7 +4,7 @@ import {
   useRef, useState, type AnimationEvent, type ChangeEvent, type ComponentProps, type DragEvent, type KeyboardEvent, type ReactNode,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Gap2 } from '../../lib/common-props.ts';
+import type { Gap } from '../../lib/common-props.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { Button } from '../button/button.tsx';
@@ -47,7 +47,7 @@ export interface FileUploadProps extends Omit<ComponentProps<'div'>, 'children' 
   /** A row action was pressed: cancel while uploading, remove otherwise. */
   onRemove?: (id: string) => void;
   /** Space between the dropzone and the list: auto (16) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
-  gap?: Gap2 | undefined;
+  gap?: Gap | undefined;
 }
 
 const IMAGE = /\.(png|jpe?g|gif|avif|webp|svg|heic|bmp)$/i;

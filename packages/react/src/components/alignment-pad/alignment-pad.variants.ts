@@ -1,13 +1,14 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // Rest is the neutral well; disabled is a colour (disabled fill and edge, marks in disabled slots), not opacity.
 // Common props this pad supports (lib/common-props.ts): variant and radius style the well, size sets the pad box.
 // Each axis' default is the pad's own look and adds no class:
 //   variant  soft = the neutral well with its hairline, solid = an opaque surface, outline = the edge only, ghost = no well.
-//   radius   the corner of the well (lg, the own look).
+//   radius   the corner of the well (md, the own look).
 //   size     the pad box, lg = the own 96px; md 72, sm 64, xs 48 (dense: cells under 24px).
 export const alignmentPadVariants = cva(
-  'group/pad grid shrink-0 grid-cols-3 grid-rows-3 rounded-md bg-bg-sunken font-ui aria-disabled:pointer-events-none aria-disabled:bg-surface-muted aria-disabled:inset-ring aria-disabled:inset-ring-border-subtle',
+  'group/pad grid shrink-0 grid-cols-3 grid-rows-3 bg-bg-sunken font-ui aria-disabled:pointer-events-none aria-disabled:bg-surface-muted aria-disabled:inset-ring aria-disabled:inset-ring-border-subtle',
   {
     variants: {
       variant: {
@@ -16,13 +17,10 @@ export const alignmentPadVariants = cva(
         outline: 'bg-transparent inset-ring inset-ring-border',
         ghost: 'bg-transparent',
       },
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: '',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-      },
+      radius: radiusClass,
       size: { xs: 'size-48 gap-px p-4', sm: 'size-64 gap-2 p-4', md: 'size-72 gap-2 p-6', lg: 'size-pad-box gap-2 p-6' },
     },
-    defaultVariants: { variant: 'soft', radius: 'lg', size: 'lg' },
+    defaultVariants: { variant: 'soft', radius: 'md', size: 'lg' },
   },
 );
 

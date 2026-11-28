@@ -9,7 +9,7 @@ import { subtleEdgeClass } from '../../lib/common-props.ts';
 //            subtle = soft with a 1px inside edge in the tone (neutral: border); buttons inside are soft buttons.
 //            ghost = no fill and no edge: the status icon in its graphic colour and the message in the status -text ink
 //            (neutral: text-secondary); the box keeps the size's height and padding so it lines up with the other variants.
-//   size     steps height, padding, type and icon: xs 32 · sm 40 · md 44 · lg 48.
+//   size     steps height, padding, type and icon: xs 32, sm 40, md 44, lg 48.
 // The classes are literal names so Tailwind sees them.
 const TONES = ['neutral', 'success', 'warning', 'danger', 'info'] as const;
 const EDGE_ALL = {

@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** Density of the header and footer. */
 export type SidePanelSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -8,7 +8,7 @@ export type SidePanelSize = 'xs' | 'sm' | 'md' | 'lg';
 export const sidePanelWidthClass = '[--side-panel-w:var(--cs-studio-pane-w)]';
 
 /**
- * The root surface (FOUNDATION 깊이, 색). Two looks and two structural props; none of the structure is a variant.
+ * The root surface (FOUNDATION elevation, colour). Two looks and two structural props; none of the structure is a variant.
  *   variant solid   the plain surface fill (bg-surface)
  *   variant subtle  the same fill with a 1px inside edge (border)
  *   attached        false (default): the panel floats inset from the stage, radius md and shadow md. true: the panel is flush
@@ -28,8 +28,8 @@ export const sidePanelVariants = cva(
       placement: { start: '', end: '' },
       variant: { solid: '', subtle: '' },
       attached: { true: 'rounded-none', false: 'rounded-md' },
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' },
-      shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      radius: radiusClass,
+      shadow: shadowClass,
     },
     compoundVariants: [
       // Floating subtle: a 1px inside edge (neutral: border).

@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /**
  * Alignment aids: smart guide and measurement are the canvas guide magenta (canvas.guide), a user-placed guide is info blue (canvas.guide-user).
@@ -8,7 +9,7 @@ import { cva } from 'class-variance-authority';
  *                   the line (a measure keeps its label).
  *   radius          the line box (full: round line ends, owner B). size: the stroke, 1px up to md, 2px at lg.
  */
-export const canvasGuideVariants = cva('pointer-events-none absolute top-(--rect-t) right-(--rect-r) bottom-(--rect-b) left-(--rect-l) z-10 rounded-full', {
+export const canvasGuideVariants = cva('pointer-events-none absolute top-(--rect-t) right-(--rect-r) bottom-(--rect-b) left-(--rect-l) z-10', {
   variants: {
     kind: {
       smart: 'bg-category-pink',
@@ -21,10 +22,7 @@ export const canvasGuideVariants = cva('pointer-events-none absolute top-(--rect
       vertical: 'h-(--rect-h) w-px',
     },
     variant: { solid: '', soft: '', outline: '', ghost: '' },
-    radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '',
-    },
+    radius: radiusClass,
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [

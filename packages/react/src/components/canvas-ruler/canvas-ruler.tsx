@@ -1,10 +1,10 @@
 'use client';
 import type { ComponentProps, CSSProperties } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { canvasRulerBandLabelVariants, canvasRulerBandVariants, canvasRulerMarkVariants, canvasRulerVariants } from './canvas-ruler.variants.ts';
 
-export interface CanvasRulerProps extends Omit<ComponentProps<'div'>, 'children'>, Omit<CommonProps, 'tone' | 'shadow'> {
+export interface CanvasRulerProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Which strip: the top ruler, the left ruler or the corner block between them. */
   orientation?: 'horizontal' | 'vertical' | 'corner';
   /** Labels and their positions along the strip, in px from its start. */
@@ -14,6 +14,12 @@ export interface CanvasRulerProps extends Omit<ComponentProps<'div'>, 'children'
    * "438"), drawn in the band colour just outside each end, like a design tool's ruler. The host computes them.
    */
   band?: { start: number; size: number; startLabel?: string; endLabel?: string };
+  /** Emphasis of the selection range: soft (tint and lines, default), outline (lines only), ghost (tint only) or solid (2px lines). */
+  variant?: Exclude<Variant, 'subtle'>;
+  /** Corner radius of the strips, by radius token (default none). */
+  radius?: Radius;
+  /** Strip thickness: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'>;
 }
 
 /** One measuring strip of the canvas (top, left or the corner between them). Decorative: exact values are in the inspector. */

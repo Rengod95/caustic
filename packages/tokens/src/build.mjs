@@ -589,7 +589,7 @@ function tailwindTheme() {
   add('animate-collapse-close', `cs-collapse-close var(--${P}-duration-swift) var(--${P}-ease-standard) forwards`);
   add('animate-rise', `cs-rise var(--${P}-duration-swift) var(--${P}-ease-out) backwards`);
   add('animate-pop', `cs-pop var(--${P}-duration-snappy) var(--${P}-ease-snappy) backwards`);
-  // Live step (Stepper, Fresnel dz 2026-11-13, round 2): a glint that runs along the Fresnel grooves (each groove with its own
+  // Live step (Stepper, 2026-11-13, round 2): a glint that runs along the grooves (each groove with its own
   // delay), and the particles of the default live mark (breathe, orbit). Loops: only where the spec sets flags.motionLoop.
   add('animate-glint', `cs-glint var(--${P}-duration-orb) var(--${P}-ease-in-out) infinite`);
   add('animate-breathe', `cs-breathe var(--${P}-duration-orb) var(--${P}-ease-in-out) infinite`);

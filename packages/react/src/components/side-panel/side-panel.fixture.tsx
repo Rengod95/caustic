@@ -11,7 +11,7 @@ const rowNames = ['Header', 'Navigation', 'Footer'];
 function Rows({ label }: { label: string }) {
   return (
     <div className="grid py-4">
-      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary">{label} · {r}</div>)}
+      {rowNames.map(r => <div key={r} className="px-inset-regular-x py-8 font-ui text-body font-medium text-text-secondary">{label}: {r}</div>)}
     </div>
   );
 }

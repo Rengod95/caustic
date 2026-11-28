@@ -3,7 +3,7 @@ import { Check, CircleAlert, Info, TriangleAlert, X } from '../../icons/index.ts
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { toastMain, toastMark, toastVariants, toastViewport, type ToastTone } from './toast.variants.ts';
@@ -14,11 +14,11 @@ export interface ToastProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** Status: success (default), info, warning or danger (role alert, never auto-dismisses). neutral is plain text with no glyph. */
   tone?: ToastTone | undefined;
   /** Panel look: solid (default, raised), subtle (tone wash with an edge), soft (tone wash) or outline (raised with a tone rim). No ghost: a floating panel is never see-through. */
-  variant?: Exclude<Variant2, 'ghost'> | undefined;
+  variant?: Exclude<Variant, 'ghost'> | undefined;
   /** Corner radius of the panel; unset is md (14). */
-  radius?: BlockRadius2 | undefined;
+  radius?: BlockRadius | undefined;
   /** Height shadow of the floating panel: md (default), sm, lg for a larger one, or none. */
-  shadow?: Shadow2 | undefined;
+  shadow?: Shadow | undefined;
   /** xs / sm / md / lg: type, padding and glyph step together. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   /** Vertical alignment of the leading glyph: start (default) centres it on the first text line (the title), center centres it on the whole text block (title and detail). No effect without a description or on neutral. */

@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass, sizeNoneClass } from '../../lib/common-props.ts';
 
 // Disabled is a colour, not opacity: the selects and pins draw their own disabled colours, the box takes the disabled fill
 // and the drawn child frame's edge takes disabled-border.
@@ -7,8 +8,8 @@ import { cva } from 'class-variance-authority';
 export const constraintsControlVariants = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
 
 // Common props (lib/common-props.ts): variant = the box emphasis (soft, the default, is the sunken well with the subtle
-// hairline), size = the pin stroke; radius is applied to the box by ConstraintsControl with radiusClass after these classes.
-export const constraintsBoxVariants = cva('relative size-pad-box rounded-md group-aria-disabled/constraints:bg-surface-muted', {
+// hairline), size = the pin stroke; radius is the radiusClass token of the box (default md).
+export const constraintsBoxVariants = cva('relative size-pad-box group-aria-disabled/constraints:bg-surface-muted', {
   variants: {
     variant: {
       soft: 'bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
@@ -16,10 +17,10 @@ export const constraintsBoxVariants = cva('relative size-pad-box rounded-md grou
       solid: 'bg-surface-raised',
       ghost: 'bg-transparent',
     },
-    size: { xs: '', sm: '', md: '', lg: '' },
-    radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
+    size: sizeNoneClass,
+    radius: radiusClass,
   },
-  defaultVariants: { variant: 'soft', size: 'md', radius: 'lg' },
+  defaultVariants: { variant: 'soft', size: 'md', radius: 'md' },
 });
 
 export const constraintsFrameVariants = cva(
@@ -44,7 +45,7 @@ export const constraintsPinVariants = cva(
         'center-x': 'top-1/2 left-1/2 h-2 w-20 -translate-x-1/2 -translate-y-1/2 before:-inset-x-2 before:-inset-y-10',
         'center-y': 'top-1/2 left-1/2 h-20 w-2 -translate-x-1/2 -translate-y-1/2 before:-inset-x-10 before:-inset-y-2',
       },
-      stroke: { xs: '', sm: '', md: '', lg: '' },
+      stroke: sizeNoneClass,
     },
     compoundVariants: [
       { pin: ['top', 'bottom'], stroke: 'xs', className: 'w-2' },
@@ -61,7 +62,7 @@ export const constraintsPinVariants = cva(
 );
 
 /** The open select list, under its select: one elevation, no edge. It exits with its data-state (the component keeps it mounted while it closes). */
-export const constraintsListboxVariants = cva('absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-2 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
+export const constraintsListboxVariants = cva('absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-md data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top');
 
 /** One option; the selected one inverts (selected utility). */
 export const constraintsOptionVariants = cva(

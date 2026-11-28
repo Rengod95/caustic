@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // variant is the track and selection treatment:
 //   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
@@ -28,7 +28,7 @@ export const segmentedControlVariants = cva(
       size: { xs: 'rounded-md', sm: 'rounded-md', md: '', lg: '' },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
       // After size, so an explicit radius wins over the size's own track radius.
-      radius: radius2Class,
+      radius: radiusClass,
     },
     defaultVariants: { variant: 'solid', radius: 'md', size: 'md', orientation: 'horizontal' },
   },

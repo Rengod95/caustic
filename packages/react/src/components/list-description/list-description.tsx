@@ -2,7 +2,7 @@
 import { Copy } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   listDescriptionAction, listDescriptionFrameVariants, listDescriptionRow, listDescriptionTerm, listDescriptionValue, listDescriptionValueText, listDescriptionVariants,
@@ -20,7 +20,7 @@ export interface ListDescriptionRowProps extends Omit<ComponentProps<'div'>, 'ch
   /** The value content. */
   children: ReactNode;
   /** Set the value with tabular digits at the code size (ids, hashes, counts). */
-  mono?: boolean;
+  code?: boolean;
   /** Text to copy; adds the action column with a copy IconButton xs (aria-label "Copy <term>"). */
   copyValue?: string;
   /** The copy button was activated; the argument is copyValue. The value is also written to the clipboard when available. */
@@ -29,9 +29,9 @@ export interface ListDescriptionRowProps extends Omit<ComponentProps<'div'>, 'ch
 
 export interface ListDescriptionProps extends ComponentProps<'dl'> {
   /** Surface emphasis: outline (default), subtle, soft, solid or ghost. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius of the surface; unset keeps md. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Whole-row size: minimum height, the padding above and below the separator, and the type. */
   size?: ListDescriptionSize;
   /** Width of the term column: auto (140, default), sm 96, md 128, lg 160. */
@@ -59,7 +59,7 @@ export function ListDescription({ variant, radius, size, termWidth, flush = fals
 }
 
 /** One term/value group; the third column holds the copy button when copyValue is set. */
-export function ListDescriptionRow({ term, mono = false, copyValue, onCopy, className, children, ...props }: ListDescriptionRowProps) {
+export function ListDescriptionRow({ term, code = false, copyValue, onCopy, className, children, ...props }: ListDescriptionRowProps) {
   const size = useContext(SizeContext);
   const copy = () => {
     if (copyValue == null) return;
@@ -69,7 +69,7 @@ export function ListDescriptionRow({ term, mono = false, copyValue, onCopy, clas
   return (
     <div data-slot="list-description-row" className={cn(listDescriptionRow({ size }), className)} {...props}>
       <dt data-slot="list-description-term" className={listDescriptionTerm()}>{term}</dt>
-      <dd data-slot="list-description-value" data-mono={mono || undefined} className={listDescriptionValue({ mono })}>
+      <dd data-slot="list-description-value" data-code={code || undefined} className={listDescriptionValue({ code })}>
         <span data-slot="list-description-value-text" className={listDescriptionValueText()}>{children}</span>
         {copyValue != null && (
           <div data-slot="list-description-action" role="none" className={listDescriptionAction()}>

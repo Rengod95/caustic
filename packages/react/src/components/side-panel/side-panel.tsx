@@ -3,7 +3,7 @@ import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type CSS
 import { PanelLeft, PanelRight } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { BlockRadius2, Shadow2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { ResizeHandle } from '../resize-handle/resize-handle.tsx';
 import { ScrollArea } from '../scroll-area/scroll-area.tsx';
@@ -25,9 +25,9 @@ export interface SidePanelProps extends Omit<ComponentProps<'aside'>, 'title' | 
   /** Structure, not a look: false (default) floats the panel inset from the stage; true sits it flush with the wall (no radius, no shadow, one hairline on the stage edge). */
   attached?: boolean;
   /** Corner radius. Default md when floating, none when attached. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Height shadow: none, sm, md or lg. Default md when floating, none when attached. */
-  shadow?: Shadow2;
+  shadow?: Shadow;
   /** Density of the header and footer (xs, sm, md = default, lg). */
   size?: SidePanelSize;
   /** Controlled width in px, clamped to 240-480. */

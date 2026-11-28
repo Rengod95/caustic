@@ -1,26 +1,22 @@
 'use client';
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Tone, Tone2, Variant2 } from '../../lib/common-props.ts';
-import { TONES_2 } from '../../lib/common-props.ts';
+import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { scopedTone, useToneScope } from '../../lib/tone-scope.ts';
 import { iconButtonFrameVariants, iconButtonIconVariants, iconButtonToggleVariants, iconButtonVariants } from './icon-button.variants.ts';
-
-/** Narrows a scope tone (1.0 union) to a 2.0 tone; accent and agent read as neutral. */
-const tone2 = (t: Tone | undefined): Tone2 | undefined => TONES_2.find(x => x === t) ?? (t === undefined ? undefined : 'neutral');
 
 export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
   /** Accessible name; rendered as aria-label. */
   label: string;
   /** Status colour of the emphasis. */
-  tone?: Tone2;
+  tone?: Tone;
   /** Emphasis: ghost (default, quiet), subtle, soft, outline or solid (neutral solid is the ink action). */
-  variant?: Variant2;
-  /** Corner radius; unset keeps the size radius (xs sm, the others md). full is the circle. */
-  radius?: Radius2;
+  variant?: Variant;
+  /** Corner radius; unset keeps the size's own corner (xs: sm; sm, md and lg: md). full is the circle. */
+  radius?: Radius;
   /** Hit target 24, 28, 32 or 40. */
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: Exclude<Size, 'xl'>;
   /** Controlled on state. Makes the button a toggle (aria-pressed, data-state). */
   pressed?: boolean;
   /** Uncontrolled initial on state. Also makes the button a toggle. */
@@ -47,7 +43,7 @@ export function IconButton({
   const scopeAll = useToneScope();
   const scope = scopeAll?.variant === 'solid' ? null : scopeAll;
   const scoped = scopedTone(scope, toneProp, variantProp, 'ghost');
-  const tone = tone2(scoped.tone);
+  const tone = scoped.tone;
   const variant = scoped.variant;
   const sized = size ?? (toggle ? 'sm' : undefined);
   return (

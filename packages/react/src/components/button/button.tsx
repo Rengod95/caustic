@@ -3,23 +3,23 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import { LoaderCircle } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Tone, Tone2, Variant2 } from '../../lib/common-props.ts';
-import { TONES_2 } from '../../lib/common-props.ts';
+import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
+import { TONES } from '../../lib/common-props.ts';
 import { scopedTone, useToneScope } from '../../lib/tone-scope.ts';
 import { buttonFrameVariants, buttonVariants } from './button.variants.ts';
 
 /** Narrows a scope tone (1.0 union) to a 2.0 tone; accent and agent read as neutral. */
-const tone2 = (t: Tone | undefined): Tone2 | undefined => TONES_2.find(x => x === t) ?? (t === undefined ? undefined : 'neutral');
+const tone2 = (t: Tone | undefined): Tone | undefined => TONES.find(x => x === t) ?? (t === undefined ? undefined : 'neutral');
 
 export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
   /** Status colour. Emphasis is the variant: solid neutral is the ink (primary) button. */
-  tone?: Tone2;
+  tone?: Tone;
   /** Emphasis: solid (default), subtle, soft, outline or ghost. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius; unset keeps the size radius (xs sm, the others md). */
-  radius?: Radius2;
+  radius?: Radius;
   /** Control height 24, 28, 32 or 40. */
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: Exclude<Size, 'xl'>;
   /** Takes the height of the Input of the same size name (32, 36, 40, 44) for a button beside a field; off keeps the control height. */
   fieldHeight?: boolean;
   /** Shows a spinner, sets aria-busy and blocks activation. */
@@ -34,8 +34,8 @@ export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> 
 export function Button({ tone: toneProp, variant: variantProp, radius, size, fieldHeight = false, loading = false, disabled = false, asChild = false, iconStart, iconEnd, className, children, onClick, ...props }: ButtonProps) {
   // Inside a coloured container (Alert) a button without its own tone takes the container's tone (lib/tone-scope.ts).
   const scoped = scopedTone(useToneScope(), toneProp, variantProp, 'soft');
-  const tone: Tone2 = tone2(scoped.tone) ?? 'neutral';
-  const variant: Variant2 = scoped.variant ?? 'solid';
+  const tone: Tone = tone2(scoped.tone) ?? 'neutral';
+  const variant: Variant = scoped.variant ?? 'solid';
   const Comp = asChild ? Slot : 'button';
   const inert = disabled || loading;
   return (

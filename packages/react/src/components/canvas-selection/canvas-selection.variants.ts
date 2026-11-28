@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass, sizeNoneClass } from '../../lib/common-props.ts';
 
 /**
  * One positioned rect over the canvas, drawn in currentColor: canvas.selection (select, marquee, draw) or canvas.hover
  * (hover); the handles, rotate ring and stem take the same colour.
  * mode select = a 1.5px outline hugging the object; hover = a 1.5px ring; marquee = the translucent canvas.marquee tint
  * with a dashed 1px edge inside the rect and square corners (a proposal, not yet a selection outline: owner A); draw =
- * the tint with a dashed 1.5px border and the 2xs radius (the ghost of a shape being created).
+ * the tint with a dashed 1.5px border and the xs radius (the ghost of a shape being created).
  * variant: outline = the line only (select and hover default; no tint for marquee and draw), soft = the line plus the
  * canvas.marquee tint (marquee and draw default), solid = a 2px line, ghost = no line (handles only, or the tint only).
  * CanvasSelection picks the variant default per mode. Only handles take the pointer.
@@ -19,8 +20,8 @@ export const canvasSelectionVariants = cva('pointer-events-none absolute top-(--
       draw: 'rounded-xs border-[1.5px] border-dashed border-current bg-canvas-marquee text-info',
     },
     variant: { outline: 'bg-transparent', soft: 'bg-canvas-marquee', solid: '', ghost: 'border-transparent shadow-none outline-0' },
-    radius: { none: 'rounded-none', '2xs': '', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    size: { xs: '', sm: '', md: '', lg: '' },
+    radius: radiusClass,
+    size: sizeNoneClass,
   },
   compoundVariants: [
     { mode: 'select', variant: 'solid', class: 'outline-2' },
@@ -28,7 +29,7 @@ export const canvasSelectionVariants = cva('pointer-events-none absolute top-(--
     { mode: 'marquee', variant: 'solid', class: 'outline-2 -outline-offset-2' },
     { mode: 'draw', variant: 'solid', class: 'border-2' },
   ],
-  defaultVariants: { mode: 'select', variant: 'outline', radius: '2xs', size: 'md' },
+  defaultVariants: { mode: 'select', variant: 'outline', size: 'md' },
 });
 
 export type CanvasSelectionVariantProps = VariantProps<typeof canvasSelectionVariants>;
@@ -76,7 +77,7 @@ export const canvasSelectionLabelVariants = cva('absolute -bottom-24 left-1/2 in
       outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: 'bg-transparent text-text',
     },
-    chipRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: '' },
+    chipRadius: radiusClass,
     chipSize: {
       xs: 'h-14 px-4 text-code-sm',
       sm: 'h-16 px-6 text-code-sm',

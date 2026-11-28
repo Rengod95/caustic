@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // Empty state. Three groups stacked one gap apart: the mark (icon or media), the text (title and
 // description) and the actions. The one variant axis is the region's outline: plain (default: no outline,
@@ -10,10 +11,7 @@ export const emptyStateVariants = cva('animate-enter grid w-full justify-items-c
       plain: '',
       dashed: 'outline-1 -outline-offset-1 outline-dashed outline-border-strong',
     },
-    // Block radius (container): full is not offered.
-    radius: {
-      none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl',
-    },
+    radius: radiusClass,
     // Padding and the gap between the groups (mark, text, actions) step with the size; md is the empty page, sm an empty
     // list result, xs an inline empty region, lg a hero.
     size: { xs: '', sm: '', md: '', lg: '' },
