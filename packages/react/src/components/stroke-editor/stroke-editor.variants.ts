@@ -1,22 +1,13 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
-// tone sets --tone-graphic, the ink of the dash preview and the side-width box (neutral.graphic by default).
+// --stroke-ink is the ink of the dash preview and the side-width box (text tertiary).
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
 // outline = border.subtle hairline; solid = surface.raised fill; the three containers pad 12px. size steps the gap
 // between the three sections (fields, preview, side widths).
 // Sections (owner 2026-10-28): the fields are one group (paint, then a three-column grid of weight / dash / corner rows
 // whose columns line up), the preview line sits in its own well, and the side widths start under a divider line.
-export const strokeEditorVariants = cva('flex min-w-0 flex-col gap-12 font-ui', {
+export const strokeEditorVariants = cva('flex min-w-0 flex-col gap-12 font-ui [--stroke-ink:var(--cs-color-text-tertiary)]', {
   variants: {
-    tone: {
-      neutral: '[--tone-graphic:var(--cs-color-text-tertiary)]',
-      accent: '[--tone-graphic:var(--cs-color-text)]',
-      success: '[--tone-graphic:var(--cs-color-success)]',
-      warning: '[--tone-graphic:var(--cs-color-warning)]',
-      danger: '[--tone-graphic:var(--cs-color-danger)]',
-      info: '[--tone-graphic:var(--cs-color-info)]',
-      agent: '[--tone-graphic:var(--cs-color-text-tertiary)]',
-    },
     variant: {
       ghost: '',
       soft: 'bg-bg-sunken p-12',
@@ -24,11 +15,10 @@ export const strokeEditorVariants = cva('flex min-w-0 flex-col gap-12 font-ui', 
       solid: 'bg-surface-raised p-12',
     },
     size: { xs: 'gap-8', sm: 'gap-10', md: '', lg: 'gap-16' },
-      // The default key keeps the component's own corner and shadow (''); every other key sets that token (the radiusClass / shadowClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
+      // The default key keeps the component's own corner (''); every other key sets that token (the radiusClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
       radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
-  defaultVariants: { tone: 'neutral', variant: 'ghost', size: 'md', radius: 'none', shadow: 'none' },
+  defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
 });
 
 /** Section 1: the paint above the line grid. */
@@ -58,7 +48,7 @@ export const strokeEditorWidthsVariants = cva('flex min-w-0 flex-col gap-8 borde
 
 /** The dash and gap (px) arrive as runtime variables: --dash and --period (dash + gap). */
 export const strokeEditorPreviewLineVariants = cva(
-  'block h-2 rounded-xs [background:repeating-linear-gradient(90deg,var(--tone-graphic)_0_var(--dash),transparent_var(--dash)_var(--period))]',
+  'block h-2 rounded-xs [background:repeating-linear-gradient(90deg,var(--stroke-ink)_0_var(--dash),transparent_var(--dash)_var(--period))]',
 );
 
 export const strokeEditorIndependentVariants = cva('flex items-center justify-between gap-8 text-small text-text');
@@ -83,7 +73,7 @@ export const strokeEditorSideVariants = cva('flex w-64', {
 
 /** The frame picture: each edge is an inset shadow as wide as that side (runtime --l, --t, --rn, --bn). */
 export const strokeEditorBoxVariants = cva(
-  'col-start-2 row-start-2 block size-field-sm rounded-xs shadow-[inset_var(--l)_0_0_var(--tone-graphic),inset_0_var(--t)_0_var(--tone-graphic),inset_var(--rn)_0_0_var(--tone-graphic),inset_0_var(--bn)_0_var(--tone-graphic)]',
+  'col-start-2 row-start-2 block size-field-sm rounded-xs shadow-[inset_var(--l)_0_0_var(--stroke-ink),inset_0_var(--t)_0_var(--stroke-ink),inset_var(--rn)_0_0_var(--stroke-ink),inset_0_var(--bn)_0_var(--stroke-ink)]',
 );
 
 export type StrokeEditorVariantProps = VariantProps<typeof strokeEditorVariants>;

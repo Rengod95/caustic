@@ -1,31 +1,21 @@
 import { cva } from 'class-variance-authority';
 
-// size steps the mono type and the row gap (mono-relaxed at md, the specimen); shadow lifts the list (none: flat).
-export const tokenDiffVariants = cva('grid grid-cols-[1fr_auto_auto_auto] items-center gap-y-4 font-mono', {
+// size steps the type and the row gap (md, the specimen size). The token names and the raw values set their own monospace.
+export const tokenDiffVariants = cva('grid grid-cols-[1fr_auto_auto_auto] items-center gap-y-4', {
   variants: {
-    size: { xs: 'gap-y-2 font-mono text-code-sm', sm: 'text-code-sm', md: 'text-code', lg: 'gap-y-6 text-title-lg' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    size: { xs: 'gap-y-2 text-code-sm', sm: 'text-code-sm', md: 'text-code', lg: 'gap-y-6 text-title-lg' },
   },
-  defaultVariants: { size: 'md', shadow: 'none' },
+  defaultVariants: { size: 'md' },
 });
 
-/** The token name cell (the free 1fr column); tone colours it (text.secondary when neutral, the specimen). Every second
+/** The token name cell (the free 1fr column), in text.secondary (the specimen). Every second
  * name sits on a neutral.well band (stripe) so the eye keeps the row across the wide gap (owner 2026-10-28). neutral.well, not
  * neutral.tint: tint equals bg.app, so the band vanished on the app background; well is opaque per surface (round 4). */
-export const tokenDiffKeyVariants = cva('flex min-w-0 items-center gap-8 rounded-xs px-4', {
+export const tokenDiffKeyVariants = cva('flex min-w-0 items-center gap-8 rounded-xs px-4 text-text-secondary', {
   variants: {
     stripe: { false: '', true: 'bg-bg-sunken' },
-    tone: {
-      neutral: 'text-text-secondary',
-      accent: 'text-text',
-      success: 'text-success-text',
-      warning: 'text-warning-text',
-      danger: 'text-danger-text',
-      info: 'text-info-text',
-      agent: 'text-text-secondary',
-    },
   },
-  defaultVariants: { tone: 'neutral', stripe: false },
+  defaultVariants: { stripe: false },
 });
 
 /** A dotted divider.line leader from the end of the name to the values (2px dots every 6px), so a value reads back to its name. */
@@ -35,9 +25,9 @@ export const tokenDiffLeaderVariants = cva(
 
 // The old and new values. variant: soft = the diff fills and texts (the specimen); solid = danger.solid / success.solid with
 // their on colours; outline = the diff texts in a 1px danger / success border; ghost = the diff texts alone.
-// radius sets the corner of both values (xs, the own).
+// radius sets the corner of both values (xs, the own). Both values are raw values, so they take the monospace family.
 
-export const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through', {
+export const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through font-mono', {
   variants: {
     variant: { soft: '', solid: '', outline: '', ghost: '' },
     radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
@@ -51,7 +41,7 @@ export const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through', {
   defaultVariants: { variant: 'soft', radius: 'xs' },
 });
 export const tokenDiffArrowVariants = cva('ml-8 text-text-tertiary');
-export const tokenDiffToVariants = cva('ml-8 rounded-xs px-4 no-underline', {
+export const tokenDiffToVariants = cva('ml-8 rounded-xs px-4 no-underline font-mono', {
   variants: {
     variant: { soft: '', solid: '', outline: '', ghost: '' },
     radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },

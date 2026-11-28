@@ -96,7 +96,7 @@ export type StrokeEditorDraft =
   | { field: 'dashPattern'; text: string; value: number[] | null; error: 'empty' | 'syntax' | 'range' | null; dirty: boolean }
   | { field: 'color'; draft: PaintWellDraft };
 
-export interface StrokeEditorProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface StrokeEditorProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   value?: StrokeValue | undefined;
   defaultValue?: StrokeValue | undefined;
   /** true disables every control; a record disables the named fields. */
@@ -143,7 +143,7 @@ function SidesGroup({ enter, ...props }: ComponentProps<'div'> & { enter: boolea
 /** Edits a stroke: paint, weight, position, dash, cap and independent side widths. */
 export function StrokeEditor({
   value, defaultValue = DEFAULT_STROKE, disabled = false, commitMode = 'live', mixed, reserved, labels, onDraftChange, onPreviewChange, onValueChange, onDetailsClick,
-  invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, tone, variant, radius, shadow, size, className, children, ...props
+  invalid, describedBy, limits, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, size, className, children, ...props
 }: StrokeEditorProps) {
   const contract = useFieldContract<StrokeChange, StrokeEditorField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [patternText, setPatternText] = useState<string | null>(null);
@@ -219,7 +219,7 @@ export function StrokeEditor({
 
   const colorHeld = isHeld('color');
   return (
-    <div data-slot="stroke-editor" className={cn(strokeEditorVariants({ tone, variant, size, radius, shadow }), className)} {...props}>
+    <div data-slot="stroke-editor" className={cn(strokeEditorVariants({ variant, size, radius }), className)} {...props}>
       <div data-slot="stroke-editor-fields" className={strokeEditorFieldsVariants()}>
         <div data-slot="stroke-editor-paint" {...busy(colorHeld)} data-field="color" data-invalid={contract.isInvalid('color') || undefined}>
           <PaintWell

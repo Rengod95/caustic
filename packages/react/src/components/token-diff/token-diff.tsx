@@ -10,18 +10,18 @@ export interface TokenDiffRow {
   to: string;
 }
 
-export interface TokenDiffProps extends Omit<ComponentProps<'div'>, 'children'>, CommonProps {
+export interface TokenDiffProps extends Omit<ComponentProps<'div'>, 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   rows: TokenDiffRow[];
 }
 
 /** Compact before / after list of token changes. Read-only machine output. */
-export function TokenDiff({ rows, tone, variant, radius, shadow, size, className, ...props }: TokenDiffProps) {
+export function TokenDiff({ rows, variant, radius, size, className, ...props }: TokenDiffProps) {
   return (
-    <div role="list" data-slot="token-diff" data-size={size ?? 'md'} className={cn(tokenDiffVariants({ size, shadow }), className)} {...props}>
+    <div role="list" data-slot="token-diff" data-size={size ?? 'md'} className={cn(tokenDiffVariants({ size }), className)} {...props}>
       {rows.map((row, i) => (
         <div key={row.name} role="listitem" data-slot="token-diff-row" data-stripe={i % 2 === 1 ? '' : undefined} aria-label={`${row.name} changed from ${row.from} to ${row.to}`} className="contents">
-          <span data-slot="token-diff-key" className={tokenDiffKeyVariants({ tone, stripe: i % 2 === 1 })}>
-            <span data-slot="token-diff-name" className="min-w-0 truncate">{row.name}</span>
+          <span data-slot="token-diff-key" className={tokenDiffKeyVariants({ stripe: i % 2 === 1 })}>
+            <span data-slot="token-diff-name" className="min-w-0 truncate font-mono">{row.name}</span>
             <span data-slot="token-diff-leader" aria-hidden className={tokenDiffLeaderVariants()} />
           </span>
           <del data-slot="token-diff-from" className={cn(tokenDiffFromVariants({ variant, radius }))}>{row.from}</del>

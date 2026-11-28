@@ -70,7 +70,7 @@ export interface TextPropertiesLabels {
   mixed: string;
 }
 
-export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, CommonProps {
+export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   value?: TextPropertiesValue | undefined;
   defaultValue?: TextPropertiesValue | undefined;
   /** Number of style runs in the layer; the notice is shown when it is greater than 1. */
@@ -128,7 +128,7 @@ const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true }
 /** The text section of the inspector: weight, size, spacing, alignment, resize, case and Details. */
 export function TextProperties({
   value, defaultValue = DEFAULT_TEXT, styleRuns = 1, disabled = false, commitMode = 'live', mixed, reserved, labels,
-  onValueChange, onWeightClick, onDetailsClick, onDraftChange, onPreviewChange, invalid, describedBy, limits, units, clearable, weightOptions, showDetails = true, onFieldFocus, onFieldBlur, onFieldCommit, tone, variant, radius, shadow, size, className, children, ...props
+  onValueChange, onWeightClick, onDetailsClick, onDraftChange, onPreviewChange, invalid, describedBy, limits, units, clearable, weightOptions, showDetails = true, onFieldFocus, onFieldBlur, onFieldCommit, variant, radius, size, className, children, ...props
 }: TextPropertiesProps) {
   const contract = useFieldContract<TextPropertiesChange, TextPropertiesField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const typed = useRef<Record<string, string>>({});
@@ -169,7 +169,7 @@ export function TextProperties({
   const weightMixed = isMixed('weight');
 
   return (
-    <div data-slot="text-properties" className={cn(textPropertiesVariants({ tone, variant, size, radius, shadow }), className)} {...props}>
+    <div data-slot="text-properties" className={cn(textPropertiesVariants({ variant, size, radius }), className)} {...props}>
       <div data-slot="text-properties-type-row" className={textPropertiesTwoColumnVariants()}>
         {weightOptions ? (
           <Select

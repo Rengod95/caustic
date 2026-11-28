@@ -7,8 +7,7 @@ import { cva } from 'class-variance-authority';
 export const constraintsControlVariants = cva('group/constraints grid grid-cols-[var(--cs-size-pad-box)_1fr] items-start gap-12 font-ui');
 
 // Common props (lib/common-props.ts): variant = the box emphasis (soft, the default, is the sunken well with the subtle
-// hairline), tone = the on pins (pin variants below), size = the pin stroke; radius / shadow are applied to the box by
-// ConstraintsControl with radiusClass / shadowClass after these classes.
+// hairline), size = the pin stroke; radius is applied to the box by ConstraintsControl with radiusClass after these classes.
 export const constraintsBoxVariants = cva('relative size-pad-box rounded-md group-aria-disabled/constraints:bg-surface-muted', {
   variants: {
     variant: {
@@ -17,24 +16,22 @@ export const constraintsBoxVariants = cva('relative size-pad-box rounded-md grou
       solid: 'bg-surface-raised',
       ghost: 'bg-transparent',
     },
-    tone: { neutral: '', accent: '', success: '', warning: '', danger: '', info: '', agent: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
     radius: { none: '', '2xs': '', xs: '', sm: '', md: '', lg: '', xl: '', '2xl': '', '3xl': '', '4xl': '', full: '' },
-    shadow: { none: '', '1': '', '2': '', '3': '', '4': '', '5': '' },
   },
-  defaultVariants: { variant: 'soft', tone: 'accent', size: 'md', radius: 'lg', shadow: 'none' },
+  defaultVariants: { variant: 'soft', size: 'md', radius: 'lg' },
 });
 
 export const constraintsFrameVariants = cva(
   'absolute top-1/2 left-1/2 size-card-tile -translate-x-1/2 -translate-y-1/2 rounded-xs bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] group-aria-disabled/constraints:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
 );
 
-// Pins are 2 to 4px wide (the edge pins step with the size: 2 · 3 · 4 · 5): the ::before extends the pointer target to
-// 24px without moving the drawn bar. On is the tone solid with no edge (owner 2026-10-27, B; accent by default): a soft
-// 4px bar did not read as on. Hover steps to solid-hover; focus adds the ring. Disabled drops the tone.
+// Pins are 2 to 4px wide (the edge pins step with the size: 2, 3, 4 and 5px): the ::before extends the pointer target to
+// 24px without moving the drawn bar. On is a solid neutral ink with no edge (owner 2026-10-27, B): a soft 4px bar did not
+// read as on. Hover steps to text-secondary; focus adds the ring. Disabled drops the on colour.
 export const constraintsPinVariants = cva(
   [
-    'absolute cursor-pointer rounded-xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus',
+    'absolute cursor-pointer rounded-xs bg-border-strong outline-none transition-control before:absolute hover:bg-text-secondary focus-visible:shadow-focus aria-pressed:bg-text-secondary aria-pressed:hover:bg-text-secondary',
     'disabled:pointer-events-none disabled:bg-border-subtle disabled:aria-pressed:bg-text-disabled',
   ],
   {
@@ -48,15 +45,6 @@ export const constraintsPinVariants = cva(
         'center-y': 'top-1/2 left-1/2 h-20 w-2 -translate-x-1/2 -translate-y-1/2 before:-inset-x-10 before:-inset-y-2',
       },
       stroke: { xs: '', sm: '', md: '', lg: '' },
-      pinTone: {
-        neutral: 'aria-pressed:bg-text-secondary aria-pressed:hover:bg-text-secondary',
-        accent: 'aria-pressed:bg-surface-inverse aria-pressed:hover:bg-surface-inverse',
-        success: 'aria-pressed:bg-success-solid aria-pressed:hover:bg-success-solid',
-        warning: 'aria-pressed:bg-warning-solid aria-pressed:hover:bg-warning-solid',
-        danger: 'aria-pressed:bg-danger-solid aria-pressed:hover:bg-danger-solid',
-        info: 'aria-pressed:bg-info-solid aria-pressed:hover:bg-info-solid',
-        agent: 'aria-pressed:bg-surface-inverse aria-pressed:hover:bg-surface-inverse',
-      },
     },
     compoundVariants: [
       { pin: ['top', 'bottom'], stroke: 'xs', className: 'w-2' },
@@ -68,7 +56,7 @@ export const constraintsPinVariants = cva(
       { pin: ['left', 'right'], stroke: 'md', className: 'h-4' },
       { pin: ['left', 'right'], stroke: 'lg', className: 'h-5' },
     ],
-    defaultVariants: { stroke: 'md', pinTone: 'accent' },
+    defaultVariants: { stroke: 'md' },
   },
 );
 
