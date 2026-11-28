@@ -134,6 +134,10 @@ component or change what it is for, update `packages/catalog/src/entries/<id>.ts
 - Also write the text the code cannot say: `category`, `keyboard` and `pointer` behaviour, `a11y` (`labelRequired`,
   `notes`), and a short note per prop, event or cva axis in `props`, `events`, `variants`. A note whose prop, event or
   axis no longer exists makes `pnpm catalog:check` fail.
+- A part export that has no TSDoc comment gets its one-line description from `parts: { PartName: '...' }`; the
+  generator otherwise reads it from the TSDoc above the export. Prefer the TSDoc.
+- `pnpm catalog:check` fails on internal wording in entries and recipes: step codes (`K2e`), decision numbers (`D8`),
+  the middle dot, Korean text, product names, the word "spec" and history phrasing (`packages/catalog/src/wording.ts`).
 - **Do not write** anything derivable (prop types and defaults, variant values, sizes, slots, parts, examples, `uses`):
   the generator reads it from the TypeScript types, the cva config, `data-slot` attributes and the fixture.
 - **Wording:** fit, not prohibition. `consider` says "also consider X when …", never "do not use". No internal

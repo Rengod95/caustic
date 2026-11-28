@@ -126,7 +126,7 @@ export interface NavListProps extends ComponentProps<'nav'> {
   radius?: BlockRadius;
   /** Row scale (optionRowSize): xs 32, sm 36, md 40, lg 44. */
   size?: OptionRowSize;
-  /** Space between the items of a run; auto keeps today's spacing per kind. */
+  /** Space between the items of a run; auto keeps the default spacing for each kind. */
   gap?: Gap;
 }
 

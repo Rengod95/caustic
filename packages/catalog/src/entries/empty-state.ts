@@ -39,7 +39,7 @@ export default defineEntry({
   },
   variants: {
     tone: 'Colour of the icon glyph: neutral is text-secondary; a status tone takes its -text colour.',
-    variant: 'Outline of the region. plain (default, as Fresnel draws it) = no outline and no fill; dashed = a 1px dashed border-strong outline drawn inside the edge. Component-specific: the empty region has no emphasis ladder, so the D8 values do not apply.',
+    variant: 'Outline of the region. plain (default) = no outline and no fill; dashed = a 1px dashed border-strong outline drawn inside the edge. The empty region has no emphasis scale, so the emphasis values (solid, subtle, soft, outline, ghost) do not apply.',
     radius: 'Corner radius of the region (the dashed outline, when set, follows it). A container takes a block radius; full is not offered. Unset = md.',
   },
 });

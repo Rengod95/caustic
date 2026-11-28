@@ -39,7 +39,7 @@ export default defineEntry({
     decorative: 'aria-hidden with no role; use inside a control that already says it is busy (e.g. a loading Button).',
   },
   variants: {
-    layout: 'Inner shape. bar = horizontal track (default); ring = compact arc for inline use. Named layout, not shape: D8 has no shape name.',
+    layout: 'Inner shape. bar = horizontal track (default); ring = compact arc for inline use.',
     tone: 'Status colour of the fill. neutral (default) is the ink: surface-inverse on a bar, the same ink arc on a ring. success = finished, warning = at risk, danger = failed, info = informational; each fills with its status solid.',
     variant: 'Track emphasis: solid = fill-pressed track (a bar adds a 1px border-subtle edge); subtle = the soft track with a 1px edge in the tone (border for neutral); soft = the tone wash track (surface-muted for neutral); outline = the tone edge (bar) or edge track (ring), no fill; ghost = no track. The fill keeps the tone solid.',
   },

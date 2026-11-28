@@ -44,7 +44,7 @@ export interface CalendarProps extends Omit<ComponentProps<'div'>, 'defaultValue
   /** Render in place; the calendar is itself the panel, so this only matters inside DatePicker. */
   inline?: boolean;
   onValueChange?: (value: DateValue) => void;
-  /** First and last year offered by the month/year picker (opened from the title). Default: today's year − 100 … + 20. */
+  /** First and last year offered by the month/year picker (opened from the title). Default: the current year − 100 … + 20. */
   yearRange?: [number, number] | undefined;
   /** Open the month/year picker on mount (docs and fixtures). */
   defaultMonthPickerOpen?: boolean | undefined;

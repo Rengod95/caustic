@@ -44,7 +44,7 @@ export const choiceTilesItemVariants = cva(
       glyph: {
         // Title over description: a tight 3px gap (4 from lg). The title is the strong line (semibold, text), the description
         // the secondary one (regular, text-tertiary, a step smaller).
-        false: 'gap-3 [&_[data-slot=choice-tiles-title]]:font-semibold',
+        false: 'gap-4 [&_[data-slot=choice-tiles-title]]:font-semibold',
         // A glyph above the title, 6px apart; the title is medium, in text.
         true: 'gap-6 [&_[data-slot=choice-tiles-title]]:font-medium',
       },
@@ -62,12 +62,12 @@ export const choiceTilesItemVariants = cva(
       // Typography steps (title / description): xs 12 / 11, sm 13 / 11, md 15 / 12, lg 17 / 13. Heights fit the pair.
       { glyph: false, size: 'xs', className: 'h-48 [&_[data-slot=choice-tiles-title]]:text-small [&_[data-slot=choice-tiles-description]]:text-caption' },
       { glyph: false, size: 'sm', className: 'h-option-tile-h [&_[data-slot=choice-tiles-title]]:text-body [&_[data-slot=choice-tiles-description]]:text-caption' },
-      { glyph: false, size: 'md', className: 'h-64 gap-3 [&_[data-slot=choice-tiles-title]]:text-title-sm [&_[data-slot=choice-tiles-description]]:text-small' },
-      { glyph: false, size: 'lg', className: 'h-76 gap-4 [&_[data-slot=choice-tiles-title]]:text-title [&_[data-slot=choice-tiles-description]]:text-body' },
+      { glyph: false, size: 'md', className: 'h-64 gap-4 [&_[data-slot=choice-tiles-title]]:text-title-sm [&_[data-slot=choice-tiles-description]]:text-small' },
+      { glyph: false, size: 'lg', className: 'h-tile-h-lg gap-4 [&_[data-slot=choice-tiles-title]]:text-title [&_[data-slot=choice-tiles-description]]:text-body' },
       // Glyph tiles take the same title steps: xs 12, sm 13, md 15, lg 17.
       { glyph: true, size: 'xs', className: 'h-56 [&_[data-slot=choice-tiles-title]]:text-small' },
-      { glyph: true, size: 'sm', className: 'h-60 [&_[data-slot=choice-tiles-title]]:text-body' },
-      { glyph: true, size: 'md', className: 'h-68 [&_[data-slot=choice-tiles-title]]:text-title-sm' },
+      { glyph: true, size: 'sm', className: 'h-tile-glyph-sm [&_[data-slot=choice-tiles-title]]:text-body' },
+      { glyph: true, size: 'md', className: 'h-tile-glyph-md [&_[data-slot=choice-tiles-title]]:text-title-sm' },
       { glyph: true, size: 'lg', className: 'h-80 gap-8 [&_[data-slot=choice-tiles-title]]:text-title' },
       // The outline and subtle edges are the border token; solid is the raised face. An ink solid would look chosen.
       { variant: 'solid', className: 'bg-surface-raised' },
@@ -87,7 +87,7 @@ export const choiceTilesItemVariants = cva(
 export const choiceTilesIconVariants = cva('inline-grid size-check place-items-center text-text [&_svg]:size-full');
 export const choiceTilesDescriptionVariants = cva('font-normal text-text-tertiary', {
   variants: {
-    selection: { invert: 'group-aria-checked:text-text-inverse/75', tint: '' },
+    selection: { invert: 'group-aria-checked:text-text-inverse-secondary', tint: '' },
   },
   defaultVariants: { selection: 'invert' },
 });

@@ -7,7 +7,7 @@ export const thinkingVariants = cva('grid min-w-0');
 
 /** The head: 28px, 13/18, a 6px inset that the row pulls back out of with the same negative margin so the glyph lines up with the text above. Hover fills; focus rings inside. */
 export const thinkingHeadVariants = cva(
-  'relative -mx-6 flex min-h-28 w-[calc(100%+12px)] min-w-0 items-center gap-6 rounded-sm px-6 text-left text-body text-text-secondary outline-none transition-control enabled:cursor-pointer enabled:hover:bg-fill-hover focus-visible:shadow-focus',
+  'relative -mx-6 flex min-h-28 w-[calc(100%+var(--spacing)*12)] min-w-0 items-center gap-6 rounded-sm px-6 text-left text-body text-text-secondary outline-none transition-control enabled:cursor-pointer enabled:hover:bg-fill-hover focus-visible:shadow-focus',
 );
 
 /** A 14px glyph box; the 20px orb sits inside it centred with a 3px overhang on every side so the line height and the text start do not move. */
@@ -17,4 +17,4 @@ export const thinkingVerbVariants = cva('shrink-0 font-medium text-text-secondar
 export const thinkingPreviewVariants = cva('min-w-0 truncate text-text-tertiary');
 
 /** The thought: the rule's centre lines up with the glyph column (6px in), the text starts where the verb does (20px). */
-export const thinkingBodyVariants = cva('ml-6 mt-2 max-h-240 min-w-0 overflow-y-auto whitespace-pre-wrap border-l-2 border-border-subtle py-2 pl-12 text-body text-text-tertiary [overflow-wrap:anywhere]');
+export const thinkingBodyVariants = cva('ml-6 mt-2 max-h-thinking-max-h min-w-0 overflow-y-auto whitespace-pre-wrap border-l-2 border-border-subtle py-2 pl-12 text-body text-text-tertiary [overflow-wrap:anywhere]');

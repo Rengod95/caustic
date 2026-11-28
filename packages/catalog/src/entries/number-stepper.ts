@@ -2,7 +2,7 @@ import { defineEntry } from '../schema.ts';
 
 export default defineEntry({
   id: 'number-stepper',
-  intent: 'A numeric field with − and + buttons around a centred value: a form quantity, or with the percent format the canvas zoom. step sets what each press changes.',
+  intent: 'A numeric field with − and + buttons around a centred value, such as a form quantity or a zoom level. step sets what each press changes.',
   roles: ['input.number', 'canvas.control'],
   alsoFits: ['action.group'],
   placement: ['form', 'toolbar', 'canvas', 'titlebar', 'inline'],
@@ -33,12 +33,12 @@ export default defineEntry({
     notes: [
       'The input is a spinbutton named by Field (or aria-label). The buttons are named by decrementLabel and incrementLabel (default Decrease and Increase) and stay out of the tab order: the arrow keys step.',
       'aria-invalid is always written: "true" while the text is an invalid draft or invalid is set, "false" otherwise.',
-      'reserved sets aria-busy="true" and keeps the input focusable (aria-readonly="true"); disabled uses the native disabled attribute.',
+      'readOnly keeps the input focusable with readOnly and aria-readonly="true" and disables the step buttons; disabled uses the native disabled attribute.',
     ],
   },
   props: {
     variant: 'Field emphasis; unset is outline (NumberField is soft).',
-    size: 'Field height 32 · 36 · 40 · 44; − and + are as wide as the field is tall; the centred input is 48 / 64 / 64 / 80 wide. Type: xs small, sm and md body, lg prose.',
+    size: 'Field height 32, 36, 40, 44. − and + are as wide as the field is tall. The centred input is 48, 64, 64, 80 wide. Type: xs small, sm and md body, lg prose.',
     value: 'Controlled value.',
     defaultValue: 'Uncontrolled initial value. An empty stepper starts stepping from min.',
     step: 'What each − and + press (and each arrow key) adds or takes away: 1 by default, any positive number (5, 0.1, 0.25). A decimal step keeps exact decimals (0.1 + 0.2 reads 0.3) and the result stays inside min and max; the button at a limit is disabled. Shift ×10, Alt ×0.1 on the arrow keys.',

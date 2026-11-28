@@ -26,7 +26,7 @@ export default defineEntry({
   },
   variants: {
     tone: 'Colour of the cap. neutral is ink (solid) or the resting key (outline); a status tone colours the face, text and edge per variant.',
-    variant: 'Emphasis, strongest first (D8 2-1). solid = ink (neutral: surface-inverse with text-inverse) or the tone solid face with its on text; subtle = the soft face plus a 1px inside edge in the tone (neutral: border); soft = surface-muted (neutral) or the tone wash with its text; outline (default) = the resting key: surface-muted face, a border hairline and a 1px bottom lip in border (a tone: no face, a 1px tone edge and lip, tone text); ghost = text only.',
-    radius: 'Corner radius token of the cap. Default sm. full is allowed because a key is one piece (FOUNDATION D8).',
+    variant: 'Emphasis, strongest first. solid = ink (neutral: surface-inverse with text-inverse) or the tone solid face with its on text; subtle = the soft face plus a 1px inside edge in the tone (neutral: border); soft = surface-muted (neutral) or the tone wash with its text; outline (default) = the resting key: surface-muted face, a border hairline and a 1px bottom lip in border (a tone: no face, a 1px tone edge and lip, tone text); ghost = text only.',
+    radius: 'Corner radius token of the cap. Default sm. full is allowed because a key is one piece.',
   },
 });

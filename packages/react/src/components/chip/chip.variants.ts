@@ -153,7 +153,7 @@ export const chipCheckVariants = cva('inline-flex shrink-0 items-center justify-
 export const chipRemoveVariants = cva(
   [
     'inline-grid shrink-0 place-items-center text-current opacity-64 outline-none transition-control press-sm',
-    'hover:opacity-100 hover:bg-[color-mix(in_oklab,currentColor_12%,transparent)] active:bg-[color-mix(in_oklab,currentColor_20%,transparent)]',
+    'hover:opacity-100 hover:bg-tint-hover active:bg-tint-pressed',
     'focus-visible:opacity-100 focus-visible:shadow-focus in-disabled:opacity-100',
   ],
   {

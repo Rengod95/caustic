@@ -3,12 +3,12 @@
 // pure functions of (id, filename, text) and return hits; g2() reports them.
 import ts from 'typescript';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { Collector } from '../report.ts';
 import { componentsDir, root, tokensDist } from '../paths.ts';
 import { tokenIndex } from '../tokens.ts';
 import { unknownClasses } from '../tw.ts';
-import { colorLanguage } from './color-language.ts';
+import { colorLanguage, loadColorConfig } from './color-language.ts';
 
 const LITERAL_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
 const BASE_IMPORTS = new Set(['react', 'react/jsx-runtime', 'class-variance-authority', 'motion/react']);
@@ -80,6 +80,20 @@ export function loadPrinciples(): Principles {
   return principlesCache;
 }
 
+/** Every component id the allowlists name (principles.json), with the list it appears in. */
+export function principleIds(p: Principles = loadPrinciples()): { id: string; list: string }[] {
+  const out: { id: string; list: string }[] = [];
+  const add = (list: string, ids: string[]) => { for (const id of ids) out.push({ id, list }); };
+  add('tone.allow', p.tone.allow); add('shadow.floating', p.shadow.floating); add('shadow.surface', p.shadow.surface);
+  add('fontMono.allow', p.fontMono.allow); add('floating', Object.keys(p.floating)); add('frost', Object.keys(p.frost));
+  add('agent', Object.keys(p.agent)); add('motionLoop', p.motionLoop); add('gradient', p.gradient); add('field', p.field);
+  return out;
+}
+/** Ids in principles.json that have no folder: a renamed or removed component would silently lose its allowance. */
+export function staleIdHits(p: Principles, exists: (id: string) => boolean): Hit[] {
+  return principleIds(p).filter(e => !exists(e.id)).map(e => ({ check: 'principles-id', where: 'packages/gateway/src/principles.json', message: `"${e.id}" in ${e.list} has no folder under packages/react/src/components.`, fix: 'Rename or remove the id in principles.json after a component rename or removal.' }));
+}
+
 /** The scope of one id, or undefined when the id is not in the map (which means "not in scope"). */
 const scopeOf = (map: Record<string, Scope>, id: string): Scope | undefined => (Object.hasOwn(map, id) ? map[id] : undefined);
 
@@ -95,6 +109,7 @@ export interface Scan {
   slots: { value: string; where: string }[];          // data-slot string values
 }
 
+const callName = (n: ts.Node) => (ts.isCallExpression(n) && ts.isIdentifier(n.expression) ? n.expression.text : null);
 export const pascal = (id: string) => id.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
 const sourceFile = (rel: string, text: string) => ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 const whereOf = (rel: string, sf: ts.SourceFile, n: ts.Node) => `${rel}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1}`;
@@ -156,6 +171,111 @@ function emit(c: Collector, hits: Hit[]) {
   }
 }
 
+// ── Static string evaluation ─────────────────────────────────────────────────────────────────
+// A template literal is "dynamic" only when a part depends on runtime. Parts that are module-level `const` strings,
+// templates of such, or members of module-level const objects (also imported from a relative module) are static.
+
+interface Ctx { rel: string; sf: ts.SourceFile }
+const importedFiles = new Map<string, Ctx | null>();
+
+/** The source file a relative import points at, or null (not relative, not found). */
+function importedCtx(from: Ctx, spec: string): Ctx | null {
+  if (!spec.startsWith('.')) return null;
+  const base = join(dirname(join(root, from.rel)), spec);
+  for (const cand of [base, `${base}.ts`, `${base}.tsx`, join(base, 'index.ts')]) {
+    if (!existsSync(cand) || !statSync(cand).isFile()) continue;
+    const rel = relative(root, cand).replace(/\\/g, '/');
+    if (!importedFiles.has(rel)) importedFiles.set(rel, { rel, sf: sourceFile(rel, readFileSync(cand, 'utf8')) });
+    return importedFiles.get(rel) ?? null;
+  }
+  return null;
+}
+
+/** The initializer of a top-level `const name = …` in a file, with the file it lives in; follows named imports. */
+function topLevelConst(ctx: Ctx, name: string, seen: Set<string>): { init: ts.Expression; ctx: Ctx } | undefined {
+  const key = `${ctx.rel}#${name}`;
+  if (seen.has(key)) return undefined;
+  seen.add(key);
+  for (const st of ctx.sf.statements) {
+    if (ts.isVariableStatement(st) && st.declarationList.flags & ts.NodeFlags.Const) {
+      for (const d of st.declarationList.declarations) if (ts.isIdentifier(d.name) && d.name.text === name && d.initializer) return { init: d.initializer, ctx };
+    }
+    if (ts.isImportDeclaration(st) && st.importClause?.namedBindings && ts.isNamedImports(st.importClause.namedBindings) && ts.isStringLiteral(st.moduleSpecifier)) {
+      for (const el of st.importClause.namedBindings.elements) {
+        if (el.name.text !== name) continue;
+        const target = importedCtx(ctx, st.moduleSpecifier.text);
+        return target ? topLevelConst(target, (el.propertyName ?? el.name).text, seen) : undefined;
+      }
+    }
+  }
+  return undefined;
+}
+
+const unwrap = (e: ts.Expression): ts.Expression => ts.isParenthesizedExpression(e) || ts.isAsExpression(e) || ts.isSatisfiesExpression(e) ? unwrap(e.expression) : e;
+
+/** The constant string an expression evaluates to, or undefined when any part is not a constant. */
+function staticString(e0: ts.Expression, ctx: Ctx, seen: Set<string>): string | undefined {
+  const e = unwrap(e0);
+  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return e.text;
+  if (ts.isTemplateExpression(e)) {
+    let out = e.head.text;
+    for (const span of e.templateSpans) {
+      const part = staticString(span.expression, ctx, seen);
+      if (part === undefined) return undefined;
+      out += part + span.literal.text;
+    }
+    return out;
+  }
+  if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+    const a = staticString(e.left, ctx, seen), b = staticString(e.right, ctx, seen);
+    return a !== undefined && b !== undefined ? a + b : undefined;
+  }
+  // ['a', 'b'].join(' '): an array literal of constants joined by a constant separator.
+  if (ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) && e.expression.name.text === 'join' && e.arguments.length <= 1) {
+    const arr = staticArray(e.expression.expression, ctx, seen);
+    const sep = e.arguments[0] === undefined ? ',' : staticString(e.arguments[0], ctx, seen);
+    if (!arr || sep === undefined) return undefined;
+    const parts = arr.elements.map(el => staticString(el, ctx, seen));
+    return parts.every((x): x is string => x !== undefined) ? parts.join(sep) : undefined;
+  }
+  if (ts.isIdentifier(e)) {
+    const found = topLevelConst(ctx, e.text, new Set(seen));
+    return found ? staticString(found.init, found.ctx, seen) : undefined;
+  }
+  if (ts.isPropertyAccessExpression(e) || ts.isElementAccessExpression(e)) {
+    const key = ts.isPropertyAccessExpression(e) ? e.name.text : ts.isStringLiteral(e.argumentExpression) ? e.argumentExpression.text : undefined;
+    if (key === undefined) return undefined;
+    const base = staticObject(e.expression, ctx, seen);
+    if (!base) return undefined;
+    for (const p of base.obj.properties) {
+      if (ts.isPropertyAssignment(p) && p.name.getText(base.ctx.sf).replace(/^['"]|['"]$/g, '') === key) return staticString(p.initializer, base.ctx, seen);
+    }
+  }
+  return undefined;
+}
+
+/** The array literal an expression is (or names through a module-level const). */
+function staticArray(e0: ts.Expression, ctx: Ctx, seen: Set<string>): ts.ArrayLiteralExpression | undefined {
+  const e = unwrap(e0);
+  if (ts.isArrayLiteralExpression(e)) return e;
+  if (ts.isIdentifier(e)) {
+    const found = topLevelConst(ctx, e.text, new Set(seen));
+    return found ? staticArray(found.init, found.ctx, seen) : undefined;
+  }
+  return undefined;
+}
+
+/** The object literal an expression names (a module-level const object, possibly imported), with its file. */
+function staticObject(e0: ts.Expression, ctx: Ctx, seen: Set<string>): { obj: ts.ObjectLiteralExpression; ctx: Ctx } | undefined {
+  const e = unwrap(e0);
+  if (ts.isObjectLiteralExpression(e)) return { obj: e, ctx };
+  if (ts.isIdentifier(e)) {
+    const found = topLevelConst(ctx, e.text, new Set(seen));
+    return found ? staticObject(found.init, found.ctx, seen) : undefined;
+  }
+  return undefined;
+}
+
 // ── Source scan (classes, literal colours, inline styles, imports, slots) ────────────────────
 
 const COMPARE = [ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken];
@@ -178,7 +298,13 @@ export function scanSource(rel: string, text: string): Scan {
         if (ts.isCaseClause(m.parent)) return;
         for (const cls of m.text.split(/\s+/).filter(Boolean)) scan.uses.push({ cls, where: where(m) });
       } else if (ts.isTemplateExpression(m)) {
-        scan.hits.push({ check: 'dynamic-class', where: where(m), message: 'Template-literal class names cannot be verified.', fix: 'Use cva variants or cn() with static strings.' });
+        // A template whose parts are all constants (module-level consts, imported class maps) is a static string; check its classes.
+        const value = staticString(m, { rel, sf }, new Set());
+        if (value !== undefined) {
+          for (const cls of value.split(/\s+/).filter(Boolean)) scan.uses.push({ cls, where: where(m) });
+          return;
+        }
+        scan.hits.push({ check: 'dynamic-class', where: where(m), message: 'Template-literal class names cannot be verified: a part is not a constant string.', fix: 'Use cva variants or cn() with static strings; module-level constants and imported class maps are fine.' });
       }
       ts.forEachChild(m, visit);
     };
@@ -217,6 +343,8 @@ export function scanSource(rel: string, text: string): Scan {
       if (name === 'data-slot' && n.initializer && ts.isStringLiteral(n.initializer)) scan.slots.push({ value: n.initializer.text, where: where(n) });
       if (name === 'style' && n.initializer && ts.isJsxExpression(n.initializer) && n.initializer.expression && ts.isObjectLiteralExpression(n.initializer.expression)) {
         for (const p of n.initializer.expression.properties) {
+          // Spreads that keep the style typed: the caller's own style prop, and cssVars({ '--x': … }) (lib/css-vars.ts).
+          if (ts.isSpreadAssignment(p) && (callName(p.expression) === 'cssVars' || (ts.isIdentifier(p.expression) && p.expression.text === 'style'))) continue;
           const key = p.name?.getText(sf).replace(/['"]/g, '') ?? '';
           if (!key.startsWith('--')) scan.hits.push({ check: 'inline-style', where: where(p), message: `Inline style "${key}". Only CSS custom properties may be set inline (for runtime values such as positions).`, fix: 'Move the value to a token-backed utility.' });
         }
@@ -356,8 +484,9 @@ export function principleHits(id: string, rel: string, text: string, p: Principl
     const util = utilOf(u.cls);
     if (GLASS.test(util) && !inScope(floating, u) && !inScope(frost, u)) hits.push({ check: 'P1 glass', where: u.where, message: `"${u.cls}" uses a glass material but the component does not float (principles.json floating).`, fix: 'Use a solid surface, or the light frost utility for controls.' });
     if (SPECTRUM.test(util) && !inScope(agent, u)) hits.push({ check: 'P2 spectrum', where: u.where, message: `"${u.cls}" is agent light outside an agent context${u.variant ? ` (variant ${u.variant})` : ''}.`, fix: 'Spectrum utilities belong only to components or variants listed in principles.json agent.' });
-    // Controls are flat; a listed card-like surface may carry a designed tint gradient (owner 2026-10-27: card-agent header tint).
-    if (/^(bg-linear|bg-radial|bg-conic|inset-shadow|inset-ring|bg-gradient)/.test(util) && !(gradient && /^bg-(linear|radial|conic)/.test(util))) hits.push({ check: 'P3 flat', where: u.where, message: `"${u.cls}" adds a gradient or inset highlight. Controls are flat.`, fix: 'Use a solid token fill; only the components in principles.json gradient may carry a tint gradient.' });
+    // Controls are flat: no gradients, no inset-shadow highlight. inset-ring is not a highlight: it is the 1px edge the system draws
+    // in place of a border (FOUNDATION: subtleEdgeClass, shadow-edge), so it is allowed. A listed card-like surface may carry a designed tint gradient (owner 2026-10-27: card-agent header tint).
+    if (/^(bg-linear|bg-radial|bg-conic|inset-shadow|bg-gradient)/.test(util) && !(gradient && /^bg-(linear|radial|conic)/.test(util))) hits.push({ check: 'P3 flat', where: u.where, message: `"${u.cls}" adds a gradient or inset highlight. Controls are flat (an edge is drawn with inset-ring).`, fix: 'Use a solid token fill; only the components in principles.json gradient may carry a tint gradient.' });
     if (/^text-(voice|voice-sm|thought)$/.test(util) && !u.literal.split(/\s+/).includes('font-voice')) hits.push({ check: 'P4 voices', where: u.where, message: `"${u.cls}" needs font-voice in the same class list.` });
     if (/^text-(mono|mono-sm)$/.test(util) && !u.literal.split(/\s+/).includes('font-mono')) hits.push({ check: 'P4 voices', where: u.where, message: `"${u.cls}" needs font-mono in the same class list.` });
     if (util === 'font-voice' && agent === undefined) hits.push({ check: 'P4 voices', where: u.where, message: 'font-voice outside an agent component. Agent prose only.', blocking: false });
@@ -408,6 +537,10 @@ function checkExport(c: Collector, id: string, main: string) {
 
 // ── G2 entry ─────────────────────────────────────────────────────────────────────────────────
 
+export function g2Principles(c: Collector) {
+  emit(c, staleIdHits(loadPrinciples(), id => existsSync(join(componentsDir, id))));
+}
+
 export async function g2(c: Collector, id: string) {
   const dir = join(componentsDir, id);
   if (!existsSync(dir)) { c.fail({ gate: 'G2', check: 'files', message: `components/${id}/ does not exist.` }); return; }
@@ -417,6 +550,7 @@ export async function g2(c: Collector, id: string) {
   const t = await tokenIndex();
   const p = loadPrinciples();
   const relOf = (file: string) => relative(root, file).replace(/\\/g, '/');
+  const colourMath = loadColorConfig().literalColorAllow.colourMath.includes(id);
 
   const uses: ClassUse[] = [];
   const slots: { value: string; where: string }[] = [];
@@ -428,7 +562,8 @@ export async function g2(c: Collector, id: string) {
     const scan = scanSource(rel, text);
     uses.push(...scan.uses);
     slots.push(...scan.slots);
-    emit(c, scan.hits);
+    // Code that computes colours (color-language.json literalColorAllow.colourMath) may hold colour literals: the same allowlist CL6 reads.
+    emit(c, colourMath ? scan.hits.filter(h => h.check !== 'literal-color') : scan.hits);
     for (const imp of scan.imports) if (!importAllowed(imp.module, id)) c.fail({ gate: 'G2', check: 'imports', where: imp.where, message: `Import "${imp.module}" is not allowed.`, fix: 'Allowed: local files, ../../lib, ../../hooks, ../../icons (the icon adapter; Solar is reached only through it), react, cva, @radix-ui/react-*, and sibling component folders (../<name>/).' });
   }
 
@@ -460,7 +595,7 @@ export async function g2(c: Collector, id: string) {
         c.fail({ gate: 'G2', check: 'space-scale', where, message: `"${u.cls}" computes a box dimension from the space scale.`, fix: 'Use the scale step as a utility (p-10) or a size token (ask for one if none fits).' });
     }
     const num = util.match(/^-?(p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|inset|inset-x|inset-y|top|right|bottom|left|w|h|size|min-w|min-h|max-w|max-h)-(\d+(?:\.\d+)?)$/);
-    if (num && !t.allow.spacingSteps.includes(Number(num[2]))) c.fail({ gate: 'G2', check: 'space-scale', where, message: `"${u.cls}" = ${Number(num[2]) * 4}px is off the space scale (${t.allow.spacingSteps.map(s => s * 4).join(', ')}).`, fix: 'Use a scale step or a named token (px-inset-regular-x, h-field-md…).' });
+    if (num && !t.allow.spacingSteps.includes(Number(num[2]))) c.fail({ gate: 'G2', check: 'space-scale', where, message: `"${u.cls}" = ${Number(num[2])}px is off the space scale (${t.allow.spacingSteps.join(', ')}; the number is the px value).`, fix: 'Use a scale step, a semantic spacing token (gap-md, pad-card…), or a named size token (h-field-md, size-icon-md…); a box size above 96 needs a size token.' });
     const dur = util.match(/^(duration|delay)-\d+$/); if (dur) c.fail({ gate: 'G2', check: 'motion-token', where, message: `"${u.cls}" hard-codes a duration; use duration-quick|swift|base|gentle|slow or a spring (duration-snappy…).` });
     const z = util.match(/^-?z-(\d+)$/); if (z && !t.allow.zIndex.includes(Number(z[1]))) c.fail({ gate: 'G2', check: 'z-token', where, message: `"${u.cls}" is not a z-index token (${t.allow.zIndex.join(', ')}).` });
     const op = util.match(/^opacity-(\d+)$/); if (op && !t.allow.opacity.includes(Number(op[1]))) c.fail({ gate: 'G2', check: 'opacity-token', where, message: `"${u.cls}" is not an opacity token (${t.allow.opacity.join(', ')}).` });

@@ -34,10 +34,10 @@ export const strokeEditorWeightRowVariants = cva('col-span-3 grid grid-cols-subg
 /** Dash and gap under weight and position (or the dash pattern across both). */
 export const strokeEditorDashRowVariants = cva('col-span-3 grid grid-cols-subgrid items-center');
 
-/** The line ends and corners: caps, then the K2e join. */
+/** The line ends and corners: caps, then the join. */
 export const strokeEditorEndsRowVariants = cva('col-span-3 grid grid-cols-subgrid items-center justify-items-start');
 
-/** K2e: opacity and miter limit. */
+/** Opacity and miter limit. */
 export const strokeEditorExtraRowVariants = cva('col-span-3 grid grid-cols-subgrid items-center');
 
 /** Section 2: the preview line in its own neutral.well, 32px high, inset 12px. */

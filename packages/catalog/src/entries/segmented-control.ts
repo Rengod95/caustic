@@ -40,6 +40,9 @@ export default defineEntry({
       'Forced colours (Windows high contrast): the track gets a ButtonBorder edge, and the checked segment is the system Highlight with HighlightText and a CanvasText outline, since the browser drops the fills and shadows there.',
     ],
   },
+  parts: {
+    SegmentedControlItem: 'One segment: text, an icon or both. An icon with no text makes an icon-only segment.',
+  },
   props: {
     variant: 'Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.',
     radius: 'Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.',

@@ -40,7 +40,7 @@ export default defineEntry({
   props: {
     variant: 'Cell face. outline (default) = surface fill, 1px border edge; soft = surface.muted, no edge; solid = surface fill, 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face and swaps only the edge to danger.',
     radius: 'Corner radius of every cell by radius token. Default md. The root is a bare row.',
-    size: 'Cell box and type: xs 32 × 40 / mono · sm 40 × 48 / mono-md · md 44 × 52 / mono-lg · lg 48 × 64 / mono-lg.',
+    size: 'Cell box and type: xs 32 × 40 (mono), sm 40 × 48 (mono-md), md 44 × 52 (mono-lg), lg 48 × 64 (mono-lg).',
     cellLabel: 'aria-label of each cell from its 0-based index and the length, so it can be translated. Default `Digit ${index + 1}`.',
     length: 'Number of cells.',
     value: 'Controlled code (characters, no separators).',

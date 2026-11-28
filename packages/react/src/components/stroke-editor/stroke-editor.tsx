@@ -28,12 +28,12 @@ export interface StrokeValue {
   position: StrokePosition;
   dash: number;
   gap: number;
-  /** K2e: the dash lengths (empty = solid). When defined it replaces dash and gap and drives the preview. */
+  /** The dash lengths (empty = solid). When defined it replaces dash and gap and drives the preview. */
   dashPattern?: number[] | undefined;
   cap: StrokeCap;
   join?: StrokeJoin | undefined;
   miterLimit?: number | undefined;
-  /** K2e: opacity of the stroke layer, 0 to 100, separate from the color alpha. */
+  /** Opacity of the stroke layer, 0 to 100, separate from the color alpha. */
   opacity?: number | undefined;
   independent: boolean;
   sides: StrokeSides;
@@ -71,14 +71,14 @@ export interface StrokeEditorLabels {
   sides: Record<keyof StrokeSides, string>;
   /** Visible letters of the side fields. */
   sidesShort: Record<keyof StrokeSides, string>;
-  /** K2e: label and aria-label of the opacity field. */
+  /** Label and aria-label of the opacity field. */
   opacity?: string | undefined;
   joinGroup?: string | undefined;
   join?: Record<StrokeJoin, string> | undefined;
   dashPattern?: string | undefined;
   dashPatternPlaceholder?: string | undefined;
   miterLimit?: string | undefined;
-  /** K2e: aria-labels of the extra cap items; an item is rendered when its label exists. */
+  /** Aria-labels of the extra cap items; an item is rendered when its label exists. */
   capExtra?: { square?: string | undefined; 'arrow-filled'?: string | undefined } | undefined;
   /** Placeholder of a mixed numeric field. */
   mixed: string;
@@ -108,7 +108,7 @@ export interface StrokeEditorProps extends Omit<ComponentProps<'div'>, 'defaultV
   defaultValue?: StrokeValue | undefined;
   /** true disables every control; a record disables the named fields. */
   disabled?: boolean | StrokeEditorFlags | undefined;
-  /** live (default): the behavior before K2d. release: NumberField value model, one commit per gesture. */
+  /** live (default): each change commits as it happens. release: NumberField value model, one commit per gesture. */
   commitMode?: 'live' | 'release' | undefined;
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: StrokeEditorFlags | undefined;
@@ -120,15 +120,15 @@ export interface StrokeEditorProps extends Omit<ComponentProps<'div'>, 'defaultV
   onPreviewChange?: ((preview: StrokeValue | null) => void) | undefined;
   onValueChange?: ((value: StrokeValue) => void) | undefined;
   onDetailsClick?: (() => void) | undefined;
-  /** K2e: fields the owner marks invalid. */
+  /** Fields the owner marks invalid. */
   invalid?: StrokeEditorFlags | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<StrokeEditorField, string>> | undefined;
-  /** K2e: per-field range and step. */
+  /** Per-field range and step. */
   limits?: Partial<Record<'weight' | 'dash' | 'gap' | 'miterLimit' | 'opacity' | keyof StrokeSides, StrokeEditorLimit>> | undefined;
   onFieldFocus?: ((event: { field: StrokeEditorField }) => void) | undefined;
   onFieldBlur?: ((event: { field: StrokeEditorField; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: StrokeChange) => boolean | void) | undefined;
 }
 

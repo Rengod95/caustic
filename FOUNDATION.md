@@ -144,7 +144,7 @@ The build blocks only the pairs that must pass, and reports the rest.
 **Radius.** There are seven tokens: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. Cards use `radius-md`.
 
 - **One vocabulary, which is the token name.** A component's `radius` prop accepts only `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Do not add new values.
-- **Shared maps.** `RADII`, `radiusClass` and `blockRadiusClass` in `lib/common-props.ts` define the values and their classes; each value draws the token of its own name (`md` draws `rounded-md`). A container or composite uses `BlockRadius` and `blockRadiusClass`. A component writes its own map only for a value that really draws something else, as a spread over the shared one.
+- **Shared maps.** `RADII`, `radiusClass` and `blockRadiusClass` in `lib/common-props.ts` define the values and their classes; each value draws the token of its own name (`md` draws `rounded-md`). A container or composite uses `BlockRadius` and `blockRadiusClass`. A component writes its own map only for a value that really draws something else, as a spread over the shared one. The exception is a concentric map, where an inner part's corner is derived from the outer radius (the items of `segmented-control`, the rows of `breadcrumb`); it maps each outer value to the inner token and stays separate.
 - `full` is accepted only by single-piece components (buttons, icon buttons, badges, chips, inputs, skeletons). Containers that hold several items and composite components do not accept it.
 
 **Squircle (decision D3).** Corner smoothing is a core visual principle.
@@ -257,7 +257,7 @@ Same as 1.0. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover
 
 ## Style props specification (decision D8)
 
-This is the style props specification for components. The spec's `variants` and `sizes` are the reference. The Playground on the documentation site reads the spec as is and lets you manipulate every axis. Section 4.2 of PRINCIPLES.md decides which axes each component has; this section defines the names and values of the axes.
+This is the style props specification for components. Each component's cva configuration (the `variants` and `sizes` in the catalog) is the reference. The Playground on the documentation site reads `catalog.json` and lets you manipulate every axis of the root component. Section 4.2 of PRINCIPLES.md decides which axes each component has; this section defines the names and values of the axes.
 
 **1. Add an axis only when the shape actually changes.** Don't add an axis that makes no visible difference on screen. Don't attach common axes mechanically to every component, as 1.0 did (PRINCIPLES B4, B8). Don't add an axis that the component's tier doesn't have.
 

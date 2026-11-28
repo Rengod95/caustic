@@ -96,7 +96,7 @@ export interface CanvasSelectionLabelProps extends ComponentProps<'span'> {
 }
 
 /**
- * The size chip (formerly CanvasSizeLabel): a pill under the rect reporting its size, e.g. "180 × 44". CanvasSelection
+ * The size chip: a pill under the rect reporting its size, e.g. "180 × 44". CanvasSelection
  * draws it from `label`; render it as a child only for a chip with its own variant or radius. Decorative.
  */
 export function CanvasSelectionLabel({ variant, radius, size, className, ...props }: CanvasSelectionLabelProps) {

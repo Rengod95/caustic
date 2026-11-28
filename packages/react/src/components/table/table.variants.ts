@@ -39,7 +39,7 @@ export const tableHeadingVariants = cva('sticky top-0 z-10 whitespace-nowrap tex
     variant: {
       outline: 'bg-surface-raised',
       subtle: 'bg-surface-muted',
-      soft: 'bg-[color-mix(in_srgb,var(--cs-color-bg-sunken),var(--cs-color-text)_6%)]',
+      soft: 'bg-fill-pressed',
       ghost: 'bg-bg',
     },
     size: { sm: 'h-row-sm px-8 py-4', md: 'h-row-md px-12 py-6', lg: 'h-row-lg px-12 py-8', xl: 'h-row-xl px-16 py-10' },

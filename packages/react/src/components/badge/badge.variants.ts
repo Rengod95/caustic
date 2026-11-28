@@ -118,15 +118,15 @@ export const badgeTokenVariants = cva(
  * and the ink on the solid. Badge adds the class beside the token variant, which reads the slots (no colour class of its own).
  */
 export const badgeCategoryTokenClass: Record<CategoryHue, string> = {
-  green: '[--tone-fill:var(--cs-color-category-green-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-green)_40%,transparent)] [--tone-solid:var(--cs-color-category-green)] [--tone-on:var(--cs-color-category-green-ink)]',
-  yellow: '[--tone-fill:var(--cs-color-category-yellow-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-yellow)_40%,transparent)] [--tone-solid:var(--cs-color-category-yellow)] [--tone-on:var(--cs-color-category-yellow-ink)]',
-  coral: '[--tone-fill:var(--cs-color-category-coral-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-coral)_40%,transparent)] [--tone-solid:var(--cs-color-category-coral)] [--tone-on:var(--cs-color-category-coral-ink)]',
-  blue: '[--tone-fill:var(--cs-color-category-blue-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-blue)_40%,transparent)] [--tone-solid:var(--cs-color-category-blue)] [--tone-on:var(--cs-color-category-blue-ink)]',
-  purple: '[--tone-fill:var(--cs-color-category-purple-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-purple)_40%,transparent)] [--tone-solid:var(--cs-color-category-purple)] [--tone-on:var(--cs-color-category-purple-ink)]',
-  cobalt: '[--tone-fill:var(--cs-color-category-cobalt-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-cobalt)_40%,transparent)] [--tone-solid:var(--cs-color-category-cobalt)] [--tone-on:var(--cs-color-category-cobalt-ink)]',
-  teal: '[--tone-fill:var(--cs-color-category-teal-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-teal)_40%,transparent)] [--tone-solid:var(--cs-color-category-teal)] [--tone-on:var(--cs-color-category-teal-ink)]',
-  orange: '[--tone-fill:var(--cs-color-category-orange-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-orange)_40%,transparent)] [--tone-solid:var(--cs-color-category-orange)] [--tone-on:var(--cs-color-category-orange-ink)]',
-  pink: '[--tone-fill:var(--cs-color-category-pink-face)] [--chip-edge:color-mix(in_oklab,var(--cs-color-category-pink)_40%,transparent)] [--tone-solid:var(--cs-color-category-pink)] [--tone-on:var(--cs-color-category-pink-ink)]',
+  green: '[--tone-fill:var(--cs-color-category-green-face)] [--chip-edge:var(--cs-color-category-green-edge)] [--tone-solid:var(--cs-color-category-green)] [--tone-on:var(--cs-color-category-green-ink)]',
+  yellow: '[--tone-fill:var(--cs-color-category-yellow-face)] [--chip-edge:var(--cs-color-category-yellow-edge)] [--tone-solid:var(--cs-color-category-yellow)] [--tone-on:var(--cs-color-category-yellow-ink)]',
+  coral: '[--tone-fill:var(--cs-color-category-coral-face)] [--chip-edge:var(--cs-color-category-coral-edge)] [--tone-solid:var(--cs-color-category-coral)] [--tone-on:var(--cs-color-category-coral-ink)]',
+  blue: '[--tone-fill:var(--cs-color-category-blue-face)] [--chip-edge:var(--cs-color-category-blue-edge)] [--tone-solid:var(--cs-color-category-blue)] [--tone-on:var(--cs-color-category-blue-ink)]',
+  purple: '[--tone-fill:var(--cs-color-category-purple-face)] [--chip-edge:var(--cs-color-category-purple-edge)] [--tone-solid:var(--cs-color-category-purple)] [--tone-on:var(--cs-color-category-purple-ink)]',
+  cobalt: '[--tone-fill:var(--cs-color-category-cobalt-face)] [--chip-edge:var(--cs-color-category-cobalt-edge)] [--tone-solid:var(--cs-color-category-cobalt)] [--tone-on:var(--cs-color-category-cobalt-ink)]',
+  teal: '[--tone-fill:var(--cs-color-category-teal-face)] [--chip-edge:var(--cs-color-category-teal-edge)] [--tone-solid:var(--cs-color-category-teal)] [--tone-on:var(--cs-color-category-teal-ink)]',
+  orange: '[--tone-fill:var(--cs-color-category-orange-face)] [--chip-edge:var(--cs-color-category-orange-edge)] [--tone-solid:var(--cs-color-category-orange)] [--tone-on:var(--cs-color-category-orange-ink)]',
+  pink: '[--tone-fill:var(--cs-color-category-pink-face)] [--chip-edge:var(--cs-color-category-pink-edge)] [--tone-solid:var(--cs-color-category-pink)] [--tone-on:var(--cs-color-category-pink-ink)]',
 };
 
 /** The colour swatch: 12 / 14 / 16 / 20px, xs radius. The ring is border (not a swatch edge): white and paper swatches vanished on the sunken well. The fill is --swatch, set by Badge. */

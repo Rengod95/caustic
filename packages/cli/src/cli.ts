@@ -49,7 +49,7 @@ usage
 
 Every command takes --json. A role filter also takes a family (--role choice).
 find never drops a component for its role; --role and --placement only raise matching ones.
-exit: 0 ok · 1 bad usage or unknown id · 2 catalog or input unreadable`;
+exit: 0 ok, 1 bad usage or unknown id, 2 catalog or input unreadable`;
 
 // ---- catalog ----
 
@@ -117,7 +117,7 @@ function status(catalog: Catalog, asJson: boolean) {
   if (asJson) return json(data);
   const w = width(NEXT.map(n => n[0]));
   out([
-    `Caustic catalog ${data.version} · ${data.components} components · ${data.roles} roles · ${data.recipes} recipes · ${data.categories.length} categories`,
+    `Caustic catalog ${data.version}, ${data.components} components, ${data.roles} roles, ${data.recipes} recipes, ${data.categories.length} categories`,
     `import { … } from '@caustic/react'   (${data.generatedFrom})`,
     '',
     'next:',
@@ -163,7 +163,7 @@ function list(catalog: Catalog, p: Parsed, asJson: boolean) {
         }
       }
     }
-    lines.push('', 'next: caustic show <id> --depth api · caustic find "<need>"');
+    lines.push('', 'next: caustic show <id> --depth api; caustic find "<need>"');
     return out(lines);
   }
 
@@ -175,7 +175,7 @@ function list(catalog: Catalog, p: Parsed, asJson: boolean) {
   out([
     `${comps.length} components${filters ? ` (${filters})` : ''}${also.size ? '; ~ = also fits the role' : ''}`,
     ...comps.map(c => `${also.has(c.id) ? '~' : ' '} ${pad(c.id, wId)}  ${pad(c.name, wName)}  ${pad(c.roles.join(','), wRole)}  ${c.intent}`),
-    'next: caustic show <id> --depth api · caustic list --tree',
+    'next: caustic show <id> --depth api; caustic list --tree',
   ]);
 }
 
@@ -190,13 +190,13 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   if (!Number.isInteger(limit) || limit < 1) throw new UsageError(`--limit must be a positive integer, got "${limitArg}"`);
   const r = find(catalog, query, { ...(roleArg ? { role: roleArg } : {}), ...(placement ? { placement } : {}), limit });
   if (asJson) return json(r);
-  const lines = [`find "${query}"${r.roles.length ? ` · roles: ${r.roles.map(x => x.role).join(', ')}` : ''}`];
+  const lines = [`find "${query}"${r.roles.length ? `, roles: ${r.roles.map(x => x.role).join(', ')}` : ''}`];
   if (!r.results.length) {
     lines.push('no match. Try other words, `caustic roles` for the taxonomy, or `caustic list --tree`.');
     return out(lines);
   }
   const wId = width(r.results.map(x => x.id));
-  r.results.forEach((x, i) => lines.push(`${String(i + 1).padStart(2)}. ${pad(x.id, wId)}  ${x.name} · ${roleTag(x)}`, `      ${x.intent}`));
+  r.results.forEach((x, i) => lines.push(`${String(i + 1).padStart(2)}. ${pad(x.id, wId)}  ${x.name}, ${roleTag(x)}`, `      ${x.intent}`));
   if (r.alsoConsider.length) {
     lines.push('also consider:');
     for (const a of r.alsoConsider) lines.push(`  - ${a.id}: ${a.when} (from ${a.from})`);
@@ -215,9 +215,9 @@ function showData(c: CatalogComponent, depth: Depth) {
 
 function showText(c: CatalogComponent, depth: Depth): string[] {
   const lines = [
-    `${c.name} (${c.id}) · ${c.category}`,
+    `${c.name} (${c.id}), ${c.category}`,
     c.intent,
-    `roles: ${c.roles.join(', ')}${c.alsoFits.length ? ` · also fits: ${c.alsoFits.join(', ')}` : ''}`,
+    `roles: ${c.roles.join(', ')}${c.alsoFits.length ? `, also fits: ${c.alsoFits.join(', ')}` : ''}`,
     `placement: ${c.placement.join(', ')}`,
     c.import,
   ];
@@ -272,7 +272,8 @@ function showText(c: CatalogComponent, depth: Depth): string[] {
   if (keys.length) lines.push('keyboard:', ...keys.map(([k, v]) => `  ${k}: ${v}`));
   if (c.a11y.notes.length) lines.push('a11y notes:', ...c.a11y.notes.map(n => `  - ${n}`));
   if (parts.length) lines.push('anatomy:', ...parts.map(p => `  ${p.name} [${p.slot}${p.required ? '' : ', optional'}]: ${p.description}`));
-  if (c.uses.length || c.usedBy.length) lines.push(`uses: ${c.uses.join(', ') || '-'} · used by: ${c.usedBy.join(', ') || '-'}`);
+  const links = [c.uses.length ? `uses: ${c.uses.join(', ')}` : '', c.usedBy.length ? `used by: ${c.usedBy.join(', ')}` : ''].filter(Boolean);
+  if (links.length) lines.push(links.join(', '));
   if (c.pairs.length) lines.push(`pairs with: ${c.pairs.join(', ')}`);
   if (c.consider.length) lines.push('also consider:', ...c.consider.map(k => `  - ${k.id}: ${k.when}`));
   if (c.guidance.length) lines.push('guidance:', ...c.guidance.map(g => `  - ${g}`));
@@ -308,7 +309,7 @@ function rolesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
     return out([
       `${data.length} roles (a role is the job on screen, not the ARIA role); members are primary`,
       ...data.map(d => `${pad(d.role, w)}  ${d.description}  →  ${d.components.join(', ') || '-'}`),
-      'next: caustic roles <role> · caustic list --role <role>',
+      'next: caustic roles <role>; caustic list --role <role>',
     ]);
   }
   const ok = roleFilter(catalog, arg);
@@ -336,7 +337,7 @@ function rolesCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
 function recipeText(r: Omit<Recipe, 'reference'>): string[] {
   const lines = [`${r.title} (${r.id})`, r.intent];
   for (const g of r.regions) {
-    lines.push(`  ${g.placement}: ${g.purpose}`, `      roles: ${g.roles.join(', ')}${g.suggested.length ? ` · suggested: ${g.suggested.join(', ')}` : ''}`);
+    lines.push(`  ${g.placement}: ${g.purpose}`, `      roles: ${g.roles.join(', ')}${g.suggested.length ? `, suggested: ${g.suggested.join(', ')}` : ''}`);
   }
   if (r.notes.length) lines.push('  notes:', ...r.notes.map(n => `  - ${n}`));
   return lines;

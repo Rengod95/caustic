@@ -43,7 +43,7 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** One or two sentences: the reason and what to do. */
   description?: ReactNode;
   /**
-   * One to three actions. Button elements as before, or 1–3 action objects: the first is the primary Button (ink), the
+   * One to three actions. Button elements, or 1–3 action objects: the first is the primary Button (ink), the
    * second secondary (neutral outline), the third quiet (neutral ghost), at the size's button step. An object's own
    * tone / variant / size win.
    */

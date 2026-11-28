@@ -7,10 +7,11 @@
 //   pnpm catalog:check    write nothing; exit 1 when dist is stale, an entry or recipe is invalid, a component folder has
 //                         no entry, an entry has no folder, or a note names a prop, event or variant the code does not have
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { z } from 'zod';
+import { wordingProblems, wordingSelfCheck } from './wording.ts';
 import { placements, roles, type Placement, type Role } from './roles.ts';
 import { CatalogEntry, Recipe, type Catalog, type CatalogComponent, type CatalogPart, type CatalogProp, type CatalogSlot } from './schema.ts';
 
@@ -28,7 +29,7 @@ const problems: Record<'invalid' | 'missing' | 'orphan', string[]> = { invalid: 
 const rel = (f: string) => relative(root, f);
 const errorMessage = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-type Literal = string | number | boolean;
+type Literal = string | number | boolean | null | Literal[] | { [key: string]: Literal };
 
 // ---- sources ----
 
@@ -59,6 +60,7 @@ async function loadAuthored<T extends { id: string }>(dir: string, schema: z.Zod
         problems.invalid.push(`${kind} ${rel(path)}: ${parsed.error.issues.map(i => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; ')}`);
         continue;
       }
+      problems.invalid.push(...wordingProblems(`${kind} ${parsed.data.id}`, parsed.data));
       if (parsed.data.id !== fileId) { problems.invalid.push(`${kind} ${rel(path)}: id "${parsed.data.id}" does not match the file name`); continue; }
       out.set(parsed.data.id, parsed.data);
     } catch (e) {
@@ -205,14 +207,42 @@ type RawProp = {
   defaultValue?: Literal;
 };
 
-const literalOf = (e: ts.Expression): Literal | undefined => {
+/** The constant a value expression stands for: a string, number, boolean, null, or an array or object of those, written as
+ *  a literal or named by a constant (followed through imports with the checker). Anything computed gives undefined. */
+function literalOf(e: ts.Expression, tc: ts.TypeChecker, depth = 0): Literal | undefined {
+  if (depth > 8) return undefined;
   if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return e.text;
   if (ts.isNumericLiteral(e)) return Number(e.text);
   if (e.kind === ts.SyntaxKind.TrueKeyword) return true;
   if (e.kind === ts.SyntaxKind.FalseKeyword) return false;
+  if (e.kind === ts.SyntaxKind.NullKeyword) return null;
   if (ts.isPrefixUnaryExpression(e) && e.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(e.operand)) return -Number(e.operand.text);
+  if (ts.isParenthesizedExpression(e) || ts.isAsExpression(e) || ts.isSatisfiesExpression(e)) return literalOf(e.expression, tc, depth + 1);
+  if (ts.isArrayLiteralExpression(e)) {
+    const items = e.elements.map(el => literalOf(el, tc, depth + 1));
+    return items.every(i => i !== undefined) ? items : undefined;
+  }
+  if (ts.isObjectLiteralExpression(e)) {
+    const out: { [key: string]: Literal } = {};
+    for (const p of e.properties) {
+      const key = ts.isPropertyAssignment(p) ? keyOf(p.name) : undefined;
+      const value = ts.isPropertyAssignment(p) ? literalOf(p.initializer, tc, depth + 1) : undefined;
+      if (key === undefined || value === undefined) return undefined;
+      out[key] = value;
+    }
+    return out;
+  }
+  if (ts.isIdentifier(e)) {
+    let sym = tc.getSymbolAtLocation(e);
+    if (sym && sym.flags & ts.SymbolFlags.Alias) sym = tc.getAliasedSymbol(sym);
+    const decl = sym?.valueDeclaration;
+    // Only a `const` is a constant; a `let` or a parameter may hold anything.
+    if (decl && ts.isVariableDeclaration(decl) && decl.initializer && ts.isVariableDeclarationList(decl.parent) && decl.parent.flags & ts.NodeFlags.Const) {
+      return literalOf(decl.initializer, tc, depth + 1);
+    }
+  }
   return undefined;
-};
+}
 
 /** The function a declaration defines: a function, an arrow, or a call wrapping one (forwardRef). */
 function functionOf(node: ts.Node | undefined): ts.FunctionLikeDeclaration | undefined {
@@ -229,9 +259,14 @@ function functionOf(node: ts.Node | undefined): ts.FunctionLikeDeclaration | und
   return undefined;
 }
 
-/** Literal defaults of a component's props destructuring: `({ size = 'md', loading = false })` in the first parameter,
- *  or `const { size = 'md' } = props` at the top of the body when the parameter is a plain name. */
-function destructuringDefaults(decl: ts.Node): Map<string, Literal> {
+/** Literal defaults of a component's props, in the order the code applies them:
+ *  1. the destructuring default, `({ size = 'md', loading = false })` in the first parameter, or `const { size = 'md' } = props`
+ *     at the top of the body when the parameter is a plain name;
+ *  2. a fallback the body applies to a destructured name with no default, when every use agrees: `label ?? 'Loading'`;
+ *  3. for a wrapper that spreads its rest props into another component of the same folder, that component's defaults for
+ *     the names the wrapper does not destructure itself.
+ *  A default computed from other values (`sideOffset = arrow ? 10 : 6`) is left out. */
+function destructuringDefaults(decl: ts.Node, tc: ts.TypeChecker, depth = 0): Map<string, Literal> {
   const out = new Map<string, Literal>();
   const fn = functionOf(decl);
   const param = fn?.parameters[0];
@@ -247,11 +282,68 @@ function destructuringDefaults(decl: ts.Node): Map<string, Literal> {
       }
     }
   }
+  const bound = new Set<string>();
+  const bare = new Map<string, string>(); // local name -> prop name, for bindings without a default
+  let rest: string | undefined = ts.isIdentifier(param.name) ? param.name.text : undefined;
   for (const pattern of patterns) {
     for (const el of pattern.elements) {
-      const value = el.initializer ? literalOf(el.initializer) : undefined;
+      if (el.dotDotDotToken) { if (ts.isIdentifier(el.name)) rest = el.name.text; continue; }
       const key = el.propertyName ?? el.name;
-      if (value !== undefined && (ts.isIdentifier(key) || ts.isStringLiteral(key))) out.set(key.text, value);
+      if (!(ts.isIdentifier(key) || ts.isStringLiteral(key))) continue;
+      bound.add(key.text);
+      const value = el.initializer ? literalOf(el.initializer, tc) : undefined;
+      if (value !== undefined) out.set(key.text, value);
+      else if (!el.initializer && ts.isIdentifier(el.name)) bare.set(el.name.text, key.text);
+    }
+  }
+  if (!fn.body) return out;
+  // 2. `name ?? literal` in the body.
+  const isNullish = (n: ts.Node): n is ts.BinaryExpression => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken;
+  const fallbacks = new Map<string, Literal[] | null>(); // local name -> values seen (null: one was not a literal)
+  const spreads: ts.JsxOpeningLikeElement[] = [];
+  const visit = (n: ts.Node): void => {
+    // `name ?? literal`, or a chain `name ?? context?.name ?? literal`: the literal is what applies when nothing else is set.
+    if (isNullish(n) && !(isNullish(n.parent) && n.parent.left === n)) {
+      let head: ts.Expression = n;
+      while (isNullish(head)) head = head.left;
+      if (ts.isIdentifier(head) && bare.has(head.text)) {
+        const value = literalOf(n.right, tc);
+        const seen = fallbacks.get(head.text);
+        // `?? null` hands an unset prop on as "nothing" (a cva axis takes null for none); it is not a default.
+        if (seen !== null && value !== null) fallbacks.set(head.text, value === undefined ? null : [...(seen ?? []), value]);
+      }
+    }
+    // `useControllableState({ value: name, defaultValue: literal })`: the state starts at the literal while `name` is unset.
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'useControllableState') {
+      const arg = n.arguments[0];
+      const head = arg && ts.isObjectLiteralExpression(arg) ? propertyOf(arg, 'value') : undefined;
+      const init = arg && ts.isObjectLiteralExpression(arg) ? propertyOf(arg, 'defaultValue') : undefined;
+      const value = init ? literalOf(init, tc) : undefined;
+      if (head && ts.isIdentifier(head) && bare.has(head.text) && value !== undefined) {
+        const seen = fallbacks.get(head.text);
+        if (seen !== null) fallbacks.set(head.text, [...(seen ?? []), value]);
+      }
+    }
+    if ((ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) && rest !== undefined) {
+      if (n.attributes.properties.some(a => ts.isJsxSpreadAttribute(a) && ts.isIdentifier(a.expression) && a.expression.text === rest)) spreads.push(n);
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(fn.body);
+  for (const [local, values] of fallbacks) {
+    const prop = bare.get(local);
+    const first = values?.[0];
+    if (prop !== undefined && first !== undefined && values?.every(v => JSON.stringify(v) === JSON.stringify(first))) out.set(prop, first);
+  }
+  // 3. A wrapper hands the rest props to another component of the folder.
+  if (depth < 3) {
+    for (const el of spreads) {
+      if (!ts.isIdentifier(el.tagName)) continue;
+      let sym = tc.getSymbolAtLocation(el.tagName);
+      if (sym && sym.flags & ts.SymbolFlags.Alias) sym = tc.getAliasedSymbol(sym);
+      const inner = sym?.valueDeclaration;
+      if (!inner || inner === decl) continue;
+      for (const [k, v] of destructuringDefaults(inner, tc, depth + 1)) if (!bound.has(k) && !out.has(k)) out.set(k, v);
     }
   }
   return out;
@@ -272,18 +364,21 @@ function declaredTypeText(p: ts.Symbol): string | undefined {
   return d.type.getText(d.getSourceFile()).replace(/\s*\|\s*undefined$/, '');
 }
 
+/** What the checker reads from one component export: its props, the cva axes it applies itself, and its TSDoc. */
+type ExportApi = { props: RawProp[]; axes: Map<string, Axis>; doc: string };
+
 /** Props of every PascalCase export of each component, read with the TypeScript checker from the first parameter of the
  *  export's call signature. */
-function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<string, RawProp[]>> {
+function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<string, ExportApi>> {
   const tc = program.getTypeChecker();
   // Aliases such as ReactNode print by name; the full text is kept (no truncation).
   const text = (t: ts.Type) => tc.typeToString(t, undefined, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope);
-  const out = new Map<string, Map<string, RawProp[]>>();
+  const out = new Map<string, Map<string, ExportApi>>();
   for (const id of ids) {
     const sf = program.getSourceFile(join(componentsDir, id, 'index.ts'));
     const mod = sf && tc.getSymbolAtLocation(sf);
     if (!mod) continue;
-    const byExport = new Map<string, RawProp[]>();
+    const byExport = new Map<string, ExportApi>();
     for (const exp of tc.getExportsOfModule(mod)) {
       if (!/^[A-Z]/.test(exp.name)) continue;
       const sym = exp.flags & ts.SymbolFlags.Alias ? tc.getAliasedSymbol(exp) : exp;
@@ -291,10 +386,11 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
       if (!decl) continue;
       const param = tc.getTypeOfSymbolAtLocation(sym, decl).getCallSignatures()[0]?.parameters[0];
       if (!param) continue;
-      const defaults = destructuringDefaults(decl);
+      const defaults = destructuringDefaults(decl, tc);
       const props: RawProp[] = [];
       for (const p of tc.getTypeOfSymbolAtLocation(param, decl).getProperties()) {
-        const type = tc.getNonNullableType(tc.getTypeOfSymbolAtLocation(p, decl));
+        const declared = tc.getTypeOfSymbolAtLocation(p, decl);
+        const type = tc.getNonNullableType(declared);
         const members = type.isUnion() ? type.types : [type];
         const strings = members.flatMap(m => (m.isStringLiteral() ? [m.value] : []));
         const signature = type.getCallSignatures()[0];
@@ -304,7 +400,8 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
         props.push({
           name: p.name,
           // A prop the component declares keeps the type as written (ReactNode, not its expansion); HTML props use the checker.
-          type: (html ? undefined : declaredTypeText(p)) ?? text(type),
+          // An alias keeps its name here: removing null and undefined from the alias would expand it into its members.
+          type: (html ? undefined : declaredTypeText(p)) ?? (declared.aliasSymbol ? text(declared).replace(/\s*\|\s*undefined$/, '') : text(type)),
           required: !(p.flags & ts.SymbolFlags.Optional),
           doc: ts.displayPartsToString(p.getDocumentationComment(tc)).trim(),
           deprecated: p.getJsDocTags(tc).some(tag => tag.name === 'deprecated'),
@@ -315,7 +412,7 @@ function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<st
         });
       }
       props.sort((a, b) => a.name.localeCompare(b.name));
-      byExport.set(exp.name, props);
+      byExport.set(exp.name, { props, axes: axesOfExport(decl, tc), doc: ts.displayPartsToString(sym.getDocumentationComment(tc)).trim() });
     }
     out.set(id, byExport);
   }
@@ -370,47 +467,113 @@ function assignments(obj: ts.ObjectLiteralExpression): [string, ts.Expression][]
 }
 
 /** Merges one cva config into the axes: values are the keys of `variants` in first-seen order; the default is the first
- *  `defaultVariants` value declared for the axis. */
+ *  `defaultVariants` value declared for the axis, and stays unset when no config declares one. */
 function mergeCva(config: ts.ObjectLiteralExpression, axes: Map<string, Axis>, tc: ts.TypeChecker): void {
   const variants = objectLiteralOf(propertyOf(config, 'variants'), tc);
   if (!variants) return;
   const defaults = objectLiteralOf(propertyOf(config, 'defaultVariants'), tc);
   const declared = new Map<string, Literal>();
   for (const [name, e] of defaults ? assignments(defaults) : []) {
-    const value = literalOf(e);
+    const value = literalOf(e, tc);
     if (value !== undefined) declared.set(name, value);
   }
   for (const [name, expr] of assignments(variants)) {
     // An axis whose options are not a literal or a constant that names one keeps no values (it is left out of the output).
     const options = objectLiteralOf(expr, tc);
     const values = options ? keysOf(options) : [];
-    const axis = axes.get(name) ?? { values: [] };
-    const def = axis.default ?? declared.get(name);
-    axes.set(name, { values: [...axis.values, ...values.filter(v => !axis.values.includes(v))], ...(def !== undefined ? { default: def } : {}) });
+    // The default is the one of the first config that has the axis: a later config that declares one does not give it.
+    const axis = axes.get(name) ?? { values: [], ...(declared.has(name) ? { default: declared.get(name) } : {}) };
+    axes.set(name, { ...axis, values: [...axis.values, ...values.filter(v => !axis.values.includes(v))] });
   }
 }
 
-/** Every cva axis of a component's files, read from the checker program so that shared option maps resolve. */
-function cvaAxes(program: ts.Program, files: string[]): Map<string, Axis> {
+/** The name the function binds its rest props to, `({ a, ...props })`. */
+function restNameOf(fn: ts.FunctionLikeDeclaration): string | undefined {
+  const param = fn.parameters[0];
+  if (!param) return undefined;
+  if (ts.isIdentifier(param.name)) return param.name.text;
+  if (!ts.isObjectBindingPattern(param.name)) return undefined;
+  const el = param.name.elements.find(e => e.dotDotDotToken);
+  return el && ts.isIdentifier(el.name) ? el.name.text : undefined;
+}
+
+/** The cva configs a component export applies itself: the cva functions its body calls (`buttonVariants({ size })`) that are
+ *  declared in the folder of the calling function, plus those of a component it hands its rest props to (a wrapper such as
+ *  Sheet over DialogSurface). The cva of a nested part or icon it merely renders belongs to that export, and a cva imported
+ *  from another component belongs to that component. Per folder, the `<folder>Variants` config comes first. */
+function ownCvaConfigs(decl: ts.Node, tc: ts.TypeChecker, depth = 0): ts.ObjectLiteralExpression[] {
+  const fn = functionOf(decl);
+  if (!fn?.body) return [];
+  const folder = dirname(fn.getSourceFile().fileName);
+  const primary = `${pascal(basename(folder)).replace(/^./, c => c.toLowerCase())}Variants`;
+  const rest = restNameOf(fn);
+  const found: { name: string; config: ts.ObjectLiteralExpression }[] = [];
+  const inherited: ts.ObjectLiteralExpression[] = [];
+  const resolve = (id: ts.Identifier): ts.Declaration | undefined => {
+    let sym = tc.getSymbolAtLocation(id);
+    if (sym && sym.flags & ts.SymbolFlags.Alias) sym = tc.getAliasedSymbol(sym);
+    return sym?.valueDeclaration;
+  };
+  const visit = (n: ts.Node): void => {
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression)) {
+      const d = resolve(n.expression);
+      const init = d && ts.isVariableDeclaration(d) ? d.initializer : undefined;
+      if (d && ts.isVariableDeclaration(d) && ts.isIdentifier(d.name) && init && ts.isCallExpression(init) && ts.isIdentifier(init.expression) && init.expression.text === 'cva'
+        && dirname(d.getSourceFile().fileName) === folder) {
+        const config = objectLiteralOf(init.arguments[1], tc);
+        if (config && !found.some(f => f.config === config)) found.push({ name: d.name.text, config });
+      }
+    }
+    if (depth < 3 && rest !== undefined && (ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) && ts.isIdentifier(n.tagName)
+      && n.attributes.properties.some(a => ts.isJsxSpreadAttribute(a) && ts.isIdentifier(a.expression) && a.expression.text === rest)) {
+      const inner = resolve(n.tagName);
+      if (inner && inner !== decl) inherited.push(...ownCvaConfigs(inner, tc, depth + 1));
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(fn.body);
+  const own = found.sort((a, b) => Number(b.name === primary) - Number(a.name === primary)).map(f => f.config);
+  return [...own, ...inherited.filter(c => !own.includes(c))];
+}
+
+/** The cva axes of one export's own configs. */
+function axesOfExport(decl: ts.Node, tc: ts.TypeChecker): Map<string, Axis> {
+  const axes = new Map<string, Axis>();
+  for (const config of ownCvaConfigs(decl, tc)) mergeCva(config, axes, tc);
+  return axes;
+}
+
+/** Every cva axis of a component's files, read from the checker program so that shared option maps resolve. Used to check
+ *  that an entry note names an axis the code has. `shared` holds, per axis, the one default that every config of the folder
+ *  declaring a default for it agrees on (an axis with two different defaults has none). */
+function cvaAxes(program: ts.Program, files: string[]): { axes: Map<string, Axis>; shared: Map<string, Literal> } {
   const tc = program.getTypeChecker();
   const axes = new Map<string, Axis>();
+  const declaredBy = new Map<string, Literal[]>();
   for (const file of files) {
     const sf = program.getSourceFile(file);
     if (!sf) continue;
     const visit = (n: ts.Node): void => {
       if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'cva') {
         const config = objectLiteralOf(n.arguments[1], tc);
-        if (config) mergeCva(config, axes, tc);
+        if (config) {
+          mergeCva(config, axes, tc);
+          const own = new Map<string, Axis>();
+          mergeCva(config, own, tc);
+          for (const [name, a] of own) if (a.default !== undefined) declaredBy.set(name, [...(declaredBy.get(name) ?? []), a.default]);
+        }
       }
       ts.forEachChild(n, visit);
     };
     visit(sf);
   }
-  return axes;
+  const shared = new Map<string, Literal>();
+  for (const [name, defaults] of declaredBy) {
+    const first = defaults[0];
+    if (first !== undefined && defaults.every(d => JSON.stringify(d) === JSON.stringify(first))) shared.set(name, first);
+  }
+  return { axes, shared };
 }
-
-/** A default for the catalog: the declared one, else the first value (an axis may declare none). */
-const defaultOf = (a: Axis): string => String(a.default ?? a.values[0] ?? '');
 
 // ---- slots and imports (JSX and import declarations) ----
 
@@ -568,7 +731,10 @@ function nestingParents(id: string, exports: string[]): Map<string, string> {
   return out;
 }
 
-function deriveParts(name: string, slots: CatalogSlot[], exports: string[], nesting: Map<string, string>): CatalogPart[] {
+/** A part's description: the first paragraph of the TSDoc above its export, on one line. */
+const partDescription = (doc: string | undefined): string => (doc ?? '').split(/\n\s*\n/)[0]?.replace(/\s+/g, ' ').trim() ?? '';
+
+function deriveParts(name: string, slots: CatalogSlot[], exports: string[], nesting: Map<string, string>, docs: Map<string, string | undefined>): CatalogPart[] {
   const bySlot = new Map<string, CatalogSlot>();
   for (const s of slots) if (!bySlot.has(s.slot)) bySlot.set(s.slot, s);
   const slotByExport = new Map<string, CatalogSlot>();
@@ -590,18 +756,18 @@ function deriveParts(name: string, slots: CatalogSlot[], exports: string[], nest
     const s = slotByExport.get(exp);
     if (s) {
       const parent = parentOf(s.slot) ?? nesting.get(exp);
-      parts.push({ name: exp, slot: s.slot, el: s.el, ...(parent !== undefined ? { parent } : {}), required: !s.optional, description: '' });
+      parts.push({ name: exp, slot: s.slot, el: s.el, ...(parent !== undefined ? { parent } : {}), required: !s.optional, description: partDescription(docs.get(exp)) });
     } else {
       const parent = nesting.get(exp);
-      parts.push({ name: exp, slot: '', el: '', ...(parent !== undefined ? { parent } : {}), required: false, description: '' });
+      parts.push({ name: exp, slot: '', el: '', ...(parent !== undefined ? { parent } : {}), required: false, description: partDescription(docs.get(exp)) });
     }
   }
   return parts;
 }
 
 /** A catalog prop from a checker prop: the entry note is the description when there is one, else the TSDoc. */
-function propEntry(p: RawProp, note: string | undefined, axes: Map<string, Axis>): [string, CatalogProp] {
-  const def = p.defaultValue ?? axes.get(p.name)?.default;
+function propEntry(p: RawProp, note: string | undefined, axisDefault: (name: string) => Literal | undefined): [string, CatalogProp] {
+  const def = p.defaultValue !== undefined ? p.defaultValue : axisDefault(p.name);
   const deprecated = p.deprecated || /^deprecated/i.test(note ?? '');
   return [p.name, {
     type: p.values ? p.values.map(v => `'${v}'`).join(' | ') : p.type,
@@ -615,8 +781,8 @@ function propEntry(p: RawProp, note: string | undefined, axes: Map<string, Axis>
 
 
 /** Drift: every note must name a prop, event or variant axis the code has. */
-function checkNotes(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>, axes: Map<string, Axis>): void {
-  const all = [...api.values()].flat();
+function checkNotes(id: string, entry: CatalogEntry, api: Map<string, ExportApi>, axes: Map<string, Axis>): void {
+  const all = [...api.values()].flatMap(a => a.props);
   for (const name of Object.keys(entry.props)) {
     const known = all.some(p => p.name === name) || (name === 'size' && axes.has('size'));
     if (!known) problems.invalid.push(`entry ${id}: note for prop "${name}" has no such prop in the code`);
@@ -624,27 +790,30 @@ function checkNotes(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>
   for (const name of Object.keys(entry.events)) {
     if (!all.some(p => p.name === name && p.payload !== undefined)) problems.invalid.push(`entry ${id}: note for event "${name}" has no such event in the code`);
   }
+  for (const name of Object.keys(entry.parts)) {
+    if (!api.has(name) || name === pascal(id)) problems.invalid.push(`entry ${id}: note for part "${name}" has no such part export in the code`);
+  }
   for (const name of Object.keys(entry.variants)) {
     if (!axes.has(name)) problems.invalid.push(`entry ${id}: note for variant "${name}" has no such variant in the code`);
   }
 }
 
-function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>, known: Set<string>, principles: PrinciplesFile, program: ts.Program): CatalogComponent {
+function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, ExportApi>, known: Set<string>, principles: PrinciplesFile, program: ts.Program): CatalogComponent {
   const name = pascal(id);
   const exports = valueExports(join(componentsDir, id, 'index.ts'));
   if (!exports.includes(name)) problems.invalid.push(`entry ${id}: index.ts does not export ${name}`);
   const files = sourceFilesOf(id);
-  const axes = cvaAxes(program, files);
-  checkNotes(id, entry, api, axes);
+  const { axes: allAxes, shared: sharedDefaults } = cvaAxes(program, files);
+  checkNotes(id, entry, api, allAxes);
   const slots = slotsOf(id, files);
-  const parts = deriveParts(name, slots, exports, nestingParents(id, exports));
+  const parts = deriveParts(name, slots, exports, nestingParents(id, exports), new Map([...api].map(([exp, a]): [string, string | undefined] => [exp, noteOf(entry.parts, exp) ?? a.doc])));
 
   // Events: the on* functions that are custom props, and the HTML handlers the entry documents. Parts first, the main
   // export last so that it wins.
   const isEvent = (p: RawProp) => p.payload !== undefined && /^on[A-Z]/.test(p.name);
   const eventNote = (p: RawProp) => noteOf(entry.events, p.name);
   const events: Record<string, { payload: string; when: string }> = {};
-  for (const [, raw] of [...api.entries()].sort(([a], [b]) => Number(a === name) - Number(b === name))) {
+  for (const [, { props: raw }] of [...api.entries()].sort(([a], [b]) => Number(a === name) - Number(b === name))) {
     for (const p of raw) {
       if (!isEvent(p) || (p.html && eventNote(p) === undefined)) continue;
       events[p.name] = { payload: p.payload ?? '', when: eventNote(p) ?? '' };
@@ -652,22 +821,42 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, RawPr
   }
 
   // Props of the main export: the custom props, plus the HTML props the entry documents; events are not props.
-  const main = api.get(name) ?? [];
+  const mainApi = api.get(name);
+  const main = mainApi?.props ?? [];
+  const axes = mainApi?.axes ?? new Map<string, Axis>();
+  const rootDefault = (name: string): Literal | undefined => (axes.has(name) ? axes.get(name)?.default : sharedDefaults.get(name));
   const props = recordOf(
-    main.filter(p => !isEvent(p) && (!p.html || noteOf(entry.props, p.name) !== undefined)).map(p => propEntry(p, noteOf(entry.props, p.name), axes)),
+    main.filter(p => !isEvent(p) && (!p.html || noteOf(entry.props, p.name) !== undefined)).map(p => propEntry(p, noteOf(entry.props, p.name), rootDefault)),
   );
   // Every export's custom props (events included), as the code declares them.
   const exportProps = recordOf(
-    [...api].map(([exp, raw]): [string, Record<string, CatalogProp>] => [exp, recordOf(raw.filter(p => !p.html).map(p => propEntry(p, noteOf(entry.props, p.name), axes)))]),
+    [...api].map(([exp, a]): [string, Record<string, CatalogProp>] => [exp, recordOf(a.props.filter(p => !p.html).map(p => propEntry(p, noteOf(entry.props, p.name), name => a.axes.get(name)?.default)))]),
   );
 
+  // A variant is an axis the main export accepts as a prop. Its values are the prop's literal union (else the cva keys), its
+  // default is the component's own destructuring default, else what the cva it applies itself declares (a cva that declares
+  // none leaves it unset). A component that applies no cva with the axis (a context hands the prop on to its parts) takes the
+  // default its folder's configs all agree on; a split decision (badge radius: full, and sm on the token form) leaves it unset.
+  const stringDefault = (name: string): string | undefined => {
+    const own = main.find(p => p.name === name)?.defaultValue;
+    const d = own !== undefined ? own : rootDefault(name);
+    return typeof d === 'string' || typeof d === 'number' || typeof d === 'boolean' ? String(d) : undefined;
+  };
+  const axisOf = (name: string): { values: string[]; default?: string } | undefined => {
+    const prop = main.find(p => p.name === name && !p.html);
+    const values = prop?.values ?? (axes.get(name) ?? allAxes.get(name))?.values ?? [];
+    if (!prop || values.length === 0) return undefined;
+    const d = stringDefault(name);
+    return { values, ...(d !== undefined ? { default: d } : {}) };
+  };
   const variants = recordOf(
-    [...axes].filter(([axis, a]) => axis !== 'size' && a.values.length > 0).map(([axis, a]): [string, CatalogComponent['variants'][string]] => {
+    [...new Set([...axes.keys(), ...allAxes.keys()])].filter(axis => axis !== 'size').flatMap((axis): [string, CatalogComponent['variants'][string]][] => {
+      const a = axisOf(axis);
       const note = noteOf(entry.variants, axis);
-      return [axis, { values: a.values, default: defaultOf(a), ...(note !== undefined ? { description: note } : {}) }];
+      return a ? [[axis, { ...a, ...(note !== undefined ? { description: note } : {}) }]] : [];
     }),
   );
-  const size = axes.get('size')?.values.length ? axes.get('size') : undefined;
+  const size = [...axes.keys(), ...allAxes.keys()].includes('size') ? axisOf('size') : undefined;
   const el = slots.find(s => s.slot === 'root')?.el ?? slots[0]?.el ?? 'any';
   const importNames = [name, ...parts.map(p => p.name)];
   const code = fixtureExamples(join(componentsDir, id, `${id}.fixture.tsx`));
@@ -695,7 +884,7 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, RawPr
     props,
     exportProps,
     variants,
-    ...(size ? { sizes: { values: size.values, default: defaultOf(size) } } : {}),
+    ...(size ? { sizes: size } : {}),
     parts,
     slots,
     events,
@@ -738,6 +927,7 @@ function deriveTokens(): Record<string, string[]> {
 // ---- assembly ----
 
 async function build() {
+  problems.invalid.push(...wordingSelfCheck());
   const entries = await loadAuthored<CatalogEntry>(join(here, 'entries'), CatalogEntry, 'entry');
   const recipes = await loadAuthored<Recipe>(join(here, 'recipes'), Recipe, 'recipe');
   // A component folder is known when it has an index.ts or an entry.
@@ -759,6 +949,7 @@ async function build() {
     if (r.reference && !existsSync(join(root, r.reference))) problems.invalid.push(`recipe ${id}: reference ${r.reference} does not exist`);
   }
 
+  problems.invalid.push(...wordingProblems('roles', roles), ...wordingProblems('placements', placements));
   const principles = PrinciplesFile.parse(readJsonFile(principlesFile));
   const ids = [...entries.keys()].filter(id => folders.includes(id) && hasIndex(id)).sort();
   const program = makeProgram(ids.flatMap(id => [join(componentsDir, id, 'index.ts'), ...sourceFilesOf(id)]).filter(existsSync));
@@ -766,7 +957,11 @@ async function build() {
   const components: Record<string, CatalogComponent> = {};
   for (const id of ids) {
     const entry = entries.get(id);
-    if (entry) components[id] = deriveComponent(id, entry, apis.get(id) ?? new Map<string, RawProp[]>(), known, principles, program);
+    if (entry) components[id] = deriveComponent(id, entry, apis.get(id) ?? new Map<string, ExportApi>(), known, principles, program);
+  }
+  // Descriptions taken from TSDoc reach catalog.json as well, so the same rules check every generated string of a component.
+  for (const c of Object.values(components)) {
+    problems.invalid.push(...wordingProblems(`component ${c.id}`, { props: c.props, exportProps: c.exportProps, events: c.events, parts: c.parts, slots: c.slots, variants: c.variants }));
   }
   for (const c of Object.values(components)) for (const dep of c.uses) components[dep]?.usedBy.push(c.id);
   for (const c of Object.values(components)) c.usedBy.sort();

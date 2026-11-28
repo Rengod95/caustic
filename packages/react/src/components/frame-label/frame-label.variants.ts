@@ -34,7 +34,7 @@ export type FrameLabelPadding = keyof typeof frameLabelPaddingClass;
 export const frameLabelMarkerVariants = cva('relative inline-flex shrink-0', {
   variants: {
     kind: {
-      artboard: 'size-7 rounded-xs before:absolute before:inset-0 before:rotate-45 before:rounded-xs before:shadow-[inset_0_0_0_1.5px_currentColor]',
+      artboard: 'size-canvas-handle rounded-xs before:absolute before:inset-0 before:rotate-45 before:rounded-xs before:shadow-[inset_0_0_0_1.5px_currentColor]',
       frame: 'size-icon-xs text-text-tertiary [&_svg]:size-icon-xs',
     },
   },

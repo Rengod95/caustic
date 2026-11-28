@@ -42,6 +42,10 @@ export default defineEntry({
       'Leading icons are aria-hidden; the destructive meaning is carried by the label text as well as the colour (danger-text on surface-raised passes 4.5:1).',
     ],
   },
+  parts: {
+    MenuGroup: 'Groups related items under one heading.',
+    MenuSeparator: 'Thin line between groups of items.',
+  },
   props: {
     variant: 'Surface emphasis. Subtle is the soft surface with a 1px edge in the tone.',
     radius: 'Corner radius of the surface.',
@@ -52,7 +56,7 @@ export default defineEntry({
     trigger: 'Element that opens the menu (rendered with asChild). A field-looking trigger is a PickerTrigger.',
     side: 'Side of the trigger. Flips when there is no room.',
     align: 'Alignment against the trigger.',
-    inline: 'Render the surface in place, open, without portal, positioning or dismissal on outside press. For docs and specimens.',
+    inline: 'Render the surface in place, open, without portal, positioning or dismissal on outside press. For documentation pages.',
     selected: 'MenuItem prop. Marks the chosen item (fill-selected, text colours kept, trailing check); sets aria-checked inside a radio group.',
     disabled: 'MenuItem prop. Not activatable; label, icon and end in disabled text colour.',
     icon: 'MenuItem prop. Leading icon or swatch.',

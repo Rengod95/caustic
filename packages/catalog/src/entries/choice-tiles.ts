@@ -36,12 +36,15 @@ export default defineEntry({
       'Under selection tint the chosen face is a wash with a 1px edge, not an inversion: aria-checked carries the state. A tint tile has no check unless check is on, so its wash and edge are the only mark.',
     ],
   },
+  parts: {
+    ChoiceTilesItem: 'One tile with a title, an optional description and an optional glyph. A radio in single selection, a checkbox in multiple.',
+  },
   props: {
     type: 'single = a radiogroup (one value); multiple = a group of checkboxes (a list of values).',
     value: 'Controlled value: a string (single) or a list (multiple). On ChoiceTilesItem: the identity of the option.',
     defaultValue: 'Uncontrolled initial value(s).',
     disabled: 'Disables every tile (on ChoiceTilesItem: that tile). Disabled is a colour, not opacity.',
-    columns: 'Equal columns. Not a D8 axis yet: it stays a plain prop until the D8 table takes it.',
+    columns: 'Equal columns.',
     check: 'Corner check on the chosen tile. false: the inversion alone marks the choice. A chosen disabled tile shows it either way.',
     selection: 'How the chosen tile is marked: invert (ink face, paper text) or tint (a wash and a stronger edge, text unchanged). See the selection variant.',
     children: 'ChoiceTilesItem tiles.',
@@ -53,11 +56,11 @@ export default defineEntry({
     onValueChange: 'a tile is selected (single: click, Space, Enter or an arrow key) or toggled (multiple: click or Space)',
   },
   variants: {
-    variant: 'The tile face (D8 2-1). outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face. ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.',
+    variant: 'The tile face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face. ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.',
     radius: 'Corner radius of every tile by radius token (composite: no full).',
     shadow: 'Elevation of every tile. Default none: one depth cue, the edge; an elevation replaces the edge.',
     size: 'Height and type, title / description: xs 48 (12 / 11), sm 54 (13 / 11), md 64 (15 / 12), lg 76 (17 / 13); with a glyph the title steps the same and the heights are xs 56, sm 60, md 68, lg 80. The gap between title and description is 3 (4 at lg).',
-    gap: 'Space between tiles (D8). auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
+    gap: 'Space between tiles. auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
     selection: 'How the chosen tile is marked. invert (default): an ink face with paper text. tint: no inversion; the chosen tile takes the fill-selected wash with its text unchanged and a 1px inside edge one step stronger than the resting edge (border-strong). Disabled tiles drop the marking under both values.',
   },
 });

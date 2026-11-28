@@ -127,6 +127,11 @@ export const semantic = {
   'text-tertiary': ['gray-500', 'gray-400'],
   'text-disabled': ['gray-400', 'gray-500'],
   'text-inverse': ['gray-50', 'gray-900'],
+  // Secondary text and a faint fill on an inverse surface (a solid message, a selected solid row): alpha lives here, not in classes.
+  'text-inverse-secondary': ['gray-50/0.75', 'gray-900/0.75'],
+  'fill-inverse': ['gray-50/0.15', 'gray-900/0.15'],
+  // The off track of a subtle switch: the disabled grey, one step darker.
+  'track-off': ['gray-500', 'gray-600'],
   'border-subtle': ['gray-900/0.05', 'white/0.05'],
   border: ['gray-900/0.08', 'white/0.08'],
   'border-strong': ['gray-900/0.12', 'white/0.12'],
@@ -145,6 +150,7 @@ export const semantic = {
   ...Object.fromEntries(categoryHues.flatMap(h => [
     [`category-${h}`, both(`${h}-300`)],
     [`category-${h}-face`, both(`${h}-100`)],
+    [`category-${h}-edge`, both(`${h}-300/0.4`)],
     [`category-${h}-ink`, both(`${h}-700`)],
   ])),
   'syntax-keyword': ['pink-500', 'pink-300'],
@@ -276,6 +282,15 @@ export const size = {
     'menu-item': 30, 'menu-min': 220, 'listbox-max': 220,
     'popover-sm': 240, 'popover-md': 280, 'popover-arrow': 12,
     'calendar': 284, 'calendar-day': 36, 'icon-send': 15,
+    // Fixed geometry that sits off the spacing scale (G2 space-scale: a box dimension is a scale step or a named size).
+    'dial-tick': 3, 'app-tile-min': 132, 'auto-layout-h-c': 18, 'canvas-handle': 7, 'guide-arm': 9, 'rotate-handle-offset': 26,
+    'card-bleed-xs': 7, 'card-bleed-lg': 19, 'tile-h-lg': 76, 'tile-glyph-sm': 60, 'tile-glyph-md': 68, 'code-line-sm': 18,
+    'plane-thumb-active': 18, 'swatch-dot': 7, 'color-tile-xs': 104, 'color-tile-sm': 136, 'color-tile-md': 176, 'color-tile-lg': 224,
+    'composer-max-h': 240, 'thinking-max-h': 240, 'tool-call-max-h': 320, 'pin-stroke-sm': 3, 'pin-stroke-lg': 5,
+    'gradient-track-md': 26, 'stop-handle': 18, 'kbd-icon-xs': 11, 'kbd-icon-md': 13, 'kbd-icon-lg': 15, 'tree-row-sm': 26,
+    'list-badge-w': 72, 'otp-caret-sm': 18, 'otp-caret-md': 22, 'otp-caret-lg': 26, 'paint-well-sm': 68, 'paint-well-md': 72,
+    'severity-w': 3, 'order-badge': 18, 'slider-track-lg': 18, 'level-w': 3, 'level-0': 5, 'theme-swatches-h': 18, 'toast-line': 18,
+    'pad-box-md': 72, 'tree-pad-1': 24, 'tree-pad-2': 30, 'tree-pad-3': 36,
   },
   'hit-min': 24,
   // List rows (2.0): table rows are row-md.

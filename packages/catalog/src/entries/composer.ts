@@ -38,7 +38,7 @@ export default defineEntry({
   props: {
     value: 'Controlled text.',
     defaultValue: 'Uncontrolled initial text.',
-    placeholder: 'Shown while empty. Fresnel gives one only to say why typing is off.',
+    placeholder: 'Shown while empty. Use it only to say why typing is off.',
     inputRef: 'Ref to the native textarea.',
     inputLabel: 'aria-label of the textarea. No built-in default.',
     sendLabel: 'aria-label of the send control. No built-in default.',

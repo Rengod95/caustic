@@ -12,7 +12,7 @@ import {
 } from './side-panel.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
-/** Default width in px (the Foundation shell metric studio.pane-w) and the range the panel can be resized or set to. */
+/** Default width in px (the shell pane width token) and the range the panel can be resized or set to. */
 const DEFAULT_WIDTH = 352;
 const BOUNDS = { min: 240, max: 480 };
 

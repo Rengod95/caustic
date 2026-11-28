@@ -27,6 +27,9 @@ export default defineEntry({
       'Swatches are decorative; a color value is always written as text next to it.',
     ],
   },
+  parts: {
+    ChangeDetailItem: 'One change: a label line and a values line. Give it an aria-label that states the whole change.',
+  },
   props: {
     'aria-label': 'Accessible name of the list.',
     variant: 'ChangeDetail prop (reaches every item). Kind tag emphasis.',

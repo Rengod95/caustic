@@ -53,9 +53,9 @@ export const categorySolidClass: Record<CategoryKey, string> = {
 
 /** A 1px inside ring: the subtle and outline edge (the hue's mark at 40%; block uses border). Composes with a shadow. */
 export const categoryEdgeClass: Record<CategoryKey, string> = {
-  green: 'inset-ring inset-ring-category-green/40', yellow: 'inset-ring inset-ring-category-yellow/40', coral: 'inset-ring inset-ring-category-coral/40',
-  blue: 'inset-ring inset-ring-category-blue/40', purple: 'inset-ring inset-ring-category-purple/40', cobalt: 'inset-ring inset-ring-category-cobalt/40',
-  teal: 'inset-ring inset-ring-category-teal/40', orange: 'inset-ring inset-ring-category-orange/40', pink: 'inset-ring inset-ring-category-pink/40',
+  green: 'inset-ring inset-ring-category-green-edge', yellow: 'inset-ring inset-ring-category-yellow-edge', coral: 'inset-ring inset-ring-category-coral-edge',
+  blue: 'inset-ring inset-ring-category-blue-edge', purple: 'inset-ring inset-ring-category-purple-edge', cobalt: 'inset-ring inset-ring-category-cobalt-edge',
+  teal: 'inset-ring inset-ring-category-teal-edge', orange: 'inset-ring inset-ring-category-orange-edge', pink: 'inset-ring inset-ring-category-pink-edge',
   block: 'inset-ring inset-ring-border',
 };
 

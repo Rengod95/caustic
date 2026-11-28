@@ -117,7 +117,7 @@ export const comboboxRowVariants = cva([
 
 /**
  * The row label. shimmer (owner 2026-10-28, model menu): the shimmer sweeps the tertiary label, so the row reads as an
- * action waiting to happen rather than a disabled option (flags.agent shimmer=true, P2). Reduced motion stops the sweep.
+ * action waiting to happen rather than a disabled option (flags.agent shimmer=true). Reduced motion stops the sweep.
  */
 export const comboboxRowLabelVariants = cva('min-w-0 truncate', {
   variants: { shimmer: { true: 'shimmer', false: '' } },

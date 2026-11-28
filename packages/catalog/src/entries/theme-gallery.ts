@@ -26,7 +26,7 @@ export default defineEntry({
   },
   pointer: [
     'pressing a card selects it (press 0.98); hover raises its shadow',
-    'selecting a theme only previews it; applying is the consumer\'s separate action',
+    'selecting a theme only previews it; applying the theme is a separate action in your code',
   ],
   a11y: {
     labelRequired: true,
@@ -36,6 +36,9 @@ export default defineEntry({
       'Selection is the 2px selection-ink outline plus a check badge and aria-checked, never the focus ring and not only a shadow.',
       'Hover changes only the shadow; the press scale is removed under reduced motion.',
     ],
+  },
+  parts: {
+    ThemeGalleryItem: 'One theme card, selectable like a radio.',
   },
   props: {
     value: 'Controlled id of the selected theme.',
@@ -52,11 +55,11 @@ export default defineEntry({
     size: 'Grid gap: 6 / 8 / 12 / 16px for xs / sm / md / lg; the card size follows the column minimum.',
   },
   events: {
-    onValueChange: 'a different theme is picked (click, Space, Enter or an arrow key). It previews; the consumer applies.',
+    onValueChange: 'a different theme is picked (click, Space, Enter or an arrow key). It previews only; your code applies it.',
   },
   variants: {
-    variant: 'Card look, set on ThemeGallery for every card: outline = surface.base with a border.subtle hairline (the specimen); solid = surface.raised, no hairline; soft = neutral.well, no hairline; ghost = no fill, no hairline. Hover, checked and focus are the same in every variant.',
-    radius: 'Card corner; 2xl is the own radius.',
-    shadow: 'Card elevation at rest; none is the specimen (the hairline is the one depth cue); hover still raises the shadow to elevation 3.',
+    variant: 'Card look, set on ThemeGallery for every card: outline = surface.base with a border.subtle hairline (the default); solid = surface.raised, no hairline; soft = neutral.well, no hairline; ghost = no fill, no hairline. Hover, checked and focus are the same in every variant.',
+    radius: 'Card corner; 2xl is the built-in radius.',
+    shadow: 'Card elevation at rest; none is the default (the hairline is the one depth cue); hover still raises the shadow to elevation 3.',
   },
 });

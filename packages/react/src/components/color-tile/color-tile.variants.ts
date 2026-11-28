@@ -9,7 +9,7 @@ export const colorTileVariants = cva(
   'relative flex aspect-3/4 max-w-full flex-col justify-between overflow-hidden bg-(--tile-bg) text-(--tile-fg) inset-ring inset-ring-swatch-edge',
   {
     variants: {
-      size: { xs: 'w-104 gap-8 p-10', sm: 'w-136 gap-10 p-12', md: 'w-176 gap-12 p-14', lg: 'w-224 gap-16 p-16' },
+      size: { xs: 'w-color-tile-xs gap-8 p-10', sm: 'w-color-tile-sm gap-10 p-12', md: 'w-color-tile-md gap-12 p-14', lg: 'w-color-tile-lg gap-16 p-16' },
       radius: blockRadiusClass,
     },
     defaultVariants: { size: 'md', radius: 'lg' },
@@ -17,7 +17,7 @@ export const colorTileVariants = cva(
 );
 
 /** The token name: the display line, in the serif face. */
-export const colorTileNameVariants = cva('m-0 font-serif font-medium tracking-tight [text-wrap:balance]', {
+export const colorTileNameVariants = cva('m-0 font-serif font-medium [text-wrap:balance]', {
   variants: { size: { xs: 'text-title-sm', sm: 'text-title', md: 'text-title-lg', lg: 'text-stat' } },
   defaultVariants: { size: 'md' },
 });

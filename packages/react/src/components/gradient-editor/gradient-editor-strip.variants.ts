@@ -8,7 +8,7 @@ import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 export const gradientStripVariants = cva(
   'relative mx-10 mt-6 mb-20 touch-none select-none rounded-sm data-[disabled]:pointer-events-none',
   {
-    variants: { barSize: { xs: 'h-20', sm: 'h-24', md: 'h-26', lg: 'h-32' } },
+    variants: { barSize: { xs: 'h-20', sm: 'h-24', md: 'h-gradient-track-md', lg: 'h-32' } },
     defaultVariants: { barSize: 'md' },
   },
 );
@@ -47,7 +47,7 @@ export const gradientStripBarVariants = cva(
 
 export const gradientStripStopVariants = cva(
   [
-    'group absolute top-full left-(--stop-pos) h-auto w-18 pt-20 pb-4 -translate-x-1/2 -translate-y-6 cursor-grab touch-none rounded-sm outline-none',
+    'group absolute top-full left-(--stop-pos) h-auto w-stop-handle pt-20 pb-4 -translate-x-1/2 -translate-y-6 cursor-grab touch-none rounded-sm outline-none',
     // The swatch covers three sides of the stop box, so the focus ring is drawn on the swatch (below).
     'active:cursor-grabbing focus-visible:shadow-none',
   ],
@@ -62,7 +62,7 @@ export const gradientStripStemVariants = cva(
 // Focus draws the focus ring.
 export const gradientStripSwatchVariants = cva(
   [
-    'pointer-events-none absolute top-6 left-0 size-18 rounded-sm bg-(--stop-color)',
+    'pointer-events-none absolute top-6 left-0 size-stop-handle rounded-sm bg-(--stop-color)',
     'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-elevation-thumb),var(--cs-elevation-thumb-sm)]',
     'group-focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge),var(--cs-focus)]',
   ],

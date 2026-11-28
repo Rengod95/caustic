@@ -11,7 +11,7 @@ export default defineEntry({
   consider: [
   ],
   guidance: [
-    'Mark the smaller set: necessity="required" (danger asterisk) or necessity="optional" ("Optional" text); the two cannot be combined.',
+    'Mark only the less common case: necessity="required" (danger asterisk) or necessity="optional" ("Optional" text). Do not combine the two.',
     'Errors say what to fix; a success message confirms in one short line.',
     'Use multiControl to label a set of controls such as OTP cells or radios.',
   ],
@@ -19,8 +19,8 @@ export default defineEntry({
   a11y: {
     labelRequired: false,
     notes: [
-      'The error message has role="alert" so a screen reader announces it when it appears; the screens no longer add their own <p role="alert">. The success message and the hint stay silent (they are read through aria-describedby when the control is focused).',
-      'The optional mark text is the optionalLabel prop (only with necessity="optional"); there is no built-in English. The example passes "Optional".',
+      'The error message has role="alert", so a screen reader announces it when it appears. The success message and the hint stay silent; they are read through aria-describedby when the control is focused.',
+      'The optional mark text is the optionalLabel prop (only with necessity="optional"); there is no built-in text. The example passes "Optional".',
       'The control receives id, aria-describedby (hint, success or error), aria-invalid and aria-required from context.',
       'multiControl: the label is not a label element; the group is named through aria-labelledby.',
       'Colour is never the only signal: success and error carry an icon and text.',
@@ -28,7 +28,7 @@ export default defineEntry({
   },
   props: {
     optionalPlacement: 'Where the optional mark sits. label (default): inside the label element, read as part of the label. row: a sibling after the label in the label row, outside the label element, so the control name stays the label alone.',
-    variant: 'Face of the control inside the field: solid, subtle, soft, outline or ghost (D8). An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).',
+    variant: 'Face of the control inside the field: solid, subtle, soft, outline or ghost. An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).',
     size: 'Size of the whole field: gap 4 / 6 / 6 / 8 and the label type (caption for xs and sm, body 13px / 500 for md and lg), and the control inside it (height 32 / 36 / 40 / 44). A control that sets its own size keeps it. Unset = each control keeps its default size.',
     label: 'Visible label.',
     hint: 'Help text.',

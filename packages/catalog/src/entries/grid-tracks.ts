@@ -29,17 +29,18 @@ export default defineEntry({
     ],
   },
   props: {
-    tracks: 'Controlled tracks. size is null for auto. Default is the specimen list: 1fr, 240px, Auto.',
+    tracks: 'Controlled tracks. size is null for auto.',
+    defaultTracks: 'Uncontrolled initial tracks; unset starts as 1fr, 240px, Auto.',
     heading: 'Optional heading above the list.',
-    footer: 'Layout space under the list for the caller\'s own action (a Button "Add column"); the component draws no add action.',
+    footer: 'Layout space under the list for your own action, such as a Button "Add column". The component draws no add action.',
     trackLabel: 'aria-label of the size field of track index (1-based), e.g. n => "Track " + n. Required; no built-in default.',
     unitLabel: 'aria-label of the unit switch of track index (1-based), e.g. "Track 1 unit". Required; no built-in default.',
     removeLabel: 'aria-label of the remove button of track index (1-based), e.g. "Remove track 1". Required; no built-in default.',
     autoLabel: 'Text of the Auto unit item and the placeholder of an auto track (e.g. "Auto"). Required; no built-in default.',
-    disabled: 'Disables the list (the frame is not a grid).',
-    size: 'Row, field and unit switch height 24 · 28 · 32 · 40 (items 20 · 24 · 28 · 32), the field and item type, the insets and the gaps step together; remove IconButton xs (sm at lg).',
+    disabled: 'Disables the list and its controls.',
+    size: 'Row, field and unit switch height 24, 28, 32, 40 (items 20, 24, 28, 32). The field and item type, the insets and the gaps step together. The remove IconButton is xs, or sm at lg.',
   },
   events: {
-    onTracksChange: 'a size is committed, a unit is chosen or a track is removed (an added track comes from the caller footer Button)',
+    onTracksChange: 'a size is committed, a unit is chosen or a track is removed. An added track comes from your footer Button.',
   },
 });

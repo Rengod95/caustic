@@ -19,7 +19,7 @@ export const fieldLabelVariants = cva('inline-flex items-center gap-4 text-body 
 });
 
 /** Shared by the hint and the three messages: an inline row, 6px gap, caption type (11/16). A message can wrap, so the
- *  row is items-start and the icon box is one caption line high (16): the icon sits on the first line (D8 §6). */
+ *  row is items-start and the icon box is one caption line high (16): the icon sits on the first line. */
 export const fieldMessageVariants = cva('inline-flex items-start gap-6 text-caption animate-rise');
 
 /** The 12px glyph that leads a message, centred in a box one caption line high (16 × 12). */

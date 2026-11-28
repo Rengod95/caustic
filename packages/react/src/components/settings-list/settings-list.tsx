@@ -130,32 +130,32 @@ export function SettingsRow({
   const hasControl = present(children);
   const hasLead = present(lead);
   const control = hasControl ? (
-    <div data-slot="settings-row-control" className={settingsRowControlVariants({ layout })}>{children}</div>
+    <div data-slot="settings-list-row-control" className={settingsRowControlVariants({ layout })}>{children}</div>
   ) : null;
-  const leadNode = hasLead ? <div data-slot="settings-row-lead" className={settingsRowLeadVariants()}>{lead}</div> : null;
+  const leadNode = hasLead ? <div data-slot="settings-list-row-lead" className={settingsRowLeadVariants()}>{lead}</div> : null;
   return (
     <div
       {...props}
-      data-slot="settings-row"
+      data-slot="settings-list-row"
       data-layout={layout}
       role={group ? 'group' : undefined}
       aria-labelledby={group ? labelId : undefined}
       aria-disabled={disabled ? true : undefined}
       className={cn(settingsRowVariants({ size: rowSize, layout, interactive: !disabled }), className)}
     >
-      <div data-slot="settings-row-main" className={settingsRowMainVariants({ size: rowSize })}>
-        <div data-slot="settings-row-label" className={settingsRowLabelVariants()}>
+      <div data-slot="settings-list-row-main" className={settingsRowMainVariants({ size: rowSize })}>
+        <div data-slot="settings-list-row-label" className={settingsRowLabelVariants()}>
           <div className={settingsRowLineVariants()}>
             <span className={settingsRowLabelGroupVariants()}>
-              <span id={labelId} data-slot="settings-row-label-text" className={settingsRowLabelTextVariants({ disabled })}>
+              <span id={labelId} data-slot="settings-list-row-label-text" className={settingsRowLabelTextVariants({ disabled })}>
                 {label}
               </span>
-              {present(info) ? <span data-slot="settings-row-info" className={settingsRowInfoVariants()}>{info}</span> : null}
+              {present(info) ? <span data-slot="settings-list-row-info" className={settingsRowInfoVariants()}>{info}</span> : null}
             </span>
-            {present(badges) ? <span data-slot="settings-row-badges" className={settingsRowBadgesVariants()}>{badges}</span> : null}
+            {present(badges) ? <span data-slot="settings-list-row-badges" className={settingsRowBadgesVariants()}>{badges}</span> : null}
           </div>
           {present(description) ? (
-            <div data-slot="settings-row-description" className={settingsRowDescriptionVariants({ size: rowSize, disabled })}>
+            <div data-slot="settings-list-row-description" className={settingsRowDescriptionVariants({ size: rowSize, disabled })}>
               {description}
             </div>
           ) : null}
@@ -170,7 +170,7 @@ export function SettingsRow({
         ) : null}
       </div>
       {stacked ? control : null}
-      {present(notes) ? <div data-slot="settings-row-notes" className={settingsRowNotesVariants()}>{notes}</div> : null}
+      {present(notes) ? <div data-slot="settings-list-row-notes" className={settingsRowNotesVariants()}>{notes}</div> : null}
     </div>
   );
 }
@@ -198,14 +198,14 @@ const noteIcon: Record<SettingsNoteStatus, ReactNode> = {
  */
 export function SettingsNote({ status = 'warning', children, actions, className, ...props }: SettingsNoteProps): ReactNode {
   return (
-    <div {...props} role="note" data-slot="settings-note" className={cn(settingsNoteVariants(), className)}>
+    <div {...props} role="note" data-slot="settings-list-note" className={cn(settingsNoteVariants(), className)}>
       <div className={settingsNoteTextVariants()}>
-        <span data-slot="settings-note-icon" aria-hidden="true" className={settingsNoteIconVariants({ status })}>
+        <span data-slot="settings-list-note-icon" aria-hidden="true" className={settingsNoteIconVariants({ status })}>
           {noteIcon[status]}
         </span>
         <span className="min-w-0 text-text-secondary">{children}</span>
       </div>
-      {present(actions) ? <div data-slot="settings-note-actions" className={settingsNoteActionVariants()}>{actions}</div> : null}
+      {present(actions) ? <div data-slot="settings-list-note-actions" className={settingsNoteActionVariants()}>{actions}</div> : null}
     </div>
   );
 }

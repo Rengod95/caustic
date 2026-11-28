@@ -22,7 +22,7 @@ export default defineEntry({
     'Enter / Space': 'activates the action',
   },
   pointer: [
-    'Fix asks the agent to repair the finding; Show selects and reveals it; Migrate replaces a deprecated token; each is the consumer\'s handler on the action button',
+    'Fix asks the agent to repair the finding. Show selects and reveals it. Migrate replaces a deprecated token. Your code handles the click on each action button',
   ],
   a11y: {
     labelRequired: false,
@@ -34,7 +34,7 @@ export default defineEntry({
     ],
   },
   props: {
-    size: 'PolicyFindingsList prop. Finding rows: block padding and type xs 6 / ui-xs · sm 8 / ui-sm · md 10 / ui-dense · lg 12 / ui; the title steps ui-xs / ui-strong / ui-md / ui-lg and the location ui-xs / ui-xs / footnote / footnote.',
+    size: 'PolicyFindingsList prop. Finding rows: block padding and type are 6 and ui-xs (xs), 8 and ui-sm (sm), 10 and ui-dense (md), 12 and ui (lg). The title type steps ui-xs, ui-strong, ui-md, ui-lg; the location type is ui-xs, ui-xs, footnote, footnote.',
     counts: 'PolicyFindingsSummary prop. Counts shown in the summary chips.',
     'aria-label': 'PolicyFindingsList prop. Accessible name of the findings list.',
     severity: 'PolicyFindingsItem prop. Severity.',

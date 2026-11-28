@@ -23,10 +23,10 @@ export const kbdVariants = cva('inline-flex items-center justify-center gap-2 fo
       ghost: 'bg-transparent',
     },
     size: {
-      xs: 'h-control-xs min-w-control-xs px-6 text-caption [&_svg]:size-11',
+      xs: 'h-control-xs min-w-control-xs px-6 text-caption [&_svg]:size-kbd-icon-xs',
       sm: 'h-control-sm min-w-control-sm px-8 text-small [&_svg]:size-12',
-      md: 'h-control-md min-w-control-md px-10 text-body [&_svg]:size-13',
-      lg: 'h-control-lg min-w-control-lg px-12 text-prose [&_svg]:size-15',
+      md: 'h-control-md min-w-control-md px-10 text-body [&_svg]:size-kbd-icon-md',
+      lg: 'h-control-lg min-w-control-lg px-12 text-prose [&_svg]:size-kbd-icon-lg',
     },
     radius: radiusClass,
   },

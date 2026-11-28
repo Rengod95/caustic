@@ -49,10 +49,10 @@ export const angleDialHubVariants = cva(
 export const angleDialTickVariants = cva('pointer-events-none absolute bg-border-strong in-data-[disabled]:bg-border-subtle', {
   variants: {
     at: {
-      0: 'top-2 left-1/2 h-3 w-px -translate-x-1/2',
-      90: 'top-1/2 right-2 h-px w-3 -translate-y-1/2',
-      180: 'bottom-2 left-1/2 h-3 w-px -translate-x-1/2',
-      270: 'top-1/2 left-2 h-px w-3 -translate-y-1/2',
+      0: 'top-2 left-1/2 h-dial-tick w-px -translate-x-1/2',
+      90: 'top-1/2 right-2 h-px w-dial-tick -translate-y-1/2',
+      180: 'bottom-2 left-1/2 h-dial-tick w-px -translate-x-1/2',
+      270: 'top-1/2 left-2 h-px w-dial-tick -translate-y-1/2',
     },
   },
   defaultVariants: { at: 0 },

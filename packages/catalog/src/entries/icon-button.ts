@@ -39,7 +39,7 @@ export default defineEntry({
     tone: 'Status colour of the emphasis. Unset inside a coloured container (Alert, or any ToneScopeContext): the container tone (variant ghost unless set). An explicit tone always wins.',
     variant: 'Emphasis: solid (neutral = ink action), subtle, soft, outline edge, or quiet ghost (default).',
     radius: 'Corner radius token; unset keeps the size radius.',
-    size: 'Hit target 24 · 28 · 32 · 40; icon 14 · 16 · 16 · 20. Unset is md, or sm for a toggle (pressed or defaultPressed set; owner 2026-10-28).',
+    size: 'Hit target 24, 28, 32, 40; icon 14, 16, 16, 20. Unset is md, or sm for a toggle (pressed or defaultPressed set).',
     pressed: 'Controlled on state. Setting it (or defaultPressed) makes the button a toggle: aria-pressed and data-state="on" | "off".',
     defaultPressed: 'Uncontrolled initial on state. Also makes the button a toggle.',
     disabled: 'Native disabled.',

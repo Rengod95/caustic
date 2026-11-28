@@ -45,14 +45,14 @@ export default defineEntry({
     variant: 'Field face (see variants).',
     radius: 'Field corner by radius token.',
     gap: 'Space between the tags (see variants).',
-    size: 'Minimum height xs 32 (field-xs) / sm 36 (field-sm) / md 40 (field-md) / lg 44 (field-lg), with padding 4·6 / 4·8 (tag-input-pad-sm) / 6·8 (tag-input-pad-md) / 8·10 and caption-to-body type. The text control is tag-input-row (26) tall.',
+    size: 'Minimum height xs 32 (field-xs), sm 36 (field-sm), md 40 (field-md), lg 44 (field-lg). Padding (vertical and horizontal): 4 and 6, 4 and 8 (tag-input-pad-sm), 6 and 8 (tag-input-pad-md), 8 and 10. Type runs from caption to body. The text control is tag-input-row (26) tall.',
   },
   events: {
     onValueChange: 'a tag is added or removed',
   },
   variants: {
-    variant: 'The field face (D8 2-1). outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).',
+    variant: 'The field face. outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).',
     radius: 'Field corner by radius token. The field is one input, so full is a pill; the tags sit one step under it.',
-    gap: 'Space between the tags (D8). auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
+    gap: 'Space between the tags. auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
   },
 });

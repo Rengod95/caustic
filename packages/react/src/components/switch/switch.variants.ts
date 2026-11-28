@@ -23,7 +23,7 @@ export const switchVariants = cva(
       },
       variant: {
         solid: 'data-[state=checked]:bg-(--tone-solid)',
-        subtle: 'bg-[color-mix(in_oklab,var(--cs-color-text-disabled)_82%,black)] inset-ring inset-ring-border-strong data-[state=checked]:bg-(--tone-soft) data-[state=checked]:inset-ring-0 disabled:inset-ring-0',
+        subtle: 'bg-track-off inset-ring inset-ring-border-strong data-[state=checked]:bg-(--tone-soft) data-[state=checked]:inset-ring-0 disabled:inset-ring-0',
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] data-[state=checked]:bg-transparent data-[state=checked]:shadow-[inset_0_0_0_1px_var(--tone-edge)]',
       },
       // Four tracks: xs 28 × 16, sm 34 × 20, md 40 × 24 (default), lg 48 × 28. Capsule thumb inset 2px.
