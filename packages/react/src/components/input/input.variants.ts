@@ -1,8 +1,8 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass, type Size2 } from '../../lib/common-props.ts';
+import { subtleEdgeClass, type Size } from '../../lib/common-props.ts';
 
 /** Field sizes (height 32 · 36 · 40 · 44). The field family has no xl. */
-export type FieldSize = Exclude<Size2, 'xl'>;
+export type FieldSize = Exclude<Size, 'xl'>;
 
 // Focus never changes the fill and never draws the grey focus-field hairline (owner 2026-11-27, light mode): the field keeps
 // its resting face and edge and adds the focus ring (--cs-focus), as Textarea does. outline and solid draw the ring with their

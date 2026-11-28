@@ -3,14 +3,20 @@ import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent, ty
 import { cn } from '../../lib/cn.ts';
 import { clamp } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import {
   gradientStripBarVariants, gradientStripFrameVariants, gradientStripStemVariants, gradientStripStopVariants, gradientStripSwatchVariants, gradientStripVariants,
 } from './gradient-editor-strip.variants.ts';
 
 export interface GradientStop { position: number; color: string }
 
-export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'onChange' | 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'onChange' | 'children'> {
+  /** Emphasis of the bar edge: outline (default), solid, soft or ghost. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner radius of the strip; the bar follows it. Unset keeps sm. */
+  radius?: Radius | undefined;
+  /** Bar height step: xs, sm, md (default) and lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** aria-label of the stop handle index (1-based). Required; no built-in default. */
   stopLabel: (index: number) => string;
   /** Color stops: position 0-100 (whole percent) and a CSS color. */

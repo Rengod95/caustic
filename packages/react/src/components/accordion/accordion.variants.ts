@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gap2Class } from '../../lib/common-props.ts';
+import { gapClass } from '../../lib/common-props.ts';
 
 // Foundation 2.0 (D8). Axes: variant (flush, separated, or a card emphasis solid / subtle / soft / outline / ghost),
-// radius (BlockRadius2: items are containers, no full), shadow (floating only, a card may lift), size
+// radius (BlockRadius: items are containers, no full), shadow (floating only, a card may lift), size
 // (header row height) and gap (space between items; auto = 8 on cards, none on flush rows).
 // flush and separated are the accordion's own looks. Every card emphasis turns each item into a card with the card corners.
 // Classes are literal names so Tailwind sees them.
@@ -24,7 +24,7 @@ const CARD_VARIANTS = ['separated', 'solid', 'subtle', 'soft', 'outline', 'ghost
 export const accordionVariants = cva('grid w-full', {
   variants: {
     variant: { flush: '', separated: '', solid: '', subtle: '', soft: '', outline: '', ghost: '' },
-    gap: gap2Class,
+    gap: gapClass,
   },
   compoundVariants: CARD_VARIANTS.map(variant => ({ variant, gap: 'auto' as const, className: 'gap-gap-sm' })),
   defaultVariants: { variant: 'flush', gap: 'auto' },

@@ -3,7 +3,7 @@ import { Check, X } from '../../icons/index.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radius2Class, type Radius2, type Tone2 } from '../../lib/common-props.ts';
+import { radiusClass, type Radius, type Tone } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { categoryKey, type CategoryIndex, type CategoryKind } from '../../lib/category.ts';
 import {
@@ -20,11 +20,11 @@ export interface ChipProps extends Omit<ComponentProps<'button'>, 'children' | '
   /** Emphasis: soft (default), solid (ink), subtle (soft with a 1px tone edge), outline, ghost, dashed (add-new) or surface (token form). */
   variant?: ChipVariant;
   /** Status hue. Emphasis is ink, so neutral (default) carries no status. category takes one of the nine category hues, chosen with category, for a plugin kind or group; never for a status. */
-  tone?: Tone2 | 'category';
+  tone?: Tone | 'category';
   /** The hue of tone category: 1 to 9 (1 green … 9 pink), or a kind: inject cobalt, hook yellow, drive purple, tool green, block neutral. Unset is blue. Ignored unless tone is category. */
   category?: CategoryIndex | CategoryKind;
   /** Corner radius. full (default) is the pill; any smaller radius is the token form (sm: removable references). */
-  radius?: Radius2;
+  radius?: Radius;
   /** Height: xs 20px, sm 24px (default). */
   size?: ChipSize;
   /** Leading icon. */
@@ -61,8 +61,8 @@ export function Chip({
   // A chip is a toggle OR removable, never both: a toggle chip ignores onRemove (a button cannot contain the × button).
   const removable = onRemove !== undefined && !toggle;
   const interactive = toggle || onClick !== undefined;
-  const hue: Tone2 | 'category' = tone ?? 'neutral';
-  const corner: Radius2 = radius ?? 'full';
+  const hue: Tone | 'category' = tone ?? 'neutral';
+  const corner: Radius = radius ?? 'full';
   // The token form is any corner below full (the removable reference). The pill is full.
   const token = corner !== 'full';
   const sz = toSize(size);
@@ -70,7 +70,7 @@ export function Chip({
   // Category: the hue of the index or kind (blue when unset). block is the neutral kind, so it takes the neutral classes.
   const key = hue === 'category' ? categoryKey(category) : undefined;
   const hueClass = key !== undefined && key !== 'block' ? chipCategoryClass(emphasis, key) : '';
-  const colour: Tone2 | 'category' = hue === 'category' && hueClass === '' ? 'neutral' : hue;
+  const colour: Tone | 'category' = hue === 'category' && hueClass === '' ? 'neutral' : hue;
 
   const content = (
     <>
@@ -107,7 +107,7 @@ export function Chip({
     'data-size': sz,
     'data-live': live || undefined,
     'aria-busy': live || undefined,
-    className: cn(chipVariants({ variant: emphasis, tone: colour, size: sz, removable, token, interactive }), hueClass, radius2Class[corner], className),
+    className: cn(chipVariants({ variant: emphasis, tone: colour, size: sz, removable, token, interactive }), hueClass, radiusClass[corner], className),
   };
 
   if (interactive) {

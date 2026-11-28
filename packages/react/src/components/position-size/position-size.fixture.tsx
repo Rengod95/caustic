@@ -38,7 +38,7 @@ export default defineFixture({
   ),
   examples: {
     'position-and-size': () => (
-      <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-3">
+      <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-md">
         <section className="grid content-start gap-8 border-b border-border-subtle p-12">
           <div className="flex items-center justify-between text-caption font-medium text-text-tertiary uppercase">
             <span>Frame</span>
@@ -51,7 +51,7 @@ export default defineFixture({
           <PositionSize defaultValue={value} labels={labels} widthMode="fill" heightMode="hug" lockRatio />
         </section>
         <section className="grid content-start gap-8 p-12">
-          <Menu inline aria-label="Width sizing" className="min-w-0 glass-shadow-3">
+          <Menu inline aria-label="Width sizing" className="min-w-0 glass-shadow-md">
             <MenuItem icon={<MoveHorizontal />} end={<span className="tabular-nums">640</span>}>Fixed width</MenuItem>
             <MenuItem icon={<Minimize2 />}>Hug contents</MenuItem>
             <MenuItem selected icon={<Check />}>Fill container</MenuItem>

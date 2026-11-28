@@ -2,7 +2,7 @@
 import { Minus, Plus } from '../../icons/index.ts';
 import type { ComponentProps, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Variant2 } from '../../lib/common-props.ts';
+import type { Variant } from '../../lib/common-props.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
 import type { CommittedValueDraft } from '../number-field/use-committed-value.ts';
@@ -11,7 +11,7 @@ import { numberStepperButtonVariants, numberStepperControlVariants, numberSteppe
 
 export interface NumberStepperProps extends Omit<ComponentProps<'input'>, 'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled' | 'min' | 'max' | 'step'> {
   /** Field emphasis: outline (default, the form field), subtle, soft, solid or ghost. */
-  variant?: Variant2 | undefined;
+  variant?: Variant | undefined;
   /** Field height 32 · 36 · 40 · 44 (xs · sm · md · lg), the field family. Default md. */
   size?: FieldSize | undefined;
   /** The number, or null for no value: the field is empty and shows `placeholder` (a selection whose values differ shows its own text there). */

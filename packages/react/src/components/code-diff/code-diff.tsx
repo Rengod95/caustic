@@ -2,7 +2,7 @@
 import { FileCode, Plus } from '../../icons/index.ts';
 import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { type BlockRadius2, type Size2 } from '../../lib/common-props.ts';
+import { type BlockRadius, type Size } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import {
   codeDiffActions, codeDiffBody, codeDiffContent, codeDiffFilename, codeDiffHeader, codeDiffIcon, codeDiffLine,
@@ -13,7 +13,7 @@ export type CodeDiffKind = 'context' | 'add' | 'remove';
 export type CodeDiffSyntax = 'keyword' | 'string' | 'property' | 'comment';
 
 /** The code sizes: the card has no xl step. */
-type CodeSize = Exclude<Size2, 'xl'>;
+type CodeSize = Exclude<Size, 'xl'>;
 
 export interface CodeDiffLineProps extends Omit<ComponentProps<'span'>, 'children'> {
   /** add = success wash with a + sign; remove = danger wash with a − sign. */
@@ -54,7 +54,7 @@ export interface CodeDiffTokenProps extends ComponentProps<'span'> {
 
 /**
  * variant is the card emphasis: outline (the default: the surface with the inset edge) or ghost. size steps the line height and the code type (default md: 20px). radius is the card corner
- * (BlockRadius2, default md).
+ * (BlockRadius, default md).
  */
 export interface CodeDiffProps extends Omit<ComponentProps<'figure'>, 'children'> {
   /** Accessible name of the figure. */
@@ -72,7 +72,7 @@ export interface CodeDiffProps extends Omit<ComponentProps<'figure'>, 'children'
   /** Card emphasis: outline (default) or ghost. */
   variant?: 'outline' | 'ghost';
   /** Card corner radius (default md). */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Line height and code type. */
   size?: CodeSize;
   /** CodeDiffLine elements. */

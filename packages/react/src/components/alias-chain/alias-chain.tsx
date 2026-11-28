@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Gap2 } from '../../lib/common-props.ts';
+import type { Gap } from '../../lib/common-props.ts';
 import { ArrowRight } from '../../icons/index.ts';
 import { Badge } from '../badge/badge.tsx';
 import { aliasChainArrowVariants, aliasChainChipPadding, aliasChainItemVariants, aliasChainResolvedClass, aliasChainVariants } from './alias-chain.variants.ts';
@@ -12,7 +12,7 @@ export interface AliasChainProps extends Omit<ComponentProps<'ol'>, 'children'> 
   /** Chip height and type, and the arrow size: xs 18 / sm 20 / md 24 / lg 28. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Space between an arrow and the chip it leads into: auto 6 or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
-  gap?: Gap2;
+  gap?: Gap;
   /** Accessible name of the chain. */
   'aria-label': string;
 }

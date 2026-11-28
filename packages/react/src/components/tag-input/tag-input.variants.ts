@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { gap2Class, radius2Class } from '../../lib/common-props.ts';
+import { gapClass, radiusClass } from '../../lib/common-props.ts';
 
 // The field family: the look of Input, with the tags in a wrapping row.
 // variant is the field face. Two custom properties hold its colours: --field-edge (the outline and subtle edge) and
@@ -35,9 +35,9 @@ export const tagInputVariants = cva(
         md: 'min-h-field-md py-tag-input-pad-md',
         lg: 'min-h-field-lg px-10 py-8 text-body font-medium',
       },
-      radius: radius2Class,
+      radius: radiusClass,
       // Space between the tags. auto is the tag gap of 4.
-      gap: { ...gap2Class, auto: 'gap-4' },
+      gap: { ...gapClass, auto: 'gap-4' },
     },
     defaultVariants: { variant: 'outline', size: 'md', radius: 'md', gap: 'auto' },
   },

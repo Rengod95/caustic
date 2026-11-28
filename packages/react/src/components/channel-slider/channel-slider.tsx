@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Size, Variant } from '../../lib/common-props.ts';
 import { clamp, parseHex, rgbToHex, type Rgb } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { hexFieldClass, useHexField } from '../../hooks/use-hex-field.ts';
@@ -16,7 +16,7 @@ export interface OklchValue { l: number; c: number; h: number }
 /** The rows the editor shows: OKLCH channels, HSL channels, or one hex field. The value is OKLCH in every space. */
 export type ChannelSpace = 'oklch' | 'hsl' | 'hex';
 
-export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'>, Pick<CommonProps, 'variant' | 'size'> {
+export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
   /** Controlled color: l 0–1, c 0–0.37, h 0–360. */
   value?: OklchValue;
   defaultValue?: OklchValue;
@@ -33,6 +33,10 @@ export interface ChannelSliderProps extends Omit<ComponentProps<'div'>, 'onChang
   /** Footnote under the rows. */
   note?: ReactNode;
   disabled?: boolean;
+  /** Emphasis of the space switch: solid (default), soft, outline or ghost. */
+  variant?: Exclude<Variant, 'subtle'>;
+  /** Swatch, readout and row size: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'>;
 }
 
 const DEFAULT: OklchValue = { l: 0.66, c: 0.17, h: 42 };

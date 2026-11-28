@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /** The tree: a grid with a 4px row gap (owner 2026-10-27: 1px was too tight; filled rows now read apart). Relative, because
  *  the drag ghost is positioned inside it. Container-level props live here: indent (the depth step of every row). Row-level
@@ -11,12 +12,12 @@ export const layerTreeVariants = cva('relative grid gap-4 font-ui text-body text
   defaultVariants: { indent: 'md' },
 });
 
-/** Common radius (lib/common-props): the tree is frameless, so the rows (hover, selection, drop shapes) take it. Unset keeps md. */
+/** Common radius (lib/common-props): the tree is frameless, so the rows (hover, selection, drop shapes) take it. Unset keeps sm, the rows' own corner. */
 export const layerTreeRowRadiusVariants = cva('', {
   variants: {
-    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: '', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
-  defaultVariants: { radius: 'md' },
+  defaultVariants: { radius: 'sm' },
 });
 
 /**

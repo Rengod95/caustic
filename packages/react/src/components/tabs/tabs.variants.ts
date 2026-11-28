@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class, type Size2 } from '../../lib/common-props.ts';
+import { gapClass, radiusClass, type Size } from '../../lib/common-props.ts';
 
 // Axes (FOUNDATION D8). Tabs are not floating, so they take no elevation.
 // variant underline is component-specific: text tabs on a hairline, one 2px bar under the selected tab. subtle, soft and ghost are
@@ -8,7 +8,7 @@ import { gap2Class, radius2Class, type Size2 } from '../../lib/common-props.ts';
 const TABS_VARIANTS = ['underline', 'subtle', 'soft', 'ghost'] as const;
 export type TabsVariant = (typeof TABS_VARIANTS)[number];
 /** Trigger heights: sm 28, md 34 (tab-h, default), lg 40. There is no xs or xl. */
-export type TabsSize = Extract<Size2, 'sm' | 'md' | 'lg'>;
+export type TabsSize = Extract<Size, 'sm' | 'md' | 'lg'>;
 
 // The root sets the --tab-* slots of the selected tab: bar (the underline and the sliding thumb), soft (pill fill), text and
 // edge (the subtle pill's 1px inside edge). Ink only: the bar is surface.inverse, the pill fill surface.muted, the text text,
@@ -26,7 +26,7 @@ export const tabsListVariants = cva('relative group/tabs-list flex', {
       ghost: '',
     },
     // Space between triggers (D8 gap axis). auto: 20 on underline, 4 between pills.
-    gap: gap2Class,
+    gap: gapClass,
   },
   compoundVariants: [
     { gap: 'auto', variant: 'underline', className: 'gap-20' },
@@ -59,7 +59,7 @@ export const tabsTriggerVariants = cva(
         lg: 'h-control-xl text-body font-medium',
       },
       // The pill corner. Underline tabs draw none: the list passes 'none' for them.
-      radius: radius2Class,
+      radius: radiusClass,
     },
     defaultVariants: { variant: 'underline', size: 'md', radius: 'sm' },
   },

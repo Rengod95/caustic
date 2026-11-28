@@ -2,17 +2,23 @@
 import { ChevronRight, Ellipsis } from '../../icons/index.ts';
 import { Children, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton, type IconButtonProps } from '../icon-button/icon-button.tsx';
 import { breadcrumbCurrent, breadcrumbIcon, breadcrumbItem, breadcrumbSeparator, breadcrumbVariants } from './breadcrumb.variants.ts';
 
-type TrailProps = Pick<CommonProps, 'radius' | 'size'>;
+type TrailProps = { radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined };
 const TrailCtx = createContext<TrailProps>({});
 
-/** Common props: variant styles the whole row (ghost = bare, default), radius the row and item corners, size type and padding. */
-export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+/** Common props: variant styles the whole row (ghost = bare, default), radius the item corners (the row takes one step more), size type and padding. */
+export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label'> {
   /** Landmark label; supplied by the consumer (no built-in text). */
   'aria-label': string;
+  /** The face of the whole row: ghost (default) = no face; soft = a muted surface; outline = a 1px border; solid = a raised bar. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of the items. Unset keeps sm for the items and md for the row. */
+  radius?: Radius | undefined;
+  /** Type and padding. Unset keeps md. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent. */
   children?: ReactNode;
 }
@@ -24,15 +30,19 @@ export function Breadcrumb({ 'aria-label': ariaLabel, variant, radius, size, cla
     <TrailCtx.Provider value={{ radius, size }}>
       <nav data-slot="breadcrumb" aria-label={ariaLabel} className={cn(breadcrumbVariants({ variant, size, radius }), className)} {...props}>
         <ol data-slot="breadcrumb-list" className="contents">
-          {entries.map((entry, i) => (
+          {entries.map((entry, i) => {
+            const next = entries[i + 1];
             // The ancestor right before the current page is the likeliest way back: it reads one step stronger (data-parent).
-            <li key={i} className="group/crumb contents" data-parent={isValidElement(entries[i + 1]) && (entries[i + 1] as { type?: unknown }).type === BreadcrumbCurrent ? true : undefined}>
-              {i > 0 && (
-                <span data-slot="breadcrumb-separator" aria-hidden="true" className={breadcrumbSeparator()}><ChevronRight /></span>
-              )}
-              {entry}
-            </li>
-          ))}
+            const parent = isValidElement(next) && next.type === BreadcrumbCurrent;
+            return (
+              <li key={i} className="group/crumb contents" data-parent={parent ? true : undefined}>
+                {i > 0 && (
+                  <span data-slot="breadcrumb-separator" aria-hidden="true" className={breadcrumbSeparator()}><ChevronRight /></span>
+                )}
+                {entry}
+              </li>
+            );
+          })}
         </ol>
       </nav>
     </TrailCtx.Provider>

@@ -1,15 +1,25 @@
 'use client';
-import { Children, createContext, isValidElement, useContext, type ComponentProps, type ReactElement, type ReactNode } from 'react';
+import { Children, cloneElement, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { buttonGroupSeparatorVariants, buttonGroupVariants } from './button-group.variants.ts';
 
-const GroupCtx = createContext<{ size: Size }>({ size: 'md' });
+type GroupSize = Exclude<Size, 'xl'>;
 
-/** Common props: variant / radius style the track; size steps the items and the separator. */
-export interface ButtonGroupProps extends ComponentProps<'div'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+const GroupCtx = createContext<{ size: GroupSize }>({ size: 'md' });
+
+const itemSlot = { 'data-slot': 'button-group-item' };
+
+/** Common props: variant and radius style the track; size steps the items and the separator. */
+export interface ButtonGroupProps extends ComponentProps<'div'> {
+  /** The track: soft (default, the neutral track), solid (an opaque surface), outline (a 1px border) or ghost (no track). */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of the track. Unset keeps md. */
+  radius?: Radius | undefined;
+  /** Steps the items that set no size of their own, and the separator. Unset keeps md. */
+  size?: GroupSize | undefined;
   /** Names the group (aria-label), e.g. "Align". */
   'aria-label'?: string;
   /** IconButton or Button elements, with ButtonGroupSeparator between runs. */
@@ -25,10 +35,9 @@ export function ButtonGroup({ variant, radius, size, className, children, ...pro
   // Items take the group slot and, unless they set their own, the group size. Wrapped items (a Tooltip around an
   // IconButton) keep their own size and still get the track's hover through the direct-child rule.
   const items = Children.map(children, child => {
-    if (!isValidElement(child) || (child.type !== IconButton && child.type !== Button)) return child;
-    const el = child as ReactElement<ComponentProps<typeof IconButton>>;
-    const Item = el.type as typeof IconButton;
-    return <Item {...el.props} data-slot="button-group-item" size={el.props.size ?? step} />;
+    if (!isValidElement<ComponentProps<typeof IconButton>>(child)) return child;
+    if (child.type !== IconButton && child.type !== Button) return child;
+    return cloneElement(child, { ...itemSlot, size: child.props.size ?? step });
   });
   return (
     <GroupCtx.Provider value={{ size: step }}>
@@ -46,7 +55,7 @@ export function ButtonGroup({ variant, radius, size, className, children, ...pro
 
 export type ButtonGroupSeparatorProps = ComponentProps<'span'>;
 
-/** Vertical hairline between two runs of actions (left / center / right | top / middle / bottom). */
+/** Vertical hairline between two runs of actions (left, center, right | top, middle, bottom). */
 export function ButtonGroupSeparator({ className, ...props }: ButtonGroupSeparatorProps) {
   const { size } = useContext(GroupCtx);
   return <span data-slot="button-group-separator" aria-hidden className={cn(buttonGroupSeparatorVariants({ size }), className)} {...props} />;

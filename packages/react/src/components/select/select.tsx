@@ -4,7 +4,7 @@ import { Check } from '../../icons/index.ts';
 import { Children, createContext, isValidElement, useContext, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import type { Size2, Variant2 } from '../../lib/common-props.ts';
+import type { Size, Variant } from '../../lib/common-props.ts';
 import type { Variants } from 'motion/react';
 import { AnimatePresence, DUR, EASE, motion, useIsPresent } from '../../lib/motion.ts';
 import { surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
@@ -16,8 +16,8 @@ import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-tr
 import { selectCheckVariants, selectOptionVariants, selectTriggerVariants } from './select.variants.ts';
 
 /** The field-family sizes: trigger heights xs 32 · sm 36 · md 40 · lg 44 (the control xl is not a field size). */
-type SelectSize = Exclude<Size2, 'xl'>;
-type SelectVariant = Variant2;
+type SelectSize = Exclude<Size, 'xl'>;
+type SelectVariant = Variant;
 interface SelectContextValue { inline: boolean; value: string; choose: (value: string) => void; size: SelectSize | undefined; reduced: boolean }
 const SelectContext = createContext<SelectContextValue>({ inline: false, value: '', choose: () => {}, size: undefined, reduced: false });
 const GroupContext = createContext<string | undefined>(undefined);

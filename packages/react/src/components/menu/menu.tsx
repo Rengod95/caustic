@@ -2,7 +2,7 @@
 import * as DM from '@radix-ui/react-dropdown-menu';
 import { createContext, useCallback, useContext, useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Radius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { AnimatePresence, motion, useIsPresent } from '../../lib/motion.ts';
 import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
@@ -35,11 +35,11 @@ export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect'
 
 export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir'> {
   /** Surface emphasis: solid (default), subtle, soft, outline or ghost. Subtle is the soft surface with a 1px inside edge. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius of the surface. Default md. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Elevation of the surface. Default md; a ghost menu defaults to none. */
-  shadow?: Shadow2;
+  shadow?: Shadow;
   /** Height and type of every MenuItem. Default md. */
   size?: MenuSize;
   open?: boolean;

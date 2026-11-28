@@ -72,7 +72,7 @@ export interface CornerRadiusProps extends Omit<ComponentProps<'div'>, 'defaultV
   /** Unit suffix of the radius fields. Default px; a unit-less radius passes null. */
   unit?: string | null | undefined;
   /** Stack gap step (xs 8, sm 12, md 14, lg 16); the fields keep their control size. */
-  size?: Size | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
 }
 
 const flagged = (flags: boolean | CornerRadiusFieldFlags | undefined, field: CornerRadiusField) => flags === true || (typeof flags === 'object' && flags[field] === true);

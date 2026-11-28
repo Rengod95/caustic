@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { gap2Class, radius2Class } from '../../lib/common-props.ts';
+import { gapClass, radiusClass, shadowFlatClass, sizeNoneClass } from '../../lib/common-props.ts';
 
 // Choice tiles. A bare grid of equal tiles that invert when chosen. Every tile reads the common props:
 //   solid   the raised face (surface-raised; an ink face would look chosen)
@@ -17,7 +17,7 @@ export type ChoiceTilesSelection = 'invert' | 'tint';
 export const choiceTilesVariants = cva('grid w-full', {
   variants: {
     columns: { '1': 'grid-cols-1', '2': 'grid-cols-2', '3': 'grid-cols-3', '4': 'grid-cols-4', '5': 'grid-cols-5' },
-    gap: gap2Class,
+    gap: gapClass,
   },
   compoundVariants: [{ gap: 'auto', className: 'gap-6' }],
   defaultVariants: { columns: '4', gap: 'auto' },
@@ -49,9 +49,9 @@ export const choiceTilesItemVariants = cva(
         true: 'gap-6 [&_[data-slot=choice-tiles-title]]:font-medium',
       },
       variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
-      radius: radius2Class,
-      size: { xs: '', sm: '', md: '', lg: '' },
-      shadow: { none: '', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      radius: radiusClass,
+      size: sizeNoneClass,
+      shadow: shadowFlatClass,
       selection: {
         invert: 'aria-checked:not-disabled:bg-surface-inverse aria-checked:not-disabled:text-text-inverse aria-checked:not-disabled:[&_[data-slot^=choice-tiles-]]:text-text-inverse aria-[checked=false]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
         // The chosen tile takes a 1px inside edge; the tint rule below sets its wash and edge.

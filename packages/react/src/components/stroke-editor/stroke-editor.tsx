@@ -2,7 +2,7 @@
 import { ArrowRight, ArrowRightToLine, Circle, CircleDot, CornerUpRight, Menu, Minus, Octagon, SlidersHorizontal, Square } from '../../icons/index.ts';
 import { useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -96,7 +96,13 @@ export type StrokeEditorDraft =
   | { field: 'dashPattern'; text: string; value: number[] | null; error: 'empty' | 'syntax' | 'range' | null; dirty: boolean }
   | { field: 'color'; draft: PaintWellDraft };
 
-export interface StrokeEditorProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface StrokeEditorProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  /** Emphasis of the section container: ghost (default, none), soft, outline or solid. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of the section container. A composite takes no full corner. */
+  radius?: BlockRadius | undefined;
+  /** Gap between the three sections: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   value?: StrokeValue | undefined;
   defaultValue?: StrokeValue | undefined;
   /** true disables every control; a record disables the named fields. */

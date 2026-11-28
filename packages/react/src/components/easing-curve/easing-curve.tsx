@@ -58,7 +58,7 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** K2e: one field commits; return false to reject. */
   onFieldCommit?: ((change: EasingCurveChange) => boolean | void) | undefined;
   /** Stack gap step (xs 8, sm 12, md 14, lg 16); the graph and the field keep their size. */
-  size?: Size | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
 }
 
 const POINT_LABELS = ['x1', 'y1', 'x2', 'y2'] as const;

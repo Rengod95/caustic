@@ -4,7 +4,7 @@ import { ChevronDown } from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { BlockRadius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { NumberField, type NumberFieldDraft, type NumberFieldProps } from '../number-field/number-field.tsx';
 import {
   sliderBarsVariants, sliderBarVariants, sliderChevronVariants, sliderControlVariants, sliderDotsVariants, sliderEndsVariants, sliderFieldVariants,
@@ -15,7 +15,7 @@ import {
 type Track = 'gradient' | 'alpha' | 'ruler';
 type Form = 'dots' | 'bars';
 /** The emphasis variants, the slider's own tracks and the two compact discrete forms. */
-export type SliderVariant = Exclude<Variant2, 'subtle'> | Track | Form;
+export type SliderVariant = Exclude<Variant, 'subtle'> | Track | Form;
 
 /** NumberField props the row passes through to its field; the value, bounds and value model come from the Slider. */
 export type SliderFieldOptions = Omit<NumberFieldProps,
@@ -25,11 +25,11 @@ export interface SliderProps extends Omit<ComponentProps<typeof S.Root>, 'value'
   /** Track: solid (default), soft, outline, ghost, the own tracks gradient, alpha and ruler, or the discrete forms dots and bars. */
   variant?: SliderVariant;
   /** Status colour of the range, the ruler line and knob. neutral (default) is ink. */
-  tone?: Tone2;
+  tone?: Tone;
   /** Corner of the track. Unset keeps the track's own corner. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Row height and bar: xs, sm, md (default) or lg. */
-  size?: Exclude<Size2, 'xl'>;
+  size?: Exclude<Size, 'xl'>;
   value?: number;
   defaultValue?: number;
   onValueChange?: (value: number) => void;

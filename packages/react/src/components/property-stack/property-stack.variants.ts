@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass, shadowFlatClass, sizeNoneClass } from '../../lib/common-props.ts';
 
 /**
  * A titled stack is a padded section with a hairline under it (none on the last one). Common props (owner
@@ -9,8 +10,8 @@ import { cva } from 'class-variance-authority';
 export const propertyStackVariants = cva('grid content-start gap-8 border-b border-border-subtle bg-inherit p-12 last:border-b-0', {
   variants: {
     variant: { solid: 'bg-surface-raised', soft: 'bg-surface-muted', outline: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]', ghost: '' },
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    radius: radiusClass,
+    shadow: shadowFlatClass,
     size: { xs: 'gap-6 p-8', sm: 'gap-8 p-10', md: '', lg: 'gap-12 p-16' },
   },
   defaultVariants: { variant: 'ghost', radius: 'none', shadow: 'none', size: 'md' },
@@ -22,8 +23,8 @@ export const propertyStackVariants = cva('grid content-start gap-8 border-b bord
  */
 export const propertyStackBareVariants = cva('', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
-    shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
+    radius: radiusClass,
+    shadow: shadowFlatClass,
   },
   defaultVariants: { radius: 'none', shadow: 'none' },
 });
@@ -37,7 +38,7 @@ export const propertyStackListVariants = cva('', {
   variants: {
     kind: { paint: 'grid gap-8', effect: 'flex flex-col gap-4' },
     bare: { true: '', false: '' },
-    size: { xs: '', sm: '', md: '', lg: '' },
+    size: sizeNoneClass,
   },
   compoundVariants: [
     { kind: 'effect', bare: true, size: 'xs', className: 'gap-0' },

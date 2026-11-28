@@ -1,13 +1,15 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass, shadowClass } from '../../lib/common-props.ts';
 
 /**
  * Floating thick-glass panel. The glass utility gives its days' focus gap the panel material, not surface.base.
  * Common props (lib/common-props.ts); each axis' default is the own look and adds no class:
  *   variant  the panel: solid = thick glass (own); soft = the muted fill; outline = no fill and a 1px border;
  *            ghost = no panel (inline in a host surface).
- *   radius / shadow the panel (2xl, elevation 4). size: the day cells, xs 28, sm 32, md 36 (own), lg 40.
+ *   radius / shadow the panel (md, elevation lg). The glass shadow sets the material's shadow with the box shadow beside it.
+ *            size: the day cells, xs 28, sm 32, md 36 (own), lg 40.
  */
-export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 rounded-md p-12 text-text', {
+export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 p-12 text-text', {
   variants: {
     // The own look is the thick glass; every other variant is a plain opaque fill (no glass, so no ordering fight
     // between the glass utility and the fill or edge utilities). Ghost has neither a fill nor an edge.
@@ -17,13 +19,15 @@ export const calendarVariants = cva('relative grid w-calendar max-w-full gap-8 r
       outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: 'bg-transparent shadow-none',
     },
-    radius: {
-      none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-      xl: 'rounded-md', '2xl': '', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
+    radius: radiusClass,
+    shadow: {
+      none: `${shadowClass.none} [--cs-shadow:none]`,
+      sm: `glass-shadow-sm ${shadowClass.sm}`,
+      md: `glass-shadow-md ${shadowClass.md}`,
+      lg: `glass-shadow-lg ${shadowClass.lg}`,
     },
-    shadow: { none: 'shadow-none [--cs-shadow:none]', '1': 'glass-shadow-1 shadow-1', '2': 'glass-shadow-2 shadow-2', '3': 'glass-shadow-3 shadow-3', '4': 'glass-shadow-4 shadow-4', '5': 'glass-shadow-5 shadow-5' },
   },
-  defaultVariants: { variant: 'solid', radius: '2xl', shadow: '4' },
+  defaultVariants: { variant: 'solid', radius: 'md', shadow: 'lg' },
 });
 
 export const calendarHeaderVariants = cva('flex items-center justify-between px-2');

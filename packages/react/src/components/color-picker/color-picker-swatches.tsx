@@ -2,7 +2,7 @@
 import { Check } from '../../icons/index.ts';
 import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { colorPickerSwatchCheckVariants, colorPickerSwatchDotVariants, colorPickerSwatchVariants, colorPickerSwatchesVariants } from './color-picker-swatches.variants.ts';
 
@@ -16,8 +16,14 @@ export interface SwatchItem {
   token?: boolean;
 }
 
-export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface ColorPickerSwatchesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'> {
   items: SwatchItem[];
+  /** Swatch frame: outline (default, a hairline on each swatch), solid (bare colour), soft (hairline on a tray) or ghost (hairline under the pointer). */
+  variant?: Exclude<Variant, 'subtle'>;
+  /** Swatch corner radius, by radius token (default sm). */
+  radius?: Radius;
+  /** Gap between swatches: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'>;
   /** Controlled id of the picked swatch. */
   value?: string;
   defaultValue?: string;

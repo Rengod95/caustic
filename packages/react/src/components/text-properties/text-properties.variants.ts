@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // variant is the section container: ghost = none (the specimen, the inspector panel draws it); soft = neutral.well fill;
 // outline = border.subtle hairline; solid = surface.raised fill; the three containers pad 12px. size steps the row gap;
@@ -12,8 +13,8 @@ export const textPropertiesVariants = cva('flex min-w-0 flex-col gap-8 font-ui',
       solid: 'bg-surface-raised p-12',
     },
     size: { xs: 'gap-4', sm: 'gap-6', md: '', lg: 'gap-12' },
-      // The default key keeps the component's own corner (''); every other key sets that token (the radiusClass names of common-props.ts, written out so Tailwind, which scans ./components only, generates them).
-      radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    // The section has no corner of its own, so the default none (square) renders as before.
+    radius: radiusClass,
   },
   defaultVariants: { variant: 'ghost', size: 'md', radius: 'none' },
 });

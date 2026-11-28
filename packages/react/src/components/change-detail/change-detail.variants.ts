@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /** The list. variant and size are set here and reach every item (variant: the kind tags; size: type and row height). */
 export const changeDetailVariants = cva('m-0 grid list-none p-0', {
@@ -12,7 +13,7 @@ export const changeDetailVariants = cva('m-0 grid list-none p-0', {
 /** Explicit radius of the list, applied after it so an explicit value wins. */
 export const changeDetailShapeVariants = cva('', {
   variants: {
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
   defaultVariants: { radius: 'none' },
 });

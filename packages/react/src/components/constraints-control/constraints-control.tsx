@@ -2,7 +2,7 @@
 import { Check, MoveHorizontal, MoveVertical } from '../../icons/index.ts';
 import { useId, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, type CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
@@ -43,9 +43,15 @@ const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true }
 
 /**
  * Common props (lib/common-props.ts): variant = the box (default soft: the sunken well with the subtle hairline), size = the
- * edge pin stroke (xs 2px, sm 3px, md 4px, lg 5px), radius = box corners (default lg). The on pins are solid neutral ink.
+ * edge pin stroke (xs 2px, sm 3px, md 4px, lg 5px), radius = box corners (default md). The on pins are solid neutral ink.
  */
-export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'> {
+  /** Box emphasis: soft (default, the sunken well with a hairline), outline, solid or ghost. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Box corner radius, by radius token (default md). */
+  radius?: Radius | undefined;
+  /** Edge pin stroke: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Controlled constraints. */
   value?: Constraints | undefined;
   /** Uncontrolled initial constraints. */
@@ -86,7 +92,7 @@ export function ConstraintsControl({
     <div data-slot="constraints-control" role="group" aria-label={labels.group} aria-disabled={disabled === true || undefined} className={cn(constraintsControlVariants(), className)} {...props}>
       <div
         data-slot="constraints-control-box"
-        className={cn(constraintsBoxVariants({ variant }), radius && radius !== 'lg' && radiusClass[radius])}
+        className={cn(constraintsBoxVariants({ variant, radius }))}
       >
         <span data-slot="constraints-control-frame" aria-hidden className={constraintsFrameVariants()} />
         {pins.map(p => {

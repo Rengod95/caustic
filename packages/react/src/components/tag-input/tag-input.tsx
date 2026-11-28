@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Gap2, Radius2 } from '../../lib/common-props.ts';
+import type { Gap, Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -31,9 +31,9 @@ export interface TagInputProps extends Omit<ComponentProps<'input'>, 'value' | '
   /** Field face: outline (default), subtle or soft. */
   variant?: TagInputVariant;
   /** Field corner by radius token. */
-  radius?: Radius2;
+  radius?: Radius;
   /** Space between the tags: auto (4) or a gap token. */
-  gap?: Gap2;
+  gap?: Gap;
   /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
   size?: TagInputSize;
 }

@@ -2,7 +2,7 @@
 import { Copy } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   listDescriptionAction, listDescriptionFrameVariants, listDescriptionRow, listDescriptionTerm, listDescriptionValue, listDescriptionValueText, listDescriptionVariants,
@@ -29,9 +29,9 @@ export interface ListDescriptionRowProps extends Omit<ComponentProps<'div'>, 'ch
 
 export interface ListDescriptionProps extends ComponentProps<'dl'> {
   /** Surface emphasis: outline (default), subtle, soft, solid or ghost. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius of the surface; unset keeps md. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Whole-row size: minimum height, the padding above and below the separator, and the type. */
   size?: ListDescriptionSize;
   /** Width of the term column: auto (140, default), sm 96, md 128, lg 160. */

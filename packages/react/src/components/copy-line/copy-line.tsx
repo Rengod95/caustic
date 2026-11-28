@@ -2,7 +2,7 @@
 import { useEffect, useState, type ComponentProps, type CSSProperties } from 'react';
 import { Check, Copy } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Radius2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Radius } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   codeBlockFrameVariants, codeBlockTextVariants, copyLineText, copyLineVariants, type CopyLineVariant,
@@ -49,7 +49,7 @@ export interface CopyLineProps extends Omit<ComponentProps<'div'>, 'children' | 
   /** Well emphasis: subtle, soft (default), outline or ghost. */
   variant?: CopyLineVariant;
   /** Corner radius of the well. A single piece, so full (a pill) is allowed. */
-  radius?: Radius2;
+  radius?: Radius;
 }
 
 /** One line of copyable text: a sunken well with mono text and a copy button at the end. */
@@ -88,7 +88,7 @@ export interface CodeBlockProps extends Omit<ComponentProps<'div'>, 'children' |
   /** Well emphasis: subtle, soft (default), outline or ghost. */
   variant?: CopyLineVariant;
   /** Corner radius of the well. A block, so no full corner. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** false (default) keeps each line whole and scrolls sideways; true wraps the lines. */
   wrap?: boolean;
   /** Maximum height in px. Taller code scrolls vertically. Default 240. */

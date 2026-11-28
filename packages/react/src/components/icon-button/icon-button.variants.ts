@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 import { categoryEdgeClass, categoryFaceClass, categoryInkClass, categorySolidClass, categoryOnSolidClass } from '../../lib/category.ts';
-import { subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // The variant is the emphasis and the tone its status colour (lib/common-props). ghost neutral is the quiet
 // default; solid neutral is the ink action (surface-inverse, text-inverse). Hover and pressed are the fill-hover and
@@ -92,9 +92,7 @@ export const iconButtonToggleVariants = cva('', {
   defaultVariants: { variant: 'ghost' },
 });
 
-/** Radius (2.0 names), applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
+/** Radius token (lib/common-props), applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
 export const iconButtonFrameVariants = cva('', {
-  variants: {
-    radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
-  },
+  variants: { radius: radiusClass },
 });

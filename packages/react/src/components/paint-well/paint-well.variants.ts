@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /**
  * The paint row and its message: a bare column (variant ghost, the default). Common props this row supports: solid, soft
@@ -13,7 +14,7 @@ export const paintWellVariants = cva('flex min-w-0 flex-col gap-8', {
       outline: 'p-6 inset-ring inset-ring-border',
       ghost: '',
     },
-    radius: { none: '', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
   defaultVariants: { variant: 'ghost', radius: 'none' },
 });
@@ -42,7 +43,7 @@ export const paintWellAlphaVariants = cva('', {
 
 /**
  * Bound (owner 2026-10-28, proposal A): the hex and alpha columns become one token chip row, not a field, so a bound
- * paint does not look editable: the accent chip look (accent.soft fill, a 1px accent.border edge, lg radius like the
+ * paint does not look editable: the accent chip look (accent.soft fill, a 1px accent.border edge, md radius like the
  * fields), the Badge (link icon and the token path, in the parent family) and Detach inside at its end. Disabled is
  * colour; reserved keeps the look and sets aria-busy.
  */
@@ -54,6 +55,6 @@ export const paintWellTokenVariants = cva([
 
 /**
  * The error message (owner 2026-10-28): one thin row in a box, no glyph. danger.soft fill with a 1px danger.border edge,
- * the fields' lg radius, 8px inline and 2px block padding around hint text in danger.text (22px, a control-sm row).
+ * the fields' md radius, 8px inline and 2px block padding around hint text in danger.text (22px, a control-sm row).
  */
 export const paintWellMessageVariants = cva('animate-rise flex min-h-control-sm items-center rounded-md bg-danger-wash px-8 py-2 text-caption text-danger-text inset-ring inset-ring-danger-edge');

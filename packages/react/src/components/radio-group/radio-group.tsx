@@ -2,11 +2,11 @@
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { Gap2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { Gap, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { radioGroupVariants, radioIndicatorVariants, radioItemVariants, radioLabelVariants, radioNameVariants } from './radio-group.variants.ts';
 
 /** The circle has no xl step. */
-type RadioSize = Exclude<Size2, 'xl'>;
+type RadioSize = Exclude<Size, 'xl'>;
 
 /** stop: value of the one item in the Tab order (the checked enabled item, else the first enabled one); undefined before layout. */
 interface Ctx {
@@ -14,8 +14,8 @@ interface Ctx {
   select: (v: string) => void;
   disabled: boolean;
   stop: string | null | undefined;
-  tone: Tone2 | undefined;
-  variant: Variant2 | undefined;
+  tone: Tone | undefined;
+  variant: Variant | undefined;
   size: RadioSize | undefined;
 }
 const RadioCtx = createContext<Ctx | null>(null);
@@ -23,15 +23,15 @@ const RadioCtx = createContext<Ctx | null>(null);
 /** tone, variant and size apply to every item: tone and variant colour the checked circle, size steps it. */
 export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
   /** Space between items: auto (the size's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
-  gap?: Gap2;
+  gap?: Gap;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   disabled?: boolean;
   orientation?: 'horizontal' | 'vertical';
   /** Colour of the checked circle. neutral is ink; a status tone takes the status colour. */
-  tone?: Tone2;
-  variant?: Variant2;
+  tone?: Tone;
+  variant?: Variant;
   size?: RadioSize;
 }
 

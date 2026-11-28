@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // size steps the type and the row gap (md, the specimen size). The token names and the raw values set their own monospace.
 export const tokenDiffVariants = cva('grid grid-cols-[1fr_auto_auto_auto] items-center gap-y-4', {
@@ -30,7 +31,7 @@ export const tokenDiffLeaderVariants = cva(
 export const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through font-mono', {
   variants: {
     variant: { soft: '', solid: '', outline: '', ghost: '' },
-    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
   compoundVariants: [
     { variant: 'soft', className: 'bg-danger-wash text-danger-text' },
@@ -44,7 +45,7 @@ export const tokenDiffArrowVariants = cva('ml-8 text-text-tertiary');
 export const tokenDiffToVariants = cva('ml-8 rounded-xs px-4 no-underline font-mono', {
   variants: {
     variant: { soft: '', solid: '', outline: '', ghost: '' },
-    radius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: '', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+    radius: radiusClass,
   },
   compoundVariants: [
     { variant: 'soft', className: 'bg-success-wash text-success-text' },

@@ -2,7 +2,7 @@
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Tone2 } from '../../lib/common-props.ts';
+import type { Tone } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
@@ -20,7 +20,7 @@ export interface AlertAction {
 
 export interface AlertProps extends ComponentProps<'div'> {
   /** Status; also selects the default icon and the live-region role (danger = alert). */
-  tone?: Tone2 | undefined;
+  tone?: Tone | undefined;
   /**
    * outline (default) = the surface with the status edge, text ink and the status icon; subtle = the status wash fill with
    * the status text and a 1px status edge; soft = the same wash without the edge; ghost = no fill and no edge, the status
@@ -48,7 +48,7 @@ export interface AlertProps extends ComponentProps<'div'> {
   onDismiss?: (() => void) | undefined;
 }
 
-const defaultIcon: Record<Tone2, ReactNode> = { neutral: <Info />, info: <Info />, success: <CircleCheck />, warning: <TriangleAlert />, danger: <CircleAlert /> };
+const defaultIcon: Record<Tone, ReactNode> = { neutral: <Info />, info: <Info />, success: <CircleCheck />, warning: <TriangleAlert />, danger: <CircleAlert /> };
 
 /**
  * Notice inside a card, panel or form.
@@ -58,7 +58,7 @@ export function Alert({
   tone, variant, size, icon, actions, action, dismissible = false, dismissLabel, onDismiss,
   className, children, ...props
 }: AlertProps) {
-  const t: Tone2 = tone ?? 'info';
+  const t: Tone = tone ?? 'info';
   const v = variant ?? 'outline';
   const hasActions = (actions?.length ?? 0) > 0;
   const hasAction = action != null || hasActions;

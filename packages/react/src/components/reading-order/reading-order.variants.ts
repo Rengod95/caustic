@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 /** The sequence: an ordered list with a 2px gap and no list styling. */
 export const readingOrderVariants = cva('m-0 grid list-none gap-2 p-0 font-ui');
@@ -30,13 +31,10 @@ export const readingOrderRowVariants = cva(
         outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:bg-fill-hover',
         ghost: 'bg-transparent hover:bg-fill-hover',
       },
-      radius: {
-        none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
-        xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
-      },
+      radius: radiusClass,
       size: { xs: 'h-control-sm text-caption', sm: 'h-control-md text-body', md: 'h-menu-item text-body', lg: 'h-control-xl text-body' },
     },
-    defaultVariants: { variant: 'ghost', radius: 'md', size: 'md' },
+    defaultVariants: { variant: 'ghost', radius: 'sm', size: 'md' },
   },
 );
 

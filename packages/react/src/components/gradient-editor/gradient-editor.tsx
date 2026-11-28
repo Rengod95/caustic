@@ -122,9 +122,9 @@ export interface GradientEditorProps extends Omit<ComponentProps<'div'>, 'defaul
   /** K2e: one field commits; return false to reject. */
   onFieldCommit?: ((change: GradientChange) => boolean | void) | undefined;
   /** Face of every field inside the editor (the angle, the stop positions and colors, the start and end): solid, soft, outline (default) or ghost, the Input faces. */
-  variant?: Variant | undefined;
+  variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Gap between the canvas and the stop list: xs 8, sm 12, md 16, lg 20; the controls keep their size. */
-  size?: Size | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
 }
 
 const wrapAngle = (n: number) => ((Math.round(n) % 360) + 360) % 360;
@@ -141,7 +141,7 @@ const flagged = (flags: boolean | GradientEditorFieldFlags | undefined, field: G
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true } as const;
 
 interface StopHexFieldProps {
-  variant: Variant;
+  variant: Exclude<Variant, 'subtle'>;
   label: string;
   placeholder: string | undefined;
   color: string;
@@ -517,7 +517,7 @@ export function GradientEditor({
           {stopsMixed ? (
             <div data-slot="gradient-editor-row" data-mixed className={gradientRowVariants()}>
               <span data-slot="gradient-editor-row-mixed" className="col-span-3 flex items-center gap-6 px-6 text-small italic text-text-secondary">
-                <ColorWell size="sm" mixed aria-hidden />
+                <ColorWell size="sm" color={null} aria-hidden />
                 {labels.mixed}
               </span>
             </div>
@@ -538,7 +538,7 @@ export function GradientEditor({
                 />
               </div>
               <div data-slot="gradient-editor-row-well" className="inline-flex" {...wrap('stopColor')}>
-                <ColorWell size="sm" color={s.color} mixed={isMixed('stopColor')} aria-hidden />
+                <ColorWell size="sm" color={isMixed('stopColor') ? null : s.color} aria-hidden />
               </div>
               <div data-slot="gradient-editor-row-hex" className="min-w-0" {...fwrap('stopColor', fkey('stopColor', i))}>
                 <StopHexField

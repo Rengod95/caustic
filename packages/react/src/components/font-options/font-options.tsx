@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2 } from '../../lib/common-props.ts';
+import type { Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { NumberField } from '../number-field/number-field.tsx';
 import { Slider } from '../slider/slider.tsx';
@@ -23,7 +23,7 @@ export interface FontOptionsProps extends Omit<ComponentProps<'div'>, 'defaultVa
   disabled?: boolean;
   onValueChange?: (value: FontOptionsValue) => void;
   /** Corner radius of the sample stage (default lg). */
-  radius?: Radius2 | undefined;
+  radius?: Radius | undefined;
 }
 
 const DEFAULT_VALUE: FontOptionsValue = { axes: { wght: 600, opsz: 36 } };

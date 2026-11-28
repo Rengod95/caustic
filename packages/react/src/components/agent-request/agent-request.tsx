@@ -2,7 +2,7 @@
 import { Check, MessageCircleQuestion, ShieldCheck, X } from '../../icons/index.ts';
 import { Fragment, useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -17,7 +17,7 @@ import {
 export type { AgentRequestKind, AgentRequestStatus };
 
 /** The sizes of the request: its padding, type and action buttons. */
-export type AgentRequestSize = Exclude<Size2, 'xl'>;
+export type AgentRequestSize = Exclude<Size, 'xl'>;
 
 /** One outcome button. primary = the confirming action (ink); secondary = the quiet alternative; danger = the refusal. */
 export interface AgentRequestAction {
@@ -34,8 +34,8 @@ export const agentRequestDefaultActions: Record<AgentRequestKind, AgentRequestAc
   permission: [{ id: 'deny', label: 'Deny', tone: 'danger' }, { id: 'always', label: 'Always for this project', tone: 'secondary' }, { id: 'once', label: 'Allow once', tone: 'primary' }],
 };
 
-/** The corner each kind takes when `radius` is unset (a composite takes BlockRadius2, never full). */
-const kindRadius: Record<AgentRequestKind, BlockRadius2> = { proposal: 'md', review: 'lg', permission: 'md', question: 'md' };
+/** The corner each kind takes when `radius` is unset (a composite takes BlockRadius, never full). */
+const kindRadius: Record<AgentRequestKind, BlockRadius> = { proposal: 'md', review: 'lg', permission: 'md', question: 'md' };
 
 export interface AgentRequestProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** proposal (plan mode: orb, "Proposal: " lead-in, footer band), review (floating panel: orb, count title), permission (shield tile) or question (the agent asks; info tile, free body for the choices). */
@@ -45,13 +45,13 @@ export interface AgentRequestProps extends Omit<ComponentProps<'div'>, 'title'> 
   /** pending = the question; answered, allowed or denied collapse it into the one-line record (no actions). */
   status?: AgentRequestStatus;
   /** Status colour: the edge (proposal, review), the tile (permission, question, record) and the soft faces. Unset follows the kind: neutral (proposal, review), warning (permission), info (question), success (record), neutral (denied record). */
-  tone?: Tone2;
+  tone?: Tone;
   /** Emphasis. Unset = solid. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner of the root. Unset keeps the kind's own: proposal md, review lg, permission and question md. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Elevation of the root. A floating review panel takes lg unless set; the resting kinds keep their hairline unless a level is set, which takes its place. */
-  shadow?: Shadow2;
+  shadow?: Shadow;
   /** Padding, type and action buttons. */
   size?: AgentRequestSize;
   /** The request (proposal: the plan name after "Proposal: "), or the outcome on the record. */
@@ -88,11 +88,11 @@ export function AgentRequest({
   const prefix = record ? '' : (lead ?? (kind === 'proposal' ? 'Proposal' : ''));
   // question wears the permission card (tile, md radius, compact inset) with an info tile; a record is the permission card too.
   const k: AgentRequestKind = record ? 'permission' : kind;
-  const v: Variant2 = variant ?? 'solid';
-  const tone: Tone2 = toneProp ?? (record ? (status === 'denied' ? 'neutral' : 'success') : kind === 'question' ? 'info' : kind === 'permission' ? 'warning' : 'neutral');
-  const r: BlockRadius2 = radius ?? kindRadius[k];
+  const v: Variant = variant ?? 'solid';
+  const tone: Tone = toneProp ?? (record ? (status === 'denied' ? 'neutral' : 'success') : kind === 'question' ? 'info' : kind === 'permission' ? 'warning' : 'neutral');
+  const r: BlockRadius = radius ?? kindRadius[k];
   // A floating review panel takes its height shadow; ghost drops it. The resting kinds keep their hairline.
-  const sh: Shadow2 = shadow ?? (k === 'review' && v !== 'ghost' ? 'lg' : 'none');
+  const sh: Shadow = shadow ?? (k === 'review' && v !== 'ghost' ? 'lg' : 'none');
   const list = record ? [] : (actions ?? agentRequestDefaultActions[kind]);
 
   let skin: string;

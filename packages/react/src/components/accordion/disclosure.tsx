@@ -1,6 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
-import type { BlockRadius2, Size2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Size } from '../../lib/common-props.ts';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx';
 
 export interface DisclosureProps {
@@ -16,9 +16,9 @@ export interface DisclosureProps {
   defaultOpen?: boolean | undefined;
   onOpenChange?: ((open: boolean) => void) | undefined;
   /** Header row height and type: xs 28, sm 32 (default), md 44, lg 48 with larger type. */
-  size?: Exclude<Size2, 'xl'> | undefined;
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Corner radius of the header hover fill. Default sm. */
-  radius?: BlockRadius2 | undefined;
+  radius?: BlockRadius | undefined;
   disabled?: boolean | undefined;
   /** The folded content. Animated with the Collapse motion; unmounted while closed. */
   children?: ReactNode;

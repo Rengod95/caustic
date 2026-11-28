@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import { categoryKey, categoryTagClass, type CategoryIndex, type CategoryKind } from '../../lib/category.ts';
 import {
@@ -10,15 +10,15 @@ import {
 
 export interface BadgeProps extends ComponentProps<'span'> {
   /** Colour family. neutral is ink; the status tones carry their own wash, solid, edge and text. category takes one of the nine category hues, chosen with category, for a plugin kind or group; never for a status. */
-  tone?: Tone2 | 'category';
+  tone?: Tone | 'category';
   /** The hue of tone category: 1 to 9 (1 green … 9 pink), or a kind: inject cobalt, hook yellow, drive purple, tool green, block neutral. Unset is blue. Ignored unless tone is category. */
   category?: CategoryIndex | CategoryKind;
   /** Emphasis: soft (default) tinted fill, subtle (the same fill with a 1px tone edge), solid fill, outline edge or ghost text. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius: full (pill) by default, xs is the square tag. Mono and lead default to sm. */
-  radius?: Radius2;
+  radius?: Radius;
   /** Height and type: xs 18, sm 20 (default), md 24, lg 28. */
-  size?: Exclude<Size2, 'xl'>;
+  size?: Exclude<Size, 'xl'>;
   /** Leading icon (with mono: the token kind icon, 12px tertiary). */
   icon?: ReactNode;
   /** Leading status mark: a 1.5px ring in the tone colour (the on colour on a solid badge). Never a solid disc. */
@@ -39,16 +39,16 @@ const present = (n: ReactNode) => n != null && n !== false;
 export function Badge({
   tone: toneProp, variant: variantProp, radius: radiusProp, category, size, icon, dot = false, swatch, mono = false, lead, className, children, ...props
 }: BadgeProps) {
-  const tone: Tone2 | 'category' = toneProp ?? 'neutral';
-  const variant: Variant2 = variantProp ?? 'soft';
+  const tone: Tone | 'category' = toneProp ?? 'neutral';
+  const variant: Variant = variantProp ?? 'soft';
   const sz = size ?? 'xs';
   const hasLead = present(lead);
   // The mono and lead forms keep their own sm corner unless a radius is given.
-  const radius: Radius2 | undefined = radiusProp ?? (mono || hasLead ? 'sm' : undefined);
+  const radius: Radius | undefined = radiusProp ?? (mono || hasLead ? 'sm' : undefined);
   // Category: the hue of the index or kind (blue when unset). block is the neutral kind, so it takes the neutral classes.
   const key = tone === 'category' ? categoryKey(category) : undefined;
   const hueClass = key !== undefined && key !== 'block' ? (mono ? badgeCategoryMonoClass[key] : categoryTagClass(variant, key)) : '';
-  const colour: Tone2 | 'category' = tone === 'category' && hueClass === '' ? 'neutral' : tone;
+  const colour: Tone | 'category' = tone === 'category' && hueClass === '' ? 'neutral' : tone;
   const root = mono
     ? badgeMonoVariants({ tone: colour, variant, radius: radius ?? 'sm', size: sz })
     : badgeVariants({ tone: colour, variant, radius, size: sz, lead: hasLead });

@@ -5,7 +5,7 @@ import { cn } from '../../lib/cn.ts';
 import { Badge } from '../badge/badge.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Select, SelectHeading, SelectOption } from '../select/select.tsx';
-import type { CommonProps, Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import {
   inspectorBindingsActionVariants, inspectorBindingsAddVariants, inspectorBindingsContextVariants, inspectorBindingsFrameVariants, inspectorBindingsGlyphVariants,
   inspectorBindingsNameVariants, inspectorBindingsPropertyIconVariants, inspectorBindingsPropertyVariants, inspectorBindingsRowVariants, inspectorBindingsSelectorVariants,
@@ -13,7 +13,7 @@ import {
 } from './inspector-bindings.variants.ts';
 
 /** The stack's common props, read by its rows. */
-interface BindingsStyle { variant?: Variant | undefined; radius?: Radius | undefined; size?: Size | undefined }
+interface BindingsStyle { variant?: Exclude<Variant, 'subtle'> | undefined; radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined }
 const BindingsContext = createContext<BindingsStyle>({});
 
 export interface BindingOption { value: string; label: ReactNode; disabled?: boolean | undefined; group?: string | undefined }
@@ -60,7 +60,13 @@ export interface InspectorBindingsRowProps extends Omit<ComponentProps<'div'>, '
   onPick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-export interface InspectorBindingsProps extends ComponentProps<'div'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface InspectorBindingsProps extends ComponentProps<'div'> {
+  /** Emphasis of the bound-token selectors: soft (default), solid, outline or ghost. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner radius of the cards: every row and the add row. Unset keeps md. */
+  radius?: Radius | undefined;
+  /** Row height and type step: xs, sm, md (default) and lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Label of the add row ("Bind a property"). Required; no built-in default. */
   addLabel: ReactNode;
   /** Disables the add row. */

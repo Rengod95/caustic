@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 
 // The card: clipped, code voice. variant is the card emphasis and has two values: outline (the default) is the surface with
 // a 1px inset border-subtle edge; ghost has neither fill nor edge. The card takes no status colour of its own. radius is the
-// card corner (BlockRadius2, md by default). size steps the line height and the code type. The diff tints are status washes:
+// card corner (BlockRadius, md by default). size steps the line height and the code type. The diff tints are status washes:
 // success for added, danger for removed, the sign in the matching text colour. Radius is a variant too.
 export const codeDiffVariants = cva('m-0 max-w-full min-w-0 overflow-hidden font-mono text-text', {
   variants: {

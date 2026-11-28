@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority';
+import { radiusClass } from '../../lib/common-props.ts';
 
 // ColorPicker.Swatches. The part's common props map onto axes with their own names (swatchVariant, swatchGap, swatchRadius)
 // so they do not shadow the ColorPicker root axes. The token dot takes the neutral graphic colour (--dot-solid).
@@ -30,8 +31,8 @@ export const colorPickerSwatchVariants = cva(
         soft: 'inset-ring inset-ring-swatch-edge',
         ghost: 'hover:inset-ring hover:inset-ring-swatch-edge',
       },
-      // The default key keeps the own swatch corner (sm); every other key sets that radius token.
-      swatchRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
+      // The default (sm) is the base corner of the swatch; every other token sets its own radius class.
+      swatchRadius: radiusClass,
     },
     defaultVariants: { swatchVariant: 'outline', swatchRadius: 'sm' },
   },

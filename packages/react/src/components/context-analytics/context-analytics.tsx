@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { type BlockRadius2, type Size2, type Variant2 } from '../../lib/common-props.ts';
+import { type BlockRadius, type Size, type Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   contextAnalyticsComposition, contextAnalyticsLegend, contextAnalyticsLegendItem, contextAnalyticsLegendSwatch,
@@ -13,7 +13,7 @@ import {
 export type ContextAnalyticsSeries = 'scene' | 'tokens' | 'transcript' | 'tools' | 'free';
 
 /** The chart sizes: the figure has no xl step. */
-type ChartSize = Exclude<Size2, 'xl'>;
+type ChartSize = Exclude<Size, 'xl'>;
 
 export interface ContextAnalyticsRoundData {
   /** Share of the window used by the round (0-100). */
@@ -31,7 +31,7 @@ export interface ContextAnalyticsSegmentData {
 }
 
 /** Column look and corners from the figure's common props. */
-const RoundCtx = createContext<{ variant?: Variant2 | undefined; radius?: BlockRadius2 | undefined }>({});
+const RoundCtx = createContext<{ variant?: Variant | undefined; radius?: BlockRadius | undefined }>({});
 
 const COLUMNS = 12;
 
@@ -72,7 +72,7 @@ export function ContextAnalyticsSegment({ series = 'scene', value = 0, className
 
 /**
  * variant is the round columns (default soft, the neutral track). size steps the rounds height and the composition bar
- * thickness (default md: 80 and 10). radius is the column corners (BlockRadius2, default sm). The series colours are data.
+ * thickness (default md: 80 and 10). radius is the column corners (BlockRadius, default sm). The series colours are data.
  * The share figure on the summary row is text.
  */
 export interface ContextAnalyticsProps extends Omit<ComponentProps<'figure'>, 'children'> {
@@ -100,9 +100,9 @@ export interface ContextAnalyticsProps extends Omit<ComponentProps<'figure'>, 'c
   /** Right summary text. */
   share?: ReactNode;
   /** The round columns: solid (ink), subtle (track with an edge), soft (track, default), outline (hairline), ghost (no column). */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius of the round columns (default sm). */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Row size: rounds height and bar thickness. */
   size?: ChartSize;
 }

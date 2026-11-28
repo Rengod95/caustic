@@ -59,7 +59,7 @@ export default defineFixture({
     toasts: () => (
       <>
         <Toast inline title="Published v2.4" description="orbit-pay.caustic.app" actionLabel="Open" />
-        <Toast inline tone="neutral" title="Dark variant ready" description="14 tokens derived · 0 contrast issues" actionLabel="Review" />
+        <Toast inline tone="neutral" title="Dark variant ready" description="14 tokens derived, 0 contrast issues" actionLabel="Review" />
         <Button variant="outline" size="sm" iconStart={<Bell />} className="w-full">Show a toast</Button>
       </>
     ),

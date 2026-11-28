@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
 
 // ListRowButton: one list line that is a whole button. It takes the option-row scale (optionRowSize: xs 32, sm 36,
@@ -36,7 +36,7 @@ export const listRowButtonVariants = cva(
       danger: { true: 'text-danger-text', false: 'text-text' },
       variant: { subtle: '', soft: '', outline: '', ghost: '' },
       size: optionRowSize,
-      radius: radius2Class,
+      radius: radiusClass,
     },
     compoundVariants: [
       { variant: 'ghost', danger: false, className: `bg-transparent ${HOVER} ${SELECTED}` },

@@ -1,10 +1,11 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { radiusClass, shadowClass } from '../../lib/common-props.ts';
 
 // One surface, shared by Dialog (centre only) and Sheet (right, left, bottom), and two frames. The placement axis is internal:
 // Dialog has no placement prop (round 3), Sheet passes it through DialogSurface.
-// - frame "compact": the parts-only centred dialog (padded stack, 10px gap); width steps 280 · 320 · 480 · 640.
+// - frame "compact": the parts-only centred dialog (padded stack, 10px gap); width steps 280, 320, 480 or 640.
 // - frame "sectioned": header, scrolling body and footer bands. Used when the title prop is given (the former Modal,
-//   width steps 320 · 380 · 480 · 640) and always for the edge placements (the former Sheet).
+//   width steps 320, 380, 480 or 640) and always for the edge placements (the former Sheet).
 // The frame is not a prop; DialogSurface derives it (placement !== 'center' || title given).
 // Foundation 2.0: the surface is opaque (surface-raised) and lifted by one height shadow (axis shadow: none, sm, md, lg;
 // lg default). Axes: placement, size, radius, shadow, pad. radius unset keeps the placement radius (centre and right: lg
@@ -26,8 +27,8 @@ export const dialogVariants = cva(
       // Compact frame inset set by the padding prop (unset keeps the compact inset). Declared after frame and the xs compound so it wins.
       pad: { '10': '', '12': '', '14': '', '16': '', '20': '' },
       size: { xs: '', sm: '', md: '', lg: '' },
-      radius: { none: 'rounded-none', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl', full: 'rounded-full' },
-      shadow: { none: 'shadow-none', sm: 'shadow-sm', md: 'shadow-md', lg: 'shadow-lg' },
+      radius: radiusClass,
+      shadow: shadowClass,
     },
     compoundVariants: [
       // Centred widths: the compact frame keeps the Dialog steps (xs adds the compact inset), the sectioned frame the Modal steps.

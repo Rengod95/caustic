@@ -4,7 +4,7 @@ import {
 } from '../../icons/index.ts';
 import { useRef, useState, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { Button } from '../button/button.tsx';
@@ -70,7 +70,13 @@ export interface TextPropertiesLabels {
   mixed: string;
 }
 
-export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  /** Section emphasis: ghost (default, no fill), soft (sunken), outline (hairline) or solid (raised). */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of the section: none (default), xs, sm, md, lg or xl. */
+  radius?: BlockRadius | undefined;
+  /** Row gap of the section: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   value?: TextPropertiesValue | undefined;
   defaultValue?: TextPropertiesValue | undefined;
   /** Number of style runs in the layer; the notice is shown when it is greater than 1. */

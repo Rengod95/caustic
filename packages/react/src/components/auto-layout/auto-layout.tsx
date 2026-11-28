@@ -2,7 +2,7 @@
 import { ArrowDown, ArrowRight, Check, LayoutGrid, Move, MoveHorizontal, MoveVertical, Plus, Space } from '../../icons/index.ts';
 import { useId, useState, type ComponentProps, type CSSProperties, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -97,7 +97,9 @@ const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-reserved': true }
 const mixedSwitch = { role: 'button', 'aria-pressed': 'mixed', 'aria-checked': undefined } as const;
 
 /** The bare block (no face of its own); size steps its spacing. */
-export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'size'> {
+export interface AutoLayoutProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  /** Spacing between and inside the columns. Unset keeps md (16 / 12). */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Controlled layout. */
   value?: AutoLayoutValue | undefined;
   /** Uncontrolled initial layout: the specimen state. */
@@ -388,7 +390,7 @@ function LayoutChoice<T extends string>({ label, options, value, mixed, mixedLab
           id={listId} data-slot="auto-layout-listbox" role="listbox" aria-label={label}
           data-state={list.present ? 'open' : 'closed'} inert={!list.present || undefined} aria-hidden={!list.present || undefined}
           onAnimationEnd={e => { if (!list.present && e.target === e.currentTarget) presence.exited(list.key); }}
-          className="absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-2 data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top"
+          className="absolute inset-x-0 top-full z-10 mt-4 grid gap-px rounded-md bg-surface p-4 text-small font-medium text-text shadow-md data-[state=open]:animate-enter data-[state=closed]:animate-exit data-[state=closed]:pointer-events-none enter-scale origin-top"
         >
           {options.map(([v, name]) => (
             <button

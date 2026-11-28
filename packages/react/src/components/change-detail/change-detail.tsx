@@ -2,16 +2,19 @@
 import { ArrowRight } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import {
   changeDetailArrowVariants, changeDetailFromVariants, changeDetailItemVariants, changeDetailKindVariants, changeDetailPathVariants,
   changeDetailShapeVariants, changeDetailSwatchVariants, changeDetailToVariants, changeDetailValuesVariants, changeDetailVariants,
 } from './change-detail.variants.ts';
 
 /** variant / size of the list, read by every item. */
-const ChangeDetailContext = createContext<{ variant?: Variant; size?: Size }>({});
+const ChangeDetailContext = createContext<{ variant?: Exclude<Variant, 'subtle'>; size?: Exclude<Size, 'xl'> }>({});
 
-export interface ChangeDetailProps extends ComponentProps<'ul'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface ChangeDetailProps extends ComponentProps<'ul'> {
+  variant?: Exclude<Variant, 'subtle'>;
+  radius?: BlockRadius;
+  size?: Exclude<Size, 'xl'>;
   /** Accessible name of the list. */
   'aria-label'?: string;
 }

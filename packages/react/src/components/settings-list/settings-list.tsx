@@ -2,7 +2,7 @@
 import { createContext, useContext, useId, type ComponentProps, type ReactNode } from 'react';
 import { CircleCheck, Info, TriangleAlert } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Gap2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
 import {
   settingsListDescriptionVariants, settingsListEndVariants, settingsListHeaderVariants, settingsListSectionVariants, settingsListSurfaceVariants,
   settingsListTitleRowVariants, settingsListTitleVariants, settingsNoteActionVariants, settingsNoteIconVariants, settingsNoteTextVariants,
@@ -31,11 +31,11 @@ export interface SettingsListProps extends Omit<ComponentProps<'section'>, 'titl
   /** aria-label of the section when there is no title. */
   label?: string;
   /** Surface emphasis: outline (default), solid, subtle, soft or ghost. */
-  variant?: Variant2;
+  variant?: Variant;
   /** Corner radius of the surface; md by default. */
-  radius?: BlockRadius2;
+  radius?: BlockRadius;
   /** Space between the rows; auto keeps them flush, divided by hairlines. */
-  gap?: Gap2;
+  gap?: Gap;
   /** Size of the rows; a row with its own size prop overrides it. */
   size?: SettingsSize;
   /** SettingsRow, SettingsNote or any node (a list, an empty state). */

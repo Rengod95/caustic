@@ -1,12 +1,15 @@
 'use client';
 import { useRef, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { angleDialHubVariants, angleDialNeedleVariants, angleDialTickVariants, angleDialVariants } from './angle-dial.variants.ts';
 
 /** Common props: variant and radius style the face, size sets the dial and the needle. */
-export interface AngleDialProps extends Omit<ComponentProps<'span'>, 'defaultValue' | 'onChange' | 'children' | 'aria-label'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface AngleDialProps extends Omit<ComponentProps<'span'>, 'defaultValue' | 'onChange' | 'children' | 'aria-label'> {
+  variant?: Exclude<Variant, 'subtle'>;
+  radius?: Radius;
+  size?: Exclude<Size, 'xl'>;
   /** aria-label of the slider ("Angle"). Required; no built-in default. */
   label: string;
   /** aria-valuetext from the angle. Without it the dial has no aria-valuetext. */

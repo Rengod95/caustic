@@ -3,7 +3,7 @@ import * as D from '@radix-ui/react-dialog';
 import { X } from '../../icons/index.ts';
 import { createContext, use, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Shadow2 } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -48,9 +48,9 @@ export interface DialogProps extends Omit<ComponentProps<typeof D.Content>, 'chi
    */
   padding?: DialogPadding | undefined;
   /** Corner radius of every corner; unset keeps lg (a bottom Sheet xl on top and lg below). */
-  radius?: BlockRadius2 | undefined;
+  radius?: BlockRadius | undefined;
   /** Height shadow of the surface; unset = lg. */
-  shadow?: Shadow2 | undefined;
+  shadow?: Shadow | undefined;
   /** Hairlines under the header and above the footer of the sectioned frame (off by default). */
   dividers?: boolean;
   open?: boolean;

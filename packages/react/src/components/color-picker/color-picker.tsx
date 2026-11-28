@@ -3,7 +3,7 @@ import * as P from '@radix-ui/react-popover';
 import { ChevronDown, Image as ImageIcon, Pipette, Plus, X } from '../../icons/index.ts';
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { radiusClass, shadowClass, type CommonProps } from '../../lib/common-props.ts';
+import { radiusClass, shadowClass, type Radius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { cssColor, hsvToHex, parseHex, rgbToHsv } from '../../lib/color-math.ts';
 import { resolveCssColor } from '../../lib/color-resolve.ts';
@@ -76,9 +76,18 @@ export interface ColorPickerLabels {
 /**
  * Common props (lib/common-props.ts): variant = the surface (default solid = the thick floating material; embedded
  * pickers default to ghost), size = the body padding and gaps (xs 6, sm 8, md 10, lg 12; the width stays 268), radius =
- * the corners (default 2xl), shadow = the elevation (default 4).
+ * the corners (default md), shadow = the elevation (default lg).
  */
-export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, Omit<CommonProps, 'tone'> {
+export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'> {
+  /** Emphasis of the surface: solid (default, the thick glass material), soft, outline or ghost (the embedded default). */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner radius, by radius token (default md). */
+  radius?: Radius | undefined;
+  /** Elevation, by shadow token (default lg). */
+  shadow?: Shadow | undefined;
+  /** Body padding and gaps: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
+
   /** Controlled color: hue 0-360, saturation and brightness 0-1, alpha 0-1. null is a mixed selection. */
   value?: ColorValue | null | undefined;
   defaultValue?: ColorValue | undefined;
@@ -264,7 +273,7 @@ export function ColorPicker({
   const surface = variant ?? (embedded ? 'ghost' : 'solid');
   const rootClass = cn(
     colorPickerVariants({ embedded, variant: surface, shadow, size }),
-    surface !== 'solid' && shadow && shadow !== '4' && shadowClass[shadow], radius && radius !== '2xl' && radiusClass[radius], className,
+    surface !== 'solid' && shadow && shadow !== 'lg' && shadowClass[shadow], radius && radius !== 'md' && radiusClass[radius], className,
   );
 
   return (

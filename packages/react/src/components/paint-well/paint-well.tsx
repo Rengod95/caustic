@@ -3,7 +3,7 @@ import { Link2, Unlink } from '../../icons/index.ts';
 import { useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import type * as React from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { Badge } from '../badge/badge.tsx';
@@ -44,7 +44,13 @@ export interface PaintWellDraft {
   dirty: boolean;
 }
 
-export interface PaintWellProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface PaintWellProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
+  /** Emphasis of the panel the row sits on: ghost (default, bare), solid, soft or outline. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of that panel. A composite takes no full corner. */
+  radius?: BlockRadius | undefined;
+  /** Height of the row and its swatch: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** Controlled paint: hex digits without # and alpha 0-100. */
   value?: PaintValue | undefined;
   /** Uncontrolled initial paint. */
@@ -147,8 +153,7 @@ export function PaintWell({
           <ColorWell
             aria-label={labels.well} className={paintWellSwatchVariants({ size })}
             aria-disabled={isDisabled('well') || undefined} aria-busy={isReserved('well') || undefined}
-            color={wellMixed ? undefined : wellColor}
-            mixed={wellMixed}
+            color={wellMixed ? null : wellColor}
             {...wellProps}
             onClick={(e: React.MouseEvent<HTMLButtonElement>) => { if (!wellInert) { anchorClick?.(e as unknown as React.MouseEvent<HTMLDivElement>); onWellClick?.(); } }}
           />

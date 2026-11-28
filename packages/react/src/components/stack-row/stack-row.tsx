@@ -2,13 +2,21 @@
 import { ChevronDown, ChevronUp, Eye, EyeOff, Minus } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   stackRowActionsVariants, stackRowControlVariants, stackRowLeadVariants, stackRowLabelVariants, stackRowMetaVariants, stackRowTitleVariants, stackRowVariants,
 } from './stack-row.variants.ts';
 
-export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hidden'>, Omit<CommonProps, 'tone'> {
+export interface StackRowProps extends Omit<ComponentProps<'div'>, 'title' | 'hidden'> {
+  /** Row emphasis: ghost (default, no fill until hover), soft, outline or solid. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of the row. A row takes no full corner. */
+  radius?: BlockRadius | undefined;
+  /** Elevation of the row: none (default), sm, md or lg. */
+  shadow?: Shadow | undefined;
+  /** Row height and label type: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** When the actions are visible. */
   actions?: 'hover' | 'always';
   /** Kind of the leading element. */

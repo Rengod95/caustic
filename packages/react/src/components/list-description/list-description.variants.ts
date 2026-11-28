@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority';
-import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
 // elevation, never glass. The variant is the surface emphasis; there is no status colour axis:
@@ -33,9 +33,9 @@ export const listDescriptionVariants = cva('m-0 grid w-full overflow-hidden font
   defaultVariants: { variant: 'outline', termWidth: 'auto', flush: false },
 });
 
-/** Radius of the surface (BlockRadius2), applied after its classes. Unset keeps md, the List surface corner. */
+/** Radius of the surface (BlockRadius), applied after its classes. Unset keeps md, the List surface corner. */
 export const listDescriptionFrameVariants = cva('', {
-  variants: { radius: radius2Class },
+  variants: { radius: radiusClass },
   defaultVariants: { radius: 'md' },
 });
 

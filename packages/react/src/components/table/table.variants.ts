@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
+import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // Axes (FOUNDATION D8). Shadow is not an axis: a table rests on its edge, and only floating things take a height shadow.
 // Row heights follow the row scale: md is row-md (32), the default.
@@ -24,7 +24,7 @@ export const tableVariants = cva('w-full overflow-hidden font-ui text-text', {
       soft: 'bg-bg-sunken',
       ghost: 'bg-transparent',
     },
-    radius: radius2Class,
+    radius: radiusClass,
   },
   defaultVariants: { variant: 'outline', radius: 'md' },
 });

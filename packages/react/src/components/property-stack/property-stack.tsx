@@ -2,7 +2,7 @@
 import { Grid2x2, Plus, X } from '../../icons/index.ts';
 import { Fragment, useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
 import { useFlip } from '../../hooks/use-flip.ts';
@@ -71,7 +71,15 @@ export interface PropertyStackLabels {
 export interface PropertyStackDraft extends NumberFieldDraft { field: 'opacity'; id: string }
 export type PropertyStackChange = { field: 'opacity'; id: string; value: number } | { field: 'visibility'; id: string; value: boolean };
 
-export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'title' | 'children' | 'onSelect'>, Omit<CommonProps, 'tone'> {
+export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'title' | 'children' | 'onSelect'> {
+  /** Emphasis of the section, or of every row when untitled: ghost (default), solid, soft or outline. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of the section, or of the bare list. A container takes no full corner. */
+  radius?: BlockRadius | undefined;
+  /** Elevation of the section, or of the bare list: none (default), sm, md or lg. */
+  shadow?: Shadow | undefined;
+  /** Section rhythm (padding and gap) of the section; the row size when untitled: xs, sm, md (default) or lg. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** paint: swatch lead, opacity field, actions on hover, rows 8px apart. effect: icon lead, no field, actions always, rows 4px apart. */
   kind?: PropertyStackKind | undefined;
   /** Section title ("Fill", "Fill, 3 selected"). Omitted: the bare list without a section or header. */
@@ -267,7 +275,7 @@ export function PropertyStack({
     <>
       <div data-slot="property-stack-summary" className="flex items-center justify-between gap-8 rounded-sm bg-bg-sunken px-8 py-6 text-small font-normal text-text">
         <span data-slot="property-stack-summary-label" className="flex items-center gap-8">
-          <ColorWell size="sm" mixed />
+          <ColorWell size="sm" color={null} />
           {labels.mixedPaints}
         </span>
         <Button data-slot="property-stack-replace" variant="ghost" size="xs" disabled={disabled === true} {...busy} onClick={() => { if (!all) onReplaceAll?.(); }}>{labels.replaceAll}</Button>

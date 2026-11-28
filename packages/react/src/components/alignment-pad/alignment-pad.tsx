@@ -1,7 +1,7 @@
 'use client';
 import { useRef, type ComponentProps, type KeyboardEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { CommonProps } from '../../lib/common-props.ts';
+import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { alignmentPadCell, alignmentPadMark, alignmentPadVariants } from './alignment-pad.variants.ts';
 
@@ -18,7 +18,13 @@ const POSITIONS: AlignmentPosition[] = [
 ];
 
 /** Common props: variant and radius style the well, size sets the pad box. */
-export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
+export interface AlignmentPadProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> {
+  /** soft (default) = the neutral well with its hairline; solid = an opaque surface; outline = the edge only; ghost = no well. */
+  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** Corner of the well. Unset keeps md. */
+  radius?: Radius | undefined;
+  /** Pad box: lg (default, 96px), md 72, sm 64, xs 48. */
+  size?: Exclude<Size, 'xl'> | undefined;
   /** aria-label of the group ("Alignment"). Required; no built-in default. */
   label: string;
   /** aria-label of each cell ("Top left" ...). Required; no built-in default. */
