@@ -276,6 +276,15 @@ export const size = {
     'menu-item': 30, 'menu-min': 220, 'listbox-max': 220,
     'popover-sm': 240, 'popover-md': 280, 'popover-arrow': 12,
     'calendar': 284, 'calendar-day': 36, 'icon-send': 15,
+    // Fixed geometry that sits off the spacing scale (G2 space-scale: a box dimension is a scale step or a named size).
+    'dial-tick': 3, 'app-tile-min': 132, 'auto-layout-h-c': 18, 'canvas-handle': 7, 'guide-arm': 9, 'rotate-handle-offset': 26,
+    'card-bleed-xs': 7, 'card-bleed-lg': 19, 'tile-h-lg': 76, 'tile-glyph-sm': 60, 'tile-glyph-md': 68, 'code-line-sm': 18,
+    'plane-thumb-active': 18, 'swatch-dot': 7, 'color-tile-xs': 104, 'color-tile-sm': 136, 'color-tile-md': 176, 'color-tile-lg': 224,
+    'composer-max-h': 240, 'thinking-max-h': 240, 'tool-call-max-h': 320, 'pin-stroke-sm': 3, 'pin-stroke-lg': 5,
+    'gradient-bar-md': 26, 'stop-handle': 18, 'kbd-icon-xs': 11, 'kbd-icon-md': 13, 'kbd-icon-lg': 15, 'tree-row-sm': 26,
+    'list-badge-w': 72, 'otp-caret-sm': 18, 'otp-caret-md': 22, 'otp-caret-lg': 26, 'paint-well-sm': 68, 'paint-well-md': 72,
+    'severity-bar': 3, 'order-badge': 18, 'slider-track-lg': 18, 'level-w': 3, 'level-0': 5, 'theme-swatches-h': 18, 'toast-line': 18,
+    'pad-box-md': 72, 'tree-pad-1': 24, 'tree-pad-2': 30, 'tree-pad-3': 36,
   },
   'hit-min': 24,
   // List rows (2.0): table rows are row-md.

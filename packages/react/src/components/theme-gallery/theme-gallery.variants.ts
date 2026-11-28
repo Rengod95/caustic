@@ -59,5 +59,5 @@ export const themeGalleryCaptionVariants = cva('text-small font-normal text-text
 /** The check of the checked card: an ink badge on the preview corner (top right, 8px in), 18px (size-check). */
 export const themeGalleryCheckVariants = cva('pointer-events-none absolute top-16 right-16 z-10 inline-grid size-check place-items-center rounded-full bg-surface-inverse text-text-inverse shadow-thumb-sm animate-pop [&_svg]:size-icon-sm');
 /** The dots sit in an 18px box, the line height of the name, so their centre is the name's. */
-export const themeGallerySwatchesVariants = cva('flex h-18 shrink-0 items-center');
+export const themeGallerySwatchesVariants = cva('flex h-theme-swatches-h shrink-0 items-center');
 export const themeGallerySwatchVariants = cva('size-12 rounded-full shadow-[0_0_0_1.5px_var(--cs-color-surface)] not-first:-ml-4');

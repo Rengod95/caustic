@@ -21,7 +21,7 @@ export const wellCardVariants = cva(
     variants: {
       size: {
         xs: 'p-2 [--well-b:2px]',
-        sm: 'p-3 [--well-b:3px]',
+        sm: 'p-4 [--well-b:4px]',
         md: 'p-4 [--well-b:4px]',
         lg: 'p-6 [--well-b:6px]',
       },
@@ -57,7 +57,7 @@ export const wellCardVariants = cva(
 export const wellCardHeaderVariants = cva([
   'flex items-center gap-12 px-8 pb-10 pt-6 [&_[data-slot=card-title]]:min-w-0 [&_[data-slot=card-title]]:flex-1 [&_[data-slot=card-title]]:text-text-secondary [&_[data-slot=card-title]]:font-normal [&_[data-slot=card-title]]:leading-18!',
   'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-6 group-data-[size=xs]/well:pt-4 group-data-[size=xs]/well:gap-8 group-data-[size=xs]/well:[&_[data-slot=card-title]]:text-small group-data-[size=xs]/well:[&_[data-slot=card-title]]:font-medium',
-  'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-8 group-data-[size=sm]/well:pt-5 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-medium',
+  'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-8 group-data-[size=sm]/well:pt-6 group-data-[size=sm]/well:gap-8 group-data-[size=sm]/well:[&_[data-slot=card-title]]:text-body group-data-[size=sm]/well:[&_[data-slot=card-title]]:font-medium',
   'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-14 group-data-[size=lg]/well:pt-8 group-data-[size=lg]/well:[&_[data-slot=card-title]]:text-title group-data-[size=lg]/well:[&_[data-slot=card-title]]:leading-20!',
 ]);
 
@@ -88,6 +88,6 @@ export const wellCardPanelVariants = cva(
 export const wellCardFooterVariants = cva([
   'flex flex-wrap items-center gap-8 px-8 pb-4 pt-8',
   'group-data-[size=xs]/well:px-4 group-data-[size=xs]/well:pb-2 group-data-[size=xs]/well:pt-4 group-data-[size=xs]/well:[&_[data-slot=card-meta]]:text-caption',
-  'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-3 group-data-[size=sm]/well:pt-6',
+  'group-data-[size=sm]/well:px-6 group-data-[size=sm]/well:pb-4 group-data-[size=sm]/well:pt-6',
   'group-data-[size=lg]/well:px-12 group-data-[size=lg]/well:pb-6 group-data-[size=lg]/well:pt-12 group-data-[size=lg]/well:[&_[data-slot=card-meta]]:text-body',
 ]);

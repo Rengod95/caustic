@@ -311,7 +311,7 @@ export const listTrayVariants = cva('absolute inset-y-0 end-0 flex');
  * overlay fill-hover / fill-pressed. The action has no status colour or variant: the tray is one neutral control.
  */
 export const listActionVariants = cva(
-  'relative grid w-72 flex-none cursor-pointer place-content-center place-items-center gap-2 border-0 bg-surface-inverse font-ui text-caption font-semibold text-text-inverse outline-none after:pointer-events-none after:absolute after:inset-0 hover:after:bg-fill-hover active:after:bg-fill-pressed focus-visible:shadow-focus',
+  'relative grid w-list-badge-w flex-none cursor-pointer place-content-center place-items-center gap-2 border-0 bg-surface-inverse font-ui text-caption font-semibold text-text-inverse outline-none after:pointer-events-none after:absolute after:inset-0 hover:after:bg-fill-hover active:after:bg-fill-pressed focus-visible:shadow-focus',
 );
 
 export const listActionIconVariants = cva('inline-flex size-icon-md shrink-0 items-center justify-center [&_svg]:size-icon-md');

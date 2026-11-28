@@ -48,6 +48,6 @@ export const otpBoxVariants = cva('relative inline-flex min-w-0 shrink');
 
 /** The next-character caret: a 2px bar centred in the first empty cell that breathes (the glint keyframes, soft in and out). It hides while its cell has focus (the native caret takes over). */
 export const otpCaretVariants = cva('pointer-events-none absolute top-1/2 left-1/2 w-2 -translate-1/2 rounded-full bg-text animate-glint peer-focus:hidden motion-reduce:animate-none', {
-  variants: { size: { xs: 'h-16', sm: 'h-18', md: 'h-22', lg: 'h-26' } },
+  variants: { size: { xs: 'h-16', sm: 'h-otp-caret-sm', md: 'h-otp-caret-md', lg: 'h-otp-caret-lg' } },
   defaultVariants: { size: 'md' },
 });

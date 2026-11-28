@@ -10,7 +10,7 @@ export const appTileRoot = 'relative min-w-0 font-ui';
 
 /** The tile target: glyph row, name, two-line description. */
 export const appTileFace = cva([
-  'grid h-full min-h-132 w-full min-w-0 content-start gap-16 rounded-lg bg-surface p-16 text-left no-underline shadow-edge outline-none',
+  'grid h-full min-h-app-tile-min w-full min-w-0 content-start gap-16 rounded-lg bg-surface p-16 text-left no-underline shadow-edge outline-none',
   'cursor-pointer transition-[box-shadow,background-color] duration-quick ease-out focus-visible:shadow-focus',
   OVERLAY_HOVER,
   OVERLAY_PRESSED,

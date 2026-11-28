@@ -45,6 +45,6 @@ export const toolCallDetailVariants = cva('mb-6 ml-20 mt-2 grid min-w-0 grid-col
 
 /** Raw output: no fill, the code size step, 320px high at most; long lines wrap (even unbroken ones) and a tall output scrolls inside. */
 export const toolCallOutputVariants = cva(
-  'm-0 max-h-320 min-w-0 max-w-full overflow-x-hidden overflow-y-auto whitespace-pre-wrap rounded-sm bg-transparent py-4 text-code-sm text-text-secondary [overflow-wrap:anywhere] focus-visible:shadow-focus focus-visible:outline-none',
+  'm-0 max-h-tool-call-max-h min-w-0 max-w-full overflow-x-hidden overflow-y-auto whitespace-pre-wrap rounded-sm bg-transparent py-4 text-code-sm text-text-secondary [overflow-wrap:anywhere] focus-visible:shadow-focus focus-visible:outline-none',
   { variants: { failed: { true: 'text-danger-text', false: '' } }, defaultVariants: { failed: false } },
 );

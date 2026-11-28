@@ -17,4 +17,4 @@ export const thinkingVerbVariants = cva('shrink-0 font-medium text-text-secondar
 export const thinkingPreviewVariants = cva('min-w-0 truncate text-text-tertiary');
 
 /** The thought: the rule's centre lines up with the glyph column (6px in), the text starts where the verb does (20px). */
-export const thinkingBodyVariants = cva('ml-6 mt-2 max-h-240 min-w-0 overflow-y-auto whitespace-pre-wrap border-l-2 border-border-subtle py-2 pl-12 text-body text-text-tertiary [overflow-wrap:anywhere]');
+export const thinkingBodyVariants = cva('ml-6 mt-2 max-h-thinking-max-h min-w-0 overflow-y-auto whitespace-pre-wrap border-l-2 border-border-subtle py-2 pl-12 text-body text-text-tertiary [overflow-wrap:anywhere]');

@@ -40,5 +40,5 @@ export const colorPickerSwatchVariants = cva(
 );
 
 export const colorPickerSwatchDotVariants = cva(
-  'pointer-events-none absolute -right-2 -bottom-2 size-7 rounded-full bg-(--dot-solid) ring-[1.5px] ring-surface',
+  'pointer-events-none absolute -right-2 -bottom-2 size-swatch-dot rounded-full bg-(--dot-solid) ring-[1.5px] ring-surface',
 );

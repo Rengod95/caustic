@@ -27,7 +27,7 @@ export const policyFindingsFindingVariants = cva('grid grid-cols-[auto_1fr_auto]
  * Severity mark: a 3px line at the row start, full height, in the status solid colour (proposal A). The glyph is
  * not drawn; the visually hidden word still names the severity.
  */
-export const policyFindingsSeverityVariants = cva('w-3 self-stretch rounded-full [&_svg]:hidden', {
+export const policyFindingsSeverityVariants = cva('w-severity-bar self-stretch rounded-full [&_svg]:hidden', {
   variants: {
     severity: {
       error: 'bg-danger-solid',
