@@ -31,7 +31,7 @@ export function Save() {
 }
 ```
 
-Icons come from `@caustic/react/icons`.
+Icons come from `@caustic/react/icons`. The status orbs (`DotOrb`, `ProgressOrb`) come from `@caustic/react/orbs`.
 
 ## Install with the registry
 

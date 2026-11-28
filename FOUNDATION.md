@@ -251,7 +251,7 @@ Same as 1.0. z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover
 - `Alert` is the only inline alert. Its default variant sits on a regular surface with a state `-edge` border, `text` ink, and a state icon. The sub-variant `soft` fills with `-wash`, uses `-text` ink, and its buttons are soft buttons too. `Alert` also owns the bold first sentence, the guidance button, and the action and dismiss buttons. Use `Toast` only for alerts that pop up and then disappear.
 - Don't create a dedicated component for metric values. Put them in the body of a `Card` or `WellCard`. The label uses `body` with `text-tertiary`, and the value uses the `stat` style.
 - Chips come in two sizes: `xs` 20 and `sm` 24.
-- Draw all state dots with `DotOrb`. `DotOrb` is an icon, not a component, and you import it from `@caustic/react/icons`. There are no filled state dots.
+- Draw all state dots with `DotOrb`. `DotOrb` is an icon, not a component, and you import it from `@caustic/react/orbs`. There are no filled state dots.
 - Write counts beside titles and labels as text. Don't create a count badge component.
 - Use `text-secondary` for descriptions and `text-tertiary` for metadata. List titles are medium (500).
 
