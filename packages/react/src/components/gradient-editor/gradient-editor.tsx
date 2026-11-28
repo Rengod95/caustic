@@ -29,7 +29,7 @@ import { GradientEditorStrip } from './gradient-editor-strip.tsx';
 export { GradientEditorStrip, type GradientEditorStripProps, type GradientStop } from './gradient-editor-strip.tsx';
 
 export type { GradientValue, GradientType, GradientPoint, GradientStopData };
-/** K2e: diamond is painted like radial in the preview. */
+/** Diamond is painted like radial in the preview. */
 export type GradientEditorType = GradientType | 'diamond';
 export interface GradientEditorValue extends Omit<GradientValue, 'type'> { type: GradientEditorType }
 export type GradientChange =
@@ -94,7 +94,7 @@ export interface GradientEditorProps extends Omit<ComponentProps<'div'>, 'defaul
   defaultSelected?: number | undefined;
   /** true disables every control; a record disables the named fields (stops covers add and remove). */
   disabled?: boolean | Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>> | undefined;
-  /** live (default): the behavior before K2d. release: the NumberField value model and one commit per gesture. */
+  /** live (default): each change commits as it happens. release: the NumberField value model and one commit per gesture. */
   commitMode?: 'live' | 'release' | undefined;
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'type' | 'start' | 'end' | 'angle' | 'stopPosition' | 'stopColor' | 'stops' | 'startX' | 'startY' | 'endX' | 'endY', boolean>> | undefined;
@@ -108,19 +108,19 @@ export interface GradientEditorProps extends Omit<ComponentProps<'div'>, 'defaul
   onDraftChange?: ((draft: GradientEditorDraft) => void) | undefined;
   /** release mode: a gesture is in progress with the value being previewed; null when it ends. */
   onPreviewChange?: ((value: GradientEditorValue | null) => void) | undefined;
-  /** K2e: fields the owner marks invalid; indexed fields accept "stopPosition:<index>" and "stopColor:<index>". */
+  /** Fields the owner marks invalid; indexed fields accept "stopPosition:<index>" and "stopColor:<index>". */
   invalid?: Partial<Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, boolean>> | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<GradientEditorField | `stopPosition:${number}` | `stopColor:${number}`, string>> | undefined;
-  /** K2e: per-field range and step. */
+  /** Per-field range and step. */
   limits?: Partial<Record<'angle' | 'stopPosition' | 'startX' | 'startY' | 'endX' | 'endY', GradientEditorLimit>> | undefined;
-  /** K2e: false hides the type switch. */
+  /** False hides the type switch. */
   showTypeSwitch?: boolean | undefined;
-  /** K2e: true keeps the specimen behavior (stops are painted sorted); false clamps a stop position between its neighbors. */
+  /** True paints the stops sorted; false clamps a stop position between its neighbors. */
   reorderStops?: boolean | undefined;
   onFieldFocus?: ((event: { field: GradientEditorField; index?: number }) => void) | undefined;
   onFieldBlur?: ((event: { field: GradientEditorField; index?: number; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: GradientChange) => boolean | void) | undefined;
   /** Face of every field inside the editor (the angle, the stop positions and colors, the start and end): solid, subtle, soft, outline (default) or ghost, the Input faces. */
   variant?: Variant | undefined;

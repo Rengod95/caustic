@@ -27,7 +27,7 @@ export interface TextPropertiesValue {
   lineHeight: number | null;
   /** In the unit of units.letterSpacing (percent by default). null is the automatic value. */
   letterSpacing: number | null;
-  /** K2e: shown as a toggle when defined. */
+  /** Shown as a toggle when defined. */
   italic?: boolean | undefined;
   align: TextAlign;
   valign: TextVAlign;
@@ -85,7 +85,7 @@ export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaul
   noticeStatus?: 'warning' | 'neutral' | undefined;
   /** true disables every control; a record disables the named fields (the Details button follows true only). */
   disabled?: boolean | Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
-  /** live (default): the behavior before K2d. release: the NumberField value model and one commit per gesture. */
+  /** live (default): each change commits as it happens. release: the NumberField value model and one commit per gesture. */
   commitMode?: 'live' | 'release' | undefined;
   /** Fields whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: Partial<Record<'weight' | 'size' | 'lineHeight' | 'letterSpacing' | 'italic' | 'align' | 'valign' | 'resize' | 'case', boolean>> | undefined;
@@ -101,23 +101,23 @@ export interface TextPropertiesProps extends Omit<ComponentProps<'div'>, 'defaul
   onDraftChange?: ((draft: TextPropertiesDraft) => void) | undefined;
   /** release mode: a scrub is in progress with the value being previewed; null when it ends or is cancelled. */
   onPreviewChange?: ((value: TextPropertiesValue | null) => void) | undefined;
-  /** K2e: fields the owner marks invalid. */
+  /** Fields the owner marks invalid. */
   invalid?: TextPropertiesFieldFlags | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<TextPropertiesField, string>> | undefined;
-  /** K2e: per-field range and step. */
+  /** Per-field range and step. */
   limits?: Partial<Record<TextPropertiesDraftField, TextPropertiesLimit>> | undefined;
-  /** K2e: unit of line height and letter spacing. */
+  /** Unit of line height and letter spacing. */
   units?: { lineHeight?: 'percent' | 'px' | undefined; letterSpacing?: 'percent' | 'px' | undefined } | undefined;
-  /** K2e: a blank draft commits null (automatic) for these fields. */
+  /** A blank draft commits null (automatic) for these fields. */
   clearable?: Partial<Record<'lineHeight' | 'letterSpacing', boolean>> | undefined;
-  /** K2e: weight as a Select over these options. */
+  /** Weight as a Select over these options. */
   weightOptions?: { value: string; label: string }[] | undefined;
-  /** K2e: false hides the Details button. */
+  /** False hides the Details button. */
   showDetails?: boolean | undefined;
   onFieldFocus?: ((event: { field: TextPropertiesField }) => void) | undefined;
   onFieldBlur?: ((event: { field: TextPropertiesField; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: TextPropertiesChange) => boolean | void) | undefined;
 }
 

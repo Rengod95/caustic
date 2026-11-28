@@ -202,7 +202,7 @@ export const timelineNodeVariants = cva('grid size-check place-items-center roun
 });
 
 /**
- * The status mark drawn by DotOrb (D6). The orb reads its hue from the text colour: ink by default. On a filled mark (the solid
+ * The status mark drawn by DotOrb. The orb reads its hue from the text colour: ink by default. On a filled mark (the solid
  * selected node, the solid chosen row) the orb is 'current' and takes the on colour of that fill.
  */
 export const timelineDotVariants = cva('inline-grid place-items-center', {

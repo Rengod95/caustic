@@ -64,7 +64,7 @@ export const navListHeadingAction = cva('flex items-center', {
   defaultVariants: { kind: 'navigation' },
 });
 
-/** A run of items. gap sets the space between them; auto keeps today's spacing per kind (2px; sessions 1px). */
+/** A run of items. gap sets the space between them; auto keeps the default spacing for each kind (2px; sessions 1px). */
 export const navListGroup = cva('m-0 grid list-none p-0', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },

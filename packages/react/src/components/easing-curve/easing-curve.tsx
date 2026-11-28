@@ -34,7 +34,7 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   defaultBezier?: Bezier | undefined;
   /** true disables the handles and the field; a record disables the named parts. */
   disabled?: boolean | EasingCurveFieldFlags | undefined;
-  /** live (default): the behavior before K2d. release: a handle drag previews and commits on release. */
+  /** live (default): each change commits as it happens. release: a handle drag previews and commits on release. */
   commitMode?: 'live' | 'release' | undefined;
   /** Parts whose selection values differ; each shows labels.mixed instead of a value. */
   mixed?: EasingCurveFieldFlags | undefined;
@@ -47,15 +47,15 @@ export interface EasingCurveProps extends Omit<ComponentProps<'div'>, 'defaultVa
   onDraftChange?: ((draft: EasingCurveDraft) => void) | undefined;
   /** release mode: a drag or scrub is in progress with the value being previewed; null when it ends or is cancelled. */
   onPreviewChange?: ((value: EasingValue | null) => void) | undefined;
-  /** K2e: fields the owner marks invalid. */
+  /** Fields the owner marks invalid. */
   invalid?: EasingCurveFieldFlags | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<EasingCurveField, string>> | undefined;
-  /** K2e: range and step of the duration field. */
+  /** Range and step of the duration field. */
   limits?: { duration?: { min?: number | undefined; max?: number | undefined; step?: number | undefined } | undefined } | undefined;
   onFieldFocus?: ((event: { field: EasingCurveField }) => void) | undefined;
   onFieldBlur?: ((event: { field: EasingCurveField; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: EasingCurveChange) => boolean | void) | undefined;
   /** Stack gap step (xs 8, sm 12, md 14, lg 16); the graph and the field keep their size. */
   size?: Exclude<Size, 'xl'> | undefined;

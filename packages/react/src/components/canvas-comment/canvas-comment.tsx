@@ -112,7 +112,7 @@ export interface CanvasCommentBubbleProps extends ComponentProps<'div'> {
   children: ReactNode;
 }
 
-/** The bubble part (formerly CommentBubble): a thick-glass speech bubble with the author on its own line and the message under it. */
+/** The bubble part: a thick-glass speech bubble with the author on its own line and the message under it. */
 export function CanvasCommentBubble({ authorName, rect, variant, radius, shadow, size, className, style, children, ...props }: CanvasCommentBubbleProps) {
   const surface = variant ?? 'solid';
   const cls = cn(

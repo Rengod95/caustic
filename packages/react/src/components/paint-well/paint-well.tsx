@@ -63,27 +63,27 @@ export interface PaintWellProps extends Omit<ComponentProps<'div'>, 'defaultValu
   labels: PaintWellLabels;
   /** Differing paints in the selection: true marks the well, hex and alpha; a record marks only the named parts. */
   mixed?: boolean | Partial<Record<'hex' | 'alpha' | 'well', boolean>> | undefined;
-  /** true marks the hex field (the typed hex is not 3, 4, 6 or 8 digits); K2e: a record marks the named field only. */
+  /** true marks the hex field (the typed hex is not 3, 4, 6 or 8 digits); a record marks the named field only. */
   invalid?: boolean | Partial<Record<'hex' | 'alpha', boolean>> | undefined;
-  /** K2e: id of the owner error text per field. */
+  /** Id of the owner error text per field. */
   describedBy?: Partial<Record<'hex' | 'alpha', string>> | undefined;
-  /** K2e: which element receives the props a Popover (Radix Slot) merges onto this part. */
+  /** Which element receives the props a Popover (Radix Slot) merges onto this part. */
   anchor?: 'row' | 'well' | undefined;
-  /** K2e: false hides Detach on a bound row. */
+  /** False hides Detach on a bound row. */
   detachable?: boolean | undefined;
-  /** K2e: text of the bound chip (a string); default the token path. */
+  /** Text of the bound chip (a string); default the token path. */
   tokenLabel?: ReactNode;
-  /** K2e: range and step of the alpha field. */
+  /** Range and step of the alpha field. */
   limits?: { alpha?: PaintWellLimit | undefined } | undefined;
   onFieldFocus?: ((event: { field: PaintWellField }) => void) | undefined;
   onFieldBlur?: ((event: { field: PaintWellField; dirty: boolean }) => void) | undefined;
-  /** K2e: one field commits; return false to reject. */
+  /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: PaintWellChange) => boolean | void) | undefined;
   /** Error text for an invalid row. */
   message?: ReactNode;
   /** true disables the row; a record disables the named parts. */
   disabled?: boolean | Partial<Record<PaintWellField, boolean>> | undefined;
-  /** live (default): the behavior before K2d. release: NumberField value model, one commit per gesture, invalid hex draft kept. */
+  /** live (default): each change commits as it happens. release: NumberField value model, one commit per gesture, invalid hex draft kept. */
   commitMode?: 'live' | 'release' | undefined;
   /** Fields that are being written or held by another window: read-only, aria-busy, no event. */
   readOnly?: Partial<Record<PaintWellField, boolean>> | undefined;

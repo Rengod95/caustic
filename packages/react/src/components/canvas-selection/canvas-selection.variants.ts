@@ -64,7 +64,7 @@ export const canvasSelectionRotateVariants = cva(
 );
 
 /**
- * CanvasSelectionLabel, the size chip (formerly CanvasSizeLabel), centered 24px below the bottom edge. At its default
+ * CanvasSelectionLabel, the size chip, centered 24px below the bottom edge. At its default
  * (solid) the chip is the info fill with info-on text, 18px high, full radius (a pill, owner 2026-10-27), with tabular
  * figures. The chip axes are prefixed (chip*) so they stay apart from the root axes; CanvasSelectionLabel maps its
  * variant / radius / size props onto them, and CanvasSelection passes its size.

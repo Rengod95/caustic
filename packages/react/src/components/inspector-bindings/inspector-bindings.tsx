@@ -45,15 +45,15 @@ export interface InspectorBindingsRowProps extends Omit<ComponentProps<'div'>, '
   count?: ReactNode;
   /** aria-label of the Unbind button ("Unbind Fill"). Required; no built-in default. */
   unbindLabel: string;
-  /** K2e: the selector is a Select over these options (role combobox); onPick is not used. */
+  /** The selector is a Select over these options (role combobox); onPick is not used. */
   options?: BindingOption[] | undefined;
-  /** K2e: the chosen option value; omit it (or use binding mixed) for no choice. */
+  /** The chosen option value; omit it (or use binding mixed) for no choice. */
   value?: string | undefined;
-  /** K2e: shown while no option is chosen and the row is not mixed. */
+  /** Shown while no option is chosen and the row is not mixed. */
   placeholder?: ReactNode;
-  /** K2e: an option was chosen. */
+  /** An option was chosen. */
   onValueChange?: ((value: string) => void) | undefined;
-  /** K2e: disables Unbind only. */
+  /** Disables Unbind only. */
   unbindDisabled?: boolean | undefined;
   /** Unbind is activated. */
   onUnbind?: (event: MouseEvent<HTMLButtonElement>) => void;

@@ -27,15 +27,15 @@ export interface PropertyItem {
   name?: string | undefined;
   meta?: ReactNode;
   hidden?: boolean;
-  /** effect: the icon in the 20px tile. paint (K2e): replaces the swatch (an upload glyph for an image fill). */
+  /** For an effect, the icon in the 20px tile. For paint, it replaces the swatch (an upload glyph for an image fill). */
   icon?: ReactNode;
   /** paint: any CSS color or gradient (data) drawn in the swatch. */
   color?: string;
   /** paint: 0-100, the row opacity field; null is mixed (a section that lists merged layers). Omitted: no field. */
   opacity?: number | null;
-  /** K2e: the editor of the item, shown in a popover or inline panel (see detailMode). */
+  /** The editor of the item, shown in a popover or inline panel (see detailMode). */
   detail?: ReactNode;
-  /** K2e: accessible name of the detail panel; required with detail. */
+  /** Accessible name of the detail panel; required with detail. */
   detailLabel?: string;
 }
 
@@ -63,7 +63,7 @@ export interface PropertyStackLabels {
   opacity?: string | undefined;
   /** Placeholder of a mixed opacity. */
   mixed?: string | undefined;
-  /** K2e: name of the close button of a detail popover. */
+  /** Name of the close button of a detail popover. */
   detailClose?: string | undefined;
 }
 
@@ -90,7 +90,7 @@ export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'tit
   mixed?: boolean | undefined;
   /** true disables every control; a record keyed by item id disables that item actions. */
   disabled?: boolean | Record<string, boolean> | undefined;
-  /** live (default): the behavior before K2d. release: NumberField value model for the opacity fields. */
+  /** live (default): each change commits as it happens. release: NumberField value model for the opacity fields. */
   commitMode?: 'live' | 'release' | undefined;
   /** true reserves the whole stack; a record keyed by item id reserves that row. */
   readOnly?: boolean | Record<string, boolean> | undefined;
@@ -112,31 +112,31 @@ export interface PropertyStackProps extends Omit<ComponentProps<'section'>, 'tit
   onMove?: ((move: { id: string; direction: 'up' | 'down' }) => void) | undefined;
   onDraftChange?: ((draft: PropertyStackDraft) => void) | undefined;
   onPreviewChange?: ((preview: { id: string; opacity: number } | null) => void) | undefined;
-  /** K2e: item ids whose opacity field the owner marks invalid. */
+  /** Item ids whose opacity field the owner marks invalid. */
   invalid?: Record<string, boolean> | undefined;
-  /** K2e: item id to the id of the owner error text. */
+  /** Item id to the id of the owner error text. */
   describedBy?: Record<string, string> | undefined;
-  /** K2e: range and step of the opacity field. */
+  /** Range and step of the opacity field. */
   limits?: { opacity?: { min?: number | undefined; max?: number | undefined; step?: number | undefined } | undefined } | undefined;
-  /** K2e: disables the add button. */
+  /** Disables the add button. */
   addDisabled?: boolean | undefined;
-  /** K2e: how the detail opens (paint). An effect detail always opens inline under its row. */
+  /** How the detail opens for paint. An effect detail always opens inline under its row. */
   detailMode?: 'popover' | 'inline' | undefined;
   openItem?: string | null | undefined;
   defaultOpenItem?: string | null | undefined;
   onOpenItemChange?: ((id: string | null) => void) | undefined;
-  /** K2e: text under the mixed summary. */
+  /** Text under the mixed summary. */
   summaryNote?: ReactNode;
   onFieldFocus?: ((event: { field: 'opacity'; id: string }) => void) | undefined;
   onFieldBlur?: ((event: { field: 'opacity'; id: string; dirty: boolean }) => void) | undefined;
-  /** K2e: one item field commits, before onItemChange; return false to reject. */
+  /** One item field commits, before onItemChange; return false to reject. */
   onFieldCommit?: ((change: PropertyStackChange) => boolean | void) | undefined;
 }
 
 const flagged = (flags: boolean | Record<string, boolean> | undefined, id: string) => flags === true || (typeof flags === 'object' && flags[id] === true);
 const say = (label: PropertyStackActionLabel, name: string) => (typeof label === 'function' ? label(name) : name ? `${label} ${name}` : label);
 
-/** The open inline editor under its row. It is mounted only while open (the spec's contract) and rises once when a pointer opens it. */
+/** The open inline editor under its row. It is mounted only while open and rises once when a pointer opens it. */
 function InlineDetail({ id, label, instant, children }: { id: string; label?: string | undefined; instant: boolean; children: ReactNode }) {
   const [enter] = useState(() => !instant);
   return (

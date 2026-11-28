@@ -56,7 +56,7 @@ export const canvasCommentOrbVariants = cva('', {
 });
 
 /**
- * The bubble part (formerly CommentBubble): 14 radius (toolbar) on three corners, square (none) at the bottom-left where
+ * The bubble part: 14 radius (toolbar) on three corners, square (none) at the bottom-left where
  * it points back at the pin, its top 2px above the pin's. CanvasCommentBubble maps its common props onto the bubble
  * axes: variant = the surface (solid, the default, is the thick floating material), shadow = its elevation (glass-shadow
  * on the material, default md; the part adds shadowClass for the other variants), size = padding and type. radius is applied by the
