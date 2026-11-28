@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
-import type { Radius, Shadow, Variant } from '../../lib/common-props.ts';
-import { radiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour, not the page colour.
 const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)]';
@@ -28,7 +28,7 @@ const menuSurfaceCva = cva(
         outline: `${raised} outline outline-1 -outline-offset-1 outline-border`,
         ghost: raised,
       },
-      radius: radiusClass,
+      radius: blockRadiusClass,
       shadow: shadowClass,
     },
     defaultVariants: { enter: 'css', variant: 'solid', radius: 'md', shadow: 'md' },
@@ -37,7 +37,7 @@ const menuSurfaceCva = cva(
 
 export interface MenuSurfaceProps {
   variant?: Variant;
-  radius?: Radius;
+  radius?: BlockRadius;
   shadow?: Shadow;
   /** css (default) plays the CSS enter and exit. none when the component animates the surface itself. */
   enter?: 'css' | 'none';

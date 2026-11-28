@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { segmentedControlVariants, segmentedItemVariants, segmentedThumbVariants } from './segmented-control.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -12,7 +12,7 @@ type Orientation = 'horizontal' | 'vertical';
 /** The segment has no xl step. */
 type SegmentSize = Exclude<Size, 'xl'>;
 
-interface Ctx { variant: Variant; radius: Radius | undefined; size: SegmentSize; orientation: Orientation }
+interface Ctx { variant: Variant; radius: BlockRadius | undefined; size: SegmentSize; orientation: Orientation }
 const SegCtx = createContext<Ctx>({ variant: 'solid', radius: undefined, size: 'md', orientation: 'horizontal' });
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
@@ -28,8 +28,8 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
   onValueChange?: (value: string) => void;
   /** Track and selection treatment. */
   variant?: Variant;
-  /** Track radius. md is the default; full is the pill track. */
-  radius?: Radius;
+  /** Track radius. md is the default; */
+  radius?: BlockRadius;
   size?: SegmentSize;
   orientation?: Orientation;
   disabled?: boolean;

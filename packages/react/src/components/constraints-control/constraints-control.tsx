@@ -2,7 +2,7 @@
 import { Check, MoveHorizontal, MoveVertical } from '../../icons/index.ts';
 import { useId, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
 import { PickerTrigger, PickerTriggerChevron } from '../picker-trigger/picker-trigger.tsx';
@@ -49,7 +49,7 @@ export interface ConstraintsControlProps extends Omit<ComponentProps<'div'>, 'de
   /** Box emphasis: soft (default, the sunken well with a hairline), outline, solid or ghost. */
   variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Box corner radius, by radius token (default md). */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Edge pin stroke: xs, sm, md (default) or lg. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** Controlled constraints. */

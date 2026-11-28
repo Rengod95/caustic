@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 // variant is the track and selection treatment:
 //   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
@@ -10,7 +10,7 @@ import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 //   outline transparent track with a border edge; the checked segment is flat fill-selected
 //   ghost   no track; the checked segment is flat fill-selected
 // The checked label is ink (text) on the fill. On the solid thumb the thumb stays surface-raised.
-// radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none / full also carry to the
+// radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none also carries to the
 // segments. The track has no elevation.
 // Forced colours (Windows high contrast): the browser drops the box-shadow edge, so the track gets a system border there.
 export const segmentedControlVariants = cva(
@@ -28,7 +28,7 @@ export const segmentedControlVariants = cva(
       size: { xs: 'rounded-md', sm: 'rounded-md', md: '', lg: '' },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
       // After size, so an explicit radius wins over the size's own track radius.
-      radius: radiusClass,
+      radius: blockRadiusClass,
     },
     defaultVariants: { variant: 'solid', radius: 'md', size: 'md', orientation: 'horizontal' },
   },
@@ -67,9 +67,9 @@ export const segmentedItemVariants = cva(
         lg: 'h-segment-lg px-12 text-body rounded-sm',
       },
       orientation: { horizontal: 'justify-center [&_svg]:size-icon-md', vertical: 'justify-start [&_svg]:size-icon-sm' },
-      // Segments follow only the extremes (none, full); other values keep the concentric segment radius.
+      // Segments follow only the extreme (none); other values keep the concentric segment radius.
       radius: {
-        none: 'rounded-none', xs: '', sm: '', md: '', lg: '', xl: '', full: 'rounded-full',
+        none: 'rounded-none', xs: '', sm: '', md: '', lg: '', xl: '',
       },
     },
     defaultVariants: { variant: 'solid', size: 'md', orientation: 'horizontal' },

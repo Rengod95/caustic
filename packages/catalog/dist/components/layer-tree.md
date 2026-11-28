@@ -26,7 +26,7 @@
 The default value is marked with *.
 
 - `indent`: sm, md*, lg. Container prop: the depth step of the nested rows, sm 10px, md 14px (the tree-indent token, default), lg 18px.
-- `radius`: none, xs, sm*, md, lg, xl, full. Corner radius token. The tree is frameless, so the rows take it (hover, selection and drop shapes). Unset keeps md.
+- `radius`: none, xs, sm*, md, lg, xl. Corner radius token. The tree is frameless, so the rows take it (hover, selection and drop shapes). Unset keeps md.
 - `variant`: solid, subtle, soft*, outline, ghost. Emphasis of the drop-inside row. soft = soft 3 fill with a 1px dashed border-strong outline (default); solid = solid 9 fill with the on text; outline = the 1.5px solid edge alone; ghost = tint 2 fill.
 - `size`: xs, sm, md*, lg.
 

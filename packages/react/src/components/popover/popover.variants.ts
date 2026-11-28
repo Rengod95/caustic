@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
-import type { Radius, Shadow, Variant } from '../../lib/common-props.ts';
-import { radiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** Panel width and inset: xs 240 with 10px padding and small type, sm 240, md 280 with 16px padding, lg 320 (dialog-sm). */
 export type PopoverSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -31,7 +31,7 @@ const popoverCva = cva(
         outline: `${raised} outline outline-1 -outline-offset-1 outline-border`,
         ghost: raised,
       },
-      radius: radiusClass,
+      radius: blockRadiusClass,
       shadow: shadowClass,
     },
     defaultVariants: { size: 'md', variant: 'solid', radius: 'md', shadow: 'md' },
@@ -41,7 +41,7 @@ const popoverCva = cva(
 export interface PopoverSurfaceProps {
   size?: PopoverSize;
   variant?: Variant;
-  radius?: Radius;
+  radius?: BlockRadius;
   shadow?: Shadow;
 }
 

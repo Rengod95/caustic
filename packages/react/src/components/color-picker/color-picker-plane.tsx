@@ -1,7 +1,7 @@
 'use client';
 import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import { clamp, round } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { colorPickerPlaneThumbVariants, colorPickerPlaneVariants } from './color-picker-plane.variants.ts';
@@ -17,7 +17,7 @@ export interface ColorPickerPlaneProps extends Omit<ComponentProps<'div'>, 'defa
   /** Frame around the paint: outline (default, a 1px inset edge), solid (2px edge), soft (3px mat) or ghost (none). */
   variant?: Exclude<Variant, 'subtle'>;
   /** Corner radius, by radius token (default md). */
-  radius?: Radius;
+  radius?: BlockRadius;
   /** Thumb size: xs, sm, md (default) or lg. */
   size?: Exclude<Size, 'xl'>;
   /** aria-label of the thumb ("Saturation and brightness"). Required; no built-in default. */

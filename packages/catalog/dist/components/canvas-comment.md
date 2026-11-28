@@ -38,7 +38,7 @@ The default value is marked with *.
 - `initials`: `string`, default `MK`. Initials for the human pin (two letters).
 - `label`: `string`. Accessible name of the pin, rendered as aria-label ("Comment by Mina Kim"). Defaults to "Comment by {authorName}", or "Comment by agent" for an agent pin without a name.
 - `open`: `boolean`. The thread is open: the bubble shows beside the pin. Controlled with onOpenChange; clicking the pin toggles it.
-- `radius`: `'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'`. Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.
+- `radius`: `'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'`. Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.
 - `rect`: `OverlayRect`. Position in px from the canvas host origin ({ left, top }). Convert percentages of the frame width to px in your code. Applied as CSS custom properties. On CanvasCommentBubble: a place relative to the root instead of beside the pin.
 
 ## Events

@@ -245,7 +245,7 @@ export const size = {
   icon: { xs: 12, sm: 14, md: 16, lg: 20, xl: 24 },
   // Fixed component geometry. Every dimension a component uses is a token.
   component: {
-    check: 18, 'radio-dot': 7, 'kbd-h': 18, 'progress-h': 6, presence: 8,
+    check: 18, 'radio-dot': 7, 'progress-h': 6, presence: 8,
     // Switch 2.0 (owner 2026-11-25): four distinct tracks, each a capsule thumb inset 2px. Travel = track − 4 − thumb width;
     // pressed, the thumb widens and the on thumb moves back by the same amount (press-travel = track − 4 − press).
     'switch-xs-w': 28, 'switch-xs-h': 16, 'switch-xs-thumb': 12, 'switch-xs-thumb-w': 16, 'switch-xs-travel': 8, 'switch-xs-press': 20, 'switch-xs-press-travel': 4,
@@ -257,26 +257,26 @@ export const size = {
     // Tag input: the inner row (tag chips and the text control) and the block padding at sm and md.
     'tag-input-row': 26, 'tag-input-pad-sm': 4, 'tag-input-pad-md': 6,
     'avatar-xs': 16, 'avatar-sm': 26, 'avatar-md': 32, 'avatar-lg': 36,
-    'dialog-sm': 320, 'dialog-md': 480, 'dialog-lg': 640, 'modal-sm': 380, 'sheet-md': 380, 'empty-glyph': 22,
-    'card-tile': 36, 'card-glyph': 18, 'card-add': 76, 'card-spark': 64, 'spotlight-glow': 320, 'spotlight-rim': 200,
-    'list-row': 52, 'list-tile': 30, 'list-term': 140, 'nav-indent': 36,
+    'dialog-sm': 320, 'dialog-md': 480, 'dialog-lg': 640, 'modal-sm': 380, 'sheet-md': 380,
+    'card-tile': 36, 'card-glyph': 18,
+    'list-row': 52, 'list-tile': 30, 'list-term': 140,
     // Layout widths: form columns, header text minimum, stepper and tag-input bounds, toast height.
-    'form-heading-w': 220, 'form-body-min': 400, 'section-text-min': 160, 'stepper-max': 420, 'tag-input-min': 90, 'toast-min': 60, 'toast-w': 360,
-    'usage-ring': 22, 'orb-md': 22, 'orb-md-hole': 7, 'stop-glyph': 9,
+    'section-text-min': 160, 'stepper-max': 420, 'tag-input-min': 90, 'toast-w': 360,
+    'stop-glyph': 9,
     'toolbar-item': 34, 'toolbar-item-md': 30, cursor: 18, 'orb-xs': 10, 'comment-max': 160,
     // Fixed geometry found during implementation: feature visual, analytics columns, model menu, thumbnails, badges.
-    'feature-visual-min': 80, 'rounds-h': 80, 'model-menu-w': 300, 'thumb-md': 56, 'thumb-h': 44, 'suggestion-min': 150, 'index-badge': 22,
+    'rounds-h': 80, 'model-menu-w': 300, 'thumb-h': 44, 'index-badge': 22,
     // Structure & tokens views: tree indent, graph, tiles, gallery, contrast sample, compare stage, option tiles.
-    'tree-indent': 14, 'graph-h': 330, 'graph-node-w': 150, 'tile-swatch-h': 74, 'theme-card-min': 170, 'theme-preview-h': 120,
-    'contrast-sample-w': 92, 'contrast-sample-h': 64, 'compare-h': 210, 'option-tile-h': 54, 'option-tile-icon-h': 62, 'target-w': 150,
+    'tree-indent': 14, 'graph-node-w': 150, 'theme-card-min': 170, 'theme-preview-h': 120,
+    'option-tile-h': 54,
     // Inspector: alignment pad, previews, field columns, color picker, gradient, effects, motion.
     'pad-box': 96, 'layout-preview': 96, 'add-row': 38, 'radius-preview-w': 120, 'radius-preview-h': 84, 'field-alpha-w': 58,
     'color-plane-h': 150, 'color-picker-w': 268, 'color-preview': 30, 'picker-format-w': 78, 'picker-alpha-w': 52,
-    'gradient-preview-h': 188, 'gradient-angle-w': 66, 'image-preview-h': 110, 'effect-stage-h': 120, 'axis-field-w': 56, 'motion-stage-h': 56,
-    'curve-w': 280, 'duration-field-w': 84, 'timeline-label-w': 110, 'chevron-xs': 10,
+    'gradient-preview-h': 188, 'gradient-angle-w': 66, 'axis-field-w': 56,
+    'curve-w': 280, 'chevron-xs': 10,
     // Sheet grabber and table geometry.
-    'grabber-w': 36, 'table-head-h': 38, 'table-select-w': 36, 'table-min-w': 560,
-    'chip-h': 26, 'chip-icon': 13, 'spinner-lg': 28, 'control-inline': 26, 'tab-h': 34,
+    'grabber-w': 36, 'table-select-w': 36, 'table-min-w': 560,
+    'chip-icon': 13, 'spinner-lg': 28, 'control-inline': 26, 'tab-h': 34,
     'textarea-min': 92, 'otp-w': 44, 'otp-h': 52,
     // slider-field-w: the Slider row's number column, just wide enough for the italic "Mixed" placeholder with a % unit
     // (owner 2026-10-28: 58px clipped it).
@@ -284,15 +284,16 @@ export const size = {
     'menu-item': 30, 'menu-min': 220, 'listbox-max': 220,
     'popover-sm': 240, 'popover-md': 280, 'popover-arrow': 12,
     'calendar': 284, 'calendar-day': 36, 'icon-send': 15,
+    // card-bleed = the divided footer padding minus its 1px edge (xs 8, lg 20); tree-pad = the check column (18) plus 6 per depth.
     // Fixed geometry that sits off the spacing scale (G2 space-scale: a box dimension is a scale step or a named size).
     'dial-tick': 3, 'app-tile-min': 132, 'auto-layout-h-c': 18, 'canvas-handle': 7, 'guide-arm': 9, 'rotate-handle-offset': 26,
-    'card-bleed-xs': 7, 'card-bleed-lg': 19, 'tile-h-lg': 76, 'tile-glyph-sm': 60, 'tile-glyph-md': 68, 'code-line-sm': 18,
+    'tile-h-lg': 76, 'tile-glyph-sm': 60, 'tile-glyph-md': 68,
     'plane-thumb-active': 18, 'swatch-dot': 7, 'color-tile-xs': 104, 'color-tile-sm': 136, 'color-tile-md': 176, 'color-tile-lg': 224,
-    'composer-max-h': 240, 'thinking-max-h': 240, 'tool-call-max-h': 320, 'pin-stroke-sm': 3, 'pin-stroke-lg': 5,
+    'tool-call-max-h': 320, 'card-bleed-xs': 7, 'card-bleed-lg': 19, 'tree-pad-1': 24, 'tree-pad-2': 30, 'tree-pad-3': 36, 'stream-max-h': 240, 'line-body': 18, 'pin-stroke-sm': 3, 'pin-stroke-lg': 5,
     'gradient-track-md': 26, 'stop-handle': 18, 'kbd-icon-xs': 11, 'kbd-icon-md': 13, 'kbd-icon-lg': 15, 'tree-row-sm': 26,
     'list-badge-w': 72, 'otp-caret-sm': 18, 'otp-caret-md': 22, 'otp-caret-lg': 26, 'paint-well-sm': 68, 'paint-well-md': 72,
-    'severity-w': 3, 'order-badge': 18, 'slider-track-lg': 18, 'level-w': 3, 'level-0': 5, 'theme-swatches-h': 18, 'toast-line': 18,
-    'pad-box-md': 72, 'tree-pad-1': 24, 'tree-pad-2': 30, 'tree-pad-3': 36,
+    'severity-w': 3, 'slider-track-lg': 18, 'level-w': 3, 'level-0': 5, 'theme-swatches-h': 18,
+    'pad-box-md': 72,
   },
   'hit-min': 24,
   // List rows (2.0): table rows are row-md.

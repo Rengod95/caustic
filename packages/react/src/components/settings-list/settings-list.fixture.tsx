@@ -1,3 +1,4 @@
+import { BLOCK_RADII, GAPS, SIZES, VARIANTS } from '../../lib/common-props.ts';
 import { defineFixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
@@ -6,10 +7,6 @@ import { Select, SelectOption } from '../select/select.tsx';
 import { Switch } from '../switch/switch.tsx';
 import { SettingsList, SettingsNote, SettingsRow } from './settings-list.tsx';
 
-const VARIANTS = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
-const RADII = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
-const GAPS = ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
-const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const LAYOUTS = ['inline', 'stacked'] as const;
 
 /** The candidate equal to value, else the fallback. Narrows the untyped harness props without a cast. */
@@ -21,6 +18,9 @@ export default defineFixture({
   render: props => {
     const disabled = props.disabled === true;
     const layout = pick(props.layout, LAYOUTS, 'inline');
+    // The list has no xl size; the shared list does.
+    const size = pick(props.size, SIZES, 'md');
+    const rowSize = size === 'xl' ? 'lg' : size;
     const wide = layout === 'stacked' ? 'w-full' : undefined;
     return (
       <SettingsList
@@ -28,9 +28,9 @@ export default defineFixture({
         description="Window, theme and motion for this app."
         end={<Button variant="ghost" size="sm">Reset</Button>}
         variant={pick(props.variant, VARIANTS, 'outline')}
-        radius={pick(props.radius, RADII, 'md')}
+        radius={pick(props.radius, BLOCK_RADII, 'md')}
         gap={pick(props.gap, GAPS, 'auto')}
-        size={pick(props.size, SIZES, 'md')}
+        size={rowSize}
       >
         <SettingsRow
           label="Keep running in the tray"

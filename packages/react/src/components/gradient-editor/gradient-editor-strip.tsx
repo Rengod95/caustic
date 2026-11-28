@@ -3,7 +3,7 @@ import { useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } fr
 import { cn } from '../../lib/cn.ts';
 import { clamp } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { Radius, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
 import {
   gradientStripBarVariants, gradientStripFrameVariants, gradientStripStemVariants, gradientStripStopVariants, gradientStripSwatchVariants, gradientStripVariants,
 } from './gradient-editor-strip.variants.ts';
@@ -15,7 +15,7 @@ export interface GradientEditorStripProps extends Omit<ComponentProps<'div'>, 'o
   /** Emphasis of the bar edge: outline (default), solid, subtle, soft or ghost. */
   variant?: Variant | undefined;
   /** Corner radius of the strip; the bar follows it. Unset keeps sm. */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Bar height step: xs, sm, md (default) and lg. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** aria-label of the stop handle index (1-based). Required; no built-in default. */

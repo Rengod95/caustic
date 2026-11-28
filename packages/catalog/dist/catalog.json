@@ -6666,7 +6666,7 @@
           "description": "The thread is open: the bubble shows beside the pin. Controlled with onOpenChange; clicking the pin toggles it."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "required": false,
           "description": "Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.",
           "values": [
@@ -6675,8 +6675,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "rect": {
@@ -6781,7 +6780,7 @@
             "description": "The thread is open: the bubble shows beside the pin. Controlled with onOpenChange; clicking the pin toggles it."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "required": false,
             "description": "Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.",
             "values": [
@@ -6790,8 +6789,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "rect": {
@@ -6848,7 +6846,7 @@
             "description": "A custom bubble part (CanvasCommentBubble with its own variant, tone or rect), shown in place of the default bubble when open. On CanvasCommentBubble: the message."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "required": false,
             "description": "Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.",
             "values": [
@@ -6857,8 +6855,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "rect": {
@@ -11862,7 +11859,7 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
           "description": "Corner radius token of the dialog. Default 2xl.",
@@ -11872,8 +11869,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "readOnly": {
@@ -12059,7 +12055,7 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "required": false,
             "description": "Corner radius token of the dialog. Default 2xl.",
             "values": [
@@ -12068,8 +12064,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "readOnly": {
@@ -12285,7 +12280,7 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "required": false,
             "description": "Corner radius token of the dialog. Default 2xl.",
             "values": [
@@ -12294,8 +12289,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "readOnly": {
@@ -12411,7 +12405,7 @@
             "description": "ColorPickerPlane prop. CSS colour at the current value, painted inside the thumb (--plane-picked)."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "md",
             "required": false,
             "description": "Corner radius token of the dialog. Default 2xl.",
@@ -12421,8 +12415,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "size": {
@@ -12566,8 +12559,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
           "description": "Corner radius token of the dialog. Default 2xl."
@@ -15050,7 +15042,7 @@
           "description": "Footnote under the selects."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
           "description": "Box corner radius token. Default lg.",
@@ -15060,8 +15052,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "readOnly": {
@@ -15137,7 +15128,7 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "md",
             "required": false,
             "description": "Box corner radius token. Default lg.",
@@ -15147,8 +15138,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "readOnly": {
@@ -15205,8 +15195,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
           "description": "Box corner radius token. Default lg."
@@ -19667,7 +19656,7 @@
           "description": "Disables the controls: the sliders, the axis fields (NumberField disabled: disabled fill and text, not the locked look). Colour, not opacity."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "lg",
           "required": false,
           "description": "Corner radius of the sample stage.",
@@ -19677,8 +19666,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "sample": {
@@ -19729,7 +19717,7 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "lg",
             "required": false,
             "description": "Corner radius of the sample stage.",
@@ -19739,8 +19727,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "sample": {
@@ -19764,8 +19751,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "lg",
           "description": "Corner radius of the sample stage."
@@ -20534,7 +20520,7 @@
             "description": "GradientEditorStrip event. A stop is added by pressing the bar, or moved by drag or key."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "required": false,
             "description": "Corner radius of the strip; the bar follows it. Unset keeps sm.",
             "values": [
@@ -20543,8 +20529,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "selected": {
@@ -22033,7 +22018,7 @@
           "description": "InspectorBindingsRow prop. The property label, for example \"Fill\"."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
           "description": "Card radius (radius token) of the rows and the add row. Unset keeps lg.",
@@ -22043,8 +22028,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "size": {
@@ -22092,7 +22076,7 @@
             "description": "The add row is activated."
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "md",
             "required": false,
             "description": "Card radius (radius token) of the rows and the add row. Unset keeps lg.",
@@ -22102,8 +22086,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "size": {
@@ -22256,8 +22239,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
           "description": "Corner radius token of the cards. The stack has no frame, so every row and the add row take it. Unset keeps lg."
@@ -22784,7 +22766,7 @@
           "description": "Builds the aria-label of the lock toggle from the layer name and its current state (locked = the layer is currently locked, so the action is \"Unlock\"). Required whenever onLockChange is given; no built-in default."
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "sm",
           "required": false,
           "description": "Row radius (radius token); unset keeps md.",
@@ -22794,8 +22776,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "size": {
@@ -22924,7 +22905,7 @@
             "description": ""
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "required": false,
             "description": "Row radius (radius token); unset keeps md.",
             "values": [
@@ -22933,8 +22914,7 @@
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "size": {
@@ -23089,8 +23069,7 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "sm",
           "description": "Corner radius token. The tree is frameless, so the rows take it (hover, selection and drop shapes). Unset keeps md."
@@ -33263,18 +33242,17 @@
           ]
         },
         "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
           "default": "md",
           "required": false,
-          "description": "Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.",
+          "description": "Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments.",
           "values": [
             "none",
             "xs",
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ]
         },
         "required": {
@@ -33363,18 +33341,17 @@
             ]
           },
           "radius": {
-            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+            "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             "default": "md",
             "required": false,
-            "description": "Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.",
+            "description": "Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments.",
             "values": [
               "none",
               "xs",
               "sm",
               "md",
               "lg",
-              "xl",
-              "full"
+              "xl"
             ]
           },
           "required": {
@@ -33477,11 +33454,10 @@
             "sm",
             "md",
             "lg",
-            "xl",
-            "full"
+            "xl"
           ],
           "default": "md",
-          "description": "Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments."
+          "description": "Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments."
         }
       },
       "sizes": {
@@ -45213,7 +45189,6 @@
       "icon-xl",
       "check",
       "radio-dot",
-      "kbd-h",
       "progress-h",
       "presence",
       "switch-xs-w",
@@ -45261,52 +45236,30 @@
       "dialog-lg",
       "modal-sm",
       "sheet-md",
-      "empty-glyph",
       "card-tile",
       "card-glyph",
-      "card-add",
-      "card-spark",
-      "spotlight-glow",
-      "spotlight-rim",
       "list-row",
       "list-tile",
       "list-term",
-      "nav-indent",
-      "form-heading-w",
-      "form-body-min",
       "section-text-min",
       "stepper-max",
       "tag-input-min",
-      "toast-min",
       "toast-w",
-      "usage-ring",
-      "orb-md",
-      "orb-md-hole",
       "stop-glyph",
       "toolbar-item",
       "toolbar-item-md",
       "cursor",
       "orb-xs",
       "comment-max",
-      "feature-visual-min",
       "rounds-h",
       "model-menu-w",
-      "thumb-md",
       "thumb-h",
-      "suggestion-min",
       "index-badge",
       "tree-indent",
-      "graph-h",
       "graph-node-w",
-      "tile-swatch-h",
       "theme-card-min",
       "theme-preview-h",
-      "contrast-sample-w",
-      "contrast-sample-h",
-      "compare-h",
       "option-tile-h",
-      "option-tile-icon-h",
-      "target-w",
       "pad-box",
       "layout-preview",
       "add-row",
@@ -45320,19 +45273,12 @@
       "picker-alpha-w",
       "gradient-preview-h",
       "gradient-angle-w",
-      "image-preview-h",
-      "effect-stage-h",
       "axis-field-w",
-      "motion-stage-h",
       "curve-w",
-      "duration-field-w",
-      "timeline-label-w",
       "chevron-xs",
       "grabber-w",
-      "table-head-h",
       "table-select-w",
       "table-min-w",
-      "chip-h",
       "chip-icon",
       "spinner-lg",
       "control-inline",
@@ -45358,21 +45304,23 @@
       "canvas-handle",
       "guide-arm",
       "rotate-handle-offset",
-      "card-bleed-xs",
-      "card-bleed-lg",
       "tile-h-lg",
       "tile-glyph-sm",
       "tile-glyph-md",
-      "code-line-sm",
       "plane-thumb-active",
       "swatch-dot",
       "color-tile-xs",
       "color-tile-sm",
       "color-tile-md",
       "color-tile-lg",
-      "composer-max-h",
-      "thinking-max-h",
       "tool-call-max-h",
+      "card-bleed-xs",
+      "card-bleed-lg",
+      "tree-pad-1",
+      "tree-pad-2",
+      "tree-pad-3",
+      "stream-max-h",
+      "line-body",
       "pin-stroke-sm",
       "pin-stroke-lg",
       "gradient-track-md",
@@ -45388,16 +45336,11 @@
       "paint-well-sm",
       "paint-well-md",
       "severity-w",
-      "order-badge",
       "slider-track-lg",
       "level-w",
       "level-0",
       "theme-swatches-h",
-      "toast-line",
       "pad-box-md",
-      "tree-pad-1",
-      "tree-pad-2",
-      "tree-pad-3",
       "hit",
       "studio-window-inset",
       "studio-titlebar-h",

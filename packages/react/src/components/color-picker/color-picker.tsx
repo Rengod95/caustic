@@ -4,7 +4,7 @@ import { ChevronDown, Image as ImageIcon, Pipette, Plus, X } from '../../icons/i
 import { useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
-import { radiusClass, shadowClass, type Radius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowClass, type BlockRadius, type Shadow, type Size, type Variant } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { cssColor, hsvToHex, parseHex, rgbToHsv } from '../../lib/color-math.ts';
 import { resolveCssColor } from '../../lib/color-resolve.ts';
@@ -83,7 +83,7 @@ export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultVa
   /** Emphasis of the surface: solid (default, the thick glass material), soft, outline or ghost (the embedded default). */
   variant?: Exclude<Variant, 'subtle'> | undefined;
   /** Corner radius, by radius token (default md). */
-  radius?: Radius | undefined;
+  radius?: BlockRadius | undefined;
   /** Elevation, by shadow token (default lg). */
   shadow?: Shadow | undefined;
   /** Body padding and gaps: xs, sm, md (default) or lg. */
@@ -277,7 +277,7 @@ export function ColorPicker({
   const surface = variant ?? (embedded ? 'ghost' : 'solid');
   const rootClass = cn(
     colorPickerVariants({ embedded, variant: surface, shadow, size }),
-    surface !== 'solid' && shadow && shadow !== 'lg' && shadowClass[shadow], radius && radius !== 'md' && radiusClass[radius], className,
+    surface !== 'solid' && shadow && shadow !== 'lg' && shadowClass[shadow], radius && radius !== 'md' && blockRadiusClass[radius], className,
   );
 
   return (

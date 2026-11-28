@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 
 /** The stack of binding rows and the add row. */
 export const inspectorBindingsVariants = cva('grid gap-8 font-ui');
@@ -10,7 +10,7 @@ export const inspectorBindingsVariants = cva('grid gap-8 font-ui');
  */
 export const inspectorBindingsFrameVariants = cva('', {
   variants: {
-    radius: radiusClass,
+    radius: blockRadiusClass,
   },
   defaultVariants: { radius: 'md' },
 });
