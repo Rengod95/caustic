@@ -15,15 +15,20 @@ const here = dirname(fileURLToPath(import.meta.url));
 const builtRegistry = join(here, '../../../apps/docs/public/registry');
 const catalog = testCatalog();
 
-async function add(app: string, ...ids: string[]): Promise<{ items: string[] }> {
+/** Runs `caustic add` and returns what it printed; `json` selects the --json output. */
+async function addOutput(app: string, ids: string[], json: boolean): Promise<string> {
   const chunks: string[] = [];
   const write = process.stdout.write.bind(process.stdout);
   process.stdout.write = (chunk: string | Uint8Array) => { chunks.push(String(chunk)); return true; };
   try {
-    const p = parseArgs([...ids, '--cwd', app, '--json'], ['json', ...REGISTRY_COMMANDS.add.bools], [...REGISTRY_COMMANDS.add.values]);
+    const p = parseArgs([...ids, '--cwd', app, ...(json ? ['--json'] : [])], ['json', ...REGISTRY_COMMANDS.add.bools], [...REGISTRY_COMMANDS.add.values]);
     assert.equal(await registryCommand('add', p), 0);
   } finally { process.stdout.write = write; }
-  return JSON.parse(chunks.join(''));
+  return chunks.join('');
+}
+
+async function add(app: string, ...ids: string[]): Promise<{ items: string[] }> {
+  return JSON.parse(await addOutput(app, ids, true));
 }
 
 describe('recipe registry items', () => {
@@ -48,6 +53,28 @@ describe('recipe registry items', () => {
       for (const id of ['recipe-agent-session', 'message', 'composer', 'tool-call', 'button']) assert.ok(r.items.includes(id), id);
       assert.ok(existsSync(join(app, 'caustic/recipes/agent-session.md')));
       assert.ok(existsSync(join(app, 'caustic/components/message/message.tsx')));
+    } finally { rmSync(app, { recursive: true, force: true }); }
+  });
+  it('after a recipe, names where its notes went and the prompt command, and prints no component import', async () => {
+    const app = mkdtempSync(join(tmpdir(), 'caustic-recipe-hint-'));
+    try {
+      writeFileSync(join(app, 'package.json'), '{}');
+      await initProject(parseArgs(['--cwd', app, '--registry', builtRegistry], ['json', 'force', ...INIT_FLAGS.bools], [...INIT_FLAGS.values]), app);
+      const text = await addOutput(app, ['recipe-agent-session'], false);
+      assert.match(text, /recipe recipe-agent-session: notes in caustic\/recipes\/agent-session\.md/);
+      assert.match(text, /read them with: caustic prompt agent-session/);
+      assert.doesNotMatch(text, /import \{/);
+      assert.doesNotMatch(text, /components\/recipe-/);
+    } finally { rmSync(app, { recursive: true, force: true }); }
+  });
+  it('after a component, still prints the import line', async () => {
+    const app = mkdtempSync(join(tmpdir(), 'caustic-component-hint-'));
+    try {
+      writeFileSync(join(app, 'package.json'), '{}');
+      await initProject(parseArgs(['--cwd', app, '--registry', builtRegistry], ['json', 'force', ...INIT_FLAGS.bools], [...INIT_FLAGS.values]), app);
+      const text = await addOutput(app, ['button'], false);
+      assert.match(text, /import \{ Button \} from '\.\/caustic\/components\/button'/);
+      assert.doesNotMatch(text, /recipe /);
     } finally { rmSync(app, { recursive: true, force: true }); }
   });
 });

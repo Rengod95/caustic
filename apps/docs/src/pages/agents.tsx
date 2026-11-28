@@ -85,7 +85,7 @@ export function AgentsPage() {
       <Section id="setup" title="Setup" description="Install the CLI next to the components, and give the agent the skill.">
         <Code label="Install">{`pnpm add @caustic/react
 pnpm add -D @caustic/cli
-npx caustic        # status and the next commands`}</Code>
+npx @caustic/cli   # status and the next commands`}</Code>
         <Bullets items={[
           <>The skill lives in <Mono>skills/caustic/</Mono>: a short <Mono>SKILL.md</Mono> with the workflow and the command map, and references the agent loads only when a step needs them (routing, composition, tokens, check rules, critique, recipes).</>,
           <>Copy that folder into your agent's skills directory (for example <Mono>.claude/skills/caustic/</Mono>), or point the agent at it. <Mono>@caustic/react</Mono> also ships an <Mono>AGENTS.md</Mono> that points agents to the skill and the CLI.</>,

@@ -37,6 +37,16 @@ describe('planFor', () => {
     assert.ok(plan.extra.length > 0);
     assert.match(planLines(plan).join('\n'), /recipe: none close enough/);
   });
+  it('gives a recipe with no component chosen no show line with an empty id', () => {
+    const bare = { ...catalog, components: {} };
+    const plan = planFor(bare, 'an analytics dashboard with filters');
+    assert.equal(plan.recipe?.id, 'analytics-dashboard');
+    assert.equal(plan.regions.flatMap(g => g.components).length, 0);
+    const text = planLines(plan).join('\n');
+    assert.doesNotMatch(text, /caustic show/);
+    assert.doesNotMatch(text, /--depth api/);
+    assert.match(text, /next: caustic recipes analytics-dashboard; caustic check <files>/);
+  });
   it('is deterministic', () => {
     assert.deepEqual(planFor(catalog, 'settings with a save bar'), planFor(catalog, 'settings with a save bar'));
   });

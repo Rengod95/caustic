@@ -197,10 +197,17 @@ export async function addCommand(p: Parsed): Promise<number> {
   writeConfig(ctx.cwd, ctx.config);
   if (done.some(i => i.id === 'styles')) cssStep(ctx, lines);
   const missing = packagesStep(ctx, done, Boolean(p.flags.install), lines);
-  const ids = requested.filter(id => ctx.config.installed[id]);
+  // Hints follow the kind: a component has a module to import; a recipe has notes to read and no module of its own.
+  const picked = items.filter(i => requested.includes(i.id) && ctx.config.installed[i.id]);
+  const ids = picked.filter(i => i.kind === 'component').map(i => i.id);
   if (ids.length && !ctx.asJson) {
     lines.push('', `import from ${ctx.config.alias || ctx.config.dir}/components/<id>, for example:`);
     for (const id of ids.slice(0, 3)) lines.push(`  import { ${id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')} } from '${ctx.config.alias ? `${ctx.config.alias}/components/${id}` : `./${posix.join(ctx.config.dir, 'components', id)}`}';`);
+  }
+  if (!ctx.asJson) {
+    for (const r of picked.filter(i => i.kind === 'recipe')) {
+      lines.push('', `recipe ${r.id}: notes in ${r.files.map(f => toPosix(join(ctx.config.dir, f.path))).join(', ')}`, `  read them with: caustic prompt ${r.id.replace(/^recipe-/, '')}`);
+    }
   }
   if (ctx.asJson) json({ ...result, packages: missing, installCommand: missing.length ? installCommand(ctx.cwd, missing) : undefined });
   else out(lines.length ? lines : ['nothing to do']);

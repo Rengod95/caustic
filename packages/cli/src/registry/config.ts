@@ -32,8 +32,10 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 export function readConfig(cwd: string): CausticConfig {
   const path = join(cwd, CONFIG_FILE);
   if (!existsSync(path)) throw new ConfigError(`${CONFIG_FILE} not found in ${cwd}. Run \`caustic init\` in the app root first.`);
+  let text: string;
+  try { text = readFileSync(path, 'utf8'); } catch (e) { throw new ConfigError(`${CONFIG_FILE} cannot be read: ${e instanceof Error ? e.message : String(e)}`); }
   let raw: unknown;
-  try { raw = JSON.parse(readFileSync(path, 'utf8')); } catch { throw new ConfigError(`${CONFIG_FILE} is not valid JSON`); }
+  try { raw = JSON.parse(text); } catch { throw new ConfigError(`${CONFIG_FILE} is not valid JSON`); }
   if (!isRecord(raw) || raw.formatVersion !== 1) throw new ConfigError(`${CONFIG_FILE} has an unsupported formatVersion`);
   const { registry, dir, alias, css, installed } = raw;
   if (typeof registry !== 'string' || typeof dir !== 'string' || typeof alias !== 'string' || typeof css !== 'string' || !isRecord(installed)) {

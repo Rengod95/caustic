@@ -10,7 +10,7 @@ import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
 import { promptCommand } from './prompt.ts';
 import { planFor, planLines } from './plan.ts';
-import { parseClient, writeClient, type ClientResult } from './client.ts';
+import { MCP_RUN, parseClient, writeClient, type ClientResult } from './client.ts';
 import { valuesCommand } from './values.ts';
 import { INIT_FLAGS, REGISTRY_COMMANDS, initProject, registryCommand } from './registry/commands.ts';
 
@@ -57,6 +57,7 @@ usage
   caustic plan "<requirement>"              a screen composition: recipe, components with roles, install commands, prompts
   caustic mcp                               run the local MCP server on stdio (list, find, info, prompt, tokens, check, plan)
   caustic info                              installed versions, catalog digest, tokens and skill
+  caustic docs <guide|tokens|design|llms|llms-full>   a bundled doc as plain text (the same text the Caustic block points to)
   caustic check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]
   caustic init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]
                                             install the caustic skill (default .claude/skills/caustic) and write caustic.json
@@ -225,6 +226,23 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   }
   lines.push(`next: caustic show ${r.results.slice(0, 2).map(x => x.id).join(' ')} --depth api`);
   out(lines);
+}
+
+/** The bundled docs, next to catalog.json in @caustic/catalog. Keys are the names `caustic docs` takes. */
+const DOC_FILES: Record<string, string> = { guide: 'guide.md', tokens: 'tokens.md', design: 'DESIGN.md', llms: 'llms.txt', 'llms-full': 'llms-full.txt' };
+
+function docs(p: Parsed, asJson: boolean) {
+  const names = Object.keys(DOC_FILES);
+  const name = p.positionals[0];
+  if (!name) throw new UsageError(`docs needs a name: caustic docs <${names.join('|')}>`, names);
+  const file = DOC_FILES[name];
+  if (!file) throw new UsageError(`unknown doc "${name}"; use one of ${names.join(', ')}`, closest(name, names));
+  const catalogJson = catalogFile();
+  const path = catalogJson ? join(dirname(catalogJson), file) : undefined;
+  if (!path || !existsSync(path)) throw new CatalogError(`${file} is missing from the installed @caustic/catalog; reinstall @caustic/cli`);
+  const text = readFileSync(path, 'utf8');
+  if (asJson) json({ name, file, text });
+  else process.stdout.write(text);
 }
 
 export function showData(c: CatalogComponent, depth: Depth) {
@@ -441,6 +459,9 @@ async function init(p: Parsed, asJson: boolean) {
     const files = [r, ...(r.mcp ? [r.mcp] : [])];
     return out(files.flatMap(f => [f.changed ? `would ${f.created ? 'create' : 'update'} ${f.file}:` : `${f.file} is already up to date`, ...(f.diff ? [f.diff] : [])]));
   }
+  // Check the client files before anything is written. A damaged file (bad JSON, broken markers) then leaves the project
+  // untouched: no skill, no caustic.json, no instruction file.
+  if (client) writeClient(cwd, client, { dryRun: true });
   // With --client, an existing caustic.json (and skill) is kept so the command can be run again to refresh the block.
   if (client && existsSync(join(cwd, 'caustic.json')) && !p.flags.force) {
     const r = writeClient(cwd, client);
@@ -465,6 +486,23 @@ async function init(p: Parsed, asJson: boolean) {
   ]);
 }
 
+type StartMcp = (catalog: Catalog, cwd: string) => Promise<void>;
+
+/** `caustic mcp` serves on stdio. The MCP SDK is an optional peer of @caustic/cli, so when it is missing the command says
+ *  how to run it and exits 2; any other failure to load the server is rethrown. */
+async function mcpCommand(catalog: Catalog): Promise<number> {
+  let startMcp: StartMcp;
+  try {
+    ({ startMcp } = await import('./mcp.ts'));
+  } catch (e) {
+    if (!(e instanceof Error && e.message.includes('@modelcontextprotocol/sdk'))) throw e;
+    console.error(`caustic mcp needs @modelcontextprotocol/sdk, which is not installed. Run it with: ${MCP_RUN}`);
+    return 2;
+  }
+  await startMcp(catalog, process.cwd());
+  return 0;
+}
+
 const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   list: { bools: ['tree'], values: ['role', 'category', 'placement'] },
   find: { bools: [], values: ['role', 'placement', 'limit'] },
@@ -475,6 +513,7 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   prompt: { bools: ['no-source'], values: ['registry'] },
   plan: { bools: [], values: [] },
   mcp: { bools: [], values: [] },
+  docs: { bools: [], values: [] },
   info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
   init: { bools: ['force', 'dry-run', ...INIT_FLAGS.bools], values: ['dir', 'client', ...INIT_FLAGS.values] },
@@ -497,6 +536,7 @@ export async function main(argv: string[]): Promise<number> {
     if (p.flags.help || name === 'help') { out([HELP]); return 0; }
     if (name === 'init') { await init(p, asJson); return 0; }
     if (name === 'add' || name === 'diff' || name === 'update') return await registryCommand(name, p);
+    if (name === 'docs') { docs(p, asJson); return 0; }
     const catalog = loadCatalog();
     switch (name) {
       case '': if (p.positionals.length) throw new UsageError(`unexpected "${p.positionals[0]}"`); status(catalog, asJson); return 0;
@@ -507,7 +547,7 @@ export async function main(argv: string[]): Promise<number> {
       case 'recipes': recipesCmd(catalog, p, asJson); return 0;
       case 'tokens': if (p.flags.values) valuesCommand(catalog, p, asJson); else tokensCmd(catalog, p, asJson); return 0;
       case 'prompt': promptCommand(catalog, p, asJson); return 0;
-      case 'mcp': { const { startMcp } = await import('./mcp.ts'); await startMcp(catalog, process.cwd()); return 0; }
+      case 'mcp': return await mcpCommand(catalog);
       case 'plan': { const plan = planFor(catalog, p.positionals.join(' ')); if (asJson) json(plan); else out(planLines(plan)); return 0; }
       case 'info': { const info = collectInfo(catalog, catalogFile(), process.cwd()); if (asJson) json(info); else out(infoLines(info)); return 0; }
       case 'check': return await checkCmd(catalog, p, asJson);

@@ -7,6 +7,8 @@ import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promptFor } from '../../catalog/src/prompt.ts';
+import { causticBlock } from '../src/client.ts';
+import { planFor, planLines } from '../src/plan.ts';
 import { testCatalog } from './check/cli.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -57,8 +59,44 @@ describe('caustic prompt', () => {
     const r = run('prompt', 'agent-session');
     assert.equal(r.status, 0, r.stderr);
     assert.match(r.stdout, /## Layout/);
-    assert.match(r.stdout, /npx caustic add recipe-agent-session\n/);
+    assert.match(r.stdout, /npx @caustic\/cli add recipe-agent-session\n/);
     assert.equal(run('prompt', 'nope').status, 1);
+  });
+});
+
+describe('generated text', () => {
+  it('never tells the reader to run the bare bin name through npx, which fetches an unrelated package; it names @caustic/cli', () => {
+    const bareBinCommand = ['npx', 'caustic'].join(' ');
+    const texts = [
+      promptFor(catalog, 'button')?.text ?? '',
+      promptFor(catalog, 'agent-session')?.text ?? '',
+      planLines(planFor(catalog, 'an analytics dashboard with filters')).join('\n'),
+      causticBlock('files'),
+      causticBlock('commands'),
+    ];
+    const bare = new RegExp(`${bareBinCommand}\\b`);
+    for (const t of texts) assert.ok(!bare.test(t), `found "${bareBinCommand}" in generated text`);
+    assert.match(texts[0] ?? '', /npx @caustic\/cli add button/);
+    assert.match(texts[1] ?? '', /npx @caustic\/cli add recipe-agent-session/);
+    assert.match(texts[4] ?? '', /npx -y -p @caustic\/cli -p @modelcontextprotocol\/sdk caustic mcp/);
+  });
+});
+
+describe('caustic docs', () => {
+  it('prints each bundled doc as it is in @caustic/catalog', () => {
+    for (const [name, file] of [['guide', 'guide.md'], ['tokens', 'tokens.md'], ['design', 'DESIGN.md'], ['llms', 'llms.txt'], ['llms-full', 'llms-full.txt']]) {
+      const r = run('docs', name);
+      assert.equal(r.status, 0, r.stderr);
+      assert.equal(r.stdout, readFileSync(join(dist, file), 'utf8'), name);
+    }
+  });
+  it('rejects a missing name and an unknown one, with the names it takes', () => {
+    const none = run('docs');
+    assert.equal(none.status, 1);
+    assert.match(none.stderr, /guide\|tokens\|design\|llms\|llms-full/);
+    const unknown = run('docs', 'gude');
+    assert.equal(unknown.status, 1);
+    assert.match(unknown.stderr, /closest: guide/);
   });
 });
 

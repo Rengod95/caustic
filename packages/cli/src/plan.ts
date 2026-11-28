@@ -78,8 +78,9 @@ export function planFor(catalog: Catalog, requirement: string): Plan {
 
   const ids = [...new Set([...regions.flatMap(g => g.components.map(c => c.id)), ...extra.map(c => c.id)])];
   const prompts = [...(top ? [`caustic prompt ${top.id}`] : []), ...ids.slice(0, MAX_PROMPTS).map(id => `caustic prompt ${id}`)];
+  // A show line needs at least one component id; a recipe with none chosen gets no such line.
   const next = top
-    ? [`caustic recipes ${top.id}`, `caustic show ${ids.slice(0, 4).join(' ')} --depth api`, 'caustic check <files>']
+    ? [`caustic recipes ${top.id}`, ...(ids.length ? [`caustic show ${ids.slice(0, 4).join(' ')} --depth api`] : []), 'caustic check <files>']
     : ['caustic roles', `caustic find "${requirementText}"`, 'caustic check <files>'];
   return {
     requirement: requirementText,
@@ -111,7 +112,7 @@ export function planLines(plan: Plan): string[] {
   L.push('', 'install:', `  ${plan.install.npm}   (import from the package)`);
   if (plan.install.add) L.push(`  ${plan.install.add}   (or copy the sources)`);
   if (plan.install.recipe) L.push(`  ${plan.install.recipe}   (the recipe and every component it names)`);
-  L.push('', 'prompts to run:', ...plan.prompts.map(p => `  ${p}`));
+  if (plan.prompts.length) L.push('', 'prompts to run:', ...plan.prompts.map(p => `  ${p}`));
   L.push('', `next: ${plan.next.join('; ')}`);
   return L;
 }

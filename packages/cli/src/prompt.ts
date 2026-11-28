@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { promptFor, type Catalog, type SourceFile } from '@caustic/catalog';
 import { closest, str, UsageError, type Parsed } from './args.ts';
-import { readConfig } from './registry/config.ts';
+import { CONFIG_FILE, readConfig, type CausticConfig } from './registry/config.ts';
 
 const isFile = (v: unknown): v is { path: string; content: string } =>
   typeof v === 'object' && v !== null && 'path' in v && 'content' in v && typeof v.path === 'string' && typeof v.content === 'string';
@@ -40,10 +40,20 @@ function* ancestors(start: string): Generator<string> {
 
 const TEXT_FILE = /\.(tsx?|css)$/;
 
+/** caustic.json of the app. A file that exists but cannot be read or parsed is an error that names it, not a missing file. */
+function readOwnConfig(id: string, cwd: string): CausticConfig | undefined {
+  if (!existsSync(join(cwd, CONFIG_FILE))) return undefined;
+  try {
+    return readConfig(cwd);
+  } catch (e) {
+    throw new UsageError(`${e instanceof Error ? e.message : String(e)}; fix it, or remove it to read ${id} from the package source`);
+  }
+}
+
 /** The app's own copy: the files `caustic add` wrote, found through caustic.json (its `dir` and the recorded file paths). */
 function readInstalled(id: string, cwd: string): SourceFile[] | undefined {
-  let config;
-  try { config = readConfig(cwd); } catch { return undefined; }
+  const config = readOwnConfig(id, cwd);
+  if (!config) return undefined;
   const recorded = Object.keys(config.installed[id]?.files ?? {}).filter(f => TEXT_FILE.test(f) && !/\.(fixture|test)\./.test(f));
   const files = recorded.length ? recorded : (readdirSafe(join(cwd, config.dir, 'components', id)).map(n => `components/${id}/${n}`));
   const found = files.filter(f => existsSync(join(cwd, config.dir, f))).sort().map(f => ({ path: toPosix(join(config.dir, f)), content: readFileSync(join(cwd, config.dir, f), 'utf8') }));

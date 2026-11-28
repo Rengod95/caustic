@@ -1,13 +1,15 @@
 // `caustic mcp`: the stdio server answers list, find, info, prompt, tokens, check and plan.
 //   pnpm -s test:check
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
-const repo = join(dirname(fileURLToPath(import.meta.url)), '../../..');
+const here = dirname(fileURLToPath(import.meta.url));
+const repo = join(here, '../../..');
 const bin = join(repo, 'packages/cli/src/bin.ts');
 const fixture = join(repo, 'packages/cli/tests/check/fixtures');
 
@@ -18,12 +20,36 @@ before(async () => {
 });
 after(async () => { await client.close(); });
 
-async function call(name: string, args: Record<string, unknown>): Promise<{ isError: boolean; data: any }> {
+type Json = Record<string, unknown>;
+const isRecord = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** Narrowing helpers for parsed tool results: a wrong shape fails the test with the value that came back. */
+function record(v: unknown): Json {
+  if (!isRecord(v)) throw new Error(`expected an object, got ${JSON.stringify(v)}`);
+  return v;
+}
+function list(v: unknown): unknown[] {
+  if (!Array.isArray(v)) throw new Error(`expected a list, got ${JSON.stringify(v)}`);
+  return v;
+}
+function text(v: unknown): string {
+  if (typeof v !== 'string') throw new Error(`expected text, got ${JSON.stringify(v)}`);
+  return v;
+}
+function num(v: unknown): number {
+  if (typeof v !== 'number') throw new Error(`expected a number, got ${JSON.stringify(v)}`);
+  return v;
+}
+const field = (v: unknown, key: string): unknown => record(v)[key];
+
+/** Calls a tool. A tool error comes back as `isError` with its message in `body`; a result is parsed into `data`. */
+async function call(name: string, args: Json): Promise<{ isError: boolean; body: string; data: unknown }> {
   const r = await client.callTool({ name, arguments: args });
   const first = Array.isArray(r.content) ? r.content[0] : undefined;
   const body = first && first.type === 'text' ? first.text : '';
   const isError = r.isError === true;
-  return { isError, data: isError ? body : JSON.parse(body) };
+  const data: unknown = isError ? undefined : JSON.parse(body);
+  return { isError, body, data };
 }
 
 describe('caustic mcp', () => {
@@ -33,32 +59,45 @@ describe('caustic mcp', () => {
   });
   it('lists and finds components', async () => {
     const all = await call('list_components', {});
-    assert.ok(all.data.some((c: { id: string }) => c.id === 'button'));
+    assert.ok(list(all.data).some(c => isRecord(c) && c.id === 'button'));
     const found = await call('find_components', { need: 'pick one of a few modes', limit: 3 });
-    assert.equal(found.data.results.length, 3);
+    assert.equal(list(field(found.data, 'results')).length, 3);
   });
   it('returns component info and reports unknown ids as tool errors', async () => {
     const info = await call('component_info', { id: 'button', depth: 'api' });
-    assert.equal(info.data.id, 'button');
-    assert.ok(info.data.props);
+    assert.equal(field(info.data, 'id'), 'button');
+    assert.ok(field(info.data, 'props'));
     const bad = await call('component_info', { id: 'nope-nope' });
     assert.equal(bad.isError, true);
-    assert.match(bad.data, /unknown component/);
+    assert.match(text(bad.body), /unknown component/);
   });
   it('builds a prompt, tokens, a plan', async () => {
     const prompt = await call('prompt', { id: 'agent-session' });
-    assert.equal(prompt.data.kind, 'recipe');
+    assert.equal(field(prompt.data, 'kind'), 'recipe');
     const names = await call('tokens', { group: 'radius' });
-    assert.ok(names.data.names.length > 0);
+    assert.ok(list(field(names.data, 'names')).length > 0);
     const values = await call('tokens', { values: true, group: 'text', theme: 'dark' });
-    assert.ok(Object.values<{ dark: unknown }>(values.data.tokens).every(t => t.dark));
+    assert.ok(Object.values(record(field(values.data, 'tokens'))).every(t => isRecord(t) && Boolean(t.dark)));
     const plan = await call('plan', { requirement: 'an analytics dashboard with filters' });
-    assert.equal(plan.data.recipe.id, 'analytics-dashboard');
+    assert.equal(field(field(plan.data, 'recipe'), 'id'), 'analytics-dashboard');
   });
   it('checks files', async () => {
     const r = await call('check', { files: [fixture], rules: ['token-unknown-class'] });
-    assert.ok(r.data.summary.files > 0);
-    assert.ok(Array.isArray(r.data.findings));
+    assert.ok(num(field(field(r.data, 'summary'), 'files')) > 0);
+    assert.ok(Array.isArray(field(r.data, 'findings')));
     assert.equal((await call('check', { files: [] })).isError, true);
+  });
+});
+
+describe('caustic mcp without the MCP SDK', () => {
+  it('exits 2 and says how to run the server, on one line', () => {
+    const register = join(here, 'support/no-mcp-sdk.register.mjs');
+    const r = spawnSync(process.execPath, ['--import', 'tsx', '--import', register, bin, 'mcp'], { encoding: 'utf8', cwd: repo });
+    assert.equal(r.status, 2, r.stderr);
+    assert.equal(r.stdout, '');
+    const lines = r.stderr.trim().split('\n');
+    assert.equal(lines.length, 1, r.stderr);
+    assert.match(lines[0] ?? '', /caustic mcp needs @modelcontextprotocol\/sdk/);
+    assert.ok((lines[0] ?? '').endsWith('Run it with: npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp'), lines[0]);
   });
 });

@@ -17,8 +17,11 @@ export const END = '<!-- caustic:end -->';
 const FILES: Record<Client, string> = { claude: 'CLAUDE.md', agents: 'AGENTS.md', cursor: '.cursor/rules/caustic.mdc' };
 const CURSOR_FRONT = '---\ndescription: Build UI with the Caustic component library\nalwaysApply: true\n---\n';
 const DOCS = 'node_modules/@caustic/catalog/dist';
+/** The arguments that run `caustic mcp`. The MCP SDK is an optional peer of @caustic/cli, so both packages are named. */
+const MCP_ARGS = ['-y', '-p', '@caustic/cli', '-p', '@modelcontextprotocol/sdk', 'caustic', 'mcp'];
+export const MCP_RUN = `npx ${MCP_ARGS.join(' ')}`;
 /** The `caustic mcp` stdio server as an MCP config entry. */
-const MCP_SERVER: { command: string; args: string[] } = { command: 'npx', args: ['caustic', 'mcp'] };
+const MCP_SERVER: { command: string; args: string[] } = { command: 'npx', args: MCP_ARGS };
 /** Where a client reads its MCP servers. AGENTS.md has no standard MCP config, so `agents` gets none. */
 const MCP_FILES: Partial<Record<Client, string>> = { claude: '.mcp.json', cursor: '.cursor/mcp.json' };
 
@@ -28,13 +31,31 @@ export function parseClient(value: string): Client {
   return hit;
 }
 
-/** The text between the markers (markers included). `llmsPath` is where the installed llms.txt lives, relative to the project. */
-export function causticBlock(llmsPath: string = `${DOCS}/llms.txt`): string {
-  const base = dirname(llmsPath);
-  const header = AGENT_HEADER.map(l => l.replace(/\]\((guide|tokens|DESIGN)\.md/g, (_m, name: string) => `](${base}/${name}.md`));
+/**
+ * `files`: the app has @caustic/catalog, so the block links the bundled docs under node_modules.
+ * `commands`: it does not, so the block names the CLI commands that print the same text instead of linking.
+ */
+export type BlockLinks = 'files' | 'commands';
+
+/** The header with its links to the bundled docs and component files resolved for the chosen mode. */
+function headerFor(links: BlockLinks): string[] {
+  if (links === 'files') {
+    return AGENT_HEADER.map(l => l
+      .replace(/\]\((guide|tokens|DESIGN)\.md/g, (_m, name: string) => `](${DOCS}/${name}.md`)
+      .replace(/`components\/<id>\.md`/g, `\`${DOCS}/components/<id>.md\``)
+      .replace(/`recipes\/<id>\.md`/g, `\`${DOCS}/recipes/<id>.md\``));
+  }
+  return AGENT_HEADER.map(l => l
+    .replace(/\[[^\]]*\]\((guide|tokens|DESIGN)\.md[^)]*\)/g, (_m, name: string) => `\`caustic docs ${name.toLowerCase()}\``)
+    .replace(/`components\/<id>\.md`/g, '`caustic show <id> --depth full`')
+    .replace(/`recipes\/<id>\.md`/g, '`caustic prompt <id>`'));
+}
+
+/** The text between the markers (markers included). */
+export function causticBlock(links: BlockLinks = 'files'): string {
   return [
     BEGIN,
-    ...header,
+    ...headerFor(links),
     '',
     '### Commands',
     '',
@@ -42,10 +63,13 @@ export function causticBlock(llmsPath: string = `${DOCS}/llms.txt`): string {
     '- `caustic info`: installed versions, catalog digest, tokens and skill. Run it first.',
     '- `caustic find "<need>"`: route a need in words to fitting components.',
     '- `caustic plan "<requirement>"`: a screen composition with components, install commands and prompts.',
-    '- `caustic mcp`: the same lookups as a local MCP server on stdio (`npx caustic mcp`).',
+    `- \`caustic mcp\`: the same lookups as a local MCP server on stdio (\`${MCP_RUN}\`).`,
     '- `caustic check <files>`: check code against the tokens and the component API.',
+    '- `caustic docs <guide|tokens|design|llms|llms-full>`: a bundled doc as plain text.',
     '',
-    `The full index is \`${llmsPath}\`; every component has its own file under \`${base}/components/\`.`,
+    links === 'files'
+      ? `The full index is \`${DOCS}/llms.txt\`; every component has its own file under \`${DOCS}/components/\`.`
+      : 'The full index is `caustic docs llms`; `caustic show <id> --depth full` prints one component.',
     END,
   ].join('\n');
 }
@@ -113,7 +137,7 @@ export function writeClient(cwd: string, client: Client, opts: { dryRun?: boolea
   const file = FILES[client];
   const existing = readOptional(join(cwd, file));
   const installed = existsSync(join(cwd, DOCS, 'llms.txt'));
-  const instruction: Edit = { file, existing, next: applyBlock(existing, causticBlock(installed ? `${DOCS}/llms.txt` : undefined), client) };
+  const instruction: Edit = { file, existing, next: applyBlock(existing, causticBlock(installed ? 'files' : 'commands'), client) };
   // Both files are planned before either is written, so a damaged MCP file leaves the instruction file untouched too.
   const mcpFile = MCP_FILES[client];
   const mcp = mcpFile === undefined ? undefined : mcpEdit(cwd, mcpFile);
