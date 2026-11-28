@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { checkComponent, slotContrast, type ColorConfig, type RuleId, type Source } from './checks/color-language.ts';
-import { fontMonoHits, literalColorHits, middleDotHits, principleHits, shadowPropHits, toneHits, type Hit } from './checks/g2-static.ts';
+import { fontMonoHits, literalColorHits, middleDotHits, principleHits, shadowPropHits, staleIdHits, loadPrinciples, toneHits, type Hit } from './checks/g2-static.ts';
 
 // ── Colour language rule cases ──
 const cfg: ColorConfig = { migrated: [], slotOnlyBlocking: [], contrastBlocking: false, literalColorAllow: { colourMath: ['color-picker'], contentFixtures: ['theme-gallery'] }, designOverContrast: {}, designAllow: {} };
@@ -80,6 +80,11 @@ const snippetCases: SnippetCase[] = [
   { check: 'P2 spectrum', name: 'agent light in the agent variant', id: 'avatar', file: 'avatar/avatar.tsx', hit: false, text: "import { cva } from 'class-variance-authority';\nexport const avatarVariants = cva('size-8', { variants: { kind: { agent: 'agent-rim bg-surface-inverse', user: 'bg-surface-raised' } } });\n", run: principleHits },
   { check: 'P2 spectrum', name: 'agent light in a component not listed', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('agent-rim bg-surface-inverse');\n", run: principleHits },
   { check: 'P2 spectrum', name: 'agent light in another variant', id: 'avatar', file: 'avatar/avatar.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const avatarVariants = cva('', { variants: { kind: { user: 'agent-rim' } } });\n", run: principleHits },
+  { check: 'principles-id', name: 'every listed id has a folder', id: 'x', file: 'principles.json', hit: false, text: '', run: () => staleIdHits(loadPrinciples(), () => true) },
+  { check: 'principles-id', name: 'a listed id without a folder', id: 'x', file: 'principles.json', hit: true, text: '', run: () => staleIdHits(loadPrinciples(), id => id !== 'nav-list') },
+  { check: 'P3 flat', name: 'inset-ring is an edge, not a highlight', id: 'x', file: 'x/x.variants.ts', hit: false, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('inset-ring inset-ring-border');\n", run: principleHits },
+  { check: 'P3 flat', name: 'inset-shadow highlight on a control', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('inset-shadow-sm');\n", run: principleHits },
+  { check: 'P3 flat', name: 'gradient fill on a control', id: 'x', file: 'x/x.variants.ts', hit: true, text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('bg-linear-to-b from-surface to-surface-muted');\n", run: principleHits },
   { check: 'literal-color', name: 'classes only', id: 'x', file: 'x/x.tsx', hit: false, text: 'export const X = () => <span className="bg-surface-raised text-text-primary" />;\n', run: (_id, rel, text) => literalColorHits(rel, text) },
   { check: 'literal-color', name: 'literal colour in a string', id: 'x', file: 'x/x.tsx', hit: true, text: "export const tint = 'oklch(0.5 0.1 250)';\n", run: (_id, rel, text) => literalColorHits(rel, text) },
 ];

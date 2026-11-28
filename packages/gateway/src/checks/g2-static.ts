@@ -80,6 +80,20 @@ export function loadPrinciples(): Principles {
   return principlesCache;
 }
 
+/** Every component id the allowlists name (principles.json), with the list it appears in. */
+export function principleIds(p: Principles = loadPrinciples()): { id: string; list: string }[] {
+  const out: { id: string; list: string }[] = [];
+  const add = (list: string, ids: string[]) => { for (const id of ids) out.push({ id, list }); };
+  add('tone.allow', p.tone.allow); add('shadow.floating', p.shadow.floating); add('shadow.surface', p.shadow.surface);
+  add('fontMono.allow', p.fontMono.allow); add('floating', Object.keys(p.floating)); add('frost', Object.keys(p.frost));
+  add('agent', Object.keys(p.agent)); add('motionLoop', p.motionLoop); add('gradient', p.gradient); add('field', p.field);
+  return out;
+}
+/** Ids in principles.json that have no folder: a renamed or removed component would silently lose its allowance. */
+export function staleIdHits(p: Principles, exists: (id: string) => boolean): Hit[] {
+  return principleIds(p).filter(e => !exists(e.id)).map(e => ({ check: 'principles-id', where: 'packages/gateway/src/principles.json', message: `"${e.id}" in ${e.list} has no folder under packages/react/src/components.`, fix: 'Rename or remove the id in principles.json after a component rename or removal.' }));
+}
+
 /** The scope of one id, or undefined when the id is not in the map (which means "not in scope"). */
 const scopeOf = (map: Record<string, Scope>, id: string): Scope | undefined => (Object.hasOwn(map, id) ? map[id] : undefined);
 
@@ -448,8 +462,9 @@ export function principleHits(id: string, rel: string, text: string, p: Principl
     const util = utilOf(u.cls);
     if (GLASS.test(util) && !inScope(floating, u) && !inScope(frost, u)) hits.push({ check: 'P1 glass', where: u.where, message: `"${u.cls}" uses a glass material but the component does not float (principles.json floating).`, fix: 'Use a solid surface, or the light frost utility for controls.' });
     if (SPECTRUM.test(util) && !inScope(agent, u)) hits.push({ check: 'P2 spectrum', where: u.where, message: `"${u.cls}" is agent light outside an agent context${u.variant ? ` (variant ${u.variant})` : ''}.`, fix: 'Spectrum utilities belong only to components or variants listed in principles.json agent.' });
-    // Controls are flat; a listed card-like surface may carry a designed tint gradient (owner 2026-10-27: card-agent header tint).
-    if (/^(bg-linear|bg-radial|bg-conic|inset-shadow|inset-ring|bg-gradient)/.test(util) && !(gradient && /^bg-(linear|radial|conic)/.test(util))) hits.push({ check: 'P3 flat', where: u.where, message: `"${u.cls}" adds a gradient or inset highlight. Controls are flat.`, fix: 'Use a solid token fill; only the components in principles.json gradient may carry a tint gradient.' });
+    // Controls are flat: no gradients, no inset-shadow highlight. inset-ring is not a highlight: it is the 1px edge the system draws
+    // in place of a border (FOUNDATION: subtleEdgeClass, shadow-edge), so it is allowed. A listed card-like surface may carry a designed tint gradient (owner 2026-10-27: card-agent header tint).
+    if (/^(bg-linear|bg-radial|bg-conic|inset-shadow|bg-gradient)/.test(util) && !(gradient && /^bg-(linear|radial|conic)/.test(util))) hits.push({ check: 'P3 flat', where: u.where, message: `"${u.cls}" adds a gradient or inset highlight. Controls are flat (an edge is drawn with inset-ring).`, fix: 'Use a solid token fill; only the components in principles.json gradient may carry a tint gradient.' });
     if (/^text-(voice|voice-sm|thought)$/.test(util) && !u.literal.split(/\s+/).includes('font-voice')) hits.push({ check: 'P4 voices', where: u.where, message: `"${u.cls}" needs font-voice in the same class list.` });
     if (/^text-(mono|mono-sm)$/.test(util) && !u.literal.split(/\s+/).includes('font-mono')) hits.push({ check: 'P4 voices', where: u.where, message: `"${u.cls}" needs font-mono in the same class list.` });
     if (util === 'font-voice' && agent === undefined) hits.push({ check: 'P4 voices', where: u.where, message: 'font-voice outside an agent component. Agent prose only.', blocking: false });
@@ -499,6 +514,10 @@ function checkExport(c: Collector, id: string, main: string) {
 }
 
 // ── G2 entry ─────────────────────────────────────────────────────────────────────────────────
+
+export function g2Principles(c: Collector) {
+  emit(c, staleIdHits(loadPrinciples(), id => existsSync(join(componentsDir, id))));
+}
 
 export async function g2(c: Collector, id: string) {
   const dir = join(componentsDir, id);
@@ -552,7 +571,7 @@ export async function g2(c: Collector, id: string) {
         c.fail({ gate: 'G2', check: 'space-scale', where, message: `"${u.cls}" computes a box dimension from the space scale.`, fix: 'Use the scale step as a utility (p-10) or a size token (ask for one if none fits).' });
     }
     const num = util.match(/^-?(p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y|inset|inset-x|inset-y|top|right|bottom|left|w|h|size|min-w|min-h|max-w|max-h)-(\d+(?:\.\d+)?)$/);
-    if (num && !t.allow.spacingSteps.includes(Number(num[2]))) c.fail({ gate: 'G2', check: 'space-scale', where, message: `"${u.cls}" = ${Number(num[2]) * 4}px is off the space scale (${t.allow.spacingSteps.map(s => s * 4).join(', ')}).`, fix: 'Use a scale step or a named token (px-inset-regular-x, h-field-md…).' });
+    if (num && !t.allow.spacingSteps.includes(Number(num[2]))) c.fail({ gate: 'G2', check: 'space-scale', where, message: `"${u.cls}" = ${Number(num[2])}px is off the space scale (${t.allow.spacingSteps.join(', ')}; the number is the px value).`, fix: 'Use a scale step, a semantic spacing token (gap-md, pad-card…), or a named size token (h-field-md, size-icon-md…); a box size above 96 needs a size token.' });
     const dur = util.match(/^(duration|delay)-\d+$/); if (dur) c.fail({ gate: 'G2', check: 'motion-token', where, message: `"${u.cls}" hard-codes a duration; use duration-quick|swift|base|gentle|slow or a spring (duration-snappy…).` });
     const z = util.match(/^-?z-(\d+)$/); if (z && !t.allow.zIndex.includes(Number(z[1]))) c.fail({ gate: 'G2', check: 'z-token', where, message: `"${u.cls}" is not a z-index token (${t.allow.zIndex.join(', ')}).` });
     const op = util.match(/^opacity-(\d+)$/); if (op && !t.allow.opacity.includes(Number(op[1]))) c.fail({ gate: 'G2', check: 'opacity-token', where, message: `"${u.cls}" is not an opacity token (${t.allow.opacity.join(', ')}).` });

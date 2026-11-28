@@ -30,7 +30,6 @@
       "toast",
       "floating-bar",
       "date-picker",
-      "side-panel",
       "canvas-comment",
       "color-picker",
       "combobox",
@@ -41,6 +40,7 @@
     "surface": [
       "card",
       "well-card",
+      "side-panel",
       "choice-tiles",
       "theme-gallery",
       "property-stack",
@@ -97,7 +97,7 @@
       ]
     },
     "layer-tree": true,
-    "list-navigation": {
+    "nav-list": {
       "status": [
         "running"
       ]
@@ -115,7 +115,7 @@
     "canvas-comment",
     "combobox",
     "layer-tree",
-    "list-navigation",
+    "nav-list",
     "loading-indicator",
     "message",
     "shimmer-text",
