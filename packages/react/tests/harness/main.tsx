@@ -9,9 +9,6 @@ import type { Fixture } from '../../src/lib/fixture.ts';
 import catalog from '../../../catalog/dist/catalog.json';
 import type { RecordedEvent, RenderOptions } from './protocol.ts';
 
-// The stylesheet is awaited here, so it is in place before the first render.
-await import('./harness.css');
-
 type Json = Record<string, unknown>;
 
 const query = new URLSearchParams(location.search);
