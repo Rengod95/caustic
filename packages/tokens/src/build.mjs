@@ -167,6 +167,24 @@ for (const theme of MODES) for (const name of Object.keys(T.themes[theme])) prim
 for (const name of Object.keys(T.themes.light)) if (!(name in T.themes.dark)) throw new Error(`dark is missing ${name}`);
 for (const name of Object.keys(T.themes.dark)) if (!(name in T.themes.light)) throw new Error(`light is missing ${name}`);
 
+/* ── Ramp order (FOUNDATION.md, Primitive): the lighter the shade, the smaller the number. Every 2.0 ramp (gray and each
+   hue) must fall in lightness strictly as its step rises, so `<name>-<next>` is always darker than `<name>-<step>`. */
+const rampOrderErrors = [];
+const rampOrder = (name, steps) => {
+  const sorted = Object.entries(steps).map(([s, L]) => [Number(s), L]).sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < sorted.length; i++) {
+    const [s0, L0] = sorted[i - 1], [s1, L1] = sorted[i];
+    if (L1 >= L0) rampOrderErrors.push(`${name}-${s1} (L ${L1}) is not darker than ${name}-${s0} (L ${L0})`);
+  }
+};
+for (const [name, [, steps]] of Object.entries(T.hues)) rampOrder(name, Object.fromEntries(Object.entries(steps).map(([s, [L]]) => [s, L])));
+rampOrder('gray', T.gray);
+if (rampOrderErrors.length) {
+  for (const e of rampOrderErrors) console.error(`ramp order: ${e}`);
+  console.error(`${rampOrderErrors.length} ramp step(s) out of order in tokens.mjs (gray and hues).`);
+  process.exit(1);
+}
+
 /* ── Contrast validation ── */
 function resolveRgb(theme, name) {
   const spec = name in T.themes[theme] ? finalSpec(theme, name) : name;

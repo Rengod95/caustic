@@ -4676,12 +4676,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.27,
+            0.24,
             0.06,
             150
           ],
           "alpha": 1,
-          "hex": "#0c2e16"
+          "hex": "#04270f"
         }
       },
       "$description": "2.0 primitive green"
@@ -4796,12 +4796,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.27,
+            0.24,
             0.05,
             88
           ],
           "alpha": 1,
-          "hex": "#312504"
+          "hex": "#291d00"
         }
       },
       "$description": "2.0 primitive yellow"
@@ -4916,12 +4916,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.27,
+            0.2,
             0.07,
             33
           ],
           "alpha": 1,
-          "hex": "#42170e"
+          "hex": "#2f0501"
         }
       },
       "$description": "2.0 primitive coral"
@@ -5036,12 +5036,12 @@
         "$value": {
           "colorSpace": "oklch",
           "components": [
-            0.27,
+            0.24,
             0.045,
             235
           ],
           "alpha": 1,
-          "hex": "#0c2a39"
+          "hex": "#052231"
         }
       },
       "$description": "2.0 primitive blue"
