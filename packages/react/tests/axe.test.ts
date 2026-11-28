@@ -46,8 +46,24 @@ function waivedSlots(id: string): string[] {
   return isRecord(entry) ? stringArray(entry.slots) : [];
 }
 
+/** Waits until the fractional opacities on the page stop changing: a surface that is still fading in has a text colour axe would measure half-way. */
+async function settle(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const signature = () => [...document.querySelectorAll('body *')].map(el => getComputedStyle(el).opacity).filter(value => value !== '1' && value !== '0').join(',');
+    let previous = signature();
+    let steady = 0;
+    for (let frame = 0; frame < 40 && steady < 3; frame += 1) {
+      await new Promise(resolve => setTimeout(resolve, 40));
+      const current = signature();
+      steady = current === previous ? steady + 1 : 0;
+      previous = current;
+    }
+  });
+}
+
 /** Runs axe on the render in #root and returns the violated rules with their first selectors and slots. */
 async function scan(page: Page): Promise<PageViolation[]> {
+  await settle(page);
   return page.evaluate(async () => {
     const axe = window.axe;
     if (!axe) throw new Error('axe-core is not loaded');
