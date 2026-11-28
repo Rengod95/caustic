@@ -6,8 +6,7 @@ export const fixture: Fixture = defineFixture({
   id: 'canvas-guide',
   // The canvas host positions the guides; the frame stands in for it.
   frame: children => <div className="relative h-160 w-256 overflow-hidden rounded-md bg-bg-sunken">{children}</div>,
-  render: props => {
-    const p = props as CanvasGuideProps;
+  render: (p: CanvasGuideProps) => {
     const vertical = p.orientation === 'vertical';
     const rect: OverlayRect =
       p.kind === 'snap' ? { left: 60, top: 60 }

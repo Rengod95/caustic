@@ -16,7 +16,7 @@ export function fixtureIds(): string[] {
   return only(readdirSync(componentsDir, { withFileTypes: true })
     .filter(entry => entry.isDirectory() && existsSync(join(componentsDir, entry.name, `${entry.name}.fixture.tsx`)))
     .map(entry => entry.name)
-    .sort());
+    .toSorted());
 }
 
 /** Ids that have a scenario file (tests/scenarios/<id>.scenarios.ts), sorted. */
@@ -24,5 +24,5 @@ export function scenarioIds(): string[] {
   return only(readdirSync(scenariosDir)
     .filter(file => file.endsWith('.scenarios.ts'))
     .map(file => file.slice(0, -'.scenarios.ts'.length))
-    .sort());
+    .toSorted());
 }

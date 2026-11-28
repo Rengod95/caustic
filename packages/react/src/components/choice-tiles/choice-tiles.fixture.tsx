@@ -33,7 +33,7 @@ const SourceTiles = (props: P) => (
 export const fixture: Fixture = defineFixture({
   id: 'choice-tiles',
   // Cases: the export formats in a 400px column.
-  render: props => <div className="w-400 max-w-full"><FormatTiles {...(props as P)} /></div>,
+  render: (props: P) => <div className="w-400 max-w-full"><FormatTiles {...props} /></div>,
   examples: {
     // Border or fill: outline (default) draws an edge on every tile; soft fills them with surface-muted and no edge. The chosen
     // tile inverts in both; the last grid turns the corner check on (check). The icon tiles are a separate grid: every tile of

@@ -2,7 +2,7 @@ import { Plus } from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
-import { SectionHeader, SectionHeaderLink, type SectionHeaderProps } from './section-header.tsx';
+import { SectionHeader, SectionHeaderLink } from './section-header.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'section-header',
@@ -13,7 +13,7 @@ export const fixture: Fixture = defineFixture({
       count="12"
       description="Prebuilt themes pass AA in light and dark."
       action={<SectionHeaderLink href="#">See all</SectionHeaderLink>}
-      {...(props as Partial<SectionHeaderProps>)}
+      {...props}
     />
   ),
   examples: {

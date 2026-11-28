@@ -17,12 +17,12 @@ const segments = (series: ContextAnalyticsSeries = 'scene') => [
 export const fixture: Fixture = defineFixture({
   id: 'context-analytics',
   // Round / segment props (selected, series) apply to the first round, segment and legend item.
-  render: ({ selected, series, ...props }) => (
+  render: ({ selected, series, ...props }: { selected?: boolean; series?: ContextAnalyticsSeries } & Record<string, unknown>) => (
     <ContextAnalytics
       aria-label="Context usage"
       rounds={ROUNDS}
       selectedRound={selected ? 0 : 6}
-      segments={segments(series as ContextAnalyticsSeries | undefined)}
+      segments={segments(series)}
       summary="Round 7, 18.4k in, 1.2k out"
       share="42% of window"
       {...props}

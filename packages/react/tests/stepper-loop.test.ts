@@ -3,13 +3,16 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderFixture, startHarness, type Harness } from './support/browser.ts';
+import { mapInSequence } from './support/values.ts';
 
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 const gaps = ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
 const orientations = ['horizontal', 'vertical'] as const;
 const widths = [320, 480, 700, 1440] as const;
+// Every combination of the playground props, in the order the playground visits them.
+const playgroundProps = orientations.flatMap(orientation => sizes.flatMap(size => gaps.map(stepGap => ({ orientation, size, stepGap, title: 'Setup' }))));
 
-describe('stepper update loop', () => {
+void describe('stepper update loop', () => {
   let harness: Harness | undefined;
 
   before(async () => {
@@ -21,7 +24,7 @@ describe('stepper update loop', () => {
   });
 
   for (const width of widths) {
-    test(`playground props settle at width ${width}`, async () => {
+    void test(`playground props settle at width ${width}`, async () => {
       if (!harness) throw new Error('harness is not started');
       const page = await harness.newPage({ theme: 'light', width });
       const errors: string[] = [];
@@ -30,14 +33,10 @@ describe('stepper update loop', () => {
       });
       page.on('pageerror', error => errors.push(error.message));
       try {
-        for (const orientation of orientations) {
-          for (const size of sizes) {
-            for (const stepGap of gaps) {
-              await renderFixture(page, 'stepper', { props: { orientation, size, stepGap, title: 'Setup' } });
-              await page.waitForTimeout(20);
-            }
-          }
-        }
+        await mapInSequence(playgroundProps, async props => {
+          await renderFixture(page, 'stepper', { props });
+          await page.waitForTimeout(20);
+        });
         assert.deepEqual(errors.filter(text => text.includes('Maximum update depth')), []);
       } finally {
         await page.close();

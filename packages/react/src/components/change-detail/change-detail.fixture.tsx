@@ -16,7 +16,7 @@ const Changes = ({ kind, ...props }: Partial<ChangeDetailProps> & Pick<Partial<C
 export const fixture: Fixture = defineFixture({
   id: 'change-detail',
   frame: children => <div className="w-800">{children}</div>,
-  render: props => <Changes {...(props as Partial<ChangeDetailProps>)} />,
+  render: props => <Changes {...props} />,
   examples: {
     'change-detail': () => <Changes />,
   },

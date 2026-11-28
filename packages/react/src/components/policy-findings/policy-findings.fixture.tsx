@@ -1,8 +1,10 @@
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
-import { PolicyFindings, PolicyFindingsItem, PolicyFindingsList, PolicyFindingsSummary, type PolicyFindingsItemProps, type PolicyFindingsListProps } from './policy-findings.tsx';
+import { PolicyFindings, PolicyFindingsItem, PolicyFindingsList, PolicyFindingsSummary, type PolicyFindingsItemProps } from './policy-findings.tsx';
 
 const counts = { errors: 1, warnings: 2, passes: 38 };
+
+const isSeverity = (value: unknown): value is NonNullable<PolicyFindingsItemProps['severity']> => value === 'error' || value === 'warning' || value === 'pass';
 
 const findings = (severity?: PolicyFindingsItemProps['severity']) => (
   <>
@@ -26,7 +28,8 @@ export const fixture: Fixture = defineFixture({
   id: 'policy-findings',
   render: props => {
     // Item-level props (severity) apply to the first finding; size applies to the list.
-    const { severity, ...rest } = props as Partial<PolicyFindingsListProps> & Pick<PolicyFindingsItemProps, 'severity'>;
+    const { severity: rawSeverity, ...rest } = props;
+    const severity = isSeverity(rawSeverity) ? rawSeverity : undefined;
     return (
       <PolicyFindings>
         <PolicyFindingsSummary counts={counts} />

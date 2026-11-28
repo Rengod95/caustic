@@ -17,7 +17,7 @@ const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 export const fixture: Fixture = defineFixture({
   id: 'stepper',
   render: props => {
-    const p = props as Partial<StepperProps>;
+    const p: Partial<StepperProps> = props;
     return p.orientation === 'vertical'
       ? <Stepper value={2} steps={vertical} {...p} />
       : <Stepper value={3} steps={horizontal} {...p} />;

@@ -9,8 +9,8 @@ const at = cssVars;
 export const fixture: Fixture = defineFixture({
   id: 'canvas-comment',
   // The canvas host positions the comment; the frame stands in for it.
-  render: props => (
-    <CanvasComment label="Comment by Mina Kim" authorName="Mina" body="Total should be bold, not the label." {...(props as Partial<CanvasCommentProps>)} />
+  render: (props: Partial<CanvasCommentProps>) => (
+    <CanvasComment label="Comment by Mina Kim" authorName="Mina" body="Total should be bold, not the label." {...props} />
   ),
   examples: {
     // The open human comment draws its bubble 6px right of the pin and 2px above it: the old CommentBubble at

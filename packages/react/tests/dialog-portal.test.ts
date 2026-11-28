@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { renderFixture, startHarness, type Harness } from './support/browser.ts';
 
-describe('dialog portal', () => {
+void describe('dialog portal', () => {
   let harness: Harness | undefined;
   let page: Page | undefined;
   const errors: string[] = [];
@@ -23,7 +23,7 @@ describe('dialog portal', () => {
   });
 
   for (const kind of ['alertdialog', 'dialog'] as const) {
-    test(`dialog (${kind}) renders title, description and close label without errors`, async () => {
+    void test(`dialog (${kind}) renders title, description and close label without errors`, async () => {
       if (!page) throw new Error('page is not open');
       errors.length = 0;
       await renderFixture(page, 'dialog', {

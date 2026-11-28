@@ -10,7 +10,7 @@ function CaseNav(props: Partial<PaginationProps>) {
 
 export const fixture: Fixture = defineFixture({
   id: 'pagination',
-  render: props => <CaseNav {...(props as Partial<PaginationProps>)} />,
+  render: (props: Partial<PaginationProps>) => <CaseNav {...props} />,
   examples: {
     pagination: () => (
       <Pagination pageCount={12} value={2} />

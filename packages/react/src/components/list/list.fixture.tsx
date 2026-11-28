@@ -7,7 +7,7 @@ import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { SectionHeader, SectionHeaderLink } from '../section-header/section-header.tsx';
 import { Switch } from '../switch/switch.tsx';
-import { List, ListAddRow, ListGroup, ListGroupFooter, ListGroupHeading, ListRow, type ListRowProps } from './list.tsx';
+import { List, ListAddRow, ListGroup, ListGroupFooter, ListGroupHeading, ListRow, type ListProps, type ListRowProps } from './list.tsx';
 import type { ListReorderAnnouncement } from './use-list-reorder.ts';
 import type { ListRowAction } from './use-row-actions.ts';
 
@@ -22,7 +22,8 @@ const announce = (e: ListReorderAnnouncement) => {
     case 'picked': return `Picked up ${e.title}, ${at}`;
     case 'moved': return `Moved to ${at}`;
     case 'dropped': return `Dropped at ${at}`;
-    case 'cancelled': return `Cancelled, back at ${at}`;
+    case 'cancelled':
+    default: return `Cancelled, back at ${at}`;
   }
 };
 const labels = {
@@ -58,15 +59,16 @@ type Props = Record<string, unknown> & {
   tint?: ListRowProps['tint']; dragging?: boolean; defaultValue?: string | string[] | null;
   defaultOpen?: boolean;
   onClick?: ListRowProps['onClick']; onAction?: ListRowProps['onAction']; onOpenChange?: ListRowProps['onOpenChange']; onAdd?: () => void;
+  onValueChange?: ListProps['onValueChange']; onReorder?: ListProps['onReorder'];
 };
 
 export const fixture: Fixture = defineFixture({
   id: 'list',
-  render: withParts(props => {
+  render: withParts((props: Props) => {
     const {
       selectionMode = 'none', reorderable = false, rowActions = 'none', tint, dragging, defaultValue, defaultOpen,
       onClick, onAction, onOpenChange, onAdd, onValueChange, onReorder, ...rest
-    } = props as Props;
+    } = props;
     if (selectionMode !== 'none') {
       const multiple = selectionMode === 'multiple';
       // The checked state passes defaultValue "first"; multiple mode promotes it to a one-item array.
@@ -74,13 +76,13 @@ export const fixture: Fixture = defineFixture({
         ? (typeof defaultValue === 'string' ? [defaultValue] : (defaultValue ?? []))
         : (defaultValue === undefined ? 'second' : defaultValue);
       return multiple ? (
-        <List heading="Notify me about" {...rest} selectionMode="multiple" defaultValue={value} onValueChange={onValueChange as never}>
+        <List heading="Notify me about" {...rest} selectionMode="multiple" defaultValue={value} {...defined({ onValueChange })}>
           <ListRow itemValue="first" title="Mentions" />
           <ListRow itemValue="second" title="Agent asks for approval" />
           <ListRow itemValue="third" title="Every publish" description="Can be noisy on large teams" />
         </List>
       ) : (
-        <List heading="Appearance" {...rest} selectionMode="single" defaultValue={value} onValueChange={onValueChange as never}>
+        <List heading="Appearance" {...rest} selectionMode="single" defaultValue={value} {...defined({ onValueChange })}>
           <ListRow itemValue="first" title="Light" />
           <ListRow itemValue="second" title="Dark" />
           <ListRow itemValue="third" title="Match system" description="Follows your OS setting" />
@@ -89,7 +91,7 @@ export const fixture: Fixture = defineFixture({
     }
     if (reorderable) {
       return (
-        <List {...labels} heading="Theme priority" numbered {...rest} reorderable onReorder={onReorder as never}>
+        <List {...labels} heading="Theme priority" numbered {...rest} reorderable {...defined({ onReorder })}>
           <ListRow itemValue="lagoon" title="Lagoon" description="Default" {...defined({ dragging })} />
           <ListRow itemValue="lagoon-dark" title="Lagoon Dark" description="Inherits Lagoon" />
           <ListRow itemValue="orbit-brand" title="Orbit Brand" description="Imported" />

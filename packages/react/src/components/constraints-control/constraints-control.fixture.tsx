@@ -21,9 +21,9 @@ const labels: ConstraintsControlLabels = {
 
 export const fixture: Fixture = defineFixture({
   id: 'constraints-control',
-  render: props => (
+  render: (props: Partial<ConstraintsControlProps>) => (
     <div className="w-272">
-      <ConstraintsControl labels={labels} note="Resizing the parent keeps the frame in proportion." {...(props as Partial<ConstraintsControlProps>)} />
+      <ConstraintsControl labels={labels} note="Resizing the parent keeps the frame in proportion." {...props} />
     </div>
   ),
   examples: {

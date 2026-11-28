@@ -22,7 +22,7 @@ const AlignSample = (props: Partial<ButtonGroupProps>) => (
 
 export const fixture: Fixture = defineFixture({
   id: 'button-group',
-  render: props => <AlignSample {...(props as Partial<ButtonGroupProps>)} />,
+  render: props => <AlignSample {...props} />,
   examples: {
     // align-bar had no example of its own; this one shows the alignment group and a row of labelled actions.
     'align-bar': () => (

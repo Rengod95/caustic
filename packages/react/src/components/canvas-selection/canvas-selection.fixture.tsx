@@ -8,7 +8,7 @@ import { NumberStepper } from '../number-stepper/index.ts';
 import { formatPercent, parsePercent } from '../number-stepper/percent-format.ts';
 import { FloatingBar, FloatingBarItem, FloatingBarSeparator } from '../floating-bar/index.ts';
 import { FrameLabel } from '../frame-label/index.ts';
-import { CanvasSelection, type CanvasSelectionProps } from './canvas-selection.tsx';
+import { CanvasSelection } from './canvas-selection.tsx';
 import { cssVars } from '../../lib/css-vars.ts';
 
 const marksH = Array.from({ length: 9 }, (_, i) => ({ at: 80 + i * 100, label: String(i * 100) }));
@@ -19,7 +19,7 @@ export const fixture: Fixture = defineFixture({
   id: 'canvas-selection',
   // The canvas host positions the overlay; the frame stands in for it.
   frame: children => <div className="relative h-128 w-256 overflow-hidden rounded-md bg-bg-sunken">{children}</div>,
-  render: props => <CanvasSelection rect={{ left: 40, top: 30, width: 180, height: 44 }} label="180 × 44" {...(props as CanvasSelectionProps)} />,
+  render: props => <CanvasSelection rect={{ left: 40, top: 30, width: 180, height: 44 }} label="180 × 44" {...props} />,
   examples: {
     // The canvas host is scaffolding (like a frame): a positioned box over the canvas grid. Every child is absolutely
     // placed, so the host needs its own width: 848 (the recorded example width). Without it the host collapsed to 0px

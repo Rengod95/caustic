@@ -1,5 +1,5 @@
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
-import { AutoLayout, type AutoLayoutLabels, type AutoLayoutProps } from './auto-layout.tsx';
+import { AutoLayout, type AutoLayoutLabels } from './auto-layout.tsx';
 
 const labels: AutoLayoutLabels = {
   flowGroup: 'Flow',
@@ -36,7 +36,7 @@ const labels: AutoLayoutLabels = {
 
 export const fixture: Fixture = defineFixture({
   id: 'auto-layout',
-  render: props => <AutoLayout preview labels={labels} {...(props as Partial<AutoLayoutProps>)} />,
+  render: props => <AutoLayout preview labels={labels} {...props} />,
   examples: {
     'auto-layout': () => <AutoLayout preview labels={labels} />,
   },

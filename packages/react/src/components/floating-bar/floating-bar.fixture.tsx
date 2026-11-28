@@ -8,8 +8,8 @@ const stage = 'canvas-grid flex flex-col items-center gap-14 rounded-md py-28 [b
 
 export const fixture: Fixture = defineFixture({
   id: 'floating-bar',
-  render: props => {
-    const { size, label, orientation, variant, radius, shadow, children: _children, ...item } = props as Partial<FloatingBarProps> & FloatingBarItemProps;
+  render: (props: Partial<FloatingBarProps> & FloatingBarItemProps) => {
+    const { size, label, orientation, variant, radius, shadow, children: _children, ...item } = props;
     return (
       <FloatingBar label={label ?? 'Canvas tools'} size={size} orientation={orientation} variant={variant} radius={radius} shadow={shadow}>
         <FloatingBarGroup>

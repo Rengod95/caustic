@@ -2,7 +2,7 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Chip } from '../chip/chip.tsx';
 import { ChoiceGroup, ChoiceGroupItem } from '../choice-group/choice-group.tsx';
 import { TokenDiff, type TokenDiffRow } from '../token-diff/token-diff.tsx';
-import { AgentRequest, AgentRequestCount, AgentRequestProse, AgentRequestSummary, type AgentRequestKind } from './agent-request.tsx';
+import { AgentRequest, AgentRequestCount, AgentRequestProse, AgentRequestSummary, type AgentRequestKind, type AgentRequestStatus } from './agent-request.tsx';
 
 // ---- kind proposal (was Proposal)
 const proposalBody = (
@@ -54,12 +54,12 @@ const Permission = (props: Record<string, unknown>) => (
 export const fixture: Fixture = defineFixture({
   id: 'agent-request',
   // Cases: kind picks the content; any status other than pending renders the one-line record of that request.
-  render: ({ kind, status, ...props }) => {
-    const k = (kind ?? 'proposal') as AgentRequestKind;
-    if (status != null && status !== 'pending') {
+  render: ({ kind, status, ...props }: { kind?: AgentRequestKind; status?: AgentRequestStatus } & Record<string, unknown>) => {
+    const k: AgentRequestKind = kind ?? 'proposal';
+    if (status !== null && status !== undefined && status !== 'pending') {
       return (
         <div className="w-400 max-w-full">
-          <AgentRequest kind={k} status={status as 'answered'} title="Allowed once" subtitle="Edited 12 instances, 2:41 PM" {...props} />
+          <AgentRequest kind={k} status={status} title="Allowed once" subtitle="Edited 12 instances, 2:41 PM" {...props} />
         </div>
       );
     }

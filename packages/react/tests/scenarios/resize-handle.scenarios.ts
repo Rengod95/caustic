@@ -404,7 +404,7 @@ export const scenarios = [
       min: 240,
       max: 480,
       label: 'Panel width',
-      formatValueText: '(value) => `${value} wide`',
+      formatValueText: '{value} wide',
     },
     steps: [
       {

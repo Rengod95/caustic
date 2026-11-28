@@ -22,7 +22,7 @@ const labels: TextPropertiesLabels = {
 
 export const fixture: Fixture = defineFixture({
   id: 'text-properties',
-  render: props => <TextProperties labels={labels} {...(props as Partial<TextPropertiesProps>)} />,
+  render: (props: Partial<TextPropertiesProps>) => <TextProperties labels={labels} {...props} />,
   examples: {
     'text-properties': () => <TextProperties styleRuns={3} labels={labels} />,
     'notice-neutral': () => <TextProperties styleRuns={3} noticeStatus="neutral" labels={labels} />,

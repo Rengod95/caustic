@@ -7,7 +7,10 @@ import { cssVars } from '../../lib/css-vars.ts';
 
 type StateProps = { selected?: boolean; secondary?: boolean; invisible?: boolean; locked?: boolean; component?: boolean; drop?: LayerDropPosition };
 
-const noun = (names: string[]) => (names.length === 1 ? names[0]! : `${names.length} layers`);
+const noun = (names: string[]) => {
+  const [only] = names;
+  return names.length === 1 && only !== undefined ? only : `${names.length} layers`;
+};
 const announce = (e: LayerTreeAnnouncement) => {
   switch (e.type) {
     case 'selected': return e.names.length === 1 ? `Selected ${e.names[0]}` : `${noun(e.names)} selected`;
@@ -19,6 +22,7 @@ const announce = (e: LayerTreeAnnouncement) => {
     case 'unlocked': return `Unlocked ${noun(e.names)}`;
     case 'moved': return e.position === 'inside' ? `Moved ${noun(e.names)} into ${e.target}` : `Moved ${noun(e.names)} ${e.position} ${e.target}`;
     case 'cancelled': return 'Move cancelled';
+    default: throw new Error(`Unhandled layer announcement: ${JSON.stringify(e)}`);
   }
 };
 const labels = {
@@ -32,11 +36,11 @@ const ghostAt = cssVars({ '--ghost-x': '150px', '--ghost-y': '44px' });
 
 export const fixture: Fixture = defineFixture({
   id: 'layer-tree',
-  render: props => {
+  render: (props: Partial<LayerTreeProps> & StateProps) => {
     // Item-level state props apply to the first row; the last row is hidden and locked.
-    const { selected, secondary, invisible, locked, component, drop, ...rest } = props as Partial<LayerTreeProps> & StateProps;
+    const { selected, secondary, invisible, locked, component, drop, ...rest } = props;
     return (
-      <LayerTree {...labels} aria-label="Layers" defaultValue={['price', 'button-primary']} dragIcon={<Component />} style={rest.dragLabel != null ? ghostAt : undefined} {...rest}>
+      <LayerTree {...labels} aria-label="Layers" defaultValue={['price', 'button-primary']} dragIcon={<Component />} style={rest.dragLabel !== undefined && rest.dragLabel !== null ? ghostAt : undefined} {...rest}>
         <LayerTreeItem
           itemId="frame" depth={0} icon={<Frame />} label="Pricing / Desktop" expandable open
           {...defined({ selected, secondary, invisible, locked, component, drop })}

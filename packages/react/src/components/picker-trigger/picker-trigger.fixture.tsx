@@ -1,12 +1,12 @@
 import { Calendar, MoveHorizontal, MoveVertical } from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
-import { PickerTrigger, PickerTriggerChevron } from './picker-trigger.tsx';
+import { PickerTrigger, PickerTriggerChevron, type PickerTriggerProps } from './picker-trigger.tsx';
 
 export const fixture: Fixture = defineFixture({
   id: 'picker-trigger',
-  render: props => (
+  render: (props: Partial<PickerTriggerProps>) => (
     <PickerTrigger aria-label="Theme" leading={<Calendar />} trailing={<PickerTriggerChevron />} placeholder="Choose a theme" {...props}>
-      {'children' in props ? (props.children as never) : (
+      {'children' in props ? props.children : (
         <>
           Oct 8 – Oct 14, 2026
           {/* Probe node: lets the rest case measure the placeholder slot color next to a value. */}

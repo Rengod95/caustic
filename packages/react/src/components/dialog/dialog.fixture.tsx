@@ -15,9 +15,8 @@ const stage = 'relative grid w-full place-items-center overflow-hidden rounded-m
 export const fixture: Fixture = defineFixture({
   id: 'dialog',
   // Two renders by frame: the title prop (the sectioned centre) and the compact parts-only dialog (the default case).
-  render: props => {
-    const p = props as DialogProps;
-    if (p.title != null) return (
+  render: (props: Partial<DialogProps>) => {
+    if (props.title !== undefined && props.title !== null) return (
       <div data-slot="dialog-overlay" className={caseOverlay}>
         <Dialog
           inline defaultOpen closeLabel="Close" icon={<Trash2 />} description="The URL stays the same."

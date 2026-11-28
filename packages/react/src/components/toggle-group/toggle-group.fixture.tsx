@@ -4,11 +4,10 @@ import { ToggleGroup, ToggleGroupItem, type ToggleGroupProps } from './toggle-gr
 
 export const fixture: Fixture = defineFixture({
   id: 'toggle-group',
-  render: props => {
-    const p = props as Partial<ToggleGroupProps>;
+  render: (p: Partial<ToggleGroupProps>) => {
     if (p.type === 'single') {
       return (
-        <ToggleGroup aria-label="Alignment" {...(p as ToggleGroupProps)}>
+        <ToggleGroup aria-label="Alignment" {...p}>
           <ToggleGroupItem value="left" aria-label="Left" icon={<AlignLeft />} />
           <ToggleGroupItem value="center" aria-label="Center" icon={<AlignCenter />} />
           <ToggleGroupItem value="right" aria-label="Right" icon={<AlignRight />} />
@@ -16,7 +15,7 @@ export const fixture: Fixture = defineFixture({
       );
     }
     return (
-      <ToggleGroup aria-label="Text style" {...(p as ToggleGroupProps)}>
+      <ToggleGroup aria-label="Text style" {...p}>
         <ToggleGroupItem value="bold" aria-label="Bold" icon={<Bold />} />
         <ToggleGroupItem value="italic" aria-label="Italic" icon={<Italic />} />
         <ToggleGroupItem value="underline" aria-label="Underline" icon={<Underline />} />

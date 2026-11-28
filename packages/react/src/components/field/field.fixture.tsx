@@ -1,5 +1,4 @@
-import { Globe, Search } from '../../icons/index.ts';
-import { CircleCheck } from '../../icons/index.ts';
+import { CircleCheck, Globe, Search } from '../../icons/index.ts';
 import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Input } from '../input/input.tsx';
 import { Select, SelectOption } from '../select/select.tsx';

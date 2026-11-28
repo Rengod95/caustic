@@ -11,7 +11,7 @@ const fieldSizeOf = (size: unknown) => (size === 'lg' ? 'sm' : 'xs');
 
 export const fixture: Fixture = defineFixture({
   id: 'stack-row',
-  render: ({ lead, leading, ...props }) => (
+  render: ({ lead, leading: _leading, ...props }) => (
     <StackRow
       hideLabel="Hide" showLabel="Show" removeLabel="Remove" moveUpLabel="Move up" moveDownLabel="Move down"
       title="Linear"
