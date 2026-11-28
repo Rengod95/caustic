@@ -51,6 +51,20 @@ export interface AlertProps extends ComponentProps<'div'> {
 const defaultIcon: Record<Tone, ReactNode> = { neutral: <Info />, info: <Info />, success: <CircleCheck />, warning: <TriangleAlert />, danger: <CircleAlert /> };
 
 /**
+ * Keys for the actions, taken from their content: the label text, href and emphasis. An action whose content repeats an
+ * earlier one gets the next occurrence number, so every key is unique and none is an array position.
+ */
+function actionKeys(actions: AlertAction[]): { key: string; action: AlertAction }[] {
+  const seen = new Map<string, number>();
+  return actions.map(action => {
+    const content = JSON.stringify([typeof action.label === 'string' ? action.label : '', action.href ?? '', action.primary === true]);
+    const occurrence = seen.get(content) ?? 0;
+    seen.set(content, occurrence + 1);
+    return { key: `${content}#${occurrence}`, action };
+  });
+}
+
+/**
  * Notice inside a card, panel or form.
  * Danger announces as an alert, the other tones as status.
  */
@@ -74,19 +88,19 @@ export function Alert({
       <div data-slot="alert-body" className={alertBody}>{children}</div>
       {hasAction && (
         <div data-slot="alert-action" className="flex flex-none items-center gap-6">
-          {actions?.map((a, i) => {
+          {actionKeys(actions ?? []).map(({ key, action: a }) => {
             // Tone-matched: primary = tone solid, the rest tone soft.
             const tv = { tone: t, variant: a.primary ? 'solid' as const : 'soft' as const };
             return a.href !== null && a.href !== undefined
-              ? <Button key={i} asChild size="xs" {...tv}><a href={a.href} onClick={a.onClick}>{a.label}</a></Button>
-              : <Button key={i} size="xs" {...tv} onClick={a.onClick}>{a.label}</Button>;
+              ? <Button key={key} asChild size="xs" {...tv}><a href={a.href} onClick={a.onClick}>{a.label}</a></Button>
+              : <Button key={key} size="xs" {...tv} onClick={a.onClick}>{a.label}</Button>;
           })}
           {action}
         </div>
       )}
-      {/* label is required by IconButton's type; when the consumer omits it the aria-label attribute is simply absent (no English fallback). */}
+      {/* label is required by IconButton's type; when the consumer omits dismissLabel it is the empty string, so no name text is drawn (no English fallback). */}
       {dismissible && (
-        <span data-slot="alert-dismiss-box" className={alertDismiss}><IconButton data-slot="alert-dismiss" size="xs" label={dismissLabel as string} onClick={() => onDismiss?.()}><X /></IconButton></span>
+        <span data-slot="alert-dismiss-box" className={alertDismiss}><IconButton data-slot="alert-dismiss" size="xs" label={dismissLabel ?? ''} onClick={() => onDismiss?.()}><X /></IconButton></span>
       )}
       </ToneScopeContext>
     </div>

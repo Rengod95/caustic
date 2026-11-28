@@ -79,6 +79,20 @@ export interface InspectorBindingsProps extends ComponentProps<'div'> {
   onAdd?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
+/**
+ * Keys for the context facts, taken from their text. A fact whose text repeats an earlier one gets the next occurrence
+ * number, so every key is unique and none is an array position.
+ */
+function factKeys(facts: ReactNode[]): { key: string; fact: ReactNode }[] {
+  const seen = new Map<string, number>();
+  return facts.map(fact => {
+    const text = typeof fact === 'string' || typeof fact === 'number' ? String(fact) : '';
+    const occurrence = seen.get(text) ?? 0;
+    seen.set(text, occurrence + 1);
+    return { key: `${text}#${occurrence}`, fact };
+  });
+}
+
 /** The stack of binding rows, ending with a dashed row to bind another property. */
 export function InspectorBindings({
   addLabel, addDisabled = false, onAdd, variant, radius, size, className, children, ...props
@@ -180,7 +194,7 @@ export function InspectorBindingsRow({
         )}
       {context !== null && context !== undefined && context.length > 0 && (
         <div data-slot="inspector-bindings-context" className={inspectorBindingsContextVariants({ binding: rowBinding })}>
-          {context.map((fact, i) => <span key={i}>{fact}</span>)}
+          {factKeys(context).map(({ key, fact }) => <span key={key}>{fact}</span>)}
         </div>
       )}
     </div>

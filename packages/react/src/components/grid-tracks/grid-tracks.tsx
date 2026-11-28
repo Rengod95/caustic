@@ -1,6 +1,6 @@
 'use client';
 import { Minus } from '../../icons/index.ts';
-import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
+import { useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
@@ -15,6 +15,20 @@ export type TrackList = Track[];
 
 const UNITS: TrackUnit[] = ['fr', 'px', 'auto'];
 const DEFAULT_TRACKS: Track[] = [{ size: 1, unit: 'fr' }, { size: 240, unit: 'px' }, { size: null, unit: 'auto' }];
+
+/** Row keys of the track list: one number per track, kept while that track stays in the list. `next` is the next unused number. */
+interface RowKeys { ids: number[]; next: number }
+
+/**
+ * Brings the row keys to the track count. Tracks cut from the end lose their keys; tracks that were added get new ones.
+ * Returns the same object when the count already matches.
+ */
+function fitRowKeys(keys: RowKeys, count: number): RowKeys {
+  if (keys.ids.length === count) return keys;
+  if (keys.ids.length > count) return { ids: keys.ids.slice(0, count), next: keys.next };
+  const added = Array.from({ length: count - keys.ids.length }, (_, k) => keys.next + k);
+  return { ids: [...keys.ids, ...added], next: keys.next + added.length };
+}
 
 export interface GridTracksProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
   /** Row height and type step: xs, sm, md (default) and lg. */
@@ -46,14 +60,22 @@ export function GridTracks({
 }: GridTracksProps): JSX.Element {
   const size: Exclude<Size, 'xl'> = sizeProp ?? 'md';
   const [list, setList] = useControllableState<Track[]>({ value: tracks, defaultValue: defaultTracks, onChange: onTracksChange });
+  const [rowKeys, setRowKeys] = useState<RowKeys>(() => fitRowKeys({ ids: [], next: 0 }, list.length));
+  // A track the caller adds (footer) arrives as a longer list: fit the keys during render, so the new row has its key at once.
+  const keys = fitRowKeys(rowKeys, list.length);
+  if (keys !== rowKeys) setRowKeys(keys);
   const update = (i: number, next: Track) => setList(list.map((t, at) => (at === i ? next : t)));
   const chooseUnit = (i: number, unit: TrackUnit) => update(i, { unit, size: unit === 'auto' ? null : (list[i]?.size ?? (unit === 'fr' ? 1 : 240)) });
+  const removeTrack = (i: number) => {
+    setRowKeys(prev => ({ ids: prev.ids.filter((_, at) => at !== i), next: prev.next }));
+    setList(list.filter((_, at) => at !== i));
+  };
   return (
     <div data-slot="grid-tracks" role="group" aria-label="Grid tracks" aria-disabled={disabled || undefined} className={cn(gridTracksVariants({ size }), className)} {...props}>
       {heading !== null && heading !== undefined && <div data-slot="grid-tracks-heading" className={gridTracksHeading()}>{heading}</div>}
       <div data-slot="grid-tracks-list" className={gridTracksList({ size })}>
         {list.map((track, i) => (
-          <div key={i} data-slot="grid-tracks-row" className={gridTracksRow({ size })}>
+          <div key={keys.ids[i]} data-slot="grid-tracks-row" className={gridTracksRow({ size })}>
             <span data-slot="grid-tracks-index" aria-hidden className={gridTracksIndex({ size })}>{i + 1}</span>
             <div data-slot="grid-tracks-field" className="min-w-0 flex-1">
               <NumberField
@@ -70,7 +92,7 @@ export function GridTracks({
               />
             </div>
             <UnitSwitch label={unitLabel(i + 1)} autoLabel={autoLabel} unit={track.unit} disabled={disabled} size={size} onChoose={unit => chooseUnit(i, unit)} />
-            <IconButton data-slot="grid-tracks-remove" size={size === 'lg' ? 'sm' : 'xs'} label={removeLabel(i + 1)} disabled={disabled} onClick={() => setList(list.filter((_, at) => at !== i))}>
+            <IconButton data-slot="grid-tracks-remove" size={size === 'lg' ? 'sm' : 'xs'} label={removeLabel(i + 1)} disabled={disabled} onClick={() => removeTrack(i)}>
               <Minus />
             </IconButton>
           </div>

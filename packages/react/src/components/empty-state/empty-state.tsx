@@ -59,6 +59,20 @@ const isActionList = (a: EmptyStateProps['actions']): a is EmptyStateActions =>
 
 const shown = (n: ReactNode) => n !== null && n !== undefined && n !== false;
 
+/**
+ * Keys for the action objects, taken from their label text. An action whose label repeats an earlier one gets the next
+ * occurrence number, so every key is unique and none is an array position.
+ */
+const actionKeys = (actions: EmptyStateAction[]): { key: string; action: EmptyStateAction }[] => {
+  const seen = new Map<string, number>();
+  return actions.map(action => {
+    const content = typeof action.label === 'string' ? action.label : '';
+    const occurrence = seen.get(content) ?? 0;
+    seen.set(content, occurrence + 1);
+    return { key: `${content}#${occurrence}`, action };
+  });
+};
+
 /** Fills a region that has no content yet, or no results: a mark (icon or media), title, reason and one to three next actions. */
 export function EmptyState({
   size, tone, variant, radius, mark, icon, media, title, description, actions, className, ...props
@@ -85,7 +99,7 @@ export function EmptyState({
       {actions !== null && actions !== undefined && (
         <div data-slot="empty-state-actions" data-count={list?.length} className={emptyStateActions()}>
           {isActionList(actions)
-            ? actions.slice(0, 3).map(({ label, icon: glyph, ...a }, i) => <Button key={i} size={BUTTON_SIZE[size ?? 'md']} {...LADDER[i]} {...a} iconStart={glyph}>{label}</Button>)
+            ? actionKeys(actions.slice(0, 3)).map(({ key, action: { label, icon: glyph, ...a } }, i) => <Button key={key} size={BUTTON_SIZE[size ?? 'md']} {...LADDER[i]} {...a} iconStart={glyph}>{label}</Button>)
             : actions}
         </div>
       )}
