@@ -4,7 +4,7 @@ import { useControllableState } from '../../hooks/use-controllable-state.ts';
 /** empty: blank text on a field that is not mixed; syntax: the text does not parse; range: parsed but rejected by `check` (release only). */
 export type CommittedValueError = 'empty' | 'syntax' | 'range';
 
-/** What the owner is told about the text of the field (K2d inspector value model). */
+/** What the owner is told about the text of the field. */
 export interface CommittedValueDraft<T> {
   text: string;
   /** The parsed value, or null when the text is not a usable value. */

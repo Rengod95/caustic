@@ -4,15 +4,15 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
-import type { Radius2, Size2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { Radius2, Size2, Variant2 } from '../../lib/common-props.ts';
 import { segmentedControlVariants, segmentedItemVariants, segmentedThumbVariants } from './segmented-control.variants.ts';
 
 type Orientation = 'horizontal' | 'vertical';
 /** The segment has no xl step. */
 type SegmentSize = Exclude<Size2, 'xl'>;
 
-interface Ctx { variant: Variant2;tone: Tone2 | undefined; radius: Radius2 | undefined; size: SegmentSize; orientation: Orientation }
-const SegCtx = createContext<Ctx>({ variant: 'solid', tone: 'neutral', radius: undefined, size: 'md', orientation: 'horizontal' });
+interface Ctx { variant: Variant2; radius: Radius2 | undefined; size: SegmentSize; orientation: Orientation }
+const SegCtx = createContext<Ctx>({ variant: 'solid', radius: undefined, size: 'md', orientation: 'horizontal' });
 
 /** The snappy duration in ms (--cs-duration-snappy, read from the stylesheet; 210 when none defines it). */
 function snappyMs(): number {
@@ -25,8 +25,6 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  /** Colour of the checked segment. neutral is ink; a status tone takes its wash and text colour. */
-  tone?: Tone2;
   /** Track and selection treatment. */
   variant?: Variant2;
   /** Track radius. md is the default; full is the pill track. */
@@ -38,7 +36,7 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
 
 /** A radio group drawn as a segmented track. Compose with SegmentedControlItem. */
 export function SegmentedControl({
-  value, defaultValue = '', onValueChange, onKeyDown, size = 'md', variant = 'solid', tone = 'neutral', radius,
+  value, defaultValue = '', onValueChange, onKeyDown, size = 'md', variant = 'solid', radius,
   orientation = 'horizontal', disabled = false, className, children, ...props
 }: SegmentedControlProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
@@ -75,21 +73,21 @@ export function SegmentedControl({
     if (next?.dataset.value !== undefined) setCurrent(next.dataset.value);
   };
   return (
-    <SegCtx.Provider value={{ variant, tone, radius, size, orientation }}>
+    <SegCtx.Provider value={{ variant, radius, size, orientation }}>
       <R.Root
         ref={ref} onKeyDown={handleKeyDown}
         onPointerDownCapture={() => { pointer.current = true; }} onKeyDownCapture={() => { pointer.current = false; }}
-        data-slot="segmented-control" data-size={size} data-variant={variant} data-tone={tone}
+        data-slot="segmented-control" data-size={size} data-variant={variant}
         data-moving={moves ? '' : undefined}
         value={current} onValueChange={setCurrent} orientation={orientation} disabled={disabled}
-        className={cn(segmentedControlVariants({ variant, tone, size, orientation, radius: radius ?? null }), 'relative group/seg', className)}
+        className={cn(segmentedControlVariants({ variant, size, orientation, radius: radius ?? null }), 'relative group/seg', className)}
         {...props}
       >
         {box && (
           <span
             aria-hidden
             onTransitionEnd={e => { if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0); }}
-            className={segmentedThumbVariants({ variant, tone })}
+            className={segmentedThumbVariants({ variant })}
             style={{ '--thumb-x': `${box.x}px`, '--thumb-y': `${box.y}px`, '--thumb-w': `${box.w}px`, '--thumb-h': `${box.h}px`, '--thumb-r': box.r } as CSSProperties}
           />
         )}
@@ -114,7 +112,7 @@ export function SegmentedControlItem({ icon, count, className, children, ...prop
   return (
     <R.Item
       data-slot="segmented-control-item" data-value={props.value}
-      className={cn(segmentedItemVariants({ variant: ctx.variant, tone: ctx.tone, size: ctx.size, orientation: ctx.orientation, radius: ctx.radius ?? null }), compact && 'px-8', className)}
+      className={cn(segmentedItemVariants({ variant: ctx.variant, size: ctx.size, orientation: ctx.orientation, radius: ctx.radius ?? null }), compact && 'px-8', className)}
       {...props}
     >
       {icon != null && <span data-slot="segmented-control-icon" aria-hidden className={cn('inline-grid place-items-center', ctx.orientation === 'vertical' ? 'size-icon-sm' : 'size-icon-md')}>{icon}</span>}

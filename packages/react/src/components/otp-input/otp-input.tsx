@@ -36,7 +36,7 @@ export interface OtpInputProps extends Omit<ComponentProps<'div'>, 'defaultValue
 
 const DIGIT = /^[0-9]$/, ALNUM = /^[0-9A-Za-z]$/;
 
-/** Motion plays unless the system or the Caustic root asks for reduced motion (the same two switches base.css reads). */
+/** Motion plays unless the system or the document root asks for reduced motion (the same two switches base.css reads). */
 const motionOk = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function'
   && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset['motion'] !== 'reduce';
 
