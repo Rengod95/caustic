@@ -54,9 +54,4 @@ export default defineEntry({
   events: {
     onOpenChange: 'Escape, the close control, the overlay or a footer action closes it',
   },
-  variants: {
-    placement: 'Edge the sheet attaches to. right and left = the side sheet (the desktop drawer, slides in from its edge; the footer is pinned to the bottom of the sheet on both); bottom = the bottom sheet with the grabber (the narrow and touch layout, slides up).',
-    radius: 'Corner radius of the surface. Unset = the placement radius: right lg on every corner; bottom xl on the top corners and lg below. Another key rounds every corner with that token.',
-    shadow: 'Height shadow of the surface; none removes it. The surface is always the opaque surface-raised fill.',
-  },
 });

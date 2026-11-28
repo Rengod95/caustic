@@ -45,7 +45,6 @@ export default defineEntry({
     'aria-label': 'Accessible name of the landmark ("Workspace").',
     kind: 'What the column holds; sets the corner, the colour and the count rule (see variants).',
     as: 'Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).',
-    tone: 'Status colour of the hot counts.',
     variant: 'Emphasis of the hot counts.',
     radius: 'Landmark radius; unset = none.',
     gap: 'Space between the items of a run: auto or a gap token.',
@@ -73,7 +72,6 @@ export default defineEntry({
     onExpandedChange: 'a disclosure item or sub-item is activated; the argument is the new expanded state (ListNavigationItem / ListNavigationSubItem prop)',
   },
   variants: {
-    tone: 'Status colour of the hot counts (D8). neutral (default) is ink. The current item stays the raised segment thumb in every tone; plain counts stay tertiary.',
     variant: 'Emphasis of the hot counts (D8 2-1, strongest first). solid (default) = the tone solid pill with the on text (neutral: surface-inverse, ink); subtle = soft pill with a 1px inside tone edge (neutral: border); soft = wash pill with the tone text; outline = 1px tone edge; ghost = the tone text alone.',
     radius: 'Corner radius of the landmark (BlockRadius2). Unset = none: the items sit on the sidebar; the links keep their own radius.',
     gap: 'Space between the items of a run (D8). auto keeps today\'s spacing (2px; 1px on sessions); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',

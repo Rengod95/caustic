@@ -33,10 +33,8 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Colour family of the bound selectors (on the stack; rows read it).',
     variant: 'Emphasis of the bound selectors.',
     radius: 'Card radius (radius token) of the rows and the add row; unset keeps lg.',
-    shadow: 'Card elevation (elevation token); unset is flat.',
     size: 'Selector height and type (24 / caption · 28 / small · 32 / small · 40 / body), row inline padding (4 · 4 · 6 · 8), block padding (6 · 6 · 8 · 10) and add-row padding and type.',
     options: 'InspectorBindingsRow prop (K2e). The selector becomes a Caustic Select over these options: role combobox, aria-label selectorLabel, a portal listbox with the Select height bound, the link glyph and swatch as its leading content, the chosen option label as the name and the Select chevron as the chevron slot. group puts consecutive options under a SelectHeading. onPick is not used. SelectOption values cannot be empty; the owner uses sentinels such as a direct-value option.',
     value: 'InspectorBindingsRow prop (K2e). The chosen option value. Omit it, or use binding mixed, to show the mixed state: no option is chosen and the name is mixedLabel.',
@@ -66,9 +64,7 @@ export default defineEntry({
   },
   variants: {
     binding: 'mixed = the selection uses several values: warning tint on the selector and a count badge instead of Unbind.',
-    tone: 'Colour family of the bound selectors and their link and chevron glyphs (common prop, set on the stack). accent (default) is the bound look; mixed rows stay warning whatever the tone.',
     variant: 'Emphasis of the bound selectors (common prop). soft = soft 3 fill (default); solid = solid 9 fill with the on text and glyphs (neutral: ink); outline = border 6 edge, no fill; ghost = no fill or edge, tone glyphs only.',
     radius: 'Corner radius token of the cards (common prop): the stack is frameless, so every row and the add row take it. Unset keeps lg.',
-    shadow: 'Elevation of the cards (common prop). Unset = flat; an elevation replaces the row hairline.',
   },
 });

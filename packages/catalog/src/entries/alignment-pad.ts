@@ -42,10 +42,8 @@ export default defineEntry({
     defaultValue: 'Uncontrolled initial position. Specimen: middle-left (cell 4 of 9).',
     orientation: 'Glyph direction.',
     disabled: 'Disables the pad (a free-position frame has no alignment).',
-    tone: 'Selected bars and well colour family.',
     variant: 'Well emphasis.',
     radius: 'Well radius. Unset keeps lg.',
-    shadow: 'Well elevation. Unset keeps none.',
     size: 'Pad box: xs 48 (dense: cells under the 24px target), sm 64, md 72, lg 96 (own).',
   },
   events: {
@@ -54,8 +52,6 @@ export default defineEntry({
   variants: {
     orientation: 'Direction of the selected glyph: row = vertical bars, column = horizontal bars. Free, grid and wrap flows use column.',
     variant: 'The well: soft = neutral.well with the border.subtle hairline (own; in a tone other than accent, the tone tint); solid = an opaque surface (surface.base, or the tone soft); outline = a 1px tone border, no fill; ghost = no well.',
-    tone: 'Fill of the selected bars (tone solid; neutral = ink) and, outside the own soft well, the well colour family. accent is the own look.',
     radius: 'Well radius; default lg.',
-    shadow: 'Well elevation; default none.',
   },
 });

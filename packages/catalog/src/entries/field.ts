@@ -28,7 +28,6 @@ export default defineEntry({
   },
   props: {
     optionalPlacement: 'Where the optional mark sits. label (default): inside the label element, read as part of the label. row: a sibling after the label in the label row, outside the label element, so the control name stays the label alone.',
-    tone: 'Colour family of the hint text. error, warning and success keep their own meaning colour.',
     variant: 'Face of the control inside the field: solid, subtle, soft, outline or ghost (D8). An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).',
     size: 'Size of the whole field: gap 4 / 6 / 6 / 8 and the label type (caption for xs and sm, body 13px / 500 for md and lg), and the control inside it (height 32 / 36 / 40 / 44). A control that sets its own size keeps it. Unset = each control keeps its default size.',
     label: 'Visible label.',
@@ -44,9 +43,5 @@ export default defineEntry({
     multiControl: 'The field labels a set of controls (OTP cells, radios, a pair of inputs) instead of one: the root gets role="group" and aria-labelledby, the label is a span, and the single-control id wiring is skipped.',
     disabled: 'Disables the control.',
     controlId: 'Control id; generated when omitted.',
-  },
-  variants: {
-    tone: 'Colour family of the hint text. error, warning and success keep their own meaning colour.',
-    variant: 'Face of the control inside the field: solid, subtle, soft, outline or ghost (D8). An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).',
   },
 });

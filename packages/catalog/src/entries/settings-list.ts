@@ -44,7 +44,6 @@ export default defineEntry({
     lead: 'Before the control at its end: an undo or a secondary button.',
     notes: 'SettingsNote items below the row, 4px apart.',
     children: 'SettingsList: SettingsRow, SettingsNote or any node (a list, an empty state). SettingsRow: the control. SettingsNote: the note text.',
-    tone: 'SettingsList: status colour of the face or edge. SettingsNote (default warning): colour of its icon only.',
     variant: 'SettingsList: surface emphasis, outline by default.',
     radius: 'SettingsList: corner of the surface, md by default.',
     gap: 'SettingsList: space between the rows; auto keeps the dividers.',
@@ -56,7 +55,6 @@ export default defineEntry({
   },
   variants: {
     variant: 'Surface emphasis, strongest first. outline (default): the surface fill with a 1px border-subtle hairline (hued: the tone edge). subtle: the soft face with a 1px inside edge (neutral: border). soft: the soft face (neutral: surface-muted), no edge. solid: the surface, no edge (hued: the tone edge). ghost: no face and no edge; the row dividers stay.',
-    tone: 'Status colour of the face or the edge. neutral (default) is ink. A status tone colours the edge (outline, solid) or the face (subtle, soft). Rows and their text keep their colours. A SettingsNote has its own tone prop, which colours only its icon.',
     radius: 'Corner radius of the surface (a container takes no full corner). Unset keeps md, the List corner.',
     gap: 'Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
     layout: 'Row layout. inline (default): label block on the left, control on the right, for short controls such as a switch, select or number field. stacked: control full width under the label, for paths, lists, tables and code.',

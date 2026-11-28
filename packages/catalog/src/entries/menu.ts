@@ -43,7 +43,6 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Status colour of the surface rim or wash, and of the item label and icon. danger = destructive item.',
     variant: 'Surface emphasis. Subtle is the soft surface with a 1px edge in the tone.',
     radius: 'Corner radius of the surface.',
     shadow: 'Elevation of the surface. Default md; a ghost menu defaults to none.',
@@ -64,7 +63,6 @@ export default defineEntry({
     onSelect: 'an item is activated by pointer, Enter or Space (MenuItem prop)',
   },
   variants: {
-    tone: 'Status colour. On the surface: solid and ghost draw a 1px rim in the status edge colour (neutral draws none); outline draws the rim in every tone (neutral: border); soft fills with the status wash (neutral: surface-muted). On an item: the label and icon colour; danger = destructive item. The tone drops on a disabled item; a selected item keeps the fill-selected fill.',
     variant: 'Surface emphasis. solid (default) = raised fill with the shadow; subtle = the soft wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating surface is never see-through).',
     radius: 'Corner radius of the surface. Default md (14). Items keep md.',
     shadow: 'Elevation of the surface. Default md; none = flat. A ghost menu defaults to none.',

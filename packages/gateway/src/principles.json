@@ -33,7 +33,10 @@
       "side-panel",
       "canvas-comment",
       "color-picker",
-      "combobox"
+      "combobox",
+      "sheet",
+      "tooltip",
+      "select"
     ],
     "surface": [
       "card",
@@ -104,7 +107,8 @@
       "cva": [
         "timelineDotVariants"
       ]
-    }
+    },
+    "agent-request": true
   },
   "motionLoop": [
     "activity-tree",
@@ -119,7 +123,8 @@
     "stepper",
     "thinking",
     "timeline",
-    "tool-call"
+    "tool-call",
+    "otp-input"
   ],
   "field": [
     "composer",

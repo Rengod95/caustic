@@ -31,7 +31,6 @@ export default defineEntry({
   },
   props: {
     size: 'Field height 32 · 36 · 40 · 44 (field-xs · sm · md · lg; xs uses small text). Under data-density="desktop" the fields take the control scale (xs 24 · sm 28 · md 32 · lg 40), the same heights as Button.',
-    tone: 'Status colour of the edge (outline, subtle) or the fill (soft, subtle).',
     variant: 'Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge.',
     prefix: 'Leading content.',
     suffix: 'Trailing content.',
@@ -46,7 +45,6 @@ export default defineEntry({
     onValueChange: 'the text changes',
   },
   variants: {
-    tone: 'Status colour (common prop): the edge of outline and subtle, the wash of soft and subtle. Neutral is the ink-free default. Focus, invalid and disabled are the same in every tone; a status message still belongs to Field.',
     variant: 'Emphasis (common prop; default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge (the field that reads on a grey panel, which outline cannot do; xs makes it the 32px inspector field).',
   },
 });

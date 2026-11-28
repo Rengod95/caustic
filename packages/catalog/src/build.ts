@@ -577,8 +577,6 @@ function propEntry(p: RawProp, note: string | undefined, axes: Map<string, Axis>
   }];
 }
 
-/** A component as built, plus `pointer`: the entry has it, the schema's CatalogComponent type does not list it. */
-type EmittedComponent = CatalogComponent & { pointer: string[] };
 
 /** Drift: every note must name a prop, event or variant axis the code has. */
 function checkNotes(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>, axes: Map<string, Axis>): void {
@@ -595,7 +593,7 @@ function checkNotes(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>
   }
 }
 
-function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>, known: Set<string>, principles: PrinciplesFile, program: ts.Program): EmittedComponent {
+function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, RawProp[]>, known: Set<string>, principles: PrinciplesFile, program: ts.Program): CatalogComponent {
   const name = pascal(id);
   const exports = valueExports(join(componentsDir, id, 'index.ts'));
   if (!exports.includes(name)) problems.invalid.push(`entry ${id}: index.ts does not export ${name}`);

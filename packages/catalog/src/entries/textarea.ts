@@ -35,7 +35,6 @@ export default defineEntry({
   props: {
     value: 'Controlled value.',
     defaultValue: 'Uncontrolled initial value.',
-    tone: 'Status colour of the field look.',
     variant: 'Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant.',
     size: 'md = form field (92px minimum, padding 10 12, body text, resizable). lg = the form field with padding 12 16 and body medium. sm = inspector field: height follows rows, padding 8 10, body, no resize. xs = the inspector field with padding 6 8 and small text.',
     rows: 'Native rows; the 92px minimum height wins when rows is small.',
@@ -49,7 +48,6 @@ export default defineEntry({
     onValueChange: 'the text changes',
   },
   variants: {
-    tone: 'Status colour (common prop): the outline and subtle edge and the soft fill. Neutral is the ink-free default. Focus, invalid, readonly and disabled never change with it.',
     variant: 'outline = surface fill + 1px tone edge (border when neutral; hover steps a neutral edge to border-strong); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = tone wash fill (surface-muted when neutral), no edge;; ghost = no face until hover. Focus never changes the fill and never draws a grey edge: it keeps the resting edge and adds the focus ring.',
   },
 });

@@ -68,7 +68,4 @@ export default defineEntry({
     onValueChange: 'a handle, a dot, the strip, the type switch, the angle controls, a stop row or a Start & end field changes the gradient',
     onSelectedChange: 'a stop is selected by dot, strip handle, row or after an add',
   },
-  variants: {
-    variant: 'Face of every field inside the editor (the angle, the stop positions and colors, the start and end): the Input faces. outline (default) = surface face with a 1px border edge; solid = surface-raised with a border edge; soft = surface-muted, no edge; ghost = no face until hover. NumberField and Input use the same faces, so the two kinds sit together. The preview frame is always the 1px swatch.edge hairline.',
-  },
 });

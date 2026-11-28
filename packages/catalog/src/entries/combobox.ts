@@ -48,7 +48,6 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Forwarded to the field: the search Input (inline) or the trigger (popup).',
     variant: 'Face of the field, the same set and the same look as Input and Select: the search Input (inline) or the trigger (popup).',
     radius: 'Corner of the field (the inline search Input or the popup trigger; both take it) and of the floating listbox or panel.',
     shadow: 'Elevation of the floating listbox or panel. Not the field, which is flat.',
@@ -85,11 +84,5 @@ export default defineEntry({
     onInputValueChange: 'the user types',
     onOpenChange: 'the list or panel opens, or Escape, a choice or an outside press closes it',
     onSelect: 'a ComboboxRow is activated (ComboboxRow prop); the panel stays open',
-  },
-  variants: {
-    tone: 'Status colour of the field the user sees: the search Input (inline mode) or the trigger (popup mode). The listbox, the match highlight and the chosen option do not change.',
-    variant: 'Face of the field, identical to Input and Select (D8): outline (default) = edge on the surface; solid = raised face with the edge; subtle = soft face with a tone edge; soft = filled face, no edge; ghost = no face until hover. Inside a Field it defaults to the Field variant. The listbox and panel stay the menu surface.',
-    radius: 'Corner of the field (the search Input in inline mode, the trigger in popup mode) and of the floating listbox or panel. md (default) is the menu surface corner. full is not offered.',
-    shadow: 'Elevation of the floating listbox or panel, not the field (the field is flat). md (default) is the menu surface elevation.',
   },
 });

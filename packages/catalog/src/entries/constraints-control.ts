@@ -37,10 +37,8 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Colour family of the on pins: the tone solid, no edge (solid-hover on hover). Off pins, the frame and the selects do not change; disabled drops the tone.',
     variant: 'The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.',
     radius: 'Box corner radius token. Default lg.',
-    shadow: 'Box elevation. Default none; an elevation replaces the hairline.',
     size: 'Stroke of the four edge pins: xs 2px, sm 3px, md 4px, lg 5px (their length and the 24px hit area stay). The box stays size-pad-box; the center pins stay 2px.',
     value: 'Controlled constraints.',
     defaultValue: 'Uncontrolled initial constraints. The default is Scale on both axes (no pin on), so the plain render shows every pin off.',
@@ -54,9 +52,7 @@ export default defineEntry({
     onValueChange: 'a pin is toggled or a select picks a constraint',
   },
   variants: {
-    tone: 'Colour family of the on pins: the tone solid, no edge (solid-hover on hover). Off pins, the frame and the selects do not change; disabled drops the tone.',
     variant: 'The box emphasis. soft (default) = the sunken neutral.well with the border.subtle hairline; outline = surface.base with a border.default hairline; solid = surface.raised, no edge; ghost = no fill or edge. Disabled is disabled.fill in every variant.',
     radius: 'Box corner radius token. Default lg.',
-    shadow: 'Box elevation. Default none; an elevation replaces the hairline.',
   },
 });

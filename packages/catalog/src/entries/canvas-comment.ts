@@ -33,7 +33,6 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Colour of the 2px ring around the pin: neutral = canvas.handle, a hue = its graphic 8. The fill keeps the author identity. On CanvasCommentBubble: the author name colour.',
     variant: 'Fill of a human pin (see variants). On CanvasCommentBubble: the bubble surface.',
     radius: 'Corner radius token; 2xl keeps the 14px (toolbar) radius; the tail corner stays xs on the pin, square on the bubble.',
     shadow: 'Elevation under the pin ring. On CanvasCommentBubble: the bubble elevation.',
@@ -53,7 +52,6 @@ export default defineEntry({
     onOpenChange: 'the pin toggles the thread',
   },
   variants: {
-    tone: 'Colour of the 2px ring around the pin: neutral = canvas.handle (the ring that lifts the pin off any artwork), a hue = its graphic 8. The fill keeps the author identity. On CanvasCommentBubble: the author name colour (neutral = text.primary, a hue = its text 11).',
     variant: 'Fill of a human pin. solid (default) = the author identity colour (identity.coral with identity.on-coral); soft = neutral.track with text.primary; outline = surface.base with text.primary (the ring is the edge); ghost = no fill, only the ring. The agent pin stays ink with the orb in every variant. On CanvasCommentBubble: the surface (solid = thick floating material; outline = surface.base with a border.default inset hairline, flat; soft = neutral.track, flat; ghost = none).',
     radius: 'Corner radius token. 2xl (the default) keeps the pin\'s own 14px (toolbar) radius, which has no step on the radius scale; any other value replaces the three round corners while the tail corner stays xs (none flattens it too). On CanvasCommentBubble the same, with the tail corner square.',
     shadow: 'Elevation under the ring. Default 3; none leaves only the ring. On CanvasCommentBubble: the material shadow on solid (default 3), added elevation on the other surfaces.',

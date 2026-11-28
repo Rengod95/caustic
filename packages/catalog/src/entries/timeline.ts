@@ -62,7 +62,6 @@ export default defineEntry({
     onValueChange: 'a different entry is chosen in selectionMode="single" (click, Enter / Space, or the arrow keys, where selection follows focus)',
   },
   variants: {
-    itemGap: 'Space between entries (TimelineList). auto follows the layout and size: node 10 · 12 · 14 · 16, feed 12 · 14 · 16 · 20, rows 2. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24. The spine bridges it, so a larger gap keeps the line continuous.',
     variant: 'Emphasis of the selected mark, strongest first. Node, selected: solid = ink node with the on-colour orb; subtle = soft node with an edge; soft = soft node; outline = 1.5px ink ring around the orb; ghost = the orb alone. Row (selectionMode="single"): the look of the CHOSEN row, the same in every variant; other rows stay plain with a hover fill. solid = ink inverted row, detail and time at 75% paper; subtle = surface-muted face with a 1px edge; soft = surface-muted face; outline = a 1px edge, no face; ghost = fill-selected. Marker icon disc: solid = ink disc with the on glyph; subtle = soft disc with an edge; soft = surface-muted disc with a secondary glyph; outline = the glyph in an edge; ghost = the glyph alone. Unset: outline (node), solid (row), soft (marker).',
     radius: 'Corner radius of the frame. A composite, so it never takes full. Shows only with a frame; the rows keep sm.',
   },

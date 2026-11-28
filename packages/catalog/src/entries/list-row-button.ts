@@ -12,7 +12,7 @@ export default defineEntry({
     { id: 'menu', when: 'the row is a choice inside a floating menu rather than a row on the page' },
     { id: 'list', when: 'the rows are read-only or scanned, not each a way into a view' },
     { id: 'settings-list', when: 'each row sets one value with a control on the same line' },
-    { id: 'list-navigation', when: 'the rows form a sidebar of pages or sessions with groups and counts' },
+    { id: 'nav-list', when: 'the rows form a sidebar of pages or sessions with groups and counts' },
   ],
   guidance: [
     'Keep titles to one line: a long title truncates, so put the detail in meta or value.',
@@ -45,7 +45,6 @@ export default defineEntry({
     value: 'Trailing value text, tertiary; does not shrink.',
     chevron: 'Trailing ChevronRight for a row that opens a deeper view.',
     selected: 'The current row: fill-selected, data-selected and aria-current="true". It keeps the fill under the pointer.',
-    tone: 'Status colour. danger = destructive row: title and icon in danger-text.',
     variant: 'Face emphasis: subtle, soft, outline or ghost. Default ghost.',
     size: 'The option-row scale shared with Menu items: xs 32 (default), sm 36, md 40, lg 44; padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10, body text.',
     radius: 'Corner radius of the row. Default sm.',
@@ -56,7 +55,6 @@ export default defineEntry({
     onClick: 'activated by pointer, Enter or Space, and not disabled',
   },
   variants: {
-    tone: 'neutral: the row ink, tertiary icon and meta. danger: the title and icon take danger-text; a ghost or outline row takes danger-wash under the pointer, as a destructive Menu item.',
     variant: 'Face emphasis, strongest first. subtle = the soft face plus a 1px inside edge (neutral: border; danger: danger edge). soft = the surface-muted face (danger: danger-wash). outline = no face, a 1px inside border-subtle hairline (danger: danger edge). ghost = no face until hover. Hover and pressed draw fill-hover and fill-pressed over the face in every variant.',
     radius: 'Corner radius of the row. Default sm (8), concentric inside a md panel. full is not offered.',
   },

@@ -58,10 +58,8 @@ export default defineEntry({
   },
   variants: {
     layout: 'The item layout: answer (the default: rows of an indicator, a label and a hint under a question) or card (whole-card options with a title, description and price). Equal tiles are the separate ChoiceTiles component.',
-    tone: 'Colour of the checked mark: neutral (default) is ink, paper on the inverted item with an ink dot; a status tone takes its solid with its on colour.',
     variant: 'The item face (D8 2-1). outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.',
     radius: 'Corner radius of every item by radius token (composite: no full).',
-    shadow: 'Elevation of every item (the cards float). Default none: one depth cue, the edge; an elevation replaces the edge.',
     size: 'card: padding and title, xs 8px / ui-sm, sm 10px / ui-dense, md 14px / ui-md, lg 20px / title-sm. answer: padding and type, xs 6px / caption, sm 8px / small, md 10px / body, lg 12px / body.',
     gap: 'Space between items (D8). auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
     selection: 'How the chosen item is marked. invert (default): an ink face with paper text, and the indicator inverts with it. tint: no inversion; the chosen item takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). A neutral indicator is an ink disc with a paper dot. Disabled items drop the marking under both values.',

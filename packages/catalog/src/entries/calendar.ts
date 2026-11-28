@@ -64,7 +64,6 @@ export default defineEntry({
     yearRange: 'First and last year in the month/year picker. Default: today’s year − 100 to today’s year + 20; the shown year is always included.',
     defaultMonthPickerOpen: 'Open the month/year picker on mount (docs and fixtures).',
     shortcuts: 'true = Today, Next 7 days (today through today + 6), This month (first to last day). false hides the footer.',
-    tone: 'Selected endpoints and panel colour family.',
     variant: 'Panel emphasis (solid = thick glass).',
     radius: 'Panel radius. Unset keeps 2xl.',
     shadow: 'Panel elevation. Unset keeps 4.',
@@ -77,7 +76,6 @@ export default defineEntry({
   },
   variants: {
     variant: 'The panel: solid = thick glass with elevation 4 (own); soft = the tint (neutral.tint or the tone tint); outline = no fill and a 1px tone border; ghost = no panel and no elevation (inline in a host surface).',
-    tone: 'The selected endpoints take the tone solid with its on text (accent is the own look; neutral = ink). In the soft and outline panels it is also the panel colour family. In-range days always invert (selected utility); today is always the neutral grey.',
     radius: 'Panel radius; default 2xl.',
     shadow: 'Panel elevation; default 4 (the floating glass).',
   },

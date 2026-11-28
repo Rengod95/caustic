@@ -42,7 +42,6 @@ export default defineEntry({
     allowDuplicates: 'When false, adding an existing tag is ignored.',
     invalid: 'Danger edge (danger-edge); also taken from an enclosing Field with an error. Dropped while disabled.',
     disabled: 'Disables the control and the remove buttons; disabled face, edge and text. The tags take text-disabled and a border-subtle edge, the remove glyph included.',
-    tone: 'Colour family of the field (see variants).',
     variant: 'Field face (see variants).',
     radius: 'Field corner by radius token.',
     gap: 'Space between the tags (see variants).',
@@ -52,7 +51,6 @@ export default defineEntry({
     onValueChange: 'a tag is added or removed',
   },
   variants: {
-    tone: 'Colour family of the field: the edge in outline and subtle, the fill in subtle and soft (the tone wash). Focus, invalid and disabled never change with it; the tags keep the Chip look.',
     variant: 'The field face (D8 2-1). outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).',
     radius: 'Field corner by radius token. The field is one input, so full is a pill; the tags sit one step under it.',
     gap: 'Space between the tags (D8). auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',

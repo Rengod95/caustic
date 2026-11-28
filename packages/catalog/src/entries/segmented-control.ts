@@ -41,7 +41,6 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Colour of the checked segment: neutral (default) = ink, text on the raised thumb (solid) or fill-selected (soft, outline, ghost); a status tone = its wash and text colour (on the solid thumb only the label takes the tone text).',
     variant: 'Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.',
     radius: 'Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.',
     size: 'Segment height and type: xs segment-xs 22 / small, sm segment-sm 24 / body, md segment-md 26 / body (default), lg segment-lg 32 / body. The track pads segment-pad (4). Under data-density="desktop" the pad is 3 and the segments 18 / 22 / 26 / 34, so the outer heights are 24 / 28 / 32 / 40 like the other controls.',
@@ -55,7 +54,6 @@ export default defineEntry({
     onValueChange: 'a segment is selected by click or arrow key',
   },
   variants: {
-    tone: 'Colour of the checked segment: neutral (default) = ink, text on the raised thumb (solid) or fill-selected (soft, outline, ghost); a status tone = its wash and text colour (on the solid thumb only the label takes the tone text).',
     variant: 'Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.',
     radius: 'Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none and full also set the segments.',
   },

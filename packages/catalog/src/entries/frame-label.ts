@@ -21,10 +21,8 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Common prop. Colour family of the label: ghost colours the text, solid / soft / outline colour the tag fill or edge. neutral keeps the kind colour (canvas.label or text.tertiary).',
     variant: 'Common prop. ghost = today: text only. solid = tone solid fill with on text; soft = tone soft fill with tone text; outline = 1px tone border edge. The three tag variants add 4px inline padding and the marker and size take the label colour.',
     radius: 'Common prop. Corner radius of the label box (visible on the tag variants). Unset = none.',
-    shadow: 'Common prop. Elevation of the label box. Unset = none.',
     size: 'Common prop. Type step of the label: xs micro, sm hint, md ui-xs (the canvas label), lg ui-sm.',
     padding: 'Padding of the label box (inline / block: xs 4/2, sm 6/3, md 8/4, lg 12/6). Unset keeps the own padding.',
     kind: 'Which label.',
@@ -34,10 +32,8 @@ export default defineEntry({
     rect: 'Position in px from the canvas host origin. Applied as CSS custom properties.',
   },
   variants: {
-    tone: 'Colour family of the label: ghost colours the text, solid / soft / outline colour the tag fill or edge. neutral keeps the kind colour (canvas.label or text.tertiary).',
     variant: 'ghost = today: text only. solid = tone solid fill with on text; soft = tone soft fill with tone text; outline = 1px tone border edge. The three tag variants add 4px inline padding and the marker and size take the label colour.',
     radius: 'Corner radius of the label box (visible on the tag variants). Unset = none.',
-    shadow: 'Elevation of the label box. Unset = none.',
     kind: 'artboard = canvas label with a diamond and mono size; frame = quiet label with a frame icon and sans size.',
   },
 });

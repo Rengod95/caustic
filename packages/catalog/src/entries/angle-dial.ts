@@ -45,10 +45,8 @@ export default defineEntry({
     defaultValue: 'Uncontrolled initial angle.',
     step: 'Arrow step in degrees; Shift and PageUp / PageDown use 15 steps.',
     disabled: 'Disables the dial.',
-    tone: 'Face and needle colour family.',
     variant: 'Face emphasis.',
     radius: 'Face radius. Unset keeps full.',
-    shadow: 'Face elevation. Unset keeps none.',
     size: 'Dial 24 · 28 · 32 · 40 with an 8 · 8 · 10 · 14px needle.',
   },
   events: {
@@ -57,8 +55,6 @@ export default defineEntry({
   },
   variants: {
     variant: 'The face: soft = neutral.well with the 1px border.default ring (own; in a tone, its tint); solid = an opaque surface (surface.base, or the tone soft); outline = a 1px tone border, no fill; ghost = no face, the needle alone.',
-    tone: 'Colour family of the face and of the needle and hub (tone graphic; neutral = neutral.graphic).',
     radius: 'Face radius; default full (the circle).',
-    shadow: 'Face elevation; default none.',
   },
 });

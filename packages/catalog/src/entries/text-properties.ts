@@ -30,10 +30,8 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Colour family of the notice.',
     variant: 'Section container (see variants).',
     radius: 'Container corner by radius token.',
-    shadow: 'Container elevation by elevation token.',
     size: 'Gap between the rows: 4 / 6 / 8 / 12px for xs / sm / md / lg. The composed controls keep their xs size.',
     invalid: 'K2e: fields the owner marks invalid (a rejected commit, a bound value that needs explicit local intent). Sets aria-invalid="true", data-invalid and the danger edge on that field only; its draft and value stay. Independent of a rejection the part tracks itself through onFieldCommit returning false.',
     describedBy: 'K2e: id of the owner error or hint text per field (aria-describedby on the field input).',
@@ -63,9 +61,7 @@ export default defineEntry({
     onDetailsClick: 'Details is pressed; the owner opens the full typography details (FontOptions)',
   },
   variants: {
-    tone: 'Colour family of the style-runs notice (fill tone.soft, icon tone.text). The composed controls keep their own colours.',
     variant: 'Section container: ghost = none (the specimen; the inspector panel draws the surface); soft = neutral.well fill; outline = 1px border.subtle hairline; solid = surface.raised fill. The three containers pad 12px.',
     radius: 'Container corner; none is the own (no container).',
-    shadow: 'Container elevation; none keeps it flat.',
   },
 });

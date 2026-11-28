@@ -40,7 +40,4 @@ export default defineEntry({
   events: {
     onOpenChange: 'the head is pressed',
   },
-  variants: {
-    status: 'thinking = the orb moves and the word shimmers (the agent is reasoning); done = chevron and static word.',
-  },
 });

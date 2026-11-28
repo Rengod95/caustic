@@ -32,10 +32,8 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Colour family of the row panel in the non-default emphasis: the edge (solid, outline) or the fill (soft). It never touches the paint, the fields or the message.',
     variant: 'ghost (default) = the bare row. solid = a surface.raised panel with a border.subtle hairline (a hue: its border 6); soft = the tone soft 3 panel; outline = no fill, the tone border 6 edge. Every panel insets the row by 6px.',
     radius: 'Corner radius of the row panel by radius token. Default none (a bare row).',
-    shadow: 'Elevation of the row panel. Default none.',
     size: 'Row height xs 32 · sm 36 · md 40 · lg 44 (the Input heights); the hex Input and the alpha NumberField take the same size and the same type step (xs 12px medium, sm and md 13px, lg 15px, all the sans face, hex uppercase); the swatch is 16 · 20 · 20 · 24px (Detach stays xs, sm at lg).',
     describedBy: 'K2e: id of the owner error or hint text per field (aria-describedby on the field input).',
     anchor: 'K2e: where the props a Popover (Radix Slot) merges onto this part land when it is the Popover anchor: aria-expanded, aria-haspopup, aria-controls, data-state, onClick, onKeyDown and ref. row (default) puts them on the root. well puts them on the well button only, so the hex and alpha fields stay outside the trigger. The owner keeps its own popover, close guard and reservations.',
@@ -65,9 +63,7 @@ export default defineEntry({
     onDetach: 'Detach is pressed on a bound row',
   },
   variants: {
-    tone: 'Colour family of the row panel in the non-default emphasis: the edge (solid, outline) or the fill (soft). It never touches the paint, the fields or the message.',
     variant: 'ghost (default) = the bare row. solid = a surface.raised panel with a border.subtle hairline (a hue: its border 6); soft = the tone soft 3 panel; outline = no fill, the tone border 6 edge. Every panel insets the row by 6px.',
     radius: 'Corner radius of the row panel by radius token. Default none (a bare row).',
-    shadow: 'Elevation of the row panel. Default none.',
   },
 });

@@ -38,7 +38,6 @@ export default defineEntry({
   },
   props: {
     type: 'single keeps exactly one item on (never deselects); multiple lets any combination be on.',
-    tone: 'Colour of the on icon.',
     variant: 'Track look (see variants).',
     radius: 'Track corner by radius token.',
     size: 'Item size: 24 / 28 / 32 / 40px (control-sm … control-xl) for xs / sm / md / lg; icons stay 14px.',
@@ -53,7 +52,6 @@ export default defineEntry({
     onValueChange: 'an item is toggled (single: only when the selection changes to another item)',
   },
   variants: {
-    tone: 'Colour of the icon of an on item; the on item stays the control-raised thumb (neutral = text.primary, the specimen).',
     variant: 'Track: soft = inset fill with a border.subtle hairline (the specimen; was appearance filled); outline = transparent with a border.default hairline (was appearance outline); solid = neutral.track fill, no edge; ghost = no fill, no edge.',
     radius: 'Track corner; xl is the own radius (the items keep md, track minus padding).',
   },

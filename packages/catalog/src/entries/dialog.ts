@@ -60,7 +60,6 @@ export default defineEntry({
     onOpenChange: 'Escape, a close control, a DialogClose button or an outside press closes it',
   },
   variants: {
-    padding: 'Inset of the surface. Compact frame: sm 10, md 12, lg 16. Sectioned frame (header, body and footer bands): sm 12, md 16, lg 20.',
     radius: 'Corner radius of every corner. Unset = lg. Another key rounds every corner with that token.',
     shadow: 'Height shadow of the surface; none removes it. The surface is always the opaque surface-raised fill.',
   },

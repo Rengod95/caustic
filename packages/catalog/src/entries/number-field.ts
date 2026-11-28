@@ -39,7 +39,6 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Status colour: the wash of soft and subtle, the edge of solid, subtle and outline. States win over it.',
     variant: 'Field emphasis: soft (default) the muted face, subtle the soft face with a tone edge, solid the surface-raised face with a border edge, outline the surface face with an edge, ghost no face or edge until hover.',
     size: 'Field height 32 · 36 · 40 · 44 (field-xs · sm · md · lg), the field family as Input. Type: xs small, sm and md body, lg prose.',
     parse: 'Replaces the format parser (text to value; null = syntax error). Blank text is handled before it (empty).',
@@ -66,7 +65,6 @@ export default defineEntry({
     onValueChange: 'a step, scrub or committed edit changes the value',
   },
   variants: {
-    tone: 'Status colour. soft and subtle take the tone wash; solid, subtle and outline take the tone edge. States win over it: invalid, locked, read-only and disabled draw as before; focus keeps the tone edge and adds the ring.',
     variant: 'Field emphasis (the field family). soft (default) = the muted face (surface-muted, as Input soft; a status tone takes its wash), no edge. subtle = the soft face plus a 1px inside edge in the tone (neutral: border), for a soft face that needs a boundary, e.g. on a grey or tinted surface or next to other soft faces. solid = surface-raised face with a border edge (a tone: its edge). outline = the surface face with a 1px edge. ghost = no face or edge until hover (the tone has no effect).',
   },
 });

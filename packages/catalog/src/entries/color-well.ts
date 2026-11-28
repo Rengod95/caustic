@@ -32,10 +32,8 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Colour of the swatch edge (drawn on the paint layer): neutral = swatch.edge (outline) / neutral slots, a hue = its border 6 (outline), graphic 8 (solid) or soft 3 (soft). The paint, the selection ring and the check never change.',
     variant: 'The swatch edge. outline (default) = the 1px inset hairline; solid = a 2px edge; soft = a 3px mat around the paint; ghost = no edge. Disabled always draws the disabled.border hairline.',
     radius: 'Corner radius token. md (the default) keeps the size radius (xs xs, sm sm, md md, lg lg); any other value wins.',
-    shadow: 'Elevation of the swatch. Default none; an elevation replaces the selection ring while set.',
     size: 'Swatch size: xs 16px (xs radius), sm 20px (sm radius), md 32px (md radius), lg 40px (lg radius, control-xl); the check badge steps with it.',
     color: 'CSS color or gradient to paint, e.g. "#e2763f", "linear-gradient(90deg, #e2763f, #5f4994)" or "var(--cs-color-surface-inverse)". Set as the --cs-well-color custom property.',
     mixed: 'A multi-selection with differing paints: no color, a 135° hatch of neutral.selected stripes (3px on, 3px off).',
@@ -44,11 +42,5 @@ export default defineEntry({
   },
   events: {
     onClick: 'pressed; providing the handler makes the swatch a button with a pointer cursor',
-  },
-  variants: {
-    tone: 'Colour of the swatch edge (drawn on the paint layer): neutral = swatch.edge (outline) / neutral slots, a hue = its border 6 (outline), graphic 8 (solid) or soft 3 (soft). The paint, the selection ring and the check never change.',
-    variant: 'The swatch edge. outline (default) = the 1px inset hairline; solid = a 2px edge; soft = a 3px mat around the paint; ghost = no edge. Disabled always draws the disabled.border hairline.',
-    radius: 'Corner radius token. md (the default) keeps the size radius (xs xs, sm sm, md md, lg lg); any other value wins.',
-    shadow: 'Elevation of the swatch. Default none; an elevation replaces the selection ring while set.',
   },
 });

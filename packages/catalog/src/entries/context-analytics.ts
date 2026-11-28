@@ -37,7 +37,6 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Colour of the share figure on the summary row: neutral = text, a status tone = its text colour (for example warning when the window is nearly full). The series colours are data and never take the tone.',
     variant: 'The round columns. solid = ink; subtle = the track with a 1px border edge; soft (default) = the track; outline = a 1px border hairline, no fill; ghost = no column, only the output share. The selected ring replaces the hairline.',
     radius: 'Corner radius of the round columns (the output share inherits it). Default sm.',
     size: 'Rounds height and composition bar: xs 48 / 6px, sm 64 / 8px, md 80 (size-rounds-h) / 10px, lg 80 / 12px (the scale has no taller rounds step). Type and legend stay.',
@@ -57,8 +56,6 @@ export default defineEntry({
     onSelectedRoundChange: 'a round column is chosen by pointer or keyboard',
   },
   variants: {
-    variant: 'The round columns. solid = ink (surface.inverse) for the strong column; subtle = the track (fill.pressed) with a 1px border edge; soft (default) = the track; outline = a 1px border hairline, no fill; ghost = no column, only the output share. The selected ring replaces the hairline.',
-    tone: 'Colour of the share figure on the summary row: neutral = text, a status tone = its text colour (for example warning when the window is nearly full). The series colours are data and never take the tone.',
     radius: 'Corner radius of the round columns (BlockRadius2: a container takes no full). The output share inherits it. Default sm, so the squircle corner reads.',
   },
 });

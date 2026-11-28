@@ -39,7 +39,6 @@ export default defineEntry({
     ],
   },
   props: {
-    tone: 'Rest colour of the paint-type glyphs: neutral = text.tertiary, a hue = its text 11. Hover (text.primary on neutral.hover) and the checked type (the selected inversion) are the same in every tone.',
     variant: 'The picker surface. solid (default for the dialog) = the thick floating material with its elevation; outline = surface.base with a border.default inset hairline; soft = neutral.track; ghost = no surface (the default when embedded).',
     radius: 'Corner radius token of the dialog. Default 2xl.',
     shadow: 'Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it.',
@@ -78,7 +77,6 @@ export default defineEntry({
     onClose: 'the close button is pressed or Escape',
   },
   variants: {
-    tone: 'Rest colour of the paint-type glyphs: neutral = text.tertiary, a hue = its text 11. Hover (text.primary on neutral.hover) and the checked type (the selected inversion) are the same in every tone.',
     variant: 'The picker surface. solid (default for the dialog) = the thick floating material with its elevation; outline = surface.base with a border.default inset hairline; soft = neutral.track; ghost = no surface (the default when embedded).',
     radius: 'Corner radius token of the dialog. Default 2xl.',
     shadow: 'Elevation: on the solid material it sets the material shadow (glass-shadow), on the other variants the elevation shadow. Default 4 (the dialog); none flattens it.',

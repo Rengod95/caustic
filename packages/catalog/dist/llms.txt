@@ -136,8 +136,8 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - AppTile (app-tile): A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.
 - Breadcrumb (breadcrumb): Show where the current page sits in a hierarchy, with links back up to its ancestors.
-- ListNavigation (list-navigation): A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
 - ListRowButton (list-row-button): One list row that is a whole button, for opening a view or selecting an item, with an optional value and chevron.
+- NavList (nav-list): A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
 - Pagination (pagination): Move between pages of a long result, with page numbers and Prev and Next.
 - Tabs (tabs): Switch between sibling panels of content under the same heading.
 
