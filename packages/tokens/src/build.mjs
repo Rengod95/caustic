@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as T from './tokens.mjs';
+import { semanticGroups, semanticGroupOf, semanticUse } from './usage.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = join(here, '..', 'dist');
@@ -477,7 +478,7 @@ const semantic = theme => {
     const flat = name.replace('.', '-'); const i = flat.indexOf('-');
     const [group, key] = i < 0 ? [flat, '$root'] : [flat.slice(0, i), flat.slice(i + 1)];
     out[group] ??= {};
-    out[group][key] = { $type: 'color', $value: dtcgRef(theme, spec) };
+    out[group][key] = { $type: 'color', $value: dtcgRef(theme, spec), ...(semanticUse[name] ? { $description: semanticUse[name] } : {}) };
   }
   return out;
 };
@@ -512,7 +513,7 @@ if (!checkOnly) {
   }]));
   const hues = Object.fromEntries(Object.entries(solids).map(([k, s]) => [k, { name: s.name, hue: s.light[2], live: false, role: s.role }]));
   const primitiveHex = Object.fromEntries(RAMP_NAMES.map(name => [name, Object.fromEntries(ramps[name].hex.light.map((h, i) => [i + 1, h]))]));
-  const source = { meta, hueSteps: rampSteps, rampSteps, rampRule, solids, hues, neutral, ramps, slotSteps, tones, aliases, gray, hues2, primitives, semantic2, legacy, themes, resolved, primitiveHex, space, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio };
+  const source = { semanticUse, semanticGroups, semanticGroupOf: Object.fromEntries(Object.keys(themes.light).map(n => [n, semanticGroupOf(n)])), meta, hueSteps: rampSteps, rampSteps, rampRule, solids, hues, neutral, ramps, slotSteps, tones, aliases, gray, hues2, primitives, semantic2, legacy, themes, resolved, primitiveHex, space, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio };
   writeFileSync(join(dist, 'tokens.js'), `window.CS_TOKENS = ${JSON.stringify(source)};\n`);
   writeFileSync(join(dist, 'tokens.mjs'), `export default ${JSON.stringify({ ...source, contrastRules: T.contrastRules }, null, 2)};\n`);
   writeFileSync(join(dist, 'theme.css'), tailwindTheme());

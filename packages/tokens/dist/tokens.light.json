@@ -3,29 +3,35 @@
   "bg": {
     "$root": {
       "$type": "color",
-      "$value": "{color.gray.100}"
+      "$value": "{color.gray.100}",
+      "$description": "Page background behind every other surface. Use as `bg-bg`."
     },
     "sunken": {
       "$type": "color",
-      "$value": "{color.gray.200}"
+      "$value": "{color.gray.200}",
+      "$description": "Recessed area below the page level: wells, code blocks, track backgrounds. Use as `bg-bg-sunken`."
     }
   },
   "surface": {
     "$root": {
       "$type": "color",
-      "$value": "{color.gray.50}"
+      "$value": "{color.gray.50}",
+      "$description": "Resting card, panel, field and dialog surface. Use as `bg-surface`."
     },
     "raised": {
       "$type": "color",
-      "$value": "{color.gray.50}"
+      "$value": "{color.gray.50}",
+      "$description": "Surface that floats above other surfaces, such as a popover, menu or toast. Use as `bg-surface-raised` together with one elevation shadow."
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.gray.200}"
+      "$value": "{color.gray.200}",
+      "$description": "Pale fill for a quiet control, tag or track on a surface. Use as `bg-surface-muted`."
     },
     "inverse": {
       "$type": "color",
-      "$value": "{color.gray.900}"
+      "$value": "{color.gray.900}",
+      "$description": "Deep fill for the primary button and for emphasis. Pair with `text-inverse`. Use as `bg-surface-inverse`."
     }
   },
   "scrim": {
@@ -40,29 +46,35 @@
         ],
         "alpha": 0.24,
         "hex": "#070707"
-      }
+      },
+      "$description": "Dim layer behind a modal dialog or sheet. Translucent, so the page stays visible."
     }
   },
   "text": {
     "$root": {
       "$type": "color",
-      "$value": "{color.gray.900}"
+      "$value": "{color.gray.900}",
+      "$description": "Primary text and icons. Use as `text-text`."
     },
     "secondary": {
       "$type": "color",
-      "$value": "{color.gray.600}"
+      "$value": "{color.gray.600}",
+      "$description": "Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`."
     },
     "tertiary": {
       "$type": "color",
-      "$value": "{color.gray.500}"
+      "$value": "{color.gray.500}",
+      "$description": "Metadata, placeholders and hints. Use as `text-text-tertiary`."
     },
     "disabled": {
       "$type": "color",
-      "$value": "{color.gray.400}"
+      "$value": "{color.gray.400}",
+      "$description": "Text and icons of a disabled control. It is not measured for contrast."
     },
     "inverse": {
       "$type": "color",
-      "$value": "{color.gray.50}"
+      "$value": "{color.gray.50}",
+      "$description": "Text and icons on `surface-inverse` and other deep fills."
     }
   },
   "border": {
@@ -77,7 +89,8 @@
         ],
         "alpha": 0.05,
         "hex": "#070707"
-      }
+      },
+      "$description": "Faintest line: dividers inside a surface and the resting edge of a card."
     },
     "$root": {
       "$type": "color",
@@ -90,7 +103,8 @@
         ],
         "alpha": 0.08,
         "hex": "#070707"
-      }
+      },
+      "$description": "Default line: field outlines, table rules and separators."
     },
     "strong": {
       "$type": "color",
@@ -103,7 +117,8 @@
         ],
         "alpha": 0.12,
         "hex": "#070707"
-      }
+      },
+      "$description": "Emphasized line: a focused edge, a selected outline or a divider that must stay visible."
     }
   },
   "fill": {
@@ -118,7 +133,8 @@
         ],
         "alpha": 0.05,
         "hex": "#070707"
-      }
+      },
+      "$description": "Translucent layer over any surface while the pointer is over it. Never define a separate hover color."
     },
     "pressed": {
       "$type": "color",
@@ -131,7 +147,8 @@
         ],
         "alpha": 0.08,
         "hex": "#070707"
-      }
+      },
+      "$description": "Translucent layer over any surface while it is pressed."
     },
     "selected": {
       "$type": "color",
@@ -144,257 +161,317 @@
         ],
         "alpha": 0.12,
         "hex": "#070707"
-      }
+      },
+      "$description": "Translucent layer over a selected row, item or tab."
     }
   },
   "focus": {
     "ring": {
       "$type": "color",
-      "$value": "{color.gray.900}"
+      "$value": "{color.gray.900}",
+      "$description": "Outer ring of a keyboard-focused control."
     }
   },
   "success": {
     "$root": {
       "$type": "color",
-      "$value": "{color.green.400}"
+      "$value": "{color.green.400}",
+      "$description": "Mark for success: a completed action, an added line, an enabled state. Draws dots, icons and chart marks, never body text."
     },
     "text": {
       "$type": "color",
-      "$value": "{color.green.500}"
+      "$value": "{color.green.500}",
+      "$description": "Text and icon ink for success on `bg`, `surface` or the success wash."
     },
     "wash": {
       "$type": "color",
-      "$value": "{color.green.50}"
+      "$value": "{color.green.50}",
+      "$description": "Pale fill behind success content: an alert, a badge or a diff line."
     },
     "edge": {
       "$type": "color",
-      "$value": "{color.green.100}"
+      "$value": "{color.green.100}",
+      "$description": "Border of a success alert, badge or field."
     },
     "solid": {
       "$type": "color",
-      "$value": "{color.green.300}"
+      "$value": "{color.green.300}",
+      "$description": "Strong fill of a success button or badge. Pair the label with `success-on`."
     },
     "on": {
       "$type": "color",
-      "$value": "{color.green.700}"
+      "$value": "{color.green.700}",
+      "$description": "Label and icon color on `success-solid`."
     }
   },
   "warning": {
     "$root": {
       "$type": "color",
-      "$value": "{color.yellow.400}"
+      "$value": "{color.yellow.400}",
+      "$description": "Mark for warning: something that needs attention before it goes wrong. Draws dots, icons and chart marks, never body text."
     },
     "text": {
       "$type": "color",
-      "$value": "{color.yellow.500}"
+      "$value": "{color.yellow.500}",
+      "$description": "Text and icon ink for warning on `bg`, `surface` or the warning wash."
     },
     "wash": {
       "$type": "color",
-      "$value": "{color.yellow.50}"
+      "$value": "{color.yellow.50}",
+      "$description": "Pale fill behind warning content: an alert, a badge or a diff line."
     },
     "edge": {
       "$type": "color",
-      "$value": "{color.yellow.100}"
+      "$value": "{color.yellow.100}",
+      "$description": "Border of a warning alert, badge or field."
     },
     "solid": {
       "$type": "color",
-      "$value": "{color.yellow.300}"
+      "$value": "{color.yellow.300}",
+      "$description": "Strong fill of a warning button or badge. Pair the label with `warning-on`."
     },
     "on": {
       "$type": "color",
-      "$value": "{color.yellow.700}"
+      "$value": "{color.yellow.700}",
+      "$description": "Label and icon color on `warning-solid`."
     }
   },
   "danger": {
     "$root": {
       "$type": "color",
-      "$value": "{color.coral.400}"
+      "$value": "{color.coral.400}",
+      "$description": "Mark for danger: an error, a failure, a removed line or a destructive action. Draws dots, icons and chart marks, never body text."
     },
     "text": {
       "$type": "color",
-      "$value": "{color.coral.500}"
+      "$value": "{color.coral.500}",
+      "$description": "Text and icon ink for danger on `bg`, `surface` or the danger wash."
     },
     "wash": {
       "$type": "color",
-      "$value": "{color.coral.50}"
+      "$value": "{color.coral.50}",
+      "$description": "Pale fill behind danger content: an alert, a badge or a diff line."
     },
     "edge": {
       "$type": "color",
-      "$value": "{color.coral.100}"
+      "$value": "{color.coral.100}",
+      "$description": "Border of a danger alert, badge or field."
     },
     "solid": {
       "$type": "color",
-      "$value": "{color.coral.400}"
+      "$value": "{color.coral.400}",
+      "$description": "Strong fill of a danger button or badge. Pair the label with `danger-on`."
     },
     "on": {
       "$type": "color",
-      "$value": "{color.gray.50}"
+      "$value": "{color.gray.50}",
+      "$description": "Label and icon color on `danger-solid`."
     }
   },
   "info": {
     "$root": {
       "$type": "color",
-      "$value": "{color.blue.400}"
+      "$value": "{color.blue.400}",
+      "$description": "Mark for info: neutral information and guidance. Draws dots, icons and chart marks, never body text."
     },
     "text": {
       "$type": "color",
-      "$value": "{color.blue.500}"
+      "$value": "{color.blue.500}",
+      "$description": "Text and icon ink for info on `bg`, `surface` or the info wash."
     },
     "wash": {
       "$type": "color",
-      "$value": "{color.blue.50}"
+      "$value": "{color.blue.50}",
+      "$description": "Pale fill behind info content: an alert, a badge or a diff line."
     },
     "edge": {
       "$type": "color",
-      "$value": "{color.blue.100}"
+      "$value": "{color.blue.100}",
+      "$description": "Border of a info alert, badge or field."
     },
     "solid": {
       "$type": "color",
-      "$value": "{color.blue.300}"
+      "$value": "{color.blue.300}",
+      "$description": "Strong fill of a info button or badge. Pair the label with `info-on`."
     },
     "on": {
       "$type": "color",
-      "$value": "{color.blue.700}"
+      "$value": "{color.blue.700}",
+      "$description": "Label and icon color on `info-solid`."
     }
   },
   "category": {
     "green": {
       "$type": "color",
-      "$value": "{color.green.300}"
+      "$value": "{color.green.300}",
+      "$description": "Mark for the green category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "green-face": {
       "$type": "color",
-      "$value": "{color.green.100}"
+      "$value": "{color.green.100}",
+      "$description": "Pale face of a green category chip or tile."
     },
     "green-ink": {
       "$type": "color",
-      "$value": "{color.green.700}"
+      "$value": "{color.green.700}",
+      "$description": "Ink on `category-green-face`."
     },
     "yellow": {
       "$type": "color",
-      "$value": "{color.yellow.300}"
+      "$value": "{color.yellow.300}",
+      "$description": "Mark for the yellow category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "yellow-face": {
       "$type": "color",
-      "$value": "{color.yellow.100}"
+      "$value": "{color.yellow.100}",
+      "$description": "Pale face of a yellow category chip or tile."
     },
     "yellow-ink": {
       "$type": "color",
-      "$value": "{color.yellow.700}"
+      "$value": "{color.yellow.700}",
+      "$description": "Ink on `category-yellow-face`."
     },
     "coral": {
       "$type": "color",
-      "$value": "{color.coral.300}"
+      "$value": "{color.coral.300}",
+      "$description": "Mark for the coral category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "coral-face": {
       "$type": "color",
-      "$value": "{color.coral.100}"
+      "$value": "{color.coral.100}",
+      "$description": "Pale face of a coral category chip or tile."
     },
     "coral-ink": {
       "$type": "color",
-      "$value": "{color.coral.700}"
+      "$value": "{color.coral.700}",
+      "$description": "Ink on `category-coral-face`."
     },
     "blue": {
       "$type": "color",
-      "$value": "{color.blue.300}"
+      "$value": "{color.blue.300}",
+      "$description": "Mark for the blue category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "blue-face": {
       "$type": "color",
-      "$value": "{color.blue.100}"
+      "$value": "{color.blue.100}",
+      "$description": "Pale face of a blue category chip or tile."
     },
     "blue-ink": {
       "$type": "color",
-      "$value": "{color.blue.700}"
+      "$value": "{color.blue.700}",
+      "$description": "Ink on `category-blue-face`."
     },
     "purple": {
       "$type": "color",
-      "$value": "{color.purple.300}"
+      "$value": "{color.purple.300}",
+      "$description": "Mark for the purple category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "purple-face": {
       "$type": "color",
-      "$value": "{color.purple.100}"
+      "$value": "{color.purple.100}",
+      "$description": "Pale face of a purple category chip or tile."
     },
     "purple-ink": {
       "$type": "color",
-      "$value": "{color.purple.700}"
+      "$value": "{color.purple.700}",
+      "$description": "Ink on `category-purple-face`."
     },
     "cobalt": {
       "$type": "color",
-      "$value": "{color.cobalt.300}"
+      "$value": "{color.cobalt.300}",
+      "$description": "Mark for the cobalt category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "cobalt-face": {
       "$type": "color",
-      "$value": "{color.cobalt.100}"
+      "$value": "{color.cobalt.100}",
+      "$description": "Pale face of a cobalt category chip or tile."
     },
     "cobalt-ink": {
       "$type": "color",
-      "$value": "{color.cobalt.700}"
+      "$value": "{color.cobalt.700}",
+      "$description": "Ink on `category-cobalt-face`."
     },
     "teal": {
       "$type": "color",
-      "$value": "{color.teal.300}"
+      "$value": "{color.teal.300}",
+      "$description": "Mark for the teal category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "teal-face": {
       "$type": "color",
-      "$value": "{color.teal.100}"
+      "$value": "{color.teal.100}",
+      "$description": "Pale face of a teal category chip or tile."
     },
     "teal-ink": {
       "$type": "color",
-      "$value": "{color.teal.700}"
+      "$value": "{color.teal.700}",
+      "$description": "Ink on `category-teal-face`."
     },
     "orange": {
       "$type": "color",
-      "$value": "{color.orange.300}"
+      "$value": "{color.orange.300}",
+      "$description": "Mark for the orange category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "orange-face": {
       "$type": "color",
-      "$value": "{color.orange.100}"
+      "$value": "{color.orange.100}",
+      "$description": "Pale face of a orange category chip or tile."
     },
     "orange-ink": {
       "$type": "color",
-      "$value": "{color.orange.700}"
+      "$value": "{color.orange.700}",
+      "$description": "Ink on `category-orange-face`."
     },
     "pink": {
       "$type": "color",
-      "$value": "{color.pink.300}"
+      "$value": "{color.pink.300}",
+      "$description": "Mark for the pink category: a dot, tile or chip accent. The name beside a dot is set in `text`."
     },
     "pink-face": {
       "$type": "color",
-      "$value": "{color.pink.100}"
+      "$value": "{color.pink.100}",
+      "$description": "Pale face of a pink category chip or tile."
     },
     "pink-ink": {
       "$type": "color",
-      "$value": "{color.pink.700}"
+      "$value": "{color.pink.700}",
+      "$description": "Ink on `category-pink-face`."
     }
   },
   "syntax": {
     "keyword": {
       "$type": "color",
-      "$value": "{color.pink.500}"
+      "$value": "{color.pink.500}",
+      "$description": "Language keywords in code, such as `if` and `return`."
     },
     "string": {
       "$type": "color",
-      "$value": "{color.green.500}"
+      "$value": "{color.green.500}",
+      "$description": "String and template literals in code."
     },
     "property": {
       "$type": "color",
-      "$value": "{color.blue.500}"
+      "$value": "{color.blue.500}",
+      "$description": "Property names and attributes in code."
     },
     "number": {
       "$type": "color",
-      "$value": "{color.orange.500}"
+      "$value": "{color.orange.500}",
+      "$description": "Numbers and constants in code."
     },
     "function": {
       "$type": "color",
-      "$value": "{color.cobalt.500}"
+      "$value": "{color.cobalt.500}",
+      "$description": "Function and method names in code."
     },
     "type": {
       "$type": "color",
-      "$value": "{color.teal.500}"
+      "$value": "{color.teal.500}",
+      "$description": "Type and class names in code."
     },
     "comment": {
       "$type": "color",
-      "$value": "{color.gray.500}"
+      "$value": "{color.gray.500}",
+      "$description": "Comments in code."
     }
   },
   "media": {
@@ -408,7 +485,8 @@
           0
         ],
         "alpha": 1
-      }
+      },
+      "$description": "Text and icons drawn over a photo or video. Fixed white in both themes."
     },
     "on-muted": {
       "$type": "color",
@@ -420,7 +498,8 @@
           0
         ],
         "alpha": 0.82
-      }
+      },
+      "$description": "Secondary text and icons drawn over a photo or video. Fixed in both themes."
     },
     "scrim": {
       "$type": "color",
@@ -432,7 +511,8 @@
           0
         ],
         "alpha": 0.55
-      }
+      },
+      "$description": "Darkening gradient behind text that sits on a photo or video. Fixed in both themes."
     },
     "shade": {
       "$type": "color",
@@ -444,7 +524,8 @@
           0
         ],
         "alpha": 1
-      }
+      },
+      "$description": "Solid black shade for media letterboxing. Fixed in both themes."
     }
   },
   "swatch": {
@@ -458,23 +539,27 @@
           0
         ],
         "alpha": 0.1
-      }
+      },
+      "$description": "Hairline around a color swatch so a light swatch stays visible on a light surface. Fixed in both themes."
     }
   },
   "control": {
     "thumb": {
       "$type": "color",
-      "$value": "{color.gray.50}"
+      "$value": "{color.gray.50}",
+      "$description": "Thumb of a switch or slider. Stays light in both themes."
     }
   },
   "canvas": {
     "handle": {
       "$type": "color",
-      "$value": "{color.gray.50}"
+      "$value": "{color.gray.50}",
+      "$description": "Fill of a selection handle on a design canvas. Fixed in both themes."
     },
     "guide-on": {
       "$type": "color",
-      "$value": "{color.gray.50}"
+      "$value": "{color.gray.50}",
+      "$description": "Label color on a canvas smart guide. Fixed in both themes."
     },
     "hover": {
       "$type": "color",
@@ -487,7 +572,8 @@
         ],
         "alpha": 0.6,
         "hex": "#0094ce"
-      }
+      },
+      "$description": "Outline of the element under the pointer on a design canvas."
     },
     "marquee": {
       "$type": "color",
@@ -500,11 +586,13 @@
         ],
         "alpha": 0.14,
         "hex": "#0094ce"
-      }
+      },
+      "$description": "Fill of the drag-selection rectangle on a design canvas."
     },
     "artboard": {
       "$type": "color",
-      "$value": "{color.gray.50}"
+      "$value": "{color.gray.50}",
+      "$description": "Fill of an artboard or frame on a design canvas. Paper in both themes."
     }
   }
 }
