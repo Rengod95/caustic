@@ -9,7 +9,7 @@ solid floating layers, and a spectrum of light that only ever means "the agent".
 screen built from the right Caustic components, without reading the whole library.
 
 You never need the Caustic source. Everything you need comes from the `caustic` CLI (package `@caustic/cli`; run it as
-`npx caustic` when it is not on PATH) and the references next to this file.
+`npx @caustic/cli` when it is not on PATH) and the references next to this file.
 
 ## When to use it
 

@@ -8,8 +8,8 @@ It reads the catalog shipped in `@caustic/catalog` (`catalog.json`), so it works
 
 ```sh
 npm i -D @caustic/cli        # or: pnpm add -D @caustic/cli
-npx caustic                   # status and the next commands to run
-npx caustic init              # install the agent skill into .claude/skills/caustic
+npx @caustic/cli              # status and the next commands to run
+npx @caustic/cli init         # install the agent skill into .claude/skills/caustic
 ```
 
 Node 20 or newer. `caustic check` reads the theme from your installed `@caustic/react` (an optional peer
@@ -37,7 +37,7 @@ catalog or an input could not be read (an environment problem). `check` exits `1
 ## Example session
 
 ```text
-$ npx caustic find "a settings form with on/off options" --limit 3
+$ npx @caustic/cli find "a settings form with on/off options" --limit 3
 find "a settings form with on/off options" · roles: choice.toggle
  1. checkbox     Checkbox · choice.multi, choice.toggle (+collection.list, property.editor)
       Mark options on or off in a form that is saved, with a mixed state for a partly checked set.
@@ -48,7 +48,7 @@ also consider:
   - icon-button: the toggle lives in a toolbar or row as an icon (from switch)
 next: caustic show checkbox switch --depth api
 
-$ npx caustic show switch --depth api
+$ npx @caustic/cli show switch --depth api
 Switch (switch) · form · ready
 Turn a setting on or off with an effect that applies at once, with no save step.
 roles: choice.toggle · also fits: property.editor
@@ -68,8 +68,8 @@ events:
   onCheckedChange(boolean): the user toggles it
 a11y: needs an accessible name (aria-label, aria-labelledby or label)
 
-$ npx caustic show field --depth full     # example code, guidance and alternatives
-$ npx caustic check src/settings.tsx            # after writing the code
+$ npx @caustic/cli show field --depth full     # example code, guidance and alternatives
+$ npx @caustic/cli check src/settings.tsx            # after writing the code
 ```
 
 ## For agents

@@ -60,7 +60,7 @@ function installSection(c: CatalogComponent): string[] {
     '',
     '2. Copy the source into the project and edit it there.',
     '',
-    fence('bash', `npx caustic add ${c.id}`),
+    fence('bash', `npx @caustic/cli add ${c.id}`),
     '',
     'Then import it from the path where the command put it.',
     '',
@@ -111,7 +111,7 @@ export function recipePrompt(catalog: Catalog, id: string): string {
   L.push(...BEFORE);
   L.push('## Install', '', 'Use one of the two paths. Prefer the first unless the project already copies Caustic source into its own tree.', '',
     '1. Import from the package.', '', fence('bash', 'npm install @caustic/react @caustic/tokens'), '', fence('tsx', importLine(used.map(c => c.name))), '',
-    '2. Copy the sources into the project and edit them there.', '', fence('bash', `npx caustic add recipe-${r.id}`), '',
+    '2. Copy the sources into the project and edit them there.', '', fence('bash', `npx @caustic/cli add recipe-${r.id}`), '',
     ...(used.length ? [`That copies the recipe notes and the components the screen uses: ${used.map(c => `\`${c.id}\``).join(', ')}.`, ''] : []));
   L.push('## Layout', '', 'Divide the screen into these regions. Start from this layout and change it to fit the brief. Drop a region the screen does not need.', '');
   for (const g of r.regions) {
