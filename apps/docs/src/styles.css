@@ -4,3 +4,29 @@
 html, body { margin: 0; background: var(--cs-color-bg); color: var(--cs-color-text); }
 html { scroll-padding-top: 88px; }
 body { overflow-x: hidden; }
+
+/* Rendered markdown (PRINCIPLES.md, FOUNDATION.md, README.md, CHANGELOG.md). */
+.md { @apply grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-12 font-ui text-body text-text-secondary; }
+.md-inline code { @apply font-mono text-code text-text; }
+.md-inline a { @apply text-text underline underline-offset-2; }
+.md h1 { @apply m-0 font-ui text-display text-text text-balance; }
+.md h2 { @apply m-0 border-b border-border-subtle pb-8 font-ui text-title text-text; margin-top: calc(var(--spacing) * 40); }
+.md h3 { @apply m-0 font-ui text-title-sm text-text; margin-top: calc(var(--spacing) * 28); }
+.md h4, .md h5 { @apply m-0 font-ui text-body font-medium text-text; margin-top: calc(var(--spacing) * 20); }
+.md p, .md li { @apply max-w-[72ch]; }
+.md ul, .md ol { @apply grid gap-4 pl-20; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md strong { @apply font-medium text-text; }
+.md a { @apply text-text underline underline-offset-2; }
+.md code { @apply font-mono text-code text-text; overflow-wrap: anywhere; }
+.md pre { @apply m-0 overflow-x-auto rounded-md bg-bg-sunken px-16 py-14 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]; }
+.md pre code { overflow-wrap: normal; }
+.md blockquote { @apply m-0 border-l-2 border-border pl-16; }
+.md hr { @apply m-0 border-0 border-t border-border-subtle; }
+.md .md-table { @apply overflow-x-auto rounded-md shadow-[0_0_0_1px_var(--cs-color-border-subtle)]; }
+.md table { @apply w-full border-collapse text-left text-small; }
+.md th { @apply whitespace-nowrap border-b border-border-subtle bg-surface-raised px-12 py-8 font-medium text-text; }
+.md td { @apply border-b border-border-subtle px-12 py-8 align-top; }
+.md tr:last-child td { border-bottom: 0; }
+.md td code, .md th code { @apply text-code-sm; }

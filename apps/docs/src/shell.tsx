@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { House, Menu, Palette, Search, Terminal, X } from 'lucide-react';
+import { BookOpen, Download, History, House, Menu, Palette, Scale, Search, Terminal, X } from 'lucide-react';
 import { IconButton, Input, NavList, NavListGroup, NavListItem } from '@caustic/react';
 import { componentGroups, componentIds, foundationPages } from './data.ts';
 import { hrefFor, type Route } from './router.ts';
 import { Controls } from './settings.tsx';
 
 const isCurrent = (route: Route, key: string) =>
-  (route.page === 'home' && key === 'home') ||
-  (route.page === 'agents' && key === 'agents') ||
+  (route.page === key) ||
   (route.page === 'foundation' && key === `f:${route.slug}`) ||
   (route.page === 'component' && key === `c:${route.id}`);
 
@@ -22,7 +21,15 @@ function Nav({ route, query }: { route: Route; query: string }) {
       {!q ? (
         <NavListGroup>
           <NavListItem icon={<House />} href={hrefFor.home} current={isCurrent(route, 'home')}>Introduction</NavListItem>
+          <NavListItem icon={<Download />} href={hrefFor.install} current={isCurrent(route, 'install')}>Install</NavListItem>
           <NavListItem icon={<Terminal />} href={hrefFor.agents} current={isCurrent(route, 'agents')}>For agents</NavListItem>
+        </NavListGroup>
+      ) : null}
+      {!q ? (
+        <NavListGroup heading="Guides">
+          <NavListItem icon={<Scale />} href={hrefFor.principles} current={isCurrent(route, 'principles')}>Principles</NavListItem>
+          <NavListItem icon={<BookOpen />} href={hrefFor.designLanguage} current={isCurrent(route, 'design-language')}>Design language</NavListItem>
+          <NavListItem icon={<History />} href={hrefFor.changelog} current={isCurrent(route, 'changelog')}>Changelog</NavListItem>
         </NavListGroup>
       ) : null}
       {showFoundation ? (

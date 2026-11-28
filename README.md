@@ -57,6 +57,20 @@ npx @caustic/cli update [id]   # take the registry version; files you edited are
 
 The registry location comes from `caustic.json` (`registry`), the `--registry` flag or `CAUSTIC_REGISTRY`. It can be an https URL or a local folder. Until the hosted registry is published, point it at a local build: run `pnpm registry:build` in a clone of this repository and pass `--registry <clone>/apps/docs/public/registry`.
 
+## Set up your coding agent
+
+The command line also prepares a project for coding agents and plans screens from a requirement:
+
+```bash
+npx @caustic/cli init --client claude     # or agents, cursor: writes the Caustic block into CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc
+npx @caustic/cli init --client claude --dry-run   # prints the change without writing it
+npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp                      # runs the local MCP server on stdio: list, find, info, prompt, tokens, check, plan
+npx @caustic/cli plan "a review screen with a transcript and a diff"   # recipe, components with roles, install commands, prompts
+npx @caustic/cli add recipe-agent-session # copies the recipe guide and the components it uses
+```
+
+`init --client` replaces only the text between its own markers, so you can run it again to refresh the block. `init` also installs the Caustic skill into `.claude/skills/caustic` unless you pass `--no-skill`.
+
 ## Find and check components
 
 ```bash

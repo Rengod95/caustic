@@ -43,8 +43,8 @@ function ColorPage() {
     <>
       <Section id="ramps" title="Ramps" description="Six ramps of 11 steps each, 1 (lightest) to 11 (darkest). The five chromatic ramps share one lightness and chroma curve, so changing the accent hue keeps contrast. Hex values are the defaults (accent at hue 205).">
         <div className="grid gap-24">
-          {Object.entries(T.hues).map(([key, h]) => ramp(key, h.name, `${h.role} · hue ${h.hue}`, Boolean(h.live), steps))}
-          {ramp('neutral', T.neutral.name, 'Surfaces, text and borders · true neutral, chroma 0', false, Object.keys(T.primitiveHex.neutral ?? {}))}
+          {Object.entries(T.hues).map(([key, h]) => ramp(key, h.name, `${h.role}, hue ${h.hue}`, Boolean(h.live), steps))}
+          {ramp('neutral', T.neutral.name, 'Surfaces, text and borders, true neutral, chroma 0', false, Object.keys(T.primitiveHex.neutral ?? {}))}
         </div>
       </Section>
       <Section id="spectrum" title="Agent spectrum" description="Three stops that only mark agent presence, work or provenance (P2). Never decoration.">
@@ -82,7 +82,7 @@ function SemanticPage() {
       <div className="grid min-w-0 gap-4">
         <Swatch color={c ? rgba(c) : 'transparent'} />
         <span className="truncate font-mono text-code-sm text-text-secondary">{ref}</span>
-        <span className="truncate font-mono text-code-sm text-text-tertiary">{c ? `${c.hex}${c.alpha < 1 ? ` · ${c.alpha}` : ''}` : ''}</span>
+        <span className="truncate font-mono text-code-sm text-text-tertiary">{c ? `${c.hex}${c.alpha < 1 ? ` at ${c.alpha}` : ''}` : ''}</span>
       </div>
     );
   };
@@ -137,7 +137,7 @@ function ContrastPage() {
       case 'min': return `${r.min}:1`;
       case 'ratio': return `${r.ratio.toFixed(2)}:1`;
       case 'result': return r.pass ? <Badge tone="success" dot>Pass</Badge> : <Badge tone="danger" dot>Fail</Badge>;
-      default: return <span className="text-text-secondary">{r.note}{r.sweep ? ` · worst hue ${r.worstHue}°` : ''}</span>;
+      default: return <span className="text-text-secondary">{r.note}{r.sweep ? `, worst hue ${r.worstHue}°` : ''}</span>;
     }
   };
   return (
@@ -183,7 +183,7 @@ function TypographyPage() {
             <div key={role} className={`${card} grid items-center gap-8 min-[900px]:grid-cols-[13rem_minmax(0,1fr)]`}>
               <div className="grid gap-2">
                 <Mono>text-{role}</Mono>
-                <span className="font-mono text-code-sm text-text-tertiary">{family} · {size}/{lh} · {weight} · {tracking}em{transform ? ` · ${transform}` : ''}</span>
+                <span className="font-mono text-code-sm text-text-tertiary">{family}, {size}/{lh}, weight {weight}, {tracking}em{transform ? `, ${transform}` : ''}</span>
               </div>
               <div className="min-w-0 break-words text-text" style={{ font: `var(--cs-text-${role})`, letterSpacing: `var(--cs-text-${role}-tracking)`, textTransform: transform === 'uppercase' ? 'uppercase' : undefined, fontStyle: transform === 'italic' ? 'italic' : undefined }}>
                 {samples[family]}
@@ -216,7 +216,7 @@ function SpacePage() {
       </div>
       <div className={grid}>
         {Object.entries(T.inset).map(([k, [x, y]]) => (
-          <div key={k} className={card}><Mono>inset-{k}</Mono><p className="m-0 font-ui text-body text-text-secondary">{x}px horizontal · {y}px vertical</p></div>
+          <div key={k} className={card}><Mono>inset-{k}</Mono><p className="m-0 font-ui text-body text-text-secondary">{x}px horizontal, {y}px vertical</p></div>
         ))}
       </div>
     </Section>
@@ -332,7 +332,7 @@ function MaterialsPage() {
         </div>
       </Section>
       <Section id="blur" title="Blur (retired)">
-        <div className="flex flex-wrap gap-6">{Object.entries(T.blur).map(([k, px]) => <Chip key={k}>blur-{k} · {px}px</Chip>)}</div>
+        <div className="flex flex-wrap gap-6">{Object.entries(T.blur).map(([k, px]) => <Chip key={k}>blur-{k}, {px}px</Chip>)}</div>
         <Bullets items={[
           'The blur scale is kept for compatibility. No component uses it.',
           <>The <Mono>frost</Mono> utility was removed. Controls are solid.</>,
@@ -379,7 +379,7 @@ function MotionPage() {
           <div className="relative h-40 rounded-md bg-bg-sunken">
             <span aria-hidden data-testid="motion-dot" className="absolute top-4 size-32 rounded-full bg-surface-inverse shadow-1" style={dotStyle} />
           </div>
-          <p className="m-0 font-mono text-code-sm text-text-tertiary">{T.motion.duration[dur]}ms · {easeLabel(ease)}{reduced ? ' · reduced motion: no transition' : ''}</p>
+          <p className="m-0 font-mono text-code-sm text-text-tertiary">{T.motion.duration[dur]}ms, {easeLabel(ease)}{reduced ? ', reduced motion: no transition' : ''}</p>
         </div>
       </Section>
       <Section id="durations" title="Durations" description="Feedback is fast, position changes use the spring, loops belong to the agent (P8).">
@@ -402,7 +402,7 @@ function MotionPage() {
         <div className="grid gap-6">
           {Object.entries(T.motion.spring).map(([k, s]) => (
             <div key={k} className="grid items-baseline gap-x-12 min-[700px]:grid-cols-[6rem_1fr]">
-              <Mono>spring-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">stiffness {s.stiffness} · ζ {s.damping}</span>
+              <Mono>spring-{k}</Mono><span className="font-mono text-code-sm text-text-tertiary">stiffness {s.stiffness}, ζ {s.damping}</span>
             </div>
           ))}
         </div>
