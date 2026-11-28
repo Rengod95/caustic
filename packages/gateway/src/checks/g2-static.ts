@@ -11,7 +11,8 @@ import { unknownClasses } from '../tw.ts';
 import { colorLanguage, loadColorConfig } from './color-language.ts';
 
 const LITERAL_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
-const BASE_IMPORTS = new Set(['react', 'react/jsx-runtime', 'class-variance-authority', 'motion/react']);
+// react-dom is a peer dependency like react (flushSync); its client and server entry points stay out of components.
+const BASE_IMPORTS = new Set(['react', 'react/jsx-runtime', 'react-dom', 'class-variance-authority', 'motion/react']);
 const MIDDLE_DOT = '·';
 const relOf = (file: string): string => relative(root, file).replace(/\\/g, '/');
 
@@ -564,7 +565,7 @@ export async function g2(c: Collector, id: string): Promise<void> {
     slots.push(...scan.slots);
     // Code that computes colours (color-language.json literalColorAllow.colourMath) may hold colour literals: the same allowlist CL6 reads.
     emit(c, colourMath ? scan.hits.filter(h => h.check !== 'literal-color') : scan.hits);
-    for (const imp of scan.imports) if (!importAllowed(imp.module, id)) c.fail({ gate: 'G2', check: 'imports', where: imp.where, message: `Import "${imp.module}" is not allowed.`, fix: 'Allowed: local files, ../../lib, ../../hooks, ../../icons (the icon adapter; Solar is reached only through it), react, cva, @radix-ui/react-*, and sibling component folders (../<name>/).' });
+    for (const imp of scan.imports) if (!importAllowed(imp.module, id)) c.fail({ gate: 'G2', check: 'imports', where: imp.where, message: `Import "${imp.module}" is not allowed.`, fix: 'Allowed: local files, ../../lib, ../../hooks, ../../icons (the icon adapter; Solar is reached only through it), react, react-dom, cva, @radix-ui/react-*, motion/react, and sibling component folders (../<name>/).' });
   }
 
   // Class rules

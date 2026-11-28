@@ -29,6 +29,5 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm check
       - run: pnpm test:install:next
-      # Warn mode while the codebase is being cleaned up; remove continue-on-error once lint is clean.
-      - run: pnpm lint
-        continue-on-error: true
+      # Any oxlint warning fails the run.
+      - run: pnpm lint:strict
