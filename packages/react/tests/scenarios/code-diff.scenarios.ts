@@ -91,7 +91,7 @@ export default [
     steps: [
       {
         do: 'click',
-        slot: 'actions',
+        slot: 'accept',
       },
     ],
     expect: [
