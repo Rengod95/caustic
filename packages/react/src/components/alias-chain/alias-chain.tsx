@@ -19,7 +19,7 @@ export interface AliasChainProps extends Omit<ComponentProps<'ol'>, 'children'> 
 
 const ARROW_PX = { xs: 12, sm: 12, md: 14, lg: 16 } as const;
 
-/** Shows how a token resolves: the names it passes through as token chips (the mono Badge) joined by Fresnel's arrow,
+/** Shows how a token resolves: the names it passes through as token chips (the mono Badge) joined by an arrow,
  *  ending on the primitive (a stronger edge, medium weight). Read-only. */
 export function AliasChain({ items, size = 'md', gap, className, ...props }: AliasChainProps) {
   return (

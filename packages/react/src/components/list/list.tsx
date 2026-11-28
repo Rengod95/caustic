@@ -25,7 +25,7 @@ import { useListSelection, type ListSelection, type ListSelectionIndicator, type
 import { useRowActions, type ListRowAction, type ListRowActionsMode, type RowActions } from './use-row-actions.ts';
 
 type Surface = 'grouped' | 'opaque';
-/** Row sizes: xs · sm · md · lg (the list has no xl). */
+/** Row sizes: xs, sm, md, lg (the list has no xl). */
 type ListSize = Exclude<Size2, 'xl'>;
 /** The List surfaces: grouped (default, inset-grouped), opaque (the inspector collection), and the common subtle, soft, outline, ghost. */
 export type ListVariant = 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost';
@@ -77,7 +77,7 @@ export function ListGroupFooter({ className, ...props }: ComponentProps<'div'>) 
 // ── List
 
 interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** Row size: minimum height 40 · 48 · 52 · 64 (xs · sm · md · lg). A row may override it. Opaque: the row type and padding. */
+  /** Row size: minimum height 40, 48, 52, 64 (xs, sm, md, lg). A row may override it. Opaque: the row type and padding. */
   rowSize?: ListSize;
   /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; subtle, soft, outline, ghost change the surface. */
   variant?: ListVariant;
@@ -273,7 +273,7 @@ export function List(props: ListProps) {
 // ── Row
 
 export interface ListRowProps extends Omit<ComponentProps<'li'>, 'title' | 'onClick' | 'value'> {
-  /** Row size, minimum height 40 · 48 · 52 · 64; defaults to the list rowSize. */
+  /** Row size, minimum height 40, 48, 52, 64; defaults to the list rowSize. */
   rowSize?: ListSize;
   title: ReactNode;
   /** One line under the title (opaque: the muted detail after it). */

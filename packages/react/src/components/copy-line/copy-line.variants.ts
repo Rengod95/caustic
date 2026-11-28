@@ -1,9 +1,9 @@
 import { cva } from 'class-variance-authority';
 import { radius2Class, subtleEdgeClass, type BlockRadius2, type Variant2 } from '../../lib/common-props.ts';
 
-// Foundation 2.0 (D8). The copy well is a single piece of sunken or surface fill with mono text and a copy IconButton xs
-// (24px) at the end. CopyLine is one line (field family heights 32 · 36 · 40 · 44); CodeBlock is several lines in the same
-// well (padding 8 · 10 · 12 · 16). The variant is the well emphasis (D8 2-1), with no solid: an ink well would hide the text.
+// The copy well is a single piece of sunken or surface fill with mono text and a copy IconButton xs
+// (24px) at the end. CopyLine is one line (field family heights 32, 36, 40 and 44); CodeBlock is several lines in the same
+// well (padding 8, 10, 12 and 16). The variant is the well emphasis, with no solid: an ink well would hide the text.
 //   subtle   the sunken well with a 1px inside border (neutral: border)
 //   soft     the sunken well (bg-sunken), no edge; the default
 //   outline  the surface with a 1px inside border
@@ -70,7 +70,7 @@ export const codeBlockFrameVariants = cva('relative min-w-0 font-ui text-text', 
 });
 
 /** CodeBlock code area: padding by size, 40px kept clear at the end for the floating copy button. The height limit is the
- *  --copy-line-max-h custom property, set inline from the maxHeight prop (CSS custom properties only, as D8 requires). */
+ *  --copy-line-max-h custom property, set inline from the maxHeight prop (CSS custom properties only). */
 export const codeBlockTextVariants = cva('m-0 max-h-(--copy-line-max-h) overflow-auto rounded-xs font-mono text-text outline-none focus-visible:shadow-focus', {
   variants: {
     size: {

@@ -23,7 +23,7 @@ export default defineFixture({
       rounds={ROUNDS}
       selectedRound={selected ? 0 : 6}
       segments={segments(series as ContextAnalyticsSeries | undefined)}
-      summary="Round 7 · 18.4k in · 1.2k out"
+      summary="Round 7, 18.4k in, 1.2k out"
       share="42% of window"
       {...props}
     />
@@ -35,7 +35,7 @@ export default defineFixture({
         rounds={ROUNDS}
         defaultSelectedRound={6}
         segments={segments()}
-        summary="Round 7 · 18.4k in · 1.2k out"
+        summary="Round 7, 18.4k in, 1.2k out"
         share="42% of window"
       />
     ),

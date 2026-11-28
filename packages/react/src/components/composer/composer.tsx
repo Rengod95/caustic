@@ -15,7 +15,7 @@ export interface ComposerProps extends Omit<ComponentProps<'form'>, 'onSubmit' |
   value?: string;
   /** Uncontrolled initial text. */
   defaultValue?: string;
-  /** Shown while the box is empty; Fresnel gives one only to say why typing is off. */
+  /** Shown while the box is empty; pass one only to say why typing is off. */
   placeholder?: string | undefined;
   /** Ref to the native textarea. */
   inputRef?: Ref<HTMLTextAreaElement> | undefined;
@@ -51,7 +51,7 @@ export interface ComposerProps extends Omit<ComponentProps<'form'>, 'onSubmit' |
   onAttach?: () => void;
 }
 
-/** The chat input box of Fresnel. Enter sends, Shift+Enter breaks the line, IME composition never submits. */
+/** The chat input box. Enter sends, Shift+Enter breaks the line, IME composition never submits. */
 export function Composer({
   value, defaultValue = '', placeholder, inputRef: inputRefProp, inputLabel, sendLabel, stopLabel, attachLabel,
   running = false, stopping = false, disabled = false, sendDisabled = false, context, notice, actions, controls,

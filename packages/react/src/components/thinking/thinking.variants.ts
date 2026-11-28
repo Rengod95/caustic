@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 
-// The Fresnel thinking block (convo/thinking-block.tsx): a quiet 28px line, no card. The head is chevron (or the thinking orb
+// The thinking block: a quiet 28px line, no card. The head is chevron (or the thinking orb
 // while the agent thinks), the word "Thinking", and, while folded, the first line of the thought as a tertiary preview.
 // Opened, the thought sits indented under a 2px rule in a scroll box 240px high at most, a step back from the answer (tertiary).
 export const thinkingVariants = cva('grid min-w-0');

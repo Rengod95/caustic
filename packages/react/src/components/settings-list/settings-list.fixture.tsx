@@ -7,7 +7,6 @@ import { Switch } from '../switch/switch.tsx';
 import { SettingsList, SettingsNote, SettingsRow } from './settings-list.tsx';
 
 const VARIANTS = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
-const TONES = ['neutral', 'success', 'warning', 'danger', 'info'] as const;
 const RADII = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
 const GAPS = ['auto', 'none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
@@ -29,7 +28,6 @@ export default defineFixture({
         description="Window, theme and motion for this app."
         end={<Button variant="ghost" size="sm">Reset</Button>}
         variant={pick(props.variant, VARIANTS, 'outline')}
-        tone={pick(props.tone, TONES, 'neutral')}
         radius={pick(props.radius, RADII, 'md')}
         gap={pick(props.gap, GAPS, 'auto')}
         size={pick(props.size, SIZES, 'md')}

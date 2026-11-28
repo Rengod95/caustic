@@ -66,7 +66,7 @@ export default defineFixture({
         </NavList>
       </div>
     ),
-    // Three levels (owner 2026-10-28): Projects > Orbit Pay > its pages; each nested list draws its guide.
+    // Three levels: Projects > Orbit Pay > its pages; each nested list draws its guide.
     nested: () => (
       <div className="mx-auto w-full max-w-[calc(var(--spacing)*260)]">
         <NavList aria-label="Workspace">

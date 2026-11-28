@@ -12,9 +12,9 @@ export const readingOrderItemVariants = cva('');
  * semi-transparent on a pressed fill at the slot where it will land (the list reorders live under the pointer), so there is
  * no landing line.
  * Common props, set on the list and read by every row: variant is the row emphasis (ghost = today: no fill until hover;
- * soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge); radius / shadow shape
- * the rows (null when unset keeps rounded-sm and no shadow); size steps the row height and type (md = menu-item 30 / ui-dense,
- * today). There is no tone: the warning state belongs to one row (ReadingOrderItem warning), not to the list.
+ * soft = muted rows; outline = a 1px border edge; solid = raised control rows with the control edge); radius shapes the
+ * rows (null when unset keeps rounded-sm); size steps the row height and type (md = menu-item 30 / ui-dense, today).
+ * The warning state belongs to one row (ReadingOrderItem warning), not to the list.
  */
 export const readingOrderRowVariants = cva(
   [
@@ -34,10 +34,9 @@ export const readingOrderRowVariants = cva(
         none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: 'rounded-sm', md: 'rounded-sm', lg: 'rounded-md',
         xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full',
       },
-      shadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
       size: { xs: 'h-control-sm text-caption', sm: 'h-control-md text-body', md: 'h-menu-item text-body', lg: 'h-control-xl text-body' },
     },
-    defaultVariants: { variant: 'ghost', radius: 'md', shadow: 'none', size: 'md' },
+    defaultVariants: { variant: 'ghost', radius: 'md', size: 'md' },
   },
 );
 

@@ -15,7 +15,7 @@ export const listGroupFooterVariants = cva('px-14 pb-2 font-ui text-small text-t
  * variant: grouped (default) is the inset-grouped surface (surface fill, hairline edge); opaque is the inspector collection
  * (the former AppendList): the same fill with compact rows, a semibold heading, rows with a full-width top edge and an add row;
  * subtle = the soft fill plus a 1px inside edge; soft = the soft fill, no edge; outline = no fill, one 1px edge; ghost = no fill
- * or edge. The list has no tone: it is a layout primitive. radius replaces the md corner. Unset keeps all of this.
+ * or edge. The list is a layout primitive with no status colour. radius replaces the md corner. Unset keeps all of this.
  * Where the surface has no fill of its own (outline, subtle, soft, ghost) the heading does not redraw the edge (--list-edge
  * transparent), so the edge and the heading never stack into a double line.
  */
@@ -60,11 +60,11 @@ export const listOpaqueVariants = cva('', {
   defaultVariants: { rowSize: 'md' },
 });
 
-/** Caption inside the surface. grouped: a sticky band (owner 2026-10-27) that keeps the list's own fill, a hairline below,
+/** Caption inside the surface. grouped: a sticky band that keeps the list's own fill, a hairline below,
  *  and sticks to the top of a scrolling parent so long lists keep their context; it redraws the list edge on its top and
  *  sides (its fill would cover the inset hairline) and inherits the top corners. opaque: the collection title row (the
  *  former AppendList heading), semibold primary, no hairline (the first row draws its own top edge). band (headingBand,
- *  default off, owner 2026-10-28): the heading sits on a bg.inset strip so it reads apart from the first row. */
+ *  default off): the heading sits on a bg.inset strip so it reads apart from the first row. */
 export const listHeadingVariants = cva('flex items-center justify-between font-ui', {
   variants: {
     surface: {
@@ -121,7 +121,7 @@ export const listItemsVariants = cva('m-0 list-none p-0', {
  * (the text keeps its ink); hover while checked stays fill-selected; data-disabled drops it to surface-muted and the
  * disabled text. The behaviour axes:
  * - reorder: grab cursor, no text selection, hover fill; it moves by --li-y. data-dragging lifts it like an object in the
- *   hand (owner 2026-10-28): surface.raised, elevation 3, 1.5% larger, lg corners, above its neighbours, no separator.
+ *   hand: surface.raised, elevation 3, 1.5% larger, lg corners, above its neighbours, no separator.
  *   data-follow (pointer drag) follows the pointer without a translate transition; the rows it passes slide (base duration)
  *   to open its slot. The root's data-settling frame drops the transitions so the slid rows take their committed place
  *   without moving twice. Reduced motion: base.css zeroes the transitions, so rows jump instead of sliding.
@@ -234,12 +234,12 @@ export const listThumbVariants = cva(
 );
 
 export const listDurationVariants = cva(
-  'absolute bottom-4 right-4 inline-flex h-16 items-center rounded-xs bg-media-scrim px-4 font-mono text-code-sm font-semibold text-media-on',
+  'absolute bottom-4 right-4 inline-flex h-16 items-center rounded-xs bg-media-scrim px-4 tabular-nums text-code-sm font-semibold text-media-on',
 );
 
 export const listTextVariants = cva('grid min-w-0 flex-1 gap-2');
 
-/** Title > value > meta: the title is ui-md medium, the value and the end cluster drop to ui-sm (owner 2026-10-27). A disabled
+/** Title > value > meta: the title is ui-md medium, the value and the end cluster drop to ui-sm. A disabled
  *  choice drops to disabled.text. */
 export const listTitleVariants = cva('truncate text-body font-medium', {
   variants: { off: { true: 'text-text-disabled', false: 'text-text' } },
@@ -260,7 +260,7 @@ export const listChevronVariants = cva('size-icon-md flex-none text-text-tertiar
 
 /**
  * Selection mark at the start of a row (ListRowIndicator; decorative, the trigger carries aria-checked): 18px. box
- * (multiple) is the Checkbox box; radio (single, indicator radio, owner 2026-10-28) is the RadioGroup circle with a 7px dot.
+ * (multiple) is the Checkbox box; radio (single, indicator radio) is the RadioGroup circle with a 7px dot.
  * Checked: surface-inverse with a text-inverse glyph or dot (ink).
  * Disabled: surface-muted fill and subtle border.
  */
@@ -298,9 +298,9 @@ export const listHandleVariants = cva(
   'relative flex size-icon-md flex-none cursor-grab touch-none items-center justify-center rounded-xs text-border-strong outline-none transition-colors duration-quick ease-standard before:absolute before:-inset-4 group-hover/row:text-text-secondary focus-visible:shadow-focus data-[dragging]:text-[var(--li-grip,var(--cs-color-text))] [&_svg]:size-icon-md',
 );
 
-/** Position badge: 22px square, mono 11px. */
+/** Position badge: 22px square, 11px, tabular digits. */
 export const listIndexVariants = cva(
-  'grid size-index-badge flex-none place-items-center rounded-sm bg-fill-pressed font-mono text-code-sm font-semibold text-text-secondary',
+  'grid size-index-badge flex-none place-items-center rounded-sm bg-fill-pressed tabular-nums text-code-sm font-semibold text-text-secondary',
 );
 
 /** Swipe tray under the row, pinned to the end edge (ListRowTray). */
@@ -308,7 +308,7 @@ export const listTrayVariants = cva('absolute inset-y-0 end-0 flex');
 
 /**
  * One tray action: icon over a short label, 72px wide, full row height. Filled with surface-inverse ink; hover and press
- * overlay fill-hover / fill-pressed. The action has no tone or variant: the tray is one neutral control.
+ * overlay fill-hover / fill-pressed. The action has no status colour or variant: the tray is one neutral control.
  */
 export const listActionVariants = cva(
   'relative grid w-72 flex-none cursor-pointer place-content-center place-items-center gap-2 border-0 bg-surface-inverse font-ui text-caption font-semibold text-text-inverse outline-none after:pointer-events-none after:absolute after:inset-0 hover:after:bg-fill-hover active:after:bg-fill-pressed focus-visible:shadow-focus',

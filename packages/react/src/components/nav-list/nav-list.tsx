@@ -3,7 +3,7 @@ import { Check, ChevronRight, IconEmphasisProvider, Plus } from '../../icons/ind
 import { cloneElement, createContext, isValidElement, useContext, useEffect, useId, type ComponentProps, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { BlockRadius2, Gap2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Gap2, Variant2 } from '../../lib/common-props.ts';
 import type { OptionRowSize } from '../menu/menu.variants.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
@@ -18,9 +18,9 @@ export type NavListKind = 'navigation' | 'pages' | 'sessions';
 /** Agent session status shown in the leading column (was session-list). */
 export type NavListStatus = 'running' | 'review' | 'failed' | 'done';
 
-/** The landmark's kind, tone, variant, size and gap, read by its parts. */
+/** The landmark's kind, variant, size and gap, read by its parts. */
 const NavContext = createContext<{
-  kind?: NavListKind | undefined; tone?: Tone2 | undefined; variant?: Variant2 | undefined; size?: OptionRowSize | undefined; gap?: Gap2 | undefined;
+  kind?: NavListKind | undefined; variant?: Variant2 | undefined; size?: OptionRowSize | undefined; gap?: Gap2 | undefined;
 }>({});
 
 /** Nesting depth of the list an entry sits in: 1 = a top-level item, 2 = a sub-item, 3 = a sub-item of a sub-item (the last level). */
@@ -69,7 +69,7 @@ export interface NavListItemProps extends Omit<ComponentProps<'a'>, 'children' |
   meta?: ReactNode;
   /** Count at the end. */
   count?: ReactNode;
-  /** Renders the count as a pill in the landmark's tone and variant. */
+  /** Renders the count as a pill in the landmark's variant, in ink. */
   hot?: boolean;
   /** Marks the current page: aria-current="page" and the raised surface. */
   current?: boolean;
@@ -120,13 +120,11 @@ export interface NavListProps extends ComponentProps<'nav'> {
   kind?: NavListKind;
   /** Root element: a nav landmark (default), or a div with role group for a column that is not site navigation (a session list). */
   as?: 'nav' | 'div';
-  /** Status colour of the hot counts; neutral (default) is ink. */
-  tone?: Tone2;
   /** Emphasis of the hot counts: solid (default), subtle, soft, outline or ghost. */
   variant?: Variant2;
   /** Corner radius of the landmark; unset = none. */
   radius?: BlockRadius2;
-  /** Row scale (optionRowSize): xs 32 · sm 36 · md 40 · lg 44. */
+  /** Row scale (optionRowSize): xs 32, sm 36, md 40, lg 44. */
   size?: OptionRowSize;
   /** Space between the items of a run; auto keeps today's spacing per kind. */
   gap?: Gap2;
@@ -137,10 +135,10 @@ const STATUS_WORD: Record<NavListStatus, string> = { running: 'Running', review:
 /**
  * Sidebar navigation landmark. Compose with NavListGroup and NavListItem.
  */
-export function NavList({ kind = 'navigation', as = 'nav', tone, variant, radius, size, gap, className, ...props }: NavListProps) {
+export function NavList({ kind = 'navigation', as = 'nav', variant, radius, size, gap, className, ...props }: NavListProps) {
   const classes = cn(navListVariants({ kind, size }), navListFrameVariants({ radius }), className);
   return (
-    <NavContext.Provider value={{ kind, tone, variant, size, gap }}>
+    <NavContext.Provider value={{ kind, variant, size, gap }}>
       {as === 'div'
         ? <div data-slot="nav-list" data-kind={kind} role="group" className={classes} {...(props as ComponentProps<'div'>)} />
         : <nav data-slot="nav-list" data-kind={kind} className={classes} {...props} />}
@@ -175,7 +173,7 @@ export function NavListItem({
   onClick, onSelect, className, children, ...props
 }: NavListItemProps) {
   const subId = useId();
-  const { kind, tone, variant, size } = useContext(NavContext);
+  const { kind, variant, size } = useContext(NavContext);
   const disclosure = sub != null;
   const [open, setOpen] = useControllableState({ value: expanded, defaultValue: defaultExpanded, onChange: onExpandedChange });
   const handleClick = (e: MouseEvent<HTMLElement>) => {
@@ -210,7 +208,7 @@ export function NavListItem({
         {status != null && <span className="sr-only">{statusLabels?.[status] ?? STATUS_WORD[status]}: </span>}{children}
       </span>
       {meta != null && <span data-slot="nav-list-meta" className={navListMeta()}><IconEmphasisProvider value="muted">{meta}</IconEmphasisProvider></span>}
-      {count != null && <span data-slot="nav-list-count" data-hot={hot || undefined} className={navListCount({ hot, kind, tone, variant })}>{count}</span>}
+      {count != null && <span data-slot="nav-list-count" data-hot={hot || undefined} className={navListCount({ hot, kind, variant })}>{count}</span>}
       {disclosure && <ChevronRight data-slot="nav-list-chevron" data-expanded={open} aria-hidden="true" className={navListChevron()} />}
     </>
   );

@@ -45,9 +45,9 @@ const tools: ListRowAction[] = [
 // Opaque collection rows (the former AppendList fixture).
 const axes = (
   <>
-    <ListRow icon={<Diamond />} title="Size" description="· sm, md, lg" end={<Badge radius="xs">3</Badge>} />
-    <ListRow icon={<Diamond />} title="Radius" description="· sm, md, lg" end={<Badge radius="xs">3</Badge>} />
-    <ListRow icon={<Diamond />} title="State" description="· rest, hover, press, off" end={<Badge radius="xs">1 missing</Badge>} />
+    <ListRow icon={<Diamond />} title="Size" description="sm, md, lg" end={<Badge radius="xs">3</Badge>} />
+    <ListRow icon={<Diamond />} title="Radius" description="sm, md, lg" end={<Badge radius="xs">3</Badge>} />
+    <ListRow icon={<Diamond />} title="State" description="rest, hover, press, off" end={<Badge radius="xs">1 missing</Badge>} />
   </>
 );
 const options = <IconButton size="xs" label="Options"><Ellipsis /></IconButton>;
@@ -123,10 +123,10 @@ export default defineFixture({
         <ListGroupHeading>Settings</ListGroupHeading>
         <List heading="Workspace" headingEnd="3" {...rest}>
           <ListRow
-            icon={<User />} tint={tint} title="Account" description="mina@orbit.co" value="Mentions only"
+            icon={<User />} tint={tint} title="Account" description="mina@example.com" value="Mentions only"
             end="2m" navigates onClick={onClick ?? (() => {})}
           />
-          <ListRow thumb={<ThumbA />} duration="0:12" title="Checkout prototype" description="Recording · Jun · 1h ago" />
+          <ListRow thumb={<ThumbA />} duration="0:12" title="Checkout prototype" description="Recording, Jun, 1h ago" />
           <ListRow
             leading={<Avatar name="Mina Kang" color="coral" size="lg" />} title="Mina Kang" description="Editing Pricing"
             end={<Switch size="sm" defaultChecked aria-label="Notify Mina" />}
@@ -142,7 +142,7 @@ export default defineFixture({
       <ListGroup className="mx-auto max-w-440">
         <ListGroupHeading>Workspace</ListGroupHeading>
         <List rowSize="sm">
-          <ListRow icon={<User />} tint="mint" title="Account" description="mina@orbit.co" navigates href="#" />
+          <ListRow icon={<User />} tint="mint" title="Account" description="mina@example.com" navigates href="#" />
           <ListRow icon={<Bell />} tint="mint" title="Notifications" value="Mentions only" navigates href="#" />
           <ListRow
             icon={<WandSparkles />} tint="amber" title="Agent edits shared components" description="Asks before changing instances"
@@ -159,14 +159,14 @@ export default defineFixture({
     'avatar-list': () => (
       <List heading="Members" headingEnd="4" className="mx-auto max-w-480">
         <ListRow
-          leading={<Avatar name="Mina Kang" color="coral" size="lg" presence />} title="Mina Kang" description="mina@orbit.co · editing Pricing"
+          leading={<Avatar name="Mina Kang" color="coral" size="lg" presence />} title="Mina Kang" description="mina@example.com, editing Pricing"
           end={<Badge variant="outline" radius="xs">Admin</Badge>}
         />
         <ListRow
           leading={<Avatar name="Jun Seo" color="iris" size="lg" />} title="Jun Seo" description="Invited 2 days ago"
           end={<Button variant="ghost" size="xs">Resend</Button>}
         />
-        <ListRow leading={<Avatar name="Caustic" kind="agent" size="lg" />} title="Caustic" description="Agent · working on Team card" />
+        <ListRow leading={<Avatar name="Assistant" kind="agent" size="lg" />} title="Assistant" description="Agent, working on Team card" />
         <ListRow
           leading={<Avatar name="Dahee Han" color="mint" size="lg" />} title="Dahee Han" description="Viewer"
           end={<IconButton size="xs" label="Member actions"><Ellipsis /></IconButton>}
@@ -175,10 +175,10 @@ export default defineFixture({
     ),
     'media-list': () => (
       <List rowSize="lg" className="mx-auto max-w-480">
-        <ListRow href="#" thumb={<ThumbA />} title="Pricing / Desktop" description="4 frames · Mina · 2m ago" navigates />
-        <ListRow href="#" thumb={<ThumbB />} duration="0:12" title="Checkout prototype" description="Recording · Jun · 1h ago" navigates />
+        <ListRow href="#" thumb={<ThumbA />} title="Pricing / Desktop" description="4 frames, Mina, 2m ago" navigates />
+        <ListRow href="#" thumb={<ThumbB />} duration="0:12" title="Checkout prototype" description="Recording, Jun, 1h ago" navigates />
         <ListRow
-          href="#" thumb={<ThumbC />} title="Onboarding / iOS" description="7 frames · Caustic · yesterday"
+          href="#" thumb={<ThumbC />} title="Onboarding / iOS" description="7 frames, Assistant, yesterday"
           end={<Badge>Review</Badge>} navigates
         />
       </List>
@@ -187,7 +187,7 @@ export default defineFixture({
       <div className="mx-auto grid w-full max-w-440 gap-20">
         <SectionHeader size="sm" title="Today" action={<Badge>3</Badge>} />
         <List rowSize="sm" aria-label="Today">
-          <ListRow href="#" icon={<Frame />} tint="mint" title="Pricing / Desktop" description="Caustic applied spacing" value="2:41" navigates />
+          <ListRow href="#" icon={<Frame />} tint="mint" title="Pricing / Desktop" description="Assistant applied spacing" value="2:41" navigates />
           <ListRow href="#" icon={<Component />} tint="iris" title="Button / Primary" description="Mina changed radius" value="1:12" navigates />
         </List>
         <SectionHeader
@@ -241,7 +241,7 @@ export default defineFixture({
             description="Total should be bold, not the label." end="2m" actions={tray()}
           />
           <ListRow
-            defaultOpen leading={<Avatar name="Caustic" kind="agent" size="lg" />} title="Caustic needs approval"
+            defaultOpen leading={<Avatar name="Assistant" kind="agent" size="lg" />} title="Assistant needs approval"
             description="Edit the shared Button component?" end="5m" actions={tray()}
           />
         </List>

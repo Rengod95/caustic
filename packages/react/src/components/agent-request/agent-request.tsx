@@ -34,13 +34,13 @@ export const agentRequestDefaultActions: Record<AgentRequestKind, AgentRequestAc
   permission: [{ id: 'deny', label: 'Deny', tone: 'danger' }, { id: 'always', label: 'Always for this project', tone: 'secondary' }, { id: 'once', label: 'Allow once', tone: 'primary' }],
 };
 
-/** The corner each kind takes when `radius` is unset (2.0 names; a composite takes BlockRadius2, never full). */
+/** The corner each kind takes when `radius` is unset (a composite takes BlockRadius2, never full). */
 const kindRadius: Record<AgentRequestKind, BlockRadius2> = { proposal: 'md', review: 'lg', permission: 'md', question: 'md' };
 
 export interface AgentRequestProps extends Omit<ComponentProps<'div'>, 'title'> {
-  /** proposal (plan mode: orb, "Proposal · " lead-in, footer band), review (floating panel: orb, count title), permission (shield tile) or question (the agent asks; info tile, free body for the choices). */
+  /** proposal (plan mode: orb, "Proposal: " lead-in, footer band), review (floating panel: orb, count title), permission (shield tile) or question (the agent asks; info tile, free body for the choices). */
   kind?: AgentRequestKind;
-  /** The quiet lead-in before the title, joined with " · ". Unset: "Proposal" for a proposal, none for the other kinds. Pass "" for none. */
+  /** The quiet lead-in before the title, joined with ": ". Unset: "Proposal" for a proposal, none for the other kinds. Pass "" for none. */
   lead?: string;
   /** pending = the question; answered, allowed or denied collapse it into the one-line record (no actions). */
   status?: AgentRequestStatus;
@@ -54,7 +54,7 @@ export interface AgentRequestProps extends Omit<ComponentProps<'div'>, 'title'> 
   shadow?: Shadow2;
   /** Padding, type and action buttons. */
   size?: AgentRequestSize;
-  /** The request (proposal: the plan name after "Proposal · "), or the outcome on the record. */
+  /** The request (proposal: the plan name after "Proposal: "), or the outcome on the record. */
   title: ReactNode;
   /** The line under the title (source, consequence and undo), or the record detail on the title line. */
   subtitle?: ReactNode;
@@ -70,7 +70,7 @@ export interface AgentRequestProps extends Omit<ComponentProps<'div'>, 'title'> 
 
 const buttonLook = (kind: AgentRequestKind, tone: AgentRequestAction['tone']) => {
   if (tone === 'primary') return { tone: 'neutral', variant: 'solid' } as const;
-  // proposal: a filled secondary, so it reads as a button next to the solid one (owner round 2); elsewhere ghost.
+  // proposal: a filled secondary, so it reads as a button next to the solid one; elsewhere ghost.
   if (kind === 'proposal' && tone !== 'danger') return { tone: 'neutral', variant: 'soft' } as const;
   return { tone: 'neutral', variant: 'ghost' } as const;
 };
@@ -104,7 +104,7 @@ export function AgentRequest({
     ? <span data-slot="agent-request-icon" aria-hidden className={agentRequestIconVariants({ tone, record: true })}>{status === 'denied' ? <X /> : <Check />}</span>
     : k === 'permission' || k === 'question'
       ? <span data-slot="agent-request-icon" aria-hidden className={agentRequestIconVariants({ tone, record: false })}>{k === 'question' ? <MessageCircleQuestion /> : <ShieldCheck />}</span>
-      // A waiting request: the orb stands still (FOUNDATION: the beam stops while the agent waits for the person).
+      // A waiting request: the orb stands still while the agent waits for the person.
       : <span data-slot="agent-request-orb" aria-hidden className={agentRequestOrbClass}><DotOrb state="listening" tone="ink" kind="mark" size={k === 'review' ? 20 : 14} live={false} /></span>;
 
   const lastDanger = k === 'proposal' ? -1 : list.reduce((at, a, i) => (a.tone === 'danger' && i === at + 1 ? i : at), -1);
@@ -137,7 +137,7 @@ export function AgentRequest({
         {leadEl}
         <div data-slot="agent-request-heading" className={agentRequestHeadingVariants({ record })}>
           <div id={titleId} data-slot="agent-request-title" className={cn(agentRequestTitleVariants({ kind: k, record, size: s }))}>
-            {prefix !== '' ? <>{prefix} · {title}</> : title}
+            {prefix !== '' ? <>{prefix}: {title}</> : title}
           </div>
           {subtitle != null && <div data-slot="agent-request-subtitle" className={cn(agentRequestSubtitleVariants({ kind: k, record }))}>{subtitle}</div>}
         </div>

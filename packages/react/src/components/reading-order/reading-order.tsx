@@ -18,7 +18,7 @@ export interface ReadingOrderEvent { id: string; from: number; to: number; order
 type Drop = { id: string; edge: 'above' | 'below' };
 
 interface Ctx {
-  common: Omit<CommonProps, 'tone'>;
+  common: Pick<CommonProps, 'variant' | 'radius' | 'size'>;
   shown: string[];
   host: string | undefined;
   picked: string | null;
@@ -49,8 +49,8 @@ export interface ReadingOrderItemProps extends Omit<ComponentProps<'li'>, 'child
   dragging?: boolean;
 }
 
-/** variant, radius, shadow and size apply to every row: see readingOrderRowVariants. No tone (a warning is a row prop). */
-export interface ReadingOrderProps extends Omit<ComponentProps<'ol'>, 'defaultValue'>, Omit<CommonProps, 'tone'> {
+/** variant, radius and size apply to every row: see readingOrderRowVariants. A warning is a row prop, not a list prop. */
+export interface ReadingOrderProps extends Omit<ComponentProps<'ol'>, 'defaultValue'>, Pick<CommonProps, 'variant' | 'radius' | 'size'> {
   /** Controlled order: the item ids from first to last. */
   order?: string[];
   /** Uncontrolled initial order. Defaults to the order of the children. */
@@ -67,7 +67,7 @@ const text = (children: ReactNode, id: string) => (typeof children === 'string' 
  * The order in which a screen reader reads the elements of a frame, as a numbered list that can be reordered
  * by pointer drag or from the keyboard (the model of ListReorder). A flagged row says where it lands.
  */
-export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, shadow, size, className, children, ...props }: ReadingOrderProps) {
+export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, size, className, children, ...props }: ReadingOrderProps) {
   const instructionId = useId();
   const root = useRef<HTMLOListElement>(null);
 
@@ -232,7 +232,7 @@ export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, 
   };
 
   const ctx: Ctx = {
-    common: { variant, radius, shadow, size }, shown, host: ids[0], picked, dragId: drag?.id ?? null, drop: drag?.drop ?? null, instructionId, message,
+    common: { variant, radius, size }, shown, host: ids[0], picked, dragId: drag?.id ?? null, drop: drag?.drop ?? null, instructionId, message,
     startPointer, movePointer, endPointer, cancelPointer, handleKey, handleClick, handleBlur,
   };
   const sorted = [...nodes].sort((a, b) => shown.indexOf(a.props.itemId) - shown.indexOf(b.props.itemId));
@@ -248,7 +248,8 @@ export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, 
 
 /** One element in reading order: position badge, description, and a grip or a warning badge. */
 export function ReadingOrderItem({ itemId, children, warning = false, note, dragging = false, className, ...props }: ReadingOrderItemProps) {
-  const ctx = useContext(OrderContext)!;
+  const ctx = useContext(OrderContext);
+  if (ctx === null) throw new Error('ReadingOrderItem must be rendered inside ReadingOrder.');
   const position = ctx.shown.indexOf(itemId);
   const active = dragging || ctx.picked === itemId || ctx.dragId === itemId;
   return (
@@ -256,7 +257,7 @@ export function ReadingOrderItem({ itemId, children, warning = false, note, drag
       <button
         type="button" data-slot="reading-order-row" aria-pressed={ctx.picked === itemId} aria-describedby={ctx.instructionId}
         data-warning={warning || undefined} data-dragging={active || undefined}
-        className={cn(readingOrderRowVariants({ variant: ctx.common.variant, size: ctx.common.size, radius: ctx.common.radius ?? null, shadow: ctx.common.shadow ?? null }))}
+        className={cn(readingOrderRowVariants({ variant: ctx.common.variant, size: ctx.common.size, radius: ctx.common.radius ?? null }))}
         onKeyDown={e => ctx.handleKey(e, itemId)} onClick={() => ctx.handleClick(itemId)} onBlur={e => ctx.handleBlur(itemId, e.currentTarget)}
         onPointerDown={e => ctx.startPointer(e, itemId)} onPointerMove={ctx.movePointer} onPointerUp={ctx.endPointer} onPointerCancel={ctx.cancelPointer}
       >

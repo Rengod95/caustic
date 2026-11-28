@@ -1,1 +1,1 @@
-export { SettingsList, SettingsRow, SettingsNote, type SettingsListProps, type SettingsRowProps, type SettingsNoteProps, type SettingsSize, type SettingsNoteTone } from './settings-list.tsx';
+export { SettingsList, SettingsRow, SettingsNote, type SettingsListProps, type SettingsRowProps, type SettingsNoteProps, type SettingsSize, type SettingsNoteStatus } from './settings-list.tsx';

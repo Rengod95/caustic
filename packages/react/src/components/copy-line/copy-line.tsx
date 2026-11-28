@@ -10,7 +10,7 @@ import {
 
 export type { CopyLineVariant } from './copy-line.variants.ts';
 
-/** Field heights 32 · 36 · 40 · 44 for CopyLine; padding 8 · 10 · 12 · 16 for CodeBlock. */
+/** Field heights 32, 36, 40 and 44 for CopyLine; padding 8, 10, 12 and 16 for CodeBlock. */
 export type CopyLineSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** How long the copied state (Check and the copied label) lasts, in ms. */
@@ -44,7 +44,7 @@ export interface CopyLineProps extends Omit<ComponentProps<'div'>, 'children' | 
   copyLabel?: string;
   /** Accessible name of the copy button after a copy, and the text the live region announces. */
   copiedLabel?: string;
-  /** Field height: xs 32 · sm 36 · md 40 (default) · lg 44. */
+  /** Field height: xs 32, sm 36, md 40 (default), lg 44. */
   size?: CopyLineSize;
   /** Well emphasis: subtle, soft (default), outline or ghost. */
   variant?: CopyLineVariant;
@@ -83,7 +83,7 @@ export interface CodeBlockProps extends Omit<ComponentProps<'div'>, 'children' |
   copyLabel?: string;
   /** Accessible name of the copy button after a copy, and the text the live region announces. */
   copiedLabel?: string;
-  /** Padding 8 · 10 · 12 · 16 (xs · sm · md default · lg) and the matching code step. */
+  /** Padding 8, 10, 12 or 16 (xs, sm, md default, lg) and the matching code step. */
   size?: CopyLineSize;
   /** Well emphasis: subtle, soft (default), outline or ghost. */
   variant?: CopyLineVariant;

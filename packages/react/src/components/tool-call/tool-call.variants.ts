@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority';
 
-// The Fresnel tool row (convo/tool-line.tsx, call-chip.tsx): no card, one 28px line of 13/18 text. Glyph 14px, verb (medium,
+// The tool row: no card, one 28px line of 13/18 text. Glyph 14px, verb (medium,
 // secondary), the target (a path chip, a command or plain text, tertiary, cut with an ellipsis), the end meta and the status. A row
 // with a result is one button over the whole line: hover fills it, the chevron shows on hover, focus and when open.
 export const toolCallVariants = cva('grid min-w-0 grid-cols-[minmax(0,1fr)]');
@@ -17,8 +17,8 @@ export const toolCallIconVariants = cva('inline-grid size-icon-sm shrink-0 place
 export const toolCallVerbVariants = cva('shrink-0 font-medium text-text-secondary');
 export const toolCallTargetVariants = cva('flex min-w-0 flex-1 items-center gap-6 overflow-hidden');
 export const toolCallTextVariants = cva('min-w-0 truncate text-text-tertiary');
-/** A path: a 20px chip, 6px sides, the code face. */
-export const toolCallPathVariants = cva('inline-flex h-control-xs min-w-0 items-center truncate rounded-xs bg-surface-muted px-6 font-mono text-code-sm text-text-secondary');
+/** A path: a 20px chip with 6px sides, set in the code size step. */
+export const toolCallPathVariants = cva('inline-flex h-control-xs min-w-0 items-center truncate rounded-xs bg-surface-muted px-6 text-code-sm text-text-secondary');
 export const toolCallCommandVariants = cva('min-w-0 truncate font-mono text-code-sm');
 export const toolCallMetaVariants = cva('max-w-1/3 shrink-0 truncate text-small tabular-nums text-text-tertiary');
 
@@ -43,8 +43,8 @@ export const toolCallStatusVariants = cva('inline-flex h-icon-sm shrink-0 items-
 /** The result under the row: 20px in (under the verb), 8px between parts. */
 export const toolCallDetailVariants = cva('mb-6 ml-20 mt-2 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 bg-transparent [overflow-wrap:anywhere]');
 
-/** Raw output: no fill, code face, 320px high at most; long lines wrap (even unbroken ones) and a tall output scrolls inside. */
+/** Raw output: no fill, the code size step, 320px high at most; long lines wrap (even unbroken ones) and a tall output scrolls inside. */
 export const toolCallOutputVariants = cva(
-  'm-0 max-h-320 min-w-0 max-w-full overflow-x-hidden overflow-y-auto whitespace-pre-wrap rounded-sm bg-transparent py-4 font-mono text-code-sm text-text-secondary [overflow-wrap:anywhere] focus-visible:shadow-focus focus-visible:outline-none',
+  'm-0 max-h-320 min-w-0 max-w-full overflow-x-hidden overflow-y-auto whitespace-pre-wrap rounded-sm bg-transparent py-4 text-code-sm text-text-secondary [overflow-wrap:anywhere] focus-visible:shadow-focus focus-visible:outline-none',
   { variants: { failed: { true: 'text-danger-text', false: '' } }, defaultVariants: { failed: false } },
 );

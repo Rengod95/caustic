@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, type ComponentProps, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { type BlockRadius2, type Size2, type Tone2, type Variant2 } from '../../lib/common-props.ts';
+import { type BlockRadius2, type Size2, type Variant2 } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   contextAnalyticsComposition, contextAnalyticsLegend, contextAnalyticsLegendItem, contextAnalyticsLegendSwatch,
@@ -71,9 +71,9 @@ export function ContextAnalyticsSegment({ series = 'scene', value = 0, className
 }
 
 /**
- * tone colours the share figure on the summary row (neutral = text). variant is the round columns (default soft, the neutral
- * track). size steps the rounds height and the composition bar thickness (default md: 80 / 10). radius is the column corners
- * (BlockRadius2, default sm). The series colours are data and never take the tone.
+ * variant is the round columns (default soft, the neutral track). size steps the rounds height and the composition bar
+ * thickness (default md: 80 and 10). radius is the column corners (BlockRadius2, default sm). The series colours are data.
+ * The share figure on the summary row is text.
  */
 export interface ContextAnalyticsProps extends Omit<ComponentProps<'figure'>, 'children'> {
   /** Accessible name of the figure. */
@@ -99,8 +99,6 @@ export interface ContextAnalyticsProps extends Omit<ComponentProps<'figure'>, 'c
   summary?: ReactNode;
   /** Right summary text. */
   share?: ReactNode;
-  /** Colour of the share figure: neutral is text; a status tone takes its text colour (warning when the window is nearly full). */
-  tone?: Tone2;
   /** The round columns: solid (ink), subtle (track with an edge), soft (track, default), outline (hairline), ghost (no column). */
   variant?: Variant2;
   /** Corner radius of the round columns (default sm). */
@@ -113,7 +111,7 @@ export interface ContextAnalyticsProps extends Omit<ComponentProps<'figure'>, 'c
 export function ContextAnalytics({
   rounds, selectedRound, defaultSelectedRound, onSelectedRoundChange, segments, series, summary, share,
   roundsLabel = 'Rounds', roundLabel = (n, p) => `Round ${n}, ${p}% of window`, freeLabel = 'Free',
-  tone, variant, radius, size, className, 'aria-label': ariaLabel, ...props
+  variant, radius, size, className, 'aria-label': ariaLabel, ...props
 }: ContextAnalyticsProps) {
   const [selected, setSelected] = useControllableState<number | undefined>({ value: selectedRound, defaultValue: defaultSelectedRound, onChange: v => { if (v !== undefined) onSelectedRoundChange?.(v); } });
   const columns = Array.from({ length: COLUMNS }, (_, i) => rounds[i] ?? { total: 0, out: 0 });
@@ -160,7 +158,7 @@ export function ContextAnalytics({
       </div>
       <div data-slot="context-analytics-summary" className={contextAnalyticsSummary()}>
         <span data-slot="context-analytics-summary-round" className={contextAnalyticsSummaryRound()}>{summary}</span>
-        <span data-slot="context-analytics-summary-share" className={contextAnalyticsSummaryShare({ shareTone: tone })}>{share}</span>
+        <span data-slot="context-analytics-summary-share" className={contextAnalyticsSummaryShare()}>{share}</span>
       </div>
       <div
         data-slot="context-analytics-composition" role="img"

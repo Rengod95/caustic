@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority';
 import { radius2Class, subtleEdgeClass } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
 
-// ListRowButton (C3): one list line that is a whole button. It takes the option-row scale (optionRowSize: xs 32, sm 36,
+// ListRowButton: one list line that is a whole button. It takes the option-row scale (optionRowSize: xs 32, sm 36,
 // md 40, lg 44) and stays one line: the title truncates and the row never wraps. Emphasis is the face, the Button values
 // without solid (a row never takes the ink fill):
 //   subtle   soft face plus a 1px inside edge (neutral: border; danger: danger edge)
@@ -11,10 +11,9 @@ import { optionRowSize } from '../menu/menu.variants.ts';
 //   ghost    no face until hover (default)
 // Hover and pressed draw fill-hover and fill-pressed over the face: a background colour on a transparent face, a background
 // image on a coloured face so the face colour stays (as Button does). selected draws fill-selected and keeps it under the
-// pointer. tone danger: the title and icon take danger-text, and a transparent danger row takes danger-wash under the pointer
+// pointer. danger: the title and icon take danger-text, and a transparent danger row takes danger-wash under the pointer
 // (as Menu items). Disabled is a colour, not opacity: text-disabled, no pointer events, so no hover.
 
-export type ListRowButtonTone = 'neutral' | 'danger';
 export type ListRowButtonVariant = 'subtle' | 'soft' | 'outline' | 'ghost';
 
 const HOVER = 'hover:bg-fill-hover active:bg-fill-pressed';
@@ -23,7 +22,7 @@ const HOVER_IMAGE = 'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),
 const SELECTED = 'data-[selected]:bg-fill-selected data-[selected]:hover:bg-fill-selected data-[selected]:active:bg-fill-selected';
 const SELECTED_IMAGE = 'data-[selected]:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))] data-[selected]:hover:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))] data-[selected]:active:bg-[image:linear-gradient(var(--cs-color-fill-selected),var(--cs-color-fill-selected))]';
 
-/** The row: one line, the option-row height and padding by size, the face and edge by variant × tone, and the state layers. */
+/** The row: one line, the option-row height and padding by size, the face and edge by variant and danger, and the state layers. */
 export const listRowButtonVariants = cva(
   [
     'group flex w-full min-w-0 cursor-pointer items-center text-start text-body outline-none transition-control',
@@ -34,22 +33,22 @@ export const listRowButtonVariants = cva(
   {
     variants: {
       // The ink: the title inherits it. A danger row reads in danger-text.
-      tone: { neutral: 'text-text', danger: 'text-danger-text' },
+      danger: { true: 'text-danger-text', false: 'text-text' },
       variant: { subtle: '', soft: '', outline: '', ghost: '' },
       size: optionRowSize,
       radius: radius2Class,
     },
     compoundVariants: [
-      { variant: 'ghost', tone: 'neutral', className: `bg-transparent ${HOVER} ${SELECTED}` },
-      { variant: 'ghost', tone: 'danger', className: `bg-transparent hover:bg-danger-wash active:bg-fill-pressed ${SELECTED}` },
-      { variant: 'outline', tone: 'neutral', className: `bg-transparent inset-ring inset-ring-border-subtle ${HOVER} ${SELECTED}` },
-      { variant: 'outline', tone: 'danger', className: `bg-transparent ${subtleEdgeClass.danger} hover:bg-danger-wash active:bg-fill-pressed ${SELECTED}` },
-      { variant: 'soft', tone: 'neutral', className: `bg-surface-muted ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
-      { variant: 'soft', tone: 'danger', className: `bg-danger-wash ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
-      { variant: 'subtle', tone: 'neutral', className: `bg-surface-muted ${subtleEdgeClass.neutral} ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
-      { variant: 'subtle', tone: 'danger', className: `bg-danger-wash ${subtleEdgeClass.danger} ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
+      { variant: 'ghost', danger: false, className: `bg-transparent ${HOVER} ${SELECTED}` },
+      { variant: 'ghost', danger: true, className: `bg-transparent hover:bg-danger-wash active:bg-fill-pressed ${SELECTED}` },
+      { variant: 'outline', danger: false, className: `bg-transparent inset-ring inset-ring-border-subtle ${HOVER} ${SELECTED}` },
+      { variant: 'outline', danger: true, className: `bg-transparent ${subtleEdgeClass.danger} hover:bg-danger-wash active:bg-fill-pressed ${SELECTED}` },
+      { variant: 'soft', danger: false, className: `bg-surface-muted ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
+      { variant: 'soft', danger: true, className: `bg-danger-wash ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
+      { variant: 'subtle', danger: false, className: `bg-surface-muted ${subtleEdgeClass.neutral} ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
+      { variant: 'subtle', danger: true, className: `bg-danger-wash ${subtleEdgeClass.danger} ${HOVER_IMAGE} ${SELECTED_IMAGE}` },
     ],
-    defaultVariants: { tone: 'neutral', variant: 'ghost', size: 'xs', radius: 'sm' },
+    defaultVariants: { danger: false, variant: 'ghost', size: 'xs', radius: 'sm' },
   },
 );
 
@@ -58,9 +57,9 @@ export const listRowIconVariants = cva(
   'inline-flex size-icon-md shrink-0 items-center justify-center group-data-[disabled]:text-text-disabled [&_svg]:size-icon-md',
   {
     variants: {
-      tone: { neutral: 'text-text-tertiary', danger: 'text-danger-text' },
+      danger: { true: 'text-danger-text', false: 'text-text-tertiary' },
     },
-    defaultVariants: { tone: 'neutral' },
+    defaultVariants: { danger: false },
   },
 );
 

@@ -16,7 +16,7 @@ type RowSize = Exclude<Size2, 'xl'>;
 export interface ActivityNode {
   id: string;
   kind: 'step' | 'call';
-  /** Step text, or call "name · argument". */
+  /** Step text, or call "name: argument". */
   label: ReactNode;
   /** End text: duration, "step 3", a count or "running". */
   meta?: ReactNode;
@@ -58,7 +58,7 @@ export interface ActivityTreeProps extends Omit<ComponentProps<'div'>, 'children
   variant?: ActivityVariant;
   /** Corner radius of the box (md by default). */
   radius?: BlockRadius2;
-  /** Row height, type and gap: xs 24 / caption, sm 24 / small, md 28 / body (default), lg 32 / prose with the larger mono name and end text. */
+  /** Row height, type and gap: xs 24 / caption, sm 24 / small, md 28 / body (default), lg 32 / prose with the larger name and end text. */
   size?: RowSize;
 }
 

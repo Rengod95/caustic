@@ -2,7 +2,7 @@
 import * as DM from '@radix-ui/react-dropdown-menu';
 import { createContext, useCallback, useContext, useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius2, Radius2, Shadow2, Tone2, Variant2 } from '../../lib/common-props.ts';
+import type { BlockRadius2, Radius2, Shadow2, Variant2 } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { AnimatePresence, motion, useIsPresent } from '../../lib/motion.ts';
 import { surfaceItemVariantsOf, surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
@@ -21,9 +21,9 @@ const GroupContext = createContext<string | undefined>(undefined);
 export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect' | 'color'> {
   /** Marks the chosen item (fill-selected; the check goes in the icon slot); sets aria-checked on radio / checkbox roles. */
   selected?: boolean;
-  /** Colour family of the label and icon; danger = destructive item. */
-  tone?: Tone2;
-  /** Not activatable; label, icon and end take the disabled-text colour and the tone drops. */
+  /** Destructive item: the label and icon take the danger text colour; the hover and highlight take danger-wash. */
+  danger?: boolean;
+  /** Not activatable; label, icon and end take the disabled-text colour and the danger colour drops. */
   disabled?: boolean;
   /** Leading icon or swatch. */
   icon?: ReactNode;
@@ -34,9 +34,7 @@ export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect'
 }
 
 export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir'> {
-  /** Status colour: the rim (solid, outline, ghost) or the wash (soft). Default neutral. */
-  tone?: Tone2;
-  /** Surface emphasis: solid (default), subtle, soft, outline or ghost. Subtle is the soft surface with a 1px edge in the tone. */
+  /** Surface emphasis: solid (default), subtle, soft, outline or ghost. Subtle is the soft surface with a 1px inside edge. */
   variant?: Variant2;
   /** Corner radius of the surface. Default md. */
   radius?: BlockRadius2;
@@ -71,15 +69,15 @@ function InlineSurface({ children, ...props }: Omit<ComponentProps<'div'>, 'onDr
   );
 }
 
-/** Floating menu. tone, variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
-export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, tone, variant, radius, shadow, size = 'xs', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuProps) {
+/** Floating menu. variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
+export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom', align = 'start', inline = false, variant, radius, shadow, size = 'xs', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuProps) {
   // A floating menu starts closed, as Radix does. An inline one (a specimen) starts open.
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? inline, onChange: onOpenChange });
   const reduced = useMotionReduced();
   const close = useCallback(() => setOpen(false), [setOpen]);
   const onKeyDown = useRovingItems({ selector: ITEMS, onEscape: close, onTab: close, onKeyDown: props.onKeyDown });
   // A ghost menu sits flat: unless a shadow is given, the elevation drops with the variant. motion/react animates the surface, so its CSS enter is off.
-  const surface = menuSurfaceVariants({ tone, variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined), enter: 'none' });
+  const surface = menuSurfaceVariants({ variant, radius, shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined), enter: 'none' });
 
   if (!inline) {
     return (
@@ -122,21 +120,21 @@ export function Menu({ open, defaultOpen, onOpenChange, trigger, side = 'bottom'
 }
 
 /** One action or choice. Compose inside Menu. */
-export function MenuItem({ selected = false, tone = 'neutral', disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps) {
+export function MenuItem({ selected = false, danger = false, disabled = false, icon, end, onSelect, onClick, role = 'menuitem', className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, onAnimationStart: _onAnimationStart, ...props }: MenuItemProps) {
   const ctx = useContext(MenuContext);
   const [highlighted, setHighlighted] = useState(false);
   const checkable = role === 'menuitemradio' || role === 'menuitemcheckbox';
   // The item has no initial or animate of its own: it follows the surface above it and rises in the surface's stagger.
   const itemMotion = surfaceItemVariantsOf(ctx.reduced);
   const shared = {
-    'data-tone': tone,
+    'data-danger': danger ? '' : undefined,
     'data-selected': selected ? '' : undefined,
     'aria-checked': checkable ? selected : undefined,
-    className: cn('group', menuItemVariants({ tone, size: ctx.size }), className),
+    className: cn('group', menuItemVariants({ danger, size: ctx.size }), className),
   };
   const body = (
     <>
-      {icon != null && <span data-slot="menu-icon" aria-hidden="true" className={menuIconVariants({ tone })}>{icon}</span>}
+      {icon != null && <span data-slot="menu-icon" aria-hidden="true" className={menuIconVariants({ danger })}>{icon}</span>}
       <span data-slot="menu-label" className="min-w-0 truncate">{children}</span>
       {end != null && <span data-slot="menu-end" className={menuEndVariants()}>{end}</span>}
     </>
