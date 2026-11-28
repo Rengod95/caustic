@@ -1,6 +1,6 @@
 'use client';
 import { ChevronLeft, ChevronRight } from '../../icons/index.ts';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -44,7 +44,7 @@ function pageWindow(current: number, count: number, siblings: number): (number |
 export function Pagination({
   value, defaultValue = 1, onValueChange, pageCount, siblingCount = 1, stepLabel = 'text', variant, radius, size,
   'aria-label': ariaLabel = 'Pagination', className, ...props
-}: PaginationProps) {
+}: PaginationProps): JSX.Element {
   const count = Math.max(1, pageCount ?? 1);
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const page = Math.min(Math.max(current, 1), count);

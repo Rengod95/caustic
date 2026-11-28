@@ -1,7 +1,7 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ShimmerText } from './index.ts';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'shimmer-text',
   // active is the spec axis; the Playground passes it as a boolean or a string.
   render: props => (
@@ -11,3 +11,4 @@ export default defineFixture({
   ),
   examples: {},
 });
+export default fixture;

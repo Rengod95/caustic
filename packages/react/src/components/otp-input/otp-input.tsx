@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -44,7 +44,7 @@ const motionOk = () => typeof window !== 'undefined' && typeof window.matchMedia
 export function OtpInput({
   length = 6, value, defaultValue = '', separatorAfter, inputMode = 'numeric', invalid, disabled, autoFocus = false, onValueChange, onComplete,
   cellLabel = i => `Digit ${i + 1}`, variant, radius, size: sizeProp, className, ...props
-}: OtpInputProps) {
+}: OtpInputProps): JSX.Element {
   const field = useFieldContext();
   const size = sizeProp ?? (field?.size === 'xs' || field?.size === 'sm' || field?.size === 'md' || field?.size === 'lg' ? field.size : undefined);
   const cells = useRef<(HTMLInputElement | null)[]>([]);

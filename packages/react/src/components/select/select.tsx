@@ -1,7 +1,7 @@
 'use client';
 import * as RS from '@radix-ui/react-select';
 import { Check } from '../../icons/index.ts';
-import { Children, createContext, isValidElement, useContext, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, useContext, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
 import type { Size, Variant } from '../../lib/common-props.ts';
@@ -104,7 +104,7 @@ function InlineListbox({ children, style, ...props }: Omit<ComponentProps<'div'>
 }
 
 /** Chooses one value from a short list. The listbox is the Menu surface with role="option" items. */
-export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, variant, size: sizeProp, className, children, ...props }: SelectProps) {
+export function Select({ value, defaultValue, onValueChange, open, defaultOpen, onOpenChange, placeholder, disabled, invalid, name, inline = false, selected: _selected, listboxClassName, variant, size: sizeProp, className, children, ...props }: SelectProps): JSX.Element {
   const [val, setVal] = useControllableState<string>({ value: value === null ? '' : value, defaultValue: defaultValue ?? '', onChange: onValueChange });
   const [isOpen, setOpen] = useControllableState<boolean>({ value: open, defaultValue: defaultOpen ?? false, onChange: onOpenChange });
   const reduced = useMotionReduced();
@@ -180,7 +180,7 @@ export function Select({ value, defaultValue, onValueChange, open, defaultOpen, 
 }
 
 /** One choice (menu item anatomy, role option). */
-export function SelectOption({ value, selected, disabled = false, className, children, onFocus, onBlur, onPointerMove, onClick, onKeyDown, ...props }: SelectOptionProps) {
+export function SelectOption({ value, selected, disabled = false, className, children, onFocus, onBlur, onPointerMove, onClick, onKeyDown, ...props }: SelectOptionProps): JSX.Element {
   const ctx = useContext(SelectContext);
   const [highlighted, setHighlighted] = useState(false);
   const chosen = selected ?? (ctx.value !== '' && ctx.value === value);
@@ -218,7 +218,7 @@ export function SelectOption({ value, selected, disabled = false, className, chi
   );
 }
 
-export function SelectGroup({ children, ...props }: ComponentProps<'div'>) {
+export function SelectGroup({ children, ...props }: ComponentProps<'div'>): JSX.Element {
   const id = useId();
   const ctx = useContext(SelectContext);
   return (
@@ -230,12 +230,12 @@ export function SelectGroup({ children, ...props }: ComponentProps<'div'>) {
   );
 }
 
-export function SelectHeading({ className, id, ...props }: ComponentProps<'div'>) {
+export function SelectHeading({ className, id, ...props }: ComponentProps<'div'>): JSX.Element {
   const group = useContext(GroupContext);
   const ctx = useContext(SelectContext);
   return <div data-slot="select-heading" id={id ?? group} className={cn(menuHeadingVariants({ size: ctx.size ?? 'md' }), 'text-small', className)} {...props} />;
 }
 
-export function SelectSeparator({ className, ...props }: ComponentProps<'div'>) {
+export function SelectSeparator({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return <div aria-hidden="true" data-slot="select-separator" className={cn(menuSeparatorVariants(), className)} {...props} />;
 }

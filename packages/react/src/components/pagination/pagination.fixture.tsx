@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Pagination, type PaginationProps } from './pagination.tsx';
 
 // Each generated case renders its own landmark, so the label is made unique to keep landmarks distinguishable.
@@ -8,7 +8,7 @@ function CaseNav(props: Partial<PaginationProps>) {
   return <Pagination aria-label={label} pageCount={12} defaultValue={2} {...props} />;
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'pagination',
   render: props => <CaseNav {...(props as Partial<PaginationProps>)} />,
   examples: {
@@ -23,3 +23,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

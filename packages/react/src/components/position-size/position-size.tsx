@@ -1,6 +1,6 @@
 'use client';
 import { ChevronDown, FlipHorizontal2, FlipVertical2, Link, Maximize2, Minimize2, MoveHorizontal, MoveVertical, RotateCw, SlidersHorizontal } from '../../icons/index.ts';
-import { useState, type ComponentProps, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContract } from '../../hooks/use-field-contract.ts';
@@ -117,7 +117,7 @@ export function PositionSize({
   lockRatio, onLockChange, flipX, flipY, onFlipChange, onConstraintsClick, disabled = false, commitMode = 'live', mixed, readOnly, labels,
   onDraftChange, onPreviewChange, invalid, describedBy, limits, sizingModes, modeControl = 'pill', derivedReadOnly = true, onFieldFocus, onFieldBlur, onFieldCommit,
   className, children, ...props
-}: PositionSizeProps) {
+}: PositionSizeProps): JSX.Element {
   const contract = useFieldContract<PositionSizeChange, PositionSizeField>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const [geo, setGeo] = useControllableState<Geometry>({ value, defaultValue, onChange: onValueChange });
   const [lock, setLock] = useControllableState<boolean | null>({ value: lockRatio, defaultValue: false, onChange: on => { if (on !== null) onLockChange?.(on); } });

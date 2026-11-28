@@ -1,6 +1,6 @@
 import { Droplet, SquareStack } from '../../icons/index.ts';
 import type { ReactNode } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { NumberField } from '../number-field/index.ts';
 import { PropertyStack, type PropertyItem, type PropertyStackLabels } from './property-stack.tsx';
 
@@ -40,7 +40,7 @@ const panel = (children: ReactNode) => (
   <div role="region" aria-label="Inspector" className="w-full overflow-clip rounded-md bg-surface text-text shadow-md">{children}</div>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'property-stack',
   // kind paint renders the Fill section; kind effect renders the bare effect list (no title), as the two stacks did.
   render: props => (props.kind === 'effect'
@@ -69,3 +69,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

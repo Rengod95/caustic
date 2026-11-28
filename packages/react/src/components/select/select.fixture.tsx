@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Field } from '../field/field.tsx';
 import { Select, SelectGroup, SelectHeading, SelectOption, SelectSeparator } from './select.tsx';
 
@@ -14,7 +14,7 @@ const options = (selected: boolean) => (
   </>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'select',
   // Item-level props apply to the first option. The closed (portal) select is followed by an open inline
   // listbox so every slot is present; in inline cases the single inline select carries the props.
@@ -39,3 +39,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

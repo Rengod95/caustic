@@ -1,5 +1,5 @@
 import { AlignCenterVertical, AlignEndVertical, AlignStartVertical, Check, Minimize2, MoveHorizontal, Plus } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ButtonGroup } from '../button-group/button-group.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { Menu, MenuItem, MenuSeparator } from '../menu/menu.tsx';
@@ -29,7 +29,7 @@ const labels: PositionSizeLabels = {
   mixed: 'Mixed',
 };
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'position-size',
   render: props => (
     <div className="w-272">
@@ -63,3 +63,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

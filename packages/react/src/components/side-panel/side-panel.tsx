@@ -1,5 +1,5 @@
 'use client';
-import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { PanelLeft, PanelRight } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -84,7 +84,7 @@ export function SidePanel({
   label, placement, variant: variantProp, attached = false, radius, shadow, size, width, defaultWidth, resizable = false, resizeLabel, formatWidthText,
   collapsed, defaultCollapsed = false, collapsible = true, collapseLabel, shortcut, title, header, actions, footer, dividers = true, scrollLabel,
   onCollapsedChange, onWidthChange, id, className, children, onKeyDown, ...props
-}: SidePanelProps) {
+}: SidePanelProps): JSX.Element {
   const generated = useId();
   const panelId = id ?? generated;
   const edge = placement ?? 'start';

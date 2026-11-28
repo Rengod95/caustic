@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Tone, Variant } from '../../lib/common-props.ts';
 import { progressIndicator, progressRingIndicator, progressRingTrack, progressVariants } from './progress.variants.ts';
@@ -41,7 +41,7 @@ function meterTone(value: number, max: number, low?: number, high?: number): Ton
 
 export function Progress({
   value, max = 100, kind: kindProp, low, high, layout, tone: toneProp, variant, size, label, valueText, decorative = false, className, ...props
-}: ProgressProps) {
+}: ProgressProps): JSX.Element {
   const shape = layout ?? 'bar';
   const ring = shape === 'ring';
   const meter = kindProp === 'meter';

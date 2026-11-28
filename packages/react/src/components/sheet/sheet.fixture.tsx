@@ -1,6 +1,6 @@
 import { Copy, PanelBottom, PanelLeft, PanelRight } from '../../icons/index.ts';
 import type { ReactNode } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { Checkbox } from '../checkbox/checkbox.tsx';
 import { Input } from '../input/input.tsx';
@@ -16,7 +16,7 @@ const scrim = <div aria-hidden className="absolute inset-0 bg-scrim" />;
 const Row = ({ children }: { children: ReactNode }) => <div className="flex min-h-28 items-center gap-10">{children}</div>;
 const Count = ({ children }: { children: ReactNode }) => <span className="text-caption tabular-nums text-text-tertiary">{children}</span>;
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'sheet',
   // The stage follows the edge: a bottom sheet gets the short wide stage, a right sheet the side stage.
   render: props => {
@@ -90,3 +90,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

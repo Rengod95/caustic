@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { PolicyFindings, PolicyFindingsItem, PolicyFindingsList, PolicyFindingsSummary, type PolicyFindingsItemProps, type PolicyFindingsListProps } from './policy-findings.tsx';
 
@@ -22,7 +22,7 @@ const findings = (severity?: PolicyFindingsItemProps['severity']) => (
   </>
 );
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'policy-findings',
   render: props => {
     // Item-level props (severity) apply to the first finding; size applies to the list.
@@ -50,3 +50,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

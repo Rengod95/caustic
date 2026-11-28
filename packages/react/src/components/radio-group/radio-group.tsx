@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import type { Gap, Size, Tone, Variant } from '../../lib/common-props.ts';
@@ -35,7 +35,7 @@ export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' 
   size?: RadioSize;
 }
 
-export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, size, gap, className, children, ...props }: RadioGroupProps) {
+export function RadioGroup({ value, defaultValue = '', onValueChange, disabled = false, orientation = 'vertical', tone, variant, size, gap, className, children, ...props }: RadioGroupProps): JSX.Element {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // One Tab stop (WAI-ARIA radio group): the checked enabled item, or the first enabled item
@@ -75,7 +75,7 @@ export interface RadioGroupItemProps extends Omit<ComponentProps<'button'>, 'val
   description?: ReactNode;
 }
 
-export function RadioGroupItem({ value, disabled, className, children, description, ...props }: RadioGroupItemProps) {
+export function RadioGroupItem({ value, disabled, className, children, description, ...props }: RadioGroupItemProps): JSX.Element {
   const ctx = useContext(RadioCtx);
   const checked = ctx?.value === value;
   const off = disabled || ctx?.disabled;

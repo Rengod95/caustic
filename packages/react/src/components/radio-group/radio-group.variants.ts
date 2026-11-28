@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { gapClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // The checked circle carries the emphasis, and its "on" colour is ink: the
 // neutral tone is surface-inverse with text-inverse as the dot. Status tones take only their own colours. Common props,
@@ -13,7 +14,7 @@ import { gapClass } from '../../lib/common-props.ts';
 // size steps the circle, the dot, the label type and the gaps (md = size-check 18 / dot 8 / text body).
 // Hover: an enabled unchecked circle takes a fill-hover overlay on its face under the pointer, on the circle or its label.
 // The overlay is a background image on top of the surface, as on Button, so the surface colour stays. focus-visible keeps its ring.
-export const radioGroupVariants = cva('flex', {
+export const radioGroupVariants: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; gap?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "auto" | null | undefined } & ClassProp) | undefined) => string = cva('flex', {
   variants: {
     orientation: { horizontal: 'flex-row flex-wrap items-center', vertical: 'flex-col' },
     size: { xs: '', sm: '', md: '', lg: '' },
@@ -33,7 +34,7 @@ export const radioGroupVariants = cva('flex', {
   defaultVariants: { orientation: 'vertical', size: 'md', gap: 'auto' },
 });
 
-export const radioItemVariants = cva(
+export const radioItemVariants: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'inline-grid shrink-0 place-items-center rounded-full bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] transition-control press',
     'outline-none focus-visible:shadow-focus data-[state=checked]:focus-visible:shadow-focus',
@@ -81,13 +82,13 @@ export const radioItemVariants = cva(
   },
 );
 
-export const radioIndicatorVariants = cva('animate-pop rounded-full bg-current', {
+export const radioIndicatorVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('animate-pop rounded-full bg-current', {
   variants: { size: { xs: 'size-6', sm: 'size-6', md: 'size-8', lg: 'size-10' } },
   defaultVariants: { size: 'md' },
 });
 
 // The label text dims with a disabled item (text-disabled), like the dot.
-export const radioLabelVariants = cva('inline-flex text-text has-disabled:text-text-disabled', {
+export const radioLabelVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; multiline?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('inline-flex text-text has-disabled:text-text-disabled', {
   variants: {
     size: { xs: 'gap-6 text-caption', sm: 'gap-8 text-body', md: 'gap-10 text-body', lg: 'gap-12 text-body font-medium' },
     // With a description the label may wrap: the circle sits level with the first line instead of the block centre.
@@ -97,7 +98,7 @@ export const radioLabelVariants = cva('inline-flex text-text has-disabled:text-t
 });
 
 /** The name of an item with a description: the chosen one takes weight. */
-export const radioNameVariants = cva('', {
+export const radioNameVariants: (props?: ({ checked?: boolean | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: { checked: { true: 'font-medium', false: '' } },
   defaultVariants: { checked: false },
 });

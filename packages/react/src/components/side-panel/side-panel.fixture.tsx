@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Plus } from '../../icons/index.ts';
 import { defined } from '../../lib/defined.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { SidePanel, type SidePanelProps } from './side-panel.tsx';
 
@@ -42,7 +42,7 @@ function Pair({ attached }: { attached: boolean }) {
   );
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'side-panel',
   render: props => {
     const p = props as Props;
@@ -68,3 +68,4 @@ export default defineFixture({
     attached: () => <Pair attached />,
   },
 });
+export default fixture;

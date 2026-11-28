@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type Ref, type UIEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type Ref, type UIEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { scrollAreaContentVariants, scrollAreaVariants, scrollAreaViewportVariants } from './scroll-area.variants.ts';
 
@@ -47,7 +47,7 @@ function setRef<T>(ref: Ref<T> | undefined, node: T | null) {
 }
 
 /** A native scroller with a token-styled thin scrollbar, optional edge fade and overflow state attributes. */
-export function ScrollArea({ orientation = 'vertical', scrollbar, fade = false, label, viewportRef, onScroll, className, children, ...props }: ScrollAreaProps) {
+export function ScrollArea({ orientation = 'vertical', scrollbar, fade = false, label, viewportRef, onScroll, className, children, ...props }: ScrollAreaProps): JSX.Element {
   const [overflow, setOverflow] = useState<Overflow>(NONE);
   const [scrolling, setScrolling] = useState(false);
   const viewport = useRef<HTMLDivElement | null>(null);

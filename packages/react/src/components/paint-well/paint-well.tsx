@@ -105,7 +105,7 @@ export function PaintWell({
   value, defaultValue = fallback, token, tokenColor, labels, mixed = false, invalid: invalidProp = false, describedBy, anchor = 'row', detachable = true, tokenLabel, limits, message, disabled = false, commitMode = 'live', readOnly,
   invalidMessage, onDraftChange, onPreviewChange, onValueChange, onWellClick, onDetach, onFieldFocus, onFieldBlur, onFieldCommit,
   variant, radius, size, className, ...allProps
-}: PaintWellProps) {
+}: PaintWellProps): React.JSX.Element {
   const invalid = invalidProp === true || (typeof invalidProp === 'object' && invalidProp.hex === true);
   const contract = useFieldContract<PaintWellChange, PaintWellField>({ invalid: typeof invalidProp === 'object' ? invalidProp : undefined, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   // As a Popover anchor the Radix trigger props belong to the well button, not to the row.

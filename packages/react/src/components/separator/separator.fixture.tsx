@@ -1,9 +1,9 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { LoadingIndicator } from '../loading-indicator/loading-indicator.tsx';
 import { Separator } from './separator.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'separator',
   render: props => <div className="flex h-control-md w-240 items-center"><Separator decorative={false} {...props} /></div>,
   examples: {
@@ -29,3 +29,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

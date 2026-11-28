@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Size } from '../../lib/common-props.ts';
 import { separatorLabelVariants, separatorLineVariants, separatorVariants } from './separator.variants.ts';
@@ -19,7 +19,7 @@ export interface SeparatorProps extends Omit<ComponentProps<'div'>, 'children'> 
 }
 
 /** A divider that fills its container (the full width, or the full height of its row): horizontal, vertical, or a rule with a centered label. */
-export function Separator({ orientation = 'horizontal', decorative = true, label, variant, size, spacing, className, ...props }: SeparatorProps) {
+export function Separator({ orientation = 'horizontal', decorative = true, label, variant, size, spacing, className, ...props }: SeparatorProps): JSX.Element {
   const labeled = label != null && label !== false && orientation === 'horizontal';
   const a11y = decorative
     ? { role: 'none' as const }

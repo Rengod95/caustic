@@ -1,7 +1,7 @@
 'use client';
 import { Slot } from '@radix-ui/react-slot';
 import { ChevronDown, ChevronsUpDown } from '../../icons/index.ts';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Radius, Variant } from '../../lib/common-props.ts';
 import { pickerTriggerVariants, type PickerTriggerSize } from './picker-trigger.variants.ts';
@@ -27,7 +27,7 @@ export interface PickerTriggerProps extends Omit<ComponentProps<'button'>, 'plac
 }
 
 /** The usual trailing icon: chevrons-up-down for a list choice (select), chevron-down for a dropdown panel (turns over while open). */
-export function PickerTriggerChevron({ kind = 'select' }: { kind?: 'select' | 'dropdown' }) {
+export function PickerTriggerChevron({ kind = 'select' }: { kind?: 'select' | 'dropdown' }): JSX.Element {
   return kind === 'dropdown'
     ? <ChevronDown data-slot="picker-trigger-chevron" className="transition-[rotate] duration-snappy ease-snappy group-data-[state=open]:rotate-180" />
     : <ChevronsUpDown data-slot="picker-trigger-chevron" />;
@@ -37,7 +37,7 @@ export function PickerTriggerChevron({ kind = 'select' }: { kind?: 'select' | 'd
  * The field-looking button that opens a picker. It carries no popup logic. variant="soft" is the inspector appearance
  * (the sunken 32px well of an inspector row; was InspectorSelect).
  */
-export function PickerTrigger({ variant, radius, size, leading, trailing, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props }: PickerTriggerProps) {
+export function PickerTrigger({ variant, radius, size, leading, trailing, placeholder, open = false, invalid, disabled, asChild = false, id, className, children, type, ...props }: PickerTriggerProps): JSX.Element {
   const Comp = asChild ? Slot : 'button';
   const hasValue = children != null && children !== false && children !== '';
   return (

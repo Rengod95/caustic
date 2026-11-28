@@ -1,6 +1,6 @@
 'use client';
 import { Check, TriangleAlert, X } from '../../icons/index.ts';
-import { Children, cloneElement, createContext, isValidElement, useContext, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
+import { Children, cloneElement, createContext, isValidElement, useContext, type ComponentProps, type CSSProperties, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { Size } from '../../lib/common-props.ts';
 import { Chip } from '../chip/chip.tsx';
@@ -44,12 +44,12 @@ const SEVERITY = {
 } as const;
 
 /** The result of the policy check, as a bare column. Put a PolicyFindingsSummary and a PolicyFindingsList inside, or use either one alone. */
-export function PolicyFindings({ className, ...props }: PolicyFindingsProps) {
+export function PolicyFindings({ className, ...props }: PolicyFindingsProps): JSX.Element {
   return <div data-slot="policy-findings" className={cn(policyFindingsVariants(), className)} {...props} />;
 }
 
 /** The counts of errors, warnings and passes as three chips. */
-export function PolicyFindingsSummary({ counts, className, ...props }: PolicyFindingsSummaryProps) {
+export function PolicyFindingsSummary({ counts, className, ...props }: PolicyFindingsSummaryProps): JSX.Element {
   const { errors, warnings, passes } = counts;
   return (
     <div data-slot="policy-findings-summary" role="group" aria-label="Summary" className={cn(policyFindingsSummaryVariants(), className)} {...props}>
@@ -61,7 +61,7 @@ export function PolicyFindingsSummary({ counts, className, ...props }: PolicyFin
 }
 
 /** The findings, one PolicyFindingsItem per row. Size steps every row; the rows enter with a stagger by their index. */
-export function PolicyFindingsList({ size = 'md', className, children, ...props }: PolicyFindingsListProps) {
+export function PolicyFindingsList({ size = 'md', className, children, ...props }: PolicyFindingsListProps): JSX.Element {
   return (
     <SizeContext.Provider value={size}>
       <ul data-slot="policy-findings-list" role="list" className={cn(policyFindingsListVariants(), className)} {...props}>
@@ -74,7 +74,7 @@ export function PolicyFindingsList({ size = 'md', className, children, ...props 
 }
 
 /** One finding: a severity mark, the title with where it happens, and an optional action. */
-export function PolicyFindingsItem({ severity, title, location, action, className, ...props }: PolicyFindingsItemProps) {
+export function PolicyFindingsItem({ severity, title, location, action, className, ...props }: PolicyFindingsItemProps): JSX.Element {
   const { word, Glyph } = SEVERITY[severity ?? 'error'];
   const size = useContext(SizeContext);
   return (

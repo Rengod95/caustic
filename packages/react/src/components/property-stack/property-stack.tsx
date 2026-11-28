@@ -1,6 +1,6 @@
 'use client';
 import { Grid2x2, Plus, X } from '../../icons/index.ts';
-import { Fragment, useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type MouseEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -152,7 +152,7 @@ export function PropertyStack({
   onAdd, onStylesClick, onItemChange, onRemove, onItemOpen, onSelect, onReplaceAll,
   onMove, onDraftChange, onPreviewChange, invalid, describedBy, limits, addDisabled = false, detailMode = 'popover', openItem, defaultOpenItem = null, onOpenItemChange, summaryNote, onFieldFocus, onFieldBlur, onFieldCommit,
   variant, radius, shadow, size, className, ...props
-}: PropertyStackProps) {
+}: PropertyStackProps): JSX.Element {
   const contract = useFieldContract<PropertyStackChange>({ onFieldCommit });
   const [open, setOpen] = useControllableState<string | null>({ value: openItem, defaultValue: defaultOpenItem, onChange: onOpenItemChange });
   const titleId = useId();

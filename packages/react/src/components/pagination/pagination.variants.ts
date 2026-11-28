@@ -1,7 +1,8 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
-export const paginationVariants = cva('flex flex-wrap items-center gap-4 font-ui');
+export const paginationVariants: (props?: ClassProp | undefined) => string = cva('flex flex-wrap items-center gap-4 font-ui');
 
 /**
  * Prev, Next and page-number buttons share one flat control look. The current page is the segment thumb (PROPOSAL §4 B2):
@@ -11,7 +12,7 @@ export const paginationVariants = cva('flex flex-wrap items-center gap-4 font-ui
  *   The current page keeps the
  *   thumb in every variant: its aria-current rules are (0,2,0) and win. size: xs 22, sm 24, md 28, lg 36.
  */
-export const paginationButton = cva([
+export const paginationButton: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva([
   'inline-flex items-center justify-center gap-4 px-8',
   'font-ui tabular-nums text-text-secondary outline-none select-none',
   'transition-control press',
@@ -41,9 +42,9 @@ export const paginationButton = cva([
 
 /** Prev and Next (owner 2026-10-28, proposal A as an option): text (default) = chevron and word; icon = the chevron alone in a
  *  square button as tall as the page buttons (the aria-label keeps the name). */
-export const paginationStepVariants = cva('', {
+export const paginationStepVariants: (props?: ({ stepLabel?: "text" | "icon" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: { stepLabel: { text: '', icon: 'aspect-square px-0' } },
   defaultVariants: { stepLabel: 'text' },
 });
 
-export const paginationGap = cva('px-4 font-ui text-body text-text-tertiary');
+export const paginationGap: (props?: ClassProp | undefined) => string = cva('px-4 font-ui text-body text-text-tertiary');

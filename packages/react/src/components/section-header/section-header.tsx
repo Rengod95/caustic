@@ -1,6 +1,6 @@
 'use client';
 import { ChevronRight } from '../../icons/index.ts';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import {
   sectionHeaderCount, sectionHeaderDescription, sectionHeaderEyebrow, sectionHeaderTitle, sectionHeaderVariants,
@@ -32,7 +32,7 @@ export interface SectionHeaderProps extends Omit<ComponentProps<'div'>, 'title'>
 /** Title, one-sentence description and one action that open a page, section or grouped list. */
 export function SectionHeader({
   size, title, headingLevel = 2, eyebrow, count, info, description, action, divided = false, className, ...props
-}: SectionHeaderProps) {
+}: SectionHeaderProps): JSX.Element {
   const Heading = `h${headingLevel}` as 'h2';
   return (
     <div
@@ -62,7 +62,7 @@ export interface SectionHeaderLinkProps extends ComponentProps<'a'> {
 }
 
 /** Text link for the SectionHeader action. Ink, medium weight, with the chevron in a centred icon box. */
-export function SectionHeaderLink({ chevron = true, className, children, ...props }: SectionHeaderLinkProps) {
+export function SectionHeaderLink({ chevron = true, className, children, ...props }: SectionHeaderLinkProps): JSX.Element {
   return (
     <a
       data-slot="section-header-link"

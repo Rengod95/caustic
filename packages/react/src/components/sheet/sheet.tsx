@@ -1,5 +1,5 @@
 'use client';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { DialogClose, DialogSurface, type DialogProps } from '../dialog/dialog.tsx';
 
 export interface SheetProps extends Omit<DialogProps, 'title' | 'icon' | 'modal'> {
@@ -12,13 +12,13 @@ export interface SheetProps extends Omit<DialogProps, 'title' | 'icon' | 'modal'
 }
 
 /** Closes the sheet. Use inside the footer. */
-export function SheetClose(props: ComponentProps<typeof DialogClose>) { return <DialogClose {...props} />; }
+export function SheetClose(props: ComponentProps<typeof DialogClose>): JSX.Element { return <DialogClose {...props} />; }
 
 /**
  * Preset over the Dialog surface: an edge-attached sheet. placement picks the edge; the close
  * button is on and named "Close" unless told otherwise. Surface, overlay, bands, grabber, dividers, size, radius and
  * shadow all come from Dialog.
  */
-export function Sheet({ placement, showClose = true, closeLabel = 'Close', ...props }: SheetProps) {
+export function Sheet({ placement, showClose = true, closeLabel = 'Close', ...props }: SheetProps): JSX.Element {
   return <DialogSurface data-slot="sheet" placement={placement ?? 'right'} showClose={showClose} closeLabel={closeLabel} {...props} />;
 }

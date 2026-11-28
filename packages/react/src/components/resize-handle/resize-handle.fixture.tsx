@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ResizeHandle, type ResizeHandleProps } from './resize-handle.tsx';
 
 type Props = Partial<Omit<ResizeHandleProps, 'formatValueText'>> & { formatValueText?: string | ResizeHandleProps['formatValueText'] };
@@ -42,7 +42,7 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
   );
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'resize-handle',
   render: props => <Stage {...(props as Props)} />,
   examples: {
@@ -54,3 +54,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

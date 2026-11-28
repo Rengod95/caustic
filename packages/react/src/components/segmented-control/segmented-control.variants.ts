@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { blockRadiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, subtleEdgeClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // variant is the track and selection treatment:
 //   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
@@ -13,7 +14,7 @@ import { blockRadiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 // radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none also carries to the
 // segments. The track has no elevation.
 // Forced colours (Windows high contrast): the browser drops the box-shadow edge, so the track gets a system border there.
-export const segmentedControlVariants = cva(
+export const segmentedControlVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; orientation?: "horizontal" | "vertical" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva(
   'inline-flex gap-2 p-segment-pad bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-md forced-colors:border forced-colors:border-[ButtonBorder]',
   {
     variants: {
@@ -34,7 +35,7 @@ export const segmentedControlVariants = cva(
   },
 );
 
-export const segmentedItemVariants = cva(
+export const segmentedItemVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; orientation?: "horizontal" | "vertical" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     // relative: the sliding thumb sits under the segments (it comes first in the track).
     'relative inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-ui font-medium text-text-secondary',
@@ -81,7 +82,7 @@ export const segmentedItemVariants = cva(
  * from useIndicator). Invisible at rest, where the segment paints its own fill. While the track has data-moving it is
  * opaque; when the move ends it stays opaque until the segment's fill is back (the opacity delay), so nothing flickers.
  */
-export const segmentedThumbVariants = cva(
+export const segmentedThumbVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) opacity-0',
     '[transition-property:translate,width,height,opacity] ease-snappy',

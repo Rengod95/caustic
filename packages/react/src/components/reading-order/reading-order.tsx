@@ -2,7 +2,7 @@
 import { GripVertical } from '../../icons/index.ts';
 import {
   Children, createContext, isValidElement, useContext, useId, useLayoutEffect, useRef, useState,
-  type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode,
+  type ComponentProps, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode, type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
@@ -73,7 +73,7 @@ const text = (children: ReactNode, id: string) => (typeof children === 'string' 
  * The order in which a screen reader reads the elements of a frame, as a numbered list that can be reordered
  * by pointer drag or from the keyboard (the model of ListReorder). A flagged row says where it lands.
  */
-export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, size, className, children, ...props }: ReadingOrderProps) {
+export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, size, className, children, ...props }: ReadingOrderProps): JSX.Element {
   const instructionId = useId();
   const root = useRef<HTMLOListElement>(null);
 
@@ -253,7 +253,7 @@ export function ReadingOrder({ order, defaultOrder, onReorder, variant, radius, 
 }
 
 /** One element in reading order: position badge, description, and a grip or a warning badge. */
-export function ReadingOrderItem({ itemId, children, warning = false, note, dragging = false, className, ...props }: ReadingOrderItemProps) {
+export function ReadingOrderItem({ itemId, children, warning = false, note, dragging = false, className, ...props }: ReadingOrderItemProps): JSX.Element {
   const ctx = useContext(OrderContext);
   if (ctx === null) throw new Error('ReadingOrderItem must be rendered inside ReadingOrder.');
   const position = ctx.shown.indexOf(itemId);

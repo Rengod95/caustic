@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority';
 import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
 import { blockRadiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /** Panel width and inset: xs 240 with 10px padding and small type, sm 240, md 280 with 16px padding, lg 320 (dialog-sm). */
 export type PopoverSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -58,7 +59,7 @@ export const popoverPanelBound = 'max-h-(--radix-popover-content-available-heigh
  * shape next to a 280px panel. Clipping (not rotating) keeps the box 8px. The arrow has no rim; it takes the panel's
  * background (bg-inherit), so every variant is matched without a separate axis.
  */
-export const popoverArrow = cva([
+export const popoverArrow: (props?: ClassProp | undefined) => string = cva([
   'pointer-events-none absolute size-8 rounded-xs bg-inherit [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]',
   'group-data-[side=bottom]:-top-4 group-data-[side=top]:-bottom-4 group-data-[side=right]:-left-4 group-data-[side=left]:-right-4',
   'group-data-[side=bottom]:group-data-[align=start]:left-24 group-data-[side=top]:group-data-[align=start]:left-24',

@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { radiusClass, subtleEdgeClass, type Size } from '../../lib/common-props.ts';
 import { fieldHeightClass } from '../../lib/field-face.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /** Field sizes: xs 32, sm 36, md 40, lg 44, the scale of Input and Select. The field family has no xl. */
 export type PickerTriggerSize = Exclude<Size, 'xl'>;
@@ -14,7 +15,7 @@ export type PickerTriggerSize = Exclude<Size, 'xl'>;
  * variant: outline (default) and solid are the field face with the border edge; soft is the sunken well of an
  * inspector row, no edge; subtle is soft with a 1px border edge; ghost has no face or edge until hover; bare has neither (a wrapper brings the look).
  */
-export const pickerTriggerVariants = cva([
+export const pickerTriggerVariants: (props?: ({ variant?: "bare" | "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined; radius?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | "full" | null | undefined } & ClassProp) | undefined) => string = cva([
   // group: the dropdown chevron turns on data-state=open.
   'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none press transition-control',
   // Invalid is the danger edge; invalid + focus (or open) keeps it and adds the outer focus ring. It is for an enabled trigger.

@@ -1,6 +1,6 @@
 'use client';
 import * as P from '@radix-ui/react-popover';
-import { createContext, useContext, useEffect, useId, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { X } from '../../icons/index.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { cn } from '../../lib/cn.ts';
@@ -49,7 +49,7 @@ const TitleContext = createContext<TitleCtx | null>(null);
 const GAP = 10;
 
 /** Non-modal floating panel anchored to an element; opens on press. Hover previews belong to Tooltip. */
-export function Popover({ size, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', title, showClose = false, closeLabel, arrow = false, inline = false, className, children, onKeyDown, ...props }: PopoverProps) {
+export function Popover({ size, variant, radius, shadow, open, defaultOpen, onOpenChange, anchor, side = 'bottom', align = 'start', title, showClose = false, closeLabel, arrow = false, inline = false, className, children, onKeyDown, ...props }: PopoverProps): JSX.Element {
   const id = useId();
   const [titled, setTitled] = useState(false);
   const ctx: TitleCtx = { id, register: setTitled };
@@ -107,13 +107,13 @@ export function Popover({ size, variant, radius, shadow, open, defaultOpen, onOp
 }
 
 /** Semibold heading; names the panel (aria-labelledby). */
-export function PopoverTitle({ className, ...props }: ComponentProps<'b'>) {
+export function PopoverTitle({ className, ...props }: ComponentProps<'b'>): JSX.Element {
   const t = useContext(TitleContext);
   useEffect(() => { t?.register(true); return () => t?.register(false); }, [t?.register]);
   return <b id={t?.id} data-slot="popover-title" className={cn('text-body font-semibold text-text', className)} {...props} />;
 }
 
 /** Secondary supporting text. */
-export function PopoverDescription({ className, ...props }: ComponentProps<'p'>) {
+export function PopoverDescription({ className, ...props }: ComponentProps<'p'>): JSX.Element {
   return <p data-slot="popover-description" className={cn('m-0 text-body text-text-tertiary', className)} {...props} />;
 }

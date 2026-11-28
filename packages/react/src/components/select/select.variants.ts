@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
 import { fieldHeightClass } from '../../lib/field-face.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // The trigger wears the Input's faces, state for state (input.variants.ts), so a Select beside an Input in a Field reads as
 // one family: no hover step on an edge or a fill, focus and an open list add the focus ring and keep the face.
@@ -15,7 +16,7 @@ const EDGE_RING = 'shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible
  * fill-hover overlay over that layer. A disabled chosen option is surface-muted (the disabled fill) with disabled text.
  * Applied after the menu item classes so it wins over them.
  */
-export const selectOptionVariants = cva([
+export const selectOptionVariants: (props?: ClassProp | undefined) => string = cva([
   'data-[selected]:not-data-[disabled]:bg-fill-selected',
   'data-[selected]:not-data-[disabled]:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
   'data-[selected]:not-data-[disabled]:data-[highlighted]:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
@@ -23,7 +24,7 @@ export const selectOptionVariants = cva([
 ]);
 
 /** Trailing check of the chosen option, at the menu end position. Secondary text; disabled colour. */
-export const selectCheckVariants = cva('ml-auto inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled animate-pop [&_svg]:size-icon-sm');
+export const selectCheckVariants: (props?: ClassProp | undefined) => string = cva('ml-auto inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled animate-pop [&_svg]:size-icon-sm');
 
 /**
  * The select trigger is the field family, as Input. variant outline (default) is a field with a 1px border edge; soft is a
@@ -33,7 +34,7 @@ export const selectCheckVariants = cva('ml-auto inline-flex shrink-0 items-cente
  * Invalid is the danger edge. Disabled is a colour (surface-muted fill, disabled text, subtle edge), not opacity.
  * size keeps the field heights: xs 32, sm 36, md 40 (default), lg 44.
  */
-export const selectTriggerVariants = cva([
+export const selectTriggerVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva([
   'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none transition-control',
   // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
   'data-[invalid]:inset-ring-0 disabled:inset-ring-0',

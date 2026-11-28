@@ -1,9 +1,9 @@
 import { Monitor, Palette, Smartphone, Tablet } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../tabs/tabs.tsx';
 import { SegmentedControl, SegmentedControlItem } from './segmented-control.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'segmented-control',
   render: props => (
     <SegmentedControl aria-label="View" defaultValue="prototype" {...props}>
@@ -44,3 +44,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

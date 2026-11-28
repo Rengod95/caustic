@@ -1,10 +1,10 @@
 import { SlidersHorizontal } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { NumberField } from '../number-field/number-field.tsx';
 import { Popover, PopoverDescription } from './popover.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'popover',
   render: props => (
     <div className="grid justify-items-start gap-10">
@@ -35,3 +35,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

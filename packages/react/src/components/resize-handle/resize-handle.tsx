@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, type ComponentProps, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, type ComponentProps, type KeyboardEvent, type PointerEvent, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { resizeHandleLineVariants, resizeHandleVariants } from './resize-handle.variants.ts';
@@ -50,7 +50,7 @@ const preventSelect = (e: Event) => e.preventDefault();
 export function ResizeHandle({
   orientation, value, defaultValue, min, max, step = 8, largeStep = 32, resetValue, reverse = false, label, formatValueText, controls,
   disabled = false, onValueChange, onResizeStart, onResizeEnd, className, onKeyDown, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture, onDoubleClick, ...props
-}: ResizeHandleProps) {
+}: ResizeHandleProps): JSX.Element {
   const axis = orientation ?? 'vertical';
   const clamp = (n: number) => Math.round(Math.min(max, Math.max(min, n)));
   const [raw, setRaw] = useControllableState({ value, defaultValue: defaultValue ?? min, onChange: onValueChange });

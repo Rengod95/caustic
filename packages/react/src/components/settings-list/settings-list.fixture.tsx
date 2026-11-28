@@ -1,5 +1,5 @@
 import { BLOCK_RADII, GAPS, SIZES, VARIANTS } from '../../lib/common-props.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Button } from '../button/button.tsx';
 import { Input } from '../input/input.tsx';
@@ -13,7 +13,7 @@ const LAYOUTS = ['inline', 'stacked'] as const;
 const pick = <T extends string>(value: unknown, candidates: readonly T[], fallback: T): T =>
   candidates.find(candidate => candidate === value) ?? fallback;
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'settings-list',
   render: props => {
     const disabled = props.disabled === true;
@@ -85,3 +85,4 @@ export default defineFixture({
   },
   examples: {},
 });
+export default fixture;

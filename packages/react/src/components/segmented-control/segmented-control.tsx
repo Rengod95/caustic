@@ -1,6 +1,6 @@
 'use client';
 import * as R from '@radix-ui/react-radio-group';
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
@@ -39,7 +39,7 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
 export function SegmentedControl({
   value, defaultValue = '', onValueChange, onKeyDown, size = 'md', variant = 'solid', radius,
   orientation = 'horizontal', disabled = false, className, children, ...props
-}: SegmentedControlProps) {
+}: SegmentedControlProps): JSX.Element {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const ref = useRef<HTMLDivElement>(null);
   // The checked segment's box. The thumb is drawn there once measured; null until then, so nothing slides in on mount.
@@ -106,7 +106,7 @@ export interface SegmentedControlItemProps extends Omit<ComponentProps<typeof R.
   children?: ReactNode;
 }
 
-export function SegmentedControlItem({ icon, count, className, children, ...props }: SegmentedControlItemProps) {
+export function SegmentedControlItem({ icon, count, className, children, ...props }: SegmentedControlItemProps): JSX.Element {
   const ctx = useContext(SegCtx);
   // An icon-only segment (an icon and no children) takes the compact inline padding.
   const compact = icon != null && children == null;

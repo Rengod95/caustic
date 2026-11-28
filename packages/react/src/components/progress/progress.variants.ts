@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { subtleEdgeClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // Progress on foundation 2.0 (FOUNDATION colour and elevation, D8): a known amount only (busy work with no amount is LoadingIndicator; the former
 // Meter is kind="meter"). layout is the inner shape: bar (horizontal track) or ring. tone is the status colour of the fill; neutral is the ink (surface-inverse), so ordinary progress is ink and
@@ -8,7 +9,7 @@ import { subtleEdgeClass } from '../../lib/common-props.ts';
 // outline = the tone edge on a bar, or the tone edge as the ring track, no fill; ghost = no track. The fill keeps the
 // tone's solid. No radius or shadow axis: D8 gives those only to cards, chips, buttons and floating panels. A bar is
 // radius sm and a ring is full. Ring sizes step the ring and its stroke (xs 12, sm 14, md 20, lg 28).
-export const progressVariants = cva('relative overflow-hidden', {
+export const progressVariants: (props?: ({ layout?: "ring" | "bar" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('relative overflow-hidden', {
   variants: {
     layout: { bar: 'block w-full rounded-sm', ring: 'inline-block shrink-0 rounded-full' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
@@ -46,7 +47,7 @@ export const progressVariants = cva('relative overflow-hidden', {
 });
 
 // --cs-progress is the value (a registered <percentage>, so the ring can transition it; see progressRingIndicator).
-export const progressIndicator = cva('block h-full w-(--cs-progress) rounded-[inherit] transition-[width] duration-base ease-standard', {
+export const progressIndicator: (props?: ({ tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('block h-full w-(--cs-progress) rounded-[inherit] transition-[width] duration-base ease-standard', {
   variants: {
     tone: { neutral: 'bg-surface-inverse', success: 'bg-success-solid', warning: 'bg-warning-solid', danger: 'bg-danger-solid', info: 'bg-info-solid' },
   },
@@ -54,7 +55,7 @@ export const progressIndicator = cva('block h-full w-(--cs-progress) rounded-[in
 
 // Ring track: solid = fill-pressed; soft = the tone wash; outline = the tone edge; ghost = no track (the arc alone).
 // Stroke: xs / sm 1.5px, md / lg 2px (the former Spinner's hairlines).
-export const progressRingTrack = cva('absolute inset-0 rounded-[inherit] border-solid', {
+export const progressRingTrack: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined; variant?: "outline" | "soft" | "solid" | "subtle" | "ghost" | null | undefined } & ClassProp) | undefined) => string = cva('absolute inset-0 rounded-[inherit] border-solid', {
   variants: {
     size: { xs: 'border-[1.5px]', sm: 'border-[1.5px]', md: 'border-2', lg: 'border-2' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
@@ -82,7 +83,7 @@ export const progressRingTrack = cva('absolute inset-0 rounded-[inherit] border-
 // Ring arc: neutral = the ink (surface-inverse), a hue = its status solid. The whole ring is masked clockwise from 12 o'clock to the
 // value (the mask only reads alpha; the colour var is any opaque token). The value is the registered --cs-progress, so a change
 // sweeps the arc (duration-base) instead of jumping.
-export const progressRingIndicator = cva('absolute inset-0 rounded-[inherit] border-solid [mask-image:conic-gradient(var(--cs-color-surface-inverse)_var(--cs-progress),transparent_0)] transition-[--cs-progress] duration-base ease-standard', {
+export const progressRingIndicator: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined; tone?: "success" | "warning" | "info" | "danger" | "neutral" | null | undefined } & ClassProp) | undefined) => string = cva('absolute inset-0 rounded-[inherit] border-solid [mask-image:conic-gradient(var(--cs-color-surface-inverse)_var(--cs-progress),transparent_0)] transition-[--cs-progress] duration-base ease-standard', {
   variants: {
     size: { xs: 'border-[1.5px]', sm: 'border-[1.5px]', md: 'border-2', lg: 'border-2' },
     tone: { neutral: 'border-surface-inverse', success: 'border-success-solid', warning: 'border-warning-solid', danger: 'border-danger-solid', info: 'border-info-solid' },

@@ -1,8 +1,8 @@
 import { Calendar, MoveHorizontal, MoveVertical } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { PickerTrigger, PickerTriggerChevron } from './picker-trigger.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'picker-trigger',
   render: props => (
     <PickerTrigger aria-label="Theme" leading={<Calendar />} trailing={<PickerTriggerChevron />} placeholder="Choose a theme" {...props}>
@@ -26,3 +26,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

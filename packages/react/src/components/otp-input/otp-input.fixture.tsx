@@ -1,8 +1,8 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Field } from '../field/field.tsx';
 import { OtpInput } from './otp-input.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'otp-input',
   render: props => <OtpInput aria-label="Verification code" {...props} />,
   examples: {
@@ -15,3 +15,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

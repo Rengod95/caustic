@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { ScrollArea, type ScrollAreaProps } from './scroll-area.tsx';
 
 const rows = Array.from({ length: 20 }, (_, i) => `Layer ${i + 1}`);
@@ -24,10 +24,11 @@ function Frame(props: ScrollAreaProps) {
   );
 }
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'scroll-area',
   render: props => <Frame {...(props as ScrollAreaProps)} />,
   examples: {
     vertical: () => <Frame scrollbar="always" fade label="Layers" />,
   },
 });
+export default fixture;

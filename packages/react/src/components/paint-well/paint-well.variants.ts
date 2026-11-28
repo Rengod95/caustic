@@ -1,12 +1,13 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /**
  * The paint row and its message: a bare column (variant ghost, the default). Common props this row supports: solid, soft
  * and outline put the row on a 6px-inset panel (surface.raised with a subtle hairline, surface.muted, or the border
  * hairline); radius shapes that panel, and it has no visible effect on the bare ghost column. The paint itself never changes.
  */
-export const paintWellVariants = cva('flex min-w-0 flex-col gap-8', {
+export const paintWellVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined } & ClassProp) | undefined) => string = cva('flex min-w-0 flex-col gap-8', {
   variants: {
     variant: {
       solid: 'bg-surface-raised p-6 inset-ring inset-ring-border-subtle',
@@ -20,7 +21,7 @@ export const paintWellVariants = cva('flex min-w-0 flex-col gap-8', {
 });
 
 /** Well, hex and alpha (or Detach) in one row; the row is the height of the Input at that size (xs 32, sm 36, md 40, lg 44) and the gap steps with it (8, 8, 10, 12). */
-export const paintWellRowVariants = cva('grid grid-cols-[auto_1fr_auto] items-center', {
+export const paintWellRowVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('grid grid-cols-[auto_1fr_auto] items-center', {
   variants: { size: { xs: 'h-field-xs gap-8', sm: 'h-field-sm gap-8', md: 'h-field-md gap-10', lg: 'h-field-lg gap-12' } },
   defaultVariants: { size: 'md' },
 });
@@ -30,13 +31,13 @@ export const paintWellRowVariants = cva('grid grid-cols-[auto_1fr_auto] items-ce
  * fields), always a square, sm radius. It sits flush with the field's top and bottom edge lines (the inset keeps it a touch
  * lighter than the field so it does not read as a second, bigger control). Round 5 (owner 2026-11-28).
  */
-export const paintWellSwatchVariants = cva('shrink-0 rounded-sm', {
+export const paintWellSwatchVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('shrink-0 rounded-sm', {
   variants: { size: { xs: 'size-24', sm: 'size-28', md: 'size-32', lg: 'size-36' } },
   defaultVariants: { size: 'md' },
 });
 
 /** The alpha column steps with the field: 64, 68, 72, 80 (room for "100" and the % suffix at each type step). */
-export const paintWellAlphaVariants = cva('', {
+export const paintWellAlphaVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('', {
   variants: { size: { xs: 'w-64', sm: 'w-paint-well-sm', md: 'w-paint-well-md', lg: 'w-80' } },
   defaultVariants: { size: 'md' },
 });
@@ -47,7 +48,7 @@ export const paintWellAlphaVariants = cva('', {
  * fields), the Badge (link icon and the token path, in the parent family) and Detach inside at its end. Disabled is
  * colour; readOnly keeps the look and sets aria-busy.
  */
-export const paintWellTokenVariants = cva([
+export const paintWellTokenVariants: (props?: ClassProp | undefined) => string = cva([
   'col-span-2 flex h-full min-w-0 items-center gap-4 rounded-md bg-surface-muted pl-4 pr-2 inset-ring inset-ring-border',
   'data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:inset-ring-border-subtle',
   'data-[disabled]:[&_[data-slot^=badge]]:text-text-disabled',
@@ -57,4 +58,4 @@ export const paintWellTokenVariants = cva([
  * The error message (owner 2026-10-28): one thin row in a box, no glyph. danger.soft fill with a 1px danger.border edge,
  * the fields' md radius, 8px inline and 2px block padding around hint text in danger.text (22px, a control-sm row).
  */
-export const paintWellMessageVariants = cva('animate-rise flex min-h-control-sm items-center rounded-md bg-danger-wash px-8 py-2 text-caption text-danger-text inset-ring inset-ring-danger-edge');
+export const paintWellMessageVariants: (props?: ClassProp | undefined) => string = cva('animate-rise flex min-h-control-sm items-center rounded-md bg-danger-wash px-8 py-2 text-caption text-danger-text inset-ring inset-ring-danger-edge');

@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { sizeNoneClass } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 // A layout primitive: it always stretches to its container (horizontal = the full width, vertical = the full height of the
 // flex or grid row it sits in). The look axes are only the line strength and thickness; there is no tone, radius or shadow.
@@ -8,7 +9,7 @@ import { sizeNoneClass } from '../../lib/common-props.ts';
 //   size     line thickness (xs 0.5px, sm and md 1px, lg 2px) and the label type and gap
 //   spacing  the space kept on both sides across the line (above and below a horizontal rule, left and right of a vertical one):
 //            none 0, xs 4, sm 8, md 12, lg 16, xl 24
-export const separatorVariants = cva('shrink-0', {
+export const separatorVariants: (props?: ({ orientation?: "horizontal" | "vertical" | null | undefined; labeled?: boolean | null | undefined; variant?: "outline" | "soft" | "solid" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | "xl" | null | undefined; spacing?: "md" | "none" | "sm" | "lg" | "xs" | "xl" | null | undefined } & ClassProp) | undefined) => string = cva('shrink-0', {
   variants: {
     orientation: {
       horizontal: 'w-full',
@@ -51,7 +52,7 @@ export const separatorVariants = cva('shrink-0', {
 });
 
 /** The two flexible lines either side of a label: the same colour and thickness as a plain rule. */
-export const separatorLineVariants = cva('flex-1', {
+export const separatorLineVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('flex-1', {
   variants: {
     variant: { solid: 'bg-border', soft: 'bg-border-subtle', outline: 'bg-border-strong' },
     size: { xs: 'h-[0.5px]', sm: 'h-px', md: 'h-px', lg: 'h-2' },
@@ -61,6 +62,6 @@ export const separatorLineVariants = cva('flex-1', {
 
 /** The label reads as a section heading (owner 2026-10-28, proposal A): uppercase with the caption tracking, like a
  *  SectionHeader eyebrow; the size keeps its type step and the root's text.tertiary. */
-export const separatorLabelVariants = cva('uppercase tracking-[var(--cs-text-caption-tracking)]');
+export const separatorLabelVariants: (props?: ClassProp | undefined) => string = cva('uppercase tracking-[var(--cs-text-caption-tracking)]');
 
 export type SeparatorVariantProps = VariantProps<typeof separatorVariants>;

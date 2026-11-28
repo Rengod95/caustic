@@ -1,10 +1,10 @@
 import { Plus } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Button } from '../button/button.tsx';
 import { SegmentedControl, SegmentedControlItem } from '../segmented-control/segmented-control.tsx';
 import { SectionHeader, SectionHeaderLink, type SectionHeaderProps } from './section-header.tsx';
 
-export default defineFixture({
+const fixture: Fixture = defineFixture({
   id: 'section-header',
   render: props => (
     <SectionHeader
@@ -40,3 +40,4 @@ export default defineFixture({
     ),
   },
 });
+export default fixture;

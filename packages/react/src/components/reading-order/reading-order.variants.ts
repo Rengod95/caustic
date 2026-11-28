@@ -1,11 +1,12 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass } from '../../lib/common-props.ts';
+import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
+import type { ClassProp } from '../../lib/cva-types.ts';
 
 /** The sequence: an ordered list with a 2px gap and no list styling. */
-export const readingOrderVariants = cva('m-0 grid list-none gap-2 p-0 font-ui');
+export const readingOrderVariants: (props?: ClassProp | undefined) => string = cva('m-0 grid list-none gap-2 p-0 font-ui');
 
 /** The li wrapper carries no styling. */
-export const readingOrderItemVariants = cva('');
+export const readingOrderItemVariants: (props?: ClassProp | undefined) => string = cva('');
 
 /**
  * The control: a row of 20px / 1fr / auto with an 8px gap, a grab cursor and no text selection.
@@ -17,7 +18,7 @@ export const readingOrderItemVariants = cva('');
  * rows (null when unset keeps rounded-sm); size steps the row height and type (md = menu-item 30 / ui-dense, today).
  * The warning state belongs to one row (ReadingOrderItem warning), not to the list.
  */
-export const readingOrderRowVariants = cva(
+export const readingOrderRowVariants: (props?: ({ variant?: "outline" | "soft" | "solid" | "ghost" | null | undefined; radius?: BlockRadius | null | undefined; size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva(
   [
     'group grid w-full cursor-grab touch-none select-none grid-cols-[var(--cs-icon-lg)_1fr_auto] items-center gap-8 rounded-sm border-0 px-8 text-left font-ui text-text outline-none',
     'transition-[background-color,opacity] duration-quick ease-out focus-visible:shadow-focus',
@@ -39,11 +40,11 @@ export const readingOrderRowVariants = cva(
 );
 
 /** Position badge: an 18px circle in mono; the warning tint flags a row that reads out of visual order. */
-export const readingOrderIndexVariants = cva(
+export const readingOrderIndexVariants: (props?: ClassProp | undefined) => string = cva(
   'grid size-control-compact-xs place-items-center rounded-full bg-fill-pressed text-caption font-semibold tabular-nums text-text group-data-[warning]:bg-warning-wash group-data-[warning]:text-warning-text',
 );
 
-export const readingOrderLabelVariants = cva('min-w-0 truncate text-text');
+export const readingOrderLabelVariants: (props?: ClassProp | undefined) => string = cva('min-w-0 truncate text-text');
 
 /** Grip glyph: 14px, tertiary, decorative. */
-export const readingOrderHandleVariants = cva('size-icon-sm flex-none justify-self-end stroke-[1.75] text-text-tertiary');
+export const readingOrderHandleVariants: (props?: ClassProp | undefined) => string = cva('size-icon-sm flex-none justify-self-end stroke-[1.75] text-text-tertiary');
