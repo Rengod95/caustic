@@ -47,7 +47,7 @@ export const choiceGroupVariants: VariantFn<ChoiceGroupVariantAxes> = cva('grid 
 
 // The question: the voice serif, 4px more under it than between the items, so the items group under it (10px question
 // to the first answer against 6px between answers). It spans every column.
-export const choiceGroupQuestionVariants: StaticVariantFn = cva('col-span-full mb-4 font-voice text-prose text-text');
+export const choiceGroupQuestionVariants: StaticVariantFn = cva('col-span-full mb-4 font-ui text-prose text-text');
 
 type ChoiceGroupCardVariantAxes = {
   variant?: Variant;
