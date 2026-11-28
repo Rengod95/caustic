@@ -8,7 +8,7 @@ import { radiusClass, subtleEdgeClass } from '../../lib/common-props.ts';
 export const gradientStripVariants = cva(
   'relative mx-10 mt-6 mb-20 touch-none select-none rounded-sm data-[disabled]:pointer-events-none',
   {
-    variants: { barSize: { xs: 'h-20', sm: 'h-24', md: 'h-gradient-bar-md', lg: 'h-32' } },
+    variants: { barSize: { xs: 'h-20', sm: 'h-24', md: 'h-gradient-track-md', lg: 'h-32' } },
     defaultVariants: { barSize: 'md' },
   },
 );

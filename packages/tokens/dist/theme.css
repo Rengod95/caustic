@@ -347,7 +347,7 @@
   --spacing-tool-call-max-h: var(--cs-size-tool-call-max-h);
   --spacing-pin-stroke-sm: var(--cs-size-pin-stroke-sm);
   --spacing-pin-stroke-lg: var(--cs-size-pin-stroke-lg);
-  --spacing-gradient-bar-md: var(--cs-size-gradient-bar-md);
+  --spacing-gradient-track-md: var(--cs-size-gradient-track-md);
   --spacing-stop-handle: var(--cs-size-stop-handle);
   --spacing-kbd-icon-xs: var(--cs-size-kbd-icon-xs);
   --spacing-kbd-icon-md: var(--cs-size-kbd-icon-md);
@@ -359,7 +359,7 @@
   --spacing-otp-caret-lg: var(--cs-size-otp-caret-lg);
   --spacing-paint-well-sm: var(--cs-size-paint-well-sm);
   --spacing-paint-well-md: var(--cs-size-paint-well-md);
-  --spacing-severity-bar: var(--cs-size-severity-bar);
+  --spacing-severity-w: var(--cs-size-severity-w);
   --spacing-order-badge: var(--cs-size-order-badge);
   --spacing-slider-track-lg: var(--cs-size-slider-track-lg);
   --spacing-level-w: var(--cs-size-level-w);

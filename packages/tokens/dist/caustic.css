@@ -718,7 +718,7 @@
   --cs-size-tool-call-max-h: 320px;
   --cs-size-pin-stroke-sm: 3px;
   --cs-size-pin-stroke-lg: 5px;
-  --cs-size-gradient-bar-md: 26px;
+  --cs-size-gradient-track-md: 26px;
   --cs-size-stop-handle: 18px;
   --cs-size-kbd-icon-xs: 11px;
   --cs-size-kbd-icon-md: 13px;
@@ -730,7 +730,7 @@
   --cs-size-otp-caret-lg: 26px;
   --cs-size-paint-well-sm: 68px;
   --cs-size-paint-well-md: 72px;
-  --cs-size-severity-bar: 3px;
+  --cs-size-severity-w: 3px;
   --cs-size-order-badge: 18px;
   --cs-size-slider-track-lg: 18px;
   --cs-size-level-w: 3px;
