@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, type Context } from 'react';
 import type { Tone, Variant } from './common-props.ts';
 
 /**
@@ -12,7 +12,7 @@ export interface ToneScope {
   variant: Variant;
 }
 
-export const ToneScopeContext = createContext<ToneScope | null>(null);
+export const ToneScopeContext: Context<ToneScope | null> = createContext<ToneScope | null>(null);
 
 /** The scope a control sits in, or null outside any coloured container. */
 export function useToneScope(): ToneScope | null {

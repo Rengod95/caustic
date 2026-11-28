@@ -12,7 +12,7 @@ interface RovingOptions {
  * Keyboard navigation for an in-place list whose items take focus: arrows (wrapping), Home, End,
  * typeahead on the label text, Escape and Tab. Returns the onKeyDown handler for the list container.
  */
-export function useRovingItems({ selector, onEscape, onTab, onKeyDown }: RovingOptions) {
+export function useRovingItems({ selector, onEscape, onTab, onKeyDown }: RovingOptions): (e: KeyboardEvent<HTMLDivElement>) => void {
   const typed = useRef({ text: '', timer: 0 });
   return (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);

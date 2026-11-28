@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, type ReactNode, type JSX } from 'react';
 import type { IconEmphasis } from './types.ts';
 
 const EmphasisContext = createContext<IconEmphasis | undefined>(undefined);
@@ -11,7 +11,7 @@ export interface IconEmphasisProviderProps {
 }
 
 /** Sets the emphasis of the icons inside, so a container (a pressed toolbar item, the current nav row) can fill its glyph. */
-export function IconEmphasisProvider({ value, children }: IconEmphasisProviderProps) {
+export function IconEmphasisProvider({ value, children }: IconEmphasisProviderProps): JSX.Element {
   const outer = useContext(EmphasisContext);
   return <EmphasisContext.Provider value={value ?? outer}>{children}</EmphasisContext.Provider>;
 }

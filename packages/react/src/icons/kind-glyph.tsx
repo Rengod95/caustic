@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps, JSX } from 'react';
 import { cn } from '../lib/cn.ts';
 import { categoryKey, categoryMarkClass, type CategoryKind } from '../lib/category.ts';
 import { kindGlyphVariants, type KindGlyphSize } from './kind-glyph.variants.ts';
@@ -28,7 +28,7 @@ export interface KindGlyphProps extends Omit<ComponentProps<'svg'>, 'children'> 
 }
 
 /** A plugin kind as a small line glyph: 1px strokes in currentColor, round caps and joins. */
-export function KindGlyph({ kind, size, colored = true, title, className, ...props }: KindGlyphProps) {
+export function KindGlyph({ kind, size, colored = true, title, className, ...props }: KindGlyphProps): JSX.Element {
   const labelled = title !== undefined;
   return (
     <svg

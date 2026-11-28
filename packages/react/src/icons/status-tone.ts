@@ -5,7 +5,7 @@
 /** The five status tones. neutral is the quiet ink orb. */
 export type StatusTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 
-export const toneMap = {
+export const toneMap: { readonly success: "success"; readonly ready: "success"; readonly connected: "success"; readonly confirmed: "success"; readonly valid: "success"; readonly on: "success"; readonly ok: "success"; readonly done: "success"; readonly passed: "success"; readonly warning: "warning"; readonly expiring: "warning"; readonly 'needs-key': "warning"; readonly noKey: "warning"; readonly noModels: "warning"; readonly pending: "warning"; readonly degraded: "warning"; readonly danger: "danger"; readonly error: "danger"; readonly failed: "danger"; readonly rejected: "danger"; readonly expired: "danger"; readonly missing: "danger"; readonly missingKey: "danger"; readonly unavailable: "danger"; readonly info: "info"; readonly running: "info"; readonly syncing: "info"; readonly checking: "info"; readonly neutral: "neutral"; readonly unchecked: "neutral"; readonly off: "neutral"; readonly orphaned: "neutral"; readonly idle: "neutral"; readonly unknown: "neutral" } = {
   // success
   success: 'success', ready: 'success', connected: 'success', confirmed: 'success', valid: 'success', on: 'success', ok: 'success', done: 'success', passed: 'success',
   // warning

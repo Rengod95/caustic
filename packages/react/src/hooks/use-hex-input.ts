@@ -43,7 +43,7 @@ export interface HexInputOptions {
  * hex parser and sanitizer. It is not a component: spread `inputProps` on an Input with prefix="#" and add `hexInputClass`.
  * `invalid` is the Input's invalid flag (the passed flag or an invalid draft in release mode).
  */
-export function useHexInput(o: HexInputOptions) {
+export function useHexInput(o: HexInputOptions): { invalid: boolean; dirty: boolean; inputProps: { value: string; readOnly: boolean; spellCheck: boolean; autoComplete: string; onChange: (e: ChangeEvent<HTMLInputElement>) => void; onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void; onBlur: () => void } } {
   const { onDraftChange } = o;
   const cv = useCommittedValue<string>({
     value: o.value, defaultValue: o.defaultValue ?? '', onValueChange: o.onValueChange,

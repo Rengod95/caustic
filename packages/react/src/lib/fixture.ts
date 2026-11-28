@@ -18,7 +18,7 @@ export interface Fixture {
 /** A render that also wants the part events: they are merged under the root props. */
 export const withParts = (render: (props: Record<string, unknown>) => ReactNode): Fixture['render'] => (props, parts = {}) => render({ ...parts, ...props });
 
-export const defineFixture = (f: Fixture) => f;
+export const defineFixture = (f: Fixture): Fixture => f;
 
 /** The props without the given keys, for a fixture that leaves one of the harness-injected props unset. */
 export function without(props: Record<string, unknown>, ...keys: string[]): Record<string, unknown> {

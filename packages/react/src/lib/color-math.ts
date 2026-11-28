@@ -2,10 +2,10 @@
 export interface Rgb { r: number; g: number; b: number }
 export interface Hsv { h: number; s: number; v: number }
 
-export const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
-export const round = (n: number, digits = 2) => { const m = 10 ** digits; return Math.round(n * m) / m; };
+export const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
+export const round = (n: number, digits = 2): number => { const m = 10 ** digits; return Math.round(n * m) / m; };
 
-export const isHex = (v: string) => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 6, 8].includes(v.length);
+export const isHex = (v: string): boolean => /^[0-9a-fA-F]+$/.test(v) && [3, 4, 6, 8].includes(v.length);
 
 /** Parses 3, 4, 6 or 8 hex digits into rgb (0-255) and alpha (0-100). Returns null when invalid. */
 export function parseHex(hex: string): (Rgb & { a: number }) | null {
@@ -41,7 +41,7 @@ export function hsvToRgb({ h, s, v }: Hsv): Rgb {
   return { r: (r + m) * 255, g: (g + m) * 255, b: (b + m) * 255 };
 }
 
-export const hsvToHex = (hsv: Hsv) => rgbToHex(hsvToRgb(hsv));
+export const hsvToHex = (hsv: Hsv): string => rgbToHex(hsvToRgb(hsv));
 
 /** Hex digits (3, 4, 6, 8) to hsv, or null. */
 export function hexToHsv(hex: string): Hsv | null {
@@ -50,4 +50,4 @@ export function hexToHsv(hex: string): Hsv | null {
 }
 
 /** CSS color for hex digits plus alpha 0-100. */
-export const cssColor = (hex: string, alpha = 100) => (alpha >= 100 ? `#${hex}` : `color-mix(in oklab, #${hex} ${round(alpha, 1)}%, transparent)`);
+export const cssColor = (hex: string, alpha = 100): string => (alpha >= 100 ? `#${hex}` : `color-mix(in oklab, #${hex} ${round(alpha, 1)}%, transparent)`);

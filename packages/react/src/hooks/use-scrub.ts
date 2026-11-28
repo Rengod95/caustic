@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
  * Drag-to-scrub for numeric labels. Every 2px of horizontal travel is one step;
  * Shift multiplies by 10, Alt by 0.1. Pure maths is exported for unit tests.
  */
-export function scrubValue(start: number, dx: number, step: number, mods: { shift?: boolean; alt?: boolean }) {
+export function scrubValue(start: number, dx: number, step: number, mods: { shift?: boolean; alt?: boolean }): number {
   const m = mods.shift ? 10 : mods.alt ? 0.1 : 1;
   const next = start + Math.round(dx / 2) * step * m;
   return Math.round(next * 1000) / 1000;
@@ -17,7 +17,7 @@ export interface ScrubOptions {
   onCancel?: (() => void) | undefined;
 }
 
-export function useScrub(get: () => number, set: (v: number) => void, step = 1, options: ScrubOptions = {}) {
+export function useScrub(get: () => number, set: (v: number) => void, step = 1, options: ScrubOptions = {}): { scrubbing: boolean; handlers: { onPointerDown: (e: PointerEvent<HTMLElement>) => void; onPointerMove: (e: PointerEvent<HTMLElement>) => void; onPointerUp: (e: PointerEvent<HTMLElement>) => void; onPointerCancel: (e: PointerEvent<HTMLElement>) => void } } {
   const origin = useRef<{ x: number; v: number; moved: boolean } | null>(null);
   const [scrubbing, setScrubbing] = useState(false);
   const opts = useRef(options); opts.current = options;

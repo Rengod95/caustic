@@ -14,7 +14,7 @@ export interface PresenceEntry<T> {
  * `event.target === event.currentTarget`); a guard drops it after `duration-slow` if no animation ends. Pair with
  * `useFlip` so the rows after it slide up once it is gone.
  */
-export function usePresence<T>(items: readonly T[], keyOf: (item: T) => string) {
+export function usePresence<T>(items: readonly T[], keyOf: (item: T) => string): { entries: PresenceEntry<T>[]; exited: (key: string) => void } {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   const shown = useRef<PresenceEntry<T>[]>([]);
   const gone = useRef(new Set<string>());

@@ -1,9 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import type { ClassProp } from '../lib/cva-types.ts';
 
 // KindGlyph (2.0). The drawing is a 12-unit grid scaled to the icon size: xs 12, sm 14, md 16, lg 20 (FOUNDATION 크기:
 // 아이콘 12, 14, 16, 20). The stroke stays 1px on screen at every size (non-scaling-stroke on each path, kind-glyph.tsx),
 // so a bigger box draws a bigger shape with the same line. inline-block with align-middle keeps the glyph centred in a line of text.
-export const kindGlyphVariants = cva('inline-block shrink-0 align-middle', {
+export const kindGlyphVariants: (props?: ({ size?: "md" | "sm" | "lg" | "xs" | null | undefined } & ClassProp) | undefined) => string = cva('inline-block shrink-0 align-middle', {
   variants: {
     size: {
       xs: 'size-icon-xs',

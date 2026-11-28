@@ -29,7 +29,7 @@ function place(node: HTMLElement): { x: number; y: number } {
  * The move runs on the `translate` property with `duration-base` and `ease-in-out`, through the Web Animations API, so the
  * items need no transition class and their own `transition-control` stays untouched.
  */
-export function useFlip(root: RefObject<HTMLElement | null>, items: string, idAttr: string, enabled = true) {
+export function useFlip(root: RefObject<HTMLElement | null>, items: string, idAttr: string, enabled = true): void {
   const last = useRef(new Map<string, { x: number; y: number }>());
   // No dependency list: runs after every commit, compares with the positions the previous commit left.
   useLayoutEffect(() => {

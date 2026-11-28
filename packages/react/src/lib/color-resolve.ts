@@ -24,7 +24,7 @@ export function resolveCssColor(css: string, scope: Element | null): (Rgb & { a:
   return { r, g, b, a: Math.round((a / 255) * 100) };
 }
 
-export const resolveCssHex = (css: string, scope: Element | null) => {
+export const resolveCssHex = (css: string, scope: Element | null): string | null => {
   const rgb = resolveCssColor(css, scope);
   return rgb ? rgbToHex(rgb) : null;
 };

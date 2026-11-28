@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type Dispatch, type SetStateAction } from 'react';
 import { useControllableState } from './use-controllable-state.ts';
 
 /** empty: blank text on a field that is not mixed; syntax: the text does not parse; range: parsed but rejected by `check` (release only). */
@@ -44,7 +44,7 @@ export interface CommittedValueOptions<T> {
  * is reverted silently; in release mode it stays, marks the field invalid and is reported through onDraftChange.
  * A blank draft on a mixed field keeps the mixed value. While readOnly or disabled the field raises no event.
  */
-export function useCommittedValue<T>(options: CommittedValueOptions<T>) {
+export function useCommittedValue<T>(options: CommittedValueOptions<T>): { current: T | null; setCurrent: (next: T | ((prev: T | null) => T | null) | null) => void; draft: string; setDraft: Dispatch<SetStateAction<string>>; error: CommittedValueError | null; release: boolean; inert: boolean; /** True while the text is an invalid draft or `invalid` is set. */ invalid: boolean; /** True while an edit differs from the committed value (data-dirty). */ dirty: boolean; /** The text to show: blank while mixed and not edited (the placeholder shows the mixed label). */ text: string; read: (raw: string) => { value: T | null; error: CommittedValueError | null }; commit: (raw?: string) => void; commitValue: (v: T) => void; revert: () => void; change: (raw: string) => void; keyDown: (e: KeyboardEvent<HTMLElement>) => void; blur: () => void; clear: () => void } {
   const { parse, format, sanitize, check, normalize, commitMode = 'live', mixed = false, readOnly = false, disabled = false, invalid = false, onDraftChange } = options;
   const release = commitMode === 'release';
   const [current, setCurrent] = useControllableState<T | null>({
