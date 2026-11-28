@@ -115,7 +115,7 @@ export const primitives = {
 const both = spec => [spec, spec];
 const statusTones = { success: 'green', warning: 'yellow', danger: 'coral', info: 'blue' };
 export const categoryHues = ['green', 'yellow', 'coral', 'blue', 'purple', 'cobalt', 'teal', 'orange', 'pink'];
-/** The 77 semantic tokens: name → [light spec, dark spec] */
+/** The semantic tokens: name → [light spec, dark spec]. */
 export const semantic = {
   bg: ['gray-100', 'gray-900'],
   'bg-sunken': ['gray-200', 'gray-950'],
