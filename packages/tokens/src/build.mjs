@@ -376,7 +376,7 @@ const SURFACE_RULE = Object.entries(UNDER).filter(([, classes]) => classes.lengt
   return `:where(${classes.map(c => `[class~="${c}"]`).join(', ')}) {\n${decl.join('\n')}\n}`;
 }).join('\n');
 
-const css = `/* ${T.meta.name} foundation ${T.meta.version} — tokens. Generated; edit foundation/tokens.mjs. */
+const css = `/* ${T.meta.name} foundation ${T.meta.version} — tokens. Generated; edit packages/tokens/src/tokens.mjs, then run pnpm tokens. */
 @property --${P}-spin { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 @property --${P}-progress { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 

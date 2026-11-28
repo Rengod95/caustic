@@ -1,4 +1,4 @@
-/* Caustic foundation 0.1.0 — tokens. Generated; edit foundation/tokens.mjs. */
+/* Caustic foundation 0.1.0 — tokens. Generated; edit packages/tokens/src/tokens.mjs, then run pnpm tokens. */
 @property --cs-spin { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 @property --cs-progress { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 
