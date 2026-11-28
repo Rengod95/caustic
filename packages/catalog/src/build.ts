@@ -533,7 +533,42 @@ const noteOf = (notes: Record<string, string>, key: string) => (Object.hasOwn(no
 
 /** Compound part exports matched to slots by name (Name + PascalCase(slot)). A part's parent is the export of the nearest
  *  ancestor slot that has one, or the main export. Exports that match no slot are listed without a slot or parent. */
-function deriveParts(name: string, slots: CatalogSlot[], exports: string[]): CatalogPart[] {
+/** For each part export, the export it is most often nested directly inside (nearest enclosing JSX element that is an
+ *  export of the same component), counted over every .tsx file of the folder, fixtures included. */
+function nestingParents(id: string, exports: string[]): Map<string, string> {
+  const dir = join(componentsDir, id);
+  const counts = new Map<string, Map<string, number>>();
+  const known = new Set(exports);
+  for (const f of readdirSync(dir).filter(n => n.endsWith('.tsx'))) {
+    const sf = sourceFile(join(dir, f));
+    const tagOf = (n: ts.Node): string | undefined => {
+      const el = ts.isJsxElement(n) ? n.openingElement : ts.isJsxSelfClosingElement(n) ? n : undefined;
+      return el !== undefined && ts.isIdentifier(el.tagName) ? el.tagName.text : undefined;
+    };
+    const visit = (n: ts.Node, ancestor: string | undefined) => {
+      const tag = tagOf(n);
+      let next = ancestor;
+      if (tag !== undefined && known.has(tag)) {
+        if (ancestor !== undefined && ancestor !== tag) {
+          const m = counts.get(tag) ?? new Map<string, number>();
+          m.set(ancestor, (m.get(ancestor) ?? 0) + 1);
+          counts.set(tag, m);
+        }
+        next = tag;
+      }
+      ts.forEachChild(n, c => visit(c, next));
+    };
+    visit(sf, undefined);
+  }
+  const out = new Map<string, string>();
+  for (const [tag, m] of counts) {
+    const best = [...m].sort((a, b) => b[1] - a[1])[0];
+    if (best !== undefined) out.set(tag, best[0]);
+  }
+  return out;
+}
+
+function deriveParts(name: string, slots: CatalogSlot[], exports: string[], nesting: Map<string, string>): CatalogPart[] {
   const bySlot = new Map<string, CatalogSlot>();
   for (const s of slots) if (!bySlot.has(s.slot)) bySlot.set(s.slot, s);
   const slotByExport = new Map<string, CatalogSlot>();
@@ -554,10 +589,11 @@ function deriveParts(name: string, slots: CatalogSlot[], exports: string[]): Cat
     if (exp === name || !/^[A-Z]/.test(exp)) continue;
     const s = slotByExport.get(exp);
     if (s) {
-      const parent = parentOf(s.slot);
+      const parent = parentOf(s.slot) ?? nesting.get(exp);
       parts.push({ name: exp, slot: s.slot, el: s.el, ...(parent !== undefined ? { parent } : {}), required: !s.optional, description: '' });
     } else {
-      parts.push({ name: exp, slot: '', el: '', required: false, description: '' });
+      const parent = nesting.get(exp);
+      parts.push({ name: exp, slot: '', el: '', ...(parent !== undefined ? { parent } : {}), required: false, description: '' });
     }
   }
   return parts;
@@ -601,7 +637,7 @@ function deriveComponent(id: string, entry: CatalogEntry, api: Map<string, RawPr
   const axes = cvaAxes(program, files);
   checkNotes(id, entry, api, axes);
   const slots = slotsOf(id, files);
-  const parts = deriveParts(name, slots, exports);
+  const parts = deriveParts(name, slots, exports, nestingParents(id, exports));
 
   // Events: the on* functions that are custom props, and the HTML handlers the entry documents. Parts first, the main
   // export last so that it wins.

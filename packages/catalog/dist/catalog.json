@@ -1249,6 +1249,7 @@
           "name": "AccordionItem",
           "slot": "item",
           "el": "any",
+          "parent": "Accordion",
           "required": true,
           "description": ""
         },
@@ -1256,6 +1257,7 @@
           "name": "AccordionTrigger",
           "slot": "trigger",
           "el": "any",
+          "parent": "AccordionItem",
           "required": true,
           "description": ""
         },
@@ -1263,6 +1265,7 @@
           "name": "AccordionContent",
           "slot": "content",
           "el": "div",
+          "parent": "AccordionItem",
           "required": true,
           "description": ""
         },
@@ -5409,6 +5412,7 @@
           "name": "BreadcrumbItem",
           "slot": "item",
           "el": "a",
+          "parent": "Breadcrumb",
           "required": true,
           "description": ""
         },
@@ -5416,6 +5420,7 @@
           "name": "BreadcrumbEllipsis",
           "slot": "ellipsis",
           "el": "any",
+          "parent": "Breadcrumb",
           "required": true,
           "description": ""
         },
@@ -5423,6 +5428,7 @@
           "name": "BreadcrumbCurrent",
           "slot": "current",
           "el": "span",
+          "parent": "Breadcrumb",
           "required": true,
           "description": ""
         }
@@ -6086,6 +6092,7 @@
           "name": "ButtonGroupSeparator",
           "slot": "separator",
           "el": "span",
+          "parent": "ButtonGroup",
           "required": true,
           "description": ""
         }
@@ -8653,6 +8660,7 @@
           "name": "CardHeader",
           "slot": "header",
           "el": "div",
+          "parent": "Card",
           "required": true,
           "description": ""
         },
@@ -8660,6 +8668,7 @@
           "name": "CardIcon",
           "slot": "icon",
           "el": "span",
+          "parent": "CardHeader",
           "required": true,
           "description": ""
         },
@@ -8667,6 +8676,7 @@
           "name": "CardHeading",
           "slot": "heading",
           "el": "div",
+          "parent": "CardHeader",
           "required": true,
           "description": ""
         },
@@ -8674,6 +8684,7 @@
           "name": "CardTitle",
           "slot": "title",
           "el": "span",
+          "parent": "CardHeading",
           "required": true,
           "description": ""
         },
@@ -8681,6 +8692,7 @@
           "name": "CardDescription",
           "slot": "description",
           "el": "span",
+          "parent": "CardHeading",
           "required": true,
           "description": ""
         },
@@ -8688,6 +8700,7 @@
           "name": "CardTrailing",
           "slot": "trailing",
           "el": "div",
+          "parent": "CardHeader",
           "required": true,
           "description": ""
         },
@@ -8695,6 +8708,7 @@
           "name": "CardBody",
           "slot": "body",
           "el": "div",
+          "parent": "Card",
           "required": true,
           "description": ""
         },
@@ -8702,6 +8716,7 @@
           "name": "CardFooter",
           "slot": "footer",
           "el": "div",
+          "parent": "Card",
           "required": true,
           "description": ""
         },
@@ -8709,6 +8724,7 @@
           "name": "CardMeta",
           "slot": "meta",
           "el": "a",
+          "parent": "CardFooter",
           "required": true,
           "description": ""
         },
@@ -8716,6 +8732,7 @@
           "name": "CardSpacer",
           "slot": "spacer",
           "el": "span",
+          "parent": "CardFooter",
           "required": true,
           "description": ""
         }
@@ -9084,6 +9101,7 @@
           "name": "ChangeDetailItem",
           "slot": "item",
           "el": "li",
+          "parent": "ChangeDetail",
           "required": true,
           "description": ""
         }
@@ -10701,6 +10719,7 @@
           "name": "ChoiceGroupItem",
           "slot": "item",
           "el": "button",
+          "parent": "ChoiceGroup",
           "required": true,
           "description": ""
         }
@@ -11250,6 +11269,7 @@
           "name": "ChoiceTilesItem",
           "slot": "item",
           "el": "button",
+          "parent": "ChoiceTiles",
           "required": true,
           "description": ""
         }
@@ -11691,6 +11711,7 @@
           "name": "CodeDiffComment",
           "slot": "comment",
           "el": "span",
+          "parent": "CodeDiffHunk",
           "required": true,
           "description": ""
         },
@@ -11698,6 +11719,7 @@
           "name": "CodeDiffHunk",
           "slot": "hunk",
           "el": "span",
+          "parent": "CodeDiff",
           "required": true,
           "description": ""
         },
@@ -11705,6 +11727,7 @@
           "name": "CodeDiffLine",
           "slot": "line",
           "el": "span",
+          "parent": "CodeDiffHunk",
           "required": true,
           "description": ""
         },
@@ -14225,6 +14248,7 @@
           "name": "ComboboxTile",
           "slot": "tile",
           "el": "span",
+          "parent": "ComboboxRow",
           "required": true,
           "description": ""
         }
@@ -17807,6 +17831,7 @@
           "name": "DialogClose",
           "slot": "close",
           "el": "any",
+          "parent": "Dialog",
           "required": false,
           "description": ""
         },
@@ -17814,6 +17839,7 @@
           "name": "DialogDescription",
           "slot": "description",
           "el": "any",
+          "parent": "DialogHeader",
           "required": true,
           "description": ""
         },
@@ -17821,6 +17847,7 @@
           "name": "DialogFooter",
           "slot": "footer",
           "el": "div",
+          "parent": "Dialog",
           "required": true,
           "description": ""
         },
@@ -17828,6 +17855,7 @@
           "name": "DialogHeader",
           "slot": "header",
           "el": "div",
+          "parent": "Dialog",
           "required": true,
           "description": ""
         },
@@ -17835,6 +17863,7 @@
           "name": "DialogTitle",
           "slot": "title",
           "el": "any",
+          "parent": "DialogHeader",
           "required": true,
           "description": ""
         }
@@ -19800,6 +19829,7 @@
           "name": "FloatingBarGroup",
           "slot": "group",
           "el": "span",
+          "parent": "FloatingBar",
           "required": true,
           "description": ""
         },
@@ -19807,6 +19837,7 @@
           "name": "FloatingBarItem",
           "slot": "item",
           "el": "button",
+          "parent": "FloatingBarGroup",
           "required": true,
           "description": ""
         },
@@ -19814,6 +19845,7 @@
           "name": "FloatingBarSeparator",
           "slot": "separator",
           "el": "span",
+          "parent": "FloatingBar",
           "required": true,
           "description": ""
         }
@@ -23435,6 +23467,7 @@
           "name": "LayerTreeItem",
           "slot": "",
           "el": "",
+          "parent": "LayerTree",
           "required": false,
           "description": ""
         }
@@ -24357,6 +24390,7 @@
           "name": "ListRow",
           "slot": "row",
           "el": "li",
+          "parent": "List",
           "required": true,
           "description": ""
         },
@@ -24371,6 +24405,7 @@
           "name": "ListGroupHeading",
           "slot": "group-heading",
           "el": "div",
+          "parent": "ListGroup",
           "required": true,
           "description": ""
         },
@@ -24378,6 +24413,7 @@
           "name": "ListGroupFooter",
           "slot": "group-footer",
           "el": "div",
+          "parent": "ListGroup",
           "required": true,
           "description": ""
         },
@@ -24385,6 +24421,7 @@
           "name": "ListAddRow",
           "slot": "add-row",
           "el": "li",
+          "parent": "List",
           "required": true,
           "description": ""
         },
@@ -25035,6 +25072,7 @@
           "name": "ListDescriptionRow",
           "slot": "row",
           "el": "div",
+          "parent": "ListDescription",
           "required": true,
           "description": ""
         }
@@ -26083,6 +26121,7 @@
           "name": "MenuItem",
           "slot": "item",
           "el": "any",
+          "parent": "MenuGroup",
           "required": true,
           "description": ""
         },
@@ -26090,6 +26129,7 @@
           "name": "MenuHeading",
           "slot": "heading",
           "el": "div",
+          "parent": "MenuGroup",
           "required": true,
           "description": ""
         },
@@ -26097,6 +26137,7 @@
           "name": "MenuGroup",
           "slot": "",
           "el": "",
+          "parent": "Menu",
           "required": false,
           "description": ""
         },
@@ -26104,6 +26145,7 @@
           "name": "MenuSeparator",
           "slot": "separator",
           "el": "div",
+          "parent": "Menu",
           "required": true,
           "description": ""
         }
@@ -26447,6 +26489,7 @@
           "name": "MessageCode",
           "slot": "code",
           "el": "code",
+          "parent": "Message",
           "required": true,
           "description": ""
         }
@@ -27043,6 +27086,7 @@
           "name": "NavListGroup",
           "slot": "group",
           "el": "ul",
+          "parent": "NavList",
           "required": true,
           "description": ""
         },
@@ -27050,6 +27094,7 @@
           "name": "NavListItem",
           "slot": "item",
           "el": "li",
+          "parent": "NavListGroup",
           "required": true,
           "description": ""
         },
@@ -27057,6 +27102,7 @@
           "name": "NavListSubItem",
           "slot": "sub-item",
           "el": "li",
+          "parent": "NavListItem",
           "required": true,
           "description": ""
         }
@@ -29589,6 +29635,7 @@
           "name": "PickerTriggerChevron",
           "slot": "chevron",
           "el": "any",
+          "parent": "PickerTrigger",
           "required": false,
           "description": ""
         }
@@ -29827,6 +29874,7 @@
           "name": "PolicyFindingsSummary",
           "slot": "summary",
           "el": "div",
+          "parent": "PolicyFindings",
           "required": true,
           "description": ""
         },
@@ -29834,6 +29882,7 @@
           "name": "PolicyFindingsList",
           "slot": "list",
           "el": "ul",
+          "parent": "PolicyFindings",
           "required": true,
           "description": ""
         },
@@ -30315,6 +30364,7 @@
           "name": "PopoverDescription",
           "slot": "description",
           "el": "p",
+          "parent": "Popover",
           "required": true,
           "description": ""
         }
@@ -32331,6 +32381,7 @@
           "name": "RadioGroupItem",
           "slot": "item",
           "el": "button",
+          "parent": "RadioGroup",
           "required": true,
           "description": ""
         }
@@ -32650,6 +32701,7 @@
           "name": "ReadingOrderItem",
           "slot": "item",
           "el": "li",
+          "parent": "ReadingOrder",
           "required": true,
           "description": ""
         }
@@ -33483,6 +33535,7 @@
           "name": "SectionHeaderLink",
           "slot": "link",
           "el": "a",
+          "parent": "SectionHeader",
           "required": true,
           "description": ""
         }
@@ -33934,6 +33987,7 @@
           "name": "SegmentedControlItem",
           "slot": "item",
           "el": "any",
+          "parent": "SegmentedControl",
           "required": true,
           "description": ""
         }
@@ -34317,6 +34371,7 @@
           "name": "SelectOption",
           "slot": "option",
           "el": "any",
+          "parent": "SelectGroup",
           "required": true,
           "description": ""
         },
@@ -34331,6 +34386,7 @@
           "name": "SelectHeading",
           "slot": "heading",
           "el": "div",
+          "parent": "SelectGroup",
           "required": true,
           "description": ""
         },
@@ -35149,6 +35205,7 @@
           "name": "SettingsRow",
           "slot": "",
           "el": "",
+          "parent": "SettingsList",
           "required": false,
           "description": ""
         },
@@ -35156,6 +35213,7 @@
           "name": "SettingsNote",
           "slot": "",
           "el": "",
+          "parent": "SettingsRow",
           "required": false,
           "description": ""
         }
@@ -38187,6 +38245,7 @@
           "name": "StepperCount",
           "slot": "count",
           "el": "span",
+          "parent": "StepperHeader",
           "required": true,
           "description": ""
         },
@@ -38201,6 +38260,7 @@
           "name": "StepperTitle",
           "slot": "title",
           "el": "span",
+          "parent": "StepperHeader",
           "required": true,
           "description": ""
         }
@@ -40232,6 +40292,7 @@
           "name": "TabsList",
           "slot": "list",
           "el": "any",
+          "parent": "Tabs",
           "required": true,
           "description": ""
         },
@@ -40239,6 +40300,7 @@
           "name": "TabsTrigger",
           "slot": "trigger",
           "el": "any",
+          "parent": "TabsList",
           "required": true,
           "description": ""
         },
@@ -40246,6 +40308,7 @@
           "name": "TabsContent",
           "slot": "",
           "el": "",
+          "parent": "Tabs",
           "required": false,
           "description": ""
         }
@@ -41791,6 +41854,7 @@
           "name": "ThemeGalleryItem",
           "slot": "item",
           "el": "button",
+          "parent": "ThemeGallery",
           "required": true,
           "description": ""
         }
@@ -42515,6 +42579,7 @@
           "name": "TimelineItem",
           "slot": "item",
           "el": "li",
+          "parent": "Timeline",
           "required": true,
           "description": ""
         },
@@ -43494,6 +43559,7 @@
           "name": "ToggleGroupItem",
           "slot": "item",
           "el": "any",
+          "parent": "ToggleGroup",
           "required": true,
           "description": ""
         }
@@ -44060,6 +44126,7 @@
           "name": "ToolCallOutput",
           "slot": "output",
           "el": "pre",
+          "parent": "ToolCall",
           "required": true,
           "description": ""
         }
@@ -44879,6 +44946,7 @@
           "name": "WellCardHeader",
           "slot": "header",
           "el": "div",
+          "parent": "WellCard",
           "required": true,
           "description": ""
         },
@@ -44886,6 +44954,7 @@
           "name": "WellCardPanel",
           "slot": "panel",
           "el": "div",
+          "parent": "WellCard",
           "required": true,
           "description": ""
         },
@@ -44893,6 +44962,7 @@
           "name": "WellCardFooter",
           "slot": "footer",
           "el": "div",
+          "parent": "WellCard",
           "required": true,
           "description": ""
         }
