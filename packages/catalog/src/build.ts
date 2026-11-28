@@ -957,6 +957,10 @@ async function build() {
     const entry = entries.get(id);
     if (entry) components[id] = deriveComponent(id, entry, apis.get(id) ?? new Map<string, ExportApi>(), known, principles, program);
   }
+  // Descriptions taken from TSDoc reach catalog.json as well, so the same rules check every generated string of a component.
+  for (const c of Object.values(components)) {
+    problems.invalid.push(...wordingProblems(`component ${c.id}`, { props: c.props, exportProps: c.exportProps, events: c.events, parts: c.parts, slots: c.slots, variants: c.variants }));
+  }
   for (const c of Object.values(components)) for (const dep of c.uses) components[dep]?.usedBy.push(c.id);
   for (const c of Object.values(components)) c.usedBy.sort();
 
