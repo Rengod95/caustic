@@ -36,7 +36,7 @@ export const gridTracksFieldBox = cva('', {
 });
 // Tabular figures, so track sizes line up from row to row (1 and 10 share a width).
 export const gridTracksFieldInput = cva('tabular-nums', {
-  variants: { size: { xs: 'text-caption!', sm: 'text-small!', md: 'text-body!', lg: 'text-prose!' } },
+  variants: { size: { xs: 'text-caption', sm: 'text-small', md: 'text-body', lg: 'text-prose' } },
   defaultVariants: { size: 'md' },
 });
 

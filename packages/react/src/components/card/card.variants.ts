@@ -47,7 +47,7 @@ export const cardVariants = cva(
       radius: blockRadiusClass,
       shadow: shadowFlatClass,
       // flush: no gap and only the 1px edge as padding; the rows run to the line and the card clips them (a list card). divided: a hairline between direct children.
-      flush: { true: 'gap-0! overflow-hidden p-px!', false: '' },
+      flush: { true: 'gap-0 overflow-hidden p-px', false: '' },
       divided: { true: '[&>*+*]:border-t [&>*+*]:border-border-subtle', false: '' },
     },
     compoundVariants: [
@@ -83,9 +83,9 @@ export const cardFooterVariants = cva('flex flex-wrap items-center gap-8', {
       end: 'mt-4 justify-end',
       divided: [
         'mt-8 -mx-[calc(var(--spacing-inset-regular-x)-1px)] -mb-[calc(var(--spacing-inset-regular-y)-1px)] border-t border-border-subtle px-inset-regular-x py-12',
-        'group-data-[size=xs]/card:-mx-7 group-data-[size=xs]/card:-mb-7 group-data-[size=xs]/card:px-8',
+        'group-data-[size=xs]/card:-mx-card-bleed-xs group-data-[size=xs]/card:-mb-card-bleed-xs group-data-[size=xs]/card:px-8',
         'group-data-[size=sm]/card:-mx-[calc(var(--spacing-inset-compact-x)-1px)] group-data-[size=sm]/card:-mb-[calc(var(--spacing-inset-compact-y)-1px)] group-data-[size=sm]/card:px-inset-compact-x',
-        'group-data-[size=lg]/card:-mx-19 group-data-[size=lg]/card:-mb-19 group-data-[size=lg]/card:px-20',
+        'group-data-[size=lg]/card:-mx-card-bleed-lg group-data-[size=lg]/card:-mb-card-bleed-lg group-data-[size=lg]/card:px-20',
       ],
       block: 'mt-4 [&>*]:flex-1',
     },

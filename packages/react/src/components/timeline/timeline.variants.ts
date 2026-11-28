@@ -40,7 +40,7 @@ export const timelineRowVariants = cva(
       // rise: as timelineMarkerItemVariants (rows of the first paint stay still).
       rise: { true: 'animate-rise', false: '' },
       variant: {
-        solid: 'aria-selected:selected aria-selected:hover:bg-surface-inverse aria-selected:[--row-sub:color-mix(in_srgb,var(--cs-color-text-inverse)_75%,transparent)]',
+        solid: 'aria-selected:selected aria-selected:hover:bg-surface-inverse aria-selected:[--row-sub:var(--cs-color-text-inverse-secondary)]',
         subtle: 'aria-selected:bg-surface-muted aria-selected:hover:bg-surface-muted aria-selected:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         soft: 'aria-selected:bg-surface-muted aria-selected:hover:bg-surface-muted',
         outline: 'aria-selected:bg-transparent aria-selected:hover:bg-transparent aria-selected:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',

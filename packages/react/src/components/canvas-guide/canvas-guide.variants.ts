@@ -15,7 +15,7 @@ export const canvasGuideVariants = cva('pointer-events-none absolute top-(--rect
       smart: 'bg-category-pink',
       user: 'bg-info',
       measure: 'flex items-center justify-center bg-category-pink before:absolute before:bg-category-pink after:absolute after:bg-category-pink',
-      snap: 'size-7 -translate-x-1/2 -translate-y-1/2 before:absolute before:top-1/2 before:left-1/2 before:h-[1.5px] before:w-9 before:-translate-x-1/2 before:-translate-y-1/2 before:rotate-45 before:bg-category-pink after:absolute after:top-1/2 after:left-1/2 after:h-[1.5px] after:w-9 after:-translate-x-1/2 after:-translate-y-1/2 after:-rotate-45 after:bg-category-pink',
+      snap: 'size-canvas-handle -translate-x-1/2 -translate-y-1/2 before:absolute before:top-1/2 before:left-1/2 before:h-[1.5px] before:w-guide-arm before:-translate-x-1/2 before:-translate-y-1/2 before:rotate-45 before:bg-category-pink after:absolute after:top-1/2 after:left-1/2 after:h-[1.5px] after:w-guide-arm after:-translate-x-1/2 after:-translate-y-1/2 after:-rotate-45 after:bg-category-pink',
     },
     orientation: {
       horizontal: 'h-px w-(--rect-w)',
@@ -26,9 +26,9 @@ export const canvasGuideVariants = cva('pointer-events-none absolute top-(--rect
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
-    { kind: 'measure', orientation: 'horizontal', class: 'before:-top-4 before:left-0 before:h-9 before:w-px after:-top-4 after:right-0 after:h-9 after:w-px' },
-    { kind: 'measure', orientation: 'vertical', class: 'before:top-0 before:-left-4 before:h-px before:w-9 after:-left-4 after:bottom-0 after:h-px after:w-9' },
-    { kind: 'snap', class: 'h-7 w-7' },
+    { kind: 'measure', orientation: 'horizontal', class: 'before:-top-4 before:left-0 before:h-guide-arm before:w-px after:-top-4 after:right-0 after:h-guide-arm after:w-px' },
+    { kind: 'measure', orientation: 'vertical', class: 'before:top-0 before:-left-4 before:h-px before:w-guide-arm after:-left-4 after:bottom-0 after:h-px after:w-guide-arm' },
+    { kind: 'snap', class: 'h-canvas-handle w-canvas-handle' },
     { variant: 'soft', class: 'bg-border-strong before:bg-border-strong after:bg-border-strong' },
     { variant: 'outline', class: 'bg-border before:bg-border after:bg-border' },
     { variant: 'ghost', class: 'bg-transparent' },

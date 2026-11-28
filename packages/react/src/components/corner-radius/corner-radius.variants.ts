@@ -32,7 +32,7 @@ export const cornerRadiusCorners = cva('grid grid-cols-2 gap-8 animate-enter');
 
 // Top and left edges only, with a 6px top-left radius. The other corners mirror it.
 export const cornerRadiusGlyph = cva(
-  'block size-icon-xs rounded-tl-[3px] border-t-[1.5px] border-l-[1.5px] border-current text-text-tertiary group-data-disabled/corner-radius:text-text-disabled',
+  'block size-icon-xs rounded-tl-xs border-t-[1.5px] border-l-[1.5px] border-current text-text-tertiary group-data-disabled/corner-radius:text-text-disabled',
   {
     variants: { corner: { tl: '', tr: '-scale-x-100', bl: '-scale-y-100', br: '-scale-100' } },
     defaultVariants: { corner: 'tl' },

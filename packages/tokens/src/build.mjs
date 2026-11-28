@@ -327,6 +327,8 @@ const themeBlock = theme => {
   for (const i of [1, 2, 3]) out.push(v(`spectrum-${i}`, `var(--${P}-color-category-${SPECTRUM[i - 1]})`));
   out.push(`  /* semantic: ${theme} */`);
   for (const [name, spec] of Object.entries(T.themes[theme])) out.push(v(`color-${kebab(name)}`, FILLS.includes(name) ? `var(--${onVar(name, 'bg')})` : cssColor(theme, spec)));
+  // A tint of the current text colour, for a control that sits on any face (a chip's remove button): alpha lives here.
+  out.push(v('color-tint-hover', 'color-mix(in oklab, currentColor 12%, transparent)'), v('color-tint-pressed', 'color-mix(in oklab, currentColor 20%, transparent)'));
   out.push('  /* opaque interaction fills over each surface (see FILLS) */');
   for (const f of FILLS) for (const u of Object.keys(UNDER)) out.push(`  --${onVar(f, u)}: ${opaqueOver(theme, f, u)};`);
   for (const [k, s] of Object.entries(T.elevation[theme])) out.push(v(`elevation-${k}`, s));
@@ -540,6 +542,7 @@ function tailwindTheme() {
     L.push(`  --${ns}-*: initial;`);
   L.push('', '  /* color: semantic tokens only (primitives are not exposed) */');
   for (const name of Object.keys(T.themes.light)) add(`color-${kebab(name)}`, `var(--${P}-color-${kebab(name)})`);
+  add('color-tint-hover', `var(--${P}-color-tint-hover)`); add('color-tint-pressed', `var(--${P}-color-tint-pressed)`);
   L.push('', '  /* radius */');
   for (const k of Object.keys(T.radius)) add(`radius-${k}`, `var(--${P}-radius-${k})`);
   add('radius-window', `var(--${P}-studio-window-radius)`); add('radius-panel', `var(--${P}-studio-panel-radius)`);

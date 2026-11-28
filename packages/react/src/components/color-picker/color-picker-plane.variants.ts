@@ -40,7 +40,7 @@ export const colorPickerPlaneThumbVariants = cva(
     variants: {
       thumbSize: {
         xs: 'size-icon-xs group-active/plane:size-icon-md',
-        sm: 'size-icon-sm group-active/plane:size-18',
+        sm: 'size-icon-sm group-active/plane:size-plane-thumb-active',
         md: 'size-icon-md group-active/plane:size-icon-lg',
         lg: 'size-icon-lg group-active/plane:size-icon-xl',
       },
