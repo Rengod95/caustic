@@ -175,7 +175,7 @@ function ContrastPage() {
       </Section>
       <Section title="Thresholds">
         <Bullets items={[
-          'Only the core text and the labels on fills fail the build: primary, secondary and tertiary text on the surfaces they are used on, the label on the primary button and on a status fill, and code on a diff line, each at 4.5:1.',
+          'These pairs fail the build, each at 4.5:1: primary, secondary and tertiary text on the surfaces they are used on (including a selected or pressed row), the label on the primary button, the label on a status fill (including the canvas selection label), info text on the canvas ruler band, code on a diff line, initials on a category mark (avatar), and the canvas smart guide label.',
           'Every other pair is measured and reported as a warning without failing the build: status text on its wash and on surfaces, syntax colors on the code surface, text on sunken and selected rows, ink on category faces (4.5:1), and status marks, category marks and the focus ring (3:1).',
           'A new color pairing needs a rule in tokens.mjs before it ships. Components use color only through tokens.',
         ]} />

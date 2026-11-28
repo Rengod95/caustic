@@ -236,15 +236,15 @@ export const densityDesktop = {
 // fallbacks for a page that does not load fonts.css.
 export const font = {
   ui: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
-  // There is one sans for everything people read; voice stays as a name for the reserve components and reads the sans.
+  // There is one sans for everything people read; voice is an alias of ui, kept for the agent components.
   voice: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
-  // serif: display text over imagery (ColorTile). System serifs only, no web font: Korean falls to a Myeongjo face.
+  // serif: display text of ColorTile only. Newsreader and Noto Serif KR lead the stack but are not self-hosted; an app that wants them loads them itself, otherwise the stack falls to a system serif (a Myeongjo face for Korean).
   serif: '"Newsreader", "Noto Serif KR", "Iowan Old Style", "Palatino Linotype", Palatino, "AppleMyungjo", "Nanum Myeongjo", Georgia, "Times New Roman", serif',
   mono: '"Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace',
 };
 
 // The web fonts: import @caustic/tokens/fonts.css before any other stylesheet. It declares only the self-hosted faces (fontFaces) and
-// makes no remote request. fontHref is the Google Fonts URL for Geist, Geist Mono, Newsreader and Noto Serif KR; an app that wants
+// makes no remote request. fontHref is the Google Fonts URL for Geist and Geist Mono; an app that wants
 // those faces puts it in a <link>, fonts.css never imports it.
 export const fontHref = 'https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap';
 // Self-hosted faces. `src` is relative to dist/fonts.css; Vite and other bundlers resolve and copy the file. The

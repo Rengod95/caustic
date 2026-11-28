@@ -32,8 +32,8 @@ material). When this file and the CLI disagree, the CLI wins.
 | Category | `category-<color>` (dot or tile), `-face`, `-ink` | for dots, tiles and chips that tell categories apart. Put the name beside a dot in `text` |
 | Type | `text-caption`, `text-small`, `text-body`, `text-prose`, `text-title-sm`, `text-title`, `text-title-lg`, `text-stat`, `text-display`, `text-code-sm`, `text-code` | one role sets size, line height, tracking and weight together |
 | Family | `font-ui`, `font-mono`; `font-medium`, `font-semibold` | one sans for all readable text; mono only for real code. Elsewhere inherit the parent family and use `tabular-nums` to line up digits |
-| Space | `p-*`, `gap-*`, `m-*` on the scale `0 2 4 6 8 10 12 14 16 20 24 28 32 36 40 44 48 56 64 80 96`; the number is the pixel value (`p-8` is 8px) | named insets: `px-inset-regular-x` `py-inset-regular-y`, `px-inset-compact-x` `py-inset-compact-y`; `gap-xs` to `gap-2xl` |
-| Size | `h-control-{xs…2xl}`, `h-field-{xs,sm,md,lg}`, `size-icon-{xs…xl}` | match the control scale rather than fixed heights |
+| Space | `p-*`, `gap-*`, `m-*` on the scale `0 2 4 6 8 10 12 14 16 20 24 28 32 36 40 44 48 56 64 80 96`; the number is the pixel value (`p-8` is 8px) | named insets: `px-inset-regular-x` `py-inset-regular-y`, `px-inset-compact-x` `py-inset-compact-y`; `gap-gap-xs` to `gap-gap-2xl`, `p-pad-card`, `p-pad-panel`, `p-pad-page`, `px-pad-control-x` |
+| Size | `h-control-{xs…2xl}`, `h-field-{xs,sm,md,lg}`, `size-icon-{xs…xl}` (12, 14, 16, 20, 24) | match the control scale rather than fixed heights |
 | Radius | `rounded-{xs,sm,md,lg,xl,full}` (`rounded-none` for square) | inner radius = outer radius - inset; never larger inside smaller |
 | Shadow | `shadow-edge` (1px line instead of a border), `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-focus` | resting things use the edge line, floating things one elevation; never both |
 | Motion | `duration-{quick,swift,base,gentle,slow}`, `ease-{standard,out,in-out,drawer,in}`, springs `ease-{snappy,spring} duration-{snappy,spring}` | see Motion below |
@@ -46,9 +46,13 @@ in the sans family.
 
 - **One depth cue per surface.** A resting card, list or input has the 1px edge line (`shadow-edge`) and no shadow. A
   floating thing (toolbar, popover, menu, toast, sheet, dialog) has one elevation shadow and no edge line.
-- **Agent light** (`agent-rim`, `orb`, `shimmer`, `spectrum-fill`, `spectrum-line`): only in components the catalog
-  flags as agent (`flags.agent` in `show --depth api`), where the agent is present, working or waiting. Never as
-  decoration or a brand gradient. Do not mark agent things with colour, shadow or motion of your own.
+- **Agent light.** The only effect that represents an agent is the glow beam: a thin spectrum line on the straight
+  bottom edge of the chat input that moves while a turn runs, stops and turns the warning colour while the turn waits
+  for approval, and is not drawn when idle. The bottom edge of a running tool chip and the line under a loading header
+  use the same light. Everywhere else, do not mark an agent with colour, shadow, light or motion of your own, and never
+  use it as decoration or a brand gradient. The utilities `agent-rim`, `orb`, `shimmer`, `spectrum-fill` and
+  `spectrum-line` are for catalog components flagged agent (`flags.agent` in `show --depth api`); do not apply them
+  to your own elements.
 - **Ink first, one primary action per region.** The default `Button` is ink (neutral solid) and is the one primary
   action. Secondary actions use `variant="outline"`, quiet ones `variant="ghost"`. A destructive confirm is
   `tone="danger"`.

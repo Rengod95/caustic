@@ -119,7 +119,9 @@ The build checks every pair in `contrastRules` (`packages/tokens/src/tokens.mjs`
 
 ## Typography
 
-**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (loaded directly from `@caustic/tokens/fonts.css`). Use Geist Mono only for code. Numbers, names, and value cells that are not code inherit the parent typeface (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
+**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (loaded directly from `@caustic/tokens/fonts.css`). Use Geist Mono only for code (`font-mono`). Numbers, names, and value cells that are not code inherit the parent typeface (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
+
+Two more family utilities are shipped but are not for general text. `font-voice` is an alias of `font-ui` (the same stack) kept for the agent components; write `font-ui` in new code. `font-serif` (Newsreader, then Noto Serif KR, then system serifs) is only for the display text of `ColorTile`; an app that wants those two faces loads them itself, and without them the stack falls to a system serif.
 
 **Styles.** There are two groups and eleven styles. Weights come in three values: 400, 500, and 600.
 
@@ -147,24 +149,26 @@ The build checks every pair in `contrastRules` (`packages/tokens/src/tokens.mjs`
 
 **Spacing.** The name is the px value (`p-12` is 12px). The scale is 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, and 96. Steps are 2px up to 16, 4px up to 48, and 8px or more above that. A value not on the list has no class, so a mismatched value shows up immediately.
 
-**Semantic spacing.**
+**Semantic spacing.** Each token is a spacing step, so the Tailwind utility is the property prefix followed by the full token name: `gap-gap-md`, `p-pad-card`, `px-pad-control-x`. The repeated word is expected (`gap-` is the property, `gap-md` the token). A component's `gap` prop takes the short names (`xs`, `sm`, and so on) and draws these utilities.
 
-| Name | Value | Used for |
-|---|---|---|
-| `gap-xs` | 4 | Icon and text |
-| `gap-sm` | 8 | Items within a line |
-| `gap-md` | 12 | Groups within a card |
-| `gap-lg` | 16 | Cards and blocks |
-| `gap-xl` | 24 | Sections |
-| `gap-2xl` | 32 | Large areas of a screen |
-| `pad-control-x` / `-y` | 8 / 4 | Buttons, input fields |
-| `pad-card` | 12 | Cards, row groups |
-| `pad-panel` | 16 | Panels, dialogs |
-| `pad-page` | 24 | Screens such as settings |
+| Token | Value | Utility | Used for |
+|---|---|---|---|
+| `gap-xs` | 4 | `gap-gap-xs` | Icon and text |
+| `gap-sm` | 8 | `gap-gap-sm` | Items within a line |
+| `gap-md` | 12 | `gap-gap-md` | Groups within a card |
+| `gap-lg` | 16 | `gap-gap-lg` | Cards and blocks |
+| `gap-xl` | 24 | `gap-gap-xl` | Sections |
+| `gap-2xl` | 32 | `gap-gap-2xl` | Large areas of a screen |
+| `pad-control-x` / `-y` | 8 / 4 | `px-pad-control-x` / `py-pad-control-y` | Buttons, input fields |
+| `pad-card` | 12 | `p-pad-card` | Cards, row groups |
+| `pad-panel` | 16 | `p-pad-panel` | Panels, dialogs |
+| `pad-page` | 24 | `p-pad-page` | Screens such as settings |
 
 **Line widths.** Use 0.5, 1, 1.5, and 2px only as line widths (hairlines, inset lines, icon strokes). Do not use them as spacing. Icon strokes are 1. Markers are shapes, not lines, and are sized on the size scale: severity bars, slider level marks, constraint pins, and dial ticks may be 3 to 5px.
 
-**Radius.** There are seven tokens: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. Cards use `radius-md`.
+**Radius.** There are seven general tokens: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. Cards use `radius-md`.
+
+Five more tokens belong to application shells and are not values of the `radius` prop: `rounded-window` 32, `rounded-panel` 22, `rounded-toolbar` 14, `rounded-toolbar-item` 10, and `rounded-toast` 22. They are concentric: the window radius minus the window inset (10) is the panel radius, and the toolbar radius minus the toolbar padding (4) is the toolbar item radius.
 
 - **One vocabulary, which is the token name.** A component's `radius` prop accepts only `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Do not add new values.
 - **Shared maps.** `RADII`, `radiusClass` and `blockRadiusClass` in `lib/common-props.ts` define the values and their classes; each value draws the token of its own name (`md` draws `rounded-md`). A container or composite uses `BlockRadius` and `blockRadiusClass`. A component writes its own map only for a value that really draws something else, as a spread over the shared one. The exception is a concentric map, where an inner part's corner is derived from the outer radius (the items of `segmented-control`, the rows of `breadcrumb`); it maps each outer value to the inner token and stays separate.
@@ -177,14 +181,17 @@ The build checks every pair in `contrastRules` (`packages/tokens/src/tokens.mjs`
 - The concentric radius rule still applies. Do not nest a larger radius inside a smaller one.
 
 **Sizes.**
-- Icons: 12, 14, 16, 20.
-- Controls: `control-xs` 20 (chips), `-sm` 24, `-md` 28, `-lg` 32, `-xl` 40.
-- List rows: `row-sm` 28, `row-md` 32, `row-lg` 36, `row-xl` 40. Table rows use `row-md`.
+- Icons: `icon-xs` 12, `-sm` 14, `-md` 16, `-lg` 20, `-xl` 24 (`size-icon-xl` is for large empty-state and picker glyphs).
+- Controls: `control-xs` 20 (chips), `-sm` 24, `-md` 28, `-lg` 32, `-xl` 40, `-2xl` 48. A component's `size` name does not equal the token name: a `md` button is `control-lg` (32). The table in section 5 below lists the pixel heights per family.
+- Fields: `field-xs` 32, `-sm` 36, `-md` 40, `-lg` 44. Under `data-density="desktop"` fields take the control scale (24, 28, 32, 40).
+- Compact variants: `control-compact-*` and `field-compact-*` are the heights under `data-density="compact"`.
+- List rows: `row-sm` 28, `row-md` 32, `row-lg` 36, `row-xl` 40, `row-2xl` 44. Table rows use `row-md`.
+- Minimum pointer target: `hit-min` 24.
 - Settings rows: height 44, side padding 16, 40 between sections.
 
 ## Depth
 
-**Surfaces are opaque, and there is one way to show depth.** Do not use translucent surfaces or `backdrop-filter`. Resting elements use `shadow-edge`, and floating elements use one elevation shadow. Do not use both together.
+**Surfaces are opaque, and there is one way to show depth.** Do not use translucent surfaces or `backdrop-filter`. The `glass`, `glass-ultrathin`, `glass-thin` and `glass-thick` utilities are historical names for solid floating surfaces: a flat fill (`surface` for ultrathin and thin, `surface-raised` for thick and the default) plus one elevation shadow, set with `glass-shadow-sm`, `-md` or `-lg`. The `blur-*` scale (`control`, `ultrathin`, `thin`, `regular`, `thick`, `overlay`) is shipped for consumers who need it but is not part of this design language; do not use it in components. Resting elements use `shadow-edge`, and floating elements use one elevation shadow. Do not use both together.
 
 | Shadow | Used for |
 |---|---|
@@ -251,7 +258,7 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 - **What moves.** Animate `transform`, `opacity`, `scale`, and `translate`, plus colors on controls. Never use `transition: all`. A collapsing height uses the measured height variable of the primitive.
 - **Utilities.** `transition-control` is the one transition list for interactive controls: color, background, border, outline, text-decoration color, fill, stroke, box-shadow, and opacity at `quick`, and scale and translate on the spring so a release eases back. `transition-thumb` is the list for a switch thumb: translate and width on the snappy spring, background color at `quick`. `press` applies the press scale on `:active` when the control is enabled and motion is allowed.
 - **Springs in CSS.** The token build turns each spring into a `linear()` easing and its settle time, emitted as `ease-<name>` and `duration-<name>`, so the two always pair.
-- **No overshoot.** Nothing passes its target. The only exception is directly manipulated inputs (`slider`, `switch`), which may overshoot softly through the `ease-spring-soft` easing token and never through any other curve. `slider` uses that token for its thumb press.
+- **No overshoot.** Nothing passes its target. The only exception is directly manipulated inputs, which may overshoot softly through the `ease-spring-soft` easing token (`cubic-bezier(0.34, 1.9, 0.64, 1)`, about 15%) and never through any other curve. Today only the `slider` thumb press uses it; the `switch` thumb moves on the critically damped `snappy` spring.
 
 ## Stacking order
 
@@ -294,7 +301,7 @@ This is the style props specification for components. Each component's cva confi
 | `gap` | `auto` `none` `xs` `sm` `md` `lg` `xl` | Components that arrange several items (radio groups, tabs, lists, choice groups, and list-like components such as tag input) must have it. `auto` is the component's default spacing, matched to its size and direction. The other values are semantic spacing tokens (0, 4, 8, 12, 16, 24). Don't add it where spacing would break the shape, such as a stepper rail whose items are joined by a line |
 | `shadow` | `none` `sm` `md` `lg` | Same as the elevation shadows in the "Depth" table. **Add it only to floating components (dialog, popover, menu, toast, floating-bar, date-picker, sheet, tooltip, canvas-comment, and the popups of select, combobox and color-picker) and to card and surface components (side-panel, card, well-card, choice-tiles, theme-gallery, property-stack, stack-row, calendar, agent-request, and accordion).** Controls, editors, and canvas markers have no shadow prop. A shadow that belongs to a row or part applies to that part |
 
-**2-1. `subtle` and `soft` (decided 2026-11-25).** The five values are ordered from strongest to weakest emphasis: `solid`, `subtle`, `soft`, `outline`, `ghost`.
+**2-1. `subtle` and `soft`.** The five values are ordered from strongest to weakest emphasis: `solid`, `subtle`, `soft`, `outline`, `ghost`.
 
 | Value | Surface | Border | Text |
 |---|---|---|---|
