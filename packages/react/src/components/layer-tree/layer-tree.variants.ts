@@ -43,7 +43,7 @@ export const layerTreeRowVariants = cva(
       variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
       size: {
         xs: 'h-control-sm text-caption',
-        sm: 'h-26 text-small font-medium',
+        sm: 'h-tree-row-sm text-small font-medium',
         md: 'h-control-md text-body',
         lg: 'h-control-lg text-body',
       },
@@ -110,7 +110,7 @@ export const layerTreeMarkVariants = cva('size-6 flex-none rounded-full spectrum
 export const layerTreeToggleVariants = cva(
   [
     'relative inline-flex size-icon-sm flex-none cursor-default items-center justify-center rounded-xs text-text-tertiary opacity-0 outline-none',
-    'transition-control before:absolute before:-inset-5 [&_svg]:size-full',
+    'transition-control before:absolute before:-inset-6 [&_svg]:size-full',
     'group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:shadow-focus',
     'group-data-[primary]:text-text',
   ],
@@ -138,7 +138,7 @@ export const layerTreeDropVariants = cva(
     // The enter offsets reset to rest: they inherit from a popover's enter modifiers, and the fade is opacity only.
     'animate-enter [--cs-enter-x:0] [--cs-enter-y:0] [--cs-enter-scale:1] pointer-events-none absolute right-6 -top-[calc(var(--spacing)*2.5)] h-2 rounded-xs',
     'left-[calc(var(--spacing)*6+var(--depth)*var(--cs-size-tree-indent))]',
-    'before:absolute before:-left-4 before:-top-3 before:size-8 before:rounded-full before:bg-surface before:content-[""]',
+    'before:absolute before:-left-4 before:-top-4 before:size-8 before:rounded-full before:bg-surface before:content-[""]',
     'data-[drop=after]:-bottom-[calc(var(--spacing)*2.5)] data-[drop=after]:top-auto',
     'bg-surface-inverse before:shadow-[inset_0_0_0_2px_var(--cs-color-surface-inverse)]',
   ],
@@ -148,7 +148,7 @@ export const layerTreeDropVariants = cva(
 export const layerTreeGhostVariants = cva(
   'glass glass-thick glass-shadow-4 pointer-events-none absolute left-(--ghost-x) top-(--ghost-y) z-10 flex items-center gap-6 rounded-sm px-10 text-text',
   {
-    variants: { size: { xs: 'h-control-sm text-caption', sm: 'h-26 text-small font-medium', md: 'h-control-md text-body', lg: 'h-control-lg text-body' } },
+    variants: { size: { xs: 'h-control-sm text-caption', sm: 'h-tree-row-sm text-small font-medium', md: 'h-control-md text-body', lg: 'h-control-lg text-body' } },
     defaultVariants: { size: 'md' },
   },
 );

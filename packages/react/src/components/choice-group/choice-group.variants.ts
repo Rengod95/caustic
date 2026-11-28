@@ -127,7 +127,7 @@ export const choiceGroupCardIndicatorVariants = cva(
 export const choiceGroupCardDescriptionVariants = cva('col-start-1 font-normal text-text-tertiary', {
   variants: {
     size: { xs: 'text-small', sm: 'text-small', md: 'text-small', lg: 'text-body' },
-    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse/75', tint: '' },
+    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse-secondary', tint: '' },
   },
   defaultVariants: { size: 'md', selection: 'invert' },
 });
@@ -139,7 +139,7 @@ export const choiceGroupPriceVariants = cva('col-span-full mt-6 text-title-lg ta
 });
 export const choiceGroupPriceUnitVariants = cva('ms-4 text-caption text-text-tertiary', {
   variants: {
-    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse/75', tint: '' },
+    selection: { invert: 'group-data-[state=checked]/choice:group-enabled/choice:text-text-inverse-secondary', tint: '' },
   },
   defaultVariants: { selection: 'invert' },
 });
@@ -213,7 +213,7 @@ export const choiceGroupAnswerDescriptionVariants = cva(
   {
     variants: {
       size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' },
-      selection: { invert: 'group-data-[state=checked]:text-text-inverse/75', tint: '' },
+      selection: { invert: 'group-data-[state=checked]:text-text-inverse-secondary', tint: '' },
     },
     defaultVariants: { size: 'md', selection: 'invert' },
   },

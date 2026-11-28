@@ -90,7 +90,7 @@ export const floatingBarIconVariants = cva('inline-flex items-center justify-cen
 
 // The shortcut hint shows only on demand (owner 2026-10-27, A): hover or keyboard focus on its item. It stays in the aria-label.
 export const floatingBarShortcutVariants = cva(
-  'pointer-events-none absolute right-3 bottom-2 text-code-sm transition-control opacity-0 group-hover/item:opacity-100 group-focus-visible/item:opacity-100',
+  'pointer-events-none absolute right-4 bottom-2 text-code-sm transition-control opacity-0 group-hover/item:opacity-100 group-focus-visible/item:opacity-100',
   {
     variants: { disabled: { true: 'text-text-disabled', false: 'text-text-tertiary' } },
     defaultVariants: { disabled: false },

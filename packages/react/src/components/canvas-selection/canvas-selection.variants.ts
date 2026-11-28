@@ -35,7 +35,7 @@ export const canvasSelectionVariants = cva('pointer-events-none absolute top-(--
 export type CanvasSelectionVariantProps = VariantProps<typeof canvasSelectionVariants>;
 
 /** A 7px square resize handle, centered on its corner or edge midpoint. Other sizes scale it about its centre. */
-export const canvasSelectionHandleVariants = cva('pointer-events-auto absolute size-7 rounded-xs border-[1.5px] border-current bg-canvas-handle', {
+export const canvasSelectionHandleVariants = cva('pointer-events-auto absolute size-canvas-handle rounded-xs border-[1.5px] border-current bg-canvas-handle', {
   variants: { size: { xs: 'scale-70', sm: 'scale-85', md: '', lg: 'scale-130' } },
   defaultVariants: { size: 'md' },
 });
@@ -56,7 +56,7 @@ export const canvasSelectionHandlePosition: Record<CanvasSelectionHandle, string
 
 /** Rotate handle: a 14px circle 26px above the top edge, joined to the box by a 12px stem. Other sizes scale the circle. */
 export const canvasSelectionRotateVariants = cva(
-  'pointer-events-auto absolute -top-26 left-1/2 size-icon-sm -translate-x-1/2 cursor-grab rounded-full bg-canvas-handle shadow-[0_0_0_1.5px_currentColor] after:absolute after:top-14 after:left-1/2 after:h-12 after:w-[1.5px] after:-translate-x-1/2 after:bg-current',
+  'pointer-events-auto absolute -top-rotate-handle-offset left-1/2 size-icon-sm -translate-x-1/2 cursor-grab rounded-full bg-canvas-handle shadow-[0_0_0_1.5px_currentColor] after:absolute after:top-14 after:left-1/2 after:h-12 after:w-[1.5px] after:-translate-x-1/2 after:bg-current',
   {
     variants: { size: { xs: 'scale-70', sm: 'scale-85', md: '', lg: 'scale-130' } },
     defaultVariants: { size: 'md' },

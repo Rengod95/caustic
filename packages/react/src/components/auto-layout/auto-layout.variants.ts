@@ -40,7 +40,7 @@ export const autoLayoutPreviewItem = cva(
   {
     variants: {
       // The three sample heights (not the common size axis).
-      height: { a: 'h-control-inline', b: 'h-40', c: 'h-18' },
+      height: { a: 'h-control-inline', b: 'h-40', c: 'h-auto-layout-h-c' },
       free: { true: 'absolute top-(--y) left-(--x)', false: '' },
     },
     defaultVariants: { height: 'a', free: false },

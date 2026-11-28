@@ -50,7 +50,7 @@ export const stepperItem = cva('relative min-w-0', {
   variants: {
     orientation: {
       horizontal: 'grid flex-1 basis-0 content-start gap-(--stepper-head-gap) data-[status=current]:in-data-compact:flex-none',
-      vertical: 'ps-[calc(var(--stepper-rail)+12px)] pb-[var(--stepper-vgap,var(--stepper-vgap-auto))] last:pb-0',
+      vertical: '[--stepper-text-inset:12px] ps-[calc(var(--stepper-rail)+var(--stepper-text-inset))] pb-[var(--stepper-vgap,var(--stepper-vgap-auto))] last:pb-0',
     },
   },
   defaultVariants: { orientation: 'horizontal' },

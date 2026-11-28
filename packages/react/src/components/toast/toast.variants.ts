@@ -82,7 +82,7 @@ export const toastMark = cva('grid flex-none place-items-center', {
     },
   },
   compoundVariants: [
-    { align: 'start', size: ['xs', 'sm', 'md'], className: 'h-18' },
+    { align: 'start', size: ['xs', 'sm', 'md'], className: 'h-toast-line' },
     { align: 'start', size: 'lg', className: 'h-20' },
   ],
   defaultVariants: { tone: 'success', align: 'start', size: 'md' },

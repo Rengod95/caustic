@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
 export const toolCallVariants = cva('grid min-w-0 grid-cols-[minmax(0,1fr)]');
 
 export const toolCallRowVariants = cva(
-  'group/row -mx-6 flex min-h-28 w-[calc(100%+12px)] min-w-0 items-center gap-6 rounded-sm px-6 text-left text-body text-text-secondary outline-none transition-control',
+  'group/row -mx-6 flex min-h-28 w-[calc(100%+var(--spacing)*12)] min-w-0 items-center gap-6 rounded-sm px-6 text-left text-body text-text-secondary outline-none transition-control',
   {
     variants: { toggle: { true: 'cursor-pointer hover:bg-fill-hover focus-visible:shadow-focus', false: '' } },
     defaultVariants: { toggle: false },
@@ -45,6 +45,6 @@ export const toolCallDetailVariants = cva('mb-6 ml-20 mt-2 grid min-w-0 grid-col
 
 /** Raw output: no fill, the code size step, 320px high at most; long lines wrap (even unbroken ones) and a tall output scrolls inside. */
 export const toolCallOutputVariants = cva(
-  'm-0 max-h-320 min-w-0 max-w-full overflow-x-hidden overflow-y-auto whitespace-pre-wrap rounded-sm bg-transparent py-4 text-code-sm text-text-secondary [overflow-wrap:anywhere] focus-visible:shadow-focus focus-visible:outline-none',
+  'm-0 max-h-tool-call-max-h min-w-0 max-w-full overflow-x-hidden overflow-y-auto whitespace-pre-wrap rounded-sm bg-transparent py-4 text-code-sm text-text-secondary [overflow-wrap:anywhere] focus-visible:shadow-focus focus-visible:outline-none',
   { variants: { failed: { true: 'text-danger-text', false: '' } }, defaultVariants: { failed: false } },
 );

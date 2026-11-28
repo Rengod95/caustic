@@ -57,16 +57,17 @@ export function isBlocking(cfg: ColorConfig, rule: RuleId, id: string) {
 // Names are matched by pattern (--cs-{tone}-{slot}, with or without the color- prefix), so the rules
 // work before and after the token build emits the new slots.
 const TONES = 'accent|neutral|success|warning|danger|info|agent|ink';
-const SLOT_RE = new RegExp(`^(${TONES})-(tint|soft|soft-hover|soft-pressed|border|border-strong|graphic|solid|solid-hover|text|on|on-muted)$`);
+const SLOT_RE = new RegExp(`^(${TONES})-(tint|soft|soft-hover|soft-pressed|wash|edge|border|border-strong|graphic|solid|solid-hover|text|on|on-muted)$`);
 const NEUTRAL_RE = /^neutral-(hover|pressed|selected|selected-hover|track|well)$/;
 const RAMP_RE = /^(?:(?:neutral|accent|success|warning|danger|info|agent(?:-\d)?|extra-\d|canvas-guide|mint|amber|coral|iris)-(?:light|dark)-\d{1,2}|(?:neutral|accent|mint|amber|coral|iris|white|black)-\d{1,3})$/;
-/** Legacy name → the slot that replaces it (§3 old → new). Same-name aliases (danger-soft, accent-tint…) are slots, not legacy. */
+/** Legacy name → the slot that replaces it (§3 old → new). Same-name aliases (danger-soft, accent-tint…) are slots, not legacy.
+ *  Only names the token build no longer defines belong here: fill-hover, fill-pressed, fill-selected and text-disabled are the
+ *  current interaction and text tokens (FOUNDATION colour list; theme.css --color-*), so they are not legacy. */
 export const LEGACY: Record<string, string> = {
   'accent-fill': 'accent-solid', 'accent-fill-hover': 'accent-solid-hover', 'accent-hover': 'accent-solid-hover',
   'accent-glow': 'agent-glow (agent family)', 'ink-hover': 'ink-solid-hover',
-  'fill-hover': 'neutral-hover', 'fill-pressed': 'neutral-pressed (neutral-hover when it is a hover, neutral-well or neutral-track at rest)',
-  'fill-selected': 'neutral-selected', 'diff-add': 'diff-add-bg', 'diff-remove': 'diff-remove-bg',
-  'material-rim': 'nothing (material-rim is transparent in both modes and is deleted)', 'text-disabled': 'disabled-text',
+  'diff-add': 'diff-add-bg', 'diff-remove': 'diff-remove-bg',
+  'material-rim': 'nothing (material-rim is transparent in both modes and is deleted)',
   'spectrum-1': 'agent-stop-1', 'spectrum-2': 'agent-stop-2', 'spectrum-3': 'agent-stop-3',
 };
 const COLOR_PROP = /^-?(bg|text|border(?:-[xytrblse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to|decoration|accent|caret|divide|placeholder|shadow|inset-shadow|inset-ring)-(.+)$/;
@@ -224,7 +225,7 @@ function emphasis(name: string): { e: Emph; tone: string } | null {
   if (m) {
     const slot = m[2]!;
     if (slot === 'tint') return { e: 'tint', tone: m[1]! };
-    if (slot.startsWith('soft')) return { e: 'soft', tone: m[1]! };
+    if (slot.startsWith('soft') || slot === 'wash') return { e: 'soft', tone: m[1]! };
     if (slot.startsWith('solid')) return { e: 'solid', tone: m[1]! };
   }
   return null;
@@ -307,7 +308,8 @@ export function checkComponent(id: string, sources: Source[], cfg: ColorConfig, 
         hit({ rule: 'CL3', where: o.where, actual: o.cls, expected: `tone ${from.tone}`, message: `${state} changes the tone from ${from.tone} to ${to.tone}.`, fix: 'The tone never changes with state; use the same tone\'s soft-pressed / solid-hover slot.' });
     }
     // CL5 · invalid edge is danger border-strong and coexists with focus
-    const inv = list.filter(o => o.kinds.has('invalid') && !o.kinds.has('focus') && edgeProp(o.util, known));
+    // inset-ring-0 only clears the subtle edge so the invalid edge can show; it draws nothing and erases no focus ring.
+    const inv = list.filter(o => o.kinds.has('invalid') && !o.kinds.has('focus') && edgeProp(o.util, known) && o.util !== 'inset-ring-0');
     const foc = list.filter(o => o.kinds.has('focus') && !o.kinds.has('invalid') && edgeProp(o.util, known) && hasFocusToken(o.util));
     const both = list.filter(o => o.kinds.has('invalid') && o.kinds.has('focus') && edgeProp(o.util, known));
     for (const o of both) {
@@ -321,8 +323,8 @@ export function checkComponent(id: string, sources: Source[], cfg: ColorConfig, 
     }
     for (const o of [...inv, ...both]) {
       const refs = colorRefs(o.util, known).filter(r => !/^focus|^elevation/.test(r.name));
-      if (refs.length && !refs.some(r => r.name === 'danger-border-strong'))
-        hit({ rule: 'CL5', where: o.where, actual: o.cls, expected: 'danger-border-strong', message: `Invalid edge uses ${refs.map(r => r.name).join(', ')}.`, fix: 'Invalid is the danger subtle border (step 7): --cs-danger-border-strong.' });
+      if (refs.length && !refs.some(r => r.name === 'danger-edge' || r.name === 'danger-border-strong'))
+        hit({ rule: 'CL5', where: o.where, actual: o.cls, expected: 'danger-edge', message: `Invalid edge uses ${refs.map(r => r.name).join(', ')}.`, fix: 'Invalid is the danger edge: --cs-color-danger-edge (danger-border-strong is accepted from the earlier slot names).' });
     }
   }
 
@@ -420,13 +422,13 @@ export function slotContrast(css: string): { hits: RuleHit[]; checked: number } 
   const hits: RuleHit[] = []; let checked = 0, newSlots = 0;
   for (const [theme, vars] of [['light', light], ['dark', dark]] as const) {
     const color = (name: string) => { for (const v of [`--cs-color-${name}`, `--cs-${name}`]) { const raw = vars.get(v); if (raw !== undefined) { const c = parseColor(resolve(raw, vars)); if (c) return c; } } return null; };
-    const surface = color('surface-base'); if (!surface) continue;
+    const surface = color('surface') ?? color('surface-base'); if (!surface) continue;
     const flat = (c: RGBA) => over(c, surface);
     for (const tone of CONTRAST_TONES) {
-      if (color(`${tone}-graphic`) || color(`${tone}-soft-hover`)) newSlots++;
+      if (color(`${tone}-wash`) || color(`${tone}-graphic`) || color(`${tone}-soft-hover`)) newSlots++;
       const pairs: [string, string, number][] = [
-        [`${tone}-text`, `${tone}-soft`, 4.5], [`${tone}-text`, `${tone}-soft-hover`, 4.5], [`${tone}-text`, `${tone}-soft-pressed`, 4.5], [`${tone}-text`, 'surface-base', 4.5],
-        [`${tone}-on`, `${tone}-solid`, tone === 'accent' || tone === 'danger' ? 4.5 : 3], [`${tone}-graphic`, 'surface-base', 3],
+        [`${tone}-text`, `${tone}-wash`, 4.5], [`${tone}-text`, `${tone}-soft`, 4.5], [`${tone}-text`, `${tone}-soft-hover`, 4.5], [`${tone}-text`, `${tone}-soft-pressed`, 4.5], [`${tone}-text`, 'surface', 4.5],
+        [`${tone}-on`, `${tone}-solid`, tone === 'accent' || tone === 'danger' ? 4.5 : 3], [`${tone}-graphic`, 'surface', 3],
       ];
       for (const [fgN, bgN, min] of pairs) {
         const fg = color(fgN), bgRaw = color(bgN); if (!fg || !bgRaw) continue;
