@@ -11564,6 +11564,20 @@
           "optional": true
         },
         {
+          "slot": "reject",
+          "dataSlot": "code-diff-reject",
+          "el": "any",
+          "parent": "actions",
+          "optional": true
+        },
+        {
+          "slot": "accept",
+          "dataSlot": "code-diff-accept",
+          "el": "any",
+          "parent": "actions",
+          "optional": true
+        },
+        {
           "slot": "body",
           "dataSlot": "code-diff-body",
           "el": "pre",
@@ -21249,7 +21263,7 @@
         {
           "id": "grid-tracks-sizes",
           "title": "Grid tracks sizes",
-          "code": "const initial: TrackList = [{ size: null, unit: 'auto' }, { size: 1, unit: 'fr' }, { size: 240, unit: 'px' }];\n\nfunction Sample(props: Partial<GridTracksProps>) {\n  const [tracks, setTracks] = useState<TrackList>(props.tracks ?? props.defaultTracks ?? initial);\n  return (\n    <div className=\"w-272 max-w-full\">\n      <GridTracks\n        heading=\"Grid tracks\" trackLabel={n => `Track ${n}`} unitLabel={n => `Track ${n} unit`} removeLabel={n => `Remove track ${n}`} autoLabel=\"Auto\"\n        footer={<Button variant=\"outline\" size=\"sm\" iconStart={<Plus />} className=\"w-full\" onClick={() => setTracks([...tracks, { size: 1, unit: 'fr' }])}>Add column</Button>}\n        {...props} tracks={tracks} onTracksChange={setTracks}\n      />\n    </div>\n  );\n}\n\n<div className=\"flex flex-wrap items-start gap-24\">\n  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <Sample key={size} size={size} heading={`Size ${size}`} />)}\n</div>"
+          "code": "const initial: TrackList = [{ size: null, unit: 'auto' }, { size: 1, unit: 'fr' }, { size: 240, unit: 'px' }];\n\nfunction Sample(props: Partial<GridTracksProps>) {\n  const [tracks, setTracks] = useState<TrackList>(props.tracks ?? props.defaultTracks ?? initial);\n  return (\n    <div className=\"w-272 max-w-full\">\n      <GridTracks\n        heading=\"Grid tracks\" trackLabel={n => `Track ${n}`} unitLabel={n => `Track ${n} unit`} removeLabel={n => `Remove track ${n}`} autoLabel=\"Auto\"\n        footer={<Button variant=\"outline\" size=\"sm\" iconStart={<Plus />} className=\"w-full\" onClick={() => setTracks([...tracks, { size: 1, unit: 'fr' }])}>Add column</Button>}\n        {...props} tracks={tracks} onTracksChange={next => { setTracks(next); props.onTracksChange?.(next); }}\n      />\n    </div>\n  );\n}\n\n<div className=\"flex flex-wrap items-start gap-24\">\n  {(['xs', 'sm', 'md', 'lg'] as const).map(size => <Sample key={size} size={size} heading={`Size ${size}`} />)}\n</div>"
         }
       ]
     },
@@ -33563,7 +33577,7 @@
         {
           "id": "segmented-and-tabs",
           "title": "Segmented and tabs",
-          "code": "<>\n  <SegmentedControl aria-label=\"View\" defaultValue=\"design\">\n    <SegmentedControlItem value=\"design\">Design</SegmentedControlItem>\n    <SegmentedControlItem value=\"prototype\">Prototype</SegmentedControlItem>\n    <SegmentedControlItem value=\"code\">Code</SegmentedControlItem>\n  </SegmentedControl>\n  <SegmentedControl aria-label=\"Mode\" defaultValue=\"build\">\n    <SegmentedControlItem value=\"ask\">Ask</SegmentedControlItem>\n    <SegmentedControlItem value=\"plan\">Plan</SegmentedControlItem>\n    <SegmentedControlItem value=\"build\">Build</SegmentedControlItem>\n  </SegmentedControl>\n  <SegmentedControl aria-label=\"Device\" defaultValue=\"desktop\">\n    <SegmentedControlItem value=\"desktop\" aria-label=\"Desktop\" icon={<Monitor />} />\n    <SegmentedControlItem value=\"tablet\" aria-label=\"Tablet\" icon={<Tablet />} />\n    <SegmentedControlItem value=\"phone\" aria-label=\"Phone\" icon={<Smartphone />} />\n  </SegmentedControl>\n  <Tabs defaultValue=\"tokens\">\n    <TabsList aria-label=\"Library\">\n      <TabsTrigger value=\"tokens\" count=\"128\">Tokens</TabsTrigger>\n      <TabsTrigger value=\"components\" count=\"42\">Components</TabsTrigger>\n      <TabsTrigger value=\"assets\">Assets</TabsTrigger>\n    </TabsList>\n  </Tabs>\n</>"
+          "code": "<>\n  <SegmentedControl aria-label=\"View\" defaultValue=\"design\">\n    <SegmentedControlItem value=\"design\">Design</SegmentedControlItem>\n    <SegmentedControlItem value=\"prototype\">Prototype</SegmentedControlItem>\n    <SegmentedControlItem value=\"code\">Code</SegmentedControlItem>\n  </SegmentedControl>\n  <SegmentedControl aria-label=\"Mode\" defaultValue=\"build\">\n    <SegmentedControlItem value=\"ask\">Ask</SegmentedControlItem>\n    <SegmentedControlItem value=\"plan\">Plan</SegmentedControlItem>\n    <SegmentedControlItem value=\"build\">Build</SegmentedControlItem>\n  </SegmentedControl>\n  <SegmentedControl aria-label=\"Device\" defaultValue=\"desktop\">\n    <SegmentedControlItem value=\"desktop\" aria-label=\"Desktop\" icon={<Monitor />} />\n    <SegmentedControlItem value=\"tablet\" aria-label=\"Tablet\" icon={<Tablet />} />\n    <SegmentedControlItem value=\"phone\" aria-label=\"Phone\" icon={<Smartphone />} />\n  </SegmentedControl>\n  <Tabs defaultValue=\"tokens\">\n    <TabsList aria-label=\"Library\">\n      <TabsTrigger value=\"tokens\" count=\"128\">Tokens</TabsTrigger>\n      <TabsTrigger value=\"components\" count=\"42\">Components</TabsTrigger>\n      <TabsTrigger value=\"assets\">Assets</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"tokens\" className=\"sr-only\">Tokens</TabsContent>\n    <TabsContent value=\"components\" className=\"sr-only\">Components</TabsContent>\n    <TabsContent value=\"assets\" className=\"sr-only\">Assets</TabsContent>\n  </Tabs>\n</>"
         }
       ]
     },

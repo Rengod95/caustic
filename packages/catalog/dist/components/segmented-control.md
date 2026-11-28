@@ -101,6 +101,9 @@ Segmented and tabs:
       <TabsTrigger value="components" count="42">Components</TabsTrigger>
       <TabsTrigger value="assets">Assets</TabsTrigger>
     </TabsList>
+    <TabsContent value="tokens" className="sr-only">Tokens</TabsContent>
+    <TabsContent value="components" className="sr-only">Components</TabsContent>
+    <TabsContent value="assets" className="sr-only">Assets</TabsContent>
   </Tabs>
 </>
 ```

@@ -73,7 +73,7 @@ function Sample(props: Partial<GridTracksProps>) {
       <GridTracks
         heading="Grid tracks" trackLabel={n => `Track ${n}`} unitLabel={n => `Track ${n} unit`} removeLabel={n => `Remove track ${n}`} autoLabel="Auto"
         footer={<Button variant="outline" size="sm" iconStart={<Plus />} className="w-full" onClick={() => setTracks([...tracks, { size: 1, unit: 'fr' }])}>Add column</Button>}
-        {...props} tracks={tracks} onTracksChange={setTracks}
+        {...props} tracks={tracks} onTracksChange={next => { setTracks(next); props.onTracksChange?.(next); }}
       />
     </div>
   );
