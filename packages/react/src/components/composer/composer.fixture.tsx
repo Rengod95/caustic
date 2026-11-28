@@ -11,8 +11,8 @@ const context = (
   <>
     <ComposerImage src={photo} alt="ref-stripe.png" onRemove={noop} />
     <ComposerImage src={photo} alt="checkout-ios.png" onRemove={noop} />
-    <Chip size="sm" variant="outline" radius="md" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>
-    <Chip size="sm" variant="outline" radius="md" icon={<FileText />} onRemove={noop}>requirements.pdf</Chip>
+    <Chip size="sm" variant="outline" radius="lg" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>
+    <Chip size="sm" variant="outline" radius="lg" icon={<FileText />} onRemove={noop}>requirements.pdf</Chip>
   </>
 );
 const actions = <ComposerChip iconStart={<ShieldCheck />}>Ask</ComposerChip>;

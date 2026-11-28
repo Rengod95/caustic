@@ -6,16 +6,16 @@ export default defineSpec({
   category: 'agent',
   status: 'ready',
   purpose: 'The chat input box of Fresnel: a raised box with the text and one footer row (attach and left chips at the start; right chips, stop and send at the end). Enter sends, Shift+Enter breaks the line.',
-  description: 'One design, no variant axes. The box is raised (surface-raised) with a 1px border edge, a 20px corner and elevation 3; focus adds the ring and keeps the edge. The text starts 48px high and grows with its content up to 240px, then scrolls inside. The context row sits inside the box at the top, above the text, and holds image attachments as ComposerImage thumbnails in the first row (56px, rounded, object-cover, a remove button on the corner) and other files as Chip size sm (24px, one step above the old xs) in the row below; a notice band sits above the box. With no attachments the row is not rendered. The footer chips are ComposerChip (a quiet 28px ghost button); menus and popovers are composed by the product around them.',
+  description: 'One design, no variant axes. The box is raised (surface-raised) with a 1px border edge, a 24px corner (xl) and elevation 3; focus adds the ring and keeps the edge. The text starts 48px high and grows with its content up to 240px, then scrolls inside. The context row sits inside the box at the top, above the text, and holds image attachments as ComposerImage thumbnails in the first row (56px, rounded, object-cover, a remove button on the corner) and other files as Chip size sm (24px, one step above the old xs) in the row below; a notice band sits above the box. With no attachments the row is not rendered. The footer chips are ComposerChip (a quiet 28px ghost button); menus and popovers are composed by the product around them.',
   role: null,
   slots: [
     { name: 'root', el: 'form', description: 'Grid with 6px gap holding the notice and the box.' },
-    { name: 'notice', el: 'div', parent: 'root', required: false, role: 'status', description: 'Band above the box: bg.sunken, 20px corner, 56px high at least, 16px 12px padding, one body medium line of text.' },
+    { name: 'notice', el: 'div', parent: 'root', required: false, role: 'status', description: 'Band above the box: bg.sunken, 24px corner (xl), 56px high at least, 16px 12px padding, one body medium line of text.' },
     { name: 'context', el: 'div', parent: 'box', required: false, description: 'Block at the top inside the box, above the text: the image row (composer-images) first and the file-chip row (composer-files) always below it, each wrapping with items centred and a 6px gap, 10px between the rows, 12px start, end and top padding (the same start line as the text): ComposerImage thumbnails and file Chips (size sm). Inert while disabled. Not rendered without context, so there is no empty row or extra padding.' },
     { name: 'images', el: 'div', parent: 'context', required: false, description: 'First attachment row: every ComposerImage, wrapping, 6px gap. Not rendered without images.' },
     { name: 'files', el: 'div', parent: 'context', required: false, description: 'Second attachment row, always below the images: every other item (file Chips), wrapping, 6px gap. Not rendered without files.' },
-    { name: 'image', el: 'span', parent: 'images', required: false, description: 'ComposerImage: a 56px rounded (md) thumbnail, object-cover, 1px subtle edge. Its remove button is a 20px inverse circle on the top end corner with a 12px x. Other files use Chip size sm instead.' },
-    { name: 'box', el: 'div', parent: 'root', description: 'The raised box: surface-raised, 1px border edge, 20px corner, elevation 3. Focus-within adds the focus ring.' },
+    { name: 'image', el: 'span', parent: 'images', required: false, description: 'ComposerImage: a 56px rounded (lg) thumbnail, object-cover, 1px subtle edge. Its remove button is a 20px inverse circle on the top end corner with a 12px x. Other files use Chip size sm instead.' },
+    { name: 'box', el: 'div', parent: 'root', description: 'The raised box: surface-raised, 1px border edge, 24px corner (xl), elevation 3. Focus-within adds the focus ring.' },
     { name: 'input', el: 'textarea', parent: 'box', role: 'textbox', description: 'Native textarea: no border or ring, transparent, one row, 48px high at least and 240px at most, 12px start and end and 12px top padding (16px when the context row is above it, a clear break from the attachments), none below, body text. aria-label from inputLabel.' },
     { name: 'footer', el: 'div', parent: 'box', description: 'Row: flex, centred, space between, 8px gap, 6px start, 8px end and 8px bottom padding.' },
     { name: 'actions', el: 'div', parent: 'footer', description: 'Start group, 2px gap: the attach button, then the actions chips. Does not shrink.' },
@@ -58,7 +58,7 @@ export default defineSpec({
     onAttach: { payload: 'void', when: 'the attach button is pressed' },
   },
   styles: [
-    { slot: 'box', expect: { bg: 'surface-raised', radius: 'lg', shadow: '3' } },
+    { slot: 'box', expect: { bg: 'surface-raised', radius: 'xl', shadow: '3' } },
     { slot: 'box', when: { state: 'focus-within' }, expect: { shadow: '3' } },
     { slot: 'box', when: { state: 'disabled' }, expect: { bg: 'surface-muted', shadow: '3' } },
     { slot: 'input', expect: { fg: 'text', outline: 'none', minHeight: 48, padX: 12, padTop: 12, padBottom: 0, text: 'body' } },
@@ -102,7 +102,7 @@ export default defineSpec({
   examples: [{ id: 'states', title: 'Composer states', doc: 'composer#states' }, { id: 'attachments', title: 'Image and file attachments', doc: 'composer#attachments' }],
   usage: [
     'Matches the Fresnel desktop chat input (views/composer.tsx): the footer chips there are permission mode, model and effort, built as ComposerChip inside a Menu. The model and effort menus are the product\'s.',
-    'Pass attachments as context (they render inside the box, above the text): ComposerImage (removable thumbnail) for images and Chip size sm outline (removable) for other files. Pass notice for a closed conversation. A disabled box shows its reason as the placeholder.',
+    'Pass attachments as context (they render inside the box, above the text): ComposerImage (removable thumbnail) for images and Chip size sm outline radius lg (removable) for other files. Pass notice for a closed conversation. A disabled box shows its reason as the placeholder.',
     'Submit trims the text, calls onSubmit, and an uncontrolled composer clears itself; a controlled one is cleared by the parent. IME composition never submits.',
   ],
 });

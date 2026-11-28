@@ -44,7 +44,7 @@ export const wellCardVariants = cva(
       // the 1px inside line is the resting edge of the surface shell; an explicit shadow replaces it
       { variant: 'surface', shadow: 'none', class: 'shadow-edge' },
     ],
-    defaultVariants: { size: 'md', variant: 'surface', radius: 'md', shadow: 'none' },
+    defaultVariants: { size: 'md', variant: 'surface', radius: 'lg', shadow: 'none' },
   },
 );
 

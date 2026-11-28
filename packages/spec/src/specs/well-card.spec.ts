@@ -9,21 +9,21 @@ export default defineSpec({
   description: 'The shell has a bezel (2, 3, 4 or 6 by size) and no gap: the header, the panel and the footer sit directly on it. By default the shell is the surface with the 1px inside line and the panel is the sunken face (surface-muted) with no border of its own. The panel radius is the shell radius less the bezel, so the curves stay concentric. The header and footer items are vertically centred (align-items) at every size; the title starts at the start edge. The padding steps with the size, and so does the type; the header has less padding above than below and the footer half below, so the text sits close to the shell edge. The title is one step lighter than text, so the figure in the panel leads.',
   role: null,
   slots: [
-    { name: 'root', el: 'div', description: 'The shell: flex column, radius md, a bezel (size steps it 2 / 3 / 4 / 6), no gap. data-variant and data-size carry the state. It sets --well-r (its radius) and --well-b (its bezel) for the panel.' },
+    { name: 'root', el: 'div', description: 'The shell: flex column, radius lg, a bezel (size steps it 2 / 3 / 4 / 6), no gap. data-variant and data-size carry the state. It sets --well-r (its radius) and --well-b (its bezel) for the panel.' },
     { name: 'header', el: 'div', parent: 'root', description: 'Row on the shell, items vertically centred, padding 4 / 6 / 8 / 12 by size on the sides, 6 / 8 / 10 / 14 below and 4 / 5 / 6 / 8 above. Holds a CardTitle (flexible, start-aligned, text-secondary; 12, 13, 15, 17 by size; medium at xs and sm, regular at md and lg; md and lg use a tight 18 / 20 line so the first line sits close to the top padding) and optionally a CardMeta, CardTrailing or Badge.' },
     { name: 'panel', el: 'div', parent: 'root', description: 'The inner panel holding the content: a body grid, text-secondary, a 1px inside line, radius = shell radius less the bezel. Padding the same on every side (8 / 10 / 12 / 16 by size), gap 6 / 8 / 10 / 12, text 11 / 12 / 13 / 15. flush removes padding and gap and clips the rows inside the line.' },
     { name: 'footer', el: 'div', parent: 'root', required: false, description: 'Row on the shell, wraps, items vertically centred, 8px gap, padding as the header but half of it below instead of above. Holds CardMeta lines and a CardSpacer.' },
   ],
   variants: {
     variant: { values: ['surface', 'soft', 'outline'], default: 'surface', description: 'The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.' },
-    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'md', description: 'Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0).' },
+    radius: { values: ['none', 'xs', 'sm', 'md', 'lg', 'xl'], default: 'lg', description: 'Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0).' },
     shadow: { values: ['none', 'sm', 'md', 'lg'], default: 'none', description: 'Shell elevation. An elevation replaces the resting line of the surface variant (one depth cue).' },
   },
   sizes: { values: ['xs', 'sm', 'md', 'lg'], default: 'md' },
   states: {},
   props: {
     variant: { type: "'surface' | 'soft' | 'outline'", default: 'surface', description: 'The faces of the shell and the panel.' },
-    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'md', description: 'Shell corner radius (radius token).' },
+    radius: { type: "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: 'lg', description: 'Shell corner radius (radius token).' },
     shadow: { type: "'none' | 'sm' | 'md' | 'lg'", default: 'none', description: 'Shell elevation (elevation token).' },
     size: { type: "'xs' | 'sm' | 'md' | 'lg'", default: 'md', description: 'Bezel, paddings and type together: bezel 2 / 3 / 4 / 6, panel padding 8 / 10 / 12 / 16.' },
     flush: { type: 'boolean', default: false, description: 'WellCardPanel: no padding and no gap; list rows run to the panel line and the panel clips them.' },
@@ -31,7 +31,7 @@ export default defineSpec({
   },
   events: {},
   styles: [
-    { slot: 'root', expect: { bg: 'surface', edge: 'border-subtle', radius: 'md', padX: 4, padY: 4, gap: 0, fg: 'text' }, note: 'The shell is the surface with a 4px bezel. No gap: the header, the panel and the footer sit on the shell.' },
+    { slot: 'root', expect: { bg: 'surface', edge: 'border-subtle', radius: 'lg', padX: 4, padY: 4, gap: 0, fg: 'text' }, note: 'The shell is the surface with a 4px bezel. No gap: the header, the panel and the footer sit on the shell.' },
     { slot: 'root', when: { variant: 'soft' }, expect: { bg: 'surface-muted' } },
     { slot: 'root', when: { size: 'lg' }, expect: { padX: 6, padY: 6 } },
     { slot: 'root', when: { size: 'xs' }, expect: { padX: 2, padY: 2 } },

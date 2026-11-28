@@ -13787,7 +13787,7 @@
           "el": "span",
           "parent": "Composer",
           "required": false,
-          "description": "ComposerImage: a 56px rounded (md) thumbnail, object-cover, 1px subtle edge. Its remove button is a 20px inverse circle on the top end corner with a 12px x. Other files use Chip size sm instead."
+          "description": "ComposerImage: a 56px rounded (lg) thumbnail, object-cover, 1px subtle edge. Its remove button is a 20px inverse circle on the top end corner with a 12px x. Other files use Chip size sm instead."
         }
       ],
       "events": {
@@ -13842,7 +13842,7 @@
         {
           "id": "attachments",
           "title": "Image and file attachments",
-          "code": "const noop = () => {};\n\nconst labels = { inputLabel: 'Message', sendLabel: 'Send', stopLabel: 'Stop', attachLabel: 'Add context' };\n\nconst text = 'Add a saved-cards list above the form, max 3, with an \"Add card\" row';\n\nconst photo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"160\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7aa2f7\"/><stop offset=\"1\" stop-color=\"#bb9af7\"/></linearGradient></defs><rect width=\"160\" height=\"160\" fill=\"url(#g)\"/><circle cx=\"56\" cy=\"62\" r=\"18\" fill=\"#fff\" fill-opacity=\".8\"/><path d=\"M0 130 50 90l40 34 30-24 40 36v30H0z\" fill=\"#1a1b26\" fill-opacity=\".45\"/></svg>')}`;\n\nconst context = (\n  <>\n    <ComposerImage src={photo} alt=\"ref-stripe.png\" onRemove={noop} />\n    <ComposerImage src={photo} alt=\"checkout-ios.png\" onRemove={noop} />\n    <Chip size=\"sm\" variant=\"outline\" radius=\"md\" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>\n    <Chip size=\"sm\" variant=\"outline\" radius=\"md\" icon={<FileText />} onRemove={noop}>requirements.pdf</Chip>\n  </>\n);\n\nconst actions = <ComposerChip iconStart={<ShieldCheck />}>Ask</ComposerChip>;\n\nconst controls = (\n  <>\n    <ComposerChip>Claude Sonnet</ComposerChip>\n    <ComposerChip>High</ComposerChip>\n  </>\n);\n\n<div className=\"w-600 max-w-full\">\n  <Composer {...labels} context={context} actions={actions} controls={controls} defaultValue={text} running onAttach={noop} />\n</div>"
+          "code": "const noop = () => {};\n\nconst labels = { inputLabel: 'Message', sendLabel: 'Send', stopLabel: 'Stop', attachLabel: 'Add context' };\n\nconst text = 'Add a saved-cards list above the form, max 3, with an \"Add card\" row';\n\nconst photo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"160\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7aa2f7\"/><stop offset=\"1\" stop-color=\"#bb9af7\"/></linearGradient></defs><rect width=\"160\" height=\"160\" fill=\"url(#g)\"/><circle cx=\"56\" cy=\"62\" r=\"18\" fill=\"#fff\" fill-opacity=\".8\"/><path d=\"M0 130 50 90l40 34 30-24 40 36v30H0z\" fill=\"#1a1b26\" fill-opacity=\".45\"/></svg>')}`;\n\nconst context = (\n  <>\n    <ComposerImage src={photo} alt=\"ref-stripe.png\" onRemove={noop} />\n    <ComposerImage src={photo} alt=\"checkout-ios.png\" onRemove={noop} />\n    <Chip size=\"sm\" variant=\"outline\" radius=\"lg\" icon={<Frame />} onRemove={noop}>Checkout / iOS</Chip>\n    <Chip size=\"sm\" variant=\"outline\" radius=\"lg\" icon={<FileText />} onRemove={noop}>requirements.pdf</Chip>\n  </>\n);\n\nconst actions = <ComposerChip iconStart={<ShieldCheck />}>Ask</ComposerChip>;\n\nconst controls = (\n  <>\n    <ComposerChip>Claude Sonnet</ComposerChip>\n    <ComposerChip>High</ComposerChip>\n  </>\n);\n\n<div className=\"w-600 max-w-full\">\n  <Composer {...labels} context={context} actions={actions} controls={controls} defaultValue={text} running onAttach={noop} />\n</div>"
         }
       ]
     },
@@ -38959,7 +38959,7 @@
         },
         "radius": {
           "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "default": "md",
+          "default": "lg",
           "required": false,
           "description": "Shell corner radius (radius token).",
           "values": [
@@ -39011,7 +39011,7 @@
         "WellCard": {
           "radius": {
             "type": "BlockRadius2",
-            "default": "md",
+            "default": "lg",
             "required": false,
             "description": "Shell corner radius (radius token).",
             "values": [
@@ -39089,7 +39089,7 @@
             "lg",
             "xl"
           ],
-          "default": "md",
+          "default": "lg",
           "description": "Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0)."
         },
         "shadow": {

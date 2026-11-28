@@ -5,7 +5,7 @@ import { cva } from 'class-variance-authority';
 // to 240px (about eleven lines), then scrolls inside. The footer is one 36px row under the text: attach and the left chips at
 // the start, the right chips, stop and send at the end. A disabled box takes the disabled fill and edge and keeps its elevation.
 export const composerVariants = cva([
-  'grid min-w-0 cursor-text rounded-lg bg-surface-raised transition-control',
+  'grid min-w-0 cursor-text rounded-xl bg-surface-raised transition-control',
   '[--composer-elev:var(--cs-elevation-3)]',
   'shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--composer-elev)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong),var(--composer-elev)]',
   'focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus),var(--composer-elev)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus),var(--composer-elev)]',
@@ -24,7 +24,7 @@ export const composerContextVariants = cva('flex flex-col gap-10 px-12 pt-12');
 export const composerContextRowVariants = cva('flex flex-wrap items-center gap-6');
 
 /** A notice above the box: a sunken band, 56px at least, the text one medium body line. */
-export const composerNoticeVariants = cva('flex min-h-56 items-center gap-12 rounded-lg bg-bg-sunken px-16 py-12 text-body font-medium text-text');
+export const composerNoticeVariants = cva('flex min-h-56 items-center gap-12 rounded-xl bg-bg-sunken px-16 py-12 text-body font-medium text-text');
 
 /** The footer row: 6px at the start (the attach glyph lines up with the text at 12), 8px at the end and below. */
 export const composerFooterVariants = cva('flex items-center justify-between gap-8 pb-8 pl-6 pr-8');
@@ -37,7 +37,7 @@ export const composerChipsVariants = cva('flex min-w-0 items-center gap-4');
 export const composerSubmitVariants = cva('flex shrink-0 items-center gap-6');
 
 /** An image attachment above the box: a 56px rounded thumbnail (object-cover) with the remove button on its corner. */
-export const composerImageVariants = cva('group/image relative inline-block size-56 shrink-0 overflow-hidden rounded-md bg-surface-muted shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]');
+export const composerImageVariants = cva('group/image relative inline-block size-56 shrink-0 overflow-hidden rounded-lg bg-surface-muted shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]');
 export const composerImageImgVariants = cva('size-full object-cover');
 export const composerImageRemoveVariants = cva('absolute end-4 top-4 inline-grid size-20 place-items-center rounded-full bg-surface-inverse text-text-inverse outline-none transition-control hover:opacity-80 focus-visible:shadow-focus [&_svg]:size-icon-xs');
 
