@@ -26,6 +26,7 @@ export const CatalogEntry = z.object({
   keyboard: z.record(z.string(), z.string()).default({}).describe('key or key combination -> what it does'),
   pointer: z.array(z.string()).default([]).describe('pointer and motion behaviour in one line each'),
   a11y: z.object({ labelRequired: z.boolean().default(false), notes: z.array(z.string()).default([]) }).default({ labelRequired: false, notes: [] }),
+  parts: z.record(z.string(), sentence).default({}).describe('part export name -> what it is, for a part whose export has no TSDoc; the part must exist in the code'),
   props: z.record(z.string(), z.string().max(800)).default({}).describe('prop name -> note; the prop must exist in the code'),
   events: z.record(z.string(), z.string().max(800)).default({}).describe('event prop name -> when it fires; the prop must exist in the code'),
   variants: z.record(z.string(), z.string().max(800)).default({}).describe('cva axis name -> note; the axis must exist in the code'),
@@ -59,7 +60,7 @@ export type CatalogPart = { name: string; slot: string; el: string; parent?: str
 /** `slot`: the part name ('root' or e.g. 'title'); `dataSlot`: the data-slot attribute value; `el`: the tag the element renders
  *  ('any' when it renders what it is given); `parent`: the nearest enclosing slot; `optional`: rendered conditionally. */
 export type CatalogSlot = { slot: string; dataSlot: string; el: string; parent?: string; optional: boolean };
-export type CatalogComponent = Omit<CatalogEntry, 'props' | 'events' | 'variants' | 'a11y' | 'keyboard' | 'pointer' | 'category'> & {
+export type CatalogComponent = Omit<CatalogEntry, 'parts' | 'props' | 'events' | 'variants' | 'a11y' | 'keyboard' | 'pointer' | 'category'> & {
   name: string;
   category: string;
   import: string;
@@ -71,8 +72,8 @@ export type CatalogComponent = Omit<CatalogEntry, 'props' | 'events' | 'variants
   /** Every prop each component export accepts, read from its Props type (HTML and React props left out), keyed by
    *  export name. Description comes from the entry note, default from the destructuring default or cva default. */
   exportProps: Record<string, Record<string, CatalogProp>>;
-  variants: Record<string, { values: string[]; default: string; description?: string }>;
-  sizes?: { values: string[]; default: string };
+  variants: Record<string, { values: string[]; default?: string; description?: string }>;
+  sizes?: { values: string[]; default?: string };
   parts: CatalogPart[];
   /** Every data-slot found in the component's source files, in source order. */
   slots: CatalogSlot[];
