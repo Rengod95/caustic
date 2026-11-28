@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "id": "effect-shimmer-text",
+  "kind": "lib",
+  "title": "effects/shimmer-text.tsx",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "effects/shimmer-text.tsx",
+      "content": "'use client';\n\n// Shimmer text: quiet text with a soft band of light that sweeps across it while something is working.\n// The text itself is plain (text-tertiary). The band is a second, aria-hidden copy of the text laid on top, painted with\n// a moving gradient clipped to the glyphs, so screen readers read the text once.\n// Reduced motion (app setting or OS) and `active={false}` show the plain text only, with no overlay.\n\nimport type { ReactNode } from 'react';\nimport { cn } from '../lib/cn.ts';\nimport { motion } from '../lib/motion.ts';\nimport { useMotionReduced } from '../lib/motion-presets.tsx';\n\nexport interface ShimmerTextProps {\n  /** The words. A string, so the overlay can repeat it. */\n  readonly children: string;\n  /** false shows the plain text (the work is done). Default true. */\n  readonly active?: boolean | undefined;\n  readonly className?: string | undefined;\n}\n\n/** Seconds for one sweep. Matches the shimmer duration token (2200 ms). */\nconst SWEEP = 2.2;\n\nconst BAND =\n  'pointer-events-none absolute inset-0 bg-no-repeat bg-clip-text text-transparent [background-size:400%_100%] ' +\n  '[background-image:linear-gradient(90deg,transparent_0%,transparent_40%,var(--cs-color-text)_50%,transparent_60%,transparent_100%)]';\n\n/** Text with a light band that sweeps over it. Use it for a live verb such as \"Thinking\". */\nexport function ShimmerText({ children, active = true, className }: ShimmerTextProps): ReactNode {\n  const reduced = useMotionReduced();\n  const moving = active && !reduced;\n  return (\n    <span\n      data-slot=\"shimmer-text\"\n      data-active={moving ? 'true' : 'false'}\n      className={cn('relative inline-block text-text-tertiary', className)}\n    >\n      {children}\n      {moving ? (\n        <motion.span\n          aria-hidden\n          data-slot=\"shimmer-text-band\"\n          className={BAND}\n          initial={{ backgroundPosition: '100% 0' }}\n          animate={{ backgroundPosition: '0% 0' }}\n          transition={{ duration: SWEEP, ease: 'linear', repeat: Infinity }}\n        >\n          {children}\n        </motion.span>\n      ) : null}\n    </span>\n  );\n}\n",
+      "sha256": "0b771408bf2484e126d177929633523c363824a31a333ad805097296f326fb4c"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": [
+    "lib-cn",
+    "lib-motion",
+    "lib-motion-presets"
+  ]
+}

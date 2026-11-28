@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "id": "skeleton",
+  "kind": "component",
+  "title": "skeleton",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "components/skeleton/index.ts",
+      "content": "export { Skeleton, type SkeletonProps } from './skeleton.tsx';\nexport { skeletonVariants } from './skeleton.variants.ts';\n",
+      "sha256": "1740f390cbae60322dd7c4daf271141c1e39a5e7df4ba13a0c7eba88fda3099e"
+    },
+    {
+      "path": "components/skeleton/skeleton.tsx",
+      "content": "'use client';\nimport type { ComponentProps } from 'react';\nimport { cn } from '../../lib/cn.ts';\nimport type { Radius } from '../../lib/common-props.ts';\nimport { skeletonVariants } from './skeleton.variants.ts';\nimport { cssVars } from '../../lib/css-vars.ts';\n\nexport interface SkeletonProps extends Omit<ComponentProps<'div'>, 'children'> {\n  /** Corner radius; unset = full (a text line). Use md for tiles. */\n  radius?: Radius;\n  /** Pixels or any CSS length such as \"70%\". */\n  width?: number | string;\n  /** Pixels or any CSS length. Without it the block is a 10px line. */\n  height?: number | string;\n}\n\nconst len = (v: number | string) => (typeof v === 'number' ? `${v}px` : v);\n\n/** Decorative loading placeholder; the surrounding region carries aria-busy. */\nexport function Skeleton({ width = '100%', height, radius, className, style, ...props }: SkeletonProps) {\n  return (\n    <div\n      data-slot=\"skeleton\" data-radius={radius ?? 'full'} aria-hidden=\"true\"\n      className={cn(skeletonVariants({ radius }), height !== undefined && 'h-(--skeleton-h)', className)}\n      style={{ ...cssVars({ '--skeleton-w': len(width), ...(height !== undefined ? { '--skeleton-h': len(height) } : {}) }), ...style }} {...props}\n    />\n  );\n}\n",
+      "sha256": "7e8467e9664dbaadfa1d495682b0536d9db9ccf78f601a1fb632baf3cc632d2c"
+    },
+    {
+      "path": "components/skeleton/skeleton.variants.ts",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\nimport { radiusClass } from '../../lib/common-props.ts';\n\n// Foundation 2.0. One look: the rest fill is fill-pressed with a quiet fill-hover band that passes slowly over it (never\n// the hover or selected interaction states, just their translucent layers). Under reduced motion the band stops and the\n// block stays at the rest fill. Axes:\n//   radius  corner token (full for text lines by default, so a line reads as text; md for tiles)\n// There is no size axis: the shape comes from width and height (a line is 10px high when no height is given).\nexport const skeletonVariants = cva(\n  [\n    'block h-10 w-(--skeleton-w) shrink-0',\n    'bg-fill-pressed bg-[length:300%_100%] motion-reduce:bg-none',\n    'bg-[linear-gradient(90deg,var(--cs-color-fill-pressed)_25%,var(--cs-color-fill-hover)_50%,var(--cs-color-fill-pressed)_75%)]',\n    'animate-slide [animation-duration:var(--cs-duration-shimmer)]',\n  ],\n  {\n    variants: {\n      radius: radiusClass,\n    },\n    defaultVariants: { radius: 'full' },\n  },\n);\nexport type SkeletonVariantProps = VariantProps<typeof skeletonVariants>;\n",
+      "sha256": "3dec9e4aa50883a77f88e3908e55414162d2b18fa47aaa5eb71c9e1f87a7735a"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "lib-cn",
+    "lib-common-props",
+    "lib-css-vars"
+  ]
+}

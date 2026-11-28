@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "shimmer-text",
+  "kind": "component",
+  "title": "shimmer-text",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "components/shimmer-text/index.ts",
+      "content": "export { ShimmerText, type ShimmerTextProps } from '../../effects/shimmer-text.tsx';\n",
+      "sha256": "56d19abf80ac05b9495ec66a75368245dcbe6bc3b1fecbb505529df6c0c176fa"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": [
+    "effect-shimmer-text"
+  ]
+}

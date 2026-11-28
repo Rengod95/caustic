@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "id": "styles",
+  "kind": "tokens",
+  "title": "stylesheet entry: imports Tailwind, the token CSS and scans the copied files",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "styles.css",
+      "content": "/* Caustic React — stylesheet entry. Apps import this once.\n   The foundation goes into Tailwind's base layer so utilities always win over its resets. */\n@import \"tailwindcss\";\n@import \"./tokens/caustic.css\" layer(base);\n@import \"./tokens/theme.css\";\n@import \"./icons/drawn-check.css\";\n@source \"./components\";\n/* effects (shimmer-text) and icons (dot-orb, drawn-check, kind-glyph) spell their classes in .tsx files outside components/: without this line Tailwind never emits them */\n@source \"./effects\";\n@source \"./icons\";\n/* the common props (lib/common-props.ts) map radius and shadow to classes no component may spell out itself */\n@source \"./lib\";\n",
+      "sha256": "4ad9be3414fcd5c240e7af6d618b0c18cf5d5fbd66a197a9d566101c2e14f303"
+    }
+  ],
+  "dependencies": {},
+  "registryDependencies": [
+    "icons",
+    "tokens"
+  ]
+}

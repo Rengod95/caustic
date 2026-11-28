@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "color-tile",
+  "kind": "component",
+  "title": "color-tile",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "components/color-tile/color-tile.tsx",
+      "content": "'use client';\nimport type { ComponentProps } from 'react';\nimport { cn } from '../../lib/cn.ts';\nimport type { BlockRadius, Size } from '../../lib/common-props.ts';\nimport { parseHex } from '../../lib/color-math.ts';\nimport {\n  colorTileAuditVariants, colorTileFooterVariants, colorTileMarkVariants, colorTileNameVariants, colorTileValueVariants, colorTileVariants,\n} from './color-tile.variants.ts';\nimport { cssVars } from '../../lib/css-vars.ts';\n\nexport interface ColorTileAudit {\n  /** Label of the background tested against (\"White\"). */\n  against: string;\n  ratio: number;\n  /** ratio >= 4.5 */\n  pass: boolean;\n}\n\nexport interface ColorTileProps extends Omit<ComponentProps<'div'>, 'children' | 'color'> {\n  /** Token name, the display line. */\n  name: string;\n  /** CSS color that fills the whole tile; set as --tile-bg. */\n  color: string;\n  /** Text color on the tile; set as --tile-fg. Unset: light or dark text, whichever contrasts more with a hex color (light for any other CSS color). */\n  onColor?: string | undefined;\n  /** Value text, as written (\"#B4532A\"). */\n  value: string;\n  audit: ColorTileAudit[];\n  /** Width and type: xs, sm, md (default), lg. The tile is always portrait, 3:4 (taller than wide). */\n  size?: Exclude<Size, 'xl'> | undefined;\n  /** Corner of the tile. Default lg. */\n  radius?: BlockRadius | undefined;\n}\n\nconst channel = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };\n\n/** Light or dark text for a hex background: the one with the higher contrast ratio. Other CSS colors fall back to light. */\nexport function onColorFor(color: string): string {\n  const rgb = color.startsWith('#') ? parseHex(color.slice(1)) : null;\n  if (!rgb) return '#fff';\n  const lum = 0.2126 * channel(rgb.r) + 0.7152 * channel(rgb.g) + 0.0722 * channel(rgb.b);\n  return 1.05 / (lum + 0.05) >= (lum + 0.05) / 0.05 ? '#fff' : '#000';\n}\n\n/** Read-only color token card: the color fills the tile, the name, value and contrast audit overlay it in a serif display face. */\nexport function ColorTile({ name, color, onColor, value, audit, size, radius, className, style, ...props }: ColorTileProps) {\n  const vars = { ...style, ...cssVars({ '--tile-bg': color, '--tile-fg': onColor ?? onColorFor(color) }) };\n  return (\n    <div role=\"group\" aria-label={name} data-slot=\"color-tile\" data-size={size ?? 'md'} className={cn(colorTileVariants({ size, radius }), className)} style={vars} {...props}>\n      <b data-slot=\"color-tile-name\" className={colorTileNameVariants({ size })}>{name}</b>\n      <div data-slot=\"color-tile-footer\" className={colorTileFooterVariants()}>\n        <span data-slot=\"color-tile-value\" className={colorTileValueVariants()}>{value}</span>\n        <div data-slot=\"color-tile-audit\" className={colorTileAuditVariants()}>\n          {audit.map(a => {\n            const result = a.pass ? 'pass' : 'fail';\n            return (\n              <span key={a.against} data-slot=\"color-tile-audit-item\" className=\"inline-flex items-baseline gap-4\">\n                <span>{a.against}</span>\n                <span data-slot=\"color-tile-mark\" data-result={result} className={colorTileMarkVariants({ result })}>\n                  {/* The glyph is decorative: the hidden word carries the result. */}\n                  <span aria-hidden=\"true\">{a.pass ? '✓' : '✗'}</span> {a.ratio.toFixed(1)}<span className=\"sr-only\"> {a.pass ? 'passes' : 'fails'}</span>\n                </span>\n              </span>\n            );\n          })}\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+      "sha256": "47c94743370bb3180d3d63be318115e774c3a6e24302016139297729ec25f6a9"
+    },
+    {
+      "path": "components/color-tile/color-tile.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\nimport { blockRadiusClass } from '../../lib/common-props.ts';\n\n// The colour is the whole tile; the text overlays it like an image card (owner 2026-11-28). The paint never changes:\n// --tile-bg is the colour, --tile-fg the text colour (light or dark, chosen from the colour). size steps the width (the tile\n// is portrait, 3:4, at every size: the height follows) and the type; radius is the corner. The tile has one design with no\n// emphasis or elevation axis: the swatch hairline is its one depth cue.\nexport const colorTileVariants = cva(\n  'relative flex aspect-3/4 max-w-full flex-col justify-between overflow-hidden bg-(--tile-bg) text-(--tile-fg) inset-ring inset-ring-swatch-edge',\n  {\n    variants: {\n      size: { xs: 'w-104 gap-8 p-10', sm: 'w-136 gap-10 p-12', md: 'w-176 gap-12 p-14', lg: 'w-224 gap-16 p-16' },\n      radius: blockRadiusClass,\n    },\n    defaultVariants: { size: 'md', radius: 'lg' },\n  },\n);\n\n/** The token name: the display line, in the serif face. */\nexport const colorTileNameVariants = cva('m-0 font-serif font-medium tracking-tight [text-wrap:balance]', {\n  variants: { size: { xs: 'text-title-sm', sm: 'text-title', md: 'text-title-lg', lg: 'text-stat' } },\n  defaultVariants: { size: 'md' },\n});\n\n/** Value on the left, audit on the right, on one baseline at the bottom. */\nexport const colorTileFooterVariants = cva('flex flex-wrap items-baseline justify-between gap-x-12 gap-y-2');\n\n/** The colour value as written, serif italic with tabular figures. */\nexport const colorTileValueVariants = cva('font-serif text-body italic tabular-nums');\n\nexport const colorTileAuditVariants = cva('flex flex-wrap items-baseline gap-x-10 gap-y-2 font-serif text-small tabular-nums');\n\nexport const colorTileMarkVariants = cva('inline-flex items-baseline gap-4', {\n  variants: { result: { pass: 'font-semibold', fail: 'font-normal line-through decoration-1' } },\n  defaultVariants: { result: 'pass' },\n});\n",
+      "sha256": "a70a7b1bcd08f25da14f56a99942de988f49acb695a8bb05a5bab2ac08a7a908"
+    },
+    {
+      "path": "components/color-tile/index.ts",
+      "content": "export { ColorTile, type ColorTileProps, type ColorTileAudit } from './color-tile.tsx';\n",
+      "sha256": "c9a2e6364c0bf06f0f48c6b813410bc2ce5d3f75f808884348b1e3404a250354"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "lib-cn",
+    "lib-color-math",
+    "lib-common-props",
+    "lib-css-vars"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "button-group",
+  "kind": "component",
+  "title": "button-group",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "components/button-group/button-group.tsx",
+      "content": "'use client';\nimport { Children, cloneElement, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from 'react';\nimport { cn } from '../../lib/cn.ts';\nimport type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';\nimport { Button } from '../button/button.tsx';\nimport { IconButton } from '../icon-button/icon-button.tsx';\nimport { buttonGroupSeparatorVariants, buttonGroupVariants } from './button-group.variants.ts';\n\ntype GroupSize = Exclude<Size, 'xl'>;\n\nconst GroupCtx = createContext<{ size: GroupSize }>({ size: 'md' });\n\nconst itemSlot = { 'data-slot': 'button-group-item' };\n\n/** Common props: variant and radius style the track; size steps the items and the separator. */\nexport interface ButtonGroupProps extends ComponentProps<'div'> {\n  /** The track: soft (default, the neutral track), solid (an opaque surface), outline (a 1px border) or ghost (no track). */\n  variant?: Exclude<Variant, 'subtle'> | undefined;\n  /** Corner of the track. Unset keeps md. */\n  radius?: BlockRadius | undefined;\n  /** Steps the items that set no size of their own, and the separator. Unset keeps md. */\n  size?: GroupSize | undefined;\n  /** Names the group (aria-label), e.g. \"Align\". */\n  'aria-label'?: string;\n  /** IconButton or Button elements, with ButtonGroupSeparator between runs. */\n  children: ReactNode;\n}\n\n/**\n * Inset track holding a row of plain actions (IconButtons or Buttons). It keeps no state: each item runs its own\n * action. For a row of toggles use ToggleGroup; for one choice among modes use SegmentedControl.\n */\nexport function ButtonGroup({ variant, radius, size, className, children, ...props }: ButtonGroupProps) {\n  const step = size ?? 'md';\n  // Items take the group slot and, unless they set their own, the group size. Wrapped items (a Tooltip around an\n  // IconButton) keep their own size and still get the track's hover through the direct-child rule.\n  const items = Children.map(children, child => {\n    if (!isValidElement<ComponentProps<typeof IconButton>>(child)) return child;\n    if (child.type !== IconButton && child.type !== Button) return child;\n    return cloneElement(child, { ...itemSlot, size: child.props.size ?? step });\n  });\n  return (\n    <GroupCtx.Provider value={{ size: step }}>\n      <div\n        data-slot=\"button-group\"\n        role=\"group\"\n        className={cn(buttonGroupVariants({ variant, radius }), className)}\n        {...props}\n      >\n        {items}\n      </div>\n    </GroupCtx.Provider>\n  );\n}\n\nexport type ButtonGroupSeparatorProps = ComponentProps<'span'>;\n\n/** Vertical hairline between two runs of actions (left, center, right | top, middle, bottom). */\nexport function ButtonGroupSeparator({ className, ...props }: ButtonGroupSeparatorProps) {\n  const { size } = useContext(GroupCtx);\n  return <span data-slot=\"button-group-separator\" aria-hidden className={cn(buttonGroupSeparatorVariants({ size }), className)} {...props} />;\n}\n",
+      "sha256": "131517af13847d5f495a4a39b222308ea858fbdd041cc43ab0289a5170f9fbd6"
+    },
+    {
+      "path": "components/button-group/button-group.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\nimport { blockRadiusClass } from '../../lib/common-props.ts';\n\n// Common props (lib/common-props.ts). Each axis' default is the group's own look and adds no class:\n//   variant  the track: soft = the own neutral.track; solid = an opaque surface (surface.base); outline = a 1px border,\n//            no fill; ghost = no track.\n//   radius   the track (md, the own look); size steps the items that set no size of their own (IconButton / Button\n//            xs 24, sm 28, md 32, lg 40) and the separator. The track padding is fixed (2px).\n// A ghost item hovers as a raised shape lifted off the track (control.raised + the control edge; owner 2026-10-27, B,\n// from align-bar): neutral.hover sits too close to the track fill to read.\nexport const buttonGroupVariants = cva(\n  [\n    'inline-flex items-stretch gap-px bg-fill-pressed p-2 font-ui',\n    // Items nest in the track: md = the track radius minus its padding (Buttons alone are one step rounder).\n    '*:data-[slot=button-group-item]:rounded-sm',\n    '*:data-[variant=ghost]:hover:bg-surface-raised *:data-[variant=ghost]:hover:text-text',\n    '*:data-[variant=ghost]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',\n  ],\n  {\n    variants: {\n      variant: {\n        solid: 'bg-surface',\n        soft: '',\n        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',\n        ghost: 'bg-transparent shadow-none',\n      },\n      radius: blockRadiusClass,\n    },\n    defaultVariants: { variant: 'soft', radius: 'md' },\n  },\n);\n\n/** Vertical hairline between two runs of actions: the divider role (PROPOSAL E15). Its height follows the items.\n *  6px each side (owner 2026-10-27, A, from align-bar) so the two groups read apart. */\nexport const buttonGroupSeparatorVariants = cva('mx-6 my-4 w-px self-center bg-border', {\n  variants: { size: { xs: 'h-16', sm: 'h-20', md: 'h-24', lg: 'h-32' } },\n  defaultVariants: { size: 'md' },\n});\n",
+      "sha256": "87f7572a675283168eb7bd0a17931859273de264999df6e39578befad97052c4"
+    },
+    {
+      "path": "components/button-group/index.ts",
+      "content": "export {\n  ButtonGroup, ButtonGroupSeparator,\n  type ButtonGroupProps, type ButtonGroupSeparatorProps,\n} from './button-group.tsx';\nexport { buttonGroupVariants } from './button-group.variants.ts';\n",
+      "sha256": "ac2a54ac33f0e371af002e8e90280fb62e2b0022578d3770f06ed13ba61c78da"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "button",
+    "icon-button",
+    "lib-cn",
+    "lib-common-props"
+  ]
+}

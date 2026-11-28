@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "token-diff",
+  "kind": "component",
+  "title": "token-diff",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "components/token-diff/index.ts",
+      "content": "export { TokenDiff, type TokenDiffProps, type TokenDiffRow } from './token-diff.tsx';\n",
+      "sha256": "0e060a1036bcdb7788c5035f0ba3e8ebff4d802e57f95ccad929e320f86ae723"
+    },
+    {
+      "path": "components/token-diff/token-diff.tsx",
+      "content": "'use client';\nimport type { ComponentProps } from 'react';\nimport { cn } from '../../lib/cn.ts';\nimport type { Radius, Size, Variant } from '../../lib/common-props.ts';\nimport { tokenDiffArrowVariants, tokenDiffFromVariants, tokenDiffKeyVariants, tokenDiffLeaderVariants, tokenDiffToVariants, tokenDiffVariants } from './token-diff.variants.ts';\n\nexport interface TokenDiffRow {\n  name: string;\n  from: string;\n  to: string;\n}\n\nexport interface TokenDiffProps extends Omit<ComponentProps<'div'>, 'children'> {\n  variant?: Exclude<Variant, 'subtle'>;\n  radius?: Radius;\n  size?: Exclude<Size, 'xl'>;\n  rows: TokenDiffRow[];\n}\n\n/** Compact before / after list of token changes. Read-only machine output. */\nexport function TokenDiff({ rows, variant, radius, size, className, ...props }: TokenDiffProps) {\n  return (\n    <div role=\"list\" data-slot=\"token-diff\" data-size={size ?? 'md'} className={cn(tokenDiffVariants({ size }), className)} {...props}>\n      {rows.map((row, i) => (\n        <div key={row.name} role=\"listitem\" data-slot=\"token-diff-row\" data-stripe={i % 2 === 1 ? '' : undefined} aria-label={`${row.name} changed from ${row.from} to ${row.to}`} className=\"contents\">\n          <span data-slot=\"token-diff-key\" className={tokenDiffKeyVariants({ stripe: i % 2 === 1 })}>\n            <span data-slot=\"token-diff-name\" className=\"min-w-0 truncate font-mono\">{row.name}</span>\n            <span data-slot=\"token-diff-leader\" aria-hidden className={tokenDiffLeaderVariants()} />\n          </span>\n          <del data-slot=\"token-diff-from\" className={cn(tokenDiffFromVariants({ variant, radius }))}>{row.from}</del>\n          <span data-slot=\"token-diff-arrow\" aria-hidden className={tokenDiffArrowVariants()}>→</span>\n          <ins data-slot=\"token-diff-to\" className={cn(tokenDiffToVariants({ variant, radius }))}>{row.to}</ins>\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+      "sha256": "163a4be7fb3713c5ec756788a2a282c5c16d1be928cc7cfe880dd48f7f689e2a"
+    },
+    {
+      "path": "components/token-diff/token-diff.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\nimport { radiusClass } from '../../lib/common-props.ts';\n\n// size steps the type and the row gap (md, the specimen size). The token names set their own monospace; the raw values inherit the parent family.\nexport const tokenDiffVariants = cva('grid grid-cols-[1fr_auto_auto_auto] items-center gap-y-4', {\n  variants: {\n    size: { xs: 'gap-y-2 text-code-sm', sm: 'text-code-sm', md: 'text-code', lg: 'gap-y-6 text-title-lg' },\n  },\n  defaultVariants: { size: 'md' },\n});\n\n/** The token name cell (the free 1fr column), in text.secondary (the specimen). Every second\n * name sits on a neutral.well band (stripe) so the eye keeps the row across the wide gap (owner 2026-10-28). neutral.well, not\n * neutral.tint: tint equals bg.app, so the band vanished on the app background; well is opaque per surface (round 4). */\nexport const tokenDiffKeyVariants = cva('flex min-w-0 items-center gap-8 rounded-xs px-4 text-text-secondary', {\n  variants: {\n    stripe: { false: '', true: 'bg-bg-sunken' },\n  },\n  defaultVariants: { stripe: false },\n});\n\n/** A dotted divider.line leader from the end of the name to the values (2px dots every 6px), so a value reads back to its name. */\nexport const tokenDiffLeaderVariants = cva(\n  'h-6 min-w-8 flex-1 bg-[radial-gradient(circle,var(--cs-color-border)_1px,transparent_1px)] bg-size-[calc(var(--spacing)*6)_calc(var(--spacing)*6)] bg-position-[right_center] bg-repeat-x',\n);\n\n// The old and new values. variant: soft = the diff fills and texts (the specimen); solid = danger.solid / success.solid with\n// their on colours; outline = the diff texts in a 1px danger / success border; ghost = the diff texts alone.\n// radius sets the corner of both values (xs, the own). Both values inherit the parent family and align digits with tabular-nums.\n\nexport const tokenDiffFromVariants = cva('ml-8 rounded-xs px-4 line-through tabular-nums', {\n  variants: {\n    variant: { soft: '', solid: '', outline: '', ghost: '' },\n    radius: radiusClass,\n  },\n  compoundVariants: [\n    { variant: 'soft', className: 'bg-danger-wash text-danger-text' },\n    { variant: 'solid', className: 'bg-danger-solid text-danger-on' },\n    { variant: 'outline', className: 'text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]' },\n    { variant: 'ghost', className: 'text-danger-text' },\n  ],\n  defaultVariants: { variant: 'soft', radius: 'xs' },\n});\nexport const tokenDiffArrowVariants = cva('ml-8 text-text-tertiary');\nexport const tokenDiffToVariants = cva('ml-8 rounded-xs px-4 no-underline tabular-nums', {\n  variants: {\n    variant: { soft: '', solid: '', outline: '', ghost: '' },\n    radius: radiusClass,\n  },\n  compoundVariants: [\n    { variant: 'soft', className: 'bg-success-wash text-success-text' },\n    { variant: 'solid', className: 'bg-success-solid text-success-on' },\n    { variant: 'outline', className: 'text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]' },\n    { variant: 'ghost', className: 'text-success-text' },\n  ],\n  defaultVariants: { variant: 'soft', radius: 'xs' },\n});\n",
+      "sha256": "3e3c7ca8c5cc99e5d3ba69b29d41bdd193d93e8ba5c0fb321ed27b5fe65f1b7f"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "lib-cn",
+    "lib-common-props"
+  ]
+}
