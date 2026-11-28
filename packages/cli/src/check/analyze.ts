@@ -372,7 +372,7 @@ export function analyzeFile(fileName: string, text: string, idx: CatalogIndex, t
   };
 
   const checkComponent = (o: Opening, exp: string, comp: CatalogComponent) => {
-    // Per-export props read from the implementation when the catalog has them; else the component-wide spec props.
+    // Per-export props read from the implementation when the catalog has them; else the component-wide catalog props.
     const perExport = (comp as CatalogComponent & { exportProps?: Record<string, Record<string, CatalogProp>> }).exportProps?.[exp];
     const props: Record<string, CatalogProp> = perExport ?? comp.props ?? {};
     const part = idx.partByExport.get(exp);

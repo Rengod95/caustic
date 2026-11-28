@@ -10,8 +10,9 @@ Node and pnpm versions come from `package.json` (`engines`, `packageManager`). T
 - `pnpm typecheck`: TypeScript check.
 - `pnpm tokens` / `pnpm tokens:check`: build or verify the design tokens.
 - `pnpm registry`, `pnpm catalog` / `pnpm catalog:check`: regenerate or verify the component registry and the agent catalog.
-- `pnpm test:check`: unit tests.
-- `pnpm lint`, `pnpm fmt:check`, `pnpm knip`, `pnpm depcruise`: code quality (`lint` and `depcruise` are in warn mode; `fmt:check` and `knip` still fail on existing code; none is required until the stage 3 cleanup).
+- `pnpm check`: the full check, in order: G0 (foundation), G2 (static rules, `pnpm check:static [id…]`) and the unit tests. `pnpm check:selftest` tests the rules themselves.
+- `pnpm test`: the unit tests (axe in both themes, behaviour scenarios, reduced motion, dialog portal). Slow; run it once at the end. `pnpm test:check` tests only the CLI's `caustic check`.
+- `pnpm lint`, `pnpm fmt:check`, `pnpm knip`, `pnpm depcruise`: code quality (`lint` and `depcruise` are in warn mode; `fmt:check` and `knip` still fail on existing code, so none of them is required yet).
 - `pnpm docs:dev` / `pnpm docs:build`: documentation site.
 
 ## Rules

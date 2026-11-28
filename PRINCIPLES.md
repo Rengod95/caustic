@@ -30,13 +30,13 @@ Caustic's information is split across the sources below. Read them from the top,
 | 5 | Documentation page | Shows each component as it renders. The page layout is described in section 5.1. | `#/c/<id>` on the documentation site |
 | 6 | Tokens | Lists the utility names you can use, grouped by set. FOUNDATION.md defines their values and meanings. | `caustic tokens [group]` |
 | 7 | Check | Checks whether your code follows the token and component contracts. | `caustic check <file…>` |
-| 8 | Spec | The source of truth for component contracts. It holds slots, style axes, states, props, events, per-slot styles, behavior scenarios, and accessibility. | `packages/spec/src/specs/<id>.spec.ts` |
+| 8 | Source | The source of truth for component contracts: the component's types, cva axes, `data-slot` names and fixture, from which the catalog is generated. | `packages/react/src/components/<id>/` |
 
 - **To get the whole workflow at once, use the skill.** `caustic init` installs the `caustic` skill in your project. The skill guides you through six steps: dividing the screen, finding, viewing details, creating, checking, and reviewing.
 - **Run `caustic` once when you start a session.** It prints the catalog version, the number of components, and the next command to use. Exit code 2 means the catalog could not be read. In that case, do not guess the API. Report it as an environment problem.
 - **Every command accepts `--json`.** Use it when a program reads the output. The full data is in `@caustic/catalog/catalog.json`.
-- **The spec is the source of truth.** The catalog and CLI output are generated from specs and source. The tables in this document are a guide. The exact props and values of a single component are defined by `caustic show` and the spec. If they differ from this document, follow them.
-- **`caustic show` cannot find a component with no catalog entry.** In that case, read the `purpose` in its spec and its documentation page.
+- **The code is the source of truth.** The catalog and CLI output are generated from the component source and its catalog entry. The tables in this document are a guide. The exact props and values of a single component are defined by `caustic show` and the source. If they differ from this document, follow them.
+- **`caustic show` cannot find a component with no catalog entry.** In that case, read its source folder and its documentation page.
 - **Do not guess.** Confirm prop names, values, and token names in the sources above before you use them. If a name sounds plausible but is not in the source, it does not exist.
 - Install the package from npm. Components are also distributed through Caustic's own registry with `caustic add`, `caustic diff`, and `caustic update`; shadcn is not used. Styles come from the consumer's Tailwind 4 setup, which reads the package's `dist` output. The root README carries the installation guide.
 
@@ -63,7 +63,7 @@ The categories follow the seven branches that general-purpose UI libraries have 
 
 - Each component belongs to one category. When it also fits other tasks, the catalog's `alsoFits` field says so.
 - Any component that floats counts as an overlay, whatever its content. The exception is `toast`. It floats, but notifying is its purpose, so it goes under feedback.
-- `caustic list --category` accepts the categories the spec keeps for record-keeping (`primitive`, `form`, `data`, `card`, `overlay`, `list`, `structure`, `navigation`, `inspector`, `canvas`, `agent`). They do not map one-to-one onto this table, so when narrowing by task, use `--role`.
+- `caustic list --category` accepts the categories that catalog entries keep for record-keeping (`primitive`, `form`, `data`, `card`, `overlay`, `list`, `structure`, `navigation`, `inspector`, `canvas`, `agent`). They do not map one-to-one onto this table, so when narrowing by task, use `--role`.
 
 ### 2.2 Tiers
 
@@ -591,15 +591,15 @@ From here on, these rules apply to people and agents who create or change Causti
 
 **B1. Decide the tier first.** Use the questions in section 2.2 to decide whether the new component is a primitive or a composite. Then, from the table in section 4.2, keep only the axes that tier has.
 - Reason: Without a fixed tier, axes get attached mechanically, and consumers cannot tell how far they may change the component.
-- Check: Confirm that the spec's `variants` match the table in section 4.2.
+- Check: Confirm that the component's cva `variants` (and `caustic show <id> --depth api`) match the table in section 4.2.
 
-**B2. Primitives with a surface support the shared `variant` set.** Implement all of `solid`, `subtle`, `soft`, `outline`, and `ghost`. If you leave a value out, record in the spec's `description` why the component cannot draw it differently. If you include `soft`, include `subtle` too.
+**B2. Primitives with a surface support the shared `variant` set.** Implement all of `solid`, `subtle`, `soft`, `outline`, and `ghost`. If you leave a value out, record in the catalog entry's note for the `variant` axis why the component cannot draw it differently. If you include `soft`, include `subtle` too.
 - Reason: Primitives appear on any screen, and each screen needs different emphasis, so the same value set must work everywhere.
 - Check: On the documentation page under Variants & sizes, confirm that all five values render.
 
-**B3. A composite has one default design.** Choose one reference design and implement it as is. Do not fold several different designs into `variant`, and do not expose styling props that change only part of the spacing or typography steps. If two separately designed looks are needed, keep them as named values and record the reason in the spec. The one exception is `well-card` and `message`. Their designs differ only in the surface face of their container, so they take a `variant` axis: `well-card` takes `surface`, `soft`, and `outline`, and `message` takes `solid`, `soft`, `subtle`, and `outline`. Everything else about their layout stays one design.
+**B3. A composite has one default design.** Choose one reference design and implement it as is. Do not fold several different designs into `variant`, and do not expose styling props that change only part of the spacing or typography steps. If two separately designed looks are needed, keep them as named values and record the reason in the catalog entry's note for that axis. The one exception is `well-card` and `message`. Their designs differ only in the surface face of their container, so they take a `variant` axis: `well-card` takes `surface`, `soft`, and `outline`, and `message` takes `solid`, `soft`, `subtle`, and `outline`. Everything else about their layout stays one design.
 - Reason: In a composite, layout, text, and spacing depend on one another. Opening an axis creates combinations nobody designed, and those combinations usually break.
-- Check: Count the values on the shape axis in the spec's `variants`. If there are several, confirm that each value has a designed example.
+- Check: Count the values on the shape axis in the component's cva `variants`. If there are several, confirm that each value has a designed example.
 
 **B4. Each value on an axis produces a visible difference.** If two values render identically, remove one or create a real step between them.
 - Reason: A value with no visible difference gives no basis for choosing it.
@@ -627,7 +627,7 @@ From here on, these rules apply to people and agents who create or change Causti
 
 **B9. A component that lists items has a spacing prop.** Name the prop after what it spaces (`gap`, `itemGap`, or `spacing`). Its values come from the shared `gap` set.
 - Reason: If the spacing is fixed, consumers end up overriding it with margins.
-- Check: Confirm that the specs for list, timeline, and grouping components include a spacing axis.
+- Check: Confirm that list, timeline, and grouping components include a spacing axis in their cva `variants`.
 
 **B10. Names describe the actual role.**
 - Reason: When a name does not match what the component does, people and agents choose it wrongly.

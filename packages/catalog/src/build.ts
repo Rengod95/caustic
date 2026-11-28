@@ -276,7 +276,7 @@ function declaredTypeText(p: ts.Symbol): string | undefined {
  *  export's call signature. */
 function readExportProps(program: ts.Program, ids: string[]): Map<string, Map<string, RawProp[]>> {
   const tc = program.getTypeChecker();
-  // Aliases such as ReactNode print by name, as the spec did; the full text is kept (no truncation).
+  // Aliases such as ReactNode print by name; the full text is kept (no truncation).
   const text = (t: ts.Type) => tc.typeToString(t, undefined, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope);
   const out = new Map<string, Map<string, RawProp[]>>();
   for (const id of ids) {
