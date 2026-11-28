@@ -28,7 +28,7 @@ export interface SegmentedControlProps extends Omit<ComponentProps<typeof R.Root
   onValueChange?: (value: string) => void;
   /** Track and selection treatment. */
   variant?: Variant;
-  /** Track radius. md is the default; */
+  /** Track radius. md is the default. */
   radius?: BlockRadius;
   size?: SegmentSize;
   orientation?: Orientation;
