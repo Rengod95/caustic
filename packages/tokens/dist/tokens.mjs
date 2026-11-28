@@ -4993,6 +4993,25 @@ export default {
     "80": 80,
     "96": 96
   },
+  "spaceSemantic": {
+    "gap-xs": 4,
+    "gap-sm": 8,
+    "gap-md": 12,
+    "gap-lg": 16,
+    "gap-xl": 24,
+    "gap-2xl": 32,
+    "pad-control-x": 8,
+    "pad-control-y": 4,
+    "pad-card": 12,
+    "pad-panel": 16,
+    "pad-page": 24
+  },
+  "stroke": {
+    "1": 1,
+    "2": 2,
+    "hair": 0.5,
+    "1_5": 1.5
+  },
   "inset": {
     "compact": [
       12,

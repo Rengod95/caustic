@@ -494,7 +494,7 @@ if (!checkOnly) {
   const report = { version: T.meta.version, hueSweep: [], results };
   writeFileSync(join(dist, 'contrast.json'), JSON.stringify(report, null, 2));
   writeFileSync(join(dist, 'contrast.js'), `window.CS_CONTRAST = ${JSON.stringify(report)};\n`);
-  const { meta, rampSteps, rampRule, solids, neutral, slotSteps, tones, aliases, gray, hues: hues2, primitives, semantic: semantic2, legacy, themes, space, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio } = T;
+  const { meta, rampSteps, rampRule, solids, neutral, slotSteps, tones, aliases, gray, hues: hues2, primitives, semantic: semantic2, legacy, themes, space, spaceSemantic, stroke, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio } = T;
   const resolved = {};
   for (const theme of MODES) {
     resolved[theme] = {};
@@ -513,7 +513,7 @@ if (!checkOnly) {
   }]));
   const hues = Object.fromEntries(Object.entries(solids).map(([k, s]) => [k, { name: s.name, hue: s.light[2], live: false, role: s.role }]));
   const primitiveHex = Object.fromEntries(RAMP_NAMES.map(name => [name, Object.fromEntries(ramps[name].hex.light.map((h, i) => [i + 1, h]))]));
-  const source = { semanticUse, semanticGroups, semanticGroupOf: Object.fromEntries(Object.keys(themes.light).map(n => [n, semanticGroupOf(n)])), meta, hueSteps: rampSteps, rampSteps, rampRule, solids, hues, neutral, ramps, slotSteps, tones, aliases, gray, hues2, primitives, semantic2, legacy, themes, resolved, primitiveHex, space, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio };
+  const source = { semanticUse, semanticGroups, semanticGroupOf: Object.fromEntries(Object.keys(themes.light).map(n => [n, semanticGroupOf(n)])), meta, hueSteps: rampSteps, rampSteps, rampRule, solids, hues, neutral, ramps, slotSteps, tones, aliases, gray, hues2, primitives, semantic2, legacy, themes, resolved, primitiveHex, space, spaceSemantic, stroke, inset, radius, size, font, fontHref, fontFaces, hangul, type, elevation, blur, motion, opacity, z, breakpoint, studio };
   writeFileSync(join(dist, 'tokens.js'), `window.CS_TOKENS = ${JSON.stringify(source)};\n`);
   writeFileSync(join(dist, 'tokens.mjs'), `export default ${JSON.stringify({ ...source, contrastRules: T.contrastRules }, null, 2)};\n`);
   writeFileSync(join(dist, 'theme.css'), tailwindTheme());

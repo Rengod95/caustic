@@ -86,6 +86,14 @@ export type CatalogComponent = Omit<CatalogEntry, 'parts' | 'props' | 'events' |
   usedBy: string[];
   examples: { id: string; title: string; code?: string }[];
 };
+/** A semantic color in one theme: `hex` is sRGB, `alpha` 0 to 1, `css` the hex with the alpha channel when it is below 1. */
+export type SemanticValue = { css: string; hex: string; alpha: number };
+/** `group`: a key of `CatalogSemantic.groups`; `use`: where to use the token. */
+export type SemanticToken = { group: string; use: string; light: SemanticValue; dark: SemanticValue };
+/** The semantic color tokens with their light and dark values. `version` is the design-language version of the tokens. */
+export type CatalogSemantic = { name: string; version: string; groups: Record<string, string>; tokens: Record<string, SemanticToken> };
+/** Guidance for agents, markdown, taken from the written principles at build time: how to choose, adapt and check. */
+export type CatalogGuide = { choosing: string; adapting: string; checking: string };
 export type Catalog = {
   version: string;
   generatedFrom: string;
@@ -94,4 +102,6 @@ export type Catalog = {
   components: Record<string, CatalogComponent>;
   recipes: Record<string, Omit<Recipe, 'reference'>>;
   tokens: Record<string, string[]>;
+  semantic: CatalogSemantic;
+  guide: CatalogGuide;
 };
