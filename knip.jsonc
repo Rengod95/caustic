@@ -8,7 +8,8 @@
     "packages/tokens": { "entry": ["src/*.mjs"], "project": ["src/**"] },
     // entries/*.ts and recipes/*.ts are loaded by directory scan in src/build.ts (named export `entry` / `recipe`).
     "packages/catalog": { "entry": ["src/entries/*.ts", "src/recipes/*.ts"], "project": ["src/**"] },
-    "packages/gateway": { "entry": ["src/*.ts", "tests/*.test.ts"], "project": ["src/**", "tests/**"] },
+    // evals/*.ts are run as scripts (pnpm eval:*); the sample answers under evals/fixtures are read as files, never imported.
+    "packages/gateway": { "entry": ["src/*.ts", "tests/*.test.ts", "evals/*.ts", "evals/tests/*.test.ts"], "project": ["src/**", "tests/**", "evals/*.ts", "evals/tests/**"] },
     "packages/cli": { "entry": ["tests/**/*.test.ts", "tests/support/*.mjs"], "project": ["src/**", "tests/**"] }
   },
   "ignore": [
