@@ -30,11 +30,19 @@ const commandRows: TableRow[] = [
   { id: 'prompt', command: 'caustic prompt <id|recipe>', gives: 'One prompt that installs and fits a component or a screen: both install paths, fit rules, what not to change, checks and the source.' },
   { id: 'info', command: 'caustic info', gives: 'Installed Caustic packages and versions, catalog digest, tokens version and skill. Run it before writing code.' },
   { id: 'values', command: 'caustic tokens --values', gives: 'Semantic colors with light and dark values and where to use each.' },
+  { id: 'plan', command: 'caustic plan "<requirement>"', gives: 'A screen composition for a requirement: the matching recipe, regions with components and roles, install commands and prompts.' },
+  { id: 'mcp', command: 'npx -y -p @caustic/cli -p @modelcontextprotocol/sdk caustic mcp', gives: 'A local MCP server on stdio with the same lookups: list, find, info, prompt, tokens, check and plan.' },
+  { id: 'client', command: 'caustic init --client claude|agents|cursor', gives: 'Writes a marked Caustic block into CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc, with the MCP setup. Run it again to refresh the block.' },
+  { id: 'add', command: 'caustic add <ids>', gives: 'Copies components, or a whole screen with add recipe-<id>, from the registry into the app, with what they depend on.' },
   { id: 'check', command: 'caustic check <files>', gives: 'Static check against the tokens and the component APIs. Exit 0 clean, 1 errors to fix, 2 could not read the input.' },
 ];
 
 const renderCommand = (row: TableRow, column: TableColumn): ReactNode =>
   column.key === 'command' ? <Mono>{String(row.command)}</Mono> : <span className="text-text-secondary">{String(row.gives)}</span>;
+
+const recipeId = 'design-editor';
+const recipe = catalog.recipes[recipeId];
+const recipeLines = recipe ? [`${recipe.title} (${recipeId})`, ...recipe.regions.map(region => `  ${region.placement}: ${region.purpose}`)] : [];
 
 const session = `$ caustic
 Caustic catalog ${catalog.version}, ${componentIds.length} components, ${Object.keys(catalog.roles).length} roles, ${Object.keys(catalog.recipes).length} recipes, ${categoryNames.length} categories
@@ -45,19 +53,14 @@ next:
   caustic roles | recipes | tokens  the role taxonomy, screen layouts, token utilities
   caustic check <files…>            check code against the tokens and the component API
 
-$ caustic recipes design-editor
-Design editor (design-editor)
-  titlebar: File name and sync state, undo and redo, the editor mode switch, collaborators and Share.
-  start: Pages and the layer tree, with a filter field, in a tabbed side panel.
-  canvas: Rulers, frames and their labels, the selection, guides, comments and the agent cursor.
-  overlay: Floating tools over the canvas: the tool bar, selection actions, key hints and zoom.
-  inspector: Properties of the selection in sections.
+$ caustic recipes ${recipeId}
+${recipeLines.join('\n')}
 
 $ caustic find "mode switch in the titlebar" --limit 2
 find "mode switch in the titlebar"
- 1. segmented-control  SegmentedControl · choice.single (+navigation.local, input.pick)
+ 1. segmented-control  SegmentedControl, choice.single (+navigation.local, input.pick)
       Switch between two to five short, mutually exclusive views or modes in place.
- 2. switch             Switch · choice.toggle (+property.editor)
+ 2. switch             Switch, choice.toggle (+property.editor)
       Turn a setting on or off with an effect that applies at once, with no save step.
 also consider:
   - tabs: the choice swaps a whole panel of content under it (from segmented-control)
@@ -73,6 +76,15 @@ src/editor.tsx
     → use a semantic colour utility, for example bg-surface-inverse
 1 error, 0 warnings`;
 
+const workflow: { name: string; text: ReactNode }[] = [
+  { name: 'Shape', text: 'Split the screen into regions, or start from a recipe.' },
+  { name: 'Route', text: <>For each region, <Mono>caustic find</Mono> the need, or scan <Mono>caustic list --tree</Mono>.</> },
+  { name: 'Expand', text: <><Mono>caustic show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for what it builds with.</> },
+  { name: 'Build', text: 'Compose parts inside their parents and style with token utilities.' },
+  { name: 'Check', text: <><Mono>caustic check</Mono> and fix every error.</> },
+  { name: 'Critique', text: 'One pass against the principles: hierarchy, density, one accent, depth, agent light, focus.' },
+];
+
 export function AgentsPage() {
   return (
     <Page>
@@ -85,10 +97,11 @@ export function AgentsPage() {
       <Section id="setup" title="Setup" description="Install the CLI next to the components, and give the agent the skill.">
         <Code label="Install">{`pnpm add @caustic/react
 pnpm add -D @caustic/cli
-npx caustic        # status and the next commands`}</Code>
+npx @caustic/cli        # status and the next commands
+npx @caustic/cli init   # install the skill and write caustic.json`}</Code>
         <Bullets items={[
           <>The skill lives in <Mono>skills/caustic/</Mono>: a short <Mono>SKILL.md</Mono> with the workflow and the command map, and references the agent loads only when a step needs them (routing, composition, tokens, check rules, critique, recipes).</>,
-          <>Copy that folder into your agent's skills directory (for example <Mono>.claude/skills/caustic/</Mono>), or point the agent at it. <Mono>@caustic/react</Mono> also ships an <Mono>AGENTS.md</Mono> that points agents to the skill and the CLI.</>,
+          <><Mono>npx @caustic/cli init</Mono> copies that folder into <Mono>.claude/skills/caustic/</Mono> (pass <Mono>--dir</Mono> for another agent's skills folder). <Mono>npx @caustic/cli init --client claude</Mono> (or <Mono>agents</Mono>, <Mono>cursor</Mono>) also writes the Caustic block into <Mono>CLAUDE.md</Mono>, <Mono>AGENTS.md</Mono> or a Cursor rule. <Mono>@caustic/react</Mono> ships an <Mono>AGENTS.md</Mono> that points agents to the skill and the CLI.</>,
           <>For tools that read plain text, this site serves <a href="/llms.txt"><Mono>/llms.txt</Mono></a> (index and agent guide), <a href="/llms-full.txt"><Mono>/llms-full.txt</Mono></a> (everything in one file), <a href="/guide.md"><Mono>/guide.md</Mono></a>, <a href="/tokens.md"><Mono>/tokens.md</Mono></a>, <a href="/DESIGN.md"><Mono>/DESIGN.md</Mono></a> and one file per component, role and recipe (<Mono>/components/&lt;id&gt;.md</Mono>). A request with <Mono>Accept: text/markdown</Mono> to <Mono>/components/&lt;id&gt;</Mono> gets the markdown when the server supports it; a static copy has only the <Mono>.md</Mono> URLs. The same files are in <Mono>@caustic/catalog</Mono>, and the data is in <Mono>catalog.json</Mono>.</>,
         ]} />
       </Section>
@@ -97,14 +110,9 @@ npx caustic        # status and the next commands`}</Code>
         <Table aria-label="caustic commands" columns={commandColumns} rows={commandRows} renderCell={renderCommand} />
       </Section>
 
-      <Section id="workflow" title="The workflow" description="Six steps. The agent expands context one step at a time, only for what it will use.">
+      <Section id="workflow" title="The workflow" description={`${workflow.length} steps. The agent expands context one step at a time, only for what it will use.`}>
         <ol className="m-0 grid list-decimal gap-8 pl-20 font-ui text-body text-text-secondary">
-          <li><b className="font-medium text-text">Shape.</b> Split the screen into regions, or start from a recipe.</li>
-          <li><b className="font-medium text-text">Route.</b> For each region, <Mono>caustic find</Mono> the need, or scan <Mono>caustic list --tree</Mono>.</li>
-          <li><b className="font-medium text-text">Expand.</b> <Mono>caustic show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for what it builds with.</li>
-          <li><b className="font-medium text-text">Build.</b> Compose parts inside their parents and style with token utilities.</li>
-          <li><b className="font-medium text-text">Check.</b> <Mono>caustic check</Mono> and fix every error.</li>
-          <li><b className="font-medium text-text">Critique.</b> One pass against the principles: hierarchy, density, one accent, depth, agent light, focus.</li>
+          {workflow.map(step => <li key={step.name}><b className="font-medium text-text">{step.name}.</b> {step.text}</li>)}
         </ol>
       </Section>
 
