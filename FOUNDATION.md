@@ -82,19 +82,40 @@ Dropped from 1.0: `material-*` and `*-translucent` (there are no translucent sur
 
 ## Contrast
 
-The build blocks only the pairs that must pass, and reports the rest.
+The build checks every pair in `contrastRules` (`packages/tokens/src/tokens.mjs`) in both themes. A pair in the first table fails the build when it misses its minimum. A pair in the second table is reported as a warning, and warnings do not stop the build.
 
-| Pair | Threshold | Handling |
-|---|---|---|
-| `text` and `text-secondary` on `bg` and `surface` | 4.5 : 1 | Build fails |
-| `-on` text on `-solid` fills | 4.5 : 1 | Build fails |
-| `text-tertiary`, state `-text`, category `-ink` | 4.5 : 1 recommended | Report warning |
-| State and category marks | 3 : 1 recommended | Report warning |
-| Syntax highlight colors | 4.5 : 1 recommended | Report warning |
-| `text-disabled` | No threshold | Not measured |
+**Build fails.**
 
+| Text or mark | On | Minimum | Used for |
+|---|---|---|---|
+| `text` | `bg`, `surface`, `surface-raised` | 4.5 : 1 | Primary text |
+| `text-secondary` | `bg`, `surface`, `surface-raised` | 4.5 : 1 | Secondary text |
+| `text-secondary` | `fill-selected` over `surface-raised` | 4.5 : 1 | Text in a selected row over a raised surface |
+| `text-tertiary` | `bg`, `surface`, `surface-raised`, `surface-muted`, `fill-pressed` over `bg`, `fill-pressed` over `surface`, `fill-selected` over `surface` | 4.5 : 1 | Metadata text |
+| `text-inverse` | `surface-inverse` | 4.5 : 1 | Label on the primary button |
+| `success-on`, `warning-on`, `danger-on`, `info-on` | Their `-solid` fill | 4.5 : 1 | Label on a status fill, including the canvas selection label |
+| `info-text` | `surface`, `surface-raised` | 4.5 : 1 | Canvas ruler band label |
+| `syntax-comment`, `syntax-keyword` | `success-wash`, `danger-wash` | 4.5 : 1 | Code on a diff line |
+| `category-<color>-ink` (nine category colors) | `category-<color>` | 4.5 : 1 | Initials on a category mark |
+| `canvas-guide-on` | `category-pink` | 4.5 : 1 | Canvas smart guide label |
+
+**Warnings.** These are reported and do not stop the build.
+
+| Text or mark | On | Minimum | Used for |
+|---|---|---|---|
+| `text`, `text-secondary` | `bg-sunken` | 4.5 : 1 | Text on a sunken area |
+| `text` | `fill-selected` over `surface` | 4.5 : 1 | Text in a selected row |
+| `success-text`, `warning-text`, `danger-text` | `bg`, `surface` | 4.5 : 1 | Status text |
+| `info-text` | `bg` | 4.5 : 1 | Status text |
+| `success-text`, `warning-text`, `danger-text`, `info-text` | Their own `-wash` | 4.5 : 1 | Status text on a wash |
+| `success`, `warning`, `danger`, `info` | `surface` | 3 : 1 | Status marks |
+| `category-<color>` | `surface` | 3 : 1 | Category marks |
+| `category-<color>-ink` | `category-<color>-face` | 4.5 : 1 | Ink on a category face |
+| `syntax-keyword`, `syntax-string`, `syntax-property`, `syntax-number`, `syntax-function`, `syntax-type`, `syntax-comment` | `surface` | 4.5 : 1 | Syntax highlighting on the code surface |
+| `focus-ring` | `surface` | 3 : 1 | Focus indicator |
+
+- `text-disabled` has no threshold and is not measured.
 - Measure alpha tokens after they are composited over the actual background.
-- This table lives in `contrastRules` in `packages/tokens/src/tokens.mjs`. Warnings do not stop the build.
 
 ## Typography
 
