@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'combobox',
   intent: 'Choose from a long list by typing to filter it, inline in a form or from a compact trigger.',
   roles: ['input.pick'],
@@ -85,4 +85,3 @@ const entry: CatalogEntryInput = defineEntry({
     onSelect: 'a ComboboxRow is activated (ComboboxRow prop); the panel stays open',
   },
 });
-export default entry;

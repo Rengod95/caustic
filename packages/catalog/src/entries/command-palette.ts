@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'command-palette',
   intent: 'Let the person run any command or jump anywhere by typing, from a global shortcut, with commands in groups and their shortcuts shown.',
   roles: ['overlay.modal'],
@@ -53,4 +53,3 @@ const entry: CatalogEntryInput = defineEntry({
     onOpenChange: 'The palette opens or closes: the shortcut, Escape, the outside press or a choice.',
   },
 });
-export default entry;

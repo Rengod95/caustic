@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'pagination',
   intent: 'Move between pages of a long result, with page numbers and Prev and Next.',
   roles: ['navigation.local'],
@@ -50,4 +50,3 @@ const entry: CatalogEntryInput = defineEntry({
     stepLabel: 'Prev and Next. text = chevron and word; icon = the chevron alone in a square button the height of the page buttons. The aria-labels stay.',
   },
 });
-export default entry;

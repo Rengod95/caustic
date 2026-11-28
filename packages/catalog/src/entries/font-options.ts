@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'font-options',
   intent: 'Tune a font\'s variable axes, with a live sample set in the current face.',
   roles: ['property.editor'],
@@ -45,4 +45,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the sample stage.',
   },
 });
-export default entry;

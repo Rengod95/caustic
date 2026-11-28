@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'stroke-editor',
   intent: 'Edit a stroke: its paint, weight and position, dash pattern and line cap, and independent widths per side.',
   roles: ['property.editor'],
@@ -58,4 +58,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Container corner. none (the default) gives square corners.',
   },
 });
-export default entry;

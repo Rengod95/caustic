@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'list',
   intent: 'Rows in a rounded container for settings, people, media or collections, with selection, reorder and row actions.',
   roles: ['collection.list'],
@@ -108,4 +108,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the surface by radius token. Default md (14).',
   },
 });
-export default entry;

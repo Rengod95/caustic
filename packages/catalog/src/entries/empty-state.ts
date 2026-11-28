@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'empty-state',
   intent: 'What a region shows when it has nothing yet or no results: why it is empty and what to do next.',
   roles: ['feedback.empty'],
@@ -43,4 +43,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the region (the dashed outline, when set, follows it). A container takes a block radius; full is not offered. Unset = md.',
   },
 });
-export default entry;

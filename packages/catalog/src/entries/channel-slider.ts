@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'channel-slider',
   intent: 'Edit a colour channel by channel in OKLCH, HSL or hex, each track painting the real range of its channel.',
   roles: ['input.color', 'property.editor'],
@@ -52,4 +52,3 @@ const entry: CatalogEntryInput = defineEntry({
     variant: 'Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost.',
   },
 });
-export default entry;

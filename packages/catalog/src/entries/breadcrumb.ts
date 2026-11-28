@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'breadcrumb',
   intent: 'Show where the current page sits in a hierarchy, with links back up to its ancestors.',
   roles: ['navigation.local'],
@@ -44,4 +44,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Item and current-page corner radius; default sm. The row corners sit one step up.',
   },
 });
-export default entry;

@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'field',
   intent: 'Wrap a form control with its label, hint, error or success message, required mark and character count.',
   roles: ['layout.form'],
@@ -45,4 +45,3 @@ const entry: CatalogEntryInput = defineEntry({
     controlId: 'Control id; generated when omitted.',
   },
 });
-export default entry;

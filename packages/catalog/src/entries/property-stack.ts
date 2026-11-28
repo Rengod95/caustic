@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'property-stack',
   intent: 'A stack of fills or effects on a layer: paints with opacity and visibility, or effects to pick for editing.',
   roles: ['property.panel', 'collection.list'],
@@ -79,4 +79,3 @@ const entry: CatalogEntryInput = defineEntry({
     shadow: 'Elevation of the root. Default none.',
   },
 });
-export default entry;

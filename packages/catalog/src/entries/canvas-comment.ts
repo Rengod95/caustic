@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'canvas-comment',
   intent: 'A comment pinned to a spot on the canvas, by a person or the agent, that opens into a speech bubble.',
   roles: ['canvas.annotation'],
@@ -57,4 +57,3 @@ const entry: CatalogEntryInput = defineEntry({
     author: 'human = coral pin with initials; agent = ink pin with the orb.',
   },
 });
-export default entry;

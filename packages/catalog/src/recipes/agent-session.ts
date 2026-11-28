@@ -1,6 +1,6 @@
 import { defineRecipe, type RecipeInput } from '../schema.ts';
 
-const recipe: RecipeInput = defineRecipe({
+export const recipe: RecipeInput = defineRecipe({
   id: 'agent-session',
   title: 'Agent session',
   intent: 'A coding or design session with an agent: past sessions, the live transcript and a review pane for what changed.',
@@ -43,4 +43,3 @@ const recipe: RecipeInput = defineRecipe({
     'Hide the side panels at narrow widths before shrinking the transcript.',
   ],
 });
-export default recipe;

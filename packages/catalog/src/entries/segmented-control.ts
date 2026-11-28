@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'segmented-control',
   intent: 'Switch between two to five short, mutually exclusive views or modes in place.',
   roles: ['choice.single'],
@@ -61,4 +61,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments.',
   },
 });
-export default entry;

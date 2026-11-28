@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'scroll-area',
   intent: 'A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.',
   roles: ['layout.container'],
@@ -54,4 +54,3 @@ const entry: CatalogEntryInput = defineEntry({
     orientation: 'Which axes scroll; the others are overflow hidden. vertical for lists, trees, logs and chat; horizontal for one row of tokens or chips; both only for a grid that scrolls on two axes.',
   },
 });
-export default entry;

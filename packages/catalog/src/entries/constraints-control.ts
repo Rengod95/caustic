@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'constraints-control',
   intent: 'Pin a frame to its parent with a box of pins and two matching selects, plus a note on what resizing will do.',
   roles: ['property.editor'],
@@ -55,4 +55,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Box corner radius token. Default lg.',
   },
 });
-export default entry;

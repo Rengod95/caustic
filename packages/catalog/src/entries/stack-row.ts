@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'stack-row',
   intent: 'One line of a paint or effect stack: a swatch or icon, a name and detail, an optional opacity field, show and remove.',
   roles: ['collection.list', 'property.editor'],
@@ -65,4 +65,3 @@ const entry: CatalogEntryInput = defineEntry({
     actions: 'hover = actions fade in on row hover or focus (always shown on a coarse pointer); always = actions are always shown (effects stack).',
   },
 });
-export default entry;

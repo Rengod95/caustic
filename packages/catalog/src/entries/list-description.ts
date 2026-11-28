@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'list-description',
   intent: 'Show facts about one object as label and value pairs, with an optional copy button.',
   roles: ['display.data'],
@@ -52,4 +52,3 @@ const entry: CatalogEntryInput = defineEntry({
     termWidth: 'Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.',
   },
 });
-export default entry;

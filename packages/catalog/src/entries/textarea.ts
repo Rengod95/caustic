@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'textarea',
   intent: 'Enter free text longer than one line in a form, such as a description or a note.',
   roles: ['input.text'],
@@ -51,4 +51,3 @@ const entry: CatalogEntryInput = defineEntry({
     variant: 'outline = surface fill + 1px tone edge (border when neutral; hover steps a neutral edge to border-strong); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = tone wash fill (surface-muted when neutral), no edge;; ghost = no face until hover. Focus never changes the fill and never draws a grey edge: it keeps the resting edge and adds the focus ring.',
   },
 });
-export default entry;

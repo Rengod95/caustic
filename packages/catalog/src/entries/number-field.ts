@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'number-field',
   intent: 'The value field for numbers: scrub the label, step with arrows, commit on Enter, with empty, locked, read-only and invalid states.',
   roles: ['input.number', 'property.editor'],
@@ -68,4 +68,3 @@ const entry: CatalogEntryInput = defineEntry({
     variant: 'Field emphasis, the same family as Input. soft (default): muted background (surface-muted, as Input soft). A status tone tints the background. No edge. subtle: soft background with a 1px inside edge in the tone (neutral uses the border color), for a soft background that needs a boundary, such as on a grey or tinted surface or beside other soft fields. solid: raised surface with a border edge (with a tone, the edge takes that tone). outline: surface background with a 1px edge. ghost: no background or edge until hover. A tone has no effect.',
   },
 });
-export default entry;

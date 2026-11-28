@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'kbd',
   intent: 'Show a keyboard key or shortcut chord inline with text, menus or tooltips.',
   roles: ['display.status'],
@@ -30,4 +30,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius token of the cap. Default sm. full is allowed because a key is one piece.',
   },
 });
-export default entry;

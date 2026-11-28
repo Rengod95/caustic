@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'shimmer-text',
   intent: 'Quiet text with a light band sweeping across it, for the live verb beside a working indicator.',
   roles: ['feedback.progress'],
@@ -31,4 +31,3 @@ const entry: CatalogEntryInput = defineEntry({
     className: 'Extra classes on the root, e.g. a type role.',
   },
 });
-export default entry;

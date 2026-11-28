@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'inspector-bindings',
   intent: 'Show and edit which design tokens the selected properties are bound to, with unbind, a mixed state and a bind row.',
   roles: ['property.editor', 'collection.list'],
@@ -67,4 +67,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius token of the cards. The stack has no frame, so every row and the add row take it. Unset keeps lg.',
   },
 });
-export default entry;

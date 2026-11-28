@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'number-stepper',
   intent: 'A numeric field with − and + buttons around a centred value, such as a form quantity or a zoom level. step sets what each press changes.',
   roles: ['input.number', 'canvas.control'],
@@ -60,4 +60,3 @@ const entry: CatalogEntryInput = defineEntry({
     variant: 'Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.',
   },
 });
-export default entry;

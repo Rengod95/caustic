@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'code-diff',
   intent: 'Let a person review code the agent wrote as a unified diff with line numbers and Accept or Reject.',
   roles: ['display.change', 'display.code'],
@@ -63,4 +63,3 @@ const entry: CatalogEntryInput = defineEntry({
     syntax: 'CodeDiffToken kind.',
   },
 });
-export default entry;

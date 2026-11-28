@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'canvas-selection',
   intent: 'The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.',
   roles: ['canvas.annotation'],
@@ -57,4 +57,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Root corner radius by radius token; 2xs (the default) keeps each mode its own corners (marquee square, the others 2xs).',
   },
 });
-export default entry;

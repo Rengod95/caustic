@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'color-tile',
   intent: 'Show a colour token as a swatch with its value and its contrast against white and black.',
   roles: ['display.token'],
@@ -39,4 +39,3 @@ const entry: CatalogEntryInput = defineEntry({
     result: 'Result of one audit entry (the mark slot).',
   },
 });
-export default entry;

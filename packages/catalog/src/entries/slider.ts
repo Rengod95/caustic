@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'slider',
   intent: 'Set a number on a range by dragging, or step through a few named levels.',
   roles: ['input.number', 'property.editor'],
@@ -82,4 +82,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Track corner (the bars button corner for bars). xs (the default) keeps the built-in corner of each track (xs bar, sm gradient / alpha, lg at lg, none ruler, md bars); another value sets it.',
   },
 });
-export default entry;

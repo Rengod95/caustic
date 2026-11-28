@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'alias-chain',
   intent: 'Show how a design token resolves, step by step, down to the primitive it reads from.',
   roles: ['display.token'],
@@ -35,4 +35,3 @@ const entry: CatalogEntryInput = defineEntry({
     gap: 'Space between an arrow and its chip: auto 6, none 0, xs 4, sm 8, md 12, lg 16, xl 24.',
   },
 });
-export default entry;

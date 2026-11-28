@@ -49,9 +49,9 @@ const folders = readdirSync(componentsDir, { withFileTypes: true }).filter(d => 
 const hasIndex = (id: string) => existsSync(join(componentsDir, id, 'index.ts'));
 const tsFiles = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.ts')).sort() : []);
 
-async function loadDefault(file: string): Promise<unknown> {
+async function loadNamed(file: string, name: string): Promise<unknown> {
   const mod: unknown = await import(pathToFileURL(file).href);
-  return typeof mod === 'object' && mod !== null && 'default' in mod ? mod.default : undefined;
+  return typeof mod === 'object' && mod !== null && name in mod ? Reflect.get(mod, name) : undefined;
 }
 
 async function loadAuthored<T extends { id: string }>(dir: string, schema: z.ZodType<T>, kind: string): Promise<Map<string, T>> {
@@ -60,7 +60,7 @@ async function loadAuthored<T extends { id: string }>(dir: string, schema: z.Zod
     const path = join(dir, file);
     const fileId = file.slice(0, -3);
     try {
-      const parsed = schema.safeParse(await loadDefault(path));
+      const parsed = schema.safeParse(await loadNamed(path, kind));
       if (!parsed.success) {
         problems.invalid.push(`${kind} ${rel(path)}: ${parsed.error.issues.map(i => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; ')}`);
         continue;

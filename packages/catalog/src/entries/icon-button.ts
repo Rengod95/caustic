@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'icon-button',
   intent: 'Run one action, or flip one option on and off, from an icon alone in toolbars, headers and rows.',
   roles: ['action.icon'],
@@ -55,4 +55,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius token. Unset keeps the size radius (xs sm, the others md); full is the circle.',
   },
 });
-export default entry;

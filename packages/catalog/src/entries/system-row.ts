@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'system-row',
   intent: 'Show something the system did in a chat transcript as one quiet line with a muted icon and at most one action.',
   roles: ['agent.conversation'],
@@ -31,4 +31,3 @@ const entry: CatalogEntryInput = defineEntry({
     onAction: 'The action is pressed.',
   },
 });
-export default entry;

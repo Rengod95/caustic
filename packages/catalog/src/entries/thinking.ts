@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'thinking',
   intent: 'Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.',
   roles: ['agent.conversation', 'feedback.progress'],
@@ -41,4 +41,3 @@ const entry: CatalogEntryInput = defineEntry({
     onOpenChange: 'the head is pressed',
   },
 });
-export default entry;

@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'message',
   intent: 'One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.',
   roles: ['agent.conversation'],
@@ -49,4 +49,3 @@ const entry: CatalogEntryInput = defineEntry({
     radius: 'Corner radius of the bubble. A container radius: full is not offered.',
   },
 });
-export default entry;

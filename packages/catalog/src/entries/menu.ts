@@ -1,6 +1,6 @@
 import { defineEntry, type CatalogEntryInput } from '../schema.ts';
 
-const entry: CatalogEntryInput = defineEntry({
+export const entry: CatalogEntryInput = defineEntry({
   id: 'menu',
   intent: 'A floating list of actions and choices opened from a button, with icons, shortcuts and groups.',
   roles: ['overlay.anchored', 'action.secondary'],
@@ -72,4 +72,3 @@ const entry: CatalogEntryInput = defineEntry({
     shadow: 'Elevation of the surface. Default md; none = flat. A ghost menu defaults to none.',
   },
 });
-export default entry;
