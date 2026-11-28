@@ -10,7 +10,7 @@ export const channelSliderVariants = cva('grid gap-12', {
 });
 
 /** Swatch of the current colour (the colour itself is the --c custom property), with an inset hairline. 40px, lg radius at md. */
-export const channelSliderWellVariants = cva('shrink-0 bg-(color:--c) shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]', {
+export const channelSliderWellVariants = cva('shrink-0 bg-(color:--c) inset-ring inset-ring-border-subtle', {
   variants: {
     size: {
       xs: 'size-control-lg rounded-sm',

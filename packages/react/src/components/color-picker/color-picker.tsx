@@ -75,11 +75,10 @@ export interface ColorPickerLabels {
 
 /**
  * Common props (lib/common-props.ts): variant = the surface (default solid = the thick floating material; embedded
- * pickers default to ghost), tone = the paint-type glyphs at rest (default neutral = tertiary), size = the body padding
- * and gaps (xs 6 · sm 8 · md 10 · lg 12; the width stays 268), radius = the corners (default 2xl), shadow = the
- * elevation (default 4).
+ * pickers default to ghost), size = the body padding and gaps (xs 6, sm 8, md 10, lg 12; the width stays 268), radius =
+ * the corners (default 2xl), shadow = the elevation (default 4).
  */
-export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, CommonProps {
+export interface ColorPickerProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'children'>, Omit<CommonProps, 'tone'> {
   /** Controlled color: hue 0-360, saturation and brightness 0-1, alpha 0-1. null is a mixed selection. */
   value?: ColorValue | null | undefined;
   defaultValue?: ColorValue | undefined;
@@ -153,7 +152,7 @@ function useMixedValueText(ref: RefObject<HTMLElement | null>, mixed: boolean, t
 export function ColorPicker({
   value, defaultValue = fallback, paintType, swatches = [], mode, disabled = false, commitMode = 'live', mixed, reserved, labels,
   onValueChange, onPaintTypeChange, onModeChange, onDraftChange, onPreviewChange, onClose, embedded = false, sections, invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit,
-  tone, variant, radius, shadow, size, className, onKeyDown, ...props
+  variant, radius, shadow, size, className, onKeyDown, ...props
 }: ColorPickerProps) {
   const contract = useFieldContract<ColorPickerChange, 'hex' | 'alphaField' | 'hsvH' | 'hsvS' | 'hsvV'>({ invalid, describedBy, onFieldFocus, onFieldBlur, onFieldCommit });
   const has = (s: ColorPickerSection) => (sections ?? (embedded ? EMBEDDED_SECTIONS : DIALOG_SECTIONS)).includes(s);
@@ -302,7 +301,7 @@ export function ColorPicker({
                 aria-checked={!typeMixed && type === t} aria-label={labels.types[t]} tabIndex={t === tabbable ? 0 : -1}
                 disabled={isDisabled('paintType')}
                 onClick={() => { if (!isReserved('paintType')) contract.commit('paintType', { field: 'paintType', value: t }, () => setType(t)); }}
-                className={colorPickerTypeVariants({ typeTone: tone })}
+                className={colorPickerTypeVariants()}
                 {...(isReserved('paintType') ? busy : {})}
               >
                 {t === 'image' ? <ImageIcon aria-hidden /> : <span data-slot="color-picker-glyph" aria-hidden className={colorPickerGlyphVariants({ kind: t })} />}
@@ -412,7 +411,7 @@ export function ColorPicker({
             </div>
             <ColorPickerSwatches
               data-mixed={isMixed('swatches') || undefined} data-disabled={isDisabled('swatches') || undefined}
-              className="data-[disabled]:pointer-events-none data-[disabled]:[&_[role=radio]]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[disabled]:[&_[data-slot=color-picker-swatch-dot]]:bg-text-disabled" inert={isDisabled('swatches') || undefined} {...wrap('swatches')}
+              className="data-[disabled]:pointer-events-none data-[disabled]:[&_[role=radio]]:inset-ring data-[disabled]:[&_[role=radio]]:inset-ring-border-subtle data-[disabled]:[&_[data-slot=color-picker-swatch-dot]]:bg-text-disabled" inert={isDisabled('swatches') || undefined} {...wrap('swatches')}
               items={items} columns={9} value={picked} onValueChange={pickSwatch} aria-label={labels.swatchesTitle}
             />
           </div>}

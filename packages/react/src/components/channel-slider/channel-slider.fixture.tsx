@@ -9,7 +9,7 @@ export default defineFixture({
       <ChannelSlider
         className="gap-14"
         defaultValue={{ l: 0.66, c: 0.17, h: 42 }}
-        note={<span className="block leading-17">각 트랙은 다른 두 채널을 고정한 채 해당 채널만 바꾼 실제 색 범위를 그립니다. sRGB 밖으로 나가는 구간은 브라우저가 매핑합니다.</span>}
+        note={<span className="block leading-17">Each track paints the real color range of its channel, with the other two channels held fixed. Ranges outside sRGB are mapped by the browser.</span>}
       />
     ),
     // The space switch: the same colour as HSL rows, and as one hex field.

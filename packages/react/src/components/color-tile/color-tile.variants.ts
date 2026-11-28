@@ -1,10 +1,11 @@
 import { cva } from 'class-variance-authority';
 
 // The colour is the whole tile; the text overlays it like an image card (owner 2026-11-28). The paint never changes:
-// --tile-bg is the colour, --tile-fg the text colour (light or dark, chosen from the colour). size steps the width (the tile is portrait, 3:4, at every size: the height follows) and
-// the type; radius is the corner. No tone, variant or shadow: a tile has one design (the swatch hairline is its one depth cue).
+// --tile-bg is the colour, --tile-fg the text colour (light or dark, chosen from the colour). size steps the width (the tile
+// is portrait, 3:4, at every size: the height follows) and the type; radius is the corner. The tile has one design with no
+// emphasis or elevation axis: the swatch hairline is its one depth cue.
 export const colorTileVariants = cva(
-  'relative flex aspect-3/4 max-w-full flex-col justify-between overflow-hidden bg-(--tile-bg) text-(--tile-fg) shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
+  'relative flex aspect-3/4 max-w-full flex-col justify-between overflow-hidden bg-(--tile-bg) text-(--tile-fg) inset-ring inset-ring-swatch-edge',
   {
     variants: {
       size: { xs: 'w-104 gap-8 p-10', sm: 'w-136 gap-10 p-12', md: 'w-176 gap-12 p-14', lg: 'w-224 gap-16 p-16' },

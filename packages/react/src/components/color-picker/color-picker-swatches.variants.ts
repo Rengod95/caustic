@@ -1,33 +1,22 @@
 import { cva } from 'class-variance-authority';
 
-// ColorPicker.Swatches. The part's common props map onto axes with their own names (swatchTone, swatchVariant, swatchGap,
-// swatchShadow, swatchRadius) so they do not shadow the ColorPicker root axes.
-// tone sets --tone-solid, the token dot (accent by default). variant: outline = swatches with the swatch.edge hairline (the
-// specimen); solid = bare colour, no hairline; soft = hairline swatches on a neutral.well tray (6px padding); ghost = bare
-// colour, the hairline only under the pointer. Selection is the check alone in every variant, no ring (owner 2026-10-28).
-// size steps the gap; radius sets the swatch corner, shadow the strip (tray) elevation.
-export const colorPickerSwatchesVariants = cva('grid grid-cols-(--swatch-cols) gap-6', {
+// ColorPicker.Swatches. The part's common props map onto axes with their own names (swatchVariant, swatchGap, swatchRadius)
+// so they do not shadow the ColorPicker root axes. The token dot takes the neutral graphic colour (--dot-solid).
+// variant: outline = swatches with the swatch.edge hairline (the specimen); solid = bare colour, no hairline; soft =
+// hairline swatches on a neutral.well tray (6px padding); ghost = bare colour, the hairline only under the pointer.
+// Selection is the check alone in every variant, no ring (owner 2026-10-28). size steps the gap; radius sets the swatch
+// corner. The strip (tray) carries no elevation.
+export const colorPickerSwatchesVariants = cva('grid grid-cols-(--swatch-cols) gap-6 [--dot-solid:var(--cs-color-text-secondary)]', {
   variants: {
-    swatchTone: {
-      neutral: '[--tone-solid:var(--cs-color-text-secondary)]',
-      accent: '[--tone-solid:var(--cs-color-surface-inverse)]',
-      success: '[--tone-solid:var(--cs-color-success-solid)]',
-      warning: '[--tone-solid:var(--cs-color-warning-solid)]',
-      danger: '[--tone-solid:var(--cs-color-danger-solid)]',
-      info: '[--tone-solid:var(--cs-color-info-solid)]',
-      agent: '[--tone-solid:var(--cs-color-surface-inverse)]',
-    },
     swatchVariant: { outline: '', solid: '', soft: 'rounded-sm bg-bg-sunken p-6', ghost: '' },
     swatchGap: { xs: 'gap-4', sm: 'gap-4', md: '', lg: 'gap-8' },
-    swatchShadow: { none: '', '1': 'shadow-1', '2': 'shadow-2', '3': 'shadow-3', '4': 'shadow-4', '5': 'shadow-5' },
   },
-  defaultVariants: { swatchTone: 'accent', swatchVariant: 'outline', swatchGap: 'md', swatchShadow: 'none' },
+  defaultVariants: { swatchVariant: 'outline', swatchGap: 'md' },
 });
 
 export const colorPickerSwatchVariants = cva(
   [
     'relative aspect-square min-w-0 cursor-pointer rounded-sm bg-(--swatch) outline-none',
-    'shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
     'transition-control',
     // Checked draws no ring or border of its own: the check alone overlays the swatch (owner 2026-10-28). Keyboard focus
     // keeps the focus ring, checked or not.
@@ -36,10 +25,10 @@ export const colorPickerSwatchVariants = cva(
   {
     variants: {
       swatchVariant: {
-        outline: '',
-        solid: 'shadow-none',
-        soft: '',
-        ghost: 'shadow-none hover:shadow-[inset_0_0_0_1px_var(--cs-color-swatch-edge)]',
+        outline: 'inset-ring inset-ring-swatch-edge',
+        solid: '',
+        soft: 'inset-ring inset-ring-swatch-edge',
+        ghost: 'hover:inset-ring hover:inset-ring-swatch-edge',
       },
       // The default key keeps the own swatch corner (sm); every other key sets that radius token.
       swatchRadius: { none: 'rounded-none', '2xs': 'rounded-xs', xs: 'rounded-xs', sm: '', md: 'rounded-sm', lg: 'rounded-md', xl: 'rounded-md', '2xl': 'rounded-md', '3xl': 'rounded-lg', '4xl': 'rounded-xl', full: 'rounded-full' },
@@ -54,5 +43,5 @@ export const colorPickerSwatchCheckVariants = cva(
 );
 
 export const colorPickerSwatchDotVariants = cva(
-  'pointer-events-none absolute -right-2 -bottom-2 size-7 rounded-full bg-(--tone-solid) shadow-[0_0_0_1.5px_var(--cs-color-surface)]',
+  'pointer-events-none absolute -right-2 -bottom-2 size-7 rounded-full bg-(--dot-solid) ring-[1.5px] ring-surface',
 );
