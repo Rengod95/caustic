@@ -3007,6 +3007,7 @@
       "import": "import { AlignmentPad } from '@caustic/react';",
       "exports": [
         "AlignmentPad",
+        "isAlignmentPosition",
         "alignmentPadVariants"
       ],
       "el": "div",
