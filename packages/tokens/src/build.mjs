@@ -673,6 +673,13 @@ ${fillDecls('surface-inverse').join('\n')}
   transition-duration: var(--${P}-duration-quick), var(--${P}-duration-quick), var(--${P}-duration-quick), var(--${P}-duration-quick), var(--${P}-duration-quick), var(--${P}-duration-quick), var(--${P}-duration-quick), var(--${P}-duration-quick), var(--${P}-duration-quick), var(--${P}-duration-spring), var(--${P}-duration-spring);
   transition-timing-function: var(--${P}-ease-out), var(--${P}-ease-out), var(--${P}-ease-out), var(--${P}-ease-out), var(--${P}-ease-out), var(--${P}-ease-out), var(--${P}-ease-out), var(--${P}-ease-out), var(--${P}-ease-out), var(--${P}-ease-spring), var(--${P}-ease-spring);
 }
+/* A switch thumb: travel and the press widening take the snappy spring (critically damped, no overshoot); its colour
+   changes on quick/out like every other control colour. */
+@utility transition-thumb {
+  transition-property: translate, width, background-color;
+  transition-duration: var(--${P}-duration-snappy), var(--${P}-duration-snappy), var(--${P}-duration-quick);
+  transition-timing-function: var(--${P}-ease-snappy), var(--${P}-ease-snappy), var(--${P}-ease-out);
+}
 @utility press {
   @media (prefers-reduced-motion: no-preference) {
     :root:not([data-motion="reduce"]) &:active:not(:disabled, [aria-disabled="true"], [data-disabled], :has(:is(button, a, input, [role="button"]):active)) { scale: var(--${P}-scale-press); }
