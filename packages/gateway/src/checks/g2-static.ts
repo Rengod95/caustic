@@ -109,6 +109,7 @@ export interface Scan {
   slots: { value: string; where: string }[];          // data-slot string values
 }
 
+const callName = (n: ts.Node) => (ts.isCallExpression(n) && ts.isIdentifier(n.expression) ? n.expression.text : null);
 export const pascal = (id: string) => id.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
 const sourceFile = (rel: string, text: string) => ts.createSourceFile(rel, text, ts.ScriptTarget.Latest, true, rel.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 const whereOf = (rel: string, sf: ts.SourceFile, n: ts.Node) => `${rel}:${sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1}`;
@@ -323,6 +324,8 @@ export function scanSource(rel: string, text: string): Scan {
       if (name === 'data-slot' && n.initializer && ts.isStringLiteral(n.initializer)) scan.slots.push({ value: n.initializer.text, where: where(n) });
       if (name === 'style' && n.initializer && ts.isJsxExpression(n.initializer) && n.initializer.expression && ts.isObjectLiteralExpression(n.initializer.expression)) {
         for (const p of n.initializer.expression.properties) {
+          // Spreads that keep the style typed: the caller's own style prop, and cssVars({ '--x': … }) (lib/css-vars.ts).
+          if (ts.isSpreadAssignment(p) && (callName(p.expression) === 'cssVars' || (ts.isIdentifier(p.expression) && p.expression.text === 'style'))) continue;
           const key = p.name?.getText(sf).replace(/['"]/g, '') ?? '';
           if (!key.startsWith('--')) scan.hits.push({ check: 'inline-style', where: where(p), message: `Inline style "${key}". Only CSS custom properties may be set inline (for runtime values such as positions).`, fix: 'Move the value to a token-backed utility.' });
         }
