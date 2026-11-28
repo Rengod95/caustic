@@ -87,6 +87,13 @@ function errorRow(id: string, theme: Theme, where: string, error: unknown): Row 
   return { id, theme, where, rule: 'render-error', status: 'error', target: errorLine(error) };
 }
 
+/** One line per warning: the boilerplate advice after the first sentence is dropped so the offending prop name stays in view. */
+function compactWarning(text: string): string {
+  const line = (text.split('\n')[0] ?? '').replace(/ If you intentionally want it to appear.*$/, '');
+  const arg = text.split('\n')[1] ?? '';
+  return arg === '' ? line : `${line} ${arg}`;
+}
+
 function printTable(rows: Row[]): void {
   if (rows.length === 0) {
     console.log('axe: no violations');
@@ -132,7 +139,7 @@ describe('axe', () => {
     // React reports unknown DOM props and event handlers as console errors: a render that logs one is a failure (rule react-warning).
     const warnings: string[] = [];
     page.on('console', message => {
-      if (message.type() === 'error' || message.type() === 'warning') warnings.push(message.text().split('\n')[0] ?? '');
+      if (message.type() === 'error' || message.type() === 'warning') warnings.push(compactWarning(message.text()));
     });
     try {
       await page.addScriptTag({ path: AXE_PATH });

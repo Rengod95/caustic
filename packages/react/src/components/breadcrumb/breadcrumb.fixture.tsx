@@ -1,11 +1,11 @@
 import { House } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, without } from '../../lib/fixture.ts';
 import { Breadcrumb, BreadcrumbCurrent, BreadcrumbEllipsis, BreadcrumbItem, type BreadcrumbProps } from './breadcrumb.tsx';
 
 export default defineFixture({
   id: 'breadcrumb',
   render: props => (
-    <Breadcrumb aria-label="Breadcrumb" {...(props as Partial<BreadcrumbProps>)}>
+    <Breadcrumb aria-label="Breadcrumb" {...(without(props, 'onPressedChange') as Partial<BreadcrumbProps>)}>
       <BreadcrumbItem href="#" icon={<House />}>Home</BreadcrumbItem>
       <BreadcrumbItem href="#">Pricing refresh</BreadcrumbItem>
       <BreadcrumbItem href="#">Pages</BreadcrumbItem>

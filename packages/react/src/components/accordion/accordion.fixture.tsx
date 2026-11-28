@@ -1,5 +1,5 @@
 import { Ruler, SwatchBook, Type } from '../../icons/index.ts';
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, without } from '../../lib/fixture.ts';
 import { Badge } from '../badge/badge.tsx';
 import { Disclosure } from './disclosure.tsx';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion.tsx';
@@ -8,7 +8,7 @@ export default defineFixture({
   id: 'accordion',
   render: props => (
     <div className="w-384">
-      <Accordion {...props}>
+      <Accordion {...without(props, 'onOpenChange')}>
         <AccordionItem value="agent">
           <AccordionTrigger icon={<SwatchBook />}>What can the agent change on its own?</AccordionTrigger>
           <AccordionContent>Layers inside the frame you are working on. Shared components, tokens and publishing always ask first.</AccordionContent>

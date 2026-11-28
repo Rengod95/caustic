@@ -1,4 +1,4 @@
-import { defineFixture } from '../../lib/fixture.ts';
+import { defineFixture, without } from '../../lib/fixture.ts';
 import { GradientEditor, type GradientEditorLabels, type GradientEditorProps } from './gradient-editor.tsx';
 
 const labels: GradientEditorLabels = {
@@ -33,7 +33,7 @@ const labels: GradientEditorLabels = {
 
 export default defineFixture({
   id: 'gradient-editor',
-  render: props => <GradientEditor defaultSelected={1} labels={labels} {...(props as Partial<GradientEditorProps>)} />,
+  render: props => <GradientEditor defaultSelected={1} labels={labels} {...(without(props, 'onStopsChange') as Partial<GradientEditorProps>)} />,
   examples: {
     'gradient-editor': () => <GradientEditor defaultSelected={1} labels={labels} />,
     // The removed GradientStrip, now a part used on its own (its old fixture render).
