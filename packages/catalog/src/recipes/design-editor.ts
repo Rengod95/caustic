@@ -27,7 +27,7 @@ export default defineRecipe({
       placement: 'overlay',
       purpose: 'Floating tools over the canvas: the tool bar, selection actions, key hints and zoom.',
       roles: ['canvas.control', 'action.group'],
-      suggested: ['floating-bar', 'button', 'canvas-hint', 'number-stepper'],
+      suggested: ['floating-bar', 'button', 'kbd', 'number-stepper'],
     },
     {
       placement: 'inspector',

@@ -158,7 +158,6 @@
       "components": [
         "change-detail",
         "code-diff",
-        "compare-view",
         "timeline",
         "token-diff"
       ]
@@ -358,7 +357,6 @@
       "components": [
         "canvas-comment",
         "category-pink",
-        "canvas-hint",
         "canvas-ruler",
         "info",
         "frame-label"
@@ -410,7 +408,6 @@
         "canvas-ruler",
         "card",
         "code-diff",
-        "compare-view",
         "composer",
         "empty-state",
         "floating-bar",
@@ -467,7 +464,6 @@
         "button-group",
         "calendar",
         "canvas-comment",
-        "canvas-hint",
         "checkbox",
         "choice-group",
         "choice-tiles",
@@ -475,7 +471,6 @@
         "color-picker",
         "combobox",
         "command-palette",
-        "compare-view",
         "composer",
         "context-analytics",
         "dialog",
@@ -513,7 +508,6 @@
         "avatar",
         "canvas-comment",
         "category-pink",
-        "canvas-hint",
         "canvas-ruler",
         "info",
         "empty-state",
@@ -681,7 +675,6 @@
         "chip",
         "color-tile",
         "color-well",
-        "compare-view",
         "context-analytics",
         "empty-state",
         "field",
@@ -721,7 +714,6 @@
         "choice-group",
         "color-tile",
         "command-palette",
-        "compare-view",
         "context-analytics",
         "empty-state",
         "file-upload",
@@ -7040,252 +7032,6 @@
       "usedBy": [],
       "examples": []
     },
-    "canvas-hint": {
-      "id": "canvas-hint",
-      "name": "CanvasHint",
-      "category": "canvas",
-      "status": "ready",
-      "intent": "Show which modifier keys change a canvas gesture while it is running, at the bottom of the canvas.",
-      "roles": [
-        "canvas.annotation"
-      ],
-      "alsoFits": [
-        "feedback.transient",
-        "feedback.inline"
-      ],
-      "placement": [
-        "canvas",
-        "overlay"
-      ],
-      "keywords": [
-        "shortcut hint",
-        "modifier keys",
-        "keyboard hint",
-        "gesture help",
-        "key legend",
-        "hud"
-      ],
-      "pairs": [
-        "canvas-selection",
-        "kbd",
-        "floating-bar"
-      ],
-      "consider": [
-        {
-          "id": "kbd",
-          "when": "a single key is mentioned inline in text"
-        },
-        {
-          "id": "tooltip",
-          "when": "the shortcut belongs to one control and shows on hover"
-        }
-      ],
-      "guidance": [
-        "Show it only for the length of the gesture and remove it when the gesture ends."
-      ],
-      "import": "import { CanvasHint, CanvasHintItem } from '@caustic/react';",
-      "exports": [
-        "CanvasHint",
-        "CanvasHintItem"
-      ],
-      "el": "div",
-      "props": {
-        "variant": {
-          "type": "'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'",
-          "default": "solid",
-          "required": false,
-          "description": "Strip emphasis (solid = the opaque raised strip).",
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ]
-        },
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-          "required": false,
-          "description": "Strip radius. Unset keeps md.",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ]
-        },
-        "shadow": {
-          "type": "'none' | 'sm' | 'md' | 'lg'",
-          "required": false,
-          "description": "Strip height shadow. Unset keeps md.",
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "Height, gap between hints and type: xs 20 / 8 / caption, sm 24 / 10 / small, md 28 / 12 / small (default), lg 32 / 16 / body.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "children": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "CanvasHintItem elements."
-        },
-        "keys": {
-          "type": "string",
-          "required": false,
-          "description": "CanvasHintItem prop. The key text (⇧, ⌥, esc)."
-        }
-      },
-      "exportProps": {
-        "CanvasHint": {
-          "radius": {
-            "type": "BlockRadius2",
-            "required": false,
-            "description": "Strip radius. Unset keeps md.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "shadow": {
-            "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-            "required": false,
-            "description": "Strip height shadow. Unset keeps md.",
-            "values": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "Height, gap between hints and type: xs 20 / 8 / caption, sm 24 / 10 / small, md 28 / 12 / small (default), lg 32 / 16 / body.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "variant": {
-            "type": "\"solid\" | \"subtle\" | \"soft\" | \"outline\" | \"ghost\"",
-            "default": "solid",
-            "required": false,
-            "description": "Strip emphasis (solid = the opaque raised strip).",
-            "values": [
-              "solid",
-              "subtle",
-              "soft",
-              "outline",
-              "ghost"
-            ]
-          }
-        },
-        "CanvasHintItem": {
-          "keys": {
-            "type": "string",
-            "required": true,
-            "description": "CanvasHintItem prop. The key text (⇧, ⌥, esc)."
-          }
-        }
-      },
-      "variants": {
-        "variant": {
-          "values": [
-            "solid",
-            "subtle",
-            "soft",
-            "outline",
-            "ghost"
-          ],
-          "default": "solid",
-          "description": "solid = the opaque raised strip with the md height shadow (default); subtle = the soft face with a 1px inside edge (border); soft = the soft face (surface-muted); outline = no fill and a 1px edge; ghost = no strip and no shadow, so the hints float on the canvas."
-        },
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl"
-          ],
-          "default": "md",
-          "description": "Strip radius; default md."
-        },
-        "shadow": {
-          "values": [
-            "none",
-            "sm",
-            "md",
-            "lg"
-          ],
-          "default": "md",
-          "description": "Strip height shadow; default md."
-        }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [
-        {
-          "name": "CanvasHintItem",
-          "slot": "item",
-          "el": "span",
-          "parent": "CanvasHint",
-          "required": true,
-          "description": "One hint: key cap, a word space (about 3px, no flex gap in the specimen), then the text."
-        }
-      ],
-      "events": {},
-      "keyboard": {},
-      "a11y": {
-        "labelRequired": false,
-        "notes": [
-          "Hints are text next to key caps; the strip is aria-hidden when it only repeats the shortcut list, and role=\"status\" is not used (it appears with the gesture, not as news).",
-          "Keys use words as well as glyphs where the glyph is ambiguous (\"esc\")."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": true,
-        "field": false
-      },
-      "uses": [
-        "kbd"
-      ],
-      "usedBy": [
-        "info"
-      ],
-      "examples": []
-    },
     "canvas-ruler": {
       "id": "canvas-ruler",
       "name": "CanvasRuler",
@@ -7642,8 +7388,7 @@
       "pairs": [
         "floating-bar",
         "canvas-guide",
-        "canvas-ruler",
-        "canvas-hint"
+        "canvas-ruler"
       ],
       "consider": [],
       "guidance": [
@@ -8046,7 +7791,7 @@
         }
       },
       "keyboard": {
-        "Escape": "cancel a marquee or draw drag (the canvas host handles it; see CanvasHint)",
+        "Escape": "cancel a marquee or draw drag (the canvas host handles it; see Kbd)",
         "Shift": "constrain to a square while drawing",
         "Alt": "draw from the center"
       },
@@ -8066,11 +7811,11 @@
       },
       "uses": [
         "button",
-        "canvas-hint",
         "canvas-ruler",
         "category-pink",
         "floating-bar",
         "frame-label",
+        "kbd",
         "number-stepper"
       ],
       "usedBy": [],
@@ -11151,10 +10896,6 @@
         {
           "id": "token-diff",
           "when": "the change is a set of token values rather than lines of code"
-        },
-        {
-          "id": "compare-view",
-          "when": "the change is visual and best judged as before and after renderings"
         }
       ],
       "guidance": [
@@ -14214,318 +13955,6 @@
       ],
       "usedBy": [],
       "examples": []
-    },
-    "compare-view": {
-      "id": "compare-view",
-      "name": "CompareView",
-      "category": "canvas",
-      "status": "ready",
-      "intent": "Compare two renderings of the same design with a draggable split or an adjustable overlay.",
-      "roles": [
-        "display.change"
-      ],
-      "alsoFits": [
-        "canvas.surface",
-        "agent.request"
-      ],
-      "placement": [
-        "stage",
-        "overlay",
-        "page",
-        "card"
-      ],
-      "keywords": [
-        "before after",
-        "image comparison",
-        "swipe compare",
-        "onion skin",
-        "side by side",
-        "visual diff"
-      ],
-      "pairs": [
-        "segmented-control",
-        "slider",
-        "agent-request",
-        "timeline"
-      ],
-      "consider": [
-        {
-          "id": "code-diff",
-          "when": "the change is in code lines"
-        },
-        {
-          "id": "token-diff",
-          "when": "the change is a list of token values"
-        }
-      ],
-      "guidance": [
-        "You render both sides and own the Split / Overlay switch and the opacity slider, outside the stage."
-      ],
-      "import": "import { CompareView } from '@caustic/react';",
-      "exports": [
-        "CompareView"
-      ],
-      "el": "div",
-      "props": {
-        "radius": {
-          "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
-          "default": "lg",
-          "required": false,
-          "description": "Stage corner radius token. Default lg.",
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "full"
-          ]
-        },
-        "size": {
-          "type": "'xs' | 'sm' | 'md' | 'lg'",
-          "default": "md",
-          "required": false,
-          "description": "The two caption pills: xs 16px / micro, sm 18px / ui-xs, md 20px / ui-xs (control-xs), lg 24px / ui-sm, padding stepping with them. The stage stays size-compare-h (the scale has no other stage heights) and the knob keeps its size.",
-          "values": [
-            "xs",
-            "sm",
-            "md",
-            "lg"
-          ]
-        },
-        "aria-label": {
-          "type": "string",
-          "required": true,
-          "description": "Accessible name of the stage."
-        },
-        "mode": {
-          "type": "'split' | 'overlay'",
-          "default": "split",
-          "required": false,
-          "description": "Comparison mode.",
-          "values": [
-            "split",
-            "overlay"
-          ]
-        },
-        "value": {
-          "type": "number",
-          "required": false,
-          "description": "Controlled divider position, in percent of the width (4 to 96)."
-        },
-        "defaultValue": {
-          "type": "number",
-          "default": 50,
-          "required": false,
-          "description": "Uncontrolled initial position."
-        },
-        "opacity": {
-          "type": "number",
-          "default": 0.5,
-          "required": false,
-          "description": "Overlay mode: opacity of the after side (0 to 1); set as --ov."
-        },
-        "before": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "The before content."
-        },
-        "after": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "The after content."
-        },
-        "beforeLabel": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "Caption of the before side (\"v2.3\")."
-        },
-        "afterLabel": {
-          "type": "ReactNode",
-          "required": true,
-          "description": "Caption of the after side (\"Now\")."
-        },
-        "dividerLabel": {
-          "type": "string",
-          "default": "Split position",
-          "required": false,
-          "description": "aria-label of the split handle. Pass the translated name; the English default is kept for existing callers."
-        },
-        "dividerValueText": {
-          "type": "(position: number) => string",
-          "required": false,
-          "description": "aria-valuetext of the split handle from the position in percent. Default: p => `${p}% before`."
-        }
-      },
-      "exportProps": {
-        "CompareView": {
-          "after": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "The after content."
-          },
-          "afterLabel": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "Caption of the after side (\"Now\")."
-          },
-          "aria-label": {
-            "type": "string",
-            "required": true,
-            "description": "Accessible name of the stage."
-          },
-          "before": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "The before content."
-          },
-          "beforeLabel": {
-            "type": "ReactNode",
-            "required": true,
-            "description": "Caption of the before side (\"v2.3\")."
-          },
-          "defaultValue": {
-            "type": "number",
-            "default": 50,
-            "required": false,
-            "description": "Uncontrolled initial position."
-          },
-          "dividerLabel": {
-            "type": "string",
-            "default": "Split position",
-            "required": false,
-            "description": "aria-label of the split handle. Pass the translated name; the English default is kept for existing callers."
-          },
-          "dividerValueText": {
-            "type": "(position: number) => string",
-            "required": false,
-            "description": "aria-valuetext of the split handle from the position in percent. Default: p => `${p}% before`."
-          },
-          "mode": {
-            "type": "\"split\" | \"overlay\"",
-            "default": "split",
-            "required": false,
-            "description": "Comparison mode.",
-            "values": [
-              "split",
-              "overlay"
-            ]
-          },
-          "onValueChange": {
-            "type": "(value: number) => void",
-            "required": false,
-            "description": ""
-          },
-          "opacity": {
-            "type": "number",
-            "default": 0.5,
-            "required": false,
-            "description": "Overlay mode: opacity of the after side (0 to 1); set as --ov."
-          },
-          "radius": {
-            "type": "\"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\"",
-            "default": "lg",
-            "required": false,
-            "description": "Stage corner radius token. Default lg.",
-            "values": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "full"
-            ]
-          },
-          "size": {
-            "type": "\"xs\" | \"sm\" | \"md\" | \"lg\"",
-            "default": "md",
-            "required": false,
-            "description": "The two caption pills: xs 16px / micro, sm 18px / ui-xs, md 20px / ui-xs (control-xs), lg 24px / ui-sm, padding stepping with them. The stage stays size-compare-h (the scale has no other stage heights) and the knob keeps its size.",
-            "values": [
-              "xs",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "value": {
-            "type": "number",
-            "required": false,
-            "description": "Controlled divider position, in percent of the width (4 to 96)."
-          }
-        }
-      },
-      "variants": {
-        "radius": {
-          "values": [
-            "none",
-            "xs",
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "full"
-          ],
-          "default": "lg",
-          "description": "Stage corner radius token. Default lg."
-        },
-        "mode": {
-          "values": [
-            "split",
-            "overlay"
-          ],
-          "default": "split",
-          "description": "split = divider reveals before / after; overlay = after at an adjustable opacity."
-        }
-      },
-      "sizes": {
-        "values": [
-          "xs",
-          "sm",
-          "md",
-          "lg"
-        ],
-        "default": "md"
-      },
-      "parts": [],
-      "events": {
-        "onValueChange": {
-          "payload": "number",
-          "when": "the divider moves (drag or keys). Percent, clamped to 4 to 96."
-        }
-      },
-      "keyboard": {
-        "Tab": "focuses the divider (split mode)",
-        "ArrowLeft / ArrowRight": "move the divider 2 percentage points; clamped to 4 to 96",
-        "ArrowDown / ArrowUp": "same as ArrowLeft / ArrowRight (slider pattern)",
-        "Shift + arrow": "move 10 points",
-        "Home / End": "move to 4 / 96"
-      },
-      "a11y": {
-        "labelRequired": true,
-        "notes": [
-          "The divider is a slider with keyboard control; dragging is never the only way.",
-          "The two captions name what each side is, so the comparison is not only visual; the consumer should also expose the difference as text (see ChangeDetail).",
-          "Overlay opacity is a separate slider owned by the consumer (Slider with aria-label \"Opacity\").",
-          "Focus ring on the divider uses the standard ring; the 28px handle is a 24px+ hit target."
-        ]
-      },
-      "flags": {
-        "agent": false,
-        "floating": true,
-        "field": false
-      },
-      "uses": [],
-      "usedBy": [],
-      "examples": [
-        {
-          "id": "visual-comparison",
-          "title": "Visual comparison",
-          "code": "const Art = ({ radius, buttonRadius, button, padded = false }: { radius: string; buttonRadius: string; button: string; padded?: boolean }) => (\n  <div\n    className={cn('grid h-[70%] w-[66%] content-start gap-8 rounded-(--r) bg-canvas-artboard shadow-artboard', padded ? 'p-20' : 'p-14')}\n    style={{ '--r': radius, '--rb': buttonRadius, '--btn': button, '--bar': 'oklch(.2 .02 50 / .12)' } as CSSProperties}\n  >\n    <i className=\"h-8 w-[40%] rounded-xs bg-(--bar)\" />\n    <i className=\"h-8 w-[70%] rounded-xs bg-(--bar)\" />\n    <i className=\"h-8 w-[60%] rounded-xs bg-(--bar)\" />\n    <b className=\"mt-6 h-22 w-1/2 rounded-(--rb) bg-(--btn)\" />\n  </div>\n);\n\nconst Compare = (props: Partial<CompareViewProps>) => (\n  <CompareView\n    aria-label=\"Before and after\" beforeLabel=\"v2.3\" afterLabel=\"Now\"\n    before={<Art radius=\"10px\" buttonRadius=\"6px\" button=\"oklch(.22 .02 50)\" />}\n    after={<Art radius=\"20px\" buttonRadius=\"999px\" button=\"oklch(.56 .16 42)\" padded />}\n    {...props}\n  />\n);\n\n<Compare />"
-        }
-      ]
     },
     "composer": {
       "id": "composer",
@@ -21531,8 +20960,8 @@
       "uses": [],
       "usedBy": [
         "badge",
-        "canvas-hint",
         "command-palette",
+        "info",
         "input",
         "list-navigation",
         "menu",
@@ -39213,10 +38642,6 @@
         {
           "id": "code-diff",
           "when": "the change is to code rather than token values"
-        },
-        {
-          "id": "compare-view",
-          "when": "people should compare the visual result side by side"
         }
       ],
       "guidance": [
@@ -39766,10 +39191,6 @@
         {
           "id": "popover",
           "when": "the content is longer or holds links or controls"
-        },
-        {
-          "id": "canvas-hint",
-          "when": "the hint points at something on the design canvas"
         }
       ],
       "guidance": [
@@ -40613,7 +40034,6 @@
             "display.change"
           ],
           "suggested": [
-            "compare-view",
             "segmented-control"
           ]
         },
@@ -40719,7 +40139,7 @@
           "suggested": [
             "floating-bar",
             "button",
-            "canvas-hint",
+            "kbd",
             "number-stepper"
           ]
         },
@@ -40777,7 +40197,6 @@
             "display.change"
           ],
           "suggested": [
-            "compare-view",
             "frame-label"
           ]
         },

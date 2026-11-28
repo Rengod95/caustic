@@ -1,6 +1,6 @@
 # Caustic components
 
-> 103 React components for agent-native design tools, imported from '@caustic/react'.
+> 101 React components for agent-native design tools, imported from '@caustic/react'.
 
 Use the `caustic` CLI (package @caustic/cli) for detail instead of guessing:
 - `caustic find "<need>"` routes a need to fitting components; `caustic list --tree` shows the whole set.
@@ -104,7 +104,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - ChangeDetail (change-detail): List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.
 - CodeDiff (code-diff): Let a person review code the agent wrote as a unified diff with line numbers and Accept or Reject.
-- CompareView (compare-view): Compare two renderings of the same design with a draggable split or an adjustable overlay.
 - TokenDiff (token-diff): A compact before and after list of token changes: the name, the old value and the new value.
 
 ## feedback.inline: A message about the current context that stays on the page.
@@ -223,7 +222,6 @@ Every command takes `--json`. Full data: @caustic/catalog/catalog.json.
 
 - CanvasComment (canvas-comment): A comment pinned to a spot on the canvas, by a person or the agent, that opens into a speech bubble.
 - CanvasGuide (category-pink): Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.
-- CanvasHint (canvas-hint): Show which modifier keys change a canvas gesture while it is running, at the bottom of the canvas.
 - CanvasRuler (canvas-ruler): The measuring strips along the top and left of the canvas, with the range of the current selection.
 - CanvasSelection (info): The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.
 - FrameLabel (frame-label): Write a frame name and its dimensions just above the frame on the canvas.

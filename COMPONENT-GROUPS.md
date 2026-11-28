@@ -10,7 +10,7 @@
 - `cn`, `ToneScope` 같은 공용 도구는 컴포넌트가 아니어서 세지 않는다.
 - 4단계 컴포넌트 12개(`caption`부터 `shimmer-text`까지)는 아직 `@caustic/react`로 import되지 않는다. Fresnel 제품 화면이 같은 기능을 사본으로 쓰므로, 4단계에서 Caustic으로 옮기는 대상으로 보고 active에 넣었다(근거: Fresnel `docs/review/design-system/shared-components.md`, `settings.md`, `convo.md`). `shimmer-text`의 에이전트 빛 정의는 아직 정해지지 않았다(Fresnel `README.md` 5절 Q1, Q2).
 
-## active (57개)
+## active (55개)
 
 Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단계(12개 추가)에서 2.0 토큰으로 옮기고 기준 그림을 다시 승인한다.
 
@@ -114,7 +114,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 | `agent-cursor` | 없음 | `agent-work-area`만 썼고 함께 지웠다. 카탈로그 짝(`avatar`의 consider)과 `design-editor`, `canvas-review` 레시피에서 뺐다 |
 | `agent-work-area` | 없음 | `canvas-selection`의 스펙 문구와 `canvas-selection`, `canvas-review` 레시피에서 뺐다. 에이전트 작업 표시는 Fresnel을 기준으로 새로 만든다 |
 | `app-shell` | 앱이 직접 짠 grid나 flex와 `side-panel` | `side-panel`에서 `app-shell` 그룹에 걸려 있던 compact 배치 클래스(`group-data-[layout=compact]/app-shell`)와 스펙의 compact 문구를 지웠다. 카탈로그 짝 5곳(`side-panel`, `breadcrumb`, `command-palette`, `list-navigation`, `resize-handle`), 레시피 `design-editor`, 배치 이름 설명(`roles.ts`), 스킬 문서(`composition.md`의 "The app frame")를 고쳤다 |
-| `canvas-artboard` | 일반 `div`(`bg-canvas-artboard shadow-artboard`) | `canvas-selection` 픽스처의 `overlay-set` 예시. 토큰 `canvas-artboard`는 `canvas-comment`와 `compare-view` 픽스처가 그대로 쓴다 |
+| `canvas-artboard` | 일반 `div`(`bg-canvas-artboard shadow-artboard`) | `canvas-selection` 픽스처의 `overlay-set` 예시. 토큰 `canvas-artboard`는 `canvas-comment` 픽스처가 그대로 쓴다 |
 | `contrast-insight` | 없음 | 카탈로그 짝(`badge`, `color-tile`, `policy-findings`, `reading-order`)과 레시피(`canvas-review`, `theme-editor`)에서 뺐다. 대비 한 줄은 `badge`가 맡는다 |
 | `effect-editor` | `number-field` 격자(X, Y, Blur, Spread) | `property-stack` 픽스처의 `effect-section` 예시. 설명용으로 있던 `effects-stack-effects-stack-and-shadow` 예시는 지웠다 |
 | `export-controls` | 없음 | 레시피 `design-to-code`, `theme-editor`와 `import-panel` 짝에서 뺐다. 내보내기 화면은 앱이 `choice-tiles`, `button`으로 만든다 |
@@ -144,7 +144,6 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 ## 검토 4차 (편집기)
 
 - `alias-chain`: 화살표를 Fresnel이 쓰는 Solar `ArrowRight` 아이콘(tertiary)으로 바꿨고, 이름 칸은 `Badge`의 mono 칩을 그대로 쓴다. 마지막 칩은 같은 칩에 medium 굵기와 border.strong 테두리만 더한다. `tone`, `variant`, `radius`, `shadow`를 지웠다. 화살표와 칩 사이는 `gap`(auto 6, none, xs, sm, md, lg, xl)으로 정한다. 화살표는 자기가 이어 주는 칩 앞에 놓여서 줄이 바뀌어도 줄 끝에 화살표가 남지 않는다.
-- `compare-view`: 무대에 1px border 테두리(lg 모서리)를 주고, 이름표는 12px 안쪽에 띄웠다. 구분선은 위치를 가운데에 맞췄고 손잡이는 28px 원에 좌우 화살표를 넣었다. `tone`, `variant`, `shadow`를 지웠다(이름표는 유리 재질 하나).
 - `file-upload`: `tone`, `variant`, `radius`, `shadow`, `size`를 지웠다. 놓는 자리는 ghost 모양 하나(배경 없음, 점선 테두리는 border.default, 호버와 끌어 놓기에서 border.strong과 배경)다. 파일 줄의 상태(`uploading`, `done`, `warning`, `error`)는 줄마다 `FileUploadItem.status`로 받는다. 놓는 자리와 목록 사이는 `gap`으로 정한다. 경고와 오류 줄 테두리를 다른 줄과 같은 안쪽 1px로 맞췄다.
 - `font-options`: 맨 아래 줄(`+ Tag` 추가 칩)과 `onAddFeature`를 지우고, 기능 토글 줄을 견본과 축 사이로 옮겼다. `tone`, `variant`, `shadow`, `size`를 지웠고 `radius`는 견본 무대만 정한다. 무대는 테두리 있는 표면 카드로 바꿨다. 켜진 토글의 태그(`liga`)가 잉크 위에 잉크색으로 칠해져 안 보이던 것을 고쳤다.
 - `otp-input`: `tone`, `shadow`를 지웠다. 칸을 채우면 짧게 튀어 오르고(240ms), 다음 칸 캐럿은 별도 막대가 부드럽게 깜빡이며, 잘못된 코드는 칸마다 시차를 둔 흔들림(360ms)이 한 번 돈다. 시스템이나 `data-motion="reduce"`의 움직임 줄이기를 지킨다. 잘못됨(`invalid`)은 variant의 바탕을 그대로 두고 테두리만 danger로 바꾼다(outline과 soft는 1px, solid는 1.5px, ghost는 아래 2px). 채운 칸은 잉크를 유지한 채 danger 테두리가 얹힌다. 기본 모서리는 md다.
@@ -167,7 +166,6 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - `avatar`: `radius`를 `full`, `md`, `none` 세 가지로 줄였다.
 - `breadcrumb`: `shadow`와 `tone`을 지웠다. `variant`가 현재 쪽만이 아니라 줄 전체(nav)의 면을 정한다. 기본은 `ghost`이고, `solid`는 면, 테두리, 작은 그림자를 가진 띄운 막대다. 그림자는 이 변형의 일부이고 prop이 아니다.
 - `button-group`: `tone`, `density`, `shadow`를 지웠다. 트랙 안쪽 여백은 2px로 고정했다.
-- `canvas-hint`: `tone`을 지웠다. 높이, 안쪽 여백, 간격을 한 단계씩 줄였고 키 캡(`Kbd`)을 14px로 줄였다.
 - `frame-label`: `padding` prop(`none`, `xs`, `sm`, `md`, `lg`)을 더했다.
 - `pagination`: `tone`, `shadow`를 지웠다. `compact`는 내용 너비의 촘촘한 형태로 바꿨다(작은 요약 글자, `xs` 화살표, 2px 간격).
 - `policy-findings`: 패널 면이 없는 `ghost`만 남기고 `variant`, `radius`, `shadow`, `tone`을 지웠다. 심각도(`severity`)는 행(`PolicyFindingsItem`) prop이다.
@@ -211,7 +209,7 @@ Fresnel 제품 화면이 쓰는 컴포넌트다. 3단계(기존 50개)와 4단�
 - 2단계 클래스 이름 변환은 기계적으로 함께 받는다. G4(기준 그림)는 건너뛴다.
 - Fresnel이 쓰기 시작하면 active로 옮기고, 그때 2.0 토큰으로 다시 만들고 기준 그림을 승인한다.
 
-`alias-chain`, `alignment-pad`, `angle-dial`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-comment`, `canvas-guide`, `canvas-hint`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `compare-view`, `composer`, `constraints-control`, `corner-radius`, `date-picker`, `easing-curve`, `file-upload`, `font-options`, `frame-label`, `gradient-editor`, `grid-tracks`, `inspector-bindings`, `layer-tree`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `tool-call`
+`alias-chain`, `alignment-pad`, `angle-dial`, `auto-layout`, `avatar`, `breadcrumb`, `button-group`, `calendar`, `canvas-comment`, `canvas-guide`, `canvas-ruler`, `canvas-selection`, `change-detail`, `channel-slider`, `color-picker`, `color-tile`, `color-well`, `command-palette`, `composer`, `constraints-control`, `corner-radius`, `date-picker`, `easing-curve`, `file-upload`, `font-options`, `frame-label`, `gradient-editor`, `grid-tracks`, `inspector-bindings`, `layer-tree`, `otp-input`, `pagination`, `paint-well`, `picker-trigger`, `policy-findings`, `position-size`, `property-stack`, `reading-order`, `resize-handle`, `separator`, `slider`, `stack-row`, `stroke-editor`, `system-row`, `text-properties`, `theme-gallery`, `thinking`, `toggle-group`, `token-diff`, `tool-call`
 
 이 가운데 다음 8개는 Fresnel 목업에서만 쓴다. 목업을 제품 화면으로 옮길 때 active 후보가 된다.
 

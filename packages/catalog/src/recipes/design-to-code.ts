@@ -15,7 +15,7 @@ export default defineRecipe({
       placement: 'stage',
       purpose: 'The design frame next to the rendered code, to judge fidelity.',
       roles: ['canvas.surface', 'display.change'],
-      suggested: ['compare-view', 'frame-label'],
+      suggested: ['frame-label'],
     },
     {
       placement: 'end',
