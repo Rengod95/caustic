@@ -3,6 +3,7 @@
 // The catalog is the generated packages/catalog/dist/catalog.json, read here as plain data.
 import catalogJson from '../../../packages/catalog/dist/catalog.json';
 import type { Catalog, CatalogComponent, CatalogProp, CatalogSlot } from '../../../packages/catalog/src/schema.ts';
+import type { SourceFile } from '../../../packages/catalog/src/prompt.ts';
 import type { Fixture } from '../../../packages/react/src/lib/fixture.ts';
 
 export type { Catalog, CatalogComponent, CatalogProp, CatalogSlot };
@@ -99,3 +100,14 @@ export const foundationPages = [
   { slug: 'icons', title: 'Icons' },
 ] as const;
 export type FoundationSlug = (typeof foundationPages)[number]['slug'];
+
+// ───────────────────────── Component source (lazy), for the prompt
+
+const sourceLoaders = import.meta.glob<string>('../../../packages/react/src/components/*/*.{ts,tsx}', { query: '?raw', import: 'default' });
+
+/** The files of one component without fixtures and tests, paths as `src/components/<id>/<file>`. */
+export async function loadSource(id: string): Promise<SourceFile[]> {
+  const prefix = `../../../packages/react/src/components/${id}/`;
+  const names = Object.keys(sourceLoaders).filter(k => k.startsWith(prefix) && !/\.(fixture|test)\./.test(k)).sort();
+  return Promise.all(names.map(async k => ({ path: `src/components/${id}/${k.slice(prefix.length)}`, content: await sourceLoaders[k]?.() ?? '' })));
+}

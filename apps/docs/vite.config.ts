@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'node:path';
+import { catalogMarkdown } from './markdown-plugin.ts';
 
 const here = import.meta.dirname;
 const repo = resolve(here, '../..');
@@ -11,7 +12,7 @@ const pkg = (p: string) => resolve(repo, 'packages', p);
 // are aliased to their sources (the same files the gateway renders).
 export default defineConfig({
   root: here,
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), catalogMarkdown(resolve(repo, 'packages/catalog/dist'))],
   resolve: {
     alias: [
       { find: /^@caustic\/react$/, replacement: pkg('react/src/index.ts') },
