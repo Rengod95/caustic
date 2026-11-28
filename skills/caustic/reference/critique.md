@@ -1,8 +1,8 @@
 # Critique: a review pass after the build
 
-Load this in step 6, after `caustic check` is clean. This is a short pass against Caustic's own principles, not a
+Load this in step 6, after `npx @caustic/cli check` is clean. This is a short pass against Caustic's own principles, not a
 general taste review. Look at the rendered screen if you can; otherwise read the JSX region by region. Fix what you
-find, then run `caustic check` again.
+find, then run `npx @caustic/cli check` again.
 
 For each question, note one line: pass, or what you changed. Do not score.
 
@@ -62,7 +62,7 @@ For each question, note one line: pass, or what you changed. Do not score.
 
 - Every requirement of the brief is on the screen and findable.
 - Each region has its empty, loading and error state where data can be missing (`EmptyState`, `Skeleton`, `Alert`).
-- Where you hand-built something, run `caustic find` for it once more. If a component fits, switch.
+- Where you hand-built something, run `npx @caustic/cli find` for it once more. If a component fits, switch.
 
 ## Report
 

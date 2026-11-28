@@ -7,7 +7,7 @@ Routing goes need → role → candidates → choice. A role narrows the field; 
 ## The role taxonomy
 
 A role is the job a component does on a screen, not its ARIA role. Roles are broad on purpose. The live list, with
-the components that serve each role, is `caustic roles` (and `caustic roles <role>` for one). The table below is a
+the components that serve each role, is `npx @caustic/cli roles` (and `npx @caustic/cli roles <role>` for one). The table below is a
 snapshot for orientation; when it disagrees with the CLI, the CLI wins.
 
 | Role | Job |
@@ -61,11 +61,11 @@ snapshot for orientation; when it disagrees with the CLI, the CLI wins.
 
 Placements say where a component usually sits: `titlebar`, `start`, `stage`, `end`, `overlay` (the app frame
 regions, see [composition.md](composition.md)), and `canvas`, `toolbar`, `inspector`, `transcript`, `form`, `card`,
-`page`, `inline`. Filter by them with `caustic list --placement <p>`.
+`page`, `inline`. Filter by them with `npx @caustic/cli list --placement <p>`.
 
 ## Reading `find`
 
-`caustic find "<need>"` takes the need in plain words ("switch between design and code mode in the titlebar") and
+`npx @caustic/cli find "<need>"` takes the need in plain words ("switch between design and code mode in the titlebar") and
 searches intent, roles, `alsoFits`, keywords and names. It returns:
 
 - The **roles** the need matched, on the first line.
@@ -75,11 +75,11 @@ searches intent, roles, `alsoFits`, keywords and names. It returns:
   choice swaps a whole panel of content under it (from segmented-control)").
 
 Phrase the need as the job, not the widget: "pick one of three views" routes better than "pill buttons". If the top
-fit is weak, try the role directly: `caustic roles choice.single`.
+fit is weak, try the role directly: `npx @caustic/cli roles choice.single`.
 
 ## Reading `show`
 
-`caustic show <id…>` expands one or more components in three depths. Ask for the least you need.
+`npx @caustic/cli show <id…>` expands one or more components in three depths. Ask for the least you need.
 
 | Depth | Contains | Use it to |
 |---|---|---|
@@ -112,7 +112,7 @@ Field meanings:
 
 ## Using the whole tree without forcing
 
-- Run `caustic list --tree` once per screen. Scan each category for a component that already does what you were about
+- Run `npx @caustic/cli list --tree` once per screen. Scan each category for a component that already does what you were about
   to hand-build: a key hint, a description list, an empty state, a reading-order list.
 - Coverage is not a goal. A screen that uses twelve components well beats one that uses forty to show range. Do not
   add a component the region does not need.
