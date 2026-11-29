@@ -144,7 +144,7 @@ export const layerTreeCaptionVariants: StaticVariantFn = cva(
   'text-caption font-medium tabular-nums text-text-tertiary',
 );
 
-/** Agent mark: a 6px spinning spectrum dot. */
+/** Agent mark: a 6px still spectrum dot. */
 export const layerTreeMarkVariants: StaticVariantFn = cva(
   'size-6 flex-none rounded-full spectrum-fill',
 );

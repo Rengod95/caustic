@@ -989,7 +989,7 @@ ${fillDecls('surface-inverse').join('\n')}
   &:is([data-state=open], [data-open=true]) { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
   & > * { min-height: 0; overflow: hidden; }
 }
-@utility spectrum-fill { background: var(--${P}-spectrum-conic); animation: cs-spin var(--${P}-duration-agent) linear infinite; }
+@utility spectrum-fill { background: var(--${P}-spectrum-conic); }
 @utility spectrum-line { background: var(--${P}-spectrum-linear); background-size: 200% 100%; }
 @utility focus-ring { outline: none; box-shadow: 0 0 0 1px var(--${P}-focus-offset, var(--${P}-color-surface)), 0 0 0 3px var(--${P}-color-focus-ring); }
 @utility focus-field { box-shadow: var(--${P}-focus-field); }

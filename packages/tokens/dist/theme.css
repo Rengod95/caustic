@@ -601,7 +601,7 @@
   &:is([data-state=open], [data-open=true]) { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
   & > * { min-height: 0; overflow: hidden; }
 }
-@utility spectrum-fill { background: var(--cs-spectrum-conic); animation: cs-spin var(--cs-duration-agent) linear infinite; }
+@utility spectrum-fill { background: var(--cs-spectrum-conic); }
 @utility spectrum-line { background: var(--cs-spectrum-linear); background-size: 200% 100%; }
 @utility focus-ring { outline: none; box-shadow: 0 0 0 1px var(--cs-focus-offset, var(--cs-color-surface)), 0 0 0 3px var(--cs-color-focus-ring); }
 @utility focus-field { box-shadow: var(--cs-focus-field); }
