@@ -1080,7 +1080,7 @@ body {
    rings. The radius tokens are scaled by
    --cs-corner-scale in the token file (inside the same @supports) so corners do not look smaller.
    Circles and pills (rounded-full) stay circular; overlays that inherit their parent's radius inherit
-   the shape too. corner-shape is not inherited, so pseudo-element rings, rims and glows (agent-rim, spotlight) take
+   the shape too. corner-shape is not inherited, so pseudo-element rings and glows (spotlight) take
    their host's shape explicitly; without that they paint circular arcs around a squircle fill. Exclusions match
    whole class tokens: a variant-prefixed rounded-full (before:rounded-full, data-[x]:rounded-none) must not turn the
    host itself round. */
@@ -1147,27 +1147,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .cs-solid { background: var(--cs-color-surface); box-shadow: inset 0 0 0 1px var(--cs-color-border-subtle); }
 
 /* ── Agent utilities ────────────────────────────────────────────────
-   A spectrum ring (.cs-agent) and a spectrum orb (.cs-orb). */
-.cs-agent { position: relative; }
-.cs-agent::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: var(--cs-spectrum-conic);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: cs-spin var(--cs-duration-agent) linear infinite;
-}
+   The spin keyframe turns the spectrum angle for the orb utility. */
 @keyframes cs-spin { to { --cs-spin: 360deg; } }
-
-.cs-orb {
-  --cs-orb: 14px; --cs-orb-hole: 3.4px;
-  width: var(--cs-orb); height: var(--cs-orb); border-radius: 50%; flex: none;
-  background: var(--cs-spectrum-conic); animation: cs-spin 1.6s linear infinite;
-  -webkit-mask: radial-gradient(circle, transparent var(--cs-orb-hole), #000 calc(var(--cs-orb-hole) + .5px));
-  mask: radial-gradient(circle, transparent var(--cs-orb-hole), #000 calc(var(--cs-orb-hole) + .5px));
-}
-.cs-orb.cs-sm { --cs-orb: 12px; --cs-orb-hole: 2.8px; }
-.cs-orb.cs-lg { --cs-orb: 28px; --cs-orb-hole: 9px; }
-.cs-orb.cs-dot { --cs-orb: 8px; -webkit-mask: none; mask: none; animation-duration: var(--cs-duration-agent); }
 
 /* In-progress label: solid tertiary text that a band of light passes over. */
 .cs-shimmer { color: var(--cs-color-text-tertiary); }

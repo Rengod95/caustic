@@ -46,7 +46,7 @@ in the sans family.
 
 - **One depth cue per surface.** A resting card, list or input has the 1px edge line (`shadow-edge`) and no shadow. A
   floating thing (toolbar, popover, menu, toast, sheet, dialog) has one elevation shadow and no edge line.
-- **Agent utilities.** `agent-rim`, `orb`, `shimmer`, `spectrum-fill` and `spectrum-line` are for catalog components
+- **Agent utilities.** `orb`, `shimmer`, `spectrum-fill` and `spectrum-line` are for catalog components
   flagged agent (`flags.agent` in `show --depth api`); do not apply them to your own elements.
 - **Ink first, one primary action per region.** The default `Button` is ink (neutral solid) and is the one primary
   action. Secondary actions use `variant="outline"`, quiet ones `variant="ghost"`. A destructive confirm is

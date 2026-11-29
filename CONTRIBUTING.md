@@ -81,7 +81,7 @@ Static rules (G2) read the allowlists in `packages/gateway/src/principles.json`.
 | font-mono | The `font-mono` class appears only on the ids in `fontMono.allow` (real code). |
 | middle-dot | No middle dot character in any source string or JSX text. |
 | P1 glass | Glass classes only on floating components (`floating`, `frost`). |
-| P2 spectrum | The agent utilities (`agent-rim`, `orb`, `shimmer`, `spectrum-*`) only in components and variants listed in `agent`. |
+| P2 spectrum | The agent utilities (`orb`, `shimmer`, `spectrum-*`) only in components and variants listed in `agent`. |
 | P3 flat | No gradients or inset highlights on controls (`gradient` lists the surface components that may). |
 | P4 voices | `text-mono*` comes with `font-mono`; `text-voice*` with `font-voice`. |
 | P8 motion | Infinite animations only for ids in `motionLoop` or `agent`. |

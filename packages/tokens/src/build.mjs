@@ -810,7 +810,6 @@ function tailwindTheme() {
   add('default-transition-duration', `var(--${P}-duration-swift)`);
   add('default-transition-timing-function', `var(--${P}-ease-out)`);
   for (const [k, px] of Object.entries(T.breakpoint)) add(`breakpoint-${k}`, `${px}px`);
-  add('animate-agent', `cs-spin var(--${P}-duration-agent) linear infinite`);
   add('animate-orb', `cs-spin var(--${P}-duration-orb) linear infinite`);
   add('animate-shimmer', `cs-shimmer var(--${P}-duration-shimmer) linear infinite`);
   add('animate-spinner', `cs-rot var(--${P}-duration-spin) linear infinite`);
@@ -886,15 +885,6 @@ function tailwindTheme() {
 @utility glass-thin { --${P}-material: var(--${P}-color-surface); }
 @utility glass-thick { --${P}-material: var(--${P}-color-surface-raised); }
 @utility glass-shadow-* { --${P}-shadow: --value(--shadow-*); }
-/* The rim is the host's own outer 1.5px (inset 0, same radius and corner shape), so it stays concentric with the fill. */
-@utility agent-rim {
-  position: relative;
-  &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
-    background: var(--${P}-spectrum-conic);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    animation: cs-spin var(--${P}-duration-agent) linear infinite; }
-}
 /* A selected item: the ink fill with paper text, no edge. Descendants invert with it:
    text roles, the ink pair (a check box or tick inside reads paper on ink) and the strong border are re-pointed,
    in both the --${P}-color-* and the Tailwind --color-* names. Muted text is an opaque mix of paper into ink. */

@@ -452,7 +452,6 @@
   --breakpoint-compact: 720px;
   --breakpoint-medium: 1100px;
   --breakpoint-wide: 1440px;
-  --animate-agent: cs-spin var(--cs-duration-agent) linear infinite;
   --animate-orb: cs-spin var(--cs-duration-orb) linear infinite;
   --animate-shimmer: cs-shimmer var(--cs-duration-shimmer) linear infinite;
   --animate-spinner: cs-rot var(--cs-duration-spin) linear infinite;
@@ -498,15 +497,6 @@
 @utility glass-thin { --cs-material: var(--cs-color-surface); }
 @utility glass-thick { --cs-material: var(--cs-color-surface-raised); }
 @utility glass-shadow-* { --cs-shadow: --value(--shadow-*); }
-/* The rim is the host's own outer 1.5px (inset 0, same radius and corner shape), so it stays concentric with the fill. */
-@utility agent-rim {
-  position: relative;
-  &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
-    background: var(--cs-spectrum-conic);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    animation: cs-spin var(--cs-duration-agent) linear infinite; }
-}
 /* A selected item: the ink fill with paper text, no edge. Descendants invert with it:
    text roles, the ink pair (a check box or tick inside reads paper on ink) and the strong border are re-pointed,
    in both the --cs-color-* and the Tailwind --color-* names. Muted text is an opaque mix of paper into ink. */

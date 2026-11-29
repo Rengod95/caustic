@@ -100,7 +100,6 @@
   },
   "motionLoop": [
     "activity-tree",
-    "canvas-comment",
     "combobox",
     "nav-list",
     "loading-indicator",

@@ -65,9 +65,9 @@ export const canvasCommentPinVariants: VariantFn<CanvasCommentPinVariantAxes> = 
 
 type CanvasCommentOrbVariantAxes = { author?: 'human' | 'agent' };
 
-/** 10px spectrum orb of the agent pin. */
+/** 10px spectrum orb of the agent pin. It stands still: the pin names the author, it is not running work. */
 export const canvasCommentOrbVariants: VariantFn<CanvasCommentOrbVariantAxes> = cva('', {
-  variants: { author: { human: '', agent: 'orb [--orb:var(--cs-size-orb-xs)]' } },
+  variants: { author: { human: '', agent: 'orb animate-none [--orb:var(--cs-size-orb-xs)]' } },
   defaultVariants: { author: 'human' },
 });
 

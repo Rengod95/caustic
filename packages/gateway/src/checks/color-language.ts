@@ -106,7 +106,7 @@ const LEGACY: Record<string, string> = {
   'accent-fill': 'accent-solid',
   'accent-fill-hover': 'accent-solid-hover',
   'accent-hover': 'accent-solid-hover',
-  'accent-glow': 'agent-glow (agent family)',
+  'accent-glow': 'nothing (the glow colour is deleted)',
   'ink-hover': 'ink-solid-hover',
   'diff-add': 'diff-add-bg',
   'diff-remove': 'diff-remove-bg',

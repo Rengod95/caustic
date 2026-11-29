@@ -501,7 +501,7 @@ const snippetCases: SnippetCase[] = [
     id: 'avatar',
     file: 'avatar/avatar.tsx',
     hit: false,
-    text: "import { cva } from 'class-variance-authority';\nexport const avatarVariants = cva('size-8', { variants: { kind: { agent: 'agent-rim bg-surface-inverse', user: 'bg-surface-raised' } } });\n",
+    text: "import { cva } from 'class-variance-authority';\nexport const avatarVariants = cva('size-8', { variants: { kind: { agent: 'shimmer bg-surface-inverse', user: 'bg-surface-raised' } } });\n",
     run: principleHits,
   },
   {
@@ -510,7 +510,7 @@ const snippetCases: SnippetCase[] = [
     id: 'x',
     file: 'x/x.variants.ts',
     hit: true,
-    text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('agent-rim bg-surface-inverse');\n",
+    text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('shimmer bg-surface-inverse');\n",
     run: principleHits,
   },
   {
@@ -519,7 +519,7 @@ const snippetCases: SnippetCase[] = [
     id: 'avatar',
     file: 'avatar/avatar.variants.ts',
     hit: true,
-    text: "import { cva } from 'class-variance-authority';\nexport const avatarVariants = cva('', { variants: { kind: { user: 'agent-rim' } } });\n",
+    text: "import { cva } from 'class-variance-authority';\nexport const avatarVariants = cva('', { variants: { kind: { user: 'shimmer' } } });\n",
     run: principleHits,
   },
   {

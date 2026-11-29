@@ -717,7 +717,7 @@ function inScope(flag: Scope | undefined, u: ScopedUse): boolean {
 }
 
 const SPECTRUM =
-  /^(agent-rim|agent-glow|orb(-sm|-lg|-dot)?|shimmer|spectrum-fill|spectrum-line|animate-agent|animate-orb|animate-shimmer)$/;
+  /^(orb(-sm|-lg|-dot)?|shimmer|spectrum-fill|spectrum-line|animate-orb|animate-shimmer)$/;
 const GLASS =
   /^(glass(-ultrathin|-thin|-thick|-shadow-\d)?|backdrop-blur-(ultrathin|thin|regular|thick|overlay))$/;
 
