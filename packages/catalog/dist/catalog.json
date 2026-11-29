@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "generatedFrom": "@caustic-ui/react 0.1.0, @caustic-ui/tokens 0.1.0",
+  "version": "1.0.0",
+  "generatedFrom": "@caustic-ui/react 1.0.0, @caustic-ui/tokens 1.0.0",
   "roles": {
     "action.primary": {
       "description": "The main thing to do in a region: submit, run, create, apply.",
@@ -46103,7 +46103,7 @@
   },
   "semantic": {
     "name": "Caustic",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "groups": {
       "surface": "Backgrounds and surfaces",
       "text": "Text",

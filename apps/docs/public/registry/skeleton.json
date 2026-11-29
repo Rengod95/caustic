@@ -3,7 +3,7 @@
   "id": "skeleton",
   "kind": "component",
   "title": "skeleton",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/skeleton/index.ts",

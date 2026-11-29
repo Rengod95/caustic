@@ -3,7 +3,7 @@
   "id": "grid-tracks",
   "kind": "component",
   "title": "grid-tracks",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/grid-tracks/grid-tracks.tsx",

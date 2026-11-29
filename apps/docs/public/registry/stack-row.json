@@ -3,7 +3,7 @@
   "id": "stack-row",
   "kind": "component",
   "title": "stack-row",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/stack-row/index.ts",

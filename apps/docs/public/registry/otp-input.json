@@ -3,7 +3,7 @@
   "id": "otp-input",
   "kind": "component",
   "title": "otp-input",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/otp-input/index.ts",

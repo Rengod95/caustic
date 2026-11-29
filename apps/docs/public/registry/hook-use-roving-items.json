@@ -3,7 +3,7 @@
   "id": "hook-use-roving-items",
   "kind": "lib",
   "title": "hooks/use-roving-items.ts",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "hooks/use-roving-items.ts",

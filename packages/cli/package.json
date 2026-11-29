@@ -1,6 +1,6 @@
 {
   "name": "@caustic-ui/cli",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "caustic: query the Caustic component catalog (list, find, show, roles, recipes, tokens) and check code against it.",
   "license": "MIT",
   "bin": {

@@ -3,7 +3,7 @@
   "id": "resize-handle",
   "kind": "component",
   "title": "resize-handle",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/resize-handle/index.ts",

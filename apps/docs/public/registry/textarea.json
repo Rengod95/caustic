@@ -3,7 +3,7 @@
   "id": "textarea",
   "kind": "component",
   "title": "textarea",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/textarea/index.ts",

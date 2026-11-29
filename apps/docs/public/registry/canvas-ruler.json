@@ -3,7 +3,7 @@
   "id": "canvas-ruler",
   "kind": "component",
   "title": "canvas-ruler",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/canvas-ruler/canvas-ruler.tsx",

@@ -1,6 +1,6 @@
 {
   "name": "@caustic-ui/catalog",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Routing catalog of the Caustic components for agents: roles, intent, placement and the derived API.",
   "license": "MIT",
   "files": [

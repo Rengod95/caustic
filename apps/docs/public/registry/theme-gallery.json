@@ -3,7 +3,7 @@
   "id": "theme-gallery",
   "kind": "component",
   "title": "theme-gallery",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/theme-gallery/index.ts",

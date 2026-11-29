@@ -3,7 +3,7 @@
   "id": "lib-color-resolve",
   "kind": "lib",
   "title": "lib/color-resolve.ts",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "lib/color-resolve.ts",

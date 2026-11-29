@@ -3,7 +3,7 @@
   "id": "color-well",
   "kind": "component",
   "title": "color-well",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/color-well/color-well.tsx",

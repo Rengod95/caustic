@@ -1,6 +1,6 @@
 # Caustic semantic tokens
 
-> The semantic colors of Caustic 0.1.0 with their light and dark values and where to use each. Components read only these. Use them as utilities: `bg-surface`, `text-text-secondary`, `border-border`.
+> The semantic colors of Caustic 1.0.0 with their light and dark values and where to use each. Components read only these. Use them as utilities: `bg-surface`, `text-text-secondary`, `border-border`.
 
 ## Backgrounds and surfaces
 

@@ -3,7 +3,7 @@
   "id": "recipe-agent-session",
   "kind": "recipe",
   "title": "Agent session (screen recipe)",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "recipes/agent-session.md",

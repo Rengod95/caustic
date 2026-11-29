@@ -1,6 +1,6 @@
 {
   "name": "@caustic-ui/react",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Caustic React components: agent-friendly, token-driven UI built on Tailwind CSS 4.",
   "license": "MIT",
   "files": [

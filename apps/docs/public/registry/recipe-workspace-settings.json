@@ -3,7 +3,7 @@
   "id": "recipe-workspace-settings",
   "kind": "recipe",
   "title": "Workspace settings (screen recipe)",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "recipes/workspace-settings.md",

@@ -3,7 +3,7 @@
   "id": "icons",
   "kind": "lib",
   "title": "icons (Solar set with Caustic gaps, drawn check, kind glyph)",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "icons/custom.tsx",

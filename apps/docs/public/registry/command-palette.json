@@ -3,7 +3,7 @@
   "id": "command-palette",
   "kind": "component",
   "title": "command-palette",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "files": [
     {
       "path": "components/command-palette/command-palette.tsx",
