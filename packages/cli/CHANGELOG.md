@@ -7,7 +7,7 @@
 - First stable release, published under the `@caustic-ui` scope (packages were `@caustic/*` before 1.0).
   
   - 105 components, each shipped in the npm package and in the registry (`npx @caustic-ui/cli add <id>`), with `diff` and `update` for copied files.
-  - `tone` only on status components and on button, icon-button, chip, checkbox, switch, slider and radio-group; `shadow` only on floating and card components; `font-mono` only for code.
+  - `tone` only on status components and on button, icon-button, chip, checkbox, switch, slider and radio-group; `shadow` only on floating components and the surface components listed in PRINCIPLES (B14); `font-mono` only for code.
   - `caustic check` covers tokens, props, composition, motion and accessibility, and reads copied Caustic files in an app.
   - Agent context: `llms.txt`, one markdown file per component, `caustic prompt`, `caustic info`, `caustic init --client`, `caustic plan`, an MCP server and `DESIGN.md`.
   - Docs site and hosted registry: https://rengod95.github.io/caustic/.

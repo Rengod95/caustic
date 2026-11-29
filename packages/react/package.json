@@ -2,7 +2,14 @@
   "name": "@caustic-ui/react",
   "version": "1.0.0",
   "description": "Caustic React components: agent-friendly, token-driven UI built on Tailwind CSS 4.",
+  "homepage": "https://rengod95.github.io/caustic/",
+  "bugs": "https://github.com/Rengod95/caustic/issues",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rengod95/caustic.git",
+    "directory": "packages/react"
+  },
   "files": [
     "dist",
     "ICONS-NOTICE.md"

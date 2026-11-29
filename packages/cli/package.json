@@ -2,7 +2,14 @@
   "name": "@caustic-ui/cli",
   "version": "1.0.0",
   "description": "caustic: query the Caustic component catalog (list, find, show, roles, recipes, tokens) and check code against it.",
+  "homepage": "https://rengod95.github.io/caustic/",
+  "bugs": "https://github.com/Rengod95/caustic/issues",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rengod95/caustic.git",
+    "directory": "packages/cli"
+  },
   "bin": {
     "caustic": "./dist/bin.js"
   },

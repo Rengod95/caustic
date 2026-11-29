@@ -2,7 +2,14 @@
   "name": "@caustic-ui/catalog",
   "version": "1.0.0",
   "description": "Routing catalog of the Caustic components for agents: roles, intent, placement and the derived API.",
+  "homepage": "https://rengod95.github.io/caustic/",
+  "bugs": "https://github.com/Rengod95/caustic/issues",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rengod95/caustic.git",
+    "directory": "packages/catalog"
+  },
   "files": [
     "dist"
   ],
