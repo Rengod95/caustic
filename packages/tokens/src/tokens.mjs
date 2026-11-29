@@ -610,7 +610,7 @@ const depth = (m) => ({
   lift: shadow2[m].md,
   well: shadow2[m].sm,
   artboard: shadow2[m].sm,
-  // D7: no agent glow. The name stays so the reserve components resolve.
+  // An empty shadow: the name stays so the components that name it still resolve.
   agent: '0 0 0 0 transparent',
   ...thumbs,
 });

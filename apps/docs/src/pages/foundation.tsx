@@ -868,7 +868,7 @@ function MotionPage() {
         <Bullets
           items={[
             'Under prefers-reduced-motion, or with data-motion="reduce" on the root, all animation and transition stop.',
-            'Repeating motion is for the agent mark and loading indicators only. Do not repeat it as decoration.',
+            'Repeating motion is only for indicators of running work. Do not repeat it as decoration.',
             'Nothing passes its target, except directly manipulated inputs through ease-spring-soft.',
           ]}
         />

@@ -240,7 +240,7 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 **Rules.**
 - On press, scale down by only 2% (`scale.press` 0.98). On hover, don't change size or position: the element does not lift. When an element appears, start at 0.96 and move 4px.
 - Stagger list items in sequence at 40ms intervals, for up to 8 items.
-- Motion must have a job. Don't repeat it as decoration. Repeating motion is allowed only for agents and loading indicators.
+- Motion must have a job. Don't repeat it as decoration. Repeating motion is allowed only for indicators of running work.
 - With `prefers-reduced-motion`, stop both repeating motion and transitions. `:root[data-motion="reduce"]` has the same effect, so an application's own setting reaches every component.
 - **Where it appears.** Popups scale in from 0.96 with opacity, from the trigger's transform origin. Modal dialogs scale in from the centre. Sheets slide in from their edge. Exits use `in` at about 60% of the enter duration.
 - **Where it does not.** Don't animate keyboard-driven or high-frequency moments (command palette, moving from one tooltip to the next, typing, streaming text, canvas drag). Direct manipulation responds immediately.
