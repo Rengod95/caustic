@@ -221,7 +221,7 @@ export default {
     "50": 0.995,
     "100": 0.975,
     "200": 0.945,
-    "300": 0.72,
+    "300": 0.76,
     "350": 0.68,
     "400": 0.64,
     "500": 0.52,
@@ -525,7 +525,7 @@ export default {
       0
     ],
     "gray-300": [
-      0.72,
+      0.76,
       0,
       0
     ],
@@ -869,7 +869,7 @@ export default {
     "gray-50": "#fdfdfd",
     "gray-100": "#f7f7f7",
     "gray-200": "#ededed",
-    "gray-300": "#a4a4a4",
+    "gray-300": "#b1b1b1",
     "gray-350": "#989898",
     "gray-400": "#8c8c8c",
     "gray-500": "#696969",
@@ -1983,7 +1983,7 @@ export default {
         "alpha": 1
       },
       "text-secondary": {
-        "hex": "#a4a4a4",
+        "hex": "#b1b1b1",
         "alpha": 1
       },
       "text-tertiary": {

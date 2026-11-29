@@ -114,7 +114,7 @@ colors:
     surface-inverse: "#f7f7f7"
     scrim: "#00000080"
     text: "#f7f7f7"
-    text-secondary: "#a4a4a4"
+    text-secondary: "#b1b1b1"
     text-tertiary: "#989898"
     text-disabled: "#696969"
     text-inverse: "#070707"
@@ -374,7 +374,7 @@ Every color is a semantic token with a light and a dark value (Caustic 0.1.0). C
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `text` | `#070707` | `#f7f7f7` | Primary text and icons. Use as `text-text`. |
-| `text-secondary` | `#585858` | `#a4a4a4` | Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`. |
+| `text-secondary` | `#585858` | `#b1b1b1` | Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`. |
 | `text-tertiary` | `#636363` | `#989898` | Metadata, placeholders and hints. Use as `text-text-tertiary`. |
 | `text-disabled` | `#8c8c8c` | `#696969` | Text and icons of a disabled control. It is not measured for contrast. |
 | `text-inverse` | `#fdfdfd` | `#070707` | Text and icons on `surface-inverse` and other deep fills. |

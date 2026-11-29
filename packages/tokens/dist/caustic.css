@@ -10,7 +10,7 @@
   --cs-gray-50: oklch(0.995 0 0);
   --cs-gray-100: oklch(0.975 0 0);
   --cs-gray-200: oklch(0.945 0 0);
-  --cs-gray-300: oklch(0.72 0 0);
+  --cs-gray-300: oklch(0.76 0 0);
   --cs-gray-350: oklch(0.68 0 0);
   --cs-gray-400: oklch(0.64 0 0);
   --cs-gray-500: oklch(0.52 0 0);
@@ -627,7 +627,7 @@
     --cs-color-surface-inverse: oklch(0.975 0 0);
     --cs-color-scrim: oklch(0 0 0 / 0.5);
     --cs-color-text: oklch(0.975 0 0);
-    --cs-color-text-secondary: oklch(0.72 0 0);
+    --cs-color-text-secondary: oklch(0.76 0 0);
     --cs-color-text-tertiary: oklch(0.68 0 0);
     --cs-color-text-disabled: oklch(0.52 0 0);
     --cs-color-text-inverse: oklch(0.13 0 0);
@@ -780,7 +780,7 @@
   --cs-color-surface-inverse: oklch(0.975 0 0);
   --cs-color-scrim: oklch(0 0 0 / 0.5);
   --cs-color-text: oklch(0.975 0 0);
-  --cs-color-text-secondary: oklch(0.72 0 0);
+  --cs-color-text-secondary: oklch(0.76 0 0);
   --cs-color-text-tertiary: oklch(0.68 0 0);
   --cs-color-text-disabled: oklch(0.52 0 0);
   --cs-color-text-inverse: oklch(0.13 0 0);

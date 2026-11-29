@@ -46235,9 +46235,9 @@
           "css": "#585858"
         },
         "dark": {
-          "hex": "#a4a4a4",
+          "hex": "#b1b1b1",
           "alpha": 1,
-          "css": "#a4a4a4"
+          "css": "#b1b1b1"
         }
       },
       "text-tertiary": {
