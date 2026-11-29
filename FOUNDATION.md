@@ -76,7 +76,7 @@ In green, yellow, and blue, the dark wash (800, L .27) and the ink (900, L .26) 
 - There are four surface depths: `bg-sunken` < `bg` < `surface` ≤ `surface-raised`. There are two fills: the pale `surface-muted` and the deep `surface-inverse`.
 - State marks use step 400 in the light theme and step 300 in the dark theme.
 - Category colors draw dots, tiles, and chips. A name beside a category dot is set in `text`, not in the category color.
-- We do not define a color group for agents. Agents are shown only by the glow beam described in "Agent effect" below.
+- We do not define a color group for agents.
 
 There are no translucent surfaces, no per-surface `--on-*` variants (state layers replace them), no accent or selection groups (emphasis is ink), and no chart or identity groups (the nine category colors serve them). Diff colors use the text and background tokens of success and danger.
 
@@ -210,16 +210,6 @@ Values differ by theme, and they are written as `oklch(0 0 0 / a)` without relat
 
 The hover, pressed, and selected states are translucent layers (`fill-hover`, `fill-pressed`, `fill-selected`) laid over the surface below. Do not define a variant for each surface, and do not define `*-hover` color tokens. A filled button's hover also overlays `fill-hover`.
 
-## Agent effect
-
-The only effect that represents an agent is the glow beam on the chat input. Elsewhere, do not represent an agent with color, shadow, light, or motion.
-
-- **Shape.** Light appears only on the straight segment of the input's bottom edge. A thin rainbow line flows along it, and the light particles above it spread faintly into the inside of the box. The rounded corner curves, side edges, and top edge use the normal border color. Both ends fade out before the curve begins.
-- **States.** Light moves only while a turn is running (`run`). When the turn waits for approval (`wait`), the light stops and the bottom edge locks to the warning color. With reduced motion, it is a still rainbow line. While idle (`off`), it is not drawn.
-- **Where the same rule applies.** The bottom edge of a running tool chip and the line below the header while a conversation loads also use the same light.
-- **Where the values live.** The 11 glow colors and the intensity values are not semantic tokens. They are values inside the effect component. The light theme layers with multiply blending, and the dark theme with additive blending.
-- **Implementation.** No Caustic component draws this effect yet. When building it as a component, follow the shape and states in this section.
-
 ## Alignment and spacing rhythm
 
 - **Don't align by line height.** When you place an icon or component on the same line as text, make the icon box height equal to the line height of the adjacent text (for an icon next to `body` 13/18 text, use an 18px box and center the icon in it). If the text can wrap onto several lines, align the icon to the first line (`items-start` with a line-height box). Don't use `items-center` on a multi-line group. Center single-line text inside a control with a fixed height, and make sure the line height doesn't push the control's height out. When text of different sizes shares one line, align it on the baseline; when an icon is mixed in, align it to the first-line box instead.
@@ -242,7 +232,6 @@ The source of truth for values is `motion` in `tokens.mjs`. Components use only 
 | `spin` 700, `indeterminate` 1400, `orb` 1600, `shimmer` 2200, `slide` 2400, `scan` 2600, `agent` 4800 | | Repeating motion |
 
 - Exit motion runs at about 60% of enter motion (for example, `swift` 180 pairs with `quick` 120, and `gentle` 280 pairs with `swift` 180).
-- The `agent` duration (4800) belongs to the light-beam component, and only the agent mark repeats.
 
 **Curves.** `standard` (color, size, and changes that stay on screen), `out` (appearance), `in-out` (movement within the screen), `drawer` (sheets and side panels), `in` (disappearance), `spring-soft` (soft overshoot, see the rules below), `linear`. Use `ease-spring` and `duration-spring` as a pair for springs.
 
@@ -268,9 +257,8 @@ z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover 40, dialog 6
 
 1. **Emphasis is ink.** The primary button uses `text-inverse` text on a `surface-inverse` background. There is no tinted accent color.
 2. **State colors show only state, and category colors show only category.**
-3. **Agents appear only as a light beam.** Don't use light or repeating motion as decoration.
-4. **Use color only through tokens.** Don't write color values directly in components. Check contrast as the "Contrast" table above specifies.
-5. **Input fields show their own focus.** A focused input changes its fill. Buttons and other controls show a 2px outer ring only on keyboard focus.
+3. **Use color only through tokens.** Don't write color values directly in components. Check contrast as the "Contrast" table above specifies.
+4. **Input fields show their own focus.** A focused input changes its fill. Buttons and other controls show a 2px outer ring only on keyboard focus.
 
 ## Components
 

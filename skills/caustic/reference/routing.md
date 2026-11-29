@@ -95,7 +95,7 @@ Field meanings:
 - `consider`: `{ id, when }`, a sibling that may fit a nearby need better. A pointer, never a prohibition.
 - `guidance`: up to three notes the props do not tell you. Read them; they are short for a reason.
 - `uses` / `usedBy`: composition. If X `uses` Y, do not build Y by hand next to X.
-- `flags.agent`: the component may carry the agent's light effect. `flags.floating`: it floats and may take a `shadow`.
+- `flags.agent`: the component may use the agent utilities (`agent-rim`, `orb`, `shimmer`, `spectrum-*`). `flags.floating`: it floats and may take a `shadow`.
 
 ## Choosing among candidates
 

@@ -42,17 +42,12 @@ Surfaces are opaque: no translucent fills and no `backdrop-blur`. Two families o
 and `font-mono` for real code (a diff, a copy line, inline code, a command line). Agent replies use the `prose` style
 in the sans family.
 
-## Depth, agent light and emphasis
+## Depth, agent utilities and emphasis
 
 - **One depth cue per surface.** A resting card, list or input has the 1px edge line (`shadow-edge`) and no shadow. A
   floating thing (toolbar, popover, menu, toast, sheet, dialog) has one elevation shadow and no edge line.
-- **Agent light.** The only effect that represents an agent is the glow beam: a thin spectrum line on the straight
-  bottom edge of the chat input that moves while a turn runs, stops and turns the warning colour while the turn waits
-  for approval, and is not drawn when idle. The bottom edge of a running tool chip and the line under a loading header
-  use the same light. Everywhere else, do not mark an agent with colour, shadow, light or motion of your own, and never
-  use it as decoration or a brand gradient. The utilities `agent-rim`, `orb`, `shimmer`, `spectrum-fill` and
-  `spectrum-line` are for catalog components flagged agent (`flags.agent` in `show --depth api`); do not apply them
-  to your own elements.
+- **Agent utilities.** `agent-rim`, `orb`, `shimmer`, `spectrum-fill` and `spectrum-line` are for catalog components
+  flagged agent (`flags.agent` in `show --depth api`); do not apply them to your own elements.
 - **Ink first, one primary action per region.** The default `Button` is ink (neutral solid) and is the one primary
   action. Secondary actions use `variant="outline"`, quiet ones `variant="ghost"`. A destructive confirm is
   `tone="danger"`.

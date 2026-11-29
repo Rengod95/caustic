@@ -497,7 +497,7 @@ const snippetCases: SnippetCase[] = [
   },
   {
     check: 'P2 spectrum',
-    name: 'agent light in the agent variant',
+    name: 'agent utility in the agent variant',
     id: 'avatar',
     file: 'avatar/avatar.tsx',
     hit: false,
@@ -506,7 +506,7 @@ const snippetCases: SnippetCase[] = [
   },
   {
     check: 'P2 spectrum',
-    name: 'agent light in a component not listed',
+    name: 'agent utility in a component not listed',
     id: 'x',
     file: 'x/x.variants.ts',
     hit: true,
@@ -515,7 +515,7 @@ const snippetCases: SnippetCase[] = [
   },
   {
     check: 'P2 spectrum',
-    name: 'agent light in another variant',
+    name: 'agent utility in another variant',
     id: 'avatar',
     file: 'avatar/avatar.variants.ts',
     hit: true,

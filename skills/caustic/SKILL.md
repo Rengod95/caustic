@@ -4,8 +4,8 @@ version: 1.2.0
 description: "Use when building or editing UI with the Caustic design system (@caustic/react): app screens, agent sessions, design editors, dashboards, settings, forms, or design mockups. Finds the right Caustic components for each region with the `caustic` CLI, expands their API only as needed, styles with Caustic tokens, and checks the result with `npx @caustic/cli check`. Not for UI that does not use Caustic."
 ---
 
-Caustic is a React component library and token set for agent-first design tools: calm neutral chrome, ink first,
-solid floating layers, and a light effect that only ever means "the agent". This skill gets you from a brief to a
+Caustic is a React component library and token set for agent-first design tools: calm neutral chrome, ink first
+and solid floating layers. This skill gets you from a brief to a
 screen built from the right Caustic components, without reading the whole library.
 
 You never need the Caustic source. Everything you need comes from the `caustic` CLI (package `@caustic/cli`; run it as
@@ -46,7 +46,7 @@ Read a reference only when the step below sends you to it.
    → [reference/tokens.md](reference/tokens.md)
 5. **Check.** `npx @caustic/cli check <files…>`. Fix every error; read each warning and fix it or say why it stays. Each
    finding names its rule and a fix. → [reference/check.md](reference/check.md)
-6. **Critique.** One short pass against the Caustic principles: hierarchy, density, ink first, depth, agent light,
+6. **Critique.** One short pass against the Caustic principles: hierarchy, density, ink first, depth, agent screens,
    focus. Fix what it finds, then run `npx @caustic/cli check` again. → [reference/critique.md](reference/critique.md)
 
 Keep the loop small: route and expand only what the current region needs, and check before you critique.

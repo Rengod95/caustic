@@ -760,7 +760,7 @@ export function principleHits(
       hits.push({
         check: 'P2 spectrum',
         where: u.where,
-        message: `"${u.cls}" is agent light outside an agent context${u.variant ? ` (variant ${u.variant})` : ''}.`,
+        message: `"${u.cls}" is an agent utility outside an agent context${u.variant ? ` (variant ${u.variant})` : ''}.`,
         fix: 'Spectrum utilities belong only to components or variants listed in principles.json agent.',
       });
     // Controls are flat: no gradients, no inset-shadow highlight. inset-ring is not a highlight: it is the 1px edge the system draws

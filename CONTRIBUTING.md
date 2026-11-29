@@ -61,7 +61,7 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
   - Never put a middle dot in rendered text as a separator. Join pieces with layout (gap) or with a slot such as `trailing`.
   - Put an icon next to text in a box as tall as the text's line height (PRINCIPLES B17 and section 5.2). Do not centre an icon on a multi-line block.
   - Motion lengths and curves come from the motion tokens (`duration-quick`, `duration-swift`, `duration-base`, `duration-gentle`, `duration-slow`; `ease-out`, `ease-in-out`, and `ease-spring` with `duration-spring`). Nothing overshoots its target. The only exception is directly manipulated inputs (`slider`, `switch`), through the `ease-spring-soft` token.
-- **Materials:** FOUNDATION says surfaces are opaque and depth is one mark: `shadow-edge` for a surface that sits, one height shadow for a surface that floats. Do not add new uses of `glass`, `glass-thin`, `glass-thick`, `frost`, `agent-rim`, `agent-glow` or `spectrum-*`. `focus-ring` and `focus-field` stay. The policies below still constrain whatever uses remain.
+- **Materials:** FOUNDATION says surfaces are opaque and depth is one mark: `shadow-edge` for a surface that sits, one height shadow for a surface that floats. Do not add new uses of `glass`, `glass-thin`, `glass-thick`, or `frost`. `focus-ring` and `focus-field` stay. The policies below still constrain whatever uses remain.
 - **Behavior:**
   - Use `useControllableState` for value, open and checked props: `value` / `defaultValue` / `onValueChange`, and the same pattern for `open` and `checked`.
   - Radix primitives (`@radix-ui/react-*`), `motion/react` and `react-dom` (a peer dependency, for `flushSync`; not `react-dom/client` or `react-dom/server`) are the allowed external imports besides `react` and `class-variance-authority`.
@@ -81,7 +81,7 @@ Static rules (G2) read the allowlists in `packages/gateway/src/principles.json`.
 | font-mono | The `font-mono` class appears only on the ids in `fontMono.allow` (real code). |
 | middle-dot | No middle dot character in any source string or JSX text. |
 | P1 glass | Glass classes only on floating components (`floating`, `frost`). |
-| P2 spectrum | Agent light (`agent-rim`, `orb`, `shimmer`, `spectrum-*`) only where `agent` allows. |
+| P2 spectrum | The agent utilities (`agent-rim`, `orb`, `shimmer`, `spectrum-*`) only in components and variants listed in `agent`. |
 | P3 flat | No gradients or inset highlights on controls (`gradient` lists the surface components that may). |
 | P4 voices | `text-mono*` comes with `font-mono`; `text-voice*` with `font-voice`. |
 | P8 motion | Infinite animations only for ids in `motionLoop` or `agent`. |
