@@ -8,7 +8,7 @@ Node and pnpm versions come from `package.json` (`engines`, `packageManager`). T
 
 - `pnpm install --frozen-lockfile`: install.
 - `pnpm typecheck`: TypeScript check.
-- `pnpm tokens` / `pnpm tokens:check`: build or verify the design tokens.
+- `pnpm tokens` / `pnpm tokens:check`: build the design tokens, or check the contrast rules and that the committed `packages/tokens/dist` matches a fresh build (run `pnpm tokens` after a token or version change).
 - `pnpm registry`, `pnpm catalog` / `pnpm catalog:check`: regenerate or verify the component registry and the agent catalog.
 - `pnpm check`: the full check, in order: G0 (foundation), G2 (static rules, `pnpm check:static [id…]`) and the unit tests. `pnpm check:selftest` tests the rules themselves.
 - `pnpm test`: the unit tests (axe in both themes, behaviour scenarios, reduced motion, dialog portal). Slow; run it once at the end. `pnpm test:check` tests only the CLI's `caustic check`.
