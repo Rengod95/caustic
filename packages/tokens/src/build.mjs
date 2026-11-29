@@ -1,6 +1,6 @@
 // Builds dist/ from src/tokens.mjs and validates the contrast policy.
 // Usage: node packages/tokens/src/build.mjs [--check] [--verbose]   (--check: validate, and compare dist/ with what a build would write; write nothing)
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as T from './tokens.mjs';
@@ -623,7 +623,9 @@ const face = (f) =>
 // A build writes each dist file; --check builds the same text and lists the files whose committed copy differs, so a source or
 // version change that was not rebuilt fails the check.
 const stale = [];
+const emitted = new Set();
 const emit = (name, text) => {
+  emitted.add(name);
   const path = join(dist, name);
   if (!checkOnly) writeFileSync(path, text);
   else if (!existsSync(path) || readFileSync(path, 'utf8') !== text) stale.push(name);
@@ -731,9 +733,13 @@ const emit = (name, text) => {
       'wrote dist/caustic.css, caustic.tokens.css, theme.css, fonts.css, allowlist.json, tw-merge.json, tokens.{core,light,dark}.json, tokens.{js,mjs,d.mts}, contrast.{json,js}',
     );
 }
+// A file the build no longer makes would still ship in the package.
+if (checkOnly && existsSync(dist))
+  for (const name of readdirSync(dist))
+    if (!name.startsWith('.') && !emitted.has(name)) stale.push(`${name} (not built)`);
 if (stale.length) {
   console.error(
-    `dist is stale (${stale.join(', ')}). Run \`pnpm tokens\` and commit packages/tokens/dist.`,
+    `dist is stale (${stale.join(', ')}). Run \`pnpm tokens\`, delete the files that are not built, and commit packages/tokens/dist.`,
   );
   process.exit(1);
 }
