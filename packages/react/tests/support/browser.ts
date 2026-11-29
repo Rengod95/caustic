@@ -129,7 +129,7 @@ export async function startHarness(): Promise<Harness> {
             }),
         );
         // 'commit': the external font sheets can hold up 'load'; the harness says when it is ready.
-        await page.goto(`${url}/?${params}`, { waitUntil: 'commit' });
+        await page.goto(`${url}/?${params}`, { waitUntil: 'commit', timeout: readyTimeout });
         await page.waitForFunction(
           () => window.harnessReady === true || window.harnessError !== undefined,
           undefined,
