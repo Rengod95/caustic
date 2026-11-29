@@ -3,7 +3,7 @@
   "id": "code-diff",
   "kind": "component",
   "title": "code-diff",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/code-diff/code-diff.tsx",

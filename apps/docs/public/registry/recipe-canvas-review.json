@@ -3,7 +3,7 @@
   "id": "recipe-canvas-review",
   "kind": "recipe",
   "title": "Canvas review (screen recipe)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "recipes/canvas-review.md",

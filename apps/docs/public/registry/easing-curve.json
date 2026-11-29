@@ -3,7 +3,7 @@
   "id": "easing-curve",
   "kind": "component",
   "title": "easing-curve",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/easing-curve/easing-curve.tsx",

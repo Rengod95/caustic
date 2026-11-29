@@ -3,7 +3,7 @@
   "id": "combobox",
   "kind": "component",
   "title": "combobox",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/combobox/combobox-in-place.ts",

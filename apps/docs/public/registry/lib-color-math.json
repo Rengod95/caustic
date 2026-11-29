@@ -3,7 +3,7 @@
   "id": "lib-color-math",
   "kind": "lib",
   "title": "lib/color-math.ts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "lib/color-math.ts",

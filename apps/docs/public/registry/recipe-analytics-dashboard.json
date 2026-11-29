@@ -3,7 +3,7 @@
   "id": "recipe-analytics-dashboard",
   "kind": "recipe",
   "title": "Analytics dashboard (screen recipe)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "recipes/analytics-dashboard.md",

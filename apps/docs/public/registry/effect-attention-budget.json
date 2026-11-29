@@ -3,7 +3,7 @@
   "id": "effect-attention-budget",
   "kind": "lib",
   "title": "effects/attention-budget.ts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "effects/attention-budget.ts",

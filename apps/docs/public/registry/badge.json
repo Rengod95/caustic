@@ -3,7 +3,7 @@
   "id": "badge",
   "kind": "component",
   "title": "badge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/badge/badge.tsx",

@@ -3,7 +3,7 @@
   "id": "copy-line",
   "kind": "component",
   "title": "copy-line",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/copy-line/copy-line.tsx",

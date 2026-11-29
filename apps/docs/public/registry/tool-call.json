@@ -3,7 +3,7 @@
   "id": "tool-call",
   "kind": "component",
   "title": "tool-call",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/tool-call/index.ts",

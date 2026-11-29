@@ -3,7 +3,7 @@
   "id": "recipe-theme-editor",
   "kind": "recipe",
   "title": "Theme and token editor (screen recipe)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "recipes/theme-editor.md",

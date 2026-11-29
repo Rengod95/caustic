@@ -3,7 +3,7 @@
   "id": "paint-well",
   "kind": "component",
   "title": "paint-well",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/paint-well/index.ts",

@@ -1,5 +1,13 @@
 # @caustic-ui/cli
 
+## 1.1.0
+
+### Patch Changes
+
+- Updated dependencies [3b1a307]
+  - @caustic-ui/react@1.1.0
+  - @caustic-ui/catalog@1.1.0
+
 ## 1.0.0
 
 ### Major Changes

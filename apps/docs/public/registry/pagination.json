@@ -3,7 +3,7 @@
   "id": "pagination",
   "kind": "component",
   "title": "pagination",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/pagination/index.ts",

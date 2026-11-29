@@ -3,7 +3,7 @@
   "id": "position-size",
   "kind": "component",
   "title": "position-size",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/position-size/index.ts",

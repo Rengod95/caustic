@@ -3,7 +3,7 @@
   "id": "recipe-design-editor",
   "kind": "recipe",
   "title": "Design editor (screen recipe)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "recipes/design-editor.md",

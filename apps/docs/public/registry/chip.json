@@ -3,7 +3,7 @@
   "id": "chip",
   "kind": "component",
   "title": "chip",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/chip/chip.tsx",

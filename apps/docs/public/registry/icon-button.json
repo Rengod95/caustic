@@ -3,7 +3,7 @@
   "id": "icon-button",
   "kind": "component",
   "title": "icon-button",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/icon-button/icon-button.tsx",

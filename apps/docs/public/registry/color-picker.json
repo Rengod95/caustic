@@ -3,7 +3,7 @@
   "id": "color-picker",
   "kind": "component",
   "title": "color-picker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": [
     {
       "path": "components/color-picker/color-picker-plane.tsx",
