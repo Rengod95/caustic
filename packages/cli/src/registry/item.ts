@@ -24,7 +24,7 @@ export type RegistryItem = {
   id: string;
   kind: ItemKind;
   title: string;
-  /** The @caustic/react version the item was built from. */
+  /** The @caustic-ui/react version the item was built from. */
   version: string;
   files: RegistryFile[];
   /** npm packages the files import: name to exact version. Install them with the app's package manager. */
@@ -69,7 +69,7 @@ function checkVersion(raw: Record<string, unknown>, what: string) {
   if (raw.formatVersion !== FORMAT_VERSION) {
     fail(
       what,
-      `format version ${String(raw.formatVersion)} is not supported (this caustic reads version ${FORMAT_VERSION}); update @caustic/cli`,
+      `format version ${String(raw.formatVersion)} is not supported (this caustic reads version ${FORMAT_VERSION}); update @caustic-ui/cli`,
     );
   }
 }

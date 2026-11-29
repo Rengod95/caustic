@@ -1,4 +1,4 @@
-// The Caustic theme as a Tailwind 4 design system: proves a class against the shipped stylesheet (@caustic/react
+// The Caustic theme as a Tailwind 4 design system: proves a class against the shipped stylesheet (@caustic-ui/react
 // styles.css with its @source lines removed, as the gateway's tw.ts does) and suggests the nearest token utilities.
 import { __unstable__loadDesignSystem } from '@tailwindcss/node';
 import { existsSync, readFileSync } from 'node:fs';
@@ -47,11 +47,11 @@ export type Theme = {
   suggest(cls: string): string[];
 };
 
-/** styles.css of @caustic/react, resolved from the consumer first, then from this workspace. */
+/** styles.css of @caustic-ui/react, resolved from the consumer first, then from this workspace. */
 export function findStyles(cwd: string): string | undefined {
   try {
     const req = createRequire(join(cwd, 'package.json'));
-    const p = req.resolve('@caustic/react/styles.css');
+    const p = req.resolve('@caustic-ui/react/styles.css');
     if (existsSync(p)) return p;
   } catch {
     /* not installed in the consumer */

@@ -30,7 +30,7 @@
     "depcruise": "depcruise packages apps --config .dependency-cruiser.cjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "build": "pnpm -r --filter @caustic/tokens --filter @caustic/react --filter @caustic/catalog --filter @caustic/cli run build",
+    "build": "pnpm -r --filter @caustic-ui/tokens --filter @caustic-ui/react --filter @caustic-ui/catalog --filter @caustic-ui/cli run build",
     "release": "pnpm build && changeset publish",
     "eval:run": "tsx packages/gateway/evals/run.ts",
     "eval:score": "tsx packages/gateway/evals/score.ts",

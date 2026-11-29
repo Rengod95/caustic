@@ -7,12 +7,12 @@ template to copy.
 ## Finding one
 
 ```sh
-npx @caustic/cli recipes            # every recipe: id, title, one-line intent
-npx @caustic/cli recipes <id>       # its regions, roles, suggested components and notes
-npx @caustic/cli recipes <id> --json
+npx @caustic-ui/cli recipes            # every recipe: id, title, one-line intent
+npx @caustic-ui/cli recipes <id>       # its regions, roles, suggested components and notes
+npx @caustic-ui/cli recipes <id> --json
 ```
 
-`npx @caustic/cli recipes` is the live list. Recipes cover screens such as an agent session, a design editor, an analytics
+`npx @caustic-ui/cli recipes` is the live list. Recipes cover screens such as an agent session, a design editor, an analytics
 dashboard, workspace settings, a canvas review and a theme editor.
 
 ## Reading one
@@ -35,7 +35,7 @@ A canvas design tool: titlebar, pages and layers, the canvas with its marks and 
 - **roles** are what the region needs. They matter more than the suggestions: they let you route to other
   components when the brief differs.
 - **suggested** are the components that usually fill the region. Expand them together:
-  `npx @caustic/cli show <ids> --depth api`.
+  `npx @caustic-ui/cli show <ids> --depth api`.
 - **notes** are the few decisions that make the screen read as Caustic.
 
 ## Using one
@@ -43,7 +43,7 @@ A canvas design tool: titlebar, pages and layers, the canvas with its marks and 
 1. Pick the recipe closest to the brief. If two fit, take the one whose stage matches (canvas, transcript, page).
 2. Drop the regions the brief does not need. Add regions it needs, written the same way (placement, purpose, roles).
 3. For each region, check the suggestions against the brief. Keep the ones that fit; for the rest, route by role
-   (`npx @caustic/cli find`, `npx @caustic/cli roles <role>`, see [routing.md](routing.md)).
+   (`npx @caustic-ui/cli find`, `npx @caustic-ui/cli roles <role>`, see [routing.md](routing.md)).
 4. Expand only the components you kept, then build.
 5. Say which recipe you started from and what you changed.
 

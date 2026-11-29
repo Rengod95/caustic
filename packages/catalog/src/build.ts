@@ -1326,7 +1326,7 @@ function deriveComponent(
     consider: entry.consider,
     guidance: entry.guidance,
     ...(entry.detail ? { detail: entry.detail } : {}),
-    import: `import { ${importNames.join(', ')} } from '@caustic/react';`,
+    import: `import { ${importNames.join(', ')} } from '@caustic-ui/react';`,
     exports,
     el,
     props,
@@ -1548,7 +1548,7 @@ async function build() {
   const tokensPkg = Version.parse(readJsonFile(join(root, 'packages/tokens/package.json')));
   const catalog: Catalog = {
     version: pkg.version,
-    generatedFrom: `@caustic/react ${reactPkg.version}, @caustic/tokens ${tokensPkg.version}`,
+    generatedFrom: `@caustic-ui/react ${reactPkg.version}, @caustic-ui/tokens ${tokensPkg.version}`,
     roles: roleIndex,
     placements: placementIndex,
     components,

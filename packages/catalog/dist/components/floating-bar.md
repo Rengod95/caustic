@@ -2,8 +2,8 @@
 
 > A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.
 
-- Import: `import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add floating-bar`
+- Import: `import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add floating-bar`
 - Id: `floating-bar`, category canvas
 - Roles: `canvas.control`, `action.group`, also fits `choice.single`, `action.icon`
 - Placement: canvas, overlay, stage
@@ -149,7 +149,7 @@ const stage =
 </div>
 ```
 
-More examples: Capsule. Read them with `npx @caustic/cli show floating-bar --depth full`.
+More examples: Capsule. Read them with `npx @caustic-ui/cli show floating-bar --depth full`.
 
 ## What to check
 
@@ -157,5 +157,5 @@ More examples: Capsule. Read them with `npx @caustic/cli show floating-bar --dep
 - Place each part inside its parent: `FloatingBarGroup` in `FloatingBar`, `FloatingBarItem` in `FloatingBarGroup`, `FloatingBarSeparator` in `FloatingBar`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

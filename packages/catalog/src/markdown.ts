@@ -36,12 +36,12 @@ export const AGENT_HEADER: string[] = [
   '',
   'Read this before you write code with Caustic.',
   '',
-  `1. **Read in this order.** This index first. Then ${code('components/<id>.md')} for every candidate you consider, and ${code('recipes/<id>.md')} when you build a whole screen. Run ${code('npx @caustic/cli info')} once at the start of a session for the installed versions.`,
-  `2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with ${code('npx @caustic/cli find "<need>"')}, ${code('npx @caustic/cli show <id> --depth api')} and ${code('npx @caustic/cli tokens')}.`,
+  `1. **Read in this order.** This index first. Then ${code('components/<id>.md')} for every candidate you consider, and ${code('recipes/<id>.md')} when you build a whole screen. Run ${code('npx @caustic-ui/cli info')} once at the start of a session for the installed versions.`,
+  `2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with ${code('npx @caustic-ui/cli find "<need>"')}, ${code('npx @caustic-ui/cli show <id> --depth api')} and ${code('npx @caustic-ui/cli tokens')}.`,
   `3. **Describe the need as a task, not as a widget name**, then compare the candidates. Each component file has a "When not to use" list. If one line describes your situation, switch to that component.`,
   `4. **Do not force a component into a place it does not fit.** If nothing fits, compose existing components or build the smallest part from tokens. See ${link('Choosing', 'guide.md#choosing')}.`,
   `5. **Style with token utilities only.** No literal colors or lengths and no ${code('dark:')} variant. The values are in ${link('tokens.md', 'tokens.md')} and ${link('DESIGN.md', 'DESIGN.md')}.`,
-  `6. **Check your work.** Run ${code('npx @caustic/cli check <files>')} and fix every error. Then check alignment, spacing, states and both themes by eye against ${link('Checking', 'guide.md#checking')}.`,
+  `6. **Check your work.** Run ${code('npx @caustic-ui/cli check <files>')} and fix every error. Then check alignment, spacing, states and both themes by eye against ${link('Checking', 'guide.md#checking')}.`,
 ];
 
 // ---- guide, tokens ----
@@ -90,7 +90,7 @@ export function tokensMd(catalog: Catalog): string {
     lines.push('');
   }
   lines.push(
-    'The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `npx @caustic/cli tokens`.',
+    'The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `npx @caustic-ui/cli tokens`.',
     '',
   );
   return lines.join('\n');
@@ -126,7 +126,7 @@ export function componentChecks(c: CatalogComponent): string[] {
   if (deprecated.length)
     out.push(`Do not use the deprecated props ${deprecated.map(code).join(', ')}.`);
   out.push(
-    `Run ${code(`npx @caustic/cli check <file>`)} after you write the code and fix every error.`,
+    `Run ${code(`npx @caustic-ui/cli check <file>`)} after you write the code and fix every error.`,
   );
   return out;
 }
@@ -138,7 +138,7 @@ export function componentMd(
 ): string {
   const L: string[] = [`# ${c.name}`, '', `> ${c.intent}`, ''];
   L.push(`- Import: ${code(c.import)}`);
-  L.push(`- Copy the source instead: ${code(`npx @caustic/cli add ${c.id}`)}`);
+  L.push(`- Copy the source instead: ${code(`npx @caustic-ui/cli add ${c.id}`)}`);
   L.push(`- Id: ${code(c.id)}, category ${c.category}`);
   L.push(
     `- Roles: ${c.roles.map(code).join(', ')}${c.alsoFits.length ? `, also fits ${c.alsoFits.map(code).join(', ')}` : ''}`,
@@ -239,7 +239,7 @@ export function componentMd(
     const rest = c.examples.slice(maxExamples);
     if (rest.length)
       L.push(
-        `More examples: ${rest.map((e) => e.title).join('; ')}. Read them with ${code(`npx @caustic/cli show ${c.id} --depth full`)}.`,
+        `More examples: ${rest.map((e) => e.title).join('; ')}. Read them with ${code(`npx @caustic-ui/cli show ${c.id} --depth full`)}.`,
         '',
       );
   }
@@ -311,7 +311,7 @@ export function recipeMd(catalog: Catalog, id: string): string {
     '',
     `> ${r.intent}`,
     '',
-    `Recipe id: ${code(id)}. Get a prompt for it with ${code(`npx @caustic/cli prompt ${id}`)}.`,
+    `Recipe id: ${code(id)}. Get a prompt for it with ${code(`npx @caustic-ui/cli prompt ${id}`)}.`,
     '',
     '## Regions',
     '',
@@ -340,7 +340,7 @@ function indexTop(catalog: Catalog): string[] {
   return [
     '# Caustic',
     '',
-    `> ${count} React components and a token set for product screens and agent tools, imported from '@caustic/react'. Styles come from Tailwind 4 and the semantic tokens of '@caustic/tokens'.`,
+    `> ${count} React components and a token set for product screens and agent tools, imported from '@caustic-ui/react'. Styles come from Tailwind 4 and the semantic tokens of '@caustic-ui/tokens'.`,
     '',
     ...AGENT_HEADER,
     '',
@@ -361,12 +361,12 @@ export function llmsTxt(catalog: Catalog): string {
   L.push(
     '## Commands',
     '',
-    `- ${code('npx @caustic/cli find "<need>"')}: route a need to fitting components. ${code('npx @caustic/cli list --tree')} shows the whole set.`,
-    `- ${code('npx @caustic/cli show <id> --depth api')}: props, variants and events. ${code('--depth full')} adds example code.`,
-    `- ${code('npx @caustic/cli prompt <id|recipe>')}: a ready prompt that installs and fits a component or a screen.`,
-    `- ${code('npx @caustic/cli tokens [group]')}: token utilities. ${code('npx @caustic/cli tokens --values')}: semantic colors with values.`,
-    `- ${code('npx @caustic/cli check <files>')}: check code against the tokens and the component API.`,
-    `- ${code('npx @caustic/cli info')}: installed versions, catalog digest and skill.`,
+    `- ${code('npx @caustic-ui/cli find "<need>"')}: route a need to fitting components. ${code('npx @caustic-ui/cli list --tree')} shows the whole set.`,
+    `- ${code('npx @caustic-ui/cli show <id> --depth api')}: props, variants and events. ${code('--depth full')} adds example code.`,
+    `- ${code('npx @caustic-ui/cli prompt <id|recipe>')}: a ready prompt that installs and fits a component or a screen.`,
+    `- ${code('npx @caustic-ui/cli tokens [group]')}: token utilities. ${code('npx @caustic-ui/cli tokens --values')}: semantic colors with values.`,
+    `- ${code('npx @caustic-ui/cli check <files>')}: check code against the tokens and the component API.`,
+    `- ${code('npx @caustic-ui/cli info')}: installed versions, catalog digest and skill.`,
     'Every command takes `--json`.',
     '',
   );

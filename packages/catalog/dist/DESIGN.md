@@ -527,7 +527,7 @@ Motion is quick and understated. Purpose names: `state-change` (quick 120ms, sta
 
 ## Components
 
-105 components in two tiers. A primitive is a part for any screen: choose its look with `variant`, `size` and `radius`. A composite has its layout fixed for one situation: use it as it is and fill it through props and slots. Components own their keyboard behavior, focus and accessible names. To choose among them, describe the need as a task and run `npx @caustic/cli find "<need>"`, then read the component file. Only the status components and a few controls take a `tone`. Only floating components and cards take a `shadow`.
+105 components in two tiers. A primitive is a part for any screen: choose its look with `variant`, `size` and `radius`. A composite has its layout fixed for one situation: use it as it is and fill it through props and slots. Components own their keyboard behavior, focus and accessible names. To choose among them, describe the need as a task and run `npx @caustic-ui/cli find "<need>"`, then read the component file. Only the status components and a few controls take a `tone`. Only floating components and cards take a `shadow`.
 
 ## Do's and Don'ts
 

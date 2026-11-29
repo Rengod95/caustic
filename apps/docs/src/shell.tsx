@@ -11,7 +11,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
-import { IconButton, Input, NavList, NavListGroup, NavListItem } from '@caustic/react';
+import { IconButton, Input, NavList, NavListGroup, NavListItem } from '@caustic-ui/react';
 import { componentGroups, componentIds, foundationPages } from './data.ts';
 import { hrefFor, type Route } from './router.ts';
 import { Controls } from './settings.tsx';

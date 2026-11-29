@@ -2,8 +2,8 @@
 
 > The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.
 
-- Import: `import { WellCard, WellCardHeader, WellCardPanel, WellCardFooter } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add well-card`
+- Import: `import { WellCard, WellCardHeader, WellCardPanel, WellCardFooter } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add well-card`
 - Id: `well-card`, category card
 - Roles: `layout.container`, also fits `display.metric`
 - Placement: page, stage, end, start, card
@@ -169,10 +169,10 @@ function Usage(props: WellCardProps) {
 </div>
 ```
 
-More examples: Well card. Read them with `npx @caustic/cli show well-card --depth full`.
+More examples: Well card. Read them with `npx @caustic-ui/cli show well-card --depth full`.
 
 ## What to check
 
 - Place each part inside its parent: `WellCardHeader` in `WellCard`, `WellCardPanel` in `WellCard`, `WellCardFooter` in `WellCard`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

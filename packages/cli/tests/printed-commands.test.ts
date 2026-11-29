@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const bin = fileURLToPath(new URL('../src/bin.ts', import.meta.url));
 const SUBCOMMANDS =
   'list|find|show|roles|recipes|tokens|prompt|plan|mcp|info|docs|check|init|add|diff|update|help';
-// A bare `caustic <subcommand>` that is not preceded by `@` or `/` (as in `@caustic/cli`) nor part of `caustic.json`.
+// A bare `caustic <subcommand>` that is not preceded by `@` or `/` (as in `@caustic-ui/cli`) nor part of `caustic.json`.
 const BARE = new RegExp(`(^|[^@/\\w-])caustic (${SUBCOMMANDS})\\b`, 'm');
 
 function printed(args: string[]): string {

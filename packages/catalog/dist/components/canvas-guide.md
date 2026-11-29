@@ -2,8 +2,8 @@
 
 > Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.
 
-- Import: `import { CanvasGuide } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add canvas-guide`
+- Import: `import { CanvasGuide } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add canvas-guide`
 - Id: `canvas-guide`, category canvas
 - Roles: `canvas.annotation`
 - Placement: canvas
@@ -41,5 +41,5 @@ The default value is marked with *.
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -2,8 +2,8 @@
 
 > Edit a cubic-bezier easing by dragging handles on a graph, with the four cubic-bezier control point fields and the duration below it.
 
-- Import: `import { EasingCurve } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add easing-curve`
+- Import: `import { EasingCurve } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add easing-curve`
 - Id: `easing-curve`, category inspector
 - Roles: `property.editor`, also fits `display.data`, `input.number`
 - Placement: inspector, overlay, end
@@ -99,5 +99,5 @@ Built from [number-field](number-field.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

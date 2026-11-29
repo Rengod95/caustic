@@ -2,7 +2,7 @@
 
 > Pick a theme, inspect how tokens resolve, edit colours and bindings, and review the change.
 
-Recipe id: `theme-editor`. Get a prompt for it with `npx @caustic/cli prompt theme-editor`.
+Recipe id: `theme-editor`. Get a prompt for it with `npx @caustic-ui/cli prompt theme-editor`.
 
 ## Regions
 

@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState, type CSSProperties, type ReactNode, type JSX } from 'react';
-import tokens from '@caustic/tokens/tokens';
-import contrast from '@caustic/tokens/contrast';
+import tokens from '@caustic-ui/tokens/tokens';
+import contrast from '@caustic-ui/tokens/contrast';
 import {
   Badge,
   Button,
@@ -10,9 +10,9 @@ import {
   Table,
   type TableColumn,
   type TableRow,
-} from '@caustic/react';
-import { CATEGORY_KINDS, DrawnCheck, KindGlyph } from '@caustic/react/icons';
-import { DotOrb, ProgressOrb } from '@caustic/react/orbs';
+} from '@caustic-ui/react';
+import { CATEGORY_KINDS, DrawnCheck, KindGlyph } from '@caustic-ui/react/icons';
+import { DotOrb, ProgressOrb } from '@caustic-ui/react/orbs';
 import { foundationPages } from '../data.ts';
 import { isTheme, useSettings } from '../settings.tsx';
 import { Bullets, Chip, Mono, Page, PageHeader, Section } from '../ui.tsx';

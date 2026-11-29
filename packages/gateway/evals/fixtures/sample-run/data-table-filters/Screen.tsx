@@ -8,8 +8,8 @@ import {
   type TableColumn,
   type TableRow,
   type TableSort,
-} from '@caustic/react';
-import { Search } from '@caustic/react/icons';
+} from '@caustic-ui/react';
+import { Search } from '@caustic-ui/react/icons';
 
 const PAGE_SIZE = 2;
 

@@ -2,8 +2,8 @@
 
 > A swatch of the current paint: flat colour, gradient or translucent colour, with a mixed look for multi-selections.
 
-- Import: `import { ColorWell } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add color-well`
+- Import: `import { ColorWell } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add color-well`
 - Id: `color-well`, category inspector
 - Roles: `input.color`, also fits `display.status`, `display.data`, `action.icon`
 - Placement: inspector, inline, card
@@ -84,5 +84,5 @@ Used by [gradient-editor](gradient-editor.md), [paint-well](paint-well.md), [pro
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

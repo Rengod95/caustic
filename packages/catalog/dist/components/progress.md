@@ -2,8 +2,8 @@
 
 > Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.
 
-- Import: `import { Progress } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add progress`
+- Import: `import { Progress } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add progress`
 - Id: `progress`, category data
 - Roles: `feedback.progress`, `display.metric`
 - Placement: inline, toolbar, card, page, transcript
@@ -107,5 +107,5 @@ Used by [file-upload](file-upload.md).
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

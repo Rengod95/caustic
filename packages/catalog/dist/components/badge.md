@@ -2,8 +2,8 @@
 
 > A small read-only label for a status, a count, a design token name or a contrast result.
 
-- Import: `import { Badge } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add badge`
+- Import: `import { Badge } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add badge`
 - Id: `badge`, category primitive
 - Roles: `display.status`, also fits `display.data`, `display.metric`
 - Placement: inline, card, inspector, toolbar, transcript
@@ -106,7 +106,7 @@ Token chip long path:
 </div>
 ```
 
-More examples: Contrast chip results. Read them with `npx @caustic/cli show badge --depth full`.
+More examples: Contrast chip results. Read them with `npx @caustic-ui/cli show badge --depth full`.
 
 ## Related
 
@@ -114,5 +114,5 @@ Used by [agent-request](agent-request.md), [alias-chain](alias-chain.md), [inspe
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -3,8 +3,8 @@
 // generated catalog (packages/catalog/dist/catalog.json), so run `pnpm catalog` first.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { recipeMd, type Catalog } from '@caustic/catalog';
-import { FORMAT_VERSION, sha256, type RegistryItem } from '@caustic/cli/registry-item';
+import { recipeMd, type Catalog } from '@caustic-ui/catalog';
+import { FORMAT_VERSION, sha256, type RegistryItem } from '@caustic-ui/cli/registry-item';
 import { root } from './paths.ts';
 
 /** Markdown links to component files do not resolve once the file sits in the app; keep the id as plain text. */

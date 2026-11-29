@@ -8,7 +8,7 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   Switch,
-} from '@caustic/react';
+} from '@caustic-ui/react';
 import type { Fixture } from '../../../../packages/react/src/lib/fixture.ts';
 import { promptFor } from '../../../../packages/catalog/src/prompt.ts';
 import {
@@ -371,7 +371,7 @@ function CopyPrompt({ id }: { id: string }) {
         {state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy prompt'}
       </Button>
       <a
-        href={`/components/${id}.md`}
+        href={`./components/${id}.md`}
         className="font-mono text-code-sm text-text-secondary hover:text-text"
       >
         components/{id}.md
@@ -548,7 +548,7 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
         <CopyPrompt id={id} />
         <p className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">
           Install it with <Mono>{entry.import}</Mono> or copy the source with{' '}
-          <Mono>{`npx @caustic/cli add ${id}`}</Mono>. The prompt holds both paths, the rules for
+          <Mono>{`npx @caustic-ui/cli add ${id}`}</Mono>. The prompt holds both paths, the rules for
           fitting it in, what not to change, the checks and the source.
         </p>
         {entry.guidance.length > 0 ? (

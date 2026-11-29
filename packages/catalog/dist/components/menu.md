@@ -2,8 +2,8 @@
 
 > A floating list of actions and choices opened from a button, with icons, shortcuts and groups.
 
-- Import: `import { Menu, MenuItem, MenuHeading, MenuGroup, MenuSeparator } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add menu`
+- Import: `import { Menu, MenuItem, MenuHeading, MenuGroup, MenuSeparator } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add menu`
 - Id: `menu`, category overlay
 - Roles: `overlay.anchored`, `action.secondary`, also fits `input.pick`, `choice.single`
 - Placement: overlay, toolbar, titlebar, card
@@ -134,5 +134,5 @@ Used by [combobox](combobox.md), [list-row-button](list-row-button.md), [nav-lis
 - Place each part inside its parent: `MenuItem` in `MenuGroup`, `MenuHeading` in `MenuGroup`, `MenuGroup` in `Menu`, `MenuSeparator` in `Menu`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

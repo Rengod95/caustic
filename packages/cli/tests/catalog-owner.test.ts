@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import type { Catalog } from '@caustic/catalog';
+import type { Catalog } from '@caustic-ui/catalog';
 
 const catalog: Catalog = JSON.parse(
   readFileSync(new URL('../../catalog/dist/catalog.json', import.meta.url), 'utf8'),

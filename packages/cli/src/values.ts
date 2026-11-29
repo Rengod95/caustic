@@ -1,5 +1,5 @@
 // `caustic tokens --values`: the semantic color tokens with their light and dark values and where to use each.
-import type { Catalog, SemanticToken } from '@caustic/catalog';
+import type { Catalog, SemanticToken } from '@caustic-ui/catalog';
 import { closest, str, UsageError, type Parsed } from './args.ts';
 import { run } from './run.ts';
 
@@ -10,7 +10,7 @@ export function semanticTokens(
 ): [string, SemanticToken][] {
   const semantic = catalog.semantic;
   if (!semantic)
-    throw new UsageError('this catalog has no semantic token values; update @caustic/catalog');
+    throw new UsageError('this catalog has no semantic token values; update @caustic-ui/catalog');
   const all = Object.entries(semantic.tokens);
   if (!filter) return all;
   const byGroup = all.filter(([, t]) => t.group === filter);

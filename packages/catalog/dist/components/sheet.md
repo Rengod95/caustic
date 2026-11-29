@@ -2,8 +2,8 @@
 
 > A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.
 
-- Import: `import { Sheet, SheetClose } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add sheet`
+- Import: `import { Sheet, SheetClose } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add sheet`
 - Id: `sheet`, category overlay
 - Roles: `overlay.modal`, also fits `layout.container`
 - Placement: overlay
@@ -187,7 +187,7 @@ const Count = ({ children }: { children: ReactNode }) => (
 </div>
 ```
 
-More examples: Padding; Bottom. Read them with `npx @caustic/cli show sheet --depth full`.
+More examples: Padding; Bottom. Read them with `npx @caustic-ui/cli show sheet --depth full`.
 
 ## Related
 
@@ -198,5 +198,5 @@ Built from [dialog](dialog.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

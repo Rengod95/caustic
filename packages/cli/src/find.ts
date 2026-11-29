@@ -3,7 +3,7 @@
 // Weights per query word (times its rarity): name/id 5, keywords and primary roles 3, intent 2, alsoFits and guidance 1.
 // The query is also matched against the role descriptions ("pick one" → choice.single); a matched role adds to its
 // components like one strong word (alsoFits: like one soft word).
-import type { Catalog, CatalogComponent } from '@caustic/catalog';
+import type { Catalog, CatalogComponent } from '@caustic-ui/catalog';
 
 const STOP = new Set([
   'a',

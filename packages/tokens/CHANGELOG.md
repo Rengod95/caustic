@@ -1,4 +1,4 @@
-# @caustic/tokens
+# @caustic-ui/tokens
 
 ## 0.1.0
 

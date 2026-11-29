@@ -1,4 +1,4 @@
-# @caustic/cli
+# @caustic-ui/cli
 
 ## 0.1.0
 

@@ -8,7 +8,7 @@ import {
   CardHeading,
   CardTitle,
   SectionHeader,
-} from '@caustic/react';
+} from '@caustic-ui/react';
 import { componentGroups, componentIds, foundationPages } from '../data.ts';
 import { hrefFor } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';

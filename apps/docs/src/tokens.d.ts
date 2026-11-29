@@ -1,5 +1,5 @@
 // Typed view of packages/tokens/dist/tokens.mjs (the build output has no declarations).
-declare module '@caustic/tokens/tokens' {
+declare module '@caustic-ui/tokens/tokens' {
   type Rgba = { hex: string; alpha: number };
   type Role = [
     family: 'ui' | 'mono',
@@ -53,7 +53,7 @@ declare module '@caustic/tokens/tokens' {
   export default tokens;
 }
 
-declare module '@caustic/tokens/contrast' {
+declare module '@caustic-ui/tokens/contrast' {
   interface ContrastResult {
     theme: 'light' | 'dark';
     fg: string;

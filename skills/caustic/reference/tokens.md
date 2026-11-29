@@ -1,7 +1,7 @@
 # Tokens: styling Caustic code
 
 Load this in step 4 (Build) whenever you write a `className`. The live list of every utility is
-`npx @caustic/cli tokens` (and `npx @caustic/cli tokens <group>` for one group: color, text, font, spacing, size, radius, shadow, motion,
+`npx @caustic-ui/cli tokens` (and `npx @caustic-ui/cli tokens <group>` for one group: color, text, font, spacing, size, radius, shadow, motion,
 material). When this file and the CLI disagree, the CLI wins.
 
 ## The rules
@@ -98,7 +98,7 @@ Durations are named. A number (`duration-200`, `delay-150`) hard-codes a time an
 
 ## Values and usage
 
-`npx @caustic/cli tokens --values [group|token]` prints every semantic color with its light and dark value and the job it does
+`npx @caustic-ui/cli tokens --values [group|token]` prints every semantic color with its light and dark value and the job it does
 (`--theme light|dark` keeps one theme, `--json` for data). The same table is `tokens.md` and, with the type, radius,
-spacing and motion tokens, `DESIGN.md` in `@caustic/catalog`. Pick a token by its description, not by its look, and
+spacing and motion tokens, `DESIGN.md` in `@caustic-ui/catalog`. Pick a token by its description, not by its look, and
 never copy the hex value into code.

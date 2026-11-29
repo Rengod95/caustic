@@ -1,4 +1,4 @@
-import { Card } from '@caustic/react';
+import { Card } from '@caustic-ui/react';
 const style: React.CSSProperties & Record<`--${string}`, string> = { '--swatch': '#ff0000', '--offset': '12px' };
 export function Bad() {
   return (

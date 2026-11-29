@@ -5,15 +5,15 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import type { Catalog } from '@caustic/catalog';
+import type { Catalog } from '@caustic-ui/catalog';
 import { run } from './run.ts';
 
-/** The catalog file the CLI reads: CAUSTIC_CATALOG, else the one @caustic/catalog ships. */
+/** The catalog file the CLI reads: CAUSTIC_CATALOG, else the one @caustic-ui/catalog ships. */
 export function catalogFile(): string | undefined {
   try {
     return (
       process.env.CAUSTIC_CATALOG ??
-      createRequire(import.meta.url).resolve('@caustic/catalog/catalog.json')
+      createRequire(import.meta.url).resolve('@caustic-ui/catalog/catalog.json')
     );
   } catch {
     return undefined;
@@ -49,14 +49,14 @@ function* ancestors(start: string): Generator<string> {
 function findPackage(name: string, cwd: string): Found | undefined {
   for (const dir of ancestors(cwd)) {
     for (const [base, source] of [
-      [join(dir, 'node_modules/@caustic', name), 'node_modules'],
+      [join(dir, 'node_modules/@caustic-ui', name), 'node_modules'],
       [join(dir, 'packages', name), 'workspace'],
     ] as const) {
       const version = versionOf(join(base, 'package.json'));
       if (
         version &&
         (source === 'node_modules' ||
-          readJson(join(base, 'package.json'))?.name === `@caustic/${name}`)
+          readJson(join(base, 'package.json'))?.name === `@caustic-ui/${name}`)
       )
         return { version, path: base, source };
     }
@@ -71,8 +71,8 @@ function declared(name: string, cwd: string): string | undefined {
     if (!pkg) continue;
     for (const field of ['dependencies', 'devDependencies', 'peerDependencies']) {
       const deps = pkg[field];
-      if (typeof deps === 'object' && deps !== null && `@caustic/${name}` in deps) {
-        const range = Object.entries(deps).find(([k]) => k === `@caustic/${name}`)?.[1];
+      if (typeof deps === 'object' && deps !== null && `@caustic-ui/${name}` in deps) {
+        const range = Object.entries(deps).find(([k]) => k === `@caustic-ui/${name}`)?.[1];
         if (typeof range === 'string') return range;
       }
     }
@@ -144,7 +144,7 @@ export function collectInfo(catalog: Catalog, catalogPath: string | undefined, c
   for (const name of PACKAGES) {
     const found = findPackage(name, cwd);
     const range = declared(name, cwd);
-    packages[`@caustic/${name}`] = found
+    packages[`@caustic-ui/${name}`] = found
       ? {
           installed: found.version,
           ...(range ? { declared: range } : {}),
@@ -172,7 +172,7 @@ export function collectInfo(catalog: Catalog, catalogPath: string | undefined, c
   const here = dirname(fileURLToPath(import.meta.url));
   const cliPkg = [...ancestors(here)]
     .map((d) => join(d, 'package.json'))
-    .find((f) => readJson(f)?.name === '@caustic/cli');
+    .find((f) => readJson(f)?.name === '@caustic-ui/cli');
   return {
     cwd,
     cli: { version: cliPkg ? versionOf(cliPkg) : undefined },
@@ -192,7 +192,7 @@ export function collectInfo(catalog: Catalog, catalogPath: string | undefined, c
     tokens: {
       designVersion: catalog.semantic?.version ?? 'unknown',
       name: catalog.semantic?.name ?? 'unknown',
-      package: packages['@caustic/tokens']?.installed ?? null,
+      package: packages['@caustic-ui/tokens']?.installed ?? null,
       semanticTokens: Object.keys(catalog.semantic?.tokens ?? {}).length,
     },
     skill,

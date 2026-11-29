@@ -1,6 +1,6 @@
 import type { ReactNode, JSX } from 'react';
 import { Fragment } from 'react';
-import { Badge, Table, type TableColumn, type TableRow } from '@caustic/react';
+import { Badge, Table, type TableColumn, type TableRow } from '@caustic-ui/react';
 import { catalog, categoryNames, componentIds } from '../data.ts';
 import { Bullets, Mono, Page, PageHeader, Section } from '../ui.tsx';
 
@@ -32,78 +32,79 @@ const commandRows: TableRow[] = [
   },
   {
     id: 'list',
-    command: 'npx @caustic/cli list --tree',
+    command: 'npx @caustic-ui/cli list --tree',
     gives: 'Every component by category and role, one line each, so nothing stays invisible.',
   },
   {
     id: 'find',
-    command: 'npx @caustic/cli find "<need>"',
+    command: 'npx @caustic-ui/cli find "<need>"',
     gives: 'Components ranked for a need in plain words, plus siblings to also consider.',
   },
   {
     id: 'show',
-    command: 'npx @caustic/cli show <ids> --depth brief|api|full',
+    command: 'npx @caustic-ui/cli show <ids> --depth brief|api|full',
     gives: 'Progressive detail: intent and fit, then props and parts, then examples with code.',
   },
   {
     id: 'roles',
-    command: 'npx @caustic/cli roles [role]',
+    command: 'npx @caustic-ui/cli roles [role]',
     gives: 'The role taxonomy, or the components that serve one role.',
   },
   {
     id: 'recipes',
-    command: 'npx @caustic/cli recipes [id]',
+    command: 'npx @caustic-ui/cli recipes [id]',
     gives: 'Screen recipes: regions, roles and the components that usually fill them.',
   },
   {
     id: 'tokens',
-    command: 'npx @caustic/cli tokens [group]',
+    command: 'npx @caustic-ui/cli tokens [group]',
     gives: 'The token utilities you may use, by group.',
   },
   {
     id: 'prompt',
-    command: 'npx @caustic/cli prompt <id|recipe>',
+    command: 'npx @caustic-ui/cli prompt <id|recipe>',
     gives:
       'One prompt that installs and fits a component or a screen: both install paths, fit rules, what not to change, checks and the source.',
   },
   {
     id: 'info',
-    command: 'npx @caustic/cli info',
+    command: 'npx @caustic-ui/cli info',
     gives:
       'Installed Caustic packages and versions, catalog digest, tokens version and skill. Run it before writing code.',
   },
   {
     id: 'values',
-    command: 'npx @caustic/cli tokens --values',
+    command: 'npx @caustic-ui/cli tokens --values',
     gives: 'Semantic colors with light and dark values and where to use each.',
   },
   {
     id: 'plan',
-    command: 'npx @caustic/cli plan "<requirement>"',
+    command: 'npx @caustic-ui/cli plan "<requirement>"',
     gives:
       'A screen composition for a requirement: the matching recipe, regions with components and roles, install commands and prompts.',
   },
   {
     id: 'mcp',
-    command: 'npx -y -p @caustic/cli -p @modelcontextprotocol/sdk@1.32.2 npx @caustic/cli mcp',
+    command:
+      'npx -y -p @caustic-ui/cli -p @modelcontextprotocol/sdk@1.32.2 npx @caustic-ui/cli mcp',
     gives:
       'A local MCP server on stdio with the same lookups: list, find, info, prompt, tokens, check and plan.',
   },
   {
     id: 'client',
-    command: 'npx @caustic/cli init --client claude|agents|cursor',
+    command: 'npx @caustic-ui/cli init --client claude|agents|cursor',
     gives:
       'Writes a marked Caustic block into CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc, with the MCP setup. Run it again to refresh the block.',
   },
   {
     id: 'add',
-    command: 'npx @caustic/cli add <ids>',
+    command: 'npx @caustic-ui/cli add <ids>',
     gives:
       'Copies components, or a whole screen with add recipe-<id>, from the registry into the app, with what they depend on.',
   },
   {
     id: 'check',
-    command: 'npx @caustic/cli check <files>',
+    command: 'npx @caustic-ui/cli check <files>',
     gives:
       'Static check against the tokens and the component APIs. Exit 0 clean, 1 errors to fix, 2 could not read the input.',
   },
@@ -125,22 +126,22 @@ const recipeLines = recipe
     ]
   : [];
 
-const session = `$ npx @caustic/cli
+const session = `$ npx @caustic-ui/cli
 Caustic catalog ${catalog.version}, ${componentIds.length} components, ${Object.keys(catalog.roles).length} roles, ${Object.keys(catalog.recipes).length} recipes, ${categoryNames.length} categories
 next:
-  npx @caustic/cli list --tree               the whole component set by category and role
-  npx @caustic/cli find "<need>"             route a need to fitting components
-  npx @caustic/cli show <id…> --depth api    props, variants, events (full: + example code)
-  npx @caustic/cli roles | recipes | tokens  the role taxonomy, screen layouts, token utilities
-  npx @caustic/cli prompt <id|recipe>        a ready prompt that installs and fits a component or a screen
-  npx @caustic/cli plan "<requirement>"      a screen composition: recipe, components, install, prompts
-  npx @caustic/cli info                      installed versions, catalog digest, tokens and skill
-  npx @caustic/cli check <files…>            check code against the tokens and the component API
+  npx @caustic-ui/cli list --tree               the whole component set by category and role
+  npx @caustic-ui/cli find "<need>"             route a need to fitting components
+  npx @caustic-ui/cli show <id…> --depth api    props, variants, events (full: + example code)
+  npx @caustic-ui/cli roles | recipes | tokens  the role taxonomy, screen layouts, token utilities
+  npx @caustic-ui/cli prompt <id|recipe>        a ready prompt that installs and fits a component or a screen
+  npx @caustic-ui/cli plan "<requirement>"      a screen composition: recipe, components, install, prompts
+  npx @caustic-ui/cli info                      installed versions, catalog digest, tokens and skill
+  npx @caustic-ui/cli check <files…>            check code against the tokens and the component API
 
-$ npx @caustic/cli recipes ${recipeId}
+$ npx @caustic-ui/cli recipes ${recipeId}
 ${recipeLines.join('\n')}
 
-$ npx @caustic/cli find "mode switch in the titlebar" --limit 2
+$ npx @caustic-ui/cli find "mode switch in the titlebar" --limit 2
 find "mode switch in the titlebar"
  1. segmented-control  SegmentedControl, choice.single (+navigation.local, input.pick)
       Switch between two to five short, mutually exclusive views or modes in place.
@@ -149,12 +150,12 @@ find "mode switch in the titlebar"
 also consider:
   - tabs: the choice swaps a whole panel of content under it (from segmented-control)
   - select: there are more than five options or the labels are long (from segmented-control)
-next: npx @caustic/cli show segmented-control switch --depth api
+next: npx @caustic-ui/cli show segmented-control switch --depth api
 
-$ npx @caustic/cli show segmented-control layer-tree side-panel --depth api
+$ npx @caustic-ui/cli show segmented-control layer-tree side-panel --depth api
 …props, parts, events, keyboard and label requirements…
 
-$ npx @caustic/cli check src/editor.tsx
+$ npx @caustic-ui/cli check src/editor.tsx
 src/editor.tsx
   line 42: [token-literal] className="bg-[#0a84ff]"
     → use a semantic colour utility, for example bg-surface-inverse
@@ -166,8 +167,8 @@ const workflow: { name: string; text: ReactNode }[] = [
     name: 'Route',
     text: (
       <>
-        For each region, <Mono>npx @caustic/cli find</Mono> the need, or scan{' '}
-        <Mono>npx @caustic/cli list --tree</Mono>.
+        For each region, <Mono>npx @caustic-ui/cli find</Mono> the need, or scan{' '}
+        <Mono>npx @caustic-ui/cli list --tree</Mono>.
       </>
     ),
   },
@@ -175,8 +176,8 @@ const workflow: { name: string; text: ReactNode }[] = [
     name: 'Expand',
     text: (
       <>
-        <Mono>npx @caustic/cli show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for what
-        it builds with.
+        <Mono>npx @caustic-ui/cli show &lt;ids&gt; --depth api</Mono>; <Mono>full</Mono> only for
+        what it builds with.
       </>
     ),
   },
@@ -185,7 +186,7 @@ const workflow: { name: string; text: ReactNode }[] = [
     name: 'Check',
     text: (
       <>
-        <Mono>npx @caustic/cli check</Mono> and fix every error.
+        <Mono>npx @caustic-ui/cli check</Mono> and fix every error.
       </>
     ),
   },
@@ -209,10 +210,10 @@ export function AgentsPage(): JSX.Element {
         title="Setup"
         description="Install the CLI next to the components, and give the agent the skill."
       >
-        <Code label="Install">{`pnpm add @caustic/react
-pnpm add -D @caustic/cli
-npx @caustic/cli        # status and the next commands
-npx @caustic/cli init   # install the skill and write caustic.json`}</Code>
+        <Code label="Install">{`pnpm add @caustic-ui/react
+pnpm add -D @caustic-ui/cli
+npx @caustic-ui/cli        # status and the next commands
+npx @caustic-ui/cli init   # install the skill and write caustic.json`}</Code>
         <Bullets
           items={[
             <Fragment key="skill">
@@ -221,40 +222,40 @@ npx @caustic/cli init   # install the skill and write caustic.json`}</Code>
               needs them (routing, composition, tokens, check rules, critique, recipes).
             </Fragment>,
             <Fragment key="init">
-              <Mono>npx @caustic/cli init</Mono> copies that folder into{' '}
+              <Mono>npx @caustic-ui/cli init</Mono> copies that folder into{' '}
               <Mono>.claude/skills/caustic/</Mono> (pass <Mono>--dir</Mono> for another agent's
-              skills folder). <Mono>npx @caustic/cli init --client claude</Mono> (or{' '}
+              skills folder). <Mono>npx @caustic-ui/cli init --client claude</Mono> (or{' '}
               <Mono>agents</Mono>, <Mono>cursor</Mono>) also writes the Caustic block into{' '}
               <Mono>CLAUDE.md</Mono>, <Mono>AGENTS.md</Mono> or a Cursor rule.{' '}
-              <Mono>@caustic/react</Mono> ships an <Mono>AGENTS.md</Mono> that points agents to the
-              skill and the CLI.
+              <Mono>@caustic-ui/react</Mono> ships an <Mono>AGENTS.md</Mono> that points agents to
+              the skill and the CLI.
             </Fragment>,
             <Fragment key="plain-text">
               For tools that read plain text, this site serves{' '}
-              <a href="/llms.txt">
+              <a href="./llms.txt">
                 <Mono>/llms.txt</Mono>
               </a>{' '}
               (index and agent guide),{' '}
-              <a href="/llms-full.txt">
+              <a href="./llms-full.txt">
                 <Mono>/llms-full.txt</Mono>
               </a>{' '}
               (everything in one file),{' '}
-              <a href="/guide.md">
+              <a href="./guide.md">
                 <Mono>/guide.md</Mono>
               </a>
               ,{' '}
-              <a href="/tokens.md">
+              <a href="./tokens.md">
                 <Mono>/tokens.md</Mono>
               </a>
               ,{' '}
-              <a href="/DESIGN.md">
+              <a href="./DESIGN.md">
                 <Mono>/DESIGN.md</Mono>
               </a>{' '}
               and one file per component, role and recipe (<Mono>/components/&lt;id&gt;.md</Mono>).
               A request with <Mono>Accept: text/markdown</Mono> to{' '}
               <Mono>/components/&lt;id&gt;</Mono> gets the markdown when the server supports it; a
               static copy has only the <Mono>.md</Mono> URLs. The same files are in{' '}
-              <Mono>@caustic/catalog</Mono>, and the data is in <Mono>catalog.json</Mono>.
+              <Mono>@caustic-ui/catalog</Mono>, and the data is in <Mono>catalog.json</Mono>.
             </Fragment>,
           ]}
         />

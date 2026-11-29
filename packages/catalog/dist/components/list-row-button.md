@@ -2,8 +2,8 @@
 
 > One list row that is a whole button, for opening a view or selecting an item, with an optional value and chevron.
 
-- Import: `import { ListRowButton } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add list-row-button`
+- Import: `import { ListRowButton } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add list-row-button`
 - Id: `list-row-button`, category list
 - Roles: `navigation.local`, `collection.list`, also fits `action.secondary`
 - Placement: start, end, form, page
@@ -105,5 +105,5 @@ Built from [menu](menu.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

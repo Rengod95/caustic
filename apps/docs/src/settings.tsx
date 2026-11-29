@@ -7,7 +7,7 @@ import {
   type ReactNode,
   type JSX,
 } from 'react';
-import { SegmentedControl, SegmentedControlItem, Switch } from '@caustic/react';
+import { SegmentedControl, SegmentedControlItem, Switch } from '@caustic-ui/react';
 
 // Global display controls: theme and density. They write to <html> so every
 // component (and the foundation pages) reacts through tokens, never through props.

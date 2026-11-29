@@ -2,8 +2,8 @@
 
 > Pick a date or a date range on a month grid that is shown open, with quick-pick shortcuts.
 
-- Import: `import { Calendar } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add calendar`
+- Import: `import { Calendar } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add calendar`
 - Id: `calendar`, category form
 - Roles: `input.date`, also fits `overlay.anchored`
 - Placement: overlay, form, inspector
@@ -107,5 +107,5 @@ Used by [date-picker](date-picker.md).
 
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

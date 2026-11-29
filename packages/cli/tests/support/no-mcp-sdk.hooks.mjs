@@ -1,4 +1,4 @@
-// Makes the MCP SDK unresolvable, as when @caustic/cli runs without its optional peer installed.
+// Makes the MCP SDK unresolvable, as when @caustic-ui/cli runs without its optional peer installed.
 export async function resolve(specifier, context, nextResolve) {
   if (
     specifier === '@modelcontextprotocol/sdk' ||

@@ -1,4 +1,4 @@
-import { Button, Card as Box, Card, CardHeader } from '@caustic/react';
+import { Button, Card as Box, Card, CardHeader } from '@caustic-ui/react';
 
 export function Bad() {
   return (

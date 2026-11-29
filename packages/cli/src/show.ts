@@ -1,5 +1,5 @@
 // What `caustic show` and the MCP `component_info` tool return for one component, shared by cli.ts and mcp.ts.
-import type { Catalog, CatalogComponent, CatalogPart } from '@caustic/catalog';
+import type { Catalog, CatalogComponent, CatalogPart } from '@caustic-ui/catalog';
 import { closest, UsageError } from './args.ts';
 import { run } from './run.ts';
 

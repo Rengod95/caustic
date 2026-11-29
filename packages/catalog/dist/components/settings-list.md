@@ -2,8 +2,8 @@
 
 > A settings section: a title over a surface of rows, each pairing a label with its control.
 
-- Import: `import { SettingsList, SettingsRow, SettingsNote } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add settings-list`
+- Import: `import { SettingsList, SettingsRow, SettingsNote } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add settings-list`
 - Id: `settings-list`, category list
 - Roles: `layout.form`, `layout.container`, also fits `property.panel`, `collection.list`
 - Placement: form, page, card, end
@@ -69,5 +69,5 @@ On `SettingsNote`:
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `SettingsRow` in `SettingsList`, `SettingsNote` in `SettingsRow`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

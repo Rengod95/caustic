@@ -2,8 +2,8 @@
 
 > A grid of theme cards, each a miniature app in the theme's own colours and radius, to pick a theme to preview.
 
-- Import: `import { ThemeGallery, ThemeGalleryItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add theme-gallery`
+- Import: `import { ThemeGallery, ThemeGalleryItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add theme-gallery`
 - Id: `theme-gallery`, category inspector
 - Roles: `choice.single`, `collection.list`, also fits `input.pick`
 - Placement: page, stage, overlay
@@ -96,5 +96,5 @@ Theme gallery:
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ThemeGalleryItem` in `ThemeGallery`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

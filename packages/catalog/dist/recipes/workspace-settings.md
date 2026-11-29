@@ -2,7 +2,7 @@
 
 > A settings page for a team: section navigation, forms, members, plan and billing, notifications and a danger zone.
 
-Recipe id: `workspace-settings`. Get a prompt for it with `npx @caustic/cli prompt workspace-settings`.
+Recipe id: `workspace-settings`. Get a prompt for it with `npx @caustic-ui/cli prompt workspace-settings`.
 
 ## Regions
 

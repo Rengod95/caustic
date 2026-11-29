@@ -13,7 +13,7 @@
     "rootDir": "src",
     "outDir": "dist",
     "types": ["node"],
-    "paths": { "@caustic/catalog": ["../catalog/dist/lib/index.d.ts"] }
+    "paths": { "@caustic-ui/catalog": ["../catalog/dist/lib/index.d.ts"] }
   },
   "include": ["src/**/*.ts"]
 }

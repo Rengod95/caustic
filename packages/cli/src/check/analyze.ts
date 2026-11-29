@@ -1,7 +1,7 @@
 // Per-file analysis: parses consumer code with the TypeScript compiler API (no type checker, no rendering) and runs the
-// rules over className strings, style objects, @caustic/react imports and the JSX that uses them.
+// rules over className strings, style objects, @caustic-ui/react imports and the JSX that uses them.
 import ts from 'typescript';
-import type { Catalog, CatalogComponent, CatalogPart, CatalogProp } from '@caustic/catalog';
+import type { Catalog, CatalogComponent, CatalogPart, CatalogProp } from '@caustic-ui/catalog';
 import {
   arbitraryValue,
   literalsIn,
@@ -27,7 +27,7 @@ export type RawFinding = {
   fix: string;
 };
 
-const PACKAGE = '@caustic/react';
+const PACKAGE = '@caustic-ui/react';
 // Where a literal length replaces a token (type, line height, tracking, radius, shadow): an error, not a layout warning.
 const TOKENISED_ROOT =
   /^-?(text|leading|tracking|rounded(-[a-z]{1,2})?|shadow|inset-shadow|drop-shadow|text-shadow)$/;
@@ -46,7 +46,7 @@ const CLASS_FNS = new Set([
   'cva',
   'tv',
 ]);
-// Exports of @caustic/react that are not components (utilities and hooks); the catalog lists components only.
+// Exports of @caustic-ui/react that are not components (utilities and hooks); the catalog lists components only.
 const NON_COMPONENT_EXPORTS = new Set(['cn', 'useControllableState', 'useScrub', 'scrubValue']);
 
 // ---- motion helpers ----
@@ -313,7 +313,7 @@ export function analyzeFile(
     });
   };
 
-  // ---- imports from @caustic/react ----
+  // ---- imports from @caustic-ui/react ----
   const locals = new Map<string, string>(); // local name → export name
   const namespaces = new Set<string>();
   let usesCaustic = false;
@@ -360,7 +360,7 @@ export function analyzeFile(
           'component-unknown',
           el.getStart(),
           el.getText(),
-          `"${imported}" is not exported by @caustic/react.`,
+          `"${imported}" is not exported by @caustic-ui/react.`,
           fix,
           /^[A-Z]/.test(imported) ? undefined : 'advisory',
         );

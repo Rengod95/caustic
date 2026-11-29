@@ -2,8 +2,8 @@
 
 > Group related content into one static surface with a header, a body and a footer.
 
-- Import: `import { Card, CardHeader, CardIcon, CardHeading, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add card`
+- Import: `import { Card, CardHeader, CardIcon, CardHeading, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add card`
 - Id: `card`, category card
 - Roles: `layout.container`, also fits `display.metric`, `agent.request`
 - Placement: page, stage, end, start, card
@@ -183,7 +183,7 @@ const stageStyle = cssVars({ '--stage': stage });
 </div>
 ```
 
-More examples: Footer variations; Card surface surface card; Card glass glass card; Card outline outline card; Card spotlight spotlight card. Read them with `npx @caustic/cli show card --depth full`.
+More examples: Footer variations; Card surface surface card; Card glass glass card; Card outline outline card; Card spotlight spotlight card. Read them with `npx @caustic-ui/cli show card --depth full`.
 
 ## Related
 
@@ -192,5 +192,5 @@ Used by [agent-request](agent-request.md).
 ## What to check
 
 - Place each part inside its parent: `CardHeader` in `Card`, `CardIcon` in `CardHeader`, `CardHeading` in `CardHeader`, `CardTitle` in `CardHeading`, `CardDescription` in `CardHeading`, `CardTrailing` in `CardHeader`, `CardBody` in `Card`, `CardFooter` in `Card`, `CardMeta` in `CardFooter`, `CardSpacer` in `CardFooter`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

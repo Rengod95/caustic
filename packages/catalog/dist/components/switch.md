@@ -2,8 +2,8 @@
 
 > Turn a setting on or off with an effect that applies at once, with no save step.
 
-- Import: `import { Switch } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add switch`
+- Import: `import { Switch } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add switch`
 - Id: `switch`, category form
 - Roles: `choice.toggle`, also fits `property.editor`
 - Placement: form, inspector, card, overlay, end
@@ -106,5 +106,5 @@ Used by [auto-layout](auto-layout.md), [stroke-editor](stroke-editor.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

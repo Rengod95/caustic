@@ -1,8 +1,8 @@
 /* Caustic React — stylesheet entry. Apps import this once.
    The foundation goes into Tailwind's base layer so utilities always win over its resets. */
 @import "tailwindcss";
-@import "@caustic/tokens/caustic.css" layer(base);
-@import "@caustic/tokens/theme.css";
+@import "@caustic-ui/tokens/caustic.css" layer(base);
+@import "@caustic-ui/tokens/theme.css";
 @import "./icons/drawn-check.css";
 @source "./components";
 /* effects (shimmer-text) and icons (dot-orb, drawn-check, kind-glyph) spell their classes in .tsx files outside components/: without this line Tailwind never emits them */

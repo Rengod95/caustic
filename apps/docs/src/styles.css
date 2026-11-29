@@ -1,4 +1,4 @@
-@import "@caustic/react/styles.css";
+@import "@caustic-ui/react/styles.css";
 @source "./";
 
 html, body { margin: 0; background: var(--cs-color-bg); color: var(--cs-color-text); }

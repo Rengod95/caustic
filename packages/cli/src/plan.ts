@@ -2,7 +2,7 @@
 // recipes, fills each region with the components the recipe suggests (and says which role each one plays), adds the best
 // `find` matches the recipe does not cover, and lists the commands to run. Deterministic: lexical matching over the
 // catalog, no network, no model.
-import type { Catalog, CatalogComponent } from '@caustic/catalog';
+import type { Catalog, CatalogComponent } from '@caustic-ui/catalog';
 import { UsageError } from './args.ts';
 import { find, words } from './find.ts';
 import { run } from './run.ts';
@@ -157,7 +157,7 @@ export function planFor(catalog: Catalog, requirement: string): Plan {
           'No recipe fits this requirement. Write the regions yourself (placement, purpose, roles), then fill each with the components below.',
         ],
     install: {
-      npm: 'npm install @caustic/react @caustic/tokens',
+      npm: 'npm install @caustic-ui/react @caustic-ui/tokens',
       add: ids.length ? run(`add ${ids.join(' ')}`) : '',
       ...(top ? { recipe: run(`add recipe-${top.id}`) } : {}),
     },

@@ -27,9 +27,9 @@ void describe('planFor', () => {
         assert.ok(catalog.components[c.id], c.id);
         assert.ok(c.role.length > 0);
       }
-    assert.match(plan.install.add, /^npx @caustic\/cli add /);
-    assert.ok(plan.prompts.includes('npx @caustic/cli prompt analytics-dashboard'));
-    assert.ok(plan.prompts.every((p) => /^npx @caustic\/cli prompt [a-z0-9-]+$/.test(p)));
+    assert.match(plan.install.add, /^npx @caustic-ui\/cli add /);
+    assert.ok(plan.prompts.includes('npx @caustic-ui/cli prompt analytics-dashboard'));
+    assert.ok(plan.prompts.every((p) => /^npx @caustic-ui\/cli prompt [a-z0-9-]+$/.test(p)));
   });
   void it('picks the recipe that fits each requirement', () => {
     assert.equal(
@@ -54,11 +54,11 @@ void describe('planFor', () => {
     assert.equal(plan.recipe?.id, 'analytics-dashboard');
     assert.equal(plan.regions.flatMap((g) => g.components).length, 0);
     const text = planLines(plan).join('\n');
-    assert.doesNotMatch(text, /@caustic\/cli show/);
+    assert.doesNotMatch(text, /@caustic-ui\/cli show/);
     assert.doesNotMatch(text, /--depth api/);
     assert.match(
       text,
-      /next: npx @caustic\/cli recipes analytics-dashboard; npx @caustic\/cli check <files>/,
+      /next: npx @caustic-ui\/cli recipes analytics-dashboard; npx @caustic-ui\/cli check <files>/,
     );
   });
   void it('is deterministic', () => {

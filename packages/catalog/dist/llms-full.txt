@@ -1,17 +1,17 @@
 # Caustic
 
-> 105 React components and a token set for product screens and agent tools, imported from '@caustic/react'. Styles come from Tailwind 4 and the semantic tokens of '@caustic/tokens'.
+> 105 React components and a token set for product screens and agent tools, imported from '@caustic-ui/react'. Styles come from Tailwind 4 and the semantic tokens of '@caustic-ui/tokens'.
 
 ## For agents
 
 Read this before you write code with Caustic.
 
-1. **Read in this order.** This index first. Then `components/<id>.md` for every candidate you consider, and `recipes/<id>.md` when you build a whole screen. Run `npx @caustic/cli info` once at the start of a session for the installed versions.
-2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with `npx @caustic/cli find "<need>"`, `npx @caustic/cli show <id> --depth api` and `npx @caustic/cli tokens`.
+1. **Read in this order.** This index first. Then `components/<id>.md` for every candidate you consider, and `recipes/<id>.md` when you build a whole screen. Run `npx @caustic-ui/cli info` once at the start of a session for the installed versions.
+2. **Do not guess names.** A component, prop, variant value or token that is not written in these files does not exist. Look it up with `npx @caustic-ui/cli find "<need>"`, `npx @caustic-ui/cli show <id> --depth api` and `npx @caustic-ui/cli tokens`.
 3. **Describe the need as a task, not as a widget name**, then compare the candidates. Each component file has a "When not to use" list. If one line describes your situation, switch to that component.
 4. **Do not force a component into a place it does not fit.** If nothing fits, compose existing components or build the smallest part from tokens. See [Choosing](guide.md#choosing).
 5. **Style with token utilities only.** No literal colors or lengths and no `dark:` variant. The values are in [tokens.md](tokens.md) and [DESIGN.md](DESIGN.md).
-6. **Check your work.** Run `npx @caustic/cli check <files>` and fix every error. Then check alignment, spacing, states and both themes by eye against [Checking](guide.md#checking).
+6. **Check your work.** Run `npx @caustic-ui/cli check <files>` and fix every error. Then check alignment, spacing, states and both themes by eye against [Checking](guide.md#checking).
 
 ---
 
@@ -21,7 +21,7 @@ Read this before you write code with Caustic.
 
 ## Choosing
 
-1. **Describe the need as a task, not as a widget name.** A task such as "choose one of three views" finds better matches than "pill-shaped button." Pass the task to `npx @caustic/cli find "<task>"` as written.
+1. **Describe the need as a task, not as a widget name.** A task such as "choose one of three views" finds better matches than "pill-shaped button." Pass the task to `npx @caustic-ui/cli find "<task>"` as written.
 2. **Match the task first, then the placement.** Components that do the same task can still belong in different places. In a form, `select` fits. In a toolbar, `segmented-control` fits.
 3. **Read every `when` in `consider`.** If a line describes your situation, switch to that component. If none does, use the one you picked first. `consider` is not a prohibition. It is a note asking you to compare the options.
 4. **Consider tailored components before general ones.** If a composite was built for your situation, do not assemble primitives by hand. For check results, use `policy-findings` rather than building rows with `list`.
@@ -42,7 +42,7 @@ Building something small from scratch is better than using a component against i
 - **Place parts inside their parent.** A part's name starts with its parent's name (`Card` and `CardHeader`, `Tabs` and `TabsList`). Pass each part its own props.
 - **Put content in slots.** Pass other Caustic components to slot props such as `leading`, `trailing`, and `footer`. For a menu in a card corner, pass `trailing={<Menu … />}`; `Menu` manages its open state.
 - **Let the component that owns a behavior handle it.** Use `Button` for buttons and `Menu` for menus. Do not draw a `<button>` directly inside a container.
-- **Do not reassemble what is already assembled.** Parts listed under `uses` in `npx @caustic/cli show --depth full` are already built into that component.
+- **Do not reassemble what is already assembled.** Parts listed under `uses` in `npx @caustic-ui/cli show --depth full` are already built into that component.
 - **Pass state in one way only.** Use `value`, `defaultValue`, and `onValueChange` for values; `open`, `defaultOpen`, and `onOpenChange` for open state; and `checked`, `defaultChecked`, and `onCheckedChange` for checked state. Do not use a controlled prop and its default-value prop on the same instance.
 - **Give icon-only controls a label.** Keyboard behavior is built into the component, so do not add the same key handling again.
 
@@ -75,7 +75,7 @@ After you draw the screen, zoom in and check the following.
 
 #### `caustic check`
 
-After you write code, run `npx @caustic/cli check <files…>`. Fix every error. Read each warning, and either fix it or state why you keep it. Every problem reported comes with its rule name and a way to fix it.
+After you write code, run `npx @caustic-ui/cli check <files…>`. Fix every error. Read each warning, and either fix it or state why you keep it. Every problem reported comes with its rule name and a way to fix it.
 
 Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2 is an environment problem: the catalog or input could not be read. The check reads only code. Check alignment and spacing by eye, as the list above describes.
 
@@ -231,7 +231,7 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 | `canvas-marquee` | `#0094ce24` | `#0094ce24` | Fill of the drag-selection rectangle on a design canvas. |
 | `canvas-artboard` | `#fdfdfd` | `#fdfdfd` | Fill of an artboard or frame on a design canvas. Paper in both themes. |
 
-The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `npx @caustic/cli tokens`.
+The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `npx @caustic-ui/cli tokens`.
 
 ---
 
@@ -239,7 +239,7 @@ The other token groups (size, spacing, radius, shadow, text, font, motion) are l
 
 > A coding or design session with an agent: past sessions, the live transcript and a review pane for what changed.
 
-Recipe id: `agent-session`. Get a prompt for it with `npx @caustic/cli prompt agent-session`.
+Recipe id: `agent-session`. Get a prompt for it with `npx @caustic-ui/cli prompt agent-session`.
 
 ## Regions
 
@@ -292,7 +292,7 @@ Start from this layout and change it to fit the brief. Do not keep a region that
 
 > An admin analytics page: filters, headline metrics, charts, a sortable account table and an activity feed.
 
-Recipe id: `analytics-dashboard`. Get a prompt for it with `npx @caustic/cli prompt analytics-dashboard`.
+Recipe id: `analytics-dashboard`. Get a prompt for it with `npx @caustic-ui/cli prompt analytics-dashboard`.
 
 ## Regions
 
@@ -360,7 +360,7 @@ Start from this layout and change it to fit the brief. Do not keep a region that
 
 > Review a design change on the canvas: before and after, comments, where the agent worked, and the findings.
 
-Recipe id: `canvas-review`. Get a prompt for it with `npx @caustic/cli prompt canvas-review`.
+Recipe id: `canvas-review`. Get a prompt for it with `npx @caustic-ui/cli prompt canvas-review`.
 
 ## Regions
 
@@ -405,7 +405,7 @@ Start from this layout and change it to fit the brief. Do not keep a region that
 
 > A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.
 
-Recipe id: `design-editor`. Get a prompt for it with `npx @caustic/cli prompt design-editor`.
+Recipe id: `design-editor`. Get a prompt for it with `npx @caustic-ui/cli prompt design-editor`.
 
 ## Regions
 
@@ -459,7 +459,7 @@ Start from this layout and change it to fit the brief. Do not keep a region that
 
 > An agent turns a frame into code: its phases, the rendered result against the design, and the code it wrote.
 
-Recipe id: `design-to-code`. Get a prompt for it with `npx @caustic/cli prompt design-to-code`.
+Recipe id: `design-to-code`. Get a prompt for it with `npx @caustic-ui/cli prompt design-to-code`.
 
 ## Regions
 
@@ -496,7 +496,7 @@ Start from this layout and change it to fit the brief. Do not keep a region that
 
 > Pick a theme, inspect how tokens resolve, edit colours and bindings, and review the change.
 
-Recipe id: `theme-editor`. Get a prompt for it with `npx @caustic/cli prompt theme-editor`.
+Recipe id: `theme-editor`. Get a prompt for it with `npx @caustic-ui/cli prompt theme-editor`.
 
 ## Regions
 
@@ -541,7 +541,7 @@ Start from this layout and change it to fit the brief. Do not keep a region that
 
 > A settings page for a team: section navigation, forms, members, plan and billing, notifications and a danger zone.
 
-Recipe id: `workspace-settings`. Get a prompt for it with `npx @caustic/cli prompt workspace-settings`.
+Recipe id: `workspace-settings`. Get a prompt for it with `npx @caustic-ui/cli prompt workspace-settings`.
 
 ## Regions
 
@@ -1699,8 +1699,8 @@ Compare the components before you pick one: read the "When not to use" list of e
 
 > Fold a long page, FAQ or settings group into titled sections that open in place.
 
-- Import: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Disclosure } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add accordion`
+- Import: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Disclosure } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add accordion`
 - Id: `accordion`, category structure
 - Roles: `layout.container`, also fits `property.panel`, `navigation.local`
 - Placement: page, form, inspector, end
@@ -1785,13 +1785,13 @@ Disclosure:
 </div>
 ```
 
-More examples: Flush; Separated. Read them with `npx @caustic/cli show accordion --depth full`.
+More examples: Flush; Separated. Read them with `npx @caustic-ui/cli show accordion --depth full`.
 
 ## What to check
 
 - Place each part inside its parent: `AccordionItem` in `Accordion`, `AccordionTrigger` in `AccordionItem`, `AccordionContent` in `AccordionItem`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -1800,8 +1800,8 @@ More examples: Flush; Separated. Read them with `npx @caustic/cli show accordion
 
 > Show an agent run as its plan steps with each tool call nested under the step that made it.
 
-- Import: `import { ActivityTree } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add activity-tree`
+- Import: `import { ActivityTree } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add activity-tree`
 - Id: `activity-tree`, category agent
 - Roles: `agent.plan`, `collection.tree`, also fits `feedback.progress`, `display.data`
 - Placement: end, transcript, card
@@ -1881,12 +1881,12 @@ const worker = { name: 'Worker: canvas-editor', meta: 'round 4' };
 <ActivityTree nodes={nodes} worker={worker} />
 ```
 
-More examples: Activity tree failed. Read them with `npx @caustic/cli show activity-tree --depth full`.
+More examples: Activity tree failed. Read them with `npx @caustic-ui/cli show activity-tree --depth full`.
 
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -1895,8 +1895,8 @@ More examples: Activity tree failed. Read them with `npx @caustic/cli show activ
 
 > Let the agent ask the person to decide inline: build a proposed plan, review a batch of changes, or allow an action.
 
-- Import: `import { AgentRequest, AgentRequestCount, AgentRequestProse, AgentRequestSummary } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add agent-request`
+- Import: `import { AgentRequest, AgentRequestCount, AgentRequestProse, AgentRequestSummary } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add agent-request`
 - Id: `agent-request`, category agent
 - Roles: `agent.request`, also fits `feedback.inline`, `overlay.anchored`, `display.data`
 - Placement: transcript, end, overlay
@@ -2005,7 +2005,7 @@ const Proposal = (props: Record<string, unknown>) => (
 </div>
 ```
 
-More examples: Review request review request; Permission request permission request. Read them with `npx @caustic/cli show agent-request --depth full`.
+More examples: Review request review request; Permission request permission request. Read them with `npx @caustic-ui/cli show agent-request --depth full`.
 
 ## Related
 
@@ -2014,7 +2014,7 @@ Built from [badge](badge.md), [button](button.md), [card](card.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2023,8 +2023,8 @@ Built from [badge](badge.md), [button](button.md), [card](card.md).
 
 > A message about the current context that stays on the page, inline in a card, panel or form.
 
-- Import: `import { Alert } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add alert`
+- Import: `import { Alert } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add alert`
 - Id: `alert`, category structure
 - Roles: `feedback.inline`, also fits `display.status`, `agent.request`
 - Placement: page, card, form, inspector
@@ -2096,7 +2096,7 @@ Alert tones:
 </>
 ```
 
-More examples: Alert notice; Alert ghost; Alert dismissible; Feedback. Read them with `npx @caustic/cli show alert --depth full`.
+More examples: Alert notice; Alert ghost; Alert dismissible; Feedback. Read them with `npx @caustic-ui/cli show alert --depth full`.
 
 ## Related
 
@@ -2105,7 +2105,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2114,8 +2114,8 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 > Show how a design token resolves, step by step, down to the primitive it reads from.
 
-- Import: `import { AliasChain } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add alias-chain`
+- Import: `import { AliasChain } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add alias-chain`
 - Id: `alias-chain`, category data
 - Roles: `display.token`, also fits `display.data`, `display.code`
 - Placement: inspector, inline, card, transcript
@@ -2160,7 +2160,7 @@ Built from [badge](badge.md).
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2169,8 +2169,8 @@ Built from [badge](badge.md).
 
 > Pick where children sit inside an auto-layout frame on a 3×3 grid; the chosen cell also shows the flow direction.
 
-- Import: `import { AlignmentPad } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add alignment-pad`
+- Import: `import { AlignmentPad } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add alignment-pad`
 - Id: `alignment-pad`, category inspector
 - Roles: `property.editor`, `choice.single`, also fits `input.pick`
 - Placement: inspector
@@ -2236,7 +2236,7 @@ Used by [auto-layout](auto-layout.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2245,8 +2245,8 @@ Used by [auto-layout](auto-layout.md).
 
 > Set a direction or rotation by dragging a needle around a small dial, next to an angle field.
 
-- Import: `import { AngleDial } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add angle-dial`
+- Import: `import { AngleDial } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add angle-dial`
 - Id: `angle-dial`, category inspector
 - Roles: `input.number`, `property.editor`
 - Placement: inspector, inline
@@ -2317,7 +2317,7 @@ Used by [gradient-editor](gradient-editor.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2326,8 +2326,8 @@ Used by [gradient-editor](gradient-editor.md).
 
 > A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.
 
-- Import: `import { AppTile } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add app-tile`
+- Import: `import { AppTile } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add app-tile`
 - Id: `app-tile`, category card
 - Roles: `navigation.local`, also fits `collection.list`, `display.status`
 - Placement: page, stage
@@ -2438,13 +2438,13 @@ App tile slots:
 </div>
 ```
 
-More examples: App tile menu; App tile link; App tile plain. Read them with `npx @caustic/cli show app-tile --depth full`.
+More examples: App tile menu; App tile link; App tile plain. Read them with `npx @caustic-ui/cli show app-tile --depth full`.
 
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2453,8 +2453,8 @@ More examples: App tile menu; App tile link; App tile plain. Read them with `npx
 
 > The auto-layout section of an inspector: flow, alignment, gap, distribution, wrap, padding, clip and grid tracks of a frame.
 
-- Import: `import { AutoLayout } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add auto-layout`
+- Import: `import { AutoLayout } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add auto-layout`
 - Id: `auto-layout`, category inspector
 - Roles: `property.panel`, `property.editor`
 - Placement: inspector, end
@@ -2631,7 +2631,7 @@ Built from [alignment-pad](alignment-pad.md), [button](button.md), [grid-tracks]
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2640,8 +2640,8 @@ Built from [alignment-pad](alignment-pad.md), [button](button.md), [grid-tracks]
 
 > Show who someone is with an identity colour and initials, or mark the agent with its spectrum core.
 
-- Import: `import { Avatar } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add avatar`
+- Import: `import { Avatar } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add avatar`
 - Id: `avatar`, category primitive
 - Roles: `display.identity`, also fits `agent.presence`, `display.status`
 - Placement: card, transcript, titlebar, inline, canvas
@@ -2676,7 +2676,7 @@ The default value is marked with *.
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2685,8 +2685,8 @@ The default value is marked with *.
 
 > A small read-only label for a status, a count, a design token name or a contrast result.
 
-- Import: `import { Badge } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add badge`
+- Import: `import { Badge } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add badge`
 - Id: `badge`, category primitive
 - Roles: `display.status`, also fits `display.data`, `display.metric`
 - Placement: inline, card, inspector, toolbar, transcript
@@ -2773,7 +2773,7 @@ const noop = () => {};
 </>
 ```
 
-More examples: Token chip long path; Contrast chip results. Read them with `npx @caustic/cli show badge --depth full`.
+More examples: Token chip long path; Contrast chip results. Read them with `npx @caustic-ui/cli show badge --depth full`.
 
 ## Related
 
@@ -2781,7 +2781,7 @@ Used by [agent-request](agent-request.md), [alias-chain](alias-chain.md), [inspe
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2790,8 +2790,8 @@ Used by [agent-request](agent-request.md), [alias-chain](alias-chain.md), [inspe
 
 > Show where the current page sits in a hierarchy, with links back up to its ancestors.
 
-- Import: `import { Breadcrumb, BreadcrumbItem, BreadcrumbEllipsis, BreadcrumbCurrent } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add breadcrumb`
+- Import: `import { Breadcrumb, BreadcrumbItem, BreadcrumbEllipsis, BreadcrumbCurrent } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add breadcrumb`
 - Id: `breadcrumb`, category navigation
 - Roles: `navigation.local`, also fits `navigation.global`
 - Placement: titlebar, page, toolbar, start
@@ -2880,7 +2880,7 @@ Built from [icon-button](icon-button.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `BreadcrumbItem` in `Breadcrumb`, `BreadcrumbEllipsis` in `Breadcrumb`, `BreadcrumbCurrent` in `Breadcrumb`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2889,8 +2889,8 @@ Built from [icon-button](icon-button.md).
 
 > Run one action with a text label, from the main submit of a form to quiet commands in a row.
 
-- Import: `import { Button } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add button`
+- Import: `import { Button } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add button`
 - Id: `button`, category primitive
 - Roles: `action.primary`, `action.secondary`, also fits `agent.request`, `action.group`
 - Placement: form, overlay, toolbar, card, page
@@ -2967,7 +2967,7 @@ Variants:
 </div>
 ```
 
-More examples: Sizes. Read them with `npx @caustic/cli show button --depth full`.
+More examples: Sizes. Read them with `npx @caustic-ui/cli show button --depth full`.
 
 ## Related
 
@@ -2977,7 +2977,7 @@ Used by [agent-request](agent-request.md), [alert](alert.md), [auto-layout](auto
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -2986,8 +2986,8 @@ Used by [agent-request](agent-request.md), [alert](alert.md), [auto-layout](auto
 
 > Keep a row of related plain actions together on a small inset track, like the align bar of an inspector.
 
-- Import: `import { ButtonGroup, ButtonGroupSeparator } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add button-group`
+- Import: `import { ButtonGroup, ButtonGroupSeparator } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add button-group`
 - Id: `button-group`, category primitive
 - Roles: `action.group`, also fits `property.editor`, `canvas.control`
 - Placement: inspector, toolbar, card, overlay
@@ -3099,7 +3099,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ButtonGroupSeparator` in `ButtonGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3108,8 +3108,8 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 > Pick a date or a date range on a month grid that is shown open, with quick-pick shortcuts.
 
-- Import: `import { Calendar } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add calendar`
+- Import: `import { Calendar } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add calendar`
 - Id: `calendar`, category form
 - Roles: `input.date`, also fits `overlay.anchored`
 - Placement: overlay, form, inspector
@@ -3213,7 +3213,7 @@ Used by [date-picker](date-picker.md).
 
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3222,8 +3222,8 @@ Used by [date-picker](date-picker.md).
 
 > A comment pinned to a spot on the canvas, by a person or the agent, that opens into a speech bubble.
 
-- Import: `import { CanvasComment, CanvasCommentBubble } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add canvas-comment`
+- Import: `import { CanvasComment, CanvasCommentBubble } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add canvas-comment`
 - Id: `canvas-comment`, category canvas
 - Roles: `canvas.annotation`, also fits `agent.conversation`, `display.identity`, `feedback.inline`
 - Placement: canvas, overlay
@@ -3321,7 +3321,7 @@ const at = cssVars;
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3330,8 +3330,8 @@ const at = cssVars;
 
 > Alignment aids over the canvas: smart and user guides, distance measurements and snap marks.
 
-- Import: `import { CanvasGuide } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add canvas-guide`
+- Import: `import { CanvasGuide } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add canvas-guide`
 - Id: `canvas-guide`, category canvas
 - Roles: `canvas.annotation`
 - Placement: canvas
@@ -3369,7 +3369,7 @@ The default value is marked with *.
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3378,8 +3378,8 @@ The default value is marked with *.
 
 > The measuring strips along the top and left of the canvas, with the range of the current selection.
 
-- Import: `import { CanvasRuler } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add canvas-ruler`
+- Import: `import { CanvasRuler } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add canvas-ruler`
 - Id: `canvas-ruler`, category canvas
 - Roles: `canvas.annotation`, also fits `canvas.control`
 - Placement: canvas, stage
@@ -3416,7 +3416,7 @@ The default value is marked with *.
 ## What to check
 
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3425,8 +3425,8 @@ The default value is marked with *.
 
 > The rects a person puts on the canvas: selection with handles, hover ring, marquee and shape being drawn.
 
-- Import: `import { CanvasSelection, CanvasSelectionLabel } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add canvas-selection`
+- Import: `import { CanvasSelection, CanvasSelectionLabel } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add canvas-selection`
 - Id: `canvas-selection`, category canvas
 - Roles: `canvas.annotation`, also fits `canvas.control`
 - Placement: canvas
@@ -3489,7 +3489,7 @@ The default value is marked with *.
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3498,8 +3498,8 @@ The default value is marked with *.
 
 > One or two sentences of description under a section title or beside a control, muted for hints and meta.
 
-- Import: `import { Caption } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add caption`
+- Import: `import { Caption } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add caption`
 - Id: `caption`, category primitive
 - Roles: `layout.form`, `layout.structure`, also fits `feedback.inline`
 - Placement: form, page, card, inspector, inline
@@ -3548,7 +3548,7 @@ Captions:
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3557,8 +3557,8 @@ Captions:
 
 > Group related content into one static surface with a header, a body and a footer.
 
-- Import: `import { Card, CardHeader, CardIcon, CardHeading, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add card`
+- Import: `import { Card, CardHeader, CardIcon, CardHeading, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add card`
 - Id: `card`, category card
 - Roles: `layout.container`, also fits `display.metric`, `agent.request`
 - Placement: page, stage, end, start, card
@@ -3686,7 +3686,7 @@ Card surface surface card:
 </div>
 ```
 
-More examples: Body content; Footer variations; Card surface surface card; Card glass glass card; Card outline outline card; Card spotlight spotlight card. Read them with `npx @caustic/cli show card --depth full`.
+More examples: Body content; Footer variations; Card surface surface card; Card glass glass card; Card outline outline card; Card spotlight spotlight card. Read them with `npx @caustic-ui/cli show card --depth full`.
 
 ## Related
 
@@ -3695,7 +3695,7 @@ Used by [agent-request](agent-request.md).
 ## What to check
 
 - Place each part inside its parent: `CardHeader` in `Card`, `CardIcon` in `CardHeader`, `CardHeading` in `CardHeader`, `CardTitle` in `CardHeading`, `CardDescription` in `CardHeading`, `CardTrailing` in `CardHeader`, `CardBody` in `Card`, `CardFooter` in `Card`, `CardMeta` in `CardFooter`, `CardSpacer` in `CardFooter`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3704,8 +3704,8 @@ Used by [agent-request](agent-request.md).
 
 > List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.
 
-- Import: `import { ChangeDetail, ChangeDetailItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add change-detail`
+- Import: `import { ChangeDetail, ChangeDetailItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add change-detail`
 - Id: `change-detail`, category inspector
 - Roles: `display.change`, also fits `agent.plan`, `collection.list`
 - Placement: end, card, transcript, page
@@ -3781,7 +3781,7 @@ const Changes = ({
 ## What to check
 
 - Place each part inside its parent: `ChangeDetailItem` in `ChangeDetail`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3790,8 +3790,8 @@ const Changes = ({
 
 > Edit a colour channel by channel in OKLCH, HSL or hex, each track painting the real range of its channel.
 
-- Import: `import { ChannelSlider } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add channel-slider`
+- Import: `import { ChannelSlider } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add channel-slider`
 - Id: `channel-slider`, category inspector
 - Roles: `input.color`, `property.editor`
 - Placement: inspector, end, form
@@ -3866,7 +3866,7 @@ Oklch:
 />
 ```
 
-More examples: Hsl space; Hex space. Read them with `npx @caustic/cli show channel-slider --depth full`.
+More examples: Hsl space; Hex space. Read them with `npx @caustic-ui/cli show channel-slider --depth full`.
 
 ## Related
 
@@ -3876,7 +3876,7 @@ Built from [input](input.md), [segmented-control](segmented-control.md), [slider
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3885,8 +3885,8 @@ Built from [input](input.md), [segmented-control](segmented-control.md), [slider
 
 > Mark options on or off in a form that is saved, with a mixed state for a partly checked set.
 
-- Import: `import { Checkbox } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add checkbox`
+- Import: `import { Checkbox } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add checkbox`
 - Id: `checkbox`, category form
 - Roles: `choice.multi`, `choice.toggle`, also fits `collection.list`, `property.editor`
 - Placement: form, card, inspector, overlay, inline
@@ -3947,7 +3947,7 @@ States:
 </div>
 ```
 
-More examples: Variants; Sizes; Labelled. Read them with `npx @caustic/cli show checkbox --depth full`.
+More examples: Variants; Sizes; Labelled. Read them with `npx @caustic-ui/cli show checkbox --depth full`.
 
 ## Related
 
@@ -3957,7 +3957,7 @@ Used by [table](table.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -3966,8 +3966,8 @@ Used by [table](table.md).
 
 > A compact token for a filter, a quick option, a toggle or a removable reference to a frame or file.
 
-- Import: `import { Chip } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add chip`
+- Import: `import { Chip } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add chip`
 - Id: `chip`, category primitive
 - Roles: `choice.multi`, `display.status`, also fits `choice.toggle`, `action.secondary`, `agent.request`
 - Placement: inline, toolbar, transcript, form, card
@@ -4100,7 +4100,7 @@ Used by [calendar](calendar.md), [policy-findings](policy-findings.md), [positio
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -4109,8 +4109,8 @@ Used by [calendar](calendar.md), [policy-findings](policy-findings.md), [positio
 
 > Pick one or several options from a short set shown at once as answer rows (the default) or cards with room to explain.
 
-- Import: `import { ChoiceGroup, ChoiceGroupItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add choice-group`
+- Import: `import { ChoiceGroup, ChoiceGroupItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add choice-group`
 - Id: `choice-group`, category form
 - Roles: `choice.single`, `choice.multi`, also fits `agent.request`, `input.pick`
 - Placement: form, page, overlay, transcript
@@ -4197,14 +4197,14 @@ const Answers = (props: P) => (
 </div>
 ```
 
-More examples: Choice cards choice cards. Read them with `npx @caustic/cli show choice-group --depth full`.
+More examples: Choice cards choice cards. Read them with `npx @caustic-ui/cli show choice-group --depth full`.
 
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ChoiceGroupItem` in `ChoiceGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -4213,8 +4213,8 @@ More examples: Choice cards choice cards. Read them with `npx @caustic/cli show 
 
 > Pick one or several options from a short set shown at once as a grid of equal tiles, such as an export format or an import source.
 
-- Import: `import { ChoiceTiles, ChoiceTilesItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add choice-tiles`
+- Import: `import { ChoiceTiles, ChoiceTilesItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add choice-tiles`
 - Id: `choice-tiles`, category form
 - Roles: `choice.single`, `choice.multi`, also fits `input.pick`
 - Placement: form, overlay, inspector
@@ -4335,7 +4335,7 @@ const SourceTiles = (props: P) => (
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ChoiceTilesItem` in `ChoiceTiles`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -4344,8 +4344,8 @@ const SourceTiles = (props: P) => (
 
 > Let a person review code the agent wrote as a unified diff with line numbers and Accept or Reject.
 
-- Import: `import { CodeDiff, CodeDiffComment, CodeDiffHunk, CodeDiffLine, CodeDiffToken } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add code-diff`
+- Import: `import { CodeDiff, CodeDiffComment, CodeDiffHunk, CodeDiffLine, CodeDiffToken } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add code-diff`
 - Id: `code-diff`, category agent
 - Roles: `display.change`, `display.code`, also fits `agent.request`
 - Placement: transcript, end, stage, overlay
@@ -4471,7 +4471,7 @@ Built from [button](button.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `CodeDiffComment` in `CodeDiffHunk`, `CodeDiffHunk` in `CodeDiff`, `CodeDiffLine` in `CodeDiffHunk`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -4480,8 +4480,8 @@ Built from [button](button.md).
 
 > Pick one paint in a popover: a saturation and brightness plane, hue and alpha, eyedropper, hex fields and page swatches.
 
-- Import: `import { ColorPicker, ColorPickerPopover, ColorPickerPlane, ColorPickerSwatches } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add color-picker`
+- Import: `import { ColorPicker, ColorPickerPopover, ColorPickerPlane, ColorPickerSwatches } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add color-picker`
 - Id: `color-picker`, category inspector
 - Roles: `input.color`, `overlay.anchored`, also fits `property.editor`
 - Placement: overlay, inspector
@@ -4649,7 +4649,7 @@ const labels: ColorPickerLabels = {
 </div>
 ```
 
-More examples: Color plane part; Swatch strip part. Read them with `npx @caustic/cli show color-picker --depth full`.
+More examples: Color plane part; Swatch strip part. Read them with `npx @caustic-ui/cli show color-picker --depth full`.
 
 ## Related
 
@@ -4660,7 +4660,7 @@ Built from [icon-button](icon-button.md), [input](input.md), [number-field](numb
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -4669,8 +4669,8 @@ Built from [icon-button](icon-button.md), [input](input.md), [number-field](numb
 
 > Show a colour token as a swatch with its value and its contrast against white and black.
 
-- Import: `import { ColorTile } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add color-tile`
+- Import: `import { ColorTile } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add color-tile`
 - Id: `color-tile`, category data
 - Roles: `display.token`, also fits `display.status`, `display.data`
 - Placement: page, card, inspector
@@ -4762,7 +4762,7 @@ const tile = (name: string, hex: string) => {
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -4771,8 +4771,8 @@ const tile = (name: string, hex: string) => {
 
 > A swatch of the current paint: flat colour, gradient or translucent colour, with a mixed look for multi-selections.
 
-- Import: `import { ColorWell } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add color-well`
+- Import: `import { ColorWell } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add color-well`
 - Id: `color-well`, category inspector
 - Roles: `input.color`, also fits `display.status`, `display.data`, `action.icon`
 - Placement: inspector, inline, card
@@ -4853,7 +4853,7 @@ Used by [gradient-editor](gradient-editor.md), [paint-well](paint-well.md), [pro
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -4862,8 +4862,8 @@ Used by [gradient-editor](gradient-editor.md), [paint-well](paint-well.md), [pro
 
 > Choose from a long list by typing to filter it, inline in a form or from a compact trigger.
 
-- Import: `import { Combobox, ComboboxOption, ComboboxRow, ComboboxTile } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add combobox`
+- Import: `import { Combobox, ComboboxOption, ComboboxRow, ComboboxTile } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add combobox`
 - Id: `combobox`, category form
 - Roles: `input.pick`, also fits `input.text`, `property.editor`
 - Placement: form, inspector, toolbar, overlay
@@ -4999,7 +4999,7 @@ const fonts: ComboboxOptionData[] = [
 </div>
 ```
 
-More examples: Select and combobox; Font picker open; Model menu. Read them with `npx @caustic/cli show combobox --depth full`.
+More examples: Select and combobox; Font picker open; Model menu. Read them with `npx @caustic-ui/cli show combobox --depth full`.
 
 ## Related
 
@@ -5012,7 +5012,7 @@ Used by [command-palette](command-palette.md).
 - Place each part inside its parent: `ComboboxTile` in `ComboboxRow`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5021,8 +5021,8 @@ Used by [command-palette](command-palette.md).
 
 > Let the person run any command or jump anywhere by typing, from a global shortcut, with commands in groups and their shortcuts shown.
 
-- Import: `import { CommandPalette } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add command-palette`
+- Import: `import { CommandPalette } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add command-palette`
 - Id: `command-palette`, category overlay
 - Roles: `overlay.modal`, also fits `input.pick`, `navigation.global`
 - Placement: overlay, page
@@ -5085,7 +5085,7 @@ Built from [combobox](combobox.md), [dialog](dialog.md), [kbd](kbd.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5094,8 +5094,8 @@ Built from [combobox](combobox.md), [dialog](dialog.md), [kbd](kbd.md).
 
 > The box where a person writes to the agent: attachments inside the box above the text, attach, footer chips (model, effort) and send or stop.
 
-- Import: `import { Composer, ComposerChip, ComposerImage } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add composer`
+- Import: `import { Composer, ComposerChip, ComposerImage } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add composer`
 - Id: `composer`, category agent
 - Roles: `agent.conversation`, `input.text`, also fits `action.primary`
 - Placement: end, transcript, overlay, stage
@@ -5227,7 +5227,7 @@ const controls = (
 </div>
 ```
 
-More examples: Attachments. Read them with `npx @caustic/cli show composer --depth full`.
+More examples: Attachments. Read them with `npx @caustic-ui/cli show composer --depth full`.
 
 ## Related
 
@@ -5238,7 +5238,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5247,8 +5247,8 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 > Pin a frame to its parent with a box of pins and two matching selects, plus a note on what resizing will do.
 
-- Import: `import { ConstraintsControl } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add constraints-control`
+- Import: `import { ConstraintsControl } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add constraints-control`
 - Id: `constraints-control`, category inspector
 - Roles: `property.editor`, also fits `choice.single`
 - Placement: inspector
@@ -5368,7 +5368,7 @@ Built from [picker-trigger](picker-trigger.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5377,8 +5377,8 @@ Built from [picker-trigger](picker-trigger.md).
 
 > Show how much of the model context window a session uses, per round and by what fills it.
 
-- Import: `import { ContextAnalytics, ContextAnalyticsRound, ContextAnalyticsSegment } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add context-analytics`
+- Import: `import { ContextAnalytics, ContextAnalyticsRound, ContextAnalyticsSegment } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add context-analytics`
 - Id: `context-analytics`, category agent
 - Roles: `display.metric`, `display.data`, also fits `agent.plan`
 - Placement: end, overlay, page, card
@@ -5488,7 +5488,7 @@ const segments = (series: ContextAnalyticsSeries = 'scene') => [
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5497,8 +5497,8 @@ const segments = (series: ContextAnalyticsSeries = 'scene') => [
 
 > Text the person copies in one go: a command, a URL or a key name on one line, or a block of code.
 
-- Import: `import { CopyLine, CodeBlock } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add copy-line`
+- Import: `import { CopyLine, CodeBlock } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add copy-line`
 - Id: `copy-line`, category form
 - Roles: `display.code`, also fits `display.data`
 - Placement: form, card, transcript, inline
@@ -5560,7 +5560,7 @@ Built from [icon-button](icon-button.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5569,8 +5569,8 @@ Built from [icon-button](icon-button.md).
 
 > Edit the corner radius of a shape: one value, corner smoothing, and four independent corners behind a toggle.
 
-- Import: `import { CornerRadius } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add corner-radius`
+- Import: `import { CornerRadius } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add corner-radius`
 - Id: `corner-radius`, category inspector
 - Roles: `property.editor`, `input.number`
 - Placement: inspector
@@ -5665,7 +5665,7 @@ Built from [icon-button](icon-button.md), [number-field](number-field.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5674,8 +5674,8 @@ Built from [icon-button](icon-button.md), [number-field](number-field.md).
 
 > Choose a date or a date range in a form, from a field that opens a calendar panel.
 
-- Import: `import { DatePicker } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add date-picker`
+- Import: `import { DatePicker } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add date-picker`
 - Id: `date-picker`, category form
 - Roles: `input.date`, also fits `property.editor`
 - Placement: form, inspector, toolbar
@@ -5768,7 +5768,7 @@ Built from [calendar](calendar.md), [field](field.md), [picker-trigger](picker-t
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5777,8 +5777,8 @@ Built from [calendar](calendar.md), [field](field.md), [picker-trigger](picker-t
 
 > Ask for a decision, a short input or a form on top of the page, centred.
 
-- Import: `import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add dialog`
+- Import: `import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add dialog`
 - Id: `dialog`, category overlay
 - Roles: `overlay.modal`, also fits `agent.request`
 - Placement: overlay
@@ -5888,7 +5888,7 @@ Compact:
 </div>
 ```
 
-More examples: Modal modal; Modal alert dialog; Padding. Read them with `npx @caustic/cli show dialog --depth full`.
+More examples: Modal modal; Modal alert dialog; Padding. Read them with `npx @caustic-ui/cli show dialog --depth full`.
 
 ## Related
 
@@ -5901,7 +5901,7 @@ Used by [command-palette](command-palette.md), [sheet](sheet.md).
 - Place each part inside its parent: `DialogClose` in `Dialog`, `DialogDescription` in `DialogHeader`, `DialogFooter` in `Dialog`, `DialogHeader` in `Dialog`, `DialogTitle` in `DialogHeader`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -5910,8 +5910,8 @@ Used by [command-palette](command-palette.md), [sheet](sheet.md).
 
 > Edit a cubic-bezier easing by dragging handles on a graph, with the four cubic-bezier control point fields and the duration below it.
 
-- Import: `import { EasingCurve } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add easing-curve`
+- Import: `import { EasingCurve } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add easing-curve`
 - Id: `easing-curve`, category inspector
 - Roles: `property.editor`, also fits `display.data`, `input.number`
 - Placement: inspector, overlay, end
@@ -6007,7 +6007,7 @@ Built from [number-field](number-field.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6016,8 +6016,8 @@ Built from [number-field](number-field.md).
 
 > What a region shows when it has nothing yet or no results: why it is empty and what to do next.
 
-- Import: `import { EmptyState } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add empty-state`
+- Import: `import { EmptyState } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add empty-state`
 - Id: `empty-state`, category structure
 - Roles: `feedback.empty`, also fits `agent.request`, `canvas.surface`
 - Placement: stage, page, card, start, canvas
@@ -6096,7 +6096,7 @@ Empty state:
 </>
 ```
 
-More examples: Empty state media; Canvas empty empty canvas; Canvas empty empty canvas media; Empty state mixed. Read them with `npx @caustic/cli show empty-state --depth full`.
+More examples: Empty state media; Canvas empty empty canvas; Canvas empty empty canvas media; Empty state mixed. Read them with `npx @caustic-ui/cli show empty-state --depth full`.
 
 ## Related
 
@@ -6104,7 +6104,7 @@ Built from [button](button.md).
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6113,8 +6113,8 @@ Built from [button](button.md).
 
 > Wrap a form control with its label, hint, error or success message, required mark and character count.
 
-- Import: `import { Field } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add field`
+- Import: `import { Field } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add field`
 - Id: `field`, category form
 - Roles: `layout.form`, also fits `feedback.inline`, `property.editor`
 - Placement: form, overlay, inspector, card
@@ -6199,7 +6199,7 @@ const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-cont
 </div>
 ```
 
-More examples: Variants; Sizes. Read them with `npx @caustic/cli show field --depth full`.
+More examples: Variants; Sizes. Read them with `npx @caustic-ui/cli show field --depth full`.
 
 ## Related
 
@@ -6207,7 +6207,7 @@ Used by [combobox](combobox.md), [date-picker](date-picker.md), [input](input.md
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6216,8 +6216,8 @@ Used by [combobox](combobox.md), [date-picker](date-picker.md), [input](input.md
 
 > Collect files through a drop zone and list each one with its upload progress, completion or failure.
 
-- Import: `import { FileUpload } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add file-upload`
+- Import: `import { FileUpload } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add file-upload`
 - Id: `file-upload`, category form
 - Roles: `input.file`, also fits `feedback.progress`, `collection.list`
 - Placement: form, overlay, page, end
@@ -6318,7 +6318,7 @@ Built from [button](button.md), [icon-button](icon-button.md), [loading-indicato
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6327,8 +6327,8 @@ Built from [button](button.md), [icon-button](icon-button.md), [loading-indicato
 
 > A capsule toolbar floating over the canvas: tools and toggles, grouped with separators.
 
-- Import: `import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add floating-bar`
+- Import: `import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add floating-bar`
 - Id: `floating-bar`, category canvas
 - Roles: `canvas.control`, `action.group`, also fits `choice.single`, `action.icon`
 - Placement: canvas, overlay, stage
@@ -6446,7 +6446,7 @@ const stage =
 </div>
 ```
 
-More examples: Vertical dock; Capsule. Read them with `npx @caustic/cli show floating-bar --depth full`.
+More examples: Vertical dock; Capsule. Read them with `npx @caustic-ui/cli show floating-bar --depth full`.
 
 ## What to check
 
@@ -6454,7 +6454,7 @@ More examples: Vertical dock; Capsule. Read them with `npx @caustic/cli show flo
 - Place each part inside its parent: `FloatingBarGroup` in `FloatingBar`, `FloatingBarItem` in `FloatingBarGroup`, `FloatingBarSeparator` in `FloatingBar`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6463,8 +6463,8 @@ More examples: Vertical dock; Capsule. Read them with `npx @caustic/cli show flo
 
 > Tune a font's variable axes, with a live sample set in the current face.
 
-- Import: `import { FontOptions } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add font-options`
+- Import: `import { FontOptions } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add font-options`
 - Id: `font-options`, category inspector
 - Roles: `property.editor`
 - Placement: inspector, overlay
@@ -6535,7 +6535,7 @@ Built from [number-field](number-field.md), [slider](slider.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6544,8 +6544,8 @@ Built from [number-field](number-field.md), [slider](slider.md).
 
 > Write a frame name and its dimensions just above the frame on the canvas.
 
-- Import: `import { FrameLabel } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add frame-label`
+- Import: `import { FrameLabel } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add frame-label`
 - Id: `frame-label`, category canvas
 - Roles: `canvas.annotation`, also fits `display.status`
 - Placement: canvas
@@ -6584,7 +6584,7 @@ The default value is marked with *.
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6593,8 +6593,8 @@ The default value is marked with *.
 
 > Edit a gradient on its preview: drag handles and stops, switch linear, radial or angular, set the angle, tune each stop.
 
-- Import: `import { GradientEditor, GradientEditorStrip } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add gradient-editor`
+- Import: `import { GradientEditor, GradientEditorStrip } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add gradient-editor`
 - Id: `gradient-editor`, category inspector
 - Roles: `input.color`, `property.editor`
 - Placement: inspector, overlay, end
@@ -6750,7 +6750,7 @@ const labels: GradientEditorLabels = {
 <GradientEditor defaultSelected={1} labels={labels} />
 ```
 
-More examples: Gradient strip part. Read them with `npx @caustic/cli show gradient-editor --depth full`.
+More examples: Gradient strip part. Read them with `npx @caustic-ui/cli show gradient-editor --depth full`.
 
 ## Related
 
@@ -6761,7 +6761,7 @@ Built from [angle-dial](angle-dial.md), [color-well](color-well.md), [icon-butto
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6770,8 +6770,8 @@ Built from [angle-dial](angle-dial.md), [color-well](color-well.md), [icon-butto
 
 > Edit the columns or rows of a grid layout: one row per track with a size and unit (fr, px, Auto), plus remove and a footer slot for an add Button.
 
-- Import: `import { GridTracks } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add grid-tracks`
+- Import: `import { GridTracks } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add grid-tracks`
 - Id: `grid-tracks`, category inspector
 - Roles: `property.editor`, `collection.list`
 - Placement: inspector
@@ -6886,7 +6886,7 @@ Used by [auto-layout](auto-layout.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -6895,8 +6895,8 @@ Used by [auto-layout](auto-layout.md).
 
 > Run one action, or flip one option on and off, from an icon alone in toolbars, headers and rows.
 
-- Import: `import { IconButton } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add icon-button`
+- Import: `import { IconButton } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add icon-button`
 - Id: `icon-button`, category primitive
 - Roles: `action.icon`, also fits `choice.toggle`, `canvas.control`, `action.secondary`
 - Placement: toolbar, card, inspector, titlebar, overlay
@@ -6985,7 +6985,7 @@ Toolbar:
 </div>
 ```
 
-More examples: Icon toggle states; Info help; Kind glyph buttons. Read them with `npx @caustic/cli show icon-button --depth full`.
+More examples: Icon toggle states; Info help; Kind glyph buttons. Read them with `npx @caustic-ui/cli show icon-button --depth full`.
 
 ## Related
 
@@ -6995,7 +6995,7 @@ Used by [alert](alert.md), [breadcrumb](breadcrumb.md), [button-group](button-gr
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7004,8 +7004,8 @@ Used by [alert](alert.md), [breadcrumb](breadcrumb.md), [button-group](button-gr
 
 > Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.
 
-- Import: `import { Input } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add input`
+- Import: `import { Input } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add input`
 - Id: `input`, category form
 - Roles: `input.text`, also fits `property.editor`
 - Placement: form, toolbar, inspector, overlay, inline
@@ -7080,7 +7080,7 @@ Text fields:
 </div>
 ```
 
-More examples: Input variants; Hex fields; Inspector fields; Input group addons. Read them with `npx @caustic/cli show input --depth full`.
+More examples: Input variants; Hex fields; Inspector fields; Input group addons. Read them with `npx @caustic-ui/cli show input --depth full`.
 
 ## Related
 
@@ -7091,7 +7091,7 @@ Used by [channel-slider](channel-slider.md), [color-picker](color-picker.md), [c
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7100,8 +7100,8 @@ Used by [channel-slider](channel-slider.md), [color-picker](color-picker.md), [c
 
 > Show and edit which design tokens the selected properties are bound to, with unbind, a mixed state and a bind row.
 
-- Import: `import { InspectorBindings, InspectorBindingsRow } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add inspector-bindings`
+- Import: `import { InspectorBindings, InspectorBindingsRow } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add inspector-bindings`
 - Id: `inspector-bindings`, category inspector
 - Roles: `property.editor`, `collection.list`, also fits `display.data`
 - Placement: inspector, end
@@ -7211,7 +7211,7 @@ Built from [badge](badge.md), [icon-button](icon-button.md), [select](select.md)
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7220,8 +7220,8 @@ Built from [badge](badge.md), [icon-button](icon-button.md), [select](select.md)
 
 > Show a keyboard key or shortcut chord inline with text, menus or tooltips.
 
-- Import: `import { Kbd } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add kbd`
+- Import: `import { Kbd } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add kbd`
 - Id: `kbd`, category primitive
 - Roles: `display.status`
 - Placement: inline, overlay, toolbar
@@ -7281,7 +7281,7 @@ Used by [command-palette](command-palette.md), [tooltip](tooltip.md).
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7290,8 +7290,8 @@ Used by [command-palette](command-palette.md), [tooltip](tooltip.md).
 
 > The layers panel: a keyboard tree of canvas objects with selection, visibility, lock and drag to reorder.
 
-- Import: `import { LayerTree, LayerTreeItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add layer-tree`
+- Import: `import { LayerTree, LayerTreeItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add layer-tree`
 - Id: `layer-tree`, category canvas
 - Roles: `collection.tree`, also fits `navigation.local`, `choice.multi`
 - Placement: start, end
@@ -7427,7 +7427,7 @@ Layers:
 </LayerTree>
 ```
 
-More examples: Layers. Read them with `npx @caustic/cli show layer-tree --depth full`.
+More examples: Layers. Read them with `npx @caustic-ui/cli show layer-tree --depth full`.
 
 ## What to check
 
@@ -7435,7 +7435,7 @@ More examples: Layers. Read them with `npx @caustic/cli show layer-tree --depth 
 - Place each part inside its parent: `LayerTreeItem` in `LayerTree`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7444,8 +7444,8 @@ More examples: Layers. Read them with `npx @caustic/cli show layer-tree --depth 
 
 > Rows in a rounded container for settings, people, media or collections, with selection, reorder and row actions.
 
-- Import: `import { List, ListRow, ListGroup, ListGroupHeading, ListGroupFooter, ListAddRow, ListRowIndicator, ListRowHandle, ListRowTray } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add list`
+- Import: `import { List, ListRow, ListGroup, ListGroupHeading, ListGroupFooter, ListAddRow, ListRowIndicator, ListRowHandle, ListRowTray } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add list`
 - Id: `list`, category list
 - Roles: `collection.list`, also fits `choice.single`, `choice.multi`, `property.panel`, `navigation.local`
 - Placement: page, end, start, inspector, form
@@ -7600,7 +7600,7 @@ Grouped list:
 </ListGroup>
 ```
 
-More examples: Avatar list; Media list; Section header in a list; List selection selection list; List selection radio indicator; List reorder reorderable list; List actions row actions; Append list; Append list heading band. Read them with `npx @caustic/cli show list --depth full`.
+More examples: Avatar list; Media list; Section header in a list; List selection selection list; List selection radio indicator; List reorder reorderable list; List actions row actions; Append list; Append list heading band. Read them with `npx @caustic-ui/cli show list --depth full`.
 
 ## Related
 
@@ -7610,7 +7610,7 @@ Built from [icon-button](icon-button.md).
 
 - Place each part inside its parent: `ListRow` in `List`, `ListGroupHeading` in `ListGroup`, `ListGroupFooter` in `ListGroup`, `ListAddRow` in `List`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7619,8 +7619,8 @@ Built from [icon-button](icon-button.md).
 
 > Show facts about one object as label and value pairs, with an optional copy button.
 
-- Import: `import { ListDescription, ListDescriptionRow } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add list-description`
+- Import: `import { ListDescription, ListDescriptionRow } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add list-description`
 - Id: `list-description`, category list
 - Roles: `display.data`, also fits `property.panel`
 - Placement: card, end, inspector, page
@@ -7707,7 +7707,7 @@ Built from [icon-button](icon-button.md).
 
 - Place each part inside its parent: `ListDescriptionRow` in `ListDescription`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7716,8 +7716,8 @@ Built from [icon-button](icon-button.md).
 
 > One list row that is a whole button, for opening a view or selecting an item, with an optional value and chevron.
 
-- Import: `import { ListRowButton } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add list-row-button`
+- Import: `import { ListRowButton } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add list-row-button`
 - Id: `list-row-button`, category list
 - Roles: `navigation.local`, `collection.list`, also fits `action.secondary`
 - Placement: start, end, form, page
@@ -7799,7 +7799,7 @@ List row button:
 </div>
 ```
 
-More examples: List row button danger. Read them with `npx @caustic/cli show list-row-button --depth full`.
+More examples: List row button danger. Read them with `npx @caustic-ui/cli show list-row-button --depth full`.
 
 ## Related
 
@@ -7808,7 +7808,7 @@ Built from [menu](menu.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7817,8 +7817,8 @@ Built from [menu](menu.md).
 
 > Show that work is running when the amount is unknown: a bar with a sliding fill, or a small ring.
 
-- Import: `import { LoadingIndicator } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add loading-indicator`
+- Import: `import { LoadingIndicator } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add loading-indicator`
 - Id: `loading-indicator`, category data
 - Roles: `feedback.progress`
 - Placement: inline, toolbar, card, page, transcript
@@ -7875,7 +7875,7 @@ Used by [file-upload](file-upload.md).
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -7884,8 +7884,8 @@ Used by [file-upload](file-upload.md).
 
 > A floating list of actions and choices opened from a button, with icons, shortcuts and groups.
 
-- Import: `import { Menu, MenuItem, MenuHeading, MenuGroup, MenuSeparator } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add menu`
+- Import: `import { Menu, MenuItem, MenuHeading, MenuGroup, MenuSeparator } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add menu`
 - Id: `menu`, category overlay
 - Roles: `overlay.anchored`, `action.secondary`, also fits `input.pick`, `choice.single`
 - Placement: overlay, toolbar, titlebar, card
@@ -8016,7 +8016,7 @@ Used by [combobox](combobox.md), [list-row-button](list-row-button.md), [nav-lis
 - Place each part inside its parent: `MenuItem` in `MenuGroup`, `MenuHeading` in `MenuGroup`, `MenuGroup` in `Menu`, `MenuSeparator` in `Menu`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8025,8 +8025,8 @@ Used by [combobox](combobox.md), [list-row-button](list-row-button.md), [nav-lis
 
 > One turn of the agent conversation: the person in a bubble, the agent in prose with a meta row to copy or retry.
 
-- Import: `import { Message, MessageCode } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add message`
+- Import: `import { Message, MessageCode } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add message`
 - Id: `message`, category agent
 - Roles: `agent.conversation`, also fits `display.identity`
 - Placement: transcript, end
@@ -8113,7 +8113,7 @@ Built from [icon-button](icon-button.md).
 ## What to check
 
 - Place each part inside its parent: `MessageCode` in `Message`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8122,8 +8122,8 @@ Built from [icon-button](icon-button.md).
 
 > A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
 
-- Import: `import { NavList, NavListGroup, NavListItem, NavListSubItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add nav-list`
+- Import: `import { NavList, NavListGroup, NavListItem, NavListSubItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add nav-list`
 - Id: `nav-list`, category list
 - Roles: `navigation.local`, `navigation.global`, also fits `collection.tree`, `agent.plan`
 - Placement: start
@@ -8247,7 +8247,7 @@ const projectsSub = (
 </div>
 ```
 
-More examples: Nested; Page list zoom menu and pages; Session list sessions. Read them with `npx @caustic/cli show nav-list --depth full`.
+More examples: Nested; Page list zoom menu and pages; Session list sessions. Read them with `npx @caustic-ui/cli show nav-list --depth full`.
 
 ## Related
 
@@ -8258,7 +8258,7 @@ Built from [icon-button](icon-button.md), [menu](menu.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `NavListGroup` in `NavList`, `NavListItem` in `NavListGroup`, `NavListSubItem` in `NavListItem`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8267,8 +8267,8 @@ Built from [icon-button](icon-button.md), [menu](menu.md).
 
 > The value field for numbers: scrub the label, step with arrows, commit on Enter, with empty, locked, read-only and invalid states.
 
-- Import: `import { NumberField } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add number-field`
+- Import: `import { NumberField } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add number-field`
 - Id: `number-field`, category inspector
 - Roles: `input.number`, `property.editor`, also fits `input.text`
 - Placement: inspector, form, toolbar, inline
@@ -8383,7 +8383,7 @@ Prefix and suffix:
 </div>
 ```
 
-More examples: States. Read them with `npx @caustic/cli show number-field --depth full`.
+More examples: States. Read them with `npx @caustic-ui/cli show number-field --depth full`.
 
 ## Related
 
@@ -8395,7 +8395,7 @@ Used by [auto-layout](auto-layout.md), [color-picker](color-picker.md), [corner-
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8404,8 +8404,8 @@ Used by [auto-layout](auto-layout.md), [color-picker](color-picker.md), [corner-
 
 > A numeric field with − and + buttons around a centred value, such as a form quantity or a zoom level. step sets what each press changes.
 
-- Import: `import { NumberStepper } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add number-stepper`
+- Import: `import { NumberStepper } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add number-stepper`
 - Id: `number-stepper`, category inspector
 - Roles: `input.number`, `canvas.control`, also fits `action.group`
 - Placement: form, toolbar, canvas, titlebar, inline
@@ -8508,7 +8508,7 @@ Sizes and states:
 </div>
 ```
 
-More examples: Step; Percent. Read them with `npx @caustic/cli show number-stepper --depth full`.
+More examples: Step; Percent. Read them with `npx @caustic-ui/cli show number-stepper --depth full`.
 
 ## Related
 
@@ -8519,7 +8519,7 @@ Built from [field](field.md), [input](input.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8528,8 +8528,8 @@ Built from [field](field.md), [input](input.md).
 
 > Enter a short verification code one character per cell; pasting fills every cell.
 
-- Import: `import { OtpInput } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add otp-input`
+- Import: `import { OtpInput } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add otp-input`
 - Id: `otp-input`, category form
 - Roles: `input.text`
 - Placement: form, overlay, page
@@ -8625,7 +8625,7 @@ Built from [field](field.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8634,8 +8634,8 @@ Built from [field](field.md).
 
 > Move between pages of a long result, with page numbers and Prev and Next.
 
-- Import: `import { Pagination } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add pagination`
+- Import: `import { Pagination } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add pagination`
 - Id: `pagination`, category navigation
 - Roles: `navigation.local`, also fits `collection.list`
 - Placement: page, card, end
@@ -8697,13 +8697,13 @@ Pagination:
 <Pagination pageCount={12} value={2} />
 ```
 
-More examples: Pagination icon steps. Read them with `npx @caustic/cli show pagination --depth full`.
+More examples: Pagination icon steps. Read them with `npx @caustic-ui/cli show pagination --depth full`.
 
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8712,8 +8712,8 @@ More examples: Pagination icon steps. Read them with `npx @caustic/cli show pagi
 
 > One solid paint in a row: a color swatch, its hex digits and alpha, with token-bound, mixed and invalid looks.
 
-- Import: `import { PaintWell } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add paint-well`
+- Import: `import { PaintWell } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add paint-well`
 - Id: `paint-well`, category inspector
 - Roles: `input.color`, `property.editor`
 - Placement: inspector
@@ -8828,7 +8828,7 @@ Used by [stroke-editor](stroke-editor.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8837,8 +8837,8 @@ Used by [stroke-editor](stroke-editor.md).
 
 > A field-looking button that shows the current value and opens a picker, menu or popover.
 
-- Import: `import { PickerTrigger, PickerTriggerChevron } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add picker-trigger`
+- Import: `import { PickerTrigger, PickerTriggerChevron } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add picker-trigger`
 - Id: `picker-trigger`, category form
 - Roles: `input.pick`, also fits `property.editor`, `overlay.anchored`
 - Placement: inspector, form, toolbar
@@ -8941,7 +8941,7 @@ Used by [auto-layout](auto-layout.md), [combobox](combobox.md), [constraints-con
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `PickerTriggerChevron` in `PickerTrigger`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -8950,8 +8950,8 @@ Used by [auto-layout](auto-layout.md), [combobox](combobox.md), [constraints-con
 
 > The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.
 
-- Import: `import { PolicyFindings, PolicyFindingsSummary, PolicyFindingsList, PolicyFindingsItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add policy-findings`
+- Import: `import { PolicyFindings, PolicyFindingsSummary, PolicyFindingsList, PolicyFindingsItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add policy-findings`
 - Id: `policy-findings`, category inspector
 - Roles: `feedback.findings`, also fits `agent.suggestion`, `collection.list`, `feedback.inline`
 - Placement: end, page, card, transcript
@@ -9057,7 +9057,7 @@ const findings = (severity?: PolicyFindingsItemProps['severity']) => (
 </PolicyFindings>
 ```
 
-More examples: Policy findings parts. Read them with `npx @caustic/cli show policy-findings --depth full`.
+More examples: Policy findings parts. Read them with `npx @caustic-ui/cli show policy-findings --depth full`.
 
 ## Related
 
@@ -9067,7 +9067,7 @@ Built from [chip](chip.md).
 
 - Place each part inside its parent: `PolicyFindingsSummary` in `PolicyFindings`, `PolicyFindingsList` in `PolicyFindings`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -9076,8 +9076,8 @@ Built from [chip](chip.md).
 
 > A floating panel anchored to an element, with an optional title and close button: compact controls on press.
 
-- Import: `import { Popover, PopoverTitle, PopoverDescription } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add popover`
+- Import: `import { Popover, PopoverTitle, PopoverDescription } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add popover`
 - Id: `popover`, category overlay
 - Roles: `overlay.anchored`, also fits `property.editor`
 - Placement: overlay, toolbar, inspector
@@ -9190,7 +9190,7 @@ Used by [calendar](calendar.md), [property-stack](property-stack.md).
 - Place each part inside its parent: `PopoverDescription` in `Popover`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -9199,8 +9199,8 @@ Used by [calendar](calendar.md), [property-stack](property-stack.md).
 
 > The geometry block of an inspector: X and Y, width and height with Fixed, Hug or Fill, ratio lock, rotation and flips.
 
-- Import: `import { PositionSize } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add position-size`
+- Import: `import { PositionSize } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add position-size`
 - Id: `position-size`, category inspector
 - Roles: `property.editor`, `property.panel`
 - Placement: inspector
@@ -9328,7 +9328,7 @@ Built from [chip](chip.md), [icon-button](icon-button.md), [menu](menu.md), [num
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -9337,8 +9337,8 @@ Built from [chip](chip.md), [icon-button](icon-button.md), [menu](menu.md), [num
 
 > Show how far a known amount has gone: work that is running, or a measurement against a limit such as a budget or a quota.
 
-- Import: `import { Progress } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add progress`
+- Import: `import { Progress } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add progress`
 - Id: `progress`, category data
 - Roles: `feedback.progress`, `display.metric`
 - Placement: inline, toolbar, card, page, transcript
@@ -9405,7 +9405,7 @@ Progress ring:
 </div>
 ```
 
-More examples: Progress meter. Read them with `npx @caustic/cli show progress --depth full`.
+More examples: Progress meter. Read them with `npx @caustic-ui/cli show progress --depth full`.
 
 ## Related
 
@@ -9414,7 +9414,7 @@ Used by [file-upload](file-upload.md).
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -9423,8 +9423,8 @@ Used by [file-upload](file-upload.md).
 
 > A stack of fills or effects on a layer: paints with opacity and visibility, or effects to pick for editing.
 
-- Import: `import { PropertyStack } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add property-stack`
+- Import: `import { PropertyStack } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add property-stack`
 - Id: `property-stack`, category inspector
 - Roles: `property.panel`, `collection.list`
 - Placement: inspector
@@ -9567,7 +9567,7 @@ panel(
 )
 ```
 
-More examples: Row sizes; Effects stack editing effect; Effect section. Read them with `npx @caustic/cli show property-stack --depth full`.
+More examples: Row sizes; Effects stack editing effect; Effect section. Read them with `npx @caustic-ui/cli show property-stack --depth full`.
 
 ## Related
 
@@ -9577,7 +9577,7 @@ Built from [button](button.md), [color-well](color-well.md), [icon-button](icon-
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -9586,8 +9586,8 @@ Built from [button](button.md), [color-well](color-well.md), [icon-button](icon-
 
 > Pick exactly one option from a short list that stays visible, as plain form radios.
 
-- Import: `import { RadioGroup, RadioGroupItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add radio-group`
+- Import: `import { RadioGroup, RadioGroupItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add radio-group`
 - Id: `radio-group`, category form
 - Roles: `choice.single`, also fits `property.editor`, `agent.request`
 - Placement: form, overlay, inspector, card
@@ -9647,7 +9647,7 @@ The default value is marked with *.
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `RadioGroupItem` in `RadioGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -9656,8 +9656,8 @@ The default value is marked with *.
 
 > Show and reorder the order a screen reader reads the elements of a frame, flagging items read out of visual order.
 
-- Import: `import { ReadingOrder, ReadingOrderItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add reading-order`
+- Import: `import { ReadingOrder, ReadingOrderItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add reading-order`
 - Id: `reading-order`, category inspector
 - Roles: `collection.list`, also fits `feedback.inline`, `property.editor`
 - Placement: end, inspector, card
@@ -9744,7 +9744,7 @@ Built from [badge](badge.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ReadingOrderItem` in `ReadingOrder`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -9753,8 +9753,8 @@ Built from [badge](badge.md).
 
 > A draggable, keyboard-operable divider that sets the size of the panel next to it.
 
-- Import: `import { ResizeHandle } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add resize-handle`
+- Import: `import { ResizeHandle } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add resize-handle`
 - Id: `resize-handle`, category structure
 - Roles: `layout.structure`
 - Placement: start, end, stage
@@ -9899,7 +9899,7 @@ Used by [side-panel](side-panel.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -9908,8 +9908,8 @@ Used by [side-panel](side-panel.md).
 
 > A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.
 
-- Import: `import { ScrollArea } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add scroll-area`
+- Import: `import { ScrollArea } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add scroll-area`
 - Id: `scroll-area`, category structure
 - Roles: `layout.container`
 - Placement: start, end, inspector, card, transcript
@@ -10014,7 +10014,7 @@ Used by [side-panel](side-panel.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10023,8 +10023,8 @@ Used by [side-panel](side-panel.md).
 
 > Open a page, section or grouped list with a title, one sentence of description and one action.
 
-- Import: `import { SectionHeader, SectionHeaderLink } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add section-header`
+- Import: `import { SectionHeader, SectionHeaderLink } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add section-header`
 - Id: `section-header`, category structure
 - Roles: `layout.structure`
 - Placement: page, card, form, inspector, end
@@ -10109,7 +10109,7 @@ Sizes:
 ## What to check
 
 - Place each part inside its parent: `SectionHeaderLink` in `SectionHeader`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10118,8 +10118,8 @@ Sizes:
 
 > Switch between two to five short, mutually exclusive views or modes in place.
 
-- Import: `import { SegmentedControl, SegmentedControlItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add segmented-control`
+- Import: `import { SegmentedControl, SegmentedControlItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add segmented-control`
 - Id: `segmented-control`, category form
 - Roles: `choice.single`, also fits `navigation.local`, `input.pick`
 - Placement: toolbar, inspector, titlebar, form
@@ -10243,7 +10243,7 @@ Used by [auto-layout](auto-layout.md), [channel-slider](channel-slider.md), [col
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `SegmentedControlItem` in `SegmentedControl`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10252,8 +10252,8 @@ Used by [auto-layout](auto-layout.md), [channel-slider](channel-slider.md), [col
 
 > Choose one value from a short list, about seven options or fewer, from a field that opens a listbox.
 
-- Import: `import { Select, SelectOption, SelectGroup, SelectHeading, SelectSeparator } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add select`
+- Import: `import { Select, SelectOption, SelectGroup, SelectHeading, SelectSeparator } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add select`
 - Id: `select`, category form
 - Roles: `input.pick`, also fits `property.editor`, `choice.single`
 - Placement: form, inspector, toolbar, overlay
@@ -10377,7 +10377,7 @@ Used by [combobox](combobox.md), [inspector-bindings](inspector-bindings.md), [p
 - Place each part inside its parent: `SelectOption` in `SelectGroup`, `SelectHeading` in `SelectGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10386,8 +10386,8 @@ Used by [combobox](combobox.md), [inspector-bindings](inspector-bindings.md), [p
 
 > A thin rule that divides rows, toolbar groups or inline items, optionally with a centred label.
 
-- Import: `import { Separator } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add separator`
+- Import: `import { Separator } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add separator`
 - Id: `separator`, category structure
 - Roles: `layout.structure`
 - Placement: inline, toolbar, card, form, page
@@ -10437,11 +10437,11 @@ Spacing:
 </div>
 ```
 
-More examples: Separator and spinner. Read them with `npx @caustic/cli show separator --depth full`.
+More examples: Separator and spinner. Read them with `npx @caustic-ui/cli show separator --depth full`.
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10450,8 +10450,8 @@ More examples: Separator and spinner. Read them with `npx @caustic/cli show sepa
 
 > A settings section: a title over a surface of rows, each pairing a label with its control.
 
-- Import: `import { SettingsList, SettingsRow, SettingsNote } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add settings-list`
+- Import: `import { SettingsList, SettingsRow, SettingsNote } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add settings-list`
 - Id: `settings-list`, category list
 - Roles: `layout.form`, `layout.container`, also fits `property.panel`, `collection.list`
 - Placement: form, page, card, end
@@ -10517,7 +10517,7 @@ On `SettingsNote`:
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `SettingsRow` in `SettingsList`, `SettingsNote` in `SettingsRow`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10526,8 +10526,8 @@ On `SettingsNote`:
 
 > A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.
 
-- Import: `import { Sheet, SheetClose } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add sheet`
+- Import: `import { Sheet, SheetClose } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add sheet`
 - Id: `sheet`, category overlay
 - Roles: `overlay.modal`, also fits `layout.container`
 - Placement: overlay
@@ -10664,7 +10664,7 @@ const Count = ({ children }: { children: ReactNode }) => (
 </>
 ```
 
-More examples: Left; Padding; Bottom. Read them with `npx @caustic/cli show sheet --depth full`.
+More examples: Left; Padding; Bottom. Read them with `npx @caustic-ui/cli show sheet --depth full`.
 
 ## Related
 
@@ -10675,7 +10675,7 @@ Built from [dialog](dialog.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10684,8 +10684,8 @@ Built from [dialog](dialog.md).
 
 > Quiet text with a light band sweeping across it, for the live verb beside a working indicator.
 
-- Import: `import { ShimmerText } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add shimmer-text`
+- Import: `import { ShimmerText } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add shimmer-text`
 - Id: `shimmer-text`, category primitive
 - Roles: `feedback.progress`, also fits `agent.conversation`, `display.status`
 - Placement: transcript, inline, toolbar, card
@@ -10717,7 +10717,7 @@ Built from [dialog](dialog.md).
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10726,8 +10726,8 @@ Built from [dialog](dialog.md).
 
 > The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.
 
-- Import: `import { SidePanel } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add side-panel`
+- Import: `import { SidePanel } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add side-panel`
 - Id: `side-panel`, category structure
 - Roles: `layout.container`, `navigation.global`, also fits `property.panel`, `agent.conversation`
 - Placement: start, end
@@ -10856,7 +10856,7 @@ function Pair({ attached }: { attached: boolean }) {
 <Pair attached={false} />
 ```
 
-More examples: Attached. Read them with `npx @caustic/cli show side-panel --depth full`.
+More examples: Attached. Read them with `npx @caustic-ui/cli show side-panel --depth full`.
 
 ## Related
 
@@ -10867,7 +10867,7 @@ Built from [icon-button](icon-button.md), [resize-handle](resize-handle.md), [sc
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10876,8 +10876,8 @@ Built from [icon-button](icon-button.md), [resize-handle](resize-handle.md), [sc
 
 > Hold the place of loading content with a soft shimmering block of the same shape.
 
-- Import: `import { Skeleton } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add skeleton`
+- Import: `import { Skeleton } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add skeleton`
 - Id: `skeleton`, category primitive
 - Roles: `feedback.progress`
 - Placement: card, page, end, start, transcript
@@ -10913,7 +10913,7 @@ The default value is marked with *.
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -10922,8 +10922,8 @@ The default value is marked with *.
 
 > Set a number on a range by dragging, or step through a few named levels.
 
-- Import: `import { Slider } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add slider`
+- Import: `import { Slider } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add slider`
 - Id: `slider`, category form
 - Roles: `input.number`, `property.editor`, also fits `input.color`, `choice.single`
 - Placement: inspector, form, toolbar, overlay
@@ -11061,7 +11061,7 @@ const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
 </div>
 ```
 
-More examples: Step slider variants. Read them with `npx @caustic/cli show slider --depth full`.
+More examples: Step slider variants. Read them with `npx @caustic-ui/cli show slider --depth full`.
 
 ## Related
 
@@ -11072,7 +11072,7 @@ Used by [channel-slider](channel-slider.md), [color-picker](color-picker.md), [f
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11081,8 +11081,8 @@ Used by [channel-slider](channel-slider.md), [color-picker](color-picker.md), [f
 
 > One line of a paint or effect stack: a swatch or icon, a name and detail, an optional opacity field, show and remove.
 
-- Import: `import { StackRow } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add stack-row`
+- Import: `import { StackRow } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add stack-row`
 - Id: `stack-row`, category inspector
 - Roles: `collection.list`, `property.editor`
 - Placement: inspector, card
@@ -11161,7 +11161,7 @@ Used by [property-stack](property-stack.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11170,8 +11170,8 @@ Used by [property-stack](property-stack.md).
 
 > Show progress through a sequence of steps, such as a wizard or onboarding.
 
-- Import: `import { Stepper, StepperCount, StepperHeader, StepperTitle } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add stepper`
+- Import: `import { Stepper, StepperCount, StepperHeader, StepperTitle } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add stepper`
 - Id: `stepper`, category navigation
 - Roles: `navigation.steps`, also fits `feedback.progress`
 - Placement: page, overlay, card, transcript, end
@@ -11261,12 +11261,12 @@ const vertical = [
 </>
 ```
 
-More examples: Stepper sizes; Stepper gap. Read them with `npx @caustic/cli show stepper --depth full`.
+More examples: Stepper sizes; Stepper gap. Read them with `npx @caustic-ui/cli show stepper --depth full`.
 
 ## What to check
 
 - Place each part inside its parent: `StepperCount` in `StepperHeader`, `StepperTitle` in `StepperHeader`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11275,8 +11275,8 @@ More examples: Stepper sizes; Stepper gap. Read them with `npx @caustic/cli show
 
 > Edit a stroke: its paint, weight and position, dash pattern and line cap, and independent widths per side.
 
-- Import: `import { StrokeEditor } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add stroke-editor`
+- Import: `import { StrokeEditor } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add stroke-editor`
 - Id: `stroke-editor`, category inspector
 - Roles: `property.editor`, also fits `property.panel`
 - Placement: inspector
@@ -11384,7 +11384,7 @@ Built from [icon-button](icon-button.md), [input](input.md), [number-field](numb
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11393,8 +11393,8 @@ Built from [icon-button](icon-button.md), [input](input.md), [number-field](numb
 
 > Turn a setting on or off with an effect that applies at once, with no save step.
 
-- Import: `import { Switch } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add switch`
+- Import: `import { Switch } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add switch`
 - Id: `switch`, category form
 - Roles: `choice.toggle`, also fits `property.editor`
 - Placement: form, inspector, card, overlay, end
@@ -11497,7 +11497,7 @@ Used by [auto-layout](auto-layout.md), [stroke-editor](stroke-editor.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11506,8 +11506,8 @@ Used by [auto-layout](auto-layout.md), [stroke-editor](stroke-editor.md).
 
 > Show something the system did in a chat transcript as one quiet line with a muted icon and at most one action.
 
-- Import: `import { SystemRow } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add system-row`
+- Import: `import { SystemRow } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add system-row`
 - Id: `system-row`, category agent
 - Roles: `agent.conversation`
 - Placement: transcript
@@ -11544,7 +11544,7 @@ Built from [button](button.md).
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11553,8 +11553,8 @@ Built from [button](button.md).
 
 > A data table with sortable columns, row selection, row actions, a toolbar and a pager.
 
-- Import: `import { Table } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add table`
+- Import: `import { Table } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add table`
 - Id: `table`, category data
 - Roles: `display.data`, `collection.list`
 - Placement: page, stage
@@ -11647,7 +11647,7 @@ Table:
 />
 ```
 
-More examples: Sticky header. Read them with `npx @caustic/cli show table --depth full`.
+More examples: Sticky header. Read them with `npx @caustic-ui/cli show table --depth full`.
 
 ## Related
 
@@ -11656,7 +11656,7 @@ Built from [checkbox](checkbox.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11665,8 +11665,8 @@ Built from [checkbox](checkbox.md).
 
 > Switch between sibling panels of content under the same heading.
 
-- Import: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add tabs`
+- Import: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add tabs`
 - Id: `tabs`, category navigation
 - Roles: `navigation.local`, also fits `choice.single`, `layout.container`
 - Placement: page, end, start, inspector, overlay
@@ -11736,7 +11736,7 @@ The default value is marked with *.
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `TabsList` in `Tabs`, `TabsTrigger` in `TabsList`, `TabsContent` in `Tabs`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11745,8 +11745,8 @@ The default value is marked with *.
 
 > Enter a list of short free values as removable tags, such as keywords or email addresses.
 
-- Import: `import { TagInput } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add tag-input`
+- Import: `import { TagInput } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add tag-input`
 - Id: `tag-input`, category form
 - Roles: `input.text`, `choice.multi`, also fits `input.pick`
 - Placement: form, inspector, overlay
@@ -11827,7 +11827,7 @@ Built from [chip](chip.md), [field](field.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11836,8 +11836,8 @@ Built from [chip](chip.md), [field](field.md).
 
 > The text section of an inspector: weight and size, line height, letter spacing, alignment, resizing and case.
 
-- Import: `import { TextProperties } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add text-properties`
+- Import: `import { TextProperties } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add text-properties`
 - Id: `text-properties`, category inspector
 - Roles: `property.editor`, `property.panel`
 - Placement: inspector
@@ -11975,7 +11975,7 @@ const labels: TextPropertiesLabels = {
 <TextProperties styleRuns={3} labels={labels} />
 ```
 
-More examples: Notice neutral. Read them with `npx @caustic/cli show text-properties --depth full`.
+More examples: Notice neutral. Read them with `npx @caustic-ui/cli show text-properties --depth full`.
 
 ## Related
 
@@ -11985,7 +11985,7 @@ Built from [button](button.md), [number-field](number-field.md), [picker-trigger
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -11994,8 +11994,8 @@ Built from [button](button.md), [number-field](number-field.md), [picker-trigger
 
 > Enter free text longer than one line in a form, such as a description or a note.
 
-- Import: `import { Textarea } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add textarea`
+- Import: `import { Textarea } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add textarea`
 - Id: `textarea`, category form
 - Roles: `input.text`
 - Placement: form, overlay, end, card
@@ -12082,7 +12082,7 @@ Built from [field](field.md), [input](input.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12091,8 +12091,8 @@ Built from [field](field.md), [input](input.md).
 
 > A grid of theme cards, each a miniature app in the theme's own colours and radius, to pick a theme to preview.
 
-- Import: `import { ThemeGallery, ThemeGalleryItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add theme-gallery`
+- Import: `import { ThemeGallery, ThemeGalleryItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add theme-gallery`
 - Id: `theme-gallery`, category inspector
 - Roles: `choice.single`, `collection.list`, also fits `input.pick`
 - Placement: page, stage, overlay
@@ -12185,7 +12185,7 @@ Theme gallery:
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ThemeGalleryItem` in `ThemeGallery`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12194,8 +12194,8 @@ Theme gallery:
 
 > Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.
 
-- Import: `import { Thinking } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add thinking`
+- Import: `import { Thinking } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add thinking`
 - Id: `thinking`, category agent
 - Roles: `agent.conversation`, `feedback.progress`, also fits `layout.container`
 - Placement: transcript
@@ -12259,7 +12259,7 @@ const thought =
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12268,8 +12268,8 @@ const thought =
 
 > A newest-first history on one spine: checkpoints, a revision to pick, or a feed of who did what.
 
-- Import: `import { Timeline, TimelineItem, TimelineStrong } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add timeline`
+- Import: `import { Timeline, TimelineItem, TimelineStrong } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add timeline`
 - Id: `timeline`, category agent
 - Roles: `agent.plan`, `display.change`, also fits `collection.list`, `choice.single`
 - Placement: end, start, page, card
@@ -12357,14 +12357,14 @@ const checkpoints = ({ selected, running = true }: First = {}) => (
 <Timeline aria-label="Project history">{checkpoints()}</Timeline>
 ```
 
-More examples: Revision history revisions; List activity activity feed. Read them with `npx @caustic/cli show timeline --depth full`.
+More examples: Revision history revisions; List activity activity feed. Read them with `npx @caustic-ui/cli show timeline --depth full`.
 
 ## What to check
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `TimelineItem` in `Timeline`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12373,8 +12373,8 @@ More examples: Revision history revisions; List activity activity feed. Read the
 
 > A short confirmation or error that floats in at the bottom end of the screen and leaves on its own.
 
-- Import: `import { Toast, Toaster, ToastViewport } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add toast`
+- Import: `import { Toast, Toaster, ToastViewport } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add toast`
 - Id: `toast`, category overlay
 - Roles: `feedback.transient`
 - Placement: overlay
@@ -12456,7 +12456,7 @@ Toast failed:
 />
 ```
 
-More examples: Toast tones; Toast variants; Toast icon align; Toast action; Toast dismiss; Toasts. Read them with `npx @caustic/cli show toast --depth full`.
+More examples: Toast tones; Toast variants; Toast icon align; Toast action; Toast dismiss; Toasts. Read them with `npx @caustic-ui/cli show toast --depth full`.
 
 ## Related
 
@@ -12466,7 +12466,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12475,8 +12475,8 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 > A row of icon toggles that keep state: several on at once, like formatting, or one of a few, like alignment.
 
-- Import: `import { ToggleGroup, ToggleGroupItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add toggle-group`
+- Import: `import { ToggleGroup, ToggleGroupItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add toggle-group`
 - Id: `toggle-group`, category form
 - Roles: `choice.multi`, `choice.single`, also fits `property.editor`, `action.group`
 - Placement: toolbar, inspector, overlay
@@ -12572,7 +12572,7 @@ Built from [tooltip](tooltip.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ToggleGroupItem` in `ToggleGroup`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12581,8 +12581,8 @@ Built from [tooltip](tooltip.md).
 
 > A compact before and after list of token changes: the name, the old value and the new value.
 
-- Import: `import { TokenDiff } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add token-diff`
+- Import: `import { TokenDiff } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add token-diff`
 - Id: `token-diff`, category data
 - Roles: `display.change`, `display.token`, also fits `display.code`, `agent.request`
 - Placement: overlay, transcript, card, inspector
@@ -12645,7 +12645,7 @@ export const specimenRows: TokenDiffRow[] = [
 
 ## What to check
 
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12654,8 +12654,8 @@ export const specimenRows: TokenDiffRow[] = [
 
 > One tool the agent ran, shown in the transcript as a single quiet line: running, waiting, done, failed or blocked, opening to its result.
 
-- Import: `import { ToolCall, ToolCallOutput } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add tool-call`
+- Import: `import { ToolCall, ToolCallOutput } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add tool-call`
 - Id: `tool-call`, category agent
 - Roles: `agent.conversation`, `feedback.progress`, also fits `display.code`, `display.status`
 - Placement: transcript, end
@@ -12771,13 +12771,13 @@ States:
 </div>
 ```
 
-More examples: Statuses; Overflow. Read them with `npx @caustic/cli show tool-call --depth full`.
+More examples: Statuses; Overflow. Read them with `npx @caustic-ui/cli show tool-call --depth full`.
 
 ## What to check
 
 - Place each part inside its parent: `ToolCallOutput` in `ToolCall`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12786,8 +12786,8 @@ More examples: Statuses; Overflow. Read them with `npx @caustic/cli show tool-ca
 
 > Name an icon-only control and show its keyboard shortcut on hover or focus.
 
-- Import: `import { Tooltip } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add tooltip`
+- Import: `import { Tooltip } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add tooltip`
 - Id: `tooltip`, category overlay
 - Roles: `overlay.hint`
 - Placement: overlay, toolbar, inline, titlebar
@@ -12867,7 +12867,7 @@ Used by [toggle-group](toggle-group.md).
 
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
 ---
@@ -12876,8 +12876,8 @@ Used by [toggle-group](toggle-group.md).
 
 > The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.
 
-- Import: `import { WellCard, WellCardHeader, WellCardPanel, WellCardFooter } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add well-card`
+- Import: `import { WellCard, WellCardHeader, WellCardPanel, WellCardFooter } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add well-card`
 - Id: `well-card`, category card
 - Roles: `layout.container`, also fits `display.metric`
 - Placement: page, stage, end, start, card
@@ -12983,10 +12983,10 @@ function Usage(props: WellCardProps) {
 </div>
 ```
 
-More examples: Well card sizes; Well card. Read them with `npx @caustic/cli show well-card --depth full`.
+More examples: Well card sizes; Well card. Read them with `npx @caustic-ui/cli show well-card --depth full`.
 
 ## What to check
 
 - Place each part inside its parent: `WellCardHeader` in `WellCard`, `WellCardPanel` in `WellCard`, `WellCardFooter` in `WellCard`.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

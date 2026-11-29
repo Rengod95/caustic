@@ -2,8 +2,8 @@
 
 > A stack of fills or effects on a layer: paints with opacity and visibility, or effects to pick for editing.
 
-- Import: `import { PropertyStack } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add property-stack`
+- Import: `import { PropertyStack } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add property-stack`
 - Id: `property-stack`, category inspector
 - Roles: `property.panel`, `collection.list`
 - Placement: inspector
@@ -189,7 +189,7 @@ const labels: PropertyStackLabels = {
 </div>
 ```
 
-More examples: Effects stack editing effect; Effect section. Read them with `npx @caustic/cli show property-stack --depth full`.
+More examples: Effects stack editing effect; Effect section. Read them with `npx @caustic-ui/cli show property-stack --depth full`.
 
 ## Related
 
@@ -199,5 +199,5 @@ Built from [button](button.md), [color-well](color-well.md), [icon-button](icon-
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

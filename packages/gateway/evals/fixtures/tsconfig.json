@@ -1,5 +1,5 @@
 {
-  // Sample agent answers. Lint reads this so imports from @caustic/react resolve to real types.
+  // Sample agent answers. Lint reads this so imports from @caustic-ui/react resolve to real types.
   // The root typecheck leaves them out on purpose: the bad answers contain mistakes (unknown props) that the eval must score.
   "extends": "../../../../tsconfig.json",
   "include": ["**/*.tsx"]

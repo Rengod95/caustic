@@ -2,8 +2,8 @@
 
 > Pick one or several options from a short set shown at once as a grid of equal tiles, such as an export format or an import source.
 
-- Import: `import { ChoiceTiles, ChoiceTilesItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add choice-tiles`
+- Import: `import { ChoiceTiles, ChoiceTilesItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add choice-tiles`
 - Id: `choice-tiles`, category form
 - Roles: `choice.single`, `choice.multi`, also fits `input.pick`
 - Placement: form, overlay, inspector
@@ -124,5 +124,5 @@ const SourceTiles = (props: P) => (
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ChoiceTilesItem` in `ChoiceTiles`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

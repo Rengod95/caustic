@@ -1,4 +1,4 @@
-import { Card } from '@caustic/react';
+import { Card } from '@caustic-ui/react';
 
 export function Timed({ open }: { open: boolean }) {
   return (

@@ -1,6 +1,6 @@
 // Caustic icons: one import path for every glyph. The set is Solar: Linear for muted and default, Bold for selected.
 //
-//   import { Check, Search } from '@caustic/react/icons'      (inside packages/react: '../../icons/index.ts')
+//   import { Check, Search } from '@caustic-ui/react/icons'      (inside packages/react: '../../icons/index.ts')
 //
 // Names follow lucide (Check, ChevronRight, Trash2...), so the lucide call sites moved without edits. Each icon takes lucide's props
 // (size, className, aria-*, strokeWidth, which is ignored) plus `emphasis` ('muted' | 'default' | 'selected'), also settable for a subtree
@@ -15,7 +15,7 @@ export { customIcon } from './lib/custom.tsx';
 export * from './sets/solar.ts';
 
 // Status and kind marks: the status tone map, the self-drawing check and the plugin kind glyph. All are icons, not components.
-// The animated dot orb (DotOrb, ProgressOrb) is not in this barrel. It has its own subpath, @caustic/react/orbs, so that
+// The animated dot orb (DotOrb, ProgressOrb) is not in this barrel. It has its own subpath, @caustic-ui/react/orbs, so that
 // importing an icon does not pull in the orb animation package.
 export {
   toneMap,

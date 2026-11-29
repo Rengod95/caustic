@@ -2,8 +2,8 @@
 
 > Edit a stroke: its paint, weight and position, dash pattern and line cap, and independent widths per side.
 
-- Import: `import { StrokeEditor } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add stroke-editor`
+- Import: `import { StrokeEditor } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add stroke-editor`
 - Id: `stroke-editor`, category inspector
 - Roles: `property.editor`, also fits `property.panel`
 - Placement: inspector
@@ -111,5 +111,5 @@ Built from [icon-button](icon-button.md), [input](input.md), [number-field](numb
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

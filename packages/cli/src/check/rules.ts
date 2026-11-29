@@ -42,7 +42,7 @@ export const rules: Rule[] = [
   {
     id: 'component-unknown',
     severity: 'error',
-    description: 'A named import from @caustic/react that the catalog does not export.',
+    description: 'A named import from @caustic-ui/react that the catalog does not export.',
   },
   {
     id: 'prop-unknown',

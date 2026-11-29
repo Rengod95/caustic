@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { run } from '../run.ts';
 
 export const CONFIG_FILE = 'caustic.json';
-export const DEFAULT_REGISTRY = 'https://caustic.dev/registry';
+export const DEFAULT_REGISTRY = 'https://rengod95.github.io/caustic/registry';
 
 type InstalledItem = {
   /** The registry version the files came from. */

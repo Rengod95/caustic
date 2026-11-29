@@ -1,5 +1,5 @@
 {
-  "name": "@caustic/cli",
+  "name": "@caustic-ui/cli",
   "version": "0.1.0",
   "description": "caustic: query the Caustic component catalog (list, find, show, roles, recipes, tokens) and check code against it.",
   "license": "MIT",
@@ -27,7 +27,7 @@
     "prepublishOnly": "node -e \"if(!String(process.env.npm_config_user_agent||'').startsWith('pnpm/')){console.error('Publish with pnpm (pnpm publish or pnpm release); npm ships src exports and workspace: ranges.');process.exit(1)}\""
   },
   "dependencies": {
-    "@caustic/catalog": "workspace:*",
+    "@caustic-ui/catalog": "workspace:*",
     "@tailwindcss/node": "4.3.3",
     "typescript": "5.9.3"
   },
@@ -36,11 +36,11 @@
     "@types/node": "26.6.3"
   },
   "peerDependencies": {
-    "@caustic/react": "workspace:^",
+    "@caustic-ui/react": "workspace:^",
     "@modelcontextprotocol/sdk": "1.32.2"
   },
   "peerDependenciesMeta": {
-    "@caustic/react": {
+    "@caustic-ui/react": {
       "optional": true
     },
     "@modelcontextprotocol/sdk": {

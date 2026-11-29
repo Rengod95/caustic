@@ -1,4 +1,4 @@
-import { Card, cn } from '@caustic/react';
+import { Card, cn } from '@caustic-ui/react';
 
 export function Bad({ active }: { active: boolean }) {
   return (

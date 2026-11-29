@@ -1,5 +1,5 @@
 {
-  "name": "@caustic/tokens",
+  "name": "@caustic-ui/tokens",
   "version": "0.1.0",
   "description": "Caustic design tokens: CSS variables, a Tailwind CSS 4 theme, self-hosted fonts and DTCG token files.",
   "license": "MIT",

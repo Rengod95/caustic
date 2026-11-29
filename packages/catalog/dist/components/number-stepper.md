@@ -2,8 +2,8 @@
 
 > A numeric field with − and + buttons around a centred value, such as a form quantity or a zoom level. step sets what each press changes.
 
-- Import: `import { NumberStepper } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add number-stepper`
+- Import: `import { NumberStepper } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add number-stepper`
 - Id: `number-stepper`, category inspector
 - Roles: `input.number`, `canvas.control`, also fits `action.group`
 - Placement: form, toolbar, canvas, titlebar, inline
@@ -122,7 +122,7 @@ Step:
 </div>
 ```
 
-More examples: Percent. Read them with `npx @caustic/cli show number-stepper --depth full`.
+More examples: Percent. Read them with `npx @caustic-ui/cli show number-stepper --depth full`.
 
 ## Related
 
@@ -133,5 +133,5 @@ Built from [field](field.md), [input](input.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

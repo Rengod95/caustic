@@ -2,8 +2,8 @@
 
 > Fold a long page, FAQ or settings group into titled sections that open in place.
 
-- Import: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Disclosure } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add accordion`
+- Import: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Disclosure } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add accordion`
 - Id: `accordion`, category structure
 - Roles: `layout.container`, also fits `property.panel`, `navigation.local`
 - Placement: page, form, inspector, end
@@ -115,11 +115,11 @@ Flush:
 </Accordion>
 ```
 
-More examples: Separated. Read them with `npx @caustic/cli show accordion --depth full`.
+More examples: Separated. Read them with `npx @caustic-ui/cli show accordion --depth full`.
 
 ## What to check
 
 - Place each part inside its parent: `AccordionItem` in `Accordion`, `AccordionTrigger` in `AccordionItem`, `AccordionContent` in `AccordionItem`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

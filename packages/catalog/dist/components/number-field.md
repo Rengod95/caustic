@@ -2,8 +2,8 @@
 
 > The value field for numbers: scrub the label, step with arrows, commit on Enter, with empty, locked, read-only and invalid states.
 
-- Import: `import { NumberField } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add number-field`
+- Import: `import { NumberField } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add number-field`
 - Id: `number-field`, category inspector
 - Roles: `input.number`, `property.editor`, also fits `input.text`
 - Placement: inspector, form, toolbar, inline
@@ -151,5 +151,5 @@ Used by [auto-layout](auto-layout.md), [color-picker](color-picker.md), [corner-
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

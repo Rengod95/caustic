@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { promptFor } from '@caustic/catalog';
+import { promptFor } from '@caustic-ui/catalog';
 import { causticBlock } from '../src/client.ts';
 import { planFor, planLines } from '../src/plan.ts';
 import { testCatalog } from './check/cli.ts';
@@ -37,7 +37,7 @@ void describe('generated markdown', () => {
     assert.match(txt, /## For agents/);
     assert.match(txt, /Do not guess names/);
     assert.match(txt, /\(components\/button\.md\)/);
-    assert.match(txt, /npx @caustic\/cli check/);
+    assert.match(txt, /npx @caustic-ui\/cli check/);
   });
   void it('DESIGN.md has front matter and the sections in order', () => {
     const md = readFileSync(join(dist, 'DESIGN.md'), 'utf8');
@@ -65,8 +65,8 @@ void describe('caustic prompt', () => {
   void it('names both install paths, the rules and the checks', () => {
     const p = promptFor(catalog, 'button');
     assert.equal(p?.kind, 'component');
-    assert.match(p?.text ?? '', /npm install @caustic\/react/);
-    assert.match(p?.text ?? '', /npx @caustic\/cli add button/);
+    assert.match(p?.text ?? '', /npm install @caustic-ui\/react/);
+    assert.match(p?.text ?? '', /npx @caustic-ui\/cli add button/);
     assert.match(p?.text ?? '', /## Do not change/);
     assert.match(p?.text ?? '', /## Check before you finish/);
     assert.match(p?.text ?? '', /source is not included/);
@@ -82,13 +82,13 @@ void describe('caustic prompt', () => {
     const r = run('prompt', 'agent-session');
     assert.equal(r.status, 0, r.stderr);
     assert.match(r.stdout, /## Layout/);
-    assert.match(r.stdout, /npx @caustic\/cli add recipe-agent-session\n/);
+    assert.match(r.stdout, /npx @caustic-ui\/cli add recipe-agent-session\n/);
     assert.equal(run('prompt', 'nope').status, 1);
   });
 });
 
 void describe('generated text', () => {
-  void it('never tells the reader to run the bare bin name through npx, which fetches an unrelated package; it names @caustic/cli', () => {
+  void it('never tells the reader to run the bare bin name through npx, which fetches an unrelated package; it names @caustic-ui/cli', () => {
     const bareBinCommand = ['npx', 'caustic'].join(' ');
     const texts = [
       promptFor(catalog, 'button')?.text ?? '',
@@ -99,17 +99,17 @@ void describe('generated text', () => {
     ];
     const bare = new RegExp(`${bareBinCommand}\\b`);
     for (const t of texts) assert.ok(!bare.test(t), `found "${bareBinCommand}" in generated text`);
-    assert.match(texts[0] ?? '', /npx @caustic\/cli add button/);
-    assert.match(texts[1] ?? '', /npx @caustic\/cli add recipe-agent-session/);
+    assert.match(texts[0] ?? '', /npx @caustic-ui\/cli add button/);
+    assert.match(texts[1] ?? '', /npx @caustic-ui\/cli add recipe-agent-session/);
     assert.match(
       texts[4] ?? '',
-      /npx -y -p @caustic\/cli -p @modelcontextprotocol\/sdk@1\.32\.2 caustic mcp/,
+      /npx -y -p @caustic-ui\/cli -p @modelcontextprotocol\/sdk@1\.32\.2 caustic mcp/,
     );
   });
 });
 
 void describe('caustic docs', () => {
-  void it('prints each bundled doc as it is in @caustic/catalog', () => {
+  void it('prints each bundled doc as it is in @caustic-ui/catalog', () => {
     for (const [name, file] of [
       ['guide', 'guide.md'],
       ['tokens', 'tokens.md'],
@@ -139,7 +139,7 @@ void describe('caustic info and tokens --values', () => {
     const info = JSON.parse(r.stdout);
     assert.match(info.catalog.digest, /^sha256:[0-9a-f]{64}$/);
     assert.equal(info.catalog.components, Object.keys(catalog.components).length);
-    assert.ok('@caustic/react' in info.packages);
+    assert.ok('@caustic-ui/react' in info.packages);
     assert.ok(info.tokens.semanticTokens > 50);
   });
   void it('tokens --values lists light and dark values with the use', () => {

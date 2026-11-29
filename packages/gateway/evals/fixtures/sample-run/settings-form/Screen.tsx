@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Checkbox, Field, Input, Select, SelectOption, Textarea } from '@caustic/react';
+import { Button, Checkbox, Field, Input, Select, SelectOption, Textarea } from '@caustic-ui/react';
 
 export function SettingsForm() {
   const [displayName, setDisplayName] = useState('Mina Kang');

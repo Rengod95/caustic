@@ -1,6 +1,6 @@
 # Icon notices
 
-`@caustic/react/icons` draws its glyphs from the Solar set (third-party, below) plus a few caustic-drawn glyphs for names Solar does not cover.
+`@caustic-ui/react/icons` draws its glyphs from the Solar set (third-party, below) plus a few caustic-drawn glyphs for names Solar does not cover.
 
 ## Solar Icons
 

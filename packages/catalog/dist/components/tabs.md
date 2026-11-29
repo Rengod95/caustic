@@ -2,8 +2,8 @@
 
 > Switch between sibling panels of content under the same heading.
 
-- Import: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add tabs`
+- Import: `import { Tabs, TabsList, TabsTrigger, TabsContent } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add tabs`
 - Id: `tabs`, category navigation
 - Roles: `navigation.local`, also fits `choice.single`, `layout.container`
 - Placement: page, end, start, inspector, overlay
@@ -73,5 +73,5 @@ The default value is marked with *.
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `TabsList` in `Tabs`, `TabsTrigger` in `TabsList`, `TabsContent` in `Tabs`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -2,8 +2,8 @@
 
 > Pin a frame to its parent with a box of pins and two matching selects, plus a note on what resizing will do.
 
-- Import: `import { ConstraintsControl } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add constraints-control`
+- Import: `import { ConstraintsControl } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add constraints-control`
 - Id: `constraints-control`, category inspector
 - Roles: `property.editor`, also fits `choice.single`
 - Placement: inspector
@@ -123,5 +123,5 @@ Built from [picker-trigger](picker-trigger.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

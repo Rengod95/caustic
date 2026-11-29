@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "generatedFrom": "@caustic/react 0.1.0, @caustic/tokens 0.1.0",
+  "generatedFrom": "@caustic-ui/react 0.1.0, @caustic-ui/tokens 0.1.0",
   "roles": {
     "action.primary": {
       "description": "The main thing to do in a region: submit, run, create, apply.",
@@ -821,7 +821,7 @@
       "guidance": [
         "type=\"single\" suits FAQ-style reading; type=\"multiple\" suits settings groups people compare."
       ],
-      "import": "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Disclosure } from '@caustic/react';",
+      "import": "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent, Disclosure } from '@caustic-ui/react';",
       "exports": [
         "Accordion",
         "AccordionItem",
@@ -1432,7 +1432,7 @@
         "Pass nodes in run order; a call that matches no step stays where it ran and reads as unassigned.",
         "Only live work shimmers, so a finished run shows no active step and no worker line."
       ],
-      "import": "import { ActivityTree } from '@caustic/react';",
+      "import": "import { ActivityTree } from '@caustic-ui/react';",
       "exports": [
         "ActivityTree"
       ],
@@ -1882,7 +1882,7 @@
         "Once a proposal is built, replace it with the Plan or collapse it; keep the pending look for open requests.",
         "When \"always\" grants more than this one call, say the scope in the subtitle."
       ],
-      "import": "import { AgentRequest, AgentRequestCount, AgentRequestProse, AgentRequestSummary } from '@caustic/react';",
+      "import": "import { AgentRequest, AgentRequestCount, AgentRequestProse, AgentRequestSummary } from '@caustic-ui/react';",
       "exports": [
         "AgentRequest",
         "AgentRequestCount",
@@ -2436,7 +2436,7 @@
       "guidance": [
         "A dismissible alert needs dismissLabel; the dismiss button has no name otherwise."
       ],
-      "import": "import { Alert } from '@caustic/react';",
+      "import": "import { Alert } from '@caustic-ui/react';",
       "exports": [
         "Alert",
         "alertVariants"
@@ -2761,7 +2761,7 @@
       "guidance": [
         "List names from the token itself to its primitive; the last item is drawn as the resolved value."
       ],
-      "import": "import { AliasChain } from '@caustic/react';",
+      "import": "import { AliasChain } from '@caustic-ui/react';",
       "exports": [
         "AliasChain",
         "aliasChainVariants",
@@ -2952,7 +2952,7 @@
         "Set orientation to the frame flow so the glyph in the chosen cell runs along the main axis.",
         "It also reads well as an anchor or origin picker wherever the choice is one of nine positions."
       ],
-      "import": "import { AlignmentPad } from '@caustic/react';",
+      "import": "import { AlignmentPad } from '@caustic-ui/react';",
       "exports": [
         "AlignmentPad",
         "isAlignmentPosition",
@@ -3308,7 +3308,7 @@
         "It shows no number; put a NumberField with a ° unit beside it for the exact value.",
         "0° points up and angles grow clockwise, as in CSS gradients rather than math atan2."
       ],
-      "import": "import { AngleDial } from '@caustic/react';",
+      "import": "import { AngleDial } from '@caustic-ui/react';",
       "exports": [
         "AngleDial"
       ],
@@ -3628,7 +3628,7 @@
         "Put actions in a Menu in the trailing slot; the Menu owns its open state. Nothing interactive goes inside the tile target.",
         "Put marks and status in the trailing and meta slots, and say the state in text as well as colour."
       ],
-      "import": "import { AppTile } from '@caustic/react';",
+      "import": "import { AppTile } from '@caustic-ui/react';",
       "exports": [
         "AppTile",
         "appTileFace",
@@ -3888,7 +3888,7 @@
         "Place it inside an InspectorSection. It brings no heading or panel frame of its own.",
         "Pass rows it does not cover (justify, direction, reverse order) as children."
       ],
-      "import": "import { AutoLayout } from '@caustic/react';",
+      "import": "import { AutoLayout } from '@caustic-ui/react';",
       "exports": [
         "AutoLayout",
         "defaultAutoLayout",
@@ -4427,7 +4427,7 @@
         "People get identity colours; the spectrum core is for the agent.",
         "Overlapping stacks touch without a ring; give the stack its own gap when it needs separation."
       ],
-      "import": "import { Avatar } from '@caustic/react';",
+      "import": "import { Avatar } from '@caustic-ui/react';",
       "exports": [
         "Avatar"
       ],
@@ -4774,7 +4774,7 @@
         "Say in the label when an agent made or did something; a badge takes no agent colour.",
         "It is not interactive; wrap it in a button when it must be clickable."
       ],
-      "import": "import { Badge } from '@caustic/react';",
+      "import": "import { Badge } from '@caustic-ui/react';",
       "exports": [
         "Badge",
         "badgeLeadVariants",
@@ -5169,7 +5169,7 @@
         "Compose the trail from items, an ellipsis and the current page; the separators are added for you.",
         "Collapse a long middle path into the ellipsis control rather than truncating labels."
       ],
-      "import": "import { Breadcrumb, BreadcrumbItem, BreadcrumbEllipsis, BreadcrumbCurrent } from '@caustic/react';",
+      "import": "import { Breadcrumb, BreadcrumbItem, BreadcrumbEllipsis, BreadcrumbCurrent } from '@caustic-ui/react';",
       "exports": [
         "Breadcrumb",
         "BreadcrumbItem",
@@ -5548,7 +5548,7 @@
         "The main action is a neutral solid button (ink); keep to one per view.",
         "An agent action is an ordinary button; the agent shows its presence with its own light."
       ],
-      "import": "import { Button } from '@caustic/react';",
+      "import": "import { Button } from '@caustic-ui/react';",
       "exports": [
         "Button",
         "buttonVariants"
@@ -5920,7 +5920,7 @@
         "Nothing stays pressed: each item fires its own action.",
         "Only direct Button and IconButton children take the group size; a wrapped item keeps its own."
       ],
-      "import": "import { ButtonGroup, ButtonGroupSeparator } from '@caustic/react';",
+      "import": "import { ButtonGroup, ButtonGroupSeparator } from '@caustic-ui/react';",
       "exports": [
         "ButtonGroup",
         "ButtonGroupSeparator",
@@ -6169,7 +6169,7 @@
         "Dates and months are ISO strings (YYYY-MM-DD, YYYY-MM); convert Date objects before passing them in.",
         "The panel floats: it reads best over the stage or inside a popover, not flat on a page."
       ],
-      "import": "import { Calendar } from '@caustic/react';",
+      "import": "import { Calendar } from '@caustic-ui/react';",
       "exports": [
         "Calendar",
         "calendarVariants"
@@ -6670,7 +6670,7 @@
       "guidance": [
         "Set author=\"agent\" for agent comments so the two authors read apart on the canvas."
       ],
-      "import": "import { CanvasComment, CanvasCommentBubble } from '@caustic/react';",
+      "import": "import { CanvasComment, CanvasCommentBubble } from '@caustic-ui/react';",
       "exports": [
         "CanvasComment",
         "CanvasCommentBubble",
@@ -7138,7 +7138,7 @@
       "guidance": [
         "Draw guides only while they apply (dragging, measuring); user guides stay until removed."
       ],
-      "import": "import { CanvasGuide } from '@caustic/react';",
+      "import": "import { CanvasGuide } from '@caustic-ui/react';",
       "exports": [
         "CanvasGuide",
         "canvasGuideVariants",
@@ -7419,7 +7419,7 @@
       "guidance": [
         "Render three: a horizontal strip, a vertical strip and the corner block where they meet."
       ],
-      "import": "import { CanvasRuler } from '@caustic/react';",
+      "import": "import { CanvasRuler } from '@caustic-ui/react';",
       "exports": [
         "CanvasRuler",
         "canvasRulerVariants",
@@ -7680,7 +7680,7 @@
       "guidance": [
         "Positions are px from a positioned host; give the host an explicit size, since every overlay is absolute."
       ],
-      "import": "import { CanvasSelection, CanvasSelectionLabel } from '@caustic/react';",
+      "import": "import { CanvasSelection, CanvasSelectionLabel } from '@caustic-ui/react';",
       "exports": [
         "CanvasSelection",
         "CanvasSelectionLabel",
@@ -8085,7 +8085,7 @@
         "Pass maxWidth to hold a long description near 60 characters; leave it off a one-line label.",
         "For error text that appears after an action fails, pass role=\"alert\"; it keeps the same caption colour."
       ],
-      "import": "import { Caption } from '@caustic/react';",
+      "import": "import { Caption } from '@caustic-ui/react';",
       "exports": [
         "Caption"
       ],
@@ -8280,7 +8280,7 @@
         "shadow=\"md\" lifts a card over a stage; content an agent produced stays a neutral card and names its author in the text.",
         "The root sets the inset and the gap between sections; parts carry no outer padding."
       ],
-      "import": "import { Card, CardHeader, CardIcon, CardHeading, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic/react';",
+      "import": "import { Card, CardHeader, CardIcon, CardHeading, CardTitle, CardDescription, CardTrailing, CardBody, CardFooter, CardMeta, CardSpacer } from '@caustic-ui/react';",
       "exports": [
         "Card",
         "CardHeader",
@@ -8834,7 +8834,7 @@
       "guidance": [
         "Values read as machine text; colour values can carry a small swatch so a change is seen at a glance."
       ],
-      "import": "import { ChangeDetail, ChangeDetailItem } from '@caustic/react';",
+      "import": "import { ChangeDetail, ChangeDetailItem } from '@caustic-ui/react';",
       "exports": [
         "ChangeDetail",
         "ChangeDetailItem"
@@ -9159,7 +9159,7 @@
       "guidance": [
         "The value is always OKLCH; HSL and hex edits clamp into sRGB, so out-of-gamut colours move when edited there."
       ],
-      "import": "import { ChannelSlider } from '@caustic/react';",
+      "import": "import { ChannelSlider } from '@caustic-ui/react';",
       "exports": [
         "ChannelSlider"
       ],
@@ -9546,7 +9546,7 @@
       "guidance": [
         "Use the mixed state on a parent checkbox when only some of its children are checked."
       ],
-      "import": "import { Checkbox } from '@caustic/react';",
+      "import": "import { Checkbox } from '@caustic-ui/react';",
       "exports": [
         "Checkbox",
         "checkboxVariants",
@@ -9834,7 +9834,7 @@
         "Make a chip either a toggle or removable; a remove control inside a pressable chip is nested interaction.",
         "The rounded surface form suits removable references; the pill form suits filters, quick options and toggles."
       ],
-      "import": "import { Chip } from '@caustic/react';",
+      "import": "import { Chip } from '@caustic-ui/react';",
       "exports": [
         "Chip",
         "chipVariants"
@@ -10265,7 +10265,7 @@
         "answer (the default) fits an agent question; card fits 2 to 4 options with a sentence or a price. For a grid of short options use ChoiceTiles.",
         "The answer layout applies on selection; there is no submit step."
       ],
-      "import": "import { ChoiceGroup, ChoiceGroupItem } from '@caustic/react';",
+      "import": "import { ChoiceGroup, ChoiceGroupItem } from '@caustic-ui/react';",
       "exports": [
         "ChoiceGroup",
         "ChoiceGroupItem",
@@ -10824,7 +10824,7 @@
         "Tiles fit a few short options; give them three columns or fewer in narrow columns.",
         "Keep every tile of one grid the same kind: all with an icon or all with a caption."
       ],
-      "import": "import { ChoiceTiles, ChoiceTilesItem } from '@caustic/react';",
+      "import": "import { ChoiceTiles, ChoiceTilesItem } from '@caustic-ui/react';",
       "exports": [
         "ChoiceTiles",
         "ChoiceTilesItem",
@@ -11327,7 +11327,7 @@
       "guidance": [
         "Inside a hunk put removed lines before added ones; removed lines carry the old number, others the new one."
       ],
-      "import": "import { CodeDiff, CodeDiffComment, CodeDiffHunk, CodeDiffLine, CodeDiffToken } from '@caustic/react';",
+      "import": "import { CodeDiff, CodeDiffComment, CodeDiffHunk, CodeDiffLine, CodeDiffToken } from '@caustic-ui/react';",
       "exports": [
         "CodeDiff",
         "CodeDiffComment",
@@ -11931,7 +11931,7 @@
         "Open it from a ColorWell or PaintWell; inside a popover of your own use embedded so the chrome does not stack.",
         "Use commitMode \"release\" so one drag on the plane or a slider is one undo step."
       ],
-      "import": "import { ColorPicker, ColorPickerPopover, ColorPickerPlane, ColorPickerSwatches } from '@caustic/react';",
+      "import": "import { ColorPicker, ColorPickerPopover, ColorPickerPlane, ColorPickerSwatches } from '@caustic-ui/react';",
       "exports": [
         "ColorPicker",
         "ColorPickerPopover",
@@ -13102,7 +13102,7 @@
       "guidance": [
         "Colours are runtime data passed as props, never as class names; tiles read best in a grid."
       ],
-      "import": "import { ColorTile } from '@caustic/react';",
+      "import": "import { ColorTile } from '@caustic-ui/react';",
       "exports": [
         "ColorTile"
       ],
@@ -13360,7 +13360,7 @@
       "guidance": [
         "The paint is data: pass any CSS colour or gradient, not a theme token, so user colours show exactly."
       ],
-      "import": "import { ColorWell } from '@caustic/react';",
+      "import": "import { ColorWell } from '@caustic-ui/react';",
       "exports": [
         "ColorWell",
         "colorWellVariants"
@@ -13597,7 +13597,7 @@
         "popup mode keeps the field compact for inspector rows and toolbars; inline mode suits forms.",
         "Options can carry a leading swatch, icon or tile, a description and a badge before you reach for renderOption."
       ],
-      "import": "import { Combobox, ComboboxOption, ComboboxRow, ComboboxTile } from '@caustic/react';",
+      "import": "import { Combobox, ComboboxOption, ComboboxRow, ComboboxTile } from '@caustic-ui/react';",
       "exports": [
         "Combobox",
         "ComboboxOption",
@@ -14428,7 +14428,7 @@
         "Pass shortcut=\"mod+k\" to bind the global key; the shortcut on each command is only displayed, bind its key yourself.",
         "Group commands under short headings; the search filters across groups."
       ],
-      "import": "import { CommandPalette } from '@caustic/react';",
+      "import": "import { CommandPalette } from '@caustic-ui/react';",
       "exports": [
         "CommandPalette",
         "matchesShortcut"
@@ -14667,7 +14667,7 @@
         "Put ComposerImage thumbnails and Chip size sm file chips in context; they render inside the box above the text.",
         "A controlled composer is not cleared on submit; clear the value yourself in onSubmit."
       ],
-      "import": "import { Composer, ComposerChip, ComposerImage } from '@caustic/react';",
+      "import": "import { Composer, ComposerChip, ComposerImage } from '@caustic-ui/react';",
       "exports": [
         "Composer",
         "ComposerChip",
@@ -15208,7 +15208,7 @@
       "guidance": [
         "Write the note in plain words for the current value; it is what makes the choice understandable."
       ],
-      "import": "import { ConstraintsControl } from '@caustic/react';",
+      "import": "import { ConstraintsControl } from '@caustic-ui/react';",
       "exports": [
         "ConstraintsControl",
         "constraintsControlVariants"
@@ -15577,7 +15577,7 @@
         "It has no surface of its own; place it in a Card, a popover or a panel section.",
         "The chart always has 12 round columns; pad earlier sessions with empty rounds."
       ],
-      "import": "import { ContextAnalytics, ContextAnalyticsRound, ContextAnalyticsSegment } from '@caustic/react';",
+      "import": "import { ContextAnalytics, ContextAnalyticsRound, ContextAnalyticsSegment } from '@caustic-ui/react';",
       "exports": [
         "ContextAnalytics",
         "ContextAnalyticsRound",
@@ -16063,7 +16063,7 @@
         "onCopy runs with the text on every copy, and the text also goes to the clipboard where the API is available.",
         "Pass a translated copiedLabel: it names the button after a copy and is the text the status region announces."
       ],
-      "import": "import { CopyLine, CodeBlock } from '@caustic/react';",
+      "import": "import { CopyLine, CodeBlock } from '@caustic-ui/react';",
       "exports": [
         "CopyLine",
         "CodeBlock",
@@ -16443,7 +16443,7 @@
       "guidance": [
         "Typing in the radius field sets all four corners. While the corners differ, set mixed.radius to true."
       ],
-      "import": "import { CornerRadius } from '@caustic/react';",
+      "import": "import { CornerRadius } from '@caustic-ui/react';",
       "exports": [
         "CornerRadius",
         "cornerRadiusVariants"
@@ -16908,7 +16908,7 @@
         "Values are ISO date strings; the trigger formats them in English, as in Oct 8 – Oct 14, 2026.",
         "In range mode the panel stays open between the start and the end; a shortcut sets both at once."
       ],
-      "import": "import { DatePicker } from '@caustic/react';",
+      "import": "import { DatePicker } from '@caustic-ui/react';",
       "exports": [
         "DatePicker"
       ],
@@ -17305,7 +17305,7 @@
         "A destructive confirm (title, description and footer buttons) says in its description how to undo.",
         "The compact form fits a two-line decision; pass title for a form with a header, body and several actions."
       ],
-      "import": "import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@caustic/react';",
+      "import": "import { Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@caustic-ui/react';",
       "exports": [
         "Dialog",
         "DialogBody",
@@ -17930,7 +17930,7 @@
       "guidance": [
         "About 360px tall (a 280px graph and one field); it never scrolls itself."
       ],
-      "import": "import { EasingCurve } from '@caustic/react';",
+      "import": "import { EasingCurve } from '@caustic-ui/react';",
       "exports": [
         "EasingCurve",
         "easingCurveVariants"
@@ -18322,7 +18322,7 @@
         "Say why it is empty, then give the next step; keep to one primary action.",
         "On a blank canvas, pair the icon mark with a short prompt that asks what to make."
       ],
-      "import": "import { EmptyState } from '@caustic/react';",
+      "import": "import { EmptyState } from '@caustic-ui/react';",
       "exports": [
         "EmptyState",
         "emptyStateVariants",
@@ -18678,7 +18678,7 @@
         "Errors say what to fix; a success message confirms in one short line.",
         "Use multiControl to label a set of controls such as OTP cells or radios."
       ],
-      "import": "import { Field } from '@caustic/react';",
+      "import": "import { Field } from '@caustic-ui/react';",
       "exports": [
         "Field"
       ],
@@ -19083,7 +19083,7 @@
         "It reports the chosen files; the app uploads them and feeds back each row with its status and progress.",
         "Write the allowed formats and size limit inside the drop zone; a failed row says why and offers Remove."
       ],
-      "import": "import { FileUpload } from '@caustic/react';",
+      "import": "import { FileUpload } from '@caustic-ui/react';",
       "exports": [
         "FileUpload"
       ],
@@ -19443,7 +19443,7 @@
         "Use lg for the main tool capsule, md for canvas option toggles, and sm for a contextual bar above a selection.",
         "Use orientation=\"vertical\" for a dock along the canvas edge; keep the zoom NumberStepper in horizontal bars."
       ],
-      "import": "import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator } from '@caustic/react';",
+      "import": "import { FloatingBar, FloatingBarGroup, FloatingBarItem, FloatingBarSeparator } from '@caustic-ui/react';",
       "exports": [
         "FloatingBar",
         "FloatingBarGroup",
@@ -19871,7 +19871,7 @@
       "guidance": [
         "Axes come from your font data; list only those the face actually supports. OpenType feature toggles are not part of it: compose Switch yourself."
       ],
-      "import": "import { FontOptions } from '@caustic/react';",
+      "import": "import { FontOptions } from '@caustic-ui/react';",
       "exports": [
         "FontOptions",
         "fontOptionsVariants"
@@ -20135,7 +20135,7 @@
       "guidance": [
         "Use kind=\"frame\" for the quieter label of a frame referenced in comments or review."
       ],
-      "import": "import { FrameLabel } from '@caustic/react';",
+      "import": "import { FrameLabel } from '@caustic-ui/react';",
       "exports": [
         "FrameLabel",
         "frameLabelVariants",
@@ -20447,7 +20447,7 @@
       "guidance": [
         "Use commitMode \"release\" so a drag on the preview, strip or dial is one undo step."
       ],
-      "import": "import { GradientEditor, GradientEditorStrip } from '@caustic/react';",
+      "import": "import { GradientEditor, GradientEditorStrip } from '@caustic-ui/react';",
       "exports": [
         "GradientEditor",
         "GradientEditorStrip"
@@ -21232,7 +21232,7 @@
         }
       ],
       "guidance": [],
-      "import": "import { GridTracks } from '@caustic/react';",
+      "import": "import { GridTracks } from '@caustic-ui/react';",
       "exports": [
         "GridTracks",
         "gridTracksVariants"
@@ -21572,7 +21572,7 @@
         "Always give it a label, and wrap it in a Tooltip so the name and any shortcut can be found.",
         "variant=\"solid\" radius=\"full\" size=\"sm\" is the send button of a text area or composer."
       ],
-      "import": "import { IconButton } from '@caustic/react';",
+      "import": "import { IconButton } from '@caustic-ui/react';",
       "exports": [
         "IconButton",
         "iconButtonVariants"
@@ -21953,7 +21953,7 @@
         "Put the label, hint and error in a Field around it; the input itself shows one danger edge only.",
         "For a hex colour use prefix=\"#\" (or a swatch) with uppercase digits; the useHexInput hook holds the draft and commit."
       ],
-      "import": "import { Input } from '@caustic/react';",
+      "import": "import { Input } from '@caustic-ui/react';",
       "exports": [
         "Input"
       ],
@@ -22264,7 +22264,7 @@
       "guidance": [
         "The selector calls onPick to open the token picker. Pass options instead to get a combobox per property."
       ],
-      "import": "import { InspectorBindings, InspectorBindingsRow } from '@caustic/react';",
+      "import": "import { InspectorBindings, InspectorBindingsRow } from '@caustic-ui/react';",
       "exports": [
         "InspectorBindings",
         "InspectorBindingsRow",
@@ -22726,7 +22726,7 @@
       "guidance": [
         "Use one Kbd per chord, as in <Kbd>⌘K</Kbd>, rather than one per key."
       ],
-      "import": "import { Kbd } from '@caustic/react';",
+      "import": "import { Kbd } from '@caustic-ui/react';",
       "exports": [
         "Kbd"
       ],
@@ -22989,7 +22989,7 @@
         "Render only rows whose ancestors are expanded; filtering is yours, the tree shows what it is given.",
         "The tree reports moves, hides and locks through events; apply them to your data."
       ],
-      "import": "import { LayerTree, LayerTreeItem } from '@caustic/react';",
+      "import": "import { LayerTree, LayerTreeItem } from '@caustic-ui/react';",
       "exports": [
         "LayerTree",
         "LayerTreeItem",
@@ -23656,7 +23656,7 @@
         "Use grouped for a settings form. Use opaque for an inspector collection that ends with an add row.",
         "It is an inline surface; floating lists belong to Menu and Select."
       ],
-      "import": "import { List, ListRow, ListGroup, ListGroupHeading, ListGroupFooter, ListAddRow, ListRowIndicator, ListRowHandle, ListRowTray } from '@caustic/react';",
+      "import": "import { List, ListRow, ListGroup, ListGroupHeading, ListGroupFooter, ListAddRow, ListRowIndicator, ListRowHandle, ListRowTray } from '@caustic-ui/react';",
       "exports": [
         "List",
         "ListRow",
@@ -24722,7 +24722,7 @@
       "guidance": [
         "Use code for IDs and other machine values; copyValue adds the copy button on hover."
       ],
-      "import": "import { ListDescription, ListDescriptionRow } from '@caustic/react';",
+      "import": "import { ListDescription, ListDescriptionRow } from '@caustic-ui/react';",
       "exports": [
         "ListDescription",
         "ListDescriptionRow",
@@ -25102,7 +25102,7 @@
         "Use tone danger for a destructive row such as delete or leave; its title and icon take the danger colour.",
         "Mark the current row with selected: it sets aria-current and keeps its fill under the pointer."
       ],
-      "import": "import { ListRowButton } from '@caustic/react';",
+      "import": "import { ListRowButton } from '@caustic-ui/react';",
       "exports": [
         "ListRowButton"
       ],
@@ -25461,7 +25461,7 @@
         "The ring fits inline, in toolbars or while a region loads; the bar fits long tasks with no known length.",
         "Inside a control, mark it decorative and let the control carry aria-busy."
       ],
-      "import": "import { LoadingIndicator } from '@caustic/react';",
+      "import": "import { LoadingIndicator } from '@caustic-ui/react';",
       "exports": [
         "LoadingIndicator"
       ],
@@ -25691,7 +25691,7 @@
       "guidance": [
         "Destructive items sit last, below a separator, and name the outcome (Delete theme)."
       ],
-      "import": "import { Menu, MenuItem, MenuHeading, MenuGroup, MenuSeparator } from '@caustic/react';",
+      "import": "import { Menu, MenuItem, MenuHeading, MenuGroup, MenuSeparator } from '@caustic-ui/react';",
       "exports": [
         "Menu",
         "MenuItem",
@@ -26165,7 +26165,7 @@
         "Place Thinking as its own component between the person message and the agent reply.",
         "Write inline code in agent prose with MessageCode so it takes the mono voice."
       ],
-      "import": "import { Message, MessageCode } from '@caustic/react';",
+      "import": "import { Message, MessageCode } from '@caustic-ui/react';",
       "exports": [
         "Message",
         "MessageCode",
@@ -26523,7 +26523,7 @@
         "Keep icons consistent: every top-level item has one, or none does.",
         "In sessions, only running shows the agent orb; review means a person must act."
       ],
-      "import": "import { NavList, NavListGroup, NavListItem, NavListSubItem } from '@caustic/react';",
+      "import": "import { NavList, NavListGroup, NavListItem, NavListSubItem } from '@caustic-ui/react';",
       "exports": [
         "NavList",
         "NavListGroup",
@@ -27232,7 +27232,7 @@
         "Nothing shows around the number by default. Use suffix for a unit or symbol (\"px\", \"%\", \"°\", an icon) and prefix for leading content.",
         "When the values in a selection differ, pass value null and a placeholder. While a write is in flight, pass readOnly."
       ],
-      "import": "import { NumberField } from '@caustic/react';",
+      "import": "import { NumberField } from '@caustic-ui/react';",
       "exports": [
         "NumberField",
         "numberFieldVariants",
@@ -27705,7 +27705,7 @@
         "For zoom, pass parsePercent and formatPercent as parse and formatValue, name the buttons with decrementLabel and incrementLabel, and use ghost in a FloatingBar.",
         "For a selection whose values differ pass value null and a placeholder; for a write in flight pass readOnly."
       ],
-      "import": "import { NumberStepper } from '@caustic/react';",
+      "import": "import { NumberStepper } from '@caustic-ui/react';",
       "exports": [
         "NumberStepper",
         "numberStepperVariants",
@@ -28092,7 +28092,7 @@
         "Put where the code was sent and when it can be resent in the Field hint under the group.",
         "Mark every cell invalid together and keep the message in the Field, not inside a cell."
       ],
-      "import": "import { OtpInput } from '@caustic/react';",
+      "import": "import { OtpInput } from '@caustic-ui/react';",
       "exports": [
         "OtpInput"
       ],
@@ -28458,7 +28458,7 @@
         }
       ],
       "guidance": [],
-      "import": "import { Pagination } from '@caustic/react';",
+      "import": "import { Pagination } from '@caustic-ui/react';",
       "exports": [
         "Pagination",
         "paginationVariants"
@@ -28788,7 +28788,7 @@
         "Alpha here is the color alpha. Layer or paint opacity belongs to PropertyStack or StrokeEditor.",
         "Pressing the well asks your code to open the color picker. The component does not open one itself."
       ],
-      "import": "import { PaintWell } from '@caustic/react';",
+      "import": "import { PaintWell } from '@caustic-ui/react';",
       "exports": [
         "PaintWell"
       ],
@@ -29343,7 +29343,7 @@
         "It has no popup logic: pass aria-haspopup, aria-expanded and the open handler, or use asChild under a trigger.",
         "variant=\"soft\" is the sunken well of an inspector row; the other variants are the form field look."
       ],
-      "import": "import { PickerTrigger, PickerTriggerChevron } from '@caustic/react';",
+      "import": "import { PickerTrigger, PickerTriggerChevron } from '@caustic-ui/react';",
       "exports": [
         "PickerTrigger",
         "PickerTriggerChevron",
@@ -29699,7 +29699,7 @@
         "List violations first and passes last.",
         "PolicyFindingsSummary and PolicyFindingsList are separate parts: render only the counts, only the list, or both inside PolicyFindings."
       ],
-      "import": "import { PolicyFindings, PolicyFindingsSummary, PolicyFindingsList, PolicyFindingsItem } from '@caustic/react';",
+      "import": "import { PolicyFindings, PolicyFindingsSummary, PolicyFindingsList, PolicyFindingsItem } from '@caustic-ui/react';",
       "exports": [
         "PolicyFindings",
         "PolicyFindingsSummary",
@@ -29964,7 +29964,7 @@
         "Width comes from size, not content; lay out the inner grid or rows yourself.",
         "A hover preview is a Tooltip; a popover always opens on press."
       ],
-      "import": "import { Popover, PopoverTitle, PopoverDescription } from '@caustic/react';",
+      "import": "import { Popover, PopoverTitle, PopoverDescription } from '@caustic-ui/react';",
       "exports": [
         "Popover",
         "PopoverTitle",
@@ -30419,7 +30419,7 @@
         "A Hug or Fill dimension shows a number that layout computes. It is read-only unless you set derivedReadOnly to false.",
         "The section heading and its alignment buttons belong to the surrounding InspectorSection."
       ],
-      "import": "import { PositionSize } from '@caustic/react';",
+      "import": "import { PositionSize } from '@caustic-ui/react';",
       "exports": [
         "PositionSize",
         "positionSizeVariants"
@@ -31002,7 +31002,7 @@
         "For work with no known amount use LoadingIndicator; never invent a number.",
         "The tone colours the bar only; keep the label and value as neutral text."
       ],
-      "import": "import { Progress } from '@caustic/react';",
+      "import": "import { Progress } from '@caustic-ui/react';",
       "exports": [
         "Progress"
       ],
@@ -31342,7 +31342,7 @@
         "For a multi-selection with differing paints, show the mixed summary with Replace all instead of rows.",
         "Pressing a swatch or effect row asks your code to open its editor. The editor can open inline under the row."
       ],
-      "import": "import { PropertyStack } from '@caustic/react';",
+      "import": "import { PropertyStack } from '@caustic-ui/react';",
       "exports": [
         "PropertyStack"
       ],
@@ -32058,7 +32058,7 @@
       "guidance": [
         "Label the set with a Field with multiControl so the question reads above the radios."
       ],
-      "import": "import { RadioGroup, RadioGroupItem } from '@caustic/react';",
+      "import": "import { RadioGroup, RadioGroupItem } from '@caustic-ui/react';",
       "exports": [
         "RadioGroup",
         "RadioGroupItem"
@@ -32434,7 +32434,7 @@
       "guidance": [
         "It reports the new order; you store it and recompute which items read out of visual order."
       ],
-      "import": "import { ReadingOrder, ReadingOrderItem } from '@caustic/react';",
+      "import": "import { ReadingOrder, ReadingOrderItem } from '@caustic-ui/react';",
       "exports": [
         "ReadingOrder",
         "ReadingOrderItem",
@@ -32777,7 +32777,7 @@
         "You position it on the panel edge; it only sets the size, cursor, hit strip and line.",
         "Give it a label naming the panel it resizes, and a resetValue for double-click reset."
       ],
-      "import": "import { ResizeHandle } from '@caustic/react';",
+      "import": "import { ResizeHandle } from '@caustic-ui/react';",
       "exports": [
         "ResizeHandle",
         "resizeHandleVariants",
@@ -33086,7 +33086,7 @@
         "The parent sets the height (a flex child with min-height 0, or a fixed height); the area never picks one.",
         "Use viewportRef to auto-scroll a chat; the component never scrolls on its own."
       ],
-      "import": "import { ScrollArea } from '@caustic/react';",
+      "import": "import { ScrollArea } from '@caustic-ui/react';",
       "exports": [
         "ScrollArea",
         "scrollAreaVariants",
@@ -33323,7 +33323,7 @@
         "lg opens a page, md a section, sm a list group; pick headingLevel from the page outline, not the size.",
         "Keep to one action on the right, such as See all, Add or a filter."
       ],
-      "import": "import { SectionHeader, SectionHeaderLink } from '@caustic/react';",
+      "import": "import { SectionHeader, SectionHeaderLink } from '@caustic-ui/react';",
       "exports": [
         "SectionHeader",
         "SectionHeaderLink",
@@ -33636,7 +33636,7 @@
         "The default radius fits both a mode switch (Ask, Plan, Build) and a view switch.",
         "Icon-only segments (an icon with no label) each need an aria-label."
       ],
-      "import": "import { SegmentedControl, SegmentedControlItem } from '@caustic/react';",
+      "import": "import { SegmentedControl, SegmentedControlItem } from '@caustic-ui/react';",
       "exports": [
         "SegmentedControl",
         "SegmentedControlItem",
@@ -33865,7 +33865,7 @@
           "icon": {
             "type": "ReactNode",
             "required": false,
-            "description": "Leading icon (@caustic/react/icons)."
+            "description": "Leading icon (@caustic-ui/react/icons)."
           },
           "required": {
             "type": "boolean",
@@ -34062,7 +34062,7 @@
         }
       ],
       "guidance": [],
-      "import": "import { Select, SelectOption, SelectGroup, SelectHeading, SelectSeparator } from '@caustic/react';",
+      "import": "import { Select, SelectOption, SelectGroup, SelectHeading, SelectSeparator } from '@caustic-ui/react';",
       "exports": [
         "Select",
         "SelectOption",
@@ -34497,7 +34497,7 @@
         "Use a rule to divide, not to decorate; spacing is often enough when grouping is clear.",
         "A vertical rule takes its height from the row it sits in."
       ],
-      "import": "import { Separator } from '@caustic/react';",
+      "import": "import { Separator } from '@caustic-ui/react';",
       "exports": [
         "Separator",
         "separatorVariants"
@@ -34779,7 +34779,7 @@
         "Use layout stacked for paths, lists, tables and code that need the full width under the label.",
         "Give the section a title, or a label when it has none. Pass labelId to each row so its control has a name."
       ],
-      "import": "import { SettingsList, SettingsRow, SettingsNote } from '@caustic/react';",
+      "import": "import { SettingsList, SettingsRow, SettingsNote } from '@caustic-ui/react';",
       "exports": [
         "SettingsList",
         "SettingsRow",
@@ -35355,7 +35355,7 @@
         "padding (sm, md, lg) sets the inset of the header, body and footer; the footer stays pinned to the bottom of a right or left sheet.",
         "The bottom-sheet grabber is decorative; it does not drag."
       ],
-      "import": "import { Sheet, SheetClose } from '@caustic/react';",
+      "import": "import { Sheet, SheetClose } from '@caustic-ui/react';",
       "exports": [
         "Sheet",
         "SheetClose"
@@ -35865,7 +35865,7 @@
         "Set active to false when the work ends so the words stop moving; the text stays in place.",
         "It takes size and weight from its parent; set a type class through className."
       ],
-      "import": "import { ShimmerText } from '@caustic/react';",
+      "import": "import { ShimmerText } from '@caustic-ui/react';",
       "exports": [
         "ShimmerText"
       ],
@@ -35972,7 +35972,7 @@
         "It reports collapse and width changes; remembering them is up to the app.",
         "variant is only solid or subtle. Use attached for a panel flush with the wall (no radius, no shadow) and shadow to tune the lift; resizable needs a resizeLabel."
       ],
-      "import": "import { SidePanel } from '@caustic/react';",
+      "import": "import { SidePanel } from '@caustic-ui/react';",
       "exports": [
         "SidePanel",
         "sidePanelVariants"
@@ -36545,7 +36545,7 @@
         "Match the shape and size of the content it replaces: lines for text, tiles for avatars and thumbnails.",
         "Keep one loading signal per region; a skeleton and a spinner read as two."
       ],
-      "import": "import { Skeleton } from '@caustic/react';",
+      "import": "import { Skeleton } from '@caustic-ui/react';",
       "exports": [
         "Skeleton",
         "skeletonVariants"
@@ -36707,7 +36707,7 @@
         "Pass label and field for an inspector row with a synced number field. Without them, the slider is the control alone.",
         "Gradient and alpha tracks show the sampled colour in the thumb; pass thumbColor for the current value."
       ],
-      "import": "import { Slider } from '@caustic/react';",
+      "import": "import { Slider } from '@caustic-ui/react';",
       "exports": [
         "Slider",
         "sliderVariants",
@@ -37406,7 +37406,7 @@
       "guidance": [
         "A hidden row stays dimmed but keeps its actions, so it can be shown again."
       ],
-      "import": "import { StackRow } from '@caustic/react';",
+      "import": "import { StackRow } from '@caustic-ui/react';",
       "exports": [
         "StackRow",
         "stackRowVariants"
@@ -37992,7 +37992,7 @@
         "It only shows progress; pair it with buttons or tabs for moving between steps.",
         "Pass live to show the app's own working mark on the current step; that mark moves only while the step is busy."
       ],
-      "import": "import { Stepper, StepperCount, StepperHeader, StepperTitle } from '@caustic/react';",
+      "import": "import { Stepper, StepperCount, StepperHeader, StepperTitle } from '@caustic-ui/react';",
       "exports": [
         "Stepper",
         "StepperCount",
@@ -38398,7 +38398,7 @@
       "guidance": [
         "Stroke opacity and colour alpha are separate numbers; keep both apart in your model."
       ],
-      "import": "import { StrokeEditor } from '@caustic/react';",
+      "import": "import { StrokeEditor } from '@caustic-ui/react';",
       "exports": [
         "StrokeEditor",
         "strokeEditorVariants"
@@ -39001,7 +39001,7 @@
         }
       ],
       "guidance": [],
-      "import": "import { Switch } from '@caustic/react';",
+      "import": "import { Switch } from '@caustic-ui/react';",
       "exports": [
         "Switch"
       ],
@@ -39240,7 +39240,7 @@
       "guidance": [
         "Keep it to one line; the detail belongs in what the single action opens."
       ],
-      "import": "import { SystemRow } from '@caustic/react';",
+      "import": "import { SystemRow } from '@caustic-ui/react';",
       "exports": [
         "SystemRow"
       ],
@@ -39381,7 +39381,7 @@
       "guidance": [
         "Numeric columns align to the end with tabular numerals."
       ],
-      "import": "import { Table } from '@caustic/react';",
+      "import": "import { Table } from '@caustic-ui/react';",
       "exports": [
         "Table"
       ],
@@ -39960,7 +39960,7 @@
         }
       ],
       "guidance": [],
-      "import": "import { Tabs, TabsList, TabsTrigger, TabsContent } from '@caustic/react';",
+      "import": "import { Tabs, TabsList, TabsTrigger, TabsContent } from '@caustic-ui/react';",
       "exports": [
         "Tabs",
         "TabsList",
@@ -40402,7 +40402,7 @@
       "guidance": [
         "Say in the Field hint what the tags are used for."
       ],
-      "import": "import { TagInput } from '@caustic/react';",
+      "import": "import { TagInput } from '@caustic-ui/react';",
       "exports": [
         "TagInput"
       ],
@@ -40757,7 +40757,7 @@
       "guidance": [
         "Pass the style run count; with several runs a notice says the controls apply to the whole layer."
       ],
-      "import": "import { TextProperties } from '@caustic/react';",
+      "import": "import { TextProperties } from '@caustic-ui/react';",
       "exports": [
         "TextProperties",
         "textPropertiesVariants"
@@ -41395,7 +41395,7 @@
         "Put the character count in the Field so it sits in the label row.",
         "Use Composer, not Textarea, for a chat prompt with send, attach or mode controls."
       ],
-      "import": "import { Textarea } from '@caustic/react';",
+      "import": "import { Textarea } from '@caustic-ui/react';",
       "exports": [
         "Textarea",
         "textareaVariants",
@@ -41657,7 +41657,7 @@
         "Selecting only previews; apply the theme in your own confirm step.",
         "Put search and filters above the grid with Input and SegmentedControl."
       ],
-      "import": "import { ThemeGallery, ThemeGalleryItem } from '@caustic/react';",
+      "import": "import { ThemeGallery, ThemeGalleryItem } from '@caustic-ui/react';",
       "exports": [
         "ThemeGallery",
         "ThemeGalleryItem"
@@ -42082,7 +42082,7 @@
       "guidance": [
         "Switch to status=\"done\" as soon as the thought ends, so nothing finished moves."
       ],
-      "import": "import { Thinking } from '@caustic/react';",
+      "import": "import { Thinking } from '@caustic-ui/react';",
       "exports": [
         "Thinking"
       ],
@@ -42290,7 +42290,7 @@
         "Use one layout per timeline: give every entry a marker or none, so the spine stays continuous.",
         "With selectionMode=\"single\", the rows are options of a listbox: put no buttons inside a row."
       ],
-      "import": "import { Timeline, TimelineItem, TimelineStrong } from '@caustic/react';",
+      "import": "import { Timeline, TimelineItem, TimelineStrong } from '@caustic-ui/react';",
       "exports": [
         "Timeline",
         "TimelineItem",
@@ -42780,7 +42780,7 @@
         "Mount one Toaster, then call toast({ tone, variant, title, description, actionLabel }) from anywhere.",
         "One title, one line of detail and at most one action."
       ],
-      "import": "import { Toast, Toaster, ToastViewport } from '@caustic/react';",
+      "import": "import { Toast, Toaster, ToastViewport } from '@caustic-ui/react';",
       "exports": [
         "Toast",
         "Toaster",
@@ -43321,7 +43321,7 @@
       "guidance": [
         "Give every item a label; it becomes the aria-label and a tooltip."
       ],
-      "import": "import { ToggleGroup, ToggleGroupItem } from '@caustic/react';",
+      "import": "import { ToggleGroup, ToggleGroupItem } from '@caustic-ui/react';",
       "exports": [
         "ToggleGroup",
         "ToggleGroupItem",
@@ -43676,7 +43676,7 @@
       "guidance": [
         "It fits inside a review dialog or an agent request to show what will change."
       ],
-      "import": "import { TokenDiff } from '@caustic/react';",
+      "import": "import { TokenDiff } from '@caustic-ui/react';",
       "exports": [
         "TokenDiff"
       ],
@@ -43941,7 +43941,7 @@
         "Put the elapsed time in statusLabel while running. Each status has its own bare icon (spinner, clock, check, stop bars), no chip.",
         "Put the result (a diff, ToolCallOutput, the failure detail) in children to make the row open."
       ],
-      "import": "import { ToolCall, ToolCallOutput } from '@caustic/react';",
+      "import": "import { ToolCall, ToolCallOutput } from '@caustic-ui/react';",
       "exports": [
         "ToolCall",
         "ToolCallOutput"
@@ -44295,7 +44295,7 @@
         "Pass the shortcut prop instead of building Kbds by hand.",
         "The trigger keeps its own aria-label; the tooltip only adds to it. Keep essential instructions out of it; touch users never see a tooltip."
       ],
-      "import": "import { Tooltip } from '@caustic/react';",
+      "import": "import { Tooltip } from '@caustic-ui/react';",
       "exports": [
         "Tooltip",
         "tooltipVariants"
@@ -44754,7 +44754,7 @@
         "Title and meta go in WellCardHeader, the content in one WellCardPanel, notes in WellCardFooter.",
         "The shell is the surface and the panel the sunken face by default; variant soft swaps them, outline draws an edge on the shell. Use flush on the panel for rows."
       ],
-      "import": "import { WellCard, WellCardHeader, WellCardPanel, WellCardFooter } from '@caustic/react';",
+      "import": "import { WellCard, WellCardHeader, WellCardPanel, WellCardFooter } from '@caustic-ui/react';",
       "exports": [
         "WellCard",
         "WellCardHeader",
@@ -47517,8 +47517,8 @@
     }
   },
   "guide": {
-    "choosing": "1. **Describe the need as a task, not as a widget name.** A task such as \"choose one of three views\" finds better matches than \"pill-shaped button.\" Pass the task to `npx @caustic/cli find \"<task>\"` as written.\n2. **Match the task first, then the placement.** Components that do the same task can still belong in different places. In a form, `select` fits. In a toolbar, `segmented-control` fits.\n3. **Read every `when` in `consider`.** If a line describes your situation, switch to that component. If none does, use the one you picked first. `consider` is not a prohibition. It is a note asking you to compare the options.\n4. **Consider tailored components before general ones.** If a composite was built for your situation, do not assemble primitives by hand. For check results, use `policy-findings` rather than building rows with `list`.\n5. **If nothing fits, do not force one in.** See \"When no component fits\" below.\n\n### When no component fits\n\n- **Several existing components can be placed together**: Compose them. Do not create a new component.\n- **A composite is nearly right, but the design must differ**: Do not bend the composite. Drop down to the primitives it uses and assemble them directly.\n- **No suitable primitive exists**: Build the smallest possible part directly with tokens and flex or grid. Record in one line what you looked for and why it did not fit.\n- **The same composition repeats across several screens**: Wrap it in a component inside the product code.\n- **A general-purpose part that other products could also use, and that has its own behavior or accessibility contract**: Propose a new component to Caustic.\n\nBuilding something small from scratch is better than using a component against its intended meaning. Conversely, do not hand-build a component that already exists.",
-    "adapting": "- **Place parts inside their parent.** A part's name starts with its parent's name (`Card` and `CardHeader`, `Tabs` and `TabsList`). Pass each part its own props.\n- **Put content in slots.** Pass other Caustic components to slot props such as `leading`, `trailing`, and `footer`. For a menu in a card corner, pass `trailing={<Menu … />}`; `Menu` manages its open state.\n- **Let the component that owns a behavior handle it.** Use `Button` for buttons and `Menu` for menus. Do not draw a `<button>` directly inside a container.\n- **Do not reassemble what is already assembled.** Parts listed under `uses` in `npx @caustic/cli show --depth full` are already built into that component.\n- **Pass state in one way only.** Use `value`, `defaultValue`, and `onValueChange` for values; `open`, `defaultOpen`, and `onOpenChange` for open state; and `checked`, `defaultChecked`, and `onCheckedChange` for checked state. Do not use a controlled prop and its default-value prop on the same instance.\n- **Give icon-only controls a label.** Keyboard behavior is built into the component, so do not add the same key handling again.\n\n### Adapting a component\n\nStart with the least invasive option.\n\n1. **Choose an axis.** First check whether `variant`, `size`, and `radius` produce the shape you want.\n2. **Change the content with slots and parts.**\n3. **Apply class names only for outer placement.** Use `className` on a component only to control how it is positioned: width, outer placement, or grid placement. Use token utilities only.\n4. **Do not override the inner shape.** Overriding color, padding, typography step, or radius with classes breaks state, contrast, and size steps. If the shape you need is not on an axis, see \"When no component fits\".",
-    "checking": "After you draw the screen, zoom in and check the following.\n\n- **An icon and one line of text**: The icon center and the text center line up. The icon box is as tall as the line height of the adjacent text.\n- **An icon beside text that may wrap to several lines**: The icon lines up with the first line. It is not centered against the whole block of text.\n- **Text inside a control with a fixed height**: The text is centered within the control's height, and the line height does not push the control to grow.\n- **Text of different sizes on one line**: The baselines line up.\n- **Rows of the same kind**: Start edges, baselines, and end edges line up with each other.\n- **Spacing between siblings**: Siblings are spaced with `gap`, and no margin is added to each element.\n- **Spacing between areas**: Spacing between areas uses one step of the spacing token across the screen.\n- **Text and icon size**: No icon is taller than the line height of the adjacent text. Functional text is not smaller than 11px.\n- **Depth**: A surface that sits flat has only a single 1px line, and a floating surface has only a single shadow. Do not use both together.\n- **Radius**: The inner radius is not larger than the outer radius.\n- **Primary action**: Each area has one primary `solid` button.\n- **Empty, loading, and error states**: Each area that may lack data has these states.\n- **Light and dark themes**: Readable in both themes. Changes with tokens alone, without a `dark:` variant.\n\n### `caustic check`\n\nAfter you write code, run `npx @caustic/cli check <files…>`. Fix every error. Read each warning, and either fix it or state why you keep it. Every problem reported comes with its rule name and a way to fix it.\n\nExit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2 is an environment problem: the catalog or input could not be read. The check reads only code. Check alignment and spacing by eye, as the list above describes.\n\n- `token-unknown-class`: A utility class that is not in the tokens\n- `token-literal`: Hard-coded color or length values\n- `token-dark-variant`: A `dark:` variant\n- `component-unknown`: A component that does not exist\n- `prop-unknown`, `prop-invalid-value`, `prop-deprecated`: A prop that does not exist, a value that is not accepted, a prop being removed\n- `prop-missing-label`: A component that needs a label but has none\n- `compose-outside-parent`: A part placed outside its parent\n- `compose-reinvented`: A component that already exists but was rebuilt by hand\n- `motion-literal`, `motion-overshoot`: A hard-coded duration or curve, an easing that overshoots outside `ease-spring-soft`\n- `a11y-click-on-static`, `a11y-tabindex-positive`, `a11y-img-alt`, `a11y-aria-hidden-focusable`: A click handler on a plain element, a tabIndex above 0, an image without `alt`, `aria-hidden` on a focusable element"
+    "choosing": "1. **Describe the need as a task, not as a widget name.** A task such as \"choose one of three views\" finds better matches than \"pill-shaped button.\" Pass the task to `npx @caustic-ui/cli find \"<task>\"` as written.\n2. **Match the task first, then the placement.** Components that do the same task can still belong in different places. In a form, `select` fits. In a toolbar, `segmented-control` fits.\n3. **Read every `when` in `consider`.** If a line describes your situation, switch to that component. If none does, use the one you picked first. `consider` is not a prohibition. It is a note asking you to compare the options.\n4. **Consider tailored components before general ones.** If a composite was built for your situation, do not assemble primitives by hand. For check results, use `policy-findings` rather than building rows with `list`.\n5. **If nothing fits, do not force one in.** See \"When no component fits\" below.\n\n### When no component fits\n\n- **Several existing components can be placed together**: Compose them. Do not create a new component.\n- **A composite is nearly right, but the design must differ**: Do not bend the composite. Drop down to the primitives it uses and assemble them directly.\n- **No suitable primitive exists**: Build the smallest possible part directly with tokens and flex or grid. Record in one line what you looked for and why it did not fit.\n- **The same composition repeats across several screens**: Wrap it in a component inside the product code.\n- **A general-purpose part that other products could also use, and that has its own behavior or accessibility contract**: Propose a new component to Caustic.\n\nBuilding something small from scratch is better than using a component against its intended meaning. Conversely, do not hand-build a component that already exists.",
+    "adapting": "- **Place parts inside their parent.** A part's name starts with its parent's name (`Card` and `CardHeader`, `Tabs` and `TabsList`). Pass each part its own props.\n- **Put content in slots.** Pass other Caustic components to slot props such as `leading`, `trailing`, and `footer`. For a menu in a card corner, pass `trailing={<Menu … />}`; `Menu` manages its open state.\n- **Let the component that owns a behavior handle it.** Use `Button` for buttons and `Menu` for menus. Do not draw a `<button>` directly inside a container.\n- **Do not reassemble what is already assembled.** Parts listed under `uses` in `npx @caustic-ui/cli show --depth full` are already built into that component.\n- **Pass state in one way only.** Use `value`, `defaultValue`, and `onValueChange` for values; `open`, `defaultOpen`, and `onOpenChange` for open state; and `checked`, `defaultChecked`, and `onCheckedChange` for checked state. Do not use a controlled prop and its default-value prop on the same instance.\n- **Give icon-only controls a label.** Keyboard behavior is built into the component, so do not add the same key handling again.\n\n### Adapting a component\n\nStart with the least invasive option.\n\n1. **Choose an axis.** First check whether `variant`, `size`, and `radius` produce the shape you want.\n2. **Change the content with slots and parts.**\n3. **Apply class names only for outer placement.** Use `className` on a component only to control how it is positioned: width, outer placement, or grid placement. Use token utilities only.\n4. **Do not override the inner shape.** Overriding color, padding, typography step, or radius with classes breaks state, contrast, and size steps. If the shape you need is not on an axis, see \"When no component fits\".",
+    "checking": "After you draw the screen, zoom in and check the following.\n\n- **An icon and one line of text**: The icon center and the text center line up. The icon box is as tall as the line height of the adjacent text.\n- **An icon beside text that may wrap to several lines**: The icon lines up with the first line. It is not centered against the whole block of text.\n- **Text inside a control with a fixed height**: The text is centered within the control's height, and the line height does not push the control to grow.\n- **Text of different sizes on one line**: The baselines line up.\n- **Rows of the same kind**: Start edges, baselines, and end edges line up with each other.\n- **Spacing between siblings**: Siblings are spaced with `gap`, and no margin is added to each element.\n- **Spacing between areas**: Spacing between areas uses one step of the spacing token across the screen.\n- **Text and icon size**: No icon is taller than the line height of the adjacent text. Functional text is not smaller than 11px.\n- **Depth**: A surface that sits flat has only a single 1px line, and a floating surface has only a single shadow. Do not use both together.\n- **Radius**: The inner radius is not larger than the outer radius.\n- **Primary action**: Each area has one primary `solid` button.\n- **Empty, loading, and error states**: Each area that may lack data has these states.\n- **Light and dark themes**: Readable in both themes. Changes with tokens alone, without a `dark:` variant.\n\n### `caustic check`\n\nAfter you write code, run `npx @caustic-ui/cli check <files…>`. Fix every error. Read each warning, and either fix it or state why you keep it. Every problem reported comes with its rule name and a way to fix it.\n\nExit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2 is an environment problem: the catalog or input could not be read. The check reads only code. Check alignment and spacing by eye, as the list above describes.\n\n- `token-unknown-class`: A utility class that is not in the tokens\n- `token-literal`: Hard-coded color or length values\n- `token-dark-variant`: A `dark:` variant\n- `component-unknown`: A component that does not exist\n- `prop-unknown`, `prop-invalid-value`, `prop-deprecated`: A prop that does not exist, a value that is not accepted, a prop being removed\n- `prop-missing-label`: A component that needs a label but has none\n- `compose-outside-parent`: A part placed outside its parent\n- `compose-reinvented`: A component that already exists but was rebuilt by hand\n- `motion-literal`, `motion-overshoot`: A hard-coded duration or curve, an easing that overshoots outside `ease-spring-soft`\n- `a11y-click-on-static`, `a11y-tabindex-positive`, `a11y-img-alt`, `a11y-aria-hidden-focusable`: A click handler on a plain element, a tabIndex above 0, an image without `alt`, `aria-hidden` on a focusable element"
   }
 }

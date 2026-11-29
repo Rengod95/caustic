@@ -2,8 +2,8 @@
 
 > Move between pages of a long result, with page numbers and Prev and Next.
 
-- Import: `import { Pagination } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add pagination`
+- Import: `import { Pagination } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add pagination`
 - Id: `pagination`, category navigation
 - Roles: `navigation.local`, also fits `collection.list`
 - Placement: page, card, end
@@ -78,5 +78,5 @@ Pagination icon steps:
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

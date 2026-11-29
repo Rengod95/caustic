@@ -1,4 +1,4 @@
-// Serves the generated markdown of @caustic/catalog from the root of the site: /llms.txt, /llms-full.txt, /guide.md, /tokens.md,
+// Serves the generated markdown of @caustic-ui/catalog from the root of the site: /llms.txt, /llms-full.txt, /guide.md, /tokens.md,
 // /DESIGN.md and /components|roles|recipes/<id>.md. In the dev server a request that asks for `Accept: text/markdown` on
 // /components/<id>, /roles/<role> or /recipes/<id> (no extension) gets the markdown, and so does `/`, which answers with llms.txt.
 // The static build copies the same files next to the page, where only the plain .md URLs exist.

@@ -2,8 +2,8 @@
 
 > A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
 
-- Import: `import { NavList, NavListGroup, NavListItem, NavListSubItem } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add nav-list`
+- Import: `import { NavList, NavListGroup, NavListItem, NavListSubItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add nav-list`
 - Id: `nav-list`, category list
 - Roles: `navigation.local`, `navigation.global`, also fits `collection.tree`, `agent.plan`
 - Placement: start
@@ -178,7 +178,7 @@ Nested:
 </div>
 ```
 
-More examples: Page list zoom menu and pages; Session list sessions. Read them with `npx @caustic/cli show nav-list --depth full`.
+More examples: Page list zoom menu and pages; Session list sessions. Read them with `npx @caustic-ui/cli show nav-list --depth full`.
 
 ## Related
 
@@ -189,5 +189,5 @@ Built from [icon-button](icon-button.md), [menu](menu.md).
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `NavListGroup` in `NavList`, `NavListItem` in `NavListGroup`, `NavListSubItem` in `NavListItem`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

@@ -1,5 +1,5 @@
 import { Component, isValidElement, type ReactNode, type JSX } from 'react';
-import { Badge, SectionHeader } from '@caustic/react';
+import { Badge, SectionHeader } from '@caustic-ui/react';
 
 /** Catches a failing live example so one broken specimen never blanks the page. */
 export class Boundary extends Component<

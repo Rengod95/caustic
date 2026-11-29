@@ -4,7 +4,7 @@ import { cpSync, existsSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import type { Catalog, CatalogComponent, Recipe } from '@caustic/catalog';
+import type { Catalog, CatalogComponent, Recipe } from '@caustic-ui/catalog';
 import { closest, parseArgs, str, UsageError, type Parsed } from './args.ts';
 import { find } from './find.ts';
 import { catalogFile, collectInfo, infoLines } from './info.ts';
@@ -124,13 +124,13 @@ function isCatalog(v: unknown): v is Catalog {
 function loadCatalog(): Catalog {
   let path = process.env.CAUSTIC_CATALOG;
   try {
-    path ??= createRequire(import.meta.url).resolve('@caustic/catalog/catalog.json');
+    path ??= createRequire(import.meta.url).resolve('@caustic-ui/catalog/catalog.json');
     const catalog: unknown = JSON.parse(readFileSync(path, 'utf8'));
     if (!isCatalog(catalog)) throw new Error('not a Caustic catalog');
     return catalog;
   } catch (e) {
     throw new CatalogError(
-      `catalog unreadable${path ? ` (${path})` : ''}: ${e instanceof Error ? e.message : String(e)}. In the Caustic repo run \`pnpm catalog\`; otherwise reinstall @caustic/cli.`,
+      `catalog unreadable${path ? ` (${path})` : ''}: ${e instanceof Error ? e.message : String(e)}. In the Caustic repo run \`pnpm catalog\`; otherwise reinstall @caustic-ui/cli.`,
     );
   }
 }
@@ -185,7 +185,7 @@ function status(catalog: Catalog, asJson: boolean) {
   const w = width(NEXT.map((n) => n[0]));
   return out([
     `Caustic catalog ${data.version}, ${data.components} components, ${data.roles} roles, ${data.recipes} recipes, ${data.categories.length} categories`,
-    `import { … } from '@caustic/react'   (${data.generatedFrom})`,
+    `import { … } from '@caustic-ui/react'   (${data.generatedFrom})`,
     '',
     'next:',
     ...NEXT.map(([cmd, what]) => `  ${pad(cmd, w)}  ${what}`),
@@ -324,7 +324,7 @@ function findCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   return out(lines);
 }
 
-/** The bundled docs, next to catalog.json in @caustic/catalog. Keys are the names `caustic docs` takes. */
+/** The bundled docs, next to catalog.json in @caustic-ui/catalog. Keys are the names `caustic docs` takes. */
 const DOC_FILES: Record<string, string> = {
   guide: 'guide.md',
   tokens: 'tokens.md',
@@ -347,7 +347,7 @@ function docs(p: Parsed, asJson: boolean) {
   const path = catalogJson ? join(dirname(catalogJson), file) : undefined;
   if (!path || !existsSync(path))
     throw new CatalogError(
-      `${file} is missing from the installed @caustic/catalog; reinstall @caustic/cli`,
+      `${file} is missing from the installed @caustic-ui/catalog; reinstall @caustic-ui/cli`,
     );
   const text = readFileSync(path, 'utf8');
   if (asJson) json({ name, file, text });
@@ -713,7 +713,7 @@ async function init(p: Parsed, asJson: boolean) {
 
 type StartMcp = (catalog: Catalog, cwd: string) => Promise<void>;
 
-/** `caustic mcp` serves on stdio. The MCP SDK is an optional peer of @caustic/cli, so when it is missing the command says
+/** `caustic mcp` serves on stdio. The MCP SDK is an optional peer of @caustic-ui/cli, so when it is missing the command says
  *  how to run it and exits 2; any other failure to load the server is rethrown. */
 async function mcpCommand(catalog: Catalog): Promise<number> {
   let startMcp: StartMcp;

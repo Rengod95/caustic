@@ -4,7 +4,7 @@ Caustic is a general-purpose UI component library built with React, Tailwind 4, 
 
 The system is small on purpose: solid surfaces, ink first, and no translucent materials. The values for color, shadow, spacing, radius, text style, and motion live in `tokens.mjs`.
 
-This document does not cover the distribution method or the CSS delivery method. The package is distributed through npm and Caustic's own registry (`npx @caustic/cli add`, `npx @caustic/cli diff`, `npx @caustic/cli update`), and styles come from the consumer's Tailwind 4 setup reading the package's `dist` output.
+This document does not cover the distribution method or the CSS delivery method. The package is distributed through npm and Caustic's own registry (`npx @caustic-ui/cli add`, `npx @caustic-ui/cli diff`, `npx @caustic-ui/cli update`), and styles come from the consumer's Tailwind 4 setup reading the package's `dist` output.
 
 ## Files
 
@@ -119,7 +119,7 @@ The build checks every pair in `contrastRules` (`packages/tokens/src/tokens.mjs`
 
 ## Typography
 
-**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (loaded directly from `@caustic/tokens/fonts.css`). Use Geist Mono only for code (`font-mono`). Numbers, names, and value cells that are not code inherit the parent typeface (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
+**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (loaded directly from `@caustic-ui/tokens/fonts.css`). Use Geist Mono only for code (`font-mono`). Numbers, names, and value cells that are not code inherit the parent typeface (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
 
 Two more family utilities are shipped but are not for general text. `font-voice` is an alias of `font-ui` (the same stack) kept for the agent components; write `font-ui` in new code. `font-serif` (Newsreader, then Noto Serif KR, then system serifs) is only for the display text of `ColorTile`; an app that wants those two faces loads them itself, and without them the stack falls to a system serif.
 
@@ -268,7 +268,7 @@ z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover 40, dialog 6
 - `Alert` is the only inline alert. Its default variant sits on a regular surface with a state `-edge` border, `text` ink, and a state icon. The sub-variant `soft` fills with `-wash`, uses `-text` ink, and its buttons are soft buttons too. `Alert` also owns the bold first sentence, the guidance button, and the action and dismiss buttons. Use `Toast` only for alerts that pop up and then disappear.
 - Don't create a dedicated component for metric values. Put them in the body of a `Card` or `WellCard`. The label uses `body` with `text-tertiary`, and the value uses the `stat` style.
 - Chips come in two sizes: `xs` 20 and `sm` 24.
-- Draw all state dots with `DotOrb`. `DotOrb` is an icon, not a component, and you import it from `@caustic/react/orbs`. There are no filled state dots.
+- Draw all state dots with `DotOrb`. `DotOrb` is an icon, not a component, and you import it from `@caustic-ui/react/orbs`. There are no filled state dots.
 - Write counts beside titles and labels as text. Don't create a count badge component.
 - Use `text-secondary` for descriptions and `text-tertiary` for metadata. List titles are medium (500).
 

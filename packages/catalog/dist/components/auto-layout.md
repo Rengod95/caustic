@@ -2,8 +2,8 @@
 
 > The auto-layout section of an inspector: flow, alignment, gap, distribution, wrap, padding, clip and grid tracks of a frame.
 
-- Import: `import { AutoLayout } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add auto-layout`
+- Import: `import { AutoLayout } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add auto-layout`
 - Id: `auto-layout`, category inspector
 - Roles: `property.panel`, `property.editor`
 - Placement: inspector, end
@@ -180,5 +180,5 @@ Built from [alignment-pad](alignment-pad.md), [button](button.md), [grid-tracks]
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

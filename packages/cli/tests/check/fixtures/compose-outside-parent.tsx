@@ -1,4 +1,4 @@
-import { Card, CardBody, CardHeader, CardTitle, TabsTrigger } from '@caustic/react';
+import { Card, CardBody, CardHeader, CardTitle, TabsTrigger } from '@caustic-ui/react';
 
 function Header() {
   return <CardHeader><CardTitle>Inside via a local component</CardTitle></CardHeader>;

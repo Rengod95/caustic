@@ -1,4 +1,4 @@
-# @caustic/react
+# @caustic-ui/react
 
 ## 0.1.0
 

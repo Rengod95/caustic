@@ -79,7 +79,7 @@ function lockfileOverrides(extra: Record<string, string>): string {
     versions.set(m[1] ?? '', set);
   }
   const lines = [...versions]
-    .filter(([name, set]) => set.size === 1 && !name.startsWith('@caustic/'))
+    .filter(([name, set]) => set.size === 1 && !name.startsWith('@caustic-ui/'))
     .map(([name, set]) => `  '${name}': '${[...set][0]}'`);
   for (const [name, spec] of Object.entries(extra)) lines.push(`  '${name}': '${spec}'`);
   return `overrides:\n${lines.join('\n')}\n`;

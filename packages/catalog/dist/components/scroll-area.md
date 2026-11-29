@@ -2,8 +2,8 @@
 
 > A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.
 
-- Import: `import { ScrollArea } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add scroll-area`
+- Import: `import { ScrollArea } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add scroll-area`
 - Id: `scroll-area`, category structure
 - Roles: `layout.container`
 - Placement: start, end, inspector, card, transcript
@@ -108,5 +108,5 @@ Used by [side-panel](side-panel.md).
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

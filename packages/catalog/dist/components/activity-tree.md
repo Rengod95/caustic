@@ -2,8 +2,8 @@
 
 > Show an agent run as its plan steps with each tool call nested under the step that made it.
 
-- Import: `import { ActivityTree } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add activity-tree`
+- Import: `import { ActivityTree } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add activity-tree`
 - Id: `activity-tree`, category agent
 - Roles: `agent.plan`, `collection.tree`, also fits `feedback.progress`, `display.data`
 - Placement: end, transcript, card
@@ -122,5 +122,5 @@ const worker = { name: 'Worker: canvas-editor', meta: 'round 4' };
 ## What to check
 
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

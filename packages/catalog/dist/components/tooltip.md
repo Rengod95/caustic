@@ -2,8 +2,8 @@
 
 > Name an icon-only control and show its keyboard shortcut on hover or focus.
 
-- Import: `import { Tooltip } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add tooltip`
+- Import: `import { Tooltip } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add tooltip`
 - Id: `tooltip`, category overlay
 - Roles: `overlay.hint`
 - Placement: overlay, toolbar, inline, titlebar
@@ -83,5 +83,5 @@ Used by [toggle-group](toggle-group.md).
 
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

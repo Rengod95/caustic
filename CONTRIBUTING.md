@@ -65,8 +65,8 @@ The registries are generated; do not edit them. Run `pnpm registry` after adding
 - **Behavior:**
   - Use `useControllableState` for value, open and checked props: `value` / `defaultValue` / `onValueChange`, and the same pattern for `open` and `checked`.
   - Radix primitives (`@radix-ui/react-*`), `motion/react` and `react-dom` (a peer dependency, for `flushSync`; not `react-dom/client` or `react-dom/server`) are the allowed external imports besides `react` and `class-variance-authority`.
-  - Icons come from the caustic icon adapter, `import { Check } from '../../icons/index.ts'` (public path `@caustic/react/icons`). The orb marks (`DotOrb`, `ProgressOrb`) are not in the adapter: a component imports them from `'../../icons/dot-orb.tsx'` (public path `@caustic/react/orbs`), because they need the `thinking-orbs` package and the registry ships them as their own item, `icons-orbs`. Solar is the only set and is reached only through the adapter; never import `@solar-icons/react` or `lucide-react` in a component. Names follow lucide; a name Solar lacks is drawn in `icons/gaps.tsx`. Solar is CC BY 4.0, see `packages/react/ICONS-NOTICE.md`.
-  - The only runtime dependencies are `@caustic/tokens`, `@radix-ui/react-*`, `class-variance-authority`, `tailwind-merge`, `motion`, `@solar-icons/react` (the adapter's source) and `thinking-orbs` (the orb marks). `lucide-react` stays only for the docs app.
+  - Icons come from the caustic icon adapter, `import { Check } from '../../icons/index.ts'` (public path `@caustic-ui/react/icons`). The orb marks (`DotOrb`, `ProgressOrb`) are not in the adapter: a component imports them from `'../../icons/dot-orb.tsx'` (public path `@caustic-ui/react/orbs`), because they need the `thinking-orbs` package and the registry ships them as their own item, `icons-orbs`. Solar is the only set and is reached only through the adapter; never import `@solar-icons/react` or `lucide-react` in a component. Names follow lucide; a name Solar lacks is drawn in `icons/gaps.tsx`. Solar is CC BY 4.0, see `packages/react/ICONS-NOTICE.md`.
+  - The only runtime dependencies are `@caustic-ui/tokens`, `@radix-ui/react-*`, `class-variance-authority`, `tailwind-merge`, `motion`, `@solar-icons/react` (the adapter's source) and `thinking-orbs` (the orb marks). `lucide-react` stays only for the docs app.
 - **Imports:** a component may import from `lib/`, `hooks/`, `icons/`, `effects/`, its own directory, other component directories, Radix, `motion/react`, `react` and `class-variance-authority`. Nothing else. The catalog reads `uses` from these imports.
 - **SSR:** do not touch `window` or `document` during render.
 
@@ -128,7 +128,7 @@ To compare the docs site with the previous release, a reference screenshot scrip
 
 ## Catalog entries
 
-Agents that build with Caustic route through the catalog (`@caustic/catalog`). When you add a
+Agents that build with Caustic route through the catalog (`@caustic-ui/catalog`). When you add a
 component or change what it is for, update `packages/catalog/src/entries/<id>.ts` and run `pnpm catalog`
 (`pnpm catalog:check` fails when `dist/` is stale or an entry is missing or invalid).
 
@@ -190,16 +190,16 @@ The type and the reader are in `packages/cli/src/registry/item.ts`. An item is o
 |---|---|
 | `formatVersion` | `1`. A reader refuses a version it does not know. |
 | `id`, `kind`, `title` | `kind` is `component`, `lib`, `tokens` or `recipe`. A recipe item (`recipe-<id>`) carries one file, `recipes/<id>.md`, and lists the components of its regions in `registryDependencies`, so `caustic add recipe-<id>` installs the whole set. |
-| `version` | The `@caustic/react` version the item was built from. |
+| `version` | The `@caustic-ui/react` version the item was built from. |
 | `files` | `{ path, content, encoding?, sha256 }`. `path` is relative to the app's Caustic folder, and the relative imports inside the sources follow that layout. `encoding: "base64"` marks binary files (fonts). |
 | `dependencies` | npm packages the files import, name to exact version. |
 | `registryDependencies` | Ids of other items the files import; `caustic add` copies them too. |
 
-`index.json` lists `{ id, kind, title, files, dependencies, registryDependencies }` for every item plus the version. Every bare import in a copied file must be a dependency of `@caustic/react`, and every relative import must land in some item; the build fails otherwise. The app side (`caustic add`) drops `.ts` endings from imports and points imports that cross folders at the alias in `caustic.json`.
+`index.json` lists `{ id, kind, title, files, dependencies, registryDependencies }` for every item plus the version. Every bare import in a copied file must be a dependency of `@caustic-ui/react`, and every relative import must land in some item; the build fails otherwise. The app side (`caustic add`) drops `.ts` endings from imports and points imports that cross folders at the alias in `caustic.json`.
 
 ## Packaging and releasing
 
-`@caustic/react`, `@caustic/tokens`, `@caustic/catalog` and `@caustic/cli` are published; `@caustic/gateway` is private. In the workspace the packages export their TypeScript sources; `publishConfig.exports` swaps in the built files when you run `pnpm pack` or `pnpm publish`, so publish with pnpm, not npm. `pnpm build` builds all four (`dist/`).
+`@caustic-ui/react`, `@caustic-ui/tokens`, `@caustic-ui/catalog` and `@caustic-ui/cli` are published; `@caustic-ui/gateway` is private. In the workspace the packages export their TypeScript sources; `publishConfig.exports` swaps in the built files when you run `pnpm pack` or `pnpm publish`, so publish with pnpm, not npm. `pnpm build` builds all four (`dist/`).
 
 Publishing with npm would ship a broken package: npm ignores `publishConfig.exports`, so `exports` would point at `src/` files that are not in the package, and `workspace:` ranges would go out unreplaced. Each public package therefore has a `prepublishOnly` script that fails unless the publishing tool is pnpm. `pnpm release` (`changeset publish`) uses pnpm in this repository and passes it.
 

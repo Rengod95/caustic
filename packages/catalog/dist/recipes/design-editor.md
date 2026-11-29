@@ -2,7 +2,7 @@
 
 > A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.
 
-Recipe id: `design-editor`. Get a prompt for it with `npx @caustic/cli prompt design-editor`.
+Recipe id: `design-editor`. Get a prompt for it with `npx @caustic-ui/cli prompt design-editor`.
 
 ## Regions
 

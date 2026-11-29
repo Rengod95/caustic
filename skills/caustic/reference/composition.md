@@ -1,15 +1,15 @@
 # Composition: parts, the app shell, common props and state
 
-Load this in step 3 (Expand) and while you build. `npx @caustic/cli show <id> --depth api` is the source for any one
+Load this in step 3 (Expand) and while you build. `npx @caustic-ui/cli show <id> --depth api` is the source for any one
 component; this file explains the patterns that hold across all of them.
 
 ## Imports and setup
 
-- Everything comes from one entry: `import { Button, Card, CardHeader } from '@caustic/react'`.
-- The app imports the stylesheet once: `import '@caustic/react/styles.css'`. It brings Tailwind, the tokens and the
+- Everything comes from one entry: `import { Button, Card, CardHeader } from '@caustic-ui/react'`.
+- The app imports the stylesheet once: `import '@caustic-ui/react/styles.css'`. It brings Tailwind, the tokens and the
   theme; you do not add a Tailwind config of your own for Caustic.
 - Light and dark follow the system. Set `data-theme="light"` or `data-theme="dark"` on `<html>` to force one.
-- Icons come from `@caustic/react/icons` (Solar set, CC BY 4.0). Pass them as elements (`icon={<Plus />}`); components size them. The status orbs (`DotOrb`, `ProgressOrb`) come from `@caustic/react/orbs`.
+- Icons come from `@caustic-ui/react/icons` (Solar set, CC BY 4.0). Pass them as elements (`icon={<Plus />}`); components size them. The status orbs (`DotOrb`, `ProgressOrb`) come from `@caustic-ui/react/orbs`.
 
 ## Compound components and parts
 
@@ -64,7 +64,7 @@ when that axis changes its look, so check `show --depth api` for the axes this c
 - The default `Button` is ink, with no tone. Emphasis comes from `variant`, not from colour.
 - `status` colours (`success`, `warning`, `danger`, `info`) mean status, never decoration.
 - `radius` should stay concentric: never a larger radius inside a smaller container.
-- If `npx @caustic/cli check` reports `prop-unknown` for `tone` or `shadow`, the component does not have that axis. Do not add it
+- If `npx @caustic-ui/cli check` reports `prop-unknown` for `tone` or `shadow`, the component does not have that axis. Do not add it
   with classes; use a component that has it, or a status component next to it.
 
 ## Controlled and uncontrolled state
@@ -86,7 +86,7 @@ Stateful components follow one pattern:
 ## Labels and accessibility
 
 - `show --depth api` says when a component needs a label (`a11y.labelRequired`). Give it `aria-label`,
-  `aria-labelledby` or its `label` prop; `npx @caustic/cli check` reports a missing one (`prop-missing-label`).
+  `aria-labelledby` or its `label` prop; `npx @caustic-ui/cli check` reports a missing one (`prop-missing-label`).
 - Icon-only controls always need a label: `<IconButton label="Undo"><Undo2 /></IconButton>`.
 - Text props such as `closeLabel` and `sendLabel` exist so the app can translate them; pass real words.
 - Keyboard behaviour is built in and listed under `keyboard` (`--depth full`). Do not add your own key handlers for it.

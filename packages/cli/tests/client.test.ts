@@ -17,7 +17,7 @@ const tmp = () => mkdtempSync(join(tmpdir(), 'caustic-client-'));
 const MCP_ARGS = [
   '-y',
   '-p',
-  '@caustic/cli',
+  '@caustic-ui/cli',
   '-p',
   '@modelcontextprotocol/sdk@1.32.2',
   'caustic',
@@ -38,41 +38,41 @@ void describe('init --client', () => {
     assert.match(text, /^<!-- caustic:begin/);
     assert.match(text, /Do not guess names/);
     for (const c of [
-      'npx @caustic/cli prompt',
-      'npx @caustic/cli info',
-      'npx @caustic/cli find',
-      'npx @caustic/cli check',
-      'npx @caustic/cli docs llms',
+      'npx @caustic-ui/cli prompt',
+      'npx @caustic-ui/cli info',
+      'npx @caustic-ui/cli find',
+      'npx @caustic-ui/cli check',
+      'npx @caustic-ui/cli docs llms',
     ])
       assert.ok(text.includes(c), c);
     assert.ok(existsSync(join(dir, 'caustic.json')));
   });
-  void it('links the bundled docs when @caustic/catalog is installed in the app', () => {
+  void it('links the bundled docs when @caustic-ui/catalog is installed in the app', () => {
     const dir = tmp();
-    mkdirSync(join(dir, 'node_modules/@caustic/catalog/dist'), { recursive: true });
-    writeFileSync(join(dir, 'node_modules/@caustic/catalog/dist/llms.txt'), 'index\n');
+    mkdirSync(join(dir, 'node_modules/@caustic-ui/catalog/dist'), { recursive: true });
+    writeFileSync(join(dir, 'node_modules/@caustic-ui/catalog/dist/llms.txt'), 'index\n');
     assert.equal(run(dir, 'init', '--client', 'agents', '--no-skill').status, 0);
     const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
-    const base = 'node_modules/@caustic/catalog/dist';
+    const base = 'node_modules/@caustic-ui/catalog/dist';
     for (const f of ['guide.md#choosing', 'tokens.md', 'DESIGN.md', 'guide.md#checking'])
       assert.ok(text.includes(`(${base}/${f})`), f);
     assert.ok(text.includes(`The full index is \`${base}/llms.txt\``), 'index line');
     assert.ok(text.includes(`\`${base}/components/<id>.md\``), 'component files');
     assert.ok(!text.includes('docs guide'), 'no command where a link works');
   });
-  void it('names the CLI commands instead of links when @caustic/catalog is not installed', () => {
+  void it('names the CLI commands instead of links when @caustic-ui/catalog is not installed', () => {
     const dir = tmp();
     assert.equal(run(dir, 'init', '--client', 'agents', '--no-skill').status, 0);
     const text = readFileSync(join(dir, 'AGENTS.md'), 'utf8');
     assert.ok(!text.includes('node_modules/'), 'no path into node_modules');
     assert.ok(!/\]\([^)]*\.md/.test(text), 'no markdown link to a doc file');
     for (const c of [
-      '`npx @caustic/cli docs guide`',
-      '`npx @caustic/cli docs tokens`',
-      '`npx @caustic/cli docs design`',
-      'The full index is `npx @caustic/cli docs llms`',
-      '`npx @caustic/cli show <id> --depth full`',
-      '`npx @caustic/cli prompt <id>`',
+      '`npx @caustic-ui/cli docs guide`',
+      '`npx @caustic-ui/cli docs tokens`',
+      '`npx @caustic-ui/cli docs design`',
+      'The full index is `npx @caustic-ui/cli docs llms`',
+      '`npx @caustic-ui/cli show <id> --depth full`',
+      '`npx @caustic-ui/cli prompt <id>`',
     ])
       assert.ok(text.includes(c), c);
   });
@@ -219,7 +219,7 @@ void describe('init --client', () => {
 });
 
 void describe('MCP SDK version', () => {
-  void it('the version npx installs for caustic mcp is the peer version @caustic/cli declares', () => {
+  void it('the version npx installs for caustic mcp is the peer version @caustic-ui/cli declares', () => {
     const pkg: unknown = JSON.parse(readFileSync(join(repo, 'packages/cli/package.json'), 'utf8'));
     const peers =
       typeof pkg === 'object' && pkg !== null && 'peerDependencies' in pkg
@@ -239,7 +239,7 @@ void describe('MCP SDK version', () => {
         /(^|[\s`])caustic (prompt|info|find|plan|check|docs|show) /m,
         mode,
       );
-      assert.match(block, /npx @caustic\/cli prompt/);
+      assert.match(block, /npx @caustic-ui\/cli prompt/);
     }
   });
 });

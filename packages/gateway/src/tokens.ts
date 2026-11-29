@@ -1,4 +1,4 @@
-// Token index used by the checks: names, scales and allowlists from @caustic/tokens/dist.
+// Token index used by the checks: names, scales and allowlists from @caustic-ui/tokens/dist.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';

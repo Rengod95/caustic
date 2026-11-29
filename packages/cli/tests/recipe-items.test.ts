@@ -99,7 +99,7 @@ void describe('recipe registry items', () => {
         text,
         /recipe recipe-agent-session: notes in caustic\/recipes\/agent-session\.md/,
       );
-      assert.match(text, /read them with: npx @caustic\/cli prompt agent-session/);
+      assert.match(text, /read them with: npx @caustic-ui\/cli prompt agent-session/);
       assert.doesNotMatch(text, /import \{/);
       assert.doesNotMatch(text, /components\/recipe-/);
     } finally {

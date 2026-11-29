@@ -1,10 +1,10 @@
 {
-  "name": "@caustic/gateway",
+  "name": "@caustic-ui/gateway",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@caustic/catalog": "workspace:*",
-    "@caustic/cli": "workspace:*"
+    "@caustic-ui/catalog": "workspace:*",
+    "@caustic-ui/cli": "workspace:*"
   }
 }

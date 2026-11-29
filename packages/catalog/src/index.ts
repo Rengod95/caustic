@@ -1,4 +1,4 @@
-// @caustic/catalog: the routing catalog for agents. The schema and the role taxonomy are the authoring contract;
+// @caustic-ui/catalog: the routing catalog for agents. The schema and the role taxonomy are the authoring contract;
 // loadCatalog() reads the generated dist/catalog.json (pnpm catalog).
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -10,7 +10,7 @@ export * from './roles.ts';
 /** Absolute path of the generated catalog.json, resolved through the package exports so it works from the workspace
  *  sources and from an installed package alike. */
 export function catalogPath(): string {
-  return createRequire(import.meta.url).resolve('@caustic/catalog/catalog.json');
+  return createRequire(import.meta.url).resolve('@caustic-ui/catalog/catalog.json');
 }
 
 /** The top-level keys a catalog has, as the build writes them. The nested shape is what catalog:check verifies. */

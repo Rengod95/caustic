@@ -87,10 +87,10 @@ importers:
 
   packages/cli:
     dependencies:
-      '@caustic/catalog':
+      '@caustic-ui/catalog':
         specifier: workspace:*
         version: link:../catalog
-      '@caustic/react':
+      '@caustic-ui/react':
         specifier: workspace:^
         version: link:../react
       '@tailwindcss/node':
@@ -109,16 +109,16 @@ importers:
 
   packages/gateway:
     dependencies:
-      '@caustic/catalog':
+      '@caustic-ui/catalog':
         specifier: workspace:*
         version: link:../catalog
-      '@caustic/cli':
+      '@caustic-ui/cli':
         specifier: workspace:*
         version: link:../cli
 
   packages/react:
     dependencies:
-      '@caustic/tokens':
+      '@caustic-ui/tokens':
         specifier: workspace:^
         version: link:../tokens
       '@radix-ui/react-accordion':

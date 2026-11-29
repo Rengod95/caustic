@@ -5,7 +5,7 @@ import pkg from '../package.json' with { type: 'json' };
 
 export const meta = {
   name: 'Caustic',
-  /** The @caustic/tokens package version, so generated files name the release they belong to. */
+  /** The @caustic-ui/tokens package version, so generated files name the release they belong to. */
   version: pkg.version,
   prefix: 'cs',
 };
@@ -505,7 +505,7 @@ export const densityDesktop = {
 
 // Hangul: Geist has no Hangul, so Korean takes the next face in the stack: SUIT Variable, self-hosted rather than a
 // Google font. caustic ships it (fonts/suit, SIL OFL 1.1) with an @font-face in
-// @caustic/tokens/fonts.css limited to Hangul and CJK punctuation, so Latin and digits stay Geist. It is variable 100–900,
+// @caustic-ui/tokens/fonts.css limited to Hangul and CJK punctuation, so Latin and digits stay Geist. It is variable 100–900,
 // so 400/500/600/700 are real weights on every machine; a system face (Noto Sans CJK on Linux, Malgun Gothic on Windows)
 // has only Regular and Bold, where 500 renders as 400 and 600 as 700. Apple SD Gothic Neo and Malgun Gothic are the
 // fallbacks for a page that does not load fonts.css.
@@ -520,7 +520,7 @@ export const font = {
   mono: '"Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace',
 };
 
-// The web fonts: import @caustic/tokens/fonts.css before any other stylesheet. It declares only the self-hosted faces (fontFaces) and
+// The web fonts: import @caustic-ui/tokens/fonts.css before any other stylesheet. It declares only the self-hosted faces (fontFaces) and
 // makes no remote request. fontHref is the Google Fonts URL for Geist and Geist Mono; an app that wants
 // those faces puts it in a <link>, fonts.css never imports it.
 export const fontHref =

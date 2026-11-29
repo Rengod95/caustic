@@ -1,4 +1,4 @@
-import { Card } from '@caustic/react';
+import { Card } from '@caustic-ui/react';
 
 export function Bad() {
   return (

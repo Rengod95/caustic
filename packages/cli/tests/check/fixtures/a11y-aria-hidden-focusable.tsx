@@ -1,4 +1,4 @@
-import { IconButton, Button } from '@caustic/react';
+import { IconButton, Button } from '@caustic-ui/react';
 
 export function Hidden({ ready }: { ready: boolean }) {
   return (

@@ -1,5 +1,5 @@
 // Installs Caustic into an empty Vite + React + Tailwind 4 app both ways and checks that it type-checks, builds and renders:
-//   1. npm: the packed @caustic/tokens and @caustic/react tarballs (what `pnpm publish` would upload)
+//   1. npm: the packed @caustic-ui/tokens and @caustic-ui/react tarballs (what `pnpm publish` would upload)
 //   2. registry: `caustic init` and `caustic add` from the built registry folder (no network)
 // Everything installs from the local pnpm store (`--offline`). Run: pnpm -s test:install
 import assert from 'node:assert/strict';
@@ -59,7 +59,7 @@ function verify(app: string) {
 }
 
 void describe('empty Vite app', () => {
-  void it('installs @caustic/react from packed tarballs', () => {
+  void it('installs @caustic-ui/react from packed tarballs', () => {
     const app = tempApp('npm');
     dirs.push(app);
     const packs = tempApp('packs');
@@ -73,12 +73,12 @@ void describe('empty Vite app', () => {
     const tokensTar = tars.find((t) => t.includes('tokens'));
     scaffoldVite(app, {
       alias: false,
-      overrides: tokensTar ? { '@caustic/tokens': `file:${tokensTar}` } : {},
+      overrides: tokensTar ? { '@caustic-ui/tokens': `file:${tokensTar}` } : {},
     });
     installOffline(app);
     must('pnpm', ['add', '--offline', ...tars], app);
     const installed = JSON.parse(
-      readFileSync(join(app, 'node_modules/@caustic/react/package.json'), 'utf8'),
+      readFileSync(join(app, 'node_modules/@caustic-ui/react/package.json'), 'utf8'),
     );
     assert.equal(
       installed.exports['.'].default,
@@ -86,11 +86,11 @@ void describe('empty Vite app', () => {
       'publishConfig.exports is applied to the tarball',
     );
     assert.equal(installed.exports['./fixtures'], undefined, 'fixtures are not published');
-    assert.ok(existsSync(join(app, 'node_modules/@caustic/react/dist/styles.css')));
+    assert.ok(existsSync(join(app, 'node_modules/@caustic-ui/react/dist/styles.css')));
     write(app, {
-      'src/index.css': '@import "@caustic/react/styles.css";\n',
+      'src/index.css': '@import "@caustic-ui/react/styles.css";\n',
       'src/entry-client.tsx': "export { render } from './entry-server';\n",
-      'src/entry-server.tsx': entry("import { Badge, Button, Composer } from '@caustic/react';"),
+      'src/entry-server.tsx': entry("import { Badge, Button, Composer } from '@caustic-ui/react';"),
     });
     verify(app);
   });

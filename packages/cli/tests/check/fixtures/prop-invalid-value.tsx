@@ -1,4 +1,4 @@
-import { Button, Card } from '@caustic/react';
+import { Button, Card } from '@caustic-ui/react';
 
 export function Bad({ quiet }: { quiet: boolean }) {
   return (

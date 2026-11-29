@@ -1,10 +1,10 @@
 // Uses real components the way the showcase samples do; `caustic check` must report nothing here.
-import { Plus, Search } from '@caustic/react/icons';
+import { Plus, Search } from '@caustic-ui/react/icons';
 import { useState } from 'react';
 import {
   Badge, Button, Card, CardBody, CardDescription, CardFooter, CardHeader, CardTitle, Checkbox, Field, IconButton, Input,
   Select, SelectOption, Switch, Tabs, TabsContent, TabsList, TabsTrigger, cn,
-} from '@caustic/react';
+} from '@caustic-ui/react';
 
 function SettingRow({ title, detail }: { title: string; detail: string }) {
   return (

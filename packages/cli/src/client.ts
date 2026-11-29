@@ -4,7 +4,7 @@
 // `caustic mcp` server in their MCP config (.mcp.json, .cursor/mcp.json): only `mcpServers.caustic` is replaced there.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { AGENT_HEADER } from '@caustic/catalog';
+import { AGENT_HEADER } from '@caustic-ui/catalog';
 import { UsageError } from './args.ts';
 import { unifiedDiff } from './registry/rewrite.ts';
 import { run } from './run.ts';
@@ -23,14 +23,14 @@ const FILES: Record<Client, string> = {
 };
 const CURSOR_FRONT =
   '---\ndescription: Build UI with the Caustic component library\nalwaysApply: true\n---\n';
-const DOCS = 'node_modules/@caustic/catalog/dist';
-/** The MCP SDK version @caustic/cli declares as its optional peer (a test keeps the two equal). */
+const DOCS = 'node_modules/@caustic-ui/catalog/dist';
+/** The MCP SDK version @caustic-ui/cli declares as its optional peer (a test keeps the two equal). */
 export const MCP_SDK_VERSION = '1.32.2';
-/** The arguments that run `caustic mcp`. The MCP SDK is an optional peer of @caustic/cli, so both packages are named, the SDK at the peer version. */
+/** The arguments that run `caustic mcp`. The MCP SDK is an optional peer of @caustic-ui/cli, so both packages are named, the SDK at the peer version. */
 const MCP_ARGS = [
   '-y',
   '-p',
-  '@caustic/cli',
+  '@caustic-ui/cli',
   '-p',
   `@modelcontextprotocol/sdk@${MCP_SDK_VERSION}`,
   'caustic',
@@ -55,14 +55,14 @@ export function parseClient(value: string): Client {
 }
 
 /**
- * `files`: the app has @caustic/catalog, so the block links the bundled docs under node_modules.
+ * `files`: the app has @caustic-ui/catalog, so the block links the bundled docs under node_modules.
  * `commands`: it does not, so the block names the CLI commands that print the same text instead of linking.
  */
 export type BlockLinks = 'files' | 'commands';
 
 /** The header with its links to the bundled docs and component files resolved for the chosen mode. */
 function headerFor(links: BlockLinks): string[] {
-  const header = AGENT_HEADER.map((l) => l.replace(/`caustic (?=[a-z])/g, '`npx @caustic/cli '));
+  const header = AGENT_HEADER.map((l) => l.replace(/`caustic (?=[a-z])/g, '`npx @caustic-ui/cli '));
   if (links === 'files') {
     return header.map((l) =>
       l

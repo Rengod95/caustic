@@ -20,7 +20,7 @@ import {
   type RegistryFile,
   type RegistryIndex,
   type RegistryItem,
-} from '@caustic/cli/registry-item';
+} from '@caustic-ui/cli/registry-item';
 import { componentsDir, reactSrc, root, tokensDist } from './paths.ts';
 import { assertShippable } from './registry-ext.ts';
 import { recipeItems } from './registry-recipes.ts';
@@ -134,8 +134,8 @@ function collectDrafts(): Draft[] {
   });
   // The stylesheet entry: the package's styles.css with the token imports pointed at the copied token files.
   const styles = readFileSync(join(reactSrc, 'styles.css'), 'utf8')
-    .replaceAll('@caustic/tokens/caustic.css', './tokens/caustic.css')
-    .replaceAll('@caustic/tokens/theme.css', './tokens/theme.css');
+    .replaceAll('@caustic-ui/tokens/caustic.css', './tokens/caustic.css')
+    .replaceAll('@caustic-ui/tokens/theme.css', './tokens/theme.css');
   drafts.push({
     id: 'styles',
     kind: 'tokens',
@@ -147,7 +147,7 @@ function collectDrafts(): Draft[] {
 
 /** Maps a package-relative tokens specifier to the file the registry copies it to. */
 const tokenTarget = (spec: string, tokenFiles: Set<string>): string | undefined => {
-  const name = spec.replace('@caustic/tokens/', '');
+  const name = spec.replace('@caustic-ui/tokens/', '');
   return tokenFiles.has(`tokens/${name}`) ? `tokens/${name}` : undefined;
 };
 
@@ -186,7 +186,7 @@ function build(): { items: RegistryItem[]; index: RegistryIndex } {
                 `${d.id}: ${f.path} imports ${spec}, which no registry item contains`,
               );
             if (target !== d.id) registryDeps.add(target);
-          } else if (spec.startsWith('@caustic/tokens/')) {
+          } else if (spec.startsWith('@caustic-ui/tokens/')) {
             const target = tokenTarget(spec, tokenFiles);
             if (!target)
               throw new Error(
@@ -203,7 +203,7 @@ function build(): { items: RegistryItem[]; index: RegistryIndex } {
             const version = reactPkg.dependencies[pkg];
             if (!version)
               throw new Error(
-                `${d.id}: ${f.path} imports ${spec}, but ${pkg} is not a dependency of @caustic/react`,
+                `${d.id}: ${f.path} imports ${spec}, but ${pkg} is not a dependency of @caustic-ui/react`,
               );
             deps.add(pkg);
           }

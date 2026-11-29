@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '@caustic/react';
+import { Button } from '@caustic-ui/react';
 
 export function ApprovalInChat() {
   const [decision, setDecision] = useState<'pending' | 'approved' | 'denied'>('pending');

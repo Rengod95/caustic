@@ -26,15 +26,15 @@ function plain(md: string): string {
   );
 }
 
-/** The imports of the components a prompt names, e.g. `import { Button, Card } from '@caustic/react';`. */
-const importLine = (names: string[]) => `import { ${names.join(', ')} } from '@caustic/react';`;
+/** The imports of the components a prompt names, e.g. `import { Button, Card } from '@caustic-ui/react';`. */
+const importLine = (names: string[]) => `import { ${names.join(', ')} } from '@caustic-ui/react';`;
 
 const BEFORE = [
   '## Before you start',
   '',
-  '- Run `npx @caustic/cli info`. It lists the installed Caustic packages. If `@caustic/react` and `@caustic/tokens` are missing, or the project has no Tailwind 4 setup that reads them, stop and tell the user what is missing instead of working around it.',
+  '- Run `npx @caustic-ui/cli info`. It lists the installed Caustic packages. If `@caustic-ui/react` and `@caustic-ui/tokens` are missing, or the project has no Tailwind 4 setup that reads them, stop and tell the user what is missing instead of working around it.',
   '- Read how this project is organized first: where components live, how it imports, how it names files and how an existing screen is built. Follow those conventions.',
-  '- Do not guess names. A component, prop, variant value or token that is not in the catalog does not exist: look it up with `npx @caustic/cli show <id> --depth api` and `npx @caustic/cli tokens`.',
+  '- Do not guess names. A component, prop, variant value or token that is not in the catalog does not exist: look it up with `npx @caustic-ui/cli show <id> --depth api` and `npx @caustic-ui/cli tokens`.',
   '',
 ];
 
@@ -45,7 +45,7 @@ const KEEP = [
   '- Do not write literal colors or lengths, a `dark:` variant or an alpha modifier on a token color. Use token utilities only.',
   '- Do not add keyboard handling, focus rings or accessible names that the component already provides.',
   '- Do not edit files in `node_modules`, and do not edit other components, tokens or global styles beyond what this task needs.',
-  '- If you copied the source with `npx @caustic/cli add`, you own that copy. Keep its `data-slot` names, its exports and its token utilities when you edit it.',
+  '- If you copied the source with `npx @caustic-ui/cli add`, you own that copy. Keep its `data-slot` names, its exports and its token utilities when you edit it.',
   '',
 ];
 
@@ -57,13 +57,13 @@ function installSection(c: CatalogComponent): string[] {
     '',
     '1. Import from the package.',
     '',
-    fence('bash', 'npm install @caustic/react @caustic/tokens'),
+    fence('bash', 'npm install @caustic-ui/react @caustic-ui/tokens'),
     '',
     fence('tsx', c.import),
     '',
     '2. Copy the source into the project and edit it there.',
     '',
-    fence('bash', `npx @caustic/cli add ${c.id}`),
+    fence('bash', `npx @caustic-ui/cli add ${c.id}`),
     '',
     'Then import it from the path where the command put it.',
     '',
@@ -75,7 +75,7 @@ function sourceSection(c: CatalogComponent, opts: PromptOptions): string[] {
     return [
       '## Source',
       '',
-      `The source is not included in this prompt. Run \`npx @caustic/cli add ${c.id}\` to copy it into the project, or read it from the installed package.`,
+      `The source is not included in this prompt. Run \`npx @caustic-ui/cli add ${c.id}\` to copy it into the project, or read it from the installed package.`,
       '',
     ];
   }
@@ -139,7 +139,7 @@ export function componentPrompt(
     '',
     plain(catalog.guide.checking.replace(/^### /gm, '#### ')),
     '',
-    'When you report back, say which component you used, anything you stretched past its role and why, and the result of the last `npx @caustic/cli check`.',
+    'When you report back, say which component you used, anything you stretched past its role and why, and the result of the last `npx @caustic-ui/cli check`.',
     '',
   );
   L.push(...sourceSection(c, opts));
@@ -163,13 +163,13 @@ export function recipePrompt(catalog: Catalog, id: string): string {
     '',
     '1. Import from the package.',
     '',
-    fence('bash', 'npm install @caustic/react @caustic/tokens'),
+    fence('bash', 'npm install @caustic-ui/react @caustic-ui/tokens'),
     '',
     fence('tsx', importLine(used.map((c) => c.name))),
     '',
     '2. Copy the sources into the project and edit them there.',
     '',
-    fence('bash', `npx @caustic/cli add recipe-${r.id}`),
+    fence('bash', `npx @caustic-ui/cli add recipe-${r.id}`),
     '',
     ...(used.length
       ? [
@@ -212,7 +212,7 @@ export function recipePrompt(catalog: Catalog, id: string): string {
     '',
     plain(catalog.guide.choosing.replace(/^### /gm, '#### ')),
     '',
-    'Read the props of each component you use before you write it: `npx @caustic/cli show <id> --depth api`.',
+    'Read the props of each component you use before you write it: `npx @caustic-ui/cli show <id> --depth api`.',
     '',
   );
   L.push(
@@ -220,7 +220,7 @@ export function recipePrompt(catalog: Catalog, id: string): string {
     '',
     plain(catalog.guide.checking.replace(/^### /gm, '#### ')),
     '',
-    'When you report back, say which regions you used, any component you stretched past its role and why, and the result of the last `npx @caustic/cli check`.',
+    'When you report back, say which regions you used, any component you stretched past its role and why, and the result of the last `npx @caustic-ui/cli check`.',
     '',
   );
   return `${L.join('\n')

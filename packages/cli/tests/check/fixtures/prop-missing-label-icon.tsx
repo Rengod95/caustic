@@ -1,5 +1,5 @@
-import { Plus } from '@caustic/react/icons';
-import { Button } from '@caustic/react';
+import { Plus } from '@caustic-ui/react/icons';
+import { Button } from '@caustic-ui/react';
 
 export function Toolbar({ go }: { go: () => void }) {
   return (

@@ -2,8 +2,8 @@
 
 > A floating panel anchored to an element, with an optional title and close button: compact controls on press.
 
-- Import: `import { Popover, PopoverTitle, PopoverDescription } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add popover`
+- Import: `import { Popover, PopoverTitle, PopoverDescription } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add popover`
 - Id: `popover`, category overlay
 - Roles: `overlay.anchored`, also fits `property.editor`
 - Placement: overlay, toolbar, inspector
@@ -116,5 +116,5 @@ Used by [calendar](calendar.md), [property-stack](property-stack.md).
 - Place each part inside its parent: `PopoverDescription` in `Popover`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

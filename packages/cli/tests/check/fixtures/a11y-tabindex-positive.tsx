@@ -1,4 +1,4 @@
-import { Button } from '@caustic/react';
+import { Button } from '@caustic-ui/react';
 
 export function Order() {
   return (

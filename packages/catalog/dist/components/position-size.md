@@ -2,8 +2,8 @@
 
 > The geometry block of an inspector: X and Y, width and height with Fixed, Hug or Fill, ratio lock, rotation and flips.
 
-- Import: `import { PositionSize } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add position-size`
+- Import: `import { PositionSize } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add position-size`
 - Id: `position-size`, category inspector
 - Roles: `property.editor`, `property.panel`
 - Placement: inspector
@@ -131,5 +131,5 @@ Built from [chip](chip.md), [icon-button](icon-button.md), [menu](menu.md), [num
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

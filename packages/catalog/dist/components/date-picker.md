@@ -2,8 +2,8 @@
 
 > Choose a date or a date range in a form, from a field that opens a calendar panel.
 
-- Import: `import { DatePicker } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add date-picker`
+- Import: `import { DatePicker } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add date-picker`
 - Id: `date-picker`, category form
 - Roles: `input.date`, also fits `property.editor`
 - Placement: form, inspector, toolbar
@@ -96,5 +96,5 @@ Built from [calendar](calendar.md), [field](field.md), [picker-trigger](picker-t
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - It floats: use one elevation shadow and no extra edge line.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

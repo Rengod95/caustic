@@ -2,7 +2,7 @@
 
 > An admin analytics page: filters, headline metrics, charts, a sortable account table and an activity feed.
 
-Recipe id: `analytics-dashboard`. Get a prompt for it with `npx @caustic/cli prompt analytics-dashboard`.
+Recipe id: `analytics-dashboard`. Get a prompt for it with `npx @caustic-ui/cli prompt analytics-dashboard`.
 
 ## Regions
 

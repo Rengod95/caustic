@@ -1,11 +1,11 @@
 // `caustic prompt <id|recipe>`: one prompt that installs a component or builds a screen. The text comes from
-// @caustic/catalog (the same generator the documentation site's "Copy prompt" button uses); this file finds the component
+// @caustic-ui/catalog (the same generator the documentation site's "Copy prompt" button uses); this file finds the component
 // source to include and prints the result.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { promptFor, type Catalog, type SourceFile } from '@caustic/catalog';
+import { promptFor, type Catalog, type SourceFile } from '@caustic-ui/catalog';
 import { closest, str, UsageError, type Parsed } from './args.ts';
 import { CONFIG_FILE, readConfig, type CausticConfig } from './registry/config.ts';
 import { run } from './run.ts';
@@ -94,7 +94,7 @@ const readdirSafe = (dir: string): string[] =>
     : [];
 
 /** The component folder of the source that ships with the package: the repository checkout this CLI runs from, or an
- *  installed @caustic/react that includes src/. */
+ *  installed @caustic-ui/react that includes src/. */
 function readBundled(id: string, cwd: string): SourceFile[] | undefined {
   const here = dirname(fileURLToPath(import.meta.url));
   for (const dir of ancestors(here)) {
@@ -105,7 +105,7 @@ function readBundled(id: string, cwd: string): SourceFile[] | undefined {
     if (found) return found;
   }
   try {
-    const pkg = createRequire(join(cwd, 'noop.js')).resolve('@caustic/react/package.json');
+    const pkg = createRequire(join(cwd, 'noop.js')).resolve('@caustic-ui/react/package.json');
     return readFolder(join(dirname(pkg), 'src/components', id), `src/components/${id}`);
   } catch {
     return undefined;

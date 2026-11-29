@@ -1,15 +1,15 @@
 # `caustic check`: rules and fixes
 
 Load this in step 5 (Check), or when a finding links here. Each rule has a section below with what it catches, why,
-and how to fix it. `npx @caustic/cli check --list-rules` prints the live list.
+and how to fix it. `npx @caustic-ui/cli check --list-rules` prints the live list.
 
 ## Running it
 
 ```sh
-npx @caustic/cli check src/screens/editor.tsx src/components/*.tsx
-npx @caustic/cli check src --json              # machine-readable findings on stdout
-npx @caustic/cli check src --rules token-literal,prop-unknown
-npx @caustic/cli check src --github            # ::error annotations for CI
+npx @caustic-ui/cli check src/screens/editor.tsx src/components/*.tsx
+npx @caustic-ui/cli check src --json              # machine-readable findings on stdout
+npx @caustic-ui/cli check src --rules token-literal,prop-unknown
+npx @caustic-ui/cli check src --github            # ::error annotations for CI
 ```
 
 Human output goes to stderr: a header per file, then one line per finding and its fix, then a summary:
@@ -62,7 +62,7 @@ Severity: `error`.
 bypasses the tokens, so the screen drifts from the system and breaks in the other theme.
 
 **Fix.** Use the token utility for the same job: `bg-danger-solid`, `p-6` or `p-8`, `text-text-secondary`,
-`text-small`, `shadow-md`. `npx @caustic/cli tokens <group>` lists what exists. If no token fits, use the nearest one rather than a
+`text-small`, `shadow-md`. `npx @caustic-ui/cli tokens <group>` lists what exists. If no token fits, use the nearest one rather than a
 literal.
 
 <a id="token-literal"></a>
@@ -113,12 +113,12 @@ breaks contrast in one theme.
 
 Severity: `error`.
 
-**Catches** an import from `@caustic/react` that the package does not export: a misspelled name, a part that does
+**Catches** an import from `@caustic-ui/react` that the package does not export: a misspelled name, a part that does
 not exist (`CardSubtitle`), a component from another library.
 
 **Why.** It fails at build time, or it hides a guess about the API.
 
-**Fix.** Find the real name: `npx @caustic/cli find "<need>"` or `npx @caustic/cli show <id> --depth api` (its `exports` list has every
+**Fix.** Find the real name: `npx @caustic-ui/cli find "<need>"` or `npx @caustic-ui/cli show <id> --depth api` (its `exports` list has every
 part). If nothing exists, build it from tokens rather than inventing an export.
 
 <a id="prop-unknown"></a>
@@ -132,7 +132,7 @@ the root.
 
 **Why.** Unknown props are dropped or end up on the DOM; the intended effect does not happen.
 
-**Fix.** Check `npx @caustic/cli show <id> --depth api`. Emphasis usually maps to the style props `variant`, `size`, `radius`, and where the component has them `tone`, `shadow`. Part props belong on the part (`<CardTitle titleSize="sm">`).
+**Fix.** Check `npx @caustic-ui/cli show <id> --depth api`. Emphasis usually maps to the style props `variant`, `size`, `radius`, and where the component has them `tone`, `shadow`. Part props belong on the part (`<CardTitle titleSize="sm">`).
 
 <a id="prop-invalid-value"></a>
 ## prop-invalid-value
@@ -160,7 +160,7 @@ or a renamed prop.
 vocabulary and will outlive it.
 
 **Fix.** Use the current name the finding gives (for legacy tones, the `tone` + `variant` pair, such as
-`tone="neutral" variant="outline"` for secondary). `npx @caustic/cli show <id> --depth api` lists the current props and values.
+`tone="neutral" variant="outline"` for secondary). `npx @caustic-ui/cli show <id> --depth api` lists the current props and values.
 
 <a id="prop-missing-label"></a>
 ## prop-missing-label

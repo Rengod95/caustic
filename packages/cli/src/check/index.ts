@@ -3,7 +3,7 @@
 // 0 no errors, 1 errors found, 2 the input, the config or the theme could not be read.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import type { Catalog } from '@caustic/catalog';
+import type { Catalog } from '@caustic-ui/catalog';
 import { analyzeFile, indexCatalog, type RawFinding } from './analyze.ts';
 import { docsFor, isRuleId, ruleIds, rules, type RuleId, type Severity } from './rules.ts';
 import { readConfig as readCausticJson } from '../registry/config.ts';
@@ -105,7 +105,7 @@ export async function run(
     const styles = findStyles(opts.cwd);
     if (!styles)
       throw new InputError(
-        'cannot find @caustic/react/styles.css to compile classes against (install @caustic/react, or pass --rules without token-unknown-class).',
+        'cannot find @caustic-ui/react/styles.css to compile classes against (install @caustic-ui/react, or pass --rules without token-unknown-class).',
       );
     try {
       theme = await loadTheme(styles);

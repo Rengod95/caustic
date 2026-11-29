@@ -12,15 +12,17 @@ const pkg = (p: string) => resolve(repo, 'packages', p);
 // are aliased to their sources (the same files the gateway renders).
 export default defineConfig({
   root: here,
+  // Relative asset paths, so the built site works under any path (GitHub Pages serves it at /caustic/).
+  base: './',
   plugins: [react(), tailwindcss(), catalogMarkdown(resolve(repo, 'packages/catalog/dist'))],
   resolve: {
     alias: [
-      { find: /^@caustic\/react$/, replacement: pkg('react/src/index.ts') },
-      { find: /^@caustic\/react\/styles\.css$/, replacement: pkg('react/src/styles.css') },
-      { find: /^@caustic\/react\/icons$/, replacement: pkg('react/src/icons/index.ts') },
-      { find: /^@caustic\/react\/orbs$/, replacement: pkg('react/src/icons/dot-orb.tsx') },
-      { find: /^@caustic\/tokens\/tokens$/, replacement: pkg('tokens/dist/tokens.mjs') },
-      { find: /^@caustic\/tokens\/contrast$/, replacement: pkg('tokens/dist/contrast.json') },
+      { find: /^@caustic-ui\/react$/, replacement: pkg('react/src/index.ts') },
+      { find: /^@caustic-ui\/react\/styles\.css$/, replacement: pkg('react/src/styles.css') },
+      { find: /^@caustic-ui\/react\/icons$/, replacement: pkg('react/src/icons/index.ts') },
+      { find: /^@caustic-ui\/react\/orbs$/, replacement: pkg('react/src/icons/dot-orb.tsx') },
+      { find: /^@caustic-ui\/tokens\/tokens$/, replacement: pkg('tokens/dist/tokens.mjs') },
+      { find: /^@caustic-ui\/tokens\/contrast$/, replacement: pkg('tokens/dist/contrast.json') },
     ],
   },
   // allowedHosts: temporary tunnels (cloudflared) for remote review.

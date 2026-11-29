@@ -2,8 +2,8 @@
 
 > Enter or edit one line of text, optionally with a prefix, a suffix or attached add-on segments.
 
-- Import: `import { Input } from '@caustic/react';`
-- Copy the source instead: `npx @caustic/cli add input`
+- Import: `import { Input } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add input`
 - Id: `input`, category form
 - Roles: `input.text`, also fits `property.editor`
 - Placement: form, toolbar, inspector, overlay, inline
@@ -122,7 +122,7 @@ function HexField({
 </div>
 ```
 
-More examples: Hex fields; Inspector fields; Input group addons. Read them with `npx @caustic/cli show input --depth full`.
+More examples: Hex fields; Inspector fields; Input group addons. Read them with `npx @caustic-ui/cli show input --depth full`.
 
 ## Related
 
@@ -133,5 +133,5 @@ Used by [channel-slider](channel-slider.md), [color-picker](color-picker.md), [c
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - It owns its focus look: do not add a focus ring around it.
-- Run `npx @caustic/cli check <file>` after you write the code and fix every error.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).

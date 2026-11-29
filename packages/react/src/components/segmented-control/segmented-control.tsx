@@ -188,7 +188,7 @@ export function SegmentedControl({
 }
 
 export interface SegmentedControlItemProps extends Omit<ComponentProps<typeof R.Item>, 'children'> {
-  /** Leading icon (@caustic/react/icons). */
+  /** Leading icon (@caustic-ui/react/icons). */
   icon?: ReactNode;
   /** Trailing count, pushed to the end of a vertical item. */
   count?: ReactNode;

@@ -1,5 +1,5 @@
-import { Plus } from '@caustic/react/icons';
-import { Field, IconButton, Input, Switch } from '@caustic/react';
+import { Plus } from '@caustic-ui/react/icons';
+import { Field, IconButton, Input, Switch } from '@caustic-ui/react';
 
 function NameInput() {
   return <Input defaultValue="x" />;

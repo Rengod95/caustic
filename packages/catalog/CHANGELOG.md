@@ -1,4 +1,4 @@
-# @caustic/catalog
+# @caustic-ui/catalog
 
 ## 0.1.0
 
