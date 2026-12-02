@@ -2,12 +2,12 @@
   "name": "@caustic-ui/react",
   "version": "1.2.0",
   "description": "Caustic React components: agent-friendly, token-driven UI built on Tailwind CSS 4.",
-  "homepage": "https://rengod95.github.io/caustic/",
-  "bugs": "https://github.com/Rengod95/caustic/issues",
+  "homepage": "https://caustic-ui.github.io/caustic/",
+  "bugs": "https://github.com/caustic-ui/caustic/issues",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Rengod95/caustic.git",
+    "url": "git+https://github.com/caustic-ui/caustic.git",
     "directory": "packages/react"
   },
   "files": [

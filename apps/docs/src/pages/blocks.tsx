@@ -154,7 +154,7 @@ export function BlocksPage(): JSX.Element {
           <Button
             size="sm"
             variant="solid"
-            onClick={() => window.open('https://github.com/Rengod95/caustic/discussions', '_blank')}
+            onClick={() => window.open('https://github.com/caustic-ui/caustic/discussions', '_blank')}
           >
             <span>Open Pro &amp; Bespoke Inquiry</span>
             <ExternalLink className="size-icon-xs" />

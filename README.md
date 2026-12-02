@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://rengod95.github.io/caustic/">
+  <a href="https://caustic-ui.github.io/caustic/">
     <img src="./docs/assets/social-preview.png" alt="Caustic — UI that stays disciplined even when AI writes the code." width="100%" />
   </a>
 </p>
@@ -12,7 +12,7 @@
   <p>
     <a href="https://www.npmjs.com/package/@caustic-ui/react"><img src="https://img.shields.io/npm/v/@caustic-ui/react?color=18181b&label=npm" alt="npm version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181b" alt="MIT License" /></a>
-    <a href="https://github.com/Rengod95/caustic/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/Rengod95/caustic/verify.yml?branch=main&color=18181b&label=verify" alt="CI verify status" /></a>
+    <a href="https://github.com/caustic-ui/caustic/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/caustic-ui/caustic/verify.yml?branch=main&color=18181b&label=verify" alt="CI verify status" /></a>
   </p>
 </div>
 
@@ -22,7 +22,7 @@
   <img src="./docs/assets/preview-light.png" alt="Caustic Lumen Cloud interactive showcase in light and dark themes" width="100%" />
 </picture>
 
-> **Documentation & Live Previews:** [rengod95.github.io/caustic](https://rengod95.github.io/caustic/) — includes the interactive SaaS showcase, full API & exception-state previews, `llms.txt`, `llms-full.txt`, and the CLI registry.
+> **Documentation & Live Previews:** [caustic-ui.github.io/caustic](https://caustic-ui.github.io/caustic/) — includes the interactive SaaS showcase, full API & exception-state previews, `llms.txt`, `llms-full.txt`, and the CLI registry.
 
 ---
 
@@ -160,7 +160,7 @@ For teams shipping faster on recurring SaaS surfaces or needing a distinct brand
 - **Pro SaaS & Agentic Blocks**: Multi-component domain packs with complete empty, loading, error, compact, and dark states for agent workflows, billing, RBAC, and data workbenches (distributable via private registry alongside Core).
 - **Bespoke Brand Adaptation**: Custom brand token presets, domain-specific workflow blocks, and team-tailored `caustic check` / `catalog` harnesses built without breaking system consistency.
 
-Follow releases or start a conversation in [GitHub Discussions](https://github.com/Rengod95/caustic/discussions).
+Follow releases or start a conversation in [GitHub Discussions](https://github.com/caustic-ui/caustic/discussions).
 
 ---
 

@@ -2,12 +2,12 @@
   "name": "@caustic-ui/icons",
   "version": "1.2.0",
   "description": "Caustic dedicated icon set: G2 squircle geometry with optical solid emphasis, zero runtime dependencies.",
-  "homepage": "https://rengod95.github.io/caustic/",
-  "bugs": "https://github.com/Rengod95/caustic/issues",
+  "homepage": "https://caustic-ui.github.io/caustic/",
+  "bugs": "https://github.com/caustic-ui/caustic/issues",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Rengod95/caustic.git",
+    "url": "git+https://github.com/caustic-ui/caustic.git",
     "directory": "packages/icons"
   },
   "files": [

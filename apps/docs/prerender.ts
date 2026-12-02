@@ -23,7 +23,7 @@ const ssrDir = resolve(here, '.ssr');
 const rawBase = process.env.DOCS_BASE ?? '/';
 const withLead = rawBase.startsWith('/') ? rawBase : `/${rawBase}`;
 const base = withLead.endsWith('/') ? withLead : `${withLead}/`;
-const origin = (process.env.DOCS_ORIGIN ?? 'https://rengod95.github.io').replace(/\/+$/, '');
+const origin = (process.env.DOCS_ORIGIN ?? 'https://caustic-ui.github.io').replace(/\/+$/, '');
 
 function escapeHtml(text: string): string {
   return text

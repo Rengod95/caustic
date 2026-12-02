@@ -13,7 +13,7 @@ Security fixes are applied to the latest minor release line of `@caustic-ui/*`.
 
 Please do **not** open a public GitHub issue for security vulnerabilities.
 
-Instead, report vulnerabilities privately through [GitHub Security Advisories](https://github.com/Rengod95/caustic/security/advisories/new). Include:
+Instead, report vulnerabilities privately through [GitHub Security Advisories](https://github.com/caustic-ui/caustic/security/advisories/new). Include:
 
 - Affected package (`@caustic-ui/react`, `@caustic-ui/cli`, `@caustic-ui/icons`, `@caustic-ui/tokens`, or `@caustic-ui/catalog`) and version
 - Minimal steps or proof-of-concept to reproduce

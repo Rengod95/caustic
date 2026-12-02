@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Caustic Documentation
-    url: https://rengod95.github.io/caustic/
+    url: https://caustic-ui.github.io/caustic/
     about: Browse component specs, foundation rules, and live interactive playgrounds.
   - name: Design & Usage Q&A (Discussions)
-    url: https://github.com/Rengod95/caustic/discussions
+    url: https://github.com/caustic-ui/caustic/discussions
     about: Ask questions, share Caustic In Use builds, or discuss architecture proposals.

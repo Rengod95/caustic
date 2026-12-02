@@ -38,7 +38,7 @@ jobs:
       - run: pnpm docs:build
         env:
           DOCS_BASE: /caustic/
-          DOCS_ORIGIN: https://rengod95.github.io
+          DOCS_ORIGIN: https://caustic-ui.github.io
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-docs
