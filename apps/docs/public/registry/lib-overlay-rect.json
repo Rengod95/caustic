@@ -3,7 +3,7 @@
   "id": "lib-overlay-rect",
   "kind": "lib",
   "title": "lib/overlay-rect.ts",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "lib/overlay-rect.ts",

@@ -3,7 +3,7 @@
   "id": "frame-label",
   "kind": "component",
   "title": "frame-label",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "components/frame-label/frame-label.tsx",

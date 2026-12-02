@@ -178,7 +178,7 @@ export function DialogSurface({
           : 'fixed left-1/2 top-1/2 z-60 w-[calc(100%-var(--cs-space-32))] max-h-[calc(100%-var(--cs-space-32))] -translate-x-1/2 -translate-y-1/2'),
       edge && (inline ? 'absolute' : 'fixed'),
       (placement === 'right' || placement === 'left') &&
-        (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-20))]'),
+        (inline ? 'w-[56%]' : 'w-sheet-md max-w-[calc(100%-var(--cs-space-16))]'),
       className,
     ),
     ...props,
@@ -189,7 +189,7 @@ export function DialogSurface({
         <span
           data-slot="dialog-grabber"
           aria-hidden
-          className="mx-auto mt-6 h-4 w-grabber-w shrink-0 rounded-xs bg-fill-pressed"
+          className="mx-auto h-4 w-grabber-w shrink-0 rounded-xs bg-fill-pressed"
         />
       )}
       {title !== null && title !== undefined && (
@@ -210,7 +210,7 @@ export function DialogSurface({
         <Close
           data-slot="dialog-close"
           {...(closeLabel !== undefined ? { 'aria-label': closeLabel } : {})}
-          className="absolute right-10 top-10 inline-grid size-control-md place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-md"
+          className="absolute right-16 top-16 inline-grid size-control-md place-items-center rounded-sm text-text-secondary outline-none transition-control press-sm hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-md"
         >
           <X />
         </Close>

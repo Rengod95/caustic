@@ -5,6 +5,7 @@
 // Wording: entries describe fit, not prohibition. `consider` points to a sibling that may fit a nearby need better;
 // it never says "do not use", so applied design can still stretch a component past its first role.
 import { z } from 'zod';
+import { archetypeIds, type ArchetypeId } from './grammar.ts';
 import { placementIds, roleIds, type Placement, type Role } from './roles.ts';
 
 export const categories = [
@@ -142,6 +143,8 @@ export interface Recipe {
   id: string;
   title: string;
   intent: string;
+  archetype?: ArchetypeId | undefined;
+  spatialProfile?: string | undefined;
   regions: RecipeRegion[];
   notes: string[];
   reference?: string | undefined;
@@ -152,6 +155,8 @@ export interface RecipeInput {
   id: string;
   title: string;
   intent: string;
+  archetype?: ArchetypeId | undefined;
+  spatialProfile?: string | undefined;
   regions: (Omit<RecipeRegion, 'suggested'> & { suggested?: string[] | undefined })[];
   notes?: string[] | undefined;
   reference?: string | undefined;
@@ -161,6 +166,16 @@ export const Recipe: z.ZodType<Recipe, RecipeInput> = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
   title: z.string(),
   intent: sentence,
+  archetype: z
+    .enum(archetypeIds)
+    .optional()
+    .describe('primary generative composition archetype from grammar.ts'),
+  spatialProfile: z
+    .string()
+    .min(8)
+    .max(240)
+    .optional()
+    .describe('concise BL/SL/SZ spatial rhythm and sizing profile for this screen'),
   regions: z
     .array(
       z.object({

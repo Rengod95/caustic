@@ -7,7 +7,6 @@ import {
   cardFooterVariants,
   cardHeaderVariants,
   cardIconVariants,
-  cardReadingVariants,
   cardTitleVariants,
   cardVariants,
   type CardFooterVariantProps,
@@ -17,7 +16,7 @@ import {
 } from './card.variants.ts';
 
 export interface CardProps extends ComponentProps<'div'> {
-  /** Emphasis: surface (default, the resting card), solid, subtle, soft, outline or ghost. */
+  /** Emphasis: surface (default, borderless matte fill) or outline (transparent schematic container with 1px edge). */
   variant?: CardVariant;
   /** Corner radius: none, xs, sm, md (default), lg or xl. */
   radius?: BlockRadius;
@@ -60,7 +59,7 @@ export function Card({
       data-slot="card"
       data-variant={v}
       data-size={s}
-      className={cn(cls, v === 'surface' && cardReadingVariants(), className)}
+      className={cn(cls, className)}
       {...props}
     />
   );
@@ -111,12 +110,12 @@ export function CardIcon({ className, ...props }: CardIconProps): JSX.Element {
   );
 }
 
-/** Grid that stacks title and description with a 2px gap. */
+/** Grid that stacks title and description with a 4px gap. */
 export function CardHeading({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return (
     <div
       data-slot="card-heading"
-      className={cn('grid min-w-0 flex-1 gap-2', className)}
+      className={cn('grid min-w-0 flex-1 gap-4', className)}
       {...props}
     />
   );
@@ -141,7 +140,10 @@ export function CardDescription({ className, ...props }: ComponentProps<'span'>)
   return (
     <span
       data-slot="card-description"
-      className={cn('block font-ui text-body text-text-secondary', className)}
+      className={cn(
+        'block max-w-measure-body font-ui text-body text-pretty text-text-secondary',
+        className,
+      )}
       {...props}
     />
   );
@@ -156,7 +158,7 @@ export function CardTrailing({ className, ...props }: ComponentProps<'div'>): JS
     <div
       data-slot="card-trailing"
       className={cn(
-        'flex flex-none items-center -mt-2 has-[[data-slot=icon-button]]:-mt-4 has-[[data-slot=icon-button]]:-mr-6',
+        'flex flex-none items-center -mt-2 has-[[data-slot=icon-button]]:-mt-4 has-[[data-slot=icon-button]]:-mr-4',
         className,
       )}
       {...props}
@@ -164,13 +166,13 @@ export function CardTrailing({ className, ...props }: ComponentProps<'div'>): JS
   );
 }
 
-/** Secondary-colored content grid (primary on the reading surface card). Bleed rows with a negative inline margin equal to the inset. */
+/** Secondary-colored content grid. Bleed rows with a negative inline margin equal to the inset. */
 export function CardBody({ className, ...props }: ComponentProps<'div'>): JSX.Element {
   return (
     <div
       data-slot="card-body"
       className={cn(
-        'grid min-w-0 gap-10 font-ui text-body text-text-secondary [&_p]:m-0',
+        'grid min-w-0 gap-16 font-ui text-body text-pretty text-text-secondary [&_p]:m-0',
         className,
       )}
       {...props}
@@ -200,7 +202,7 @@ export interface CardMetaProps extends ComponentProps<'span'> {
 /** Tertiary 12px line with an optional 14px icon. Valid in a footer or a header. */
 export function CardMeta({ href, className, ...props }: CardMetaProps): JSX.Element {
   const cls = cn(
-    'inline-flex items-center gap-6 font-ui text-small font-normal text-text-tertiary [&_svg]:size-icon-sm',
+    'inline-flex items-center gap-4 font-ui text-small font-normal text-text-tertiary [&_svg]:size-icon-sm',
     className,
   );
   if (href !== null && href !== undefined)

@@ -1,8 +1,12 @@
 import { useEffect, type JSX } from 'react';
+import { Toaster } from '@caustic-ui/react';
 import { SettingsProvider } from './settings.tsx';
 import { useRoute } from './router.ts';
 import { Shell } from './shell.tsx';
 import { Home } from './pages/home.tsx';
+import { ShowcasePage } from './pages/showcase.tsx';
+import { IconsHubPage } from './pages/icons.tsx';
+import { BlocksPage } from './pages/blocks.tsx';
 import { AgentsPage } from './pages/agents.tsx';
 import { FoundationPage } from './pages/foundation.tsx';
 import { ChangelogPage, DesignLanguagePage, InstallPage, PrinciplesPage } from './pages/docs.tsx';
@@ -13,6 +17,9 @@ export function App(): JSX.Element {
   const route = useRoute();
   useEffect(() => {
     const titles: Record<string, string> = {
+      showcase: 'Showcase',
+      icons: 'Icons',
+      blocks: 'Blocks',
       agents: 'For agents',
       install: 'Install',
       principles: 'Principles',
@@ -33,6 +40,12 @@ export function App(): JSX.Element {
       <Shell route={route}>
         {route.page === 'home' ? (
           <Home />
+        ) : route.page === 'showcase' ? (
+          <ShowcasePage />
+        ) : route.page === 'icons' ? (
+          <IconsHubPage />
+        ) : route.page === 'blocks' ? (
+          <BlocksPage />
         ) : route.page === 'install' ? (
           <InstallPage />
         ) : route.page === 'principles' ? (
@@ -49,6 +62,7 @@ export function App(): JSX.Element {
           <ComponentPage key={route.id} id={route.id} />
         )}
       </Shell>
+      <Toaster label="Notifications" />
     </SettingsProvider>
   );
 }

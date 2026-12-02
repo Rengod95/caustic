@@ -10,8 +10,8 @@ const levels = ['Low', 'Medium', 'High', 'Max'];
 export const fixture: Fixture = defineFixture({
   id: 'slider',
   render: (props) => {
-    // The discrete forms draw one dot or bar per level, so they get the four named levels.
-    const discrete = props.variant === 'dots' || props.variant === 'bars';
+    // The discrete form draws one dot per level, so it gets the four named levels.
+    const discrete = props.variant === 'dots';
     return (
       <div className="flex w-240">
         <Slider
@@ -53,7 +53,7 @@ export const fixture: Fixture = defineFixture({
           gradient="linear-gradient(90deg,transparent,#e2763f)"
         />
         <Slider label="Blur" field defaultValue={24} unit="px" variant="ruler" />
-        <div className="text-caption font-semibold leading-18 text-text-tertiary">Sizes</div>
+        <div className="text-caption font-medium leading-18 text-text-tertiary">Sizes</div>
         <div className="flex">
           <Slider aria-label="Small" size="sm" defaultValue={30} />
         </div>
@@ -93,7 +93,6 @@ export const fixture: Fixture = defineFixture({
         </div>
         <div className="flex items-center justify-between">
           <Slider variant="dots" min={1} max={4} defaultValue={2} aria-label="Density" />
-          <Slider variant="bars" levels={levels} defaultValue={1} aria-label="Reasoning effort" />
         </div>
       </>
     ),

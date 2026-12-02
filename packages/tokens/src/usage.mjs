@@ -25,7 +25,9 @@ const fixed = {
   text: 'Primary text and icons. Use as `text-text`.',
   'text-secondary':
     'Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`.',
-  'text-tertiary': 'Metadata, placeholders and hints. Use as `text-text-tertiary`.',
+  'text-tertiary': 'Metadata and hints. Use as `text-text-tertiary`.',
+  'text-placeholder':
+    'Placeholder text inside empty inputs and pickers. It is not measured for contrast.',
   'text-disabled': 'Text and icons of a disabled control. It is not measured for contrast.',
   'text-inverse': 'Text and icons on `surface-inverse` and other deep fills.',
   'text-inverse-secondary': 'Secondary text and icons on `surface-inverse` and other deep fills.',

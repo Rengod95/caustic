@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode, JSX } from 'react';
+import type { ReactNode, JSX } from 'react';
 import principlesSource from '../../../../PRINCIPLES.md?raw';
 import foundationSource from '../../../../FOUNDATION.md?raw';
 import readmeSource from '../../../../README.md?raw';
@@ -7,7 +7,7 @@ import registryIndex from '../../public/registry/index.json';
 import { foundationPages } from '../data.ts';
 import { Markdown, slugify, splitSections } from '../markdown.tsx';
 import { hrefFor } from '../router.ts';
-import { Mono, Page, PageHeader, Section } from '../ui.tsx';
+import { Mono, Page, PageHeader, Section, TocRail, type TocItem } from '../ui.tsx';
 
 // Guide pages. Each one renders a markdown file from the repository root, so the text has one source.
 
@@ -26,67 +26,49 @@ function splitIntro(source: string): { title: string; lead: string; rest: string
 
 const stripInline = (text: string) => text.replace(/`/g, '').replace(/\*\*/g, '');
 
-function jump(slug: string) {
-  return (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    document.getElementById(slug)?.scrollIntoView({ behavior: 'smooth' });
-  };
-}
-
-/** A wrapped list of links to the `## ` sections of the page below it. */
-function Contents({ titles }: { titles: string[] }) {
-  return (
-    <nav aria-label="On this page" className="grid gap-8">
-      <span className="font-ui text-small font-medium text-text-tertiary">On this page</span>
-      <ul className="m-0 flex list-none flex-wrap gap-x-16 gap-y-4 p-0">
-        {titles.map((t) => (
-          <li key={t}>
-            <a
-              href={`#${slugify(t)}`}
-              onClick={jump(slugify(t))}
-              className="font-ui text-body text-text-secondary hover:text-text"
-            >
-              {stripInline(t)}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
+function toTocItems(titles: readonly string[]): TocItem[] {
+  return titles.map((t) => ({ id: slugify(t), title: stripInline(t) }));
 }
 
 function MarkdownPage({
   source,
   title,
   eyebrow,
+  extraToc,
   children,
 }: {
   source: string;
   title: string;
   eyebrow?: ReactNode;
+  extraToc?: readonly TocItem[];
   children?: ReactNode;
 }) {
   const doc = splitIntro(source);
   const titles = splitSections(doc.rest)
     .map((s) => s.title)
     .filter(Boolean);
+  const tocItems: TocItem[] = [...(extraToc ?? []), ...toTocItems(titles)];
   return (
-    <Page>
+    <Page aside={tocItems.length > 1 ? <TocRail items={tocItems} /> : undefined}>
       <PageHeader eyebrow={eyebrow} title={title} lead={<Markdown source={doc.lead} inline />} />
       {children}
-      {titles.length > 1 ? <Contents titles={titles} /> : null}
       <Markdown source={doc.rest} />
     </Page>
   );
 }
 
 export function PrinciplesPage(): JSX.Element {
-  return <MarkdownPage source={principlesSource} title="Principles" />;
+  return <MarkdownPage source={principlesSource} title="Principles" eyebrow="Guide" />;
 }
 
 export function DesignLanguagePage(): JSX.Element {
   return (
-    <MarkdownPage source={foundationSource} title="Design language">
+    <MarkdownPage
+      source={foundationSource}
+      title="Design language"
+      eyebrow="Guide"
+      extraToc={[{ id: 'specimens', title: 'Live specimens' }]}
+    >
       <Section
         id="specimens"
         title="Live specimens"
@@ -128,15 +110,18 @@ for (const item of registryIndex.items) kindCounts[item.kind] = (kindCounts[item
 export function InstallPage(): JSX.Element {
   const doc = splitIntro(readmeSource);
   const sections = splitSections(doc.rest).filter((s) => installSections.has(s.title));
+  const tocItems: TocItem[] = [
+    ...toTocItems(sections.map((s) => s.title)),
+    { id: 'registry-contents', title: 'What the registry holds' },
+  ];
   return (
-    <Page>
-      <PageHeader title="Install" lead={<Markdown source={doc.lead} inline />} />
-      <Contents titles={sections.map((s) => s.title)} />
+    <Page aside={<TocRail items={tocItems} />}>
+      <PageHeader eyebrow="Getting started" title="Install" lead={<Markdown source={doc.lead} inline />} />
       {sections.map((s) => (
         <Markdown key={s.title} source={s.body} />
       ))}
       <Section id="registry-contents" title="What the registry holds">
-        <p className="m-0 max-w-[72ch] font-ui text-body text-text-secondary">
+        <p className="m-0 max-w-measure-prose font-ui text-body text-text-secondary text-pretty">
           Registry version <Mono>{registryIndex.version}</Mono>:{' '}
           {Object.entries(kindCounts)
             .map(([kind, n]) => `${n} ${kindLabels[kind] ?? kind}`)
@@ -149,5 +134,5 @@ export function InstallPage(): JSX.Element {
 }
 
 export function ChangelogPage(): JSX.Element {
-  return <MarkdownPage source={changelogSource} title="Changelog" />;
+  return <MarkdownPage source={changelogSource} title="Changelog" eyebrow="Releases" />;
 }

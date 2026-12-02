@@ -5,6 +5,9 @@ export const recipe: RecipeInput = defineRecipe({
   title: 'Analytics dashboard',
   intent:
     'An admin analytics page: filters, headline metrics, charts, a sortable account table and an activity feed.',
+  archetype: 'recessed-metric-well',
+  spatialProfile:
+    'BL2 M3 KPI tray (p-4 bezel, gap-4 tiles) + M2 matte chart cards (gap-24, p-card); SL3 productDefault (T5 gap-48, T3 gap-16, T0 gap-4); SZ1 field-md 36px, row-md 36px.',
   regions: [
     {
       placement: 'page',
@@ -76,5 +79,6 @@ export const recipe: RecipeInput = defineRecipe({
     'One primary action in the page header; the other header and toolbar actions stay outline or ghost.',
     'Filters reset the table to page one and offer a way to clear them all.',
     'Show loading with Skeleton in the final layout, not a spinner over the page.',
+    'Spatial profile (Product): T5 sections 48px, T4 card grids 24px, T3 cards 24px / inner 16px, T0 lockup 4px; Bento KPI trays keep 4px bezel and 4px gap.',
   ],
 });

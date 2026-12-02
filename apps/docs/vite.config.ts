@@ -17,6 +17,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), catalogMarkdown(resolve(repo, 'packages/catalog/dist'))],
   resolve: {
     alias: [
+      { find: /^@caustic-ui\/icons$/, replacement: pkg('icons/src/index.ts') },
+      { find: /^@caustic-ui\/icons\/icons$/, replacement: pkg('icons/src/icons.ts') },
+      { find: /^@caustic-ui\/icons\/meta$/, replacement: pkg('icons/src/meta.ts') },
+      { find: /^@caustic-ui\/icons\/svg$/, replacement: pkg('icons/src/svg.ts') },
       { find: /^@caustic-ui\/react$/, replacement: pkg('react/src/index.ts') },
       { find: /^@caustic-ui\/react\/styles\.css$/, replacement: pkg('react/src/styles.css') },
       { find: /^@caustic-ui\/react\/icons$/, replacement: pkg('react/src/icons/index.ts') },

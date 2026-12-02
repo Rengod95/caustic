@@ -49,14 +49,12 @@ export const fixture: Fixture = defineFixture({
     </div>
   ),
   examples: {
-    // Border or fill: outline (default) draws an edge on every tile; soft fills them with surface-muted and no edge. The chosen
-    // tile inverts in both; the last grid turns the corner check on (check). The icon tiles are a separate grid: every tile of
-    // one grid takes the same glyph layout.
+    // Matte surface or schematic outline: surface (default) fills each tile with matte bg-surface; outline draws a 1px hairline.
     'choice-tiles-fill': () => (
       <div className="grid w-400 max-w-full gap-16">
         <FormatTiles />
-        <FormatTiles variant="soft" />
-        <SourceTiles variant="soft" />
+        <FormatTiles variant="outline" />
+        <SourceTiles />
         <FormatTiles check />
       </div>
     ),

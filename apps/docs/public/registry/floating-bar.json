@@ -3,7 +3,7 @@
   "id": "floating-bar",
   "kind": "component",
   "title": "floating-bar",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "components/floating-bar/floating-bar.tsx",

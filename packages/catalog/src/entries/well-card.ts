@@ -12,7 +12,7 @@ export const entry: CatalogEntryInput = defineEntry({
   consider: [{ id: 'card', when: 'the content is general and needs no sunken panel' }],
   guidance: [
     'Title and meta go in WellCardHeader, the content in one WellCardPanel, notes in WellCardFooter.',
-    'The shell is the surface and the panel the sunken face by default; variant soft swaps them, outline draws an edge on the shell. Use flush on the panel for rows.',
+    'The outer shell is a recessed bg-bg-sunken bezel framing a matte bg-surface inner panel; outline makes the shell transparent. Use flush on the panel for rows.',
   ],
   category: 'card',
   pointer: ['WellCard is static: it takes no pointer action'],
@@ -34,10 +34,9 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.',
+      'Shell appearance: surface (default) is a recessed bg-bg-sunken double-bezel shell with border-border-subtle framing a matte bg-surface panel; outline is a transparent shell with border-border-subtle framing the matte panel.',
     radius:
-      'Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0).',
-    shadow:
-      'Shell elevation. An elevation replaces the resting line of the surface variant (one depth cue).',
+      'Shell corner radius by radius token (lg default). The panel radius follows concentrically (shell radius less the bezel, never below 0).',
+    shadow: 'Shell elevation.',
   },
 });

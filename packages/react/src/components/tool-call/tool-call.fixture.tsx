@@ -23,7 +23,7 @@ export const fixture: Fixture = defineFixture({
   ),
   examples: {
     states: () => (
-      <div className="grid w-480 max-w-full gap-2">
+      <div className="grid w-480 max-w-full gap-4">
         <ToolCall
           icon={<FileText />}
           verb="Read"
@@ -76,7 +76,7 @@ export const fixture: Fixture = defineFixture({
       </div>
     ),
     statuses: () => (
-      <div className="grid w-480 max-w-full gap-2">
+      <div className="grid w-480 max-w-full gap-4">
         <ToolCall icon={<Terminal />} verb="Run" target="running, no label" status="running" />
         <ToolCall icon={<Terminal />} verb="Run" target="waiting, no label" status="waiting" />
         <ToolCall icon={<Terminal />} verb="Run" target="done" status="done" />
@@ -85,7 +85,7 @@ export const fixture: Fixture = defineFixture({
       </div>
     ),
     overflow: () => (
-      <div className="grid w-320 max-w-full gap-2">
+      <div className="grid w-320 max-w-full gap-4">
         <ToolCall
           icon={<Terminal />}
           verb="Run"

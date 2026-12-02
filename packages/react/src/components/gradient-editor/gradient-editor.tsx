@@ -13,7 +13,8 @@ import {
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
-import type { Size, Variant } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
+import type { FieldVariant } from '../../lib/field-face.ts';
 import { clamp } from '../../lib/color-math.ts';
 import {
   axisAngle,
@@ -247,8 +248,8 @@ export interface GradientEditorProps extends Omit<
     | undefined;
   /** One field commits; return false to reject the change. */
   onFieldCommit?: ((change: GradientChange) => boolean | void) | undefined;
-  /** Face of every field inside the editor (the angle, the stop positions and colors, the start and end): solid, subtle, soft, outline (default) or ghost, the Input faces. */
-  variant?: Variant | undefined;
+  /** Face of every field inside the editor (the angle, the stop positions and colors, the start and end): outline (default) or ghost, the Input faces. */
+  variant?: FieldVariant | undefined;
   /** Gap between the canvas and the stop list: xs 8, sm 12, md 16, lg 20; the controls keep their size. */
   size?: Exclude<Size, 'xl'> | undefined;
 }
@@ -299,7 +300,7 @@ const vars = (p: GradientPoint) => cssVars({ '--hx': `${p.x}%`, '--hy': `${p.y}%
 const busy = { 'aria-busy': true, 'aria-readonly': true, 'data-readonly': true } as const;
 
 interface StopHexFieldProps {
-  variant: Variant;
+  variant: FieldVariant;
   label: string;
   placeholder: string | undefined;
   color: string;

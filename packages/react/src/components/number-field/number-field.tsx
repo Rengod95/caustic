@@ -13,14 +13,15 @@ import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
 import type { CommittedValueDraft } from '../../hooks/use-committed-value.ts';
 import { clampNumber, useNumericField } from '../../hooks/use-numeric-field.ts';
+import type { FieldVariant } from '../../lib/field-face.ts';
 import {
   numberFieldAffixVariants,
   numberFieldControlVariants,
   numberFieldVariants,
 } from './number-field.variants.ts';
 
-/** Field emphasis: solid (surface with a border edge), subtle (soft face with a border edge), soft (the sunken well, the default), outline, ghost. */
-export type NumberFieldVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+/** Field emphasis: outline (default matte field) or ghost (bare inline field). */
+export type NumberFieldVariant = FieldVariant;
 
 /** What the owner is told about the text of the field. error range is release mode only. */
 export type NumberFieldDraft = CommittedValueDraft<number>;
@@ -34,7 +35,7 @@ export interface NumberFieldProps extends Omit<
   ComponentProps<'input'>,
   'value' | 'defaultValue' | 'onChange' | 'prefix' | 'size' | 'disabled'
 > {
-  /** Field emphasis: soft (default, the sunken well), subtle, solid, outline or ghost. */
+  /** Field emphasis: outline (default) or ghost. */
   variant?: NumberFieldVariant | undefined;
   /** Field height 32, 36, 40, 44 (xs, sm, md, lg), the field family. Default md. */
   size?: FieldSize | undefined;

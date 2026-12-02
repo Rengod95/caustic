@@ -5,6 +5,9 @@ export const recipe: RecipeInput = defineRecipe({
   title: 'Design editor',
   intent:
     'A canvas design tool: titlebar, pages and layers, the canvas with its marks and floating tools, and an inspector.',
+  archetype: 'contextual-product-shell',
+  spatialProfile:
+    'BL2 M2 shell panels + floating bar (GL3 shadow-md); SL3 compact inspector (T5 gap-24, T3 p-card-sm 16px, T2 gap-8, T1 p-4, T0 gap-2); SZ1 compact rows (-4px) via data-density="compact".',
   regions: [
     {
       placement: 'titlebar',
@@ -66,5 +69,6 @@ export const recipe: RecipeInput = defineRecipe({
     'Canvas marks take canvas coordinates through rect; floating bars and hints go in the overlay layer above the stage.',
     'The human selection is ink with square handles.',
     'One primary action in the titlebar (Share); the rest of the chrome stays neutral.',
+    'Spatial profile (Compact/Inspector): T5 sections 24px, T3 panel padding 12-16px, T2 row gap 8px, T1 bezel 4px, T0 lockup 2px via data-density="compact".',
   ],
 });

@@ -28,11 +28,9 @@ export const fixture: Fixture = defineFixture({
       <>
         <div className="flex flex-wrap items-center gap-8">
           <Chip>Soft</Chip>
-          <Chip variant="subtle">Subtle</Chip>
           <Chip variant="outline">Outline</Chip>
-          <Chip variant="solid">Solid</Chip>
-          <Chip variant="dashed" icon={<Plus />}>
-            Dashed
+          <Chip variant="outline" icon={<Plus />}>
+            Add tag
           </Chip>
         </div>
         <div className="flex flex-wrap items-center gap-8">
@@ -60,12 +58,12 @@ export const fixture: Fixture = defineFixture({
         </div>
         <div className="flex flex-wrap items-start gap-12">
           <div className="grid gap-8">
-            <SegmentedControl aria-label="Outline" variant="outline" defaultValue="a">
-              <SegmentedControlItem value="a">Outline</SegmentedControlItem>
+            <SegmentedControl aria-label="Solid" variant="solid" defaultValue="a">
+              <SegmentedControlItem value="a">Solid</SegmentedControlItem>
               <SegmentedControlItem value="b">B</SegmentedControlItem>
             </SegmentedControl>
-            <SegmentedControl aria-label="Subtle" variant="ghost" defaultValue="a">
-              <SegmentedControlItem value="a">Subtle</SegmentedControlItem>
+            <SegmentedControl aria-label="Ghost" variant="ghost" defaultValue="a">
+              <SegmentedControlItem value="a">Ghost</SegmentedControlItem>
               <SegmentedControlItem value="b">B</SegmentedControlItem>
             </SegmentedControl>
           </div>

@@ -219,7 +219,7 @@ export function AgentRequest({
 
   return (
     <Card
-      variant="ghost"
+      variant="surface"
       size={s}
       role={k === 'review' ? 'dialog' : 'group'}
       aria-modal={k === 'review' ? false : undefined}
@@ -265,7 +265,7 @@ export function AgentRequest({
           )}
         </div>
         {badge !== null && badge !== undefined && (
-          <Badge data-slot="agent-request-badge" tone="info" className="ml-auto">
+          <Badge data-slot="agent-request-badge" tone="info" className="ms-auto">
             {badge}
           </Badge>
         )}

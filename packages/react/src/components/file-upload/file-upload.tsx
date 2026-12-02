@@ -157,23 +157,25 @@ export function FileUpload({
         <span data-slot="file-upload-dropzone-icon" aria-hidden className={dropzoneIconVariants()}>
           <Upload />
         </span>
-        <b data-slot="file-upload-dropzone-label" className="text-body font-medium text-text">
-          {label}{' '}
-          <u
-            data-slot="file-upload-dropzone-browse"
-            className="text-text underline decoration-border-strong underline-offset-2 group-hover:decoration-text"
-          >
-            {browseLabel}
-          </u>
-        </b>
-        {hint !== null && hint !== undefined && (
-          <span
-            data-slot="file-upload-dropzone-hint"
-            className="text-small font-normal text-text-tertiary"
-          >
-            {hint}
-          </span>
-        )}
+        <div className="grid justify-items-center gap-4">
+          <b data-slot="file-upload-dropzone-label" className="text-body font-medium text-balance text-text">
+            {label}{' '}
+            <u
+              data-slot="file-upload-dropzone-browse"
+              className="text-text underline decoration-border-strong underline-offset-2 group-hover:decoration-text"
+            >
+              {browseLabel}
+            </u>
+          </b>
+          {hint !== null && hint !== undefined && (
+            <span
+              data-slot="file-upload-dropzone-hint"
+              className="max-w-measure-narrow text-small font-normal text-pretty text-text-secondary"
+            >
+              {hint}
+            </span>
+          )}
+        </div>
         <input
           ref={picker}
           type="file"
@@ -229,7 +231,7 @@ export function FileUpload({
                   <span
                     data-slot="file-upload-item-meta"
                     className={cn(
-                      'text-caption',
+                      'text-caption text-pretty',
                       f.status === 'error'
                         ? 'text-danger-text'
                         : f.status === 'warning'

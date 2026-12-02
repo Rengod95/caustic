@@ -13,7 +13,7 @@ import {
 } from 'react';
 import { useFlip } from '../../hooks/use-flip.ts';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
@@ -22,6 +22,7 @@ import {
   toastVariants,
   toastViewport,
   type ToastTone,
+  type ToastVariant,
 } from './toast.variants.ts';
 import { getServerSnapshot, getSnapshot, subscribe, toast } from './toast.store.ts';
 import { DismissTimer } from './toast.timer.ts';
@@ -29,8 +30,8 @@ import { DismissTimer } from './toast.timer.ts';
 export interface ToastProps extends Omit<ComponentProps<'div'>, 'title'> {
   /** Status: success (default), info, warning or danger (role alert, never auto-dismisses). neutral is plain text with no glyph. */
   tone?: ToastTone | undefined;
-  /** Panel look: solid (default, raised), subtle (tone wash with an edge), soft (tone wash) or outline (raised with a tone rim). No ghost: a floating panel is never see-through. */
-  variant?: Exclude<Variant, 'ghost'> | undefined;
+  /** Panel look: solid (default, matte raised surface) or soft (muted status wash). */
+  variant?: ToastVariant | undefined;
   /** Corner radius of the panel; unset is md (14). */
   radius?: BlockRadius | undefined;
   /** Height shadow of the floating panel: md (default), sm, lg for a larger one, or none. */
@@ -183,7 +184,7 @@ export function Toast({
               : z === 'xs'
                 ? 'text-small font-medium'
                 : 'text-body font-medium',
-            'text-text',
+            'text-balance text-text',
           )}
         >
           {statusLabel !== null && statusLabel !== undefined && (
@@ -196,7 +197,7 @@ export function Toast({
             data-slot="toast-description"
             className={cn(
               t === 'neutral' ? 'col-span-full' : 'col-start-2',
-              'text-small font-normal',
+              'max-w-measure-narrow text-small font-normal text-pretty',
               t === 'danger' ? 'text-danger-text' : 'text-text-secondary',
             )}
           >
@@ -204,29 +205,37 @@ export function Toast({
           </div>
         )}
       </div>
-      {action !== null && action !== undefined && (
-        <div data-slot="toast-action" className="flex flex-none items-center">
-          {action}
+      {(hasAction || (dismissLabel !== null && dismissLabel !== undefined)) && (
+        <div className="flex flex-none items-center gap-8">
+          {action !== null && action !== undefined && (
+            <div data-slot="toast-action" className="flex flex-none items-center">
+              {action}
+            </div>
+          )}
+          {(action === null || action === undefined) &&
+            actionLabel !== null &&
+            actionLabel !== undefined && (
+              <Button
+                data-slot="toast-action"
+                size="xs"
+                variant="ghost"
+                onClick={() => onAction?.()}
+              >
+                {actionLabel}
+              </Button>
+            )}
+          {dismissLabel !== null && dismissLabel !== undefined && (
+            <IconButton
+              data-slot="toast-close"
+              size="xs"
+              variant="ghost"
+              label={dismissLabel}
+              onClick={() => onDismiss?.()}
+            >
+              <X />
+            </IconButton>
+          )}
         </div>
-      )}
-      {(action === null || action === undefined) &&
-        actionLabel !== null &&
-        actionLabel !== undefined && (
-          <Button data-slot="toast-action" size="xs" variant="ghost" onClick={() => onAction?.()}>
-            {actionLabel}
-          </Button>
-        )}
-      {dismissLabel !== null && dismissLabel !== undefined && (
-        <IconButton
-          data-slot="toast-close"
-          size="xs"
-          variant="ghost"
-          label={dismissLabel}
-          className={hasAction ? '-ms-4' : undefined}
-          onClick={() => onDismiss?.()}
-        >
-          <X />
-        </IconButton>
       )}
     </div>
   );

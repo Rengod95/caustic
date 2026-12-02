@@ -16,32 +16,32 @@ export const fixture: Fixture = defineFixture({
     // The slots: a unit, a percent sign, a currency prefix, an icon on either side.
     'prefix-and-suffix': () => (
       <div className="grid w-240 gap-6">
-        <NumberField variant="solid" aria-label="Width" defaultValue={320} suffix="px" />
+        <NumberField variant="outline" aria-label="Width" defaultValue={320} suffix="px" />
         <NumberField
-          variant="solid"
+          variant="outline"
           aria-label="Opacity"
           defaultValue={64}
           min={0}
           max={100}
           suffix="%"
         />
-        <NumberField variant="solid" aria-label="Price" defaultValue={12} prefix="$" />
+        <NumberField variant="outline" aria-label="Price" defaultValue={12} prefix="$" />
         <NumberField
-          variant="solid"
+          variant="outline"
           aria-label="Fill"
           defaultValue={80}
           prefix={<Droplet />}
           suffix="%"
         />
         <NumberField
-          variant="solid"
+          variant="outline"
           aria-label="Rotation"
           label={<RotateCw />}
           defaultValue={0}
           suffix="°"
         />
         <NumberField
-          variant="solid"
+          variant="outline"
           aria-label="Gap"
           label={<SquareDashed />}
           defaultValue={12}

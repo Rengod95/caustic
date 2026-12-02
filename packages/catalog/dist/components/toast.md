@@ -24,8 +24,8 @@
 
 The default value is marked with *.
 
-- `variant`: solid*, subtle, soft, outline. Look of the panel. solid = the raised surface (default); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = the raised surface with a 1px rim in the tone edge (neutral: border). No ghost: a floating panel is never see-through.
-- `tone`: neutral, success*, warning, danger, info. success = something finished; info = neutral news; warning = finished with a caveat; danger = a failure (role alert, never auto-dismisses); neutral = plain text, no glyph. Tone colours the glyph (and the detail on danger), and the wash or rim of the subtle, soft and outline variants.
+- `variant`: solid*, soft. Look of the panel. solid (default) = Polar matte bg-surface-raised floating panel; soft = muted status wash.
+- `tone`: neutral, success*, warning, danger, info. success = something finished; info = neutral news; warning = finished with a caveat; danger = a failure (role alert, never auto-dismisses); neutral = plain text, no glyph. Tone colours the glyph (and the detail on danger), and the wash of soft.
 - `action`: true, false*.
 - `radius`: none, xs, sm, md*, lg, xl. Corner of the panel. md (14) is the default.
 - `shadow`: none, sm, md*, lg. Height shadow of the floating panel: md (default) for a toast; lg for a larger panel; none is flat.

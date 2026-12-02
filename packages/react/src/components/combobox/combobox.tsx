@@ -18,12 +18,8 @@ import {
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import {
-  radiusClass,
-  type BlockRadius,
-  type Shadow,
-  type Variant,
-} from '../../lib/common-props.ts';
+import { radiusClass, type BlockRadius, type Shadow } from '../../lib/common-props.ts';
+import type { FieldVariant } from '../../lib/field-face.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import { Input, type InputProps } from '../input/input.tsx';
@@ -92,8 +88,8 @@ export function ComboboxOption(_props: ComboboxOptionProps): null {
   return null;
 }
 
-/** Face of the field, the shared field-family set of Input and Select: outline, solid, subtle, soft or ghost. */
-type ComboboxVariant = Variant;
+/** Face of the field, the shared field-family set of Input and Select: outline or ghost. */
+type ComboboxVariant = FieldVariant;
 
 /**
  * The field the user sees takes variant, size and radius, and looks exactly like Input and Select: the search Input
@@ -114,7 +110,7 @@ export interface ComboboxProps extends Omit<
   | 'shadow'
   | 'width'
 > {
-  /** Face of the field, as Input and Select: outline (default, edge on the surface), solid (raised face with the edge), subtle (soft face with a 1px edge), soft (filled face), ghost (no face until hover). Unset inside a Field = the Field's variant. */
+  /** Face of the field, as Input and Select: outline (default, matte surface with subtle edge) or ghost (bare inline field). Unset inside a Field = the Field's variant. */
   variant?: ComboboxVariant | undefined;
   /** Field height 32, 36, 40, 44 (xs, sm, md, lg). Default md; unset inside a Field = the Field's size. */
   size?: FieldSize | undefined;
@@ -245,7 +241,7 @@ function highlight(label: string, query: string) {
   return (
     <>
       {label.slice(0, at)}
-      <mark data-slot="combobox-match" className="bg-transparent font-semibold text-text">
+      <mark data-slot="combobox-match" className="bg-transparent font-medium text-text">
         {label.slice(at, at + q.length)}
       </mark>
       {label.slice(at + q.length)}
@@ -518,7 +514,8 @@ export function Combobox({
       aria-label={listLabel ?? ariaLabel}
       data-slot="combobox-listbox"
       className={cn(
-        !popup && menuSurfaceVariants({ radius, shadow: 'none' }),
+        !popup && menuSurfaceVariants({ radius, shadow: inline ? 'none' : 'md' }),
+        !popup && 'p-4',
         comboboxListboxVariants({ mode, grouped }),
       )}
     >
@@ -555,7 +552,7 @@ export function Combobox({
                 <div
                   id={headingId}
                   data-slot="combobox-heading"
-                  className={menuHeadingVariants({ caps: true, size: size ?? 'md' })}
+                  className={cn(menuHeadingVariants({ caps: true, size: size ?? 'md' }), 'tracking-kicker')}
                 >
                   {s.label}
                 </div>
@@ -640,7 +637,7 @@ export function Combobox({
               <Popover.Content
                 side="bottom"
                 align="start"
-                sideOffset={6}
+                sideOffset={8}
                 data-enter={entering || undefined}
                 inert={!showList || undefined}
                 className="z-60 w-[var(--radix-popover-trigger-width)] origin-(--radix-popover-content-transform-origin) outline-none data-[state=open]:data-[enter]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side"
@@ -722,7 +719,7 @@ export function Combobox({
         }}
       >
         <Input
-          variant="soft"
+          variant="outline"
           size="xs"
           prefix={<Search aria-hidden="true" className="size-icon-sm" />}
           placeholder={placeholder}
@@ -808,7 +805,7 @@ export function Combobox({
             data-slot="combobox-panel"
             side="bottom"
             align="start"
-            sideOffset={6}
+            sideOffset={8}
             inert={!wanted || undefined}
             className={cn(
               menuSurfaceVariants({ radius, shadow }),

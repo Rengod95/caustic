@@ -69,7 +69,7 @@ export function Tooltip({
       {shortcut ? (
         <Kbd
           data-slot="tooltip-shortcut"
-          className="bg-transparent text-caption font-semibold text-text-inverse shadow-none"
+          className="border-transparent bg-transparent px-0 text-caption font-medium text-text-inverse-secondary shadow-none"
         >
           {shortcut}
         </Kbd>

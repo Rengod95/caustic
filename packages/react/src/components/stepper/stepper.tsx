@@ -129,7 +129,7 @@ function useCompact(enabled: boolean) {
               ),
             ].map((t) => t.scrollWidth - t.clientWidth),
           );
-          return w + h.scrollWidth + clip + 8;
+          return w + h.scrollWidth + clip + 24;
         }, 0);
         setLevel(level + 1);
       } else if (level > 0 && el.clientWidth >= (need.current[level - 1] ?? Infinity))
@@ -156,8 +156,8 @@ export function StepperHeader({ className, ...props }: ComponentProps<'div'>): J
 }
 
 /** The name of the steps; give it an id and point the Stepper's aria-labelledby at it. */
-export function StepperTitle(props: ComponentProps<'span'>): JSX.Element {
-  return <span data-slot="stepper-title" {...props} />;
+export function StepperTitle({ className, ...props }: ComponentProps<'span'>): JSX.Element {
+  return <span data-slot="stepper-title" className={cn('text-balance', className)} {...props} />;
 }
 
 /** "3 of 6": done steps over all steps. */
@@ -258,6 +258,7 @@ export function Stepper({
                 ? Math.ceil(grooves / 2)
                 : grooves;
           const failAt = Math.max(1, Math.round(run / 3));
+          const activeAt = Math.max(1, Math.round(run / 2));
           const rail = (
             <span data-slot="stepper-rail" aria-hidden className={stepperRail({ orientation: o })}>
               <span
@@ -280,11 +281,13 @@ export function Stepper({
                       : s === 'current'
                         ? busy
                           ? 'glint'
-                          : 'dim'
+                          : k < activeAt
+                            ? 'lit'
+                            : 'rest'
                         : 'rest';
                 const at = vertical
                   ? `calc(var(--stepper-line) + ${p.toFixed(4)} * (100% - var(--stepper-line) - 6px))`
-                  : `calc(4px + ${p.toFixed(4)} * (100% - 12px))`;
+                  : `calc(6px + ${p.toFixed(4)} * (100% - 12px))`;
                 return (
                   <span
                     key={k}

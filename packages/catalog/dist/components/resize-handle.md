@@ -142,7 +142,7 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
 
 ## Related
 
-Used by [side-panel](side-panel.md).
+Used by [resizable-split](resizable-split.md), [side-panel](side-panel.md).
 
 ## What to check
 

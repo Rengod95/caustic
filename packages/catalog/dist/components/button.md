@@ -26,10 +26,10 @@
 
 The default value is marked with *.
 
-- `tone`: neutral*, success, warning, danger, info. Status colour only. neutral solid = ink (surface-inverse, text-inverse), the primary action; danger solid = the confirming action of a destructive decision; danger soft or outline = a quiet destructive option. There is no accent or agent tone: emphasis is the ink button.
-- `variant`: solid*, subtle, soft, outline, ghost. solid = the tone solid face with its on text (neutral = ink); subtle = the soft face plus a 1px inside tone edge (neutral = border); soft = the tone wash (neutral = surface-muted); outline = a 1px tone edge and no fill (neutral = border-strong); ghost = no fill until hover. Hover and pressed are the fill-hover and fill-pressed overlays on every variant.
+- `tone`: neutral*, success, warning, danger, info. Status colour only. neutral solid = ink (surface-inverse, text-inverse), the primary action; danger solid = the confirming action of a destructive decision; danger soft or ghost = a quiet destructive option. There is no accent or agent tone: emphasis is the ink button.
+- `variant`: solid*, soft, ghost. solid = the tone solid face with its on text (neutral = ink with crisp hover opacity); soft = matte surface-muted / tone wash secondary button; ghost = transparent quiet action with fill-hover.
 - `fieldHeight`: true, false*.
-- `radius`: none, xs, sm, md, lg, xl, full. Corner radius token. Unset keeps the size radius (xs sm, the other sizes md). full is the pill.
+- `radius`: none, xs, sm, md, lg, xl, full*. Corner radius token. Defaults to full (pill); pass md or sm for a squircle override.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Button`
@@ -69,7 +69,6 @@ Variants:
 <div className="flex flex-wrap items-center gap-8">
   <Button>Publish</Button>
   <Button variant="soft">Duplicate</Button>
-  <Button variant="outline">Duplicate</Button>
   <Button variant="ghost">Cancel</Button>
   <Button tone="danger" iconStart={<Trash2 />}>
     Delete
@@ -92,14 +91,12 @@ Sizes:
   </div>
   <div className="flex flex-wrap items-center gap-8">
     <Button loading>Exporting</Button>
-    <Button variant="outline" disabled>
+    <Button variant="soft" disabled>
       Disabled
     </Button>
-    <Button radius="full" iconStart={<Share />}>
-      Share
-    </Button>
-    <Button variant="outline" radius="full" iconEnd={<ChevronDown />}>
-      Pill outline
+    <Button iconStart={<Share />}>Share</Button>
+    <Button variant="soft" radius="md" iconEnd={<ChevronDown />}>
+      Squircle soft
     </Button>
   </div>
 </>
@@ -107,7 +104,7 @@ Sizes:
 
 ## Related
 
-Used by [agent-request](agent-request.md), [alert](alert.md), [auto-layout](auto-layout.md), [button-group](button-group.md), [code-diff](code-diff.md), [composer](composer.md), [empty-state](empty-state.md), [file-upload](file-upload.md), [property-stack](property-stack.md), [system-row](system-row.md), [text-properties](text-properties.md), [toast](toast.md).
+Used by [agent-request](agent-request.md), [alert](alert.md), [auto-layout](auto-layout.md), [button-group](button-group.md), [code-diff](code-diff.md), [composer](composer.md), [empty-state](empty-state.md), [file-upload](file-upload.md), [overflow-cluster](overflow-cluster.md), [property-stack](property-stack.md), [system-row](system-row.md), [text-properties](text-properties.md), [toast](toast.md).
 
 ## What to check
 

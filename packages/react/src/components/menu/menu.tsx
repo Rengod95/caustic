@@ -12,7 +12,7 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { AnimatePresence, motion, motionStyle, useIsPresent } from '../../lib/motion.ts';
 import {
@@ -65,11 +65,9 @@ export interface MenuItemProps extends Omit<ComponentProps<'button'>, 'onSelect'
 }
 
 export interface MenuProps extends Omit<ComponentProps<'div'>, 'onSelect' | 'dir'> {
-  /** Surface emphasis: solid (default), subtle, soft, outline or ghost. Subtle is the soft surface with a 1px inside edge. */
-  variant?: Variant;
   /** Corner radius of the surface. Default md. */
   radius?: BlockRadius;
-  /** Elevation of the surface. Default md; a ghost menu defaults to none. */
+  /** Elevation of the surface. Default md. */
   shadow?: Shadow;
   /** Height and type of every MenuItem. Default md. */
   size?: MenuSize;
@@ -114,7 +112,7 @@ function InlineSurface({
   );
 }
 
-/** Floating menu. variant, radius and shadow style the surface; size sets the item height of every MenuItem. */
+/** Floating menu. radius and shadow style the matte raised surface; size sets the item height of every MenuItem. */
 export function Menu({
   open,
   defaultOpen,
@@ -123,7 +121,6 @@ export function Menu({
   side = 'bottom',
   align = 'start',
   inline = false,
-  variant,
   radius,
   shadow,
   size = 'xs',
@@ -149,11 +146,10 @@ export function Menu({
     onTab: close,
     onKeyDown: props.onKeyDown,
   });
-  // A ghost menu sits flat: unless a shadow is given, the elevation drops with the variant. motion/react animates the surface, so its CSS enter is off.
+  // motion/react animates the surface, so its CSS enter is off.
   const surface = menuSurfaceVariants({
-    variant,
     radius,
-    shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined),
+    shadow,
     enter: 'none',
   });
 
@@ -353,11 +349,16 @@ export function MenuHeading({ className, id, ...props }: ComponentProps<'div'>):
   );
 }
 
-export function MenuGroup({ children, ...props }: ComponentProps<'div'>): JSX.Element {
+export function MenuGroup({ className, children, ...props }: ComponentProps<'div'>): JSX.Element {
   const id = useId();
   return (
     <GroupContext.Provider value={id}>
-      <div role="group" aria-labelledby={id} {...props}>
+      <div
+        role="group"
+        aria-labelledby={id}
+        className={cn('flex flex-col gap-4', className)}
+        {...props}
+      >
         {children}
       </div>
     </GroupContext.Provider>

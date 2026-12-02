@@ -71,7 +71,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'The tile face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face. ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.',
+      'The tile face. surface (default): borderless matte bg-surface tile. outline: transparent with a 1px schematic hairline. Both invert cleanly when chosen.',
     radius: 'Corner radius of every tile by radius token (composite: no full).',
     shadow:
       'Elevation of every tile. Default none: one depth cue, the edge; an elevation replaces the edge.',

@@ -28,7 +28,7 @@ The default value is marked with *.
 
 - `columns`: 1, 2, 3, 4*, 5.
 - `gap`: auto*, none, xs, sm, md, lg, xl. Space between tiles. auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `variant`: solid, subtle, soft, outline*, ghost. The tile face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face. ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.
+- `variant`: surface*, outline. The tile face. surface (default): borderless matte bg-surface tile. outline: transparent with a 1px schematic hairline. Both invert cleanly when chosen.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of every tile by radius token (composite: no full).
 - `shadow`: none*, sm, md, lg. Elevation of every tile. Default none: one depth cue, the edge; an elevation replaces the edge.
 - `selection`: invert*, tint. How the chosen tile is marked. invert (default): an ink face with paper text. tint: no inversion; the chosen tile takes the fill-selected wash with its text unchanged and a 1px inside edge one step stronger than the resting edge (border-strong). Disabled tiles drop the marking under both values.
@@ -113,8 +113,8 @@ const SourceTiles = (props: P) => (
 
 <div className="grid w-400 max-w-full gap-16">
   <FormatTiles />
-  <FormatTiles variant="soft" />
-  <SourceTiles variant="soft" />
+  <FormatTiles variant="outline" />
+  <SourceTiles />
   <FormatTiles check />
 </div>
 ```

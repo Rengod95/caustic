@@ -63,7 +63,9 @@
     0,
     100,
     42,
-    64
+    64,
+    80,
+    85
   ],
   "fontWeights": [
     "normal",
@@ -87,6 +89,7 @@
     "text",
     "text-secondary",
     "text-tertiary",
+    "text-placeholder",
     "text-disabled",
     "text-inverse",
     "text-inverse-secondary",
@@ -188,6 +191,7 @@
     "title-lg",
     "stat",
     "display",
+    "display-lg",
     "code-sm",
     "code"
   ],

@@ -16,11 +16,12 @@ import {
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
-import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size } from '../../lib/common-props.ts';
 import {
   segmentedControlVariants,
   segmentedItemVariants,
   segmentedThumbVariants,
+  type SegmentedControlVariant,
 } from './segmented-control.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -29,14 +30,14 @@ type Orientation = 'horizontal' | 'vertical';
 type SegmentSize = Exclude<Size, 'xl'>;
 
 interface Ctx {
-  variant: Variant;
-  radius: BlockRadius | undefined;
+  variant: SegmentedControlVariant;
+  radius: Radius;
   size: SegmentSize;
   orientation: Orientation;
 }
 const SegCtx = createContext<Ctx>({
   variant: 'solid',
-  radius: undefined,
+  radius: 'md',
   size: 'md',
   orientation: 'horizontal',
 });
@@ -63,10 +64,10 @@ export interface SegmentedControlProps extends Omit<
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  /** Track and selection treatment. */
-  variant?: Variant;
-  /** Track radius. md is the default. */
-  radius?: BlockRadius;
+  /** Track and selection treatment: solid (default, recessed track) or ghost (bare trackless tabs). */
+  variant?: SegmentedControlVariant;
+  /** Track radius (none, xs, sm, md, lg, xl or full). md is the default. */
+  radius?: Radius;
   size?: SegmentSize;
   orientation?: Orientation;
   disabled?: boolean;
@@ -80,7 +81,7 @@ export function SegmentedControl({
   onKeyDown,
   size = 'md',
   variant = 'solid',
-  radius,
+  radius = 'md',
   orientation = 'horizontal',
   disabled = false,
   className,
@@ -159,7 +160,7 @@ export function SegmentedControl({
         orientation={orientation}
         disabled={disabled}
         className={cn(
-          segmentedControlVariants({ variant, size, orientation, radius: radius ?? null }),
+          segmentedControlVariants({ variant, size, orientation, radius }),
           'relative group/seg',
           className,
         )}
@@ -171,7 +172,10 @@ export function SegmentedControl({
             onTransitionEnd={(e) => {
               if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0);
             }}
-            className={segmentedThumbVariants({ variant })}
+            className={segmentedThumbVariants({
+              variant,
+              shape: radius === 'full' ? 'full' : radius === 'none' ? 'none' : box.shape,
+            })}
             style={cssVars({
               '--thumb-x': `${box.x}px`,
               '--thumb-y': `${box.y}px`,
@@ -215,7 +219,7 @@ export function SegmentedControlItem({
           variant: ctx.variant,
           size: ctx.size,
           orientation: ctx.orientation,
-          radius: ctx.radius ?? null,
+          radius: ctx.radius,
         }),
         compact && 'px-8',
         className,
@@ -238,7 +242,7 @@ export function SegmentedControlItem({
       {count !== null && count !== undefined && (
         <span
           data-slot="segmented-control-count"
-          className="ml-auto text-caption font-normal text-text-tertiary"
+          className="ms-auto text-caption font-normal tabular-nums text-text-tertiary"
         >
           {count}
         </span>

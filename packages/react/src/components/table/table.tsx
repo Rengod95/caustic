@@ -78,19 +78,19 @@ export interface TableProps extends Omit<ComponentProps<'div'>, 'children'> {
   pagerLabel?: string;
   /** Caps the scroll area height in px; the body then scrolls under the sticky header. Unset, the table grows with its rows. */
   maxHeight?: number;
-  /** outline: surface with a 1px edge, raised header set off by a line (default); subtle: sunken fill with an edge, muted header and a line; soft: sunken fill, tinted header without a line; ghost: no fill, no edge, header with a hairline only. */
+  /** outline: matte bg-surface container and matching bg-surface header with quiet border-subtle hairlines (default); ghost: bare hairline table on the page. */
   variant?: TableVariant;
   /** Container corner by radius token. Default md, the corner of a card. */
   radius?: BlockRadius;
-  /** Row height and type: sm 28, md 32 (default, row-md), lg 36, xl 40. */
+  /** Row height and type: sm 36, md 44 (default), lg 48, xl 56. */
   size?: TableSize;
 }
 
 const pageButton =
-  'inline-flex h-control-lg min-w-control-lg items-center justify-center gap-4 rounded-sm px-8 text-body tabular-nums text-text-secondary outline-none transition-control press hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm';
-/** The current page is a raised thumb: surface-raised fill and a 1px border edge; focus keeps the edge. */
+  'inline-flex h-control-md min-w-control-md items-center justify-center gap-4 rounded-sm px-8 text-small tabular-nums text-text-secondary outline-none transition-control press hover:bg-fill-hover hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm';
+/** The current page is a calm matte raised thumb with a subtle edge; focus keeps the edge. */
 const pageCurrent =
-  'bg-surface-raised font-semibold text-text shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
+  'bg-surface-raised font-medium text-text shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-focus)]';
 const noSelectedKeys: string[] = [];
 const colWidth = (w?: number): CSSProperties | undefined =>
   w === null || w === undefined ? undefined : cssVars({ '--col-w': `${w}px` });
@@ -215,7 +215,7 @@ export function Table({
       {toolbar !== null && toolbar !== undefined && (
         <div
           data-slot="table-toolbar"
-          className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-12 py-10"
+          className="flex flex-wrap items-center gap-8 border-b border-border-subtle px-16 py-12"
         >
           {toolbar}
         </div>
@@ -245,6 +245,7 @@ export function Table({
                   className={cn(heading, 'w-table-select-w text-start')}
                 >
                   <Checkbox
+                    size="sm"
                     data-slot="table-head-check"
                     aria-label="Select all"
                     checked={allOn ? true : someOn ? 'indeterminate' : false}
@@ -279,7 +280,7 @@ export function Table({
                       <button
                         type="button"
                         data-slot="table-sort"
-                        className="inline-flex items-center gap-4 rounded-xs text-inherit outline-none transition-control press hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-sm [&_svg]:shrink-0"
+                        className="inline-flex items-center gap-4 rounded-xs text-inherit outline-none transition-control press hover:text-text focus-visible:shadow-focus [&_svg]:size-icon-xs [&_svg]:shrink-0"
                         onClick={() =>
                           onSortChange?.({
                             key: col.key,
@@ -324,6 +325,7 @@ export function Table({
                   {selectable && (
                     <td data-slot="table-cell" className={cell}>
                       <Checkbox
+                        size="sm"
                         data-slot="table-row-check"
                         aria-label={`Select ${nameOf(row)}`}
                         checked={on}
@@ -357,7 +359,7 @@ export function Table({
       {hasFooter && (
         <div
           data-slot="table-footer"
-          className="flex flex-wrap items-center justify-between gap-8 border-t border-border-subtle px-12 py-8 text-small font-normal text-text-tertiary"
+          className="flex flex-wrap items-center justify-between gap-8 border-t border-border-subtle px-16 py-12 text-small font-normal text-text-tertiary"
         >
           {footerSummary !== null && footerSummary !== undefined ? (
             <span data-slot="table-summary">{footerSummary}</span>

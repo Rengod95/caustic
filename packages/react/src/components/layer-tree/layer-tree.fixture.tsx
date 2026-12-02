@@ -130,7 +130,7 @@ export const fixture: Fixture = defineFixture({
     'layer-tree': () => (
       <>
         <Input
-          variant="soft"
+          variant="outline"
           size="xs"
           prefix={<Search aria-hidden className="size-icon-sm" />}
           placeholder="Filter layers"

@@ -16,8 +16,8 @@ export const fileUploadVariants: VariantFn<FileUploadVariantAxes> = cva('grid mi
 // is still found, border-strong with the hover fill on hover, and on drag-over the fill and the strongest edge.
 // Disabled is a colour (disabled text and edge), not opacity.
 export const dropzoneVariants: StaticVariantFn = cva([
-  'group grid cursor-pointer justify-items-center gap-6 rounded-lg px-16 py-24 text-center text-body text-text',
-  'outline-[1.5px] outline-dashed outline-border -outline-offset-[1.5px]',
+  'group grid cursor-pointer justify-items-center gap-12 rounded-lg p-24 text-center text-body text-text',
+  'outline outline-1 outline-dashed -outline-offset-1 outline-border',
   'transition-control',
   'hover:bg-fill-hover hover:outline-border-strong',
   'data-[dragging]:bg-surface-muted data-[dragging]:outline-border-strong',
@@ -36,7 +36,7 @@ type FileItemVariantAxes = { status?: 'done' | 'uploading' | 'warning' | 'error'
 /** File rows are opaque surface.base (owner 2026-10-27, proposal A: no translucent fills) with the same hairline. */
 export const fileItemVariants: VariantFn<FileItemVariantAxes> = cva(
   // A row that is leaving (data-state closed) plays the exit and takes no input.
-  'grid grid-cols-[auto_1fr_auto] items-center gap-10 rounded-md bg-surface py-10 pl-12 pr-10 data-[state=closed]:pointer-events-none data-[state=closed]:animate-exit',
+  'grid grid-cols-[auto_1fr_auto] items-center gap-12 rounded-md bg-surface px-16 py-12 data-[state=closed]:pointer-events-none data-[state=closed]:animate-exit',
   {
     variants: {
       status: {
@@ -60,8 +60,8 @@ export const fileItemIconVariants: VariantFn<FileItemIconVariantAxes> = cva(
   {
     variants: {
       status: {
-        done: 'bg-fill-pressed text-text-secondary',
-        uploading: 'bg-fill-pressed text-text-secondary',
+        done: 'bg-surface-muted text-text-secondary',
+        uploading: 'bg-surface-muted text-text-secondary',
         warning: 'bg-warning-wash text-warning-text',
         error: 'bg-danger-wash text-danger-text',
       },

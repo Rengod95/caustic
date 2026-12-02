@@ -444,7 +444,7 @@ export function PositionSize({
         <div data-slot="position-size-flip" className="flex items-center gap-4">
           <Chip
             data-slot="position-size-flip-x"
-            variant="ghost"
+            variant="soft"
             size="sm"
             aria-label={labels.flipX}
             icon={<FlipHorizontal2 />}
@@ -456,7 +456,7 @@ export function PositionSize({
           </Chip>
           <Chip
             data-slot="position-size-flip-y"
-            variant="ghost"
+            variant="soft"
             size="sm"
             aria-label={labels.flipY}
             icon={<FlipVertical2 />}

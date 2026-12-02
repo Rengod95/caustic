@@ -3,7 +3,7 @@
   "id": "lib-category",
   "kind": "lib",
   "title": "lib/category.ts",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "lib/category.ts",

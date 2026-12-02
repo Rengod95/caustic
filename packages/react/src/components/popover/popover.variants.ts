@@ -1,47 +1,37 @@
 import { cva } from 'class-variance-authority';
-import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
-import { blockRadiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowClass } from '../../lib/common-props.ts';
 import type { StaticVariantFn } from '../../lib/cva-types.ts';
 
-/** Panel width and inset: xs 240 with 10px padding and small type, sm 240, md 280 with 16px padding, lg 320 (dialog-sm). */
+/** Panel width and inset: xs 240 with 12px padding and small type, sm 240 with 16px padding, md 280 with 24px padding, lg 320 (dialog-sm) with 24px padding. */
 export type PopoverSize = 'xs' | 'sm' | 'md' | 'lg';
 
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour (see menu.variants.ts).
 const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)]';
 
 /**
- * The anchored panel: a raised solid fill with one shadow. Each axis value is one class, so no two classes set the same
- * property. variant solid (default) is the raised fill; subtle is the soft wash plus a 1px inside edge (border); soft
- * fills with surface-muted; outline draws a 1px rim (border); ghost is the raised fill without a rim (Popover passes
- * shadow none for it). The arrow takes the panel background.
+ * The anchored panel: a single crisp Polar matte bg-surface-raised floating panel with quiet border-subtle hairline
+ * and elevation shadow. The arrow takes the panel background.
  */
 const popoverCva = cva(
-  'group relative z-40 grid grid-rows-[minmax(0,1fr)] max-w-full gap-10 text-text outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
+  `group relative z-40 grid grid-rows-[minmax(0,1fr)] max-w-full text-text outline-none ${raised} border border-border-subtle data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side`,
   {
     variants: {
       size: {
-        xs: 'w-popover-sm px-10 py-10 text-small font-medium',
-        sm: 'w-popover-sm px-14 py-14 text-body',
-        md: 'w-popover-md px-16 py-16 text-body',
-        lg: 'w-dialog-sm px-20 py-20 text-body',
-      },
-      variant: {
-        solid: raised,
-        subtle: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}`,
-        soft: 'bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)]',
-        outline: `${raised} outline outline-1 -outline-offset-1 outline-border`,
-        ghost: raised,
+        xs: 'w-popover-sm gap-8 p-12 text-small',
+        sm: 'w-popover-sm gap-12 p-16 text-body',
+        md: 'w-popover-md gap-12 p-24 text-body',
+        lg: 'w-dialog-sm gap-16 p-24 text-body',
       },
       radius: blockRadiusClass,
       shadow: shadowClass,
     },
-    defaultVariants: { size: 'md', variant: 'solid', radius: 'md', shadow: 'md' },
+    defaultVariants: { size: 'md', radius: 'md', shadow: 'md' },
   },
 );
 
 export interface PopoverSurfaceProps {
   size?: PopoverSize | undefined;
-  variant?: Variant | undefined;
   radius?: BlockRadius | undefined;
   shadow?: Shadow | undefined;
 }
@@ -50,7 +40,6 @@ export interface PopoverSurfaceProps {
 export function popoverVariants(props: PopoverSurfaceProps = {}): string {
   return popoverCva({
     size: props.size,
-    variant: props.variant,
     radius: props.radius,
     shadow: props.shadow,
   });

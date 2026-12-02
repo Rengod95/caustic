@@ -32,7 +32,7 @@ export const resizeHandleLineVariants: VariantFn<ResizeHandleLineVariantAxes> = 
     variants: {
       disabled: {
         false:
-          'group-hover/resize-handle:bg-border group-focus-visible/resize-handle:bg-surface-inverse group-active/resize-handle:bg-surface-inverse',
+          'group-hover/resize-handle:bg-border-strong group-focus-visible/resize-handle:bg-surface-inverse group-active/resize-handle:bg-surface-inverse',
         true: 'bg-transparent',
       },
       orientation: { vertical: 'h-full w-2', horizontal: 'h-2 w-full' },

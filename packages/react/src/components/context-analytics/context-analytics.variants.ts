@@ -5,7 +5,7 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 // Foundation 2.0 (D8). The round columns take variant (solid = ink, subtle = the track with a 1px edge, soft = the track
 // (default), outline = a hairline, ghost = no column) and radius (BlockRadius, sm by default). The share figure is text.
 // The series colours are category tokens: data. The selected round is ringed in ink (surface-inverse).
-export const contextAnalyticsVariants: StaticVariantFn = cva('m-0 grid gap-14 font-ui');
+export const contextAnalyticsVariants: StaticVariantFn = cva('m-0 grid gap-16 font-ui');
 
 type ContextAnalyticsRoundsVariantAxes = { roundsSize?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -59,12 +59,16 @@ export const contextAnalyticsRoundOut: StaticVariantFn = cva(
 );
 
 export const contextAnalyticsSummary: StaticVariantFn = cva(
-  'flex items-center justify-between text-small',
+  'flex items-center justify-between gap-8 text-small',
 );
 
-export const contextAnalyticsSummaryRound: StaticVariantFn = cva('text-text-tertiary');
+export const contextAnalyticsSummaryRound: StaticVariantFn = cva(
+  'text-balance tabular-nums text-text-tertiary',
+);
 
-export const contextAnalyticsSummaryShare: StaticVariantFn = cva('tabular-nums text-text');
+export const contextAnalyticsSummaryShare: StaticVariantFn = cva(
+  'font-medium tabular-nums text-text',
+);
 
 type ContextAnalyticsCompositionVariantAxes = { barSize?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -99,10 +103,10 @@ export const contextAnalyticsSegment: VariantFn<ContextAnalyticsSegmentVariantAx
 );
 
 export const contextAnalyticsLegend: StaticVariantFn = cva(
-  'm-0 flex list-none flex-wrap gap-12 p-0 text-caption text-text-secondary',
+  'm-0 flex list-none flex-wrap gap-16 p-0 text-caption tabular-nums text-text-secondary',
 );
 
-export const contextAnalyticsLegendItem: StaticVariantFn = cva('inline-flex items-center gap-6');
+export const contextAnalyticsLegendItem: StaticVariantFn = cva('inline-flex items-center gap-8');
 
 type ContextAnalyticsLegendSwatchVariantAxes = {
   series?: 'scene' | 'tokens' | 'transcript' | 'tools' | 'free';

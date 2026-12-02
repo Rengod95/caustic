@@ -26,8 +26,8 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft*, outline, ghost, dashed, surface. The emphasis (common axis). solid = ink fill (surface-inverse, text-inverse); subtle = muted fill plus a 1px inside edge in the tone (border when neutral); soft = muted fill; outline = 1px inner edge; ghost = no fill or edge until hover. dashed and surface are the chip's own: dashed is the add-new affordance, a dashed edge in text-tertiary that reads quieter than the outline; surface is the token form's face, an opaque surface with a hairline edge. A neutral on chip inverts to ink; surface inverts in every status tone. A category chip never inverts: on, it keeps its hue.
-- `tone`: neutral*, success, warning, danger, info, category. Status hue (common axis). neutral is ink and carries no status. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status. A hued chip keeps its hue in every state: soft and ghost on take the wash, outline on takes the wash and a 1.5px mark edge, dashed on takes the wash and mark dashes.
+- `variant`: soft*, outline. Emphasis: soft (default) = matte surface-muted / tone wash fill; outline = transparent with a 1px hairline border (border-subtle when neutral). A neutral on chip inverts to ink; a category or hued chip keeps its hue when on.
+- `tone`: neutral*, success, warning, danger, info, category. Status hue (common axis). neutral is ink and carries no status. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status. A hued chip keeps its hue in every state: soft on adds the tone edge, outline on takes the wash and a 1.5px mark edge.
 - `live`: true, false*.
 - `size`: xs, sm*, md, lg.
 
@@ -73,11 +73,9 @@ Chips and segmented:
 <>
   <div className="flex flex-wrap items-center gap-8">
     <Chip>Soft</Chip>
-    <Chip variant="subtle">Subtle</Chip>
     <Chip variant="outline">Outline</Chip>
-    <Chip variant="solid">Solid</Chip>
-    <Chip variant="dashed" icon={<Plus />}>
-      Dashed
+    <Chip variant="outline" icon={<Plus />}>
+      Add tag
     </Chip>
   </div>
   <div className="flex flex-wrap items-center gap-8">
@@ -105,12 +103,12 @@ Chips and segmented:
   </div>
   <div className="flex flex-wrap items-start gap-12">
     <div className="grid gap-8">
-      <SegmentedControl aria-label="Outline" variant="outline" defaultValue="a">
-        <SegmentedControlItem value="a">Outline</SegmentedControlItem>
+      <SegmentedControl aria-label="Solid" variant="solid" defaultValue="a">
+        <SegmentedControlItem value="a">Solid</SegmentedControlItem>
         <SegmentedControlItem value="b">B</SegmentedControlItem>
       </SegmentedControl>
-      <SegmentedControl aria-label="Subtle" variant="ghost" defaultValue="a">
-        <SegmentedControlItem value="a">Subtle</SegmentedControlItem>
+      <SegmentedControl aria-label="Ghost" variant="ghost" defaultValue="a">
+        <SegmentedControlItem value="a">Ghost</SegmentedControlItem>
         <SegmentedControlItem value="b">B</SegmentedControlItem>
       </SegmentedControl>
     </div>

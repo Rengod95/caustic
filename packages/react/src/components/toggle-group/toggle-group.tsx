@@ -12,21 +12,25 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import { Tooltip } from '../tooltip/tooltip.tsx';
-import { toggleGroupItem, toggleGroupThumb, toggleGroupVariants } from './toggle-group.variants.ts';
+import {
+  toggleGroupItem,
+  toggleGroupThumb,
+  toggleGroupVariants,
+  type ToggleGroupVariant,
+} from './toggle-group.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
-/** The track variants: the 2.0 emphasis values the track draws (subtle is not a track). */
-type ToggleVariant = Exclude<Variant, 'subtle'>;
 /** Control heights of the items: 2.0 sizes without xl. */
 type ToggleGroupSize = Exclude<Size, 'xl'>;
 
 const ItemCtx = createContext<{
   size?: ToggleGroupSize | undefined;
+  radius?: Radius | undefined;
   current?: string | string[] | undefined;
 }>({});
 
@@ -46,10 +50,10 @@ function snappyMs(): number {
 }
 
 type Common = Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange' | 'dir'> & {
-  /** Track: soft (default, inset fill with a hairline), outline, solid or ghost. */
-  variant?: ToggleVariant | undefined;
-  /** Track corner. Default: the component's own corner. */
-  radius?: BlockRadius | undefined;
+  /** Track: solid (default, recessed bg-bg-sunken track) or ghost (bare trackless). */
+  variant?: ToggleGroupVariant | undefined;
+  /** Track corner (none, xs, sm, md, lg, xl or full). Default: md. */
+  radius?: Radius | undefined;
   /** Control height of the items: xs, sm, md (default) or lg. */
   size?: ToggleGroupSize | undefined;
 };
@@ -114,8 +118,12 @@ export function ToggleGroup({
     const timer = window.setTimeout(() => setMoves(0), snappyMs() + 50);
     return () => window.clearTimeout(timer);
   }, [moves]);
-  const look = variant ?? 'soft';
-  const root = cn(toggleGroupVariants({ variant: look, orientation, radius }), className);
+  const look = variant ?? 'solid';
+  const trackRadius: Radius = radius ?? 'md';
+  const root = cn(
+    toggleGroupVariants({ variant: look, orientation, radius: trackRadius }),
+    className,
+  );
   const common = {
     'data-variant': look,
     orientation,
@@ -133,7 +141,9 @@ export function ToggleGroup({
       onTransitionEnd={(e) => {
         if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0);
       }}
-      className={toggleGroupThumb()}
+      className={toggleGroupThumb({
+        shape: trackRadius === 'full' ? 'full' : trackRadius === 'none' ? 'none' : box.shape,
+      })}
       style={cssVars({
         '--thumb-x': `${box.x}px`,
         '--thumb-y': `${box.y}px`,
@@ -143,7 +153,10 @@ export function ToggleGroup({
       })}
     />
   );
-  const itemCtx = useMemo(() => ({ size, current }), [size, current]);
+  const itemCtx = useMemo(
+    () => ({ size, radius: trackRadius, current }),
+    [size, trackRadius, current],
+  );
   const items = (
     <ItemCtx.Provider value={itemCtx}>
       {thumb}
@@ -205,7 +218,7 @@ export function ToggleGroupItem({
       // Stated here as well as by Radix: a Tooltip trigger would otherwise write its own data-state (closed / open) onto the item.
       data-state={on ? 'on' : 'off'}
       {...(label !== undefined ? { 'aria-label': label } : {})}
-      className={cn(toggleGroupItem({ size: look.size }), className)}
+      className={cn(toggleGroupItem({ size: look.size, radius: look.radius }), className)}
       {...props}
     >
       {icon !== null && icon !== undefined && (

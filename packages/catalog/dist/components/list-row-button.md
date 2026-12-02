@@ -29,7 +29,7 @@
 The default value is marked with *.
 
 - `danger`: true, false*.
-- `variant`: subtle, soft, outline, ghost*. Face emphasis, strongest first. subtle = the soft face plus a 1px inside edge (neutral: border; danger: danger edge). soft = the surface-muted face (danger: danger-wash). outline = no face, a 1px inside border-subtle hairline (danger: danger edge). ghost = no face until hover. Hover and pressed draw fill-hover and fill-pressed over the face in every variant.
+- `variant`: soft, ghost*. Face emphasis. soft = matte bg-surface resting row (danger: danger-wash). ghost = no face until hover (default). Hover and pressed draw fill-hover and fill-pressed over the face.
 - `radius`: none, xs, sm*, md, lg, xl. Corner radius of the row. Default sm (8), concentric inside a md panel. full is not offered.
 - `size`: xs*, sm, md, lg.
 

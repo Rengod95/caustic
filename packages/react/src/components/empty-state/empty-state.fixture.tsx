@@ -40,7 +40,7 @@ export const fixture: Fixture = defineFixture({
               <Button size="sm" iconStart={<Plus />}>
                 New project
               </Button>
-              <Button variant="outline" size="sm" iconStart={<WandSparkles />}>
+              <Button variant="soft" size="sm" iconStart={<WandSparkles />}>
                 Describe a screen
               </Button>
             </>
@@ -53,7 +53,7 @@ export const fixture: Fixture = defineFixture({
           title="No tokens match “brnd”"
           description="Check the spelling or clear the filter."
           actions={
-            <Button variant="outline" size="xs">
+            <Button variant="soft" size="xs">
               Clear filter
             </Button>
           }
@@ -89,10 +89,10 @@ export const fixture: Fixture = defineFixture({
         description="Describe a screen, paste a reference, or pick a theme to start from."
         actions={
           <>
-            <Button variant="outline" size="sm" iconStart={<WandSparkles />}>
+            <Button variant="soft" size="sm" iconStart={<WandSparkles />}>
               Describe a screen
             </Button>
-            <Button variant="outline" size="sm" iconStart={<SwatchBook />}>
+            <Button variant="soft" size="sm" iconStart={<SwatchBook />}>
               Browse themes
             </Button>
           </>

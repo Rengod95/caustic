@@ -12,7 +12,7 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Gap, Shadow, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap, Shadow } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   choiceTilesCheckVariants,
@@ -21,6 +21,7 @@ import {
   choiceTilesItemVariants,
   choiceTilesVariants,
   type ChoiceTilesSelection,
+  type ChoiceTilesVariant,
 } from './choice-tiles.variants.ts';
 
 type TilesType = 'single' | 'multiple';
@@ -34,7 +35,7 @@ interface Ctx {
   select: (v: string) => void;
   disabled: boolean;
   check: boolean;
-  variant: Variant | undefined;
+  variant: ChoiceTilesVariant | undefined;
   radius: BlockRadius | undefined;
   shadow: Shadow | undefined;
   size: ChoiceTilesSize | undefined;
@@ -67,9 +68,10 @@ export interface ChoiceTilesProps extends Omit<
   onValueChange?: (value: string | string[]) => void;
   /** Disables every tile. */
   disabled?: boolean;
-  /** Space between tiles: auto (6) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
+  /** Space between tiles: auto (12) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
   gap?: Gap;
-  variant?: Variant;
+  /** Tile face: surface (default, matte bg-surface) or outline (1px schematic tile). */
+  variant?: ChoiceTilesVariant;
   /** How the chosen tile is marked. invert (default): an ink face with paper text. tint: a soft wash with a stronger edge. */
   selection?: ChoiceTilesSelection;
   /** Equal columns (default 4). */
@@ -239,7 +241,9 @@ export function ChoiceTilesItem({
           {icon}
         </span>
       )}
-      <span data-slot="choice-tiles-title">{title}</span>
+      <span data-slot="choice-tiles-title" className="text-balance">
+        {title}
+      </span>
       {description !== null && description !== undefined && (
         <span
           data-slot="choice-tiles-description"

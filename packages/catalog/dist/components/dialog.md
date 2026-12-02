@@ -134,7 +134,7 @@ const stage =
             Copy link
           </Button>
           <span className="flex-1" />
-          <Button variant="outline" size="sm">
+          <Button variant="soft" size="sm">
             Cancel
           </Button>
           <Button size="sm">Send invites</Button>
@@ -155,10 +155,10 @@ const stage =
     </Dialog>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="sm" iconStart={<Maximize2 />}>
+    <Button variant="soft" size="sm" iconStart={<Maximize2 />}>
       Open modal
     </Button>
-    <Button variant="outline" size="sm">
+    <Button variant="soft" size="sm">
       Open alert dialog
     </Button>
   </div>

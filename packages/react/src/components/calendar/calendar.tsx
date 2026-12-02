@@ -11,7 +11,7 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Shadow, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow, Size } from '../../lib/common-props.ts';
 import {
   addDays,
   addMonths,
@@ -44,6 +44,7 @@ import {
   calendarTitleVariants,
   calendarVariants,
   calendarWeekdayVariants,
+  type CalendarVariant,
 } from './calendar.variants.ts';
 
 export interface CalendarShortcut {
@@ -53,8 +54,8 @@ export interface CalendarShortcut {
 
 /** Common props: variant, radius and shadow style the panel; size sets the day cells. */
 export interface CalendarProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** The panel: solid (default) = thick glass; soft = the muted fill; outline = a 1px border; ghost = no panel (inline in a host surface). */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
+  /** The panel: solid (default, matte raised surface) or ghost (bare inline grid in a host surface). */
+  variant?: CalendarVariant | undefined;
   /** Corner of the panel. Unset keeps md. */
   radius?: BlockRadius | undefined;
   /** Elevation of the panel. Unset keeps lg. */
@@ -238,7 +239,14 @@ export function Calendar({
       ref={root}
       data-slot="calendar"
       data-mode={mode}
-      className={cn(calendarVariants({ variant, radius, shadow }), className)}
+      className={cn(
+        calendarVariants({
+          variant,
+          radius,
+          shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined),
+        }),
+        className,
+      )}
       {...props}
     >
       <div data-slot="calendar-header" className={calendarHeaderVariants()}>
@@ -420,7 +428,7 @@ function MonthYearPicker({
       aria-label="Choose month and year"
       anchor={
         <button type="button" data-slot="calendar-title-button" className={calendarTitleVariants()}>
-          <b id={titleId} data-slot="calendar-title" aria-live="polite" className="font-semibold">
+          <b id={titleId} data-slot="calendar-title" aria-live="polite" className="font-medium text-balance">
             {formatMonthTitle(month)}
           </b>
           <ChevronDown

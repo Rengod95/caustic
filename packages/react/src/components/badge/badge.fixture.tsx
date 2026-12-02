@@ -31,13 +31,13 @@ export const fixture: Fixture = defineFixture({
           <Badge variant="outline" radius="xs">
             Instance
           </Badge>
-          <Badge variant="ghost">Agent edit</Badge>
+          <Badge variant="soft">Agent edit</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <Chip radius="sm" variant="surface" icon={<Frame />} onRemove={noop}>
+          <Chip radius="sm" variant="outline" icon={<Frame />} onRemove={noop}>
             Pricing / Desktop
           </Chip>
-          <Chip radius="sm" variant="surface" icon={<FileCode />} onRemove={noop}>
+          <Chip radius="sm" variant="outline" icon={<FileCode />} onRemove={noop}>
             Button.tsx
           </Chip>
         </div>
@@ -85,7 +85,7 @@ export const fixture: Fixture = defineFixture({
           <Badge size="md" tone="success" variant="outline" lead="AA">
             5.1 : 1
           </Badge>
-          <Badge size="md" tone="danger" variant="ghost" lead="UI">
+          <Badge size="md" tone="danger" variant="soft" lead="UI">
             2.1 : 1, fails
           </Badge>
         </div>

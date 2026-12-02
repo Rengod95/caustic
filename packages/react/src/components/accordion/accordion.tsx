@@ -10,7 +10,7 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Gap, Shadow, Size, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap, Shadow, Size } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { Collapse } from '../../lib/motion-presets.tsx';
 import {
@@ -20,10 +20,9 @@ import {
   accordionItemVariants,
   accordionTriggerVariants,
   accordionVariants,
+  type AccordionVariant,
 } from './accordion.variants.ts';
 
-/** flush = hairline rows; separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
-type AccordionVariant = 'flush' | 'separated' | Variant;
 /** Header row sizes: xs 28, sm 32, md 44, lg 48 with larger type. */
 type AccordionSize = Exclude<Size, 'xl'>;
 
@@ -49,7 +48,7 @@ export interface AccordionProps extends Omit<
   ComponentProps<'div'>,
   'defaultValue' | 'dir' | 'onChange'
 > {
-  /** flush = hairline rows (default); separated = one card per item; solid, subtle, soft, outline, ghost = cards in that emphasis. */
+  /** flush = hairline rows (default); separated = borderless matte surface card per item. */
   variant?: AccordionVariant;
   /** Item corner radius. Unset: none on flush rows, md on cards. */
   radius?: BlockRadius;
@@ -183,7 +182,7 @@ export function AccordionTrigger({
         data-slot="accordion-trigger"
         className={cn(
           accordionTriggerVariants({ size, variant }),
-          variant !== 'solid' && 'hover:[&_[data-slot=accordion-chevron]]:text-text-secondary',
+          'hover:[&_[data-slot=accordion-chevron]]:text-text-secondary',
           className,
         )}
         {...props}
@@ -214,7 +213,7 @@ export function AccordionTrigger({
           <span
             data-slot="accordion-accessory"
             className={cn(
-              'ms-6 inline-flex',
+              'inline-flex',
               'group-disabled:[&_[data-slot=badge]]:bg-surface-muted group-disabled:[&_[data-slot=badge]]:text-text-disabled',
               'group-disabled:[&_[data-slot=badge][data-variant=outline]]:bg-transparent group-disabled:[&_[data-slot=badge][data-variant=outline]]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
             )}

@@ -60,7 +60,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     variant:
-      'Face of the field, the same set and the same look as Input and Select: the search Input (inline) or the trigger (popup).',
+      'Face of the field (outline or ghost), the same look as Input and Select: the search Input (inline) or the trigger (popup).',
     radius:
       'Corner of the field (the inline search Input or the popup trigger; both take it) and of the floating listbox or panel.',
     shadow: 'Elevation of the floating listbox or panel. Not the field, which is flat.',

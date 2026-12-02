@@ -12,7 +12,7 @@
 ## When to use
 
 - It has no popup logic: pass aria-haspopup, aria-expanded and the open handler, or use asChild under a trigger.
-- variant="soft" is the sunken well of an inspector row; the other variants are the form field look.
+- Use outline (default) for standard form fields and ghost for quiet inline triggers; bare is reserved for wrappers like Select.
 - Often placed with [popover](popover.md), [menu](menu.md), [field](field.md), [calendar](calendar.md).
 
 ## When not to use
@@ -26,8 +26,8 @@
 
 The default value is marked with *.
 
-- `variant`: solid, outline*, subtle, soft, ghost, bare. bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).
-- `radius`: none, xs, sm, md, lg, xl, full. Corner radius of the field by radius token. xl (the default) keeps the box radius: xl for the field variants, the size radius for soft; any other value replaces it.
+- `variant`: outline*, ghost, bare. outline (default) = matte surface fill with a quiet border-subtle resting edge crispening on hover/focus; ghost = bare inline trigger with fill-hover; bare = unstyled hook for Select and Combobox.
+- `radius`: none, xs, sm, md, lg, xl, full. Corner radius of the field by radius token. Defaults to md.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `PickerTrigger`
@@ -72,7 +72,7 @@ Inspector select:
 ```tsx
 <div className="grid w-192 gap-8">
   <PickerTrigger
-    variant="soft"
+    variant="outline"
     trailing={<PickerTriggerChevron kind="dropdown" />}
     aria-label="Horizontal constraint, Left and right"
     leading={<MoveHorizontal />}
@@ -80,7 +80,7 @@ Inspector select:
     Left & right
   </PickerTrigger>
   <PickerTrigger
-    variant="soft"
+    variant="outline"
     trailing={<PickerTriggerChevron kind="dropdown" />}
     aria-label="Vertical constraint, Top"
     leading={<MoveVertical />}
@@ -88,7 +88,7 @@ Inspector select:
     Top
   </PickerTrigger>
   <PickerTrigger
-    variant="soft"
+    variant="ghost"
     trailing={<PickerTriggerChevron kind="dropdown" />}
     aria-label="Distribution, Packed"
   >

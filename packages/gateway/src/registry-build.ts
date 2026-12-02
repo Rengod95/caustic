@@ -31,6 +31,7 @@ const reactPkg: { version: string; dependencies: Record<string, string> } = JSON
   readFileSync(join(reactDir, 'package.json'), 'utf8'),
 );
 const tokensDir = join(root, 'packages/tokens');
+const iconsPkgSrc = join(root, 'packages/icons/src');
 
 const BINARY = /\.(woff2?|ttf|otf|png|jpg|jpeg|gif|webp)$/;
 const FIXTURE = /\.fixture\.tsx$/;
@@ -95,14 +96,30 @@ function collectDrafts(): Draft[] {
   const iconsDir = join(reactSrc, 'icons');
   // The orb marks import the orb animation package, so they are their own item. Icons never import them.
   const orbFile = join(iconsDir, 'dot-orb.tsx');
+  const causticIconFiles = ['types.ts', 'emphasis.tsx', 'create-icon.tsx', 'icons.ts'].map((f) =>
+    draftFile(join(iconsPkgSrc, f), `icons/caustic/${f}`),
+  );
+  const causticEntryContent = [
+    "export type { CausticIcon, CausticIconProps, GlyphData, IconEmphasis, SolidSpec, SvgPrimitive } from './types.ts';",
+    "export { IconEmphasisProvider, useIconEmphasis, type IconEmphasisProviderProps } from './emphasis.tsx';",
+    "export { createCausticIcon } from './create-icon.tsx';",
+    "export * from './icons.ts';",
+    '',
+  ].join('\n');
   drafts.push({
     id: 'icons',
     kind: 'lib',
-    title: 'icons (Solar set with Caustic gaps, drawn check, kind glyph)',
+    title: 'icons (Caustic dedicated icon set, drawn check, kind glyph)',
     files: [
       ...listFiles(iconsDir)
         .filter((f) => f !== orbFile)
         .map((f) => draftFile(f, `icons/${relative(iconsDir, f).split('\\').join('/')}`)),
+      ...causticIconFiles,
+      {
+        path: 'icons/caustic/index.ts',
+        abs: join(iconsPkgSrc, 'index.ts'),
+        content: causticEntryContent,
+      },
       draftFile(join(reactDir, 'ICONS-NOTICE.md'), 'icons/ICONS-NOTICE.md'),
     ],
   });
@@ -186,6 +203,16 @@ function build(): { items: RegistryItem[]; index: RegistryIndex } {
                 `${d.id}: ${f.path} imports ${spec}, which no registry item contains`,
               );
             if (target !== d.id) registryDeps.add(target);
+          } else if (spec === '@caustic-ui/icons' || spec === '@caustic-ui/icons/icons') {
+            const target =
+              spec === '@caustic-ui/icons/icons'
+                ? 'icons/caustic/icons.ts'
+                : 'icons/caustic/index.ts';
+            const rel = posix.relative(posix.dirname(f.path), target);
+            content = content
+              .replaceAll(`'${spec}'`, `'${rel.startsWith('.') ? rel : `./${rel}`}'`)
+              .replaceAll(`"${spec}"`, `"${rel.startsWith('.') ? rel : `./${rel}`}"`);
+            registryDeps.add('icons');
           } else if (spec.startsWith('@caustic-ui/tokens/')) {
             const target = tokenTarget(spec, tokenFiles);
             if (!target)

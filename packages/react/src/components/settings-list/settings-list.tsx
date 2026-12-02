@@ -2,7 +2,7 @@
 import { createContext, useContext, useId, type ComponentProps, type ReactNode } from 'react';
 import { CircleCheck, Info, TriangleAlert } from '../../icons/index.ts';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap } from '../../lib/common-props.ts';
 import {
   settingsListDescriptionVariants,
   settingsListEndVariants,
@@ -28,11 +28,16 @@ import {
   settingsRowMainVariants,
   settingsRowNotesVariants,
   settingsRowVariants,
+  type SettingsListVariant,
   type SettingsNoteStatus,
   type SettingsSize,
 } from './settings-list.variants.ts';
 
-export type { SettingsNoteStatus, SettingsSize } from './settings-list.variants.ts';
+export type {
+  SettingsListVariant,
+  SettingsNoteStatus,
+  SettingsSize,
+} from './settings-list.variants.ts';
 
 /** A node that renders something: not null, undefined or false. */
 const present = (node: ReactNode): boolean => node !== undefined && node !== null && node !== false;
@@ -51,8 +56,8 @@ export interface SettingsListProps extends Omit<ComponentProps<'section'>, 'titl
   end?: ReactNode;
   /** aria-label of the section when there is no title. */
   label?: string;
-  /** Surface emphasis: outline (default), solid, subtle, soft or ghost. */
-  variant?: Variant;
+  /** Surface emphasis: surface (default, borderless matte card) or ghost (bare rows). */
+  variant?: SettingsListVariant;
   /** Corner radius of the surface; md by default. */
   radius?: BlockRadius;
   /** Space between the rows; auto keeps them flush, divided by hairlines. */

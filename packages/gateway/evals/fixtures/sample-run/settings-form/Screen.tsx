@@ -12,7 +12,7 @@ export function SettingsForm() {
   return (
     <div className="grid max-w-dialog-md gap-16 p-16">
       <div className="grid gap-4">
-        <h2 className="text-title-sm font-semibold text-text">Profile</h2>
+        <h2 className="text-title-sm font-medium text-text">Profile</h2>
         <p className="text-small text-text-secondary">
           These details appear next to your name in shared workspaces.
         </p>

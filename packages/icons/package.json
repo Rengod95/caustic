@@ -1,0 +1,63 @@
+{
+  "name": "@caustic-ui/icons",
+  "version": "1.2.0",
+  "description": "Caustic dedicated icon set: G2 squircle geometry with optical solid emphasis, zero runtime dependencies.",
+  "homepage": "https://rengod95.github.io/caustic/",
+  "bugs": "https://github.com/Rengod95/caustic/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rengod95/caustic.git",
+    "directory": "packages/icons"
+  },
+  "files": [
+    "dist",
+    "svg"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./icons": "./src/icons.ts",
+    "./meta": "./src/meta.ts",
+    "./svg": "./src/svg.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./icons": {
+        "types": "./dist/icons.d.ts",
+        "default": "./dist/icons.js"
+      },
+      "./meta": {
+        "types": "./dist/meta.d.ts",
+        "default": "./dist/meta.js"
+      },
+      "./svg": {
+        "types": "./dist/svg.d.ts",
+        "default": "./dist/svg.js"
+      },
+      "./package.json": "./package.json"
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "generate": "tsx scripts/generate.ts",
+    "generate:check": "tsx scripts/generate.ts --check",
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "prepublishOnly": "node -e \"if(!String(process.env.npm_config_user_agent||'').startsWith('pnpm/')){console.error('Publish with pnpm (pnpm publish or pnpm release); npm ships src exports and workspace: ranges.');process.exit(1)}\""
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "@types/react": "19.3.0",
+    "react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  }
+}

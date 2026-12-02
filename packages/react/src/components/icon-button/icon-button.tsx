@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, MouseEvent, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size, Tone } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { scopedTone, useToneScope } from '../../lib/tone-scope.ts';
 import {
@@ -9,6 +9,7 @@ import {
   iconButtonIconVariants,
   iconButtonToggleVariants,
   iconButtonVariants,
+  type IconButtonVariant,
 } from './icon-button.variants.ts';
 
 export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
@@ -16,9 +17,9 @@ export interface IconButtonProps extends Omit<ComponentProps<'button'>, 'childre
   label: string;
   /** Status colour of the emphasis. */
   tone?: Tone;
-  /** Emphasis: ghost (default, quiet), subtle, soft, outline or solid (neutral solid is the ink action). */
-  variant?: Variant;
-  /** Corner radius; unset keeps the size's own corner (xs: sm; sm, md and lg: md). full is the circle. */
+  /** Emphasis: ghost (default, quiet), soft or solid (neutral solid is the ink action). */
+  variant?: IconButtonVariant;
+  /** Corner radius; defaults to full (circle). */
   radius?: Radius;
   /** Hit target 24, 28, 32 or 40. */
   size?: Exclude<Size, 'xl'>;
@@ -63,7 +64,7 @@ export function IconButton({
   // On a solid container an icon button keeps its own look (the dismiss stays as it was).
   const scopeAll = useToneScope();
   const scope = scopeAll?.variant === 'solid' ? null : scopeAll;
-  const scoped = scopedTone(scope, toneProp, variantProp, 'ghost');
+  const scoped = scopedTone<IconButtonVariant>(scope, toneProp, variantProp, 'ghost');
   const tone = scoped.tone;
   const variant = scoped.variant;
   const sized = size ?? (toggle ? 'sm' : undefined);

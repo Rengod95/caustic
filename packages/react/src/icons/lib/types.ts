@@ -1,24 +1,12 @@
-import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
+import type { CausticIcon, CausticIconProps, IconEmphasis } from '@caustic-ui/icons';
 
-/**
- * How loud a glyph reads. Solar: muted and default = Linear, selected = Bold; caustic-drawn glyphs step the stroke (1.25 / 1.5 / 2).
- */
-export type IconEmphasis = 'muted' | 'default' | 'selected';
+export type { IconEmphasis };
 
-/** The props every caustic icon takes. A superset of lucide-react's, so call sites written for lucide keep working. */
-export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
-  /** Width and height when no class sizes the glyph (a class such as `size-16` wins). Default 24. */
-  size?: number | string;
-  /** Accepted for lucide compatibility and ignored: each set draws at its own stroke (1.5 on a 24 grid). */
-  strokeWidth?: number | string;
-  /** Accepted for lucide compatibility and ignored. */
-  absoluteStrokeWidth?: boolean;
-  /** Weight or style step. Falls back to the nearest IconEmphasisProvider, then 'default'. */
-  emphasis?: IconEmphasis;
-}
+/** The props every caustic icon takes. Compatible with lucide-react call sites. */
+export type IconProps = CausticIconProps;
 
-/** A caustic icon component. */
-export type Icon = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>;
+/** A caustic icon component (React 19; ref is a regular prop). */
+export type Icon = CausticIcon;
 
 /** Name of the active icon set. */
-export type IconSetName = 'solar';
+export type IconSetName = 'caustic';

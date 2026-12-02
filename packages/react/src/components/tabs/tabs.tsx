@@ -12,7 +12,7 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Radius, Gap } from '../../lib/common-props.ts';
+import type { Radius, Gap } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useIndicator } from '../../hooks/use-indicator.ts';
 import {
@@ -61,10 +61,10 @@ export interface TabsProps extends Omit<
   onValueChange?: (value: string) => void;
   /** Disables every trigger. */
   disabled?: boolean;
-  /** underline (default): text tabs on a hairline with a 2px bar under the selected one; subtle: the selected pill on a tint with a 1px edge; soft: the selected pill on a tint; ghost: the selected pill with no fill. */
+  /** underline (default): text tabs on a hairline with a 1.5px bar under the selected one; soft: rounded-full Polar pill tabs. */
   variant?: TabsVariant;
-  /** Pill corner by radius token. Underline tabs draw none. */
-  radius?: BlockRadius;
+  /** Pill corner by radius token (default full for soft pills). Underline tabs draw none. */
+  radius?: Radius;
   /** Trigger height and type: sm 28, md 34 (default), lg 40. */
   size?: TabsSize;
   /** Space between triggers: auto (underline 20, pills 4) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
@@ -129,7 +129,7 @@ export function TabsList({
     setSeen({ value: ctx.value, variant });
     if (picked) {
       setPicked(false);
-      if (variant !== 'ghost') setMoves((n) => n + 1);
+      setMoves((n) => n + 1);
     }
   }
   // Each pointer move re-arms the guard: the thumb is done after its translate transition, or after snappy + 50 ms.
@@ -148,13 +148,23 @@ export function TabsList({
       className={cn(tabsListVariants({ variant, gap: ctx.gap ?? 'auto' }), className)}
       {...props}
     >
-      {box && variant !== 'ghost' && (
+      {box && (
         <span
           aria-hidden
           onTransitionEnd={(e) => {
             if (e.target === e.currentTarget && e.propertyName === 'translate') setMoves(0);
           }}
-          className={tabsThumbVariants({ look: variant })}
+          className={tabsThumbVariants({
+            look: variant,
+            shape:
+              variant === 'soft'
+                ? ctx.radius === 'none'
+                  ? 'none'
+                  : ctx.radius === undefined || ctx.radius === 'full'
+                    ? 'full'
+                    : box.shape
+                : 'full',
+          })}
           style={cssVars({
             '--thumb-x': `${box.x}px`,
             '--thumb-y': `${box.y}px`,
@@ -191,7 +201,7 @@ export function TabsTrigger({
         tabsTriggerVariants({
           variant,
           size: ctx.size,
-          radius: variant === 'underline' ? 'none' : ctx.radius,
+          radius: variant === 'underline' ? 'none' : (ctx.radius ?? 'full'),
         }),
         className,
       )}

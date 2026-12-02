@@ -9,6 +9,9 @@ import { componentsDir, root, tokensDist } from '../paths.ts';
 import { tokenIndex } from '../tokens.ts';
 import { unknownClasses } from '../tw.ts';
 import { colorLanguage, loadColorConfig } from './color-language.ts';
+import { spatialLanguage } from './spatial-language.ts';
+import { typographyLanguage } from './typography-language.ts';
+import { geometryLanguage } from './geometry-language.ts';
 
 const LITERAL_COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/;
 // react-dom is a peer dependency like react (flushSync); its client and server entry points stay out of components.
@@ -664,15 +667,34 @@ interface ScopedUse {
   cls: string;
   where: string;
   literal: string;
+  cvaBase?: string | undefined;
   variant?: string | undefined;
   cva?: string | undefined;
+}
+
+function collectNodeStrings(n: ts.Node): string {
+  const parts: string[] = [];
+  const visit = (m: ts.Node) => {
+    if (ts.isStringLiteral(m) || ts.isNoSubstitutionTemplateLiteral(m)) parts.push(m.text);
+    ts.forEachChild(m, visit);
+  };
+  visit(n);
+  return parts.join(' ');
 }
 
 function scopedUses(rel: string, text: string): ScopedUse[] {
   const sf = sourceFile(rel, text);
   const out: ScopedUse[] = [];
-  const walk = (n: ts.Node, variant?: string, owner?: string) => {
+  const walk = (n: ts.Node, variant?: string, owner?: string, cvaBase?: string) => {
     if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name)) owner = n.name.text;
+    if (
+      ts.isCallExpression(n) &&
+      ts.isIdentifier(n.expression) &&
+      n.expression.text === 'cva' &&
+      n.arguments[0]
+    ) {
+      cvaBase = collectNodeStrings(n.arguments[0]);
+    }
     if (
       ts.isPropertyAssignment(n) &&
       ts.isObjectLiteralExpression(n.parent) &&
@@ -697,9 +719,16 @@ function scopedUses(rel: string, text: string): ScopedUse[] {
           ].includes(parent.operatorToken.kind)));
     if ((ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) && !valueName) {
       for (const cls of n.text.split(/\s+/).filter(Boolean))
-        out.push({ cls, where: whereOf(rel, sf, n), literal: n.text, variant, cva: owner });
+        out.push({
+          cls,
+          where: whereOf(rel, sf, n),
+          literal: n.text,
+          cvaBase,
+          variant,
+          cva: owner,
+        });
     }
-    ts.forEachChild(n, (m) => walk(m, variant, owner));
+    ts.forEachChild(n, (m) => walk(m, variant, owner, cvaBase));
   };
   walk(sf);
   return out;
@@ -775,21 +804,24 @@ export function principleHits(
         message: `"${u.cls}" adds a gradient or inset highlight. Controls are flat (an edge is drawn with inset-ring).`,
         fix: 'Use a solid token fill; only the components in principles.json gradient may carry a tint gradient.',
       });
-    if (
-      /^text-(voice|voice-sm|thought)$/.test(util) &&
-      !u.literal.split(/\s+/).includes('font-voice')
-    )
+    const classTokens = new Set(`${u.literal} ${u.cvaBase ?? ''}`.split(/\s+/).filter(Boolean));
+    if (/^text-(voice|voice-sm|thought)$/.test(util) && !classTokens.has('font-voice'))
       hits.push({
         check: 'P4 voices',
         where: u.where,
         message: `"${u.cls}" needs font-voice in the same class list.`,
       });
-    if (/^text-(mono|mono-sm)$/.test(util) && !u.literal.split(/\s+/).includes('font-mono'))
+    if (/^text-(code|code-sm)$/.test(util) && !classTokens.has('font-mono')) {
+      const monoAllowed = p.fontMono.allow.includes(id);
       hits.push({
         check: 'P4 voices',
         where: u.where,
-        message: `"${u.cls}" needs font-mono in the same class list.`,
+        message: monoAllowed
+          ? `"${u.cls}" needs font-mono in the same class list.`
+          : `"${u.cls}" is a code role used without font-mono ("${id}" is not in principles.json fontMono.allow).`,
+        ...(monoAllowed ? {} : { blocking: false }),
       });
+    }
     if (util === 'font-voice' && agent === undefined)
       hits.push({
         check: 'P4 voices',
@@ -949,7 +981,7 @@ export async function g2(c: Collector, id: string): Promise<void> {
           check: 'imports',
           where: imp.where,
           message: `Import "${imp.module}" is not allowed.`,
-          fix: 'Allowed: local files, ../../lib, ../../hooks, ../../icons (the icon adapter; Solar is reached only through it), react, react-dom, cva, @radix-ui/react-*, motion/react, and sibling component folders (../<name>/).',
+          fix: 'Allowed: local files, ../../lib, ../../hooks, ../../icons (the Caustic icon adapter), react, react-dom, cva, @radix-ui/react-*, motion/react, and sibling component folders (../<name>/).',
         });
   }
 
@@ -1117,8 +1149,11 @@ export async function g2(c: Collector, id: string): Promise<void> {
         fix: `Name the slot "${id}" or "${id}-<part>".`,
       });
 
-  // Colour language CL1–CL6 (warnings until the component id is listed in src/color-language.json)
+  // Orthogonal design language rules: Colour (CL1–CL6), Spatial (SL1–SL5), Typography (TL1–TL6), Geometry (GL1–GL4).
   colorLanguage(c, id);
+  spatialLanguage(c, id);
+  typographyLanguage(c, id);
+  geometryLanguage(c, id);
 
   // Per file: tone and middle-dot read every source file (fixtures included); the other rules skip fixtures.
   for (const f of names.filter((name) => /\.tsx?$/.test(name))) {

@@ -1,12 +1,10 @@
 'use client';
 import * as S from '@radix-ui/react-slider';
-import { ChevronDown } from '../../icons/index.ts';
 import {
   useCallback,
   useRef,
   useState,
   type ComponentProps,
-  type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
@@ -17,21 +15,17 @@ import {
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { BlockRadius, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Size, Tone } from '../../lib/common-props.ts';
 import {
   NumberField,
   type NumberFieldDraft,
   type NumberFieldProps,
 } from '../number-field/number-field.tsx';
 import {
-  sliderBarsVariants,
-  sliderBarVariants,
-  sliderChevronVariants,
   sliderControlVariants,
   sliderDotsVariants,
   sliderEndsVariants,
   sliderFieldVariants,
-  sliderGlyphVariants,
   sliderHeaderLabelVariants,
   sliderKnob,
   sliderLabelVariants,
@@ -43,19 +37,16 @@ import {
   sliderRange,
   sliderRowVariants,
   sliderStepVariants,
-  sliderTextVariants,
   sliderThumb,
   sliderToneVars,
   sliderTrack,
   sliderValueVariants,
   sliderVariants,
+  type SliderVariant,
 } from './slider.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
-type Track = 'gradient' | 'alpha' | 'ruler';
-type Form = 'dots' | 'bars';
-/** The emphasis variants, the slider's own tracks and the two compact discrete forms. */
-export type SliderVariant = Exclude<Variant, 'subtle'> | Track | Form;
+export type { SliderVariant } from './slider.variants.ts';
 
 /** NumberField props the row passes through to its field; the value, bounds and value model come from the Slider. */
 export type SliderFieldOptions = Omit<
@@ -88,7 +79,7 @@ export interface SliderProps extends Omit<
   | 'minStepsBetweenThumbs'
   | 'onClick'
 > {
-  /** Track: solid (default), soft, outline, ghost, the own tracks gradient, alpha and ruler, or the discrete forms dots and bars. */
+  /** Track: solid (default), gradient, alpha, ruler, or the discrete form dots. */
   variant?: SliderVariant;
   /** Status colour of the range, the ruler line and knob. neutral (default) is ink. */
   tone?: Tone;
@@ -137,12 +128,7 @@ export interface SliderProps extends Omit<
 
 const round = (v: number) => Math.round(v * 1e6) / 1e6;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const FILL: ReadonlySet<SliderVariant> = new Set<SliderVariant>([
-  'solid',
-  'soft',
-  'outline',
-  'ghost',
-]);
+const FILL: ReadonlySet<SliderVariant> = new Set<SliderVariant>(['solid']);
 
 /**
  * Hands the root element to the caller's ref. A callback ref receives it and its cleanup is returned; an object ref takes it
@@ -217,8 +203,8 @@ export function Slider({
   const name = ariaLabel ?? (typeof label === 'string' ? label : undefined);
   const inert = disabled || readOnly;
 
-  // ── Discrete: levels track, dots, bars ──────────────────────────────────────────────────────────────────────────
-  if (levels !== undefined || variant === 'dots' || variant === 'bars') {
+  // ── Discrete: levels track, dots ────────────────────────────────────────────────────────────────────────────────
+  if (levels !== undefined || variant === 'dots') {
     const n = Math.max(1, levels?.length ?? Math.floor((max - min) / step) + 1);
     const toValue = (i: number) => (levels ? i : round(min + i * step));
     const cur = clamp(Math.round(levels ? current : (current - min) / step), 0, n - 1);
@@ -230,43 +216,6 @@ export function Slider({
       onValueCommit?.(v);
     };
     const toneVars = sliderToneVars({ tone });
-
-    if (variant === 'bars') {
-      const lit = Math.ceil(((cur + 1) * 3) / n);
-      // The Radix props type their handlers for a div; a button's events are HTMLElement events, which those handlers accept.
-      const buttonProps: HTMLAttributes<HTMLElement> = props;
-      return (
-        <button
-          type="button"
-          data-slot="slider"
-          data-variant="bars"
-          aria-haspopup="menu"
-          aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          disabled={disabled}
-          className={cn(toneVars, sliderBarsVariants({ radius }), className)}
-          onClick={onClick}
-          style={style}
-          {...buttonProps}
-          ref={rootRef}
-        >
-          <span data-slot="slider-glyph" aria-hidden className={sliderGlyphVariants()}>
-            {([0, 1, 2] as const).map((j) => (
-              <i
-                key={j}
-                data-slot="slider-bar"
-                data-state={j < lit ? 'on' : 'off'}
-                className={sliderBarVariants({ level: j })}
-              />
-            ))}
-          </span>
-          <span data-slot="slider-text" className={sliderTextVariants()}>
-            {levelName(cur)}
-          </span>
-          <ChevronDown data-slot="slider-chevron" aria-hidden className={sliderChevronVariants()} />
-        </button>
-      );
-    }
 
     if (variant === 'dots') {
       const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -353,7 +302,7 @@ export function Slider({
         {...props}
         ref={rootRef}
       >
-        <div data-slot="slider-header" className="flex items-center justify-between">
+        <div data-slot="slider-header" className="flex items-center justify-between gap-8">
           {label !== null && label !== undefined && (
             <span data-slot="slider-label" className={sliderHeaderLabelVariants()}>
               {label}

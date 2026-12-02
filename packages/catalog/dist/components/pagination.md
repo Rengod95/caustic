@@ -23,8 +23,8 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline, ghost*. Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text.
-- `radius`: none, xs, sm*, md, lg, xl, full. Corner radius of every button by radius token. Default md. The root is a bare row.
+- `variant`: ghost*, soft. Button emphasis (Pagination passes it to every button). ghost (default) = quiet rounded-full pill buttons with bg-surface-raised active; soft = muted surface-muted pill buttons.
+- `radius`: none, xs, sm, md, lg, xl, full*. Corner radius of every button by radius token. Default full (pill). The root is a bare row.
 - `stepLabel`: text*, icon. Prev and Next. text = chevron and word; icon = the chevron alone in a square button the height of the page buttons. The aria-labels stay.
 - `size`: xs, sm, md*, lg.
 

@@ -31,7 +31,7 @@ export const entry: CatalogEntryInput = defineEntry({
   props: {
     tone: 'Status; also selects the default icon (info for neutral) and the live-region role.',
     variant:
-      'outline = surface with the status edge; subtle = the status wash fill with a 1px status edge; soft = the status wash fill; ghost = no fill and no edge, the status on the icon and text only.',
+      'outline (default) = matte surface with a 1px status edge; soft = tinted status wash fill with no edge.',
     size: 'Min height, padding, type and icon. xs 32 / small / 14 icon, sm 40 / small, md 44 / body, lg 48 / body / 20 icon.',
     icon: 'Replaces the default tone icon.',
     children: 'The message.',
@@ -50,6 +50,6 @@ export const entry: CatalogEntryInput = defineEntry({
   variants: {
     tone: 'Status. Sets the edge (-edge), the icon colour, and on soft the wash fill and -text ink. neutral uses border-strong, text-tertiary and surface-muted.',
     variant:
-      'outline (the default) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. The default is a bordered surface. Solid and ghost values are not offered.',
+      'outline (default) = matte surface with a 1px status -edge border, text ink and status icon; soft = status -wash fill with -text ink and no edge, with soft buttons inside.',
   },
 });

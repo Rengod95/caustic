@@ -5,6 +5,9 @@ export const recipe: RecipeInput = defineRecipe({
   title: 'Theme and token editor',
   intent:
     'Pick a theme, inspect how tokens resolve, edit colours and bindings, and review the change.',
+  archetype: 'concentric-bento-tray',
+  spatialProfile:
+    'BL2 M3 bento token trays (p-4 bezel, gap-4 tiles, concentric lg -> md) + M2 inspector; SL3 productDefault (T5 gap-48, T4 gap-24, T3 p-card/gap-16, T0 gap-4); SZ1 field-md 36px.',
   regions: [
     {
       placement: 'start',
@@ -34,5 +37,6 @@ export const recipe: RecipeInput = defineRecipe({
   notes: [
     'Swatch colours are data, set through a CSS custom property; the chrome around them still uses tokens.',
     'ColorPicker is the popover a ColorWell opens; reach for the well first, not an inline picker.',
+    'Spatial profile (Product): T5 ramps 48px, T4 swatch groups 24px, T3 panels 24px / inner 16px, T1 Bento trays 4px bezel/gap, T0 token/hex lockup 4px.',
   ],
 });

@@ -24,8 +24,7 @@
 
 The default value is marked with *.
 
-- `tone`: neutral*, success, warning, danger, info. Colour of the checked and mixed box. neutral is ink, the default; the status tones colour the box only. The unchecked box is the same in every tone.
-- `variant`: solid*, subtle, soft, outline, ghost. Checked / mixed emphasis: solid = tone solid fill with the tone on mark (default; neutral is surface-inverse with a text-inverse mark); subtle = soft plus a 1px tone edge (neutral: border); soft = tone wash fill, tone text mark; outline = 1.5px tone edge (border-strong for neutral), tone text mark; ghost = the mark alone in tone text.
+- `tone`: neutral*, success, warning, danger, info. Colour of the checked and mixed box. neutral is ink (surface-inverse fill with text-inverse mark); status tones colour the checked/mixed fill only. The unchecked box keeps border-strong in every tone.
 - `size`: xs, sm, md, lg*.
 
 ## Props of `Checkbox`
@@ -64,27 +63,27 @@ States:
 </div>
 ```
 
-Variants:
+Tones:
 
 ```tsx
 const tones = ['neutral', 'success', 'warning', 'danger', 'info'] as const;
 
-const variants = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
-
-<div className="grid w-fit grid-cols-[auto_repeat(5,auto)] items-center gap-x-24 gap-y-12">
-  <span />
+<div className="grid w-fit grid-cols-[repeat(5,auto)] items-center gap-x-24 gap-y-12">
   {tones.map((t) => (
     <span key={t} className="text-caption text-text-tertiary">
       {t}
     </span>
   ))}
-  {variants.map((v) => (
-    <div key={v} className="contents">
-      <span className="text-caption text-text-tertiary">{v}</span>
-      {tones.map((t) => (
-        <Checkbox key={t} variant={v} tone={t} defaultChecked aria-label={`${v} ${t}`} />
-      ))}
-    </div>
+  {tones.map((t) => (
+    <Checkbox key={t} tone={t} defaultChecked aria-label={`Checked ${t}`} />
+  ))}
+  {tones.map((t) => (
+    <Checkbox
+      key={`mixed-${t}`}
+      tone={t}
+      defaultChecked="indeterminate"
+      aria-label={`Mixed ${t}`}
+    />
   ))}
 </div>
 ```

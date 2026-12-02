@@ -136,10 +136,10 @@ export const agentRequestReviewVariants: VariantFn<AgentRequestReviewVariantAxes
       radius: radiusClass,
       shadow: shadowFlatClass,
       size: {
-        xs: 'gap-8 p-10',
-        sm: 'gap-10 px-inset-compact-x py-inset-compact-y',
-        md: 'gap-12 px-inset-regular-x py-inset-regular-y',
-        lg: 'gap-16 p-20',
+        xs: 'gap-8 p-12',
+        sm: 'gap-12 p-card-sm',
+        md: 'gap-16 p-card',
+        lg: 'gap-24 p-32',
       },
     },
     compoundVariants: [
@@ -215,10 +215,10 @@ export const agentRequestCardVariants: VariantFn<AgentRequestCardVariantAxes> = 
       radius: radiusClass,
       shadow: shadowFlatClass,
       size: {
-        xs: 'gap-6 p-8',
-        sm: 'gap-8 p-10',
-        md: 'gap-10 px-inset-compact-x py-inset-compact-y',
-        lg: 'gap-12 p-16',
+        xs: 'gap-8 p-8',
+        sm: 'gap-8 p-12',
+        md: 'gap-12 p-card-sm',
+        lg: 'gap-16 p-card',
       },
     },
     compoundVariants: [
@@ -271,15 +271,15 @@ type AgentRequestHeaderVariantAxes = {
 /**
  * Header row. The row is top-aligned so a wrapped title keeps the orb or tile on its first line. proposal: the
  * padded band (size steps the padding and the header type), orb, quiet lead-in, badge. review: orb and the title block,
- * 10px gap, title type. permission: the 36px tile and the text stack, 12px gap. The record is one quiet line, centred.
+ * 12px gap, title type. permission: the 36px tile and the text stack, 12px gap. The record is one quiet line, centred.
  */
 export const agentRequestHeaderVariants: VariantFn<AgentRequestHeaderVariantAxes> = cva(
   'flex min-w-0',
   {
     variants: {
       kind: {
-        proposal: 'font-semibold text-text',
-        review: 'gap-10 text-title-sm',
+        proposal: 'font-medium text-text',
+        review: 'gap-12 text-title-sm',
         permission: 'gap-12',
         question: 'gap-12',
       },
@@ -287,10 +287,10 @@ export const agentRequestHeaderVariants: VariantFn<AgentRequestHeaderVariantAxes
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { kind: 'proposal', record: false, size: 'xs', className: 'gap-8 px-8 py-6 text-caption' },
-      { kind: 'proposal', record: false, size: 'sm', className: 'gap-8 px-10 py-8 text-small' },
-      { kind: 'proposal', record: false, size: 'md', className: 'gap-8 px-12 py-10 text-body' },
-      { kind: 'proposal', record: false, size: 'lg', className: 'gap-8 px-16 py-12 text-body' },
+      { kind: 'proposal', record: false, size: 'xs', className: 'gap-8 px-12 py-8 text-caption' },
+      { kind: 'proposal', record: false, size: 'sm', className: 'gap-8 px-16 py-12 text-small' },
+      { kind: 'proposal', record: false, size: 'md', className: 'gap-8 px-24 py-16 text-body' },
+      { kind: 'proposal', record: false, size: 'lg', className: 'gap-8 px-24 py-16 text-body' },
     ],
     defaultVariants: { kind: 'proposal', record: false, size: 'md' },
   },
@@ -330,11 +330,16 @@ export const agentRequestIconVariants: VariantFn<AgentRequestIconVariantAxes> = 
 
 type AgentRequestHeadingVariantAxes = { record?: boolean };
 
-/** Title and subtitle: a stack, or (the record) one line, title then detail, truncating. */
+/** Title and subtitle: a 4px T0 lockup stack, or (the record) one line, title then detail, truncating. */
 export const agentRequestHeadingVariants: VariantFn<AgentRequestHeadingVariantAxes> = cva(
   'min-w-0',
   {
-    variants: { record: { false: '', true: 'flex flex-1 items-baseline gap-6 whitespace-nowrap' } },
+    variants: {
+      record: {
+        false: 'grid gap-4',
+        true: 'flex flex-1 items-baseline gap-8 whitespace-nowrap',
+      },
+    },
     defaultVariants: { record: false },
   },
 );
@@ -346,28 +351,31 @@ type AgentRequestTitleVariantAxes = {
 };
 
 /**
- * Title. proposal: the quiet lead-in ("Proposal: …" in text-secondary, the header's weight and type) so the serif prose
- * leads. review: the count title, tabular, stepped by size. permission: ui-strong semibold. record: ui-strong medium.
+ * Title. proposal: the quiet lead-in ("Proposal: …" in text-secondary, the header's weight and type) so the voice prose
+ * leads. review: the count title, tabular, stepped by size. permission and question: calm medium in primary ink. record: medium.
  */
-export const agentRequestTitleVariants: VariantFn<AgentRequestTitleVariantAxes> = cva('min-w-0', {
-  variants: {
-    kind: {
-      proposal: 'text-text-secondary',
-      review: 'text-text tabular-nums',
-      permission: 'text-body font-semibold text-text',
-      question: 'text-body font-semibold text-text',
+export const agentRequestTitleVariants: VariantFn<AgentRequestTitleVariantAxes> = cva(
+  'min-w-0 text-balance',
+  {
+    variants: {
+      kind: {
+        proposal: 'text-text-secondary',
+        review: 'text-text tabular-nums',
+        permission: 'text-body font-medium text-text',
+        question: 'text-body font-medium text-text',
+      },
+      record: { false: '', true: 'shrink-0 text-body font-medium text-text' },
+      size: { xs: '', sm: '', md: '', lg: '' },
     },
-    record: { false: '', true: 'shrink-0 text-body font-medium text-text' },
-    size: { xs: '', sm: '', md: '', lg: '' },
+    compoundVariants: [
+      { kind: 'review', record: false, size: 'xs', className: 'text-body font-medium' },
+      { kind: 'review', record: false, size: 'sm', className: 'text-title-sm' },
+      { kind: 'review', record: false, size: 'md', className: 'text-title-sm' },
+      { kind: 'review', record: false, size: 'lg', className: 'text-title-sm' },
+    ],
+    defaultVariants: { kind: 'proposal', record: false, size: 'md' },
   },
-  compoundVariants: [
-    { kind: 'review', record: false, size: 'xs', className: 'text-body font-medium' },
-    { kind: 'review', record: false, size: 'sm', className: 'text-title-sm' },
-    { kind: 'review', record: false, size: 'md', className: 'text-title-sm' },
-    { kind: 'review', record: false, size: 'lg', className: 'text-title-sm' },
-  ],
-  defaultVariants: { kind: 'proposal', record: false, size: 'md' },
-});
+);
 
 type AgentRequestSubtitleVariantAxes = {
   kind?: 'proposal' | 'review' | 'permission' | 'question';
@@ -380,12 +388,15 @@ export const agentRequestSubtitleVariants: VariantFn<AgentRequestSubtitleVariant
   {
     variants: {
       kind: {
-        proposal: 'text-small text-text-tertiary',
-        review: 'text-small text-text-tertiary',
-        permission: 'mt-2 text-small text-text-secondary',
-        question: 'mt-2 text-small text-text-secondary',
+        proposal: 'text-small text-pretty text-text-tertiary',
+        review: 'text-small text-pretty text-text-tertiary',
+        permission: 'text-small text-pretty text-text-secondary',
+        question: 'text-small text-pretty text-text-secondary',
       },
-      record: { false: '', true: 'mt-0 min-w-0 truncate text-small text-text-tertiary' },
+      record: {
+        false: 'max-w-measure-body',
+        true: 'min-w-0 truncate text-small text-text-tertiary',
+      },
     },
     defaultVariants: { kind: 'proposal', record: false },
   },
@@ -397,36 +408,36 @@ type AgentRequestBodyVariantAxes = {
 };
 
 /**
- * Body (free children). proposal: the padded section, 12px gap prose to chips, 4px more under the header. review: the
- * panel's own gap. permission and question: a stack of secondary ui-sm text.
+ * Body (free children). proposal: the padded section, 12px gap prose to chips. review: the
+ * panel's own gap. permission and question: a stack of secondary small text.
  */
 export const agentRequestBodyVariants: VariantFn<AgentRequestBodyVariantAxes> = cva(
-  'grid min-w-0',
+  'grid min-w-0 text-pretty',
   {
     variants: {
       kind: {
         proposal: '',
         review: '',
-        permission: 'text-small font-medium text-text-secondary',
-        question: 'text-small font-medium text-text-secondary',
+        permission: 'text-small font-normal text-text-secondary',
+        question: 'text-small font-normal text-text-secondary',
       },
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { kind: 'proposal', size: 'xs', className: 'gap-8 px-8 pt-2 pb-6' },
-      { kind: 'proposal', size: 'sm', className: 'gap-10 px-10 pt-4 pb-8' },
-      { kind: 'proposal', size: 'md', className: 'gap-12 px-12 pt-4 pb-10' },
-      { kind: 'proposal', size: 'lg', className: 'gap-14 px-16 pt-6 pb-12' },
+      { kind: 'proposal', size: 'xs', className: 'gap-8 px-12 pt-0 pb-12' },
+      { kind: 'proposal', size: 'sm', className: 'gap-12 px-16 pt-0 pb-12' },
+      { kind: 'proposal', size: 'md', className: 'gap-12 px-24 pt-0 pb-16' },
+      { kind: 'proposal', size: 'lg', className: 'gap-16 px-24 pt-4 pb-24' },
       { kind: 'review', size: 'xs', className: 'gap-8' },
-      { kind: 'review', size: 'sm', className: 'gap-10' },
+      { kind: 'review', size: 'sm', className: 'gap-12' },
       { kind: 'review', size: 'md', className: 'gap-12' },
       { kind: 'review', size: 'lg', className: 'gap-16' },
-      { kind: 'permission', size: 'xs', className: 'gap-6' },
-      { kind: 'question', size: 'xs', className: 'gap-6' },
+      { kind: 'permission', size: 'xs', className: 'gap-8' },
+      { kind: 'question', size: 'xs', className: 'gap-8' },
       { kind: 'permission', size: 'sm', className: 'gap-8' },
       { kind: 'question', size: 'sm', className: 'gap-8' },
-      { kind: 'permission', size: 'md', className: 'gap-10' },
-      { kind: 'question', size: 'md', className: 'gap-10' },
+      { kind: 'permission', size: 'md', className: 'gap-12' },
+      { kind: 'question', size: 'md', className: 'gap-12' },
       { kind: 'permission', size: 'lg', className: 'gap-12' },
       { kind: 'question', size: 'lg', className: 'gap-12' },
     ],
@@ -434,9 +445,9 @@ export const agentRequestBodyVariants: VariantFn<AgentRequestBodyVariantAxes> = 
   },
 );
 
-/** AgentRequestProse: what the agent will do, in the voice serif. */
+/** AgentRequestProse: what the agent will do, in prose type capped to reading measure. */
 export const agentRequestProseVariants: StaticVariantFn = cva(
-  'm-0 font-voice text-prose text-text',
+  'm-0 max-w-measure-prose font-voice text-prose text-pretty text-text',
 );
 /** AgentRequestSummary: the chip row (footprint or toned summary), wrapping, 8px gap. */
 export const agentRequestSummaryVariants: StaticVariantFn = cva('flex flex-wrap gap-8');
@@ -452,26 +463,25 @@ type AgentRequestFooterVariantAxes = {
 
 /**
  * Footer (the actions). proposal: the band, buttons centred between the 1px top border and the bottom edge. review:
- * end-aligned, 8px gap. permission and question: 6px gap and a 6px top margin (16px from the header at md: the footer is
- * optional, so it stands apart).
+ * end-aligned, 8px gap. permission and question: 8px gap, separated by the parent card gap (no sibling margin).
  */
 export const agentRequestFooterVariants: VariantFn<AgentRequestFooterVariantAxes> = cva(
   'flex flex-wrap items-center',
   {
     variants: {
       kind: {
-        proposal: 'gap-6 border-t border-border-subtle bg-surface-raised',
+        proposal: 'gap-8 border-t border-border-subtle bg-surface-raised',
         review: 'justify-end gap-8',
-        permission: 'mt-6 gap-6',
-        question: 'mt-6 gap-6',
+        permission: 'gap-8',
+        question: 'gap-8',
       },
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { kind: 'proposal', size: 'xs', className: 'px-8 py-6' },
-      { kind: 'proposal', size: 'sm', className: 'px-10 py-8' },
-      { kind: 'proposal', size: 'md', className: 'px-12 py-10' },
-      { kind: 'proposal', size: 'lg', className: 'px-16 py-12' },
+      { kind: 'proposal', size: 'xs', className: 'px-12 py-8' },
+      { kind: 'proposal', size: 'sm', className: 'px-16 py-12' },
+      { kind: 'proposal', size: 'md', className: 'px-24 py-16' },
+      { kind: 'proposal', size: 'lg', className: 'px-24 py-16' },
     ],
     defaultVariants: { kind: 'proposal', size: 'md' },
   },

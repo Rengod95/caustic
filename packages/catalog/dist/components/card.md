@@ -27,9 +27,9 @@
 
 The default value is marked with *.
 
-- `variant`: surface*, solid, subtle, soft, outline, ghost. Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge.
+- `variant`: surface*, outline. Emphasis: surface (default) is a borderless matte bg-surface container separated by luminance; outline is a transparent schematic container with a crisp 1px border (hover:border-strong).
 - `radius`: none, xs, sm, md*, lg, xl. Root corner radius by radius token. md (14) is the card default. Cards take no full corner.
-- `shadow`: none*, sm, md, lg. Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); the subtle and outline edges still show.
+- `shadow`: none*, sm, md, lg. Root elevation for a floating card. none keeps the flat matte surface.
 - `flush`: true, false*.
 - `divided`: true, false*.
 - `size`: xs, sm, md*, lg.
@@ -48,11 +48,11 @@ On `CardFooter`:
 
 - `CardHeader` (inside `Card`). Row: optional leading CardIcon, a CardHeading (flexible) and an optional CardTrailing. Use headerAlign="center" with a tile, badge or switch. Props: `badge`, `headerAlign`.
 - `CardIcon` (inside `CardHeader`). Leading tile for an 18px icon glyph. Decorative, so it is hidden from assistive technology.
-- `CardHeading` (inside `CardHeader`). Grid that stacks title and description with a 2px gap.
+- `CardHeading` (inside `CardHeader`). Grid that stacks title and description with a 4px gap.
 - `CardTitle` (inside `CardHeading`). Card title: title-sm, in the header or the body. Props: `as`.
 - `CardDescription` (inside `CardHeading`). One sentence under the title.
 - `CardTrailing` (inside `CardHeader`). Direct control in a header: IconButton sm, Badge or Switch. Pulled up so its hit area does not push the title down; an IconButton is also pulled to the right edge.
-- `CardBody` (inside `Card`). Secondary-colored content grid (primary on the reading surface card). Bleed rows with a negative inline margin equal to the inset.
+- `CardBody` (inside `Card`). Secondary-colored content grid. Bleed rows with a negative inline margin equal to the inset.
 - `CardFooter` (inside `Card`). Row of actions or meta. footer: start (free), end (actions right), divided (hairline above) or block (full-width button). Props: `footer`.
 - `CardMeta` (inside `CardFooter`). Tertiary 12px line with an optional 14px icon. Valid in a footer or a header. Props: `href`.
 - `CardSpacer` (inside `CardFooter`). Flexible filler that pushes what follows to the end of a footer.
@@ -160,7 +160,7 @@ const stageStyle = cssVars({ '--stage': stage });
       <CardMeta className="leading-19">Step 3 of 4: Apply spacing and radius</CardMeta>
     </CardBody>
     <CardFooter footer="end">
-      <Button variant="outline" size="sm">
+      <Button variant="soft" size="sm">
         Pause
       </Button>
       <Button size="sm">Open</Button>

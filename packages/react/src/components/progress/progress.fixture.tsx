@@ -30,8 +30,8 @@ export const fixture: Fixture = defineFixture({
         </div>
         <div className="flex flex-wrap items-center gap-16">
           <Progress layout="ring" label="Upload" value={64} variant="soft" tone="info" />
-          <Progress layout="ring" label="Upload" value={64} variant="outline" tone="success" />
-          <Progress layout="ring" label="Upload" value={64} variant="ghost" tone="danger" />
+          <Progress layout="ring" label="Upload" value={64} variant="soft" tone="success" />
+          <Progress layout="ring" label="Upload" value={64} variant="soft" tone="danger" />
         </div>
       </div>
     ),

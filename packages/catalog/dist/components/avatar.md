@@ -26,8 +26,8 @@ The default value is marked with *.
 
 - `kind`: person*, agent.
 - `color`: coral*, iris, mint, amber, slate. Identity color for people.
-- `variant`: solid*, soft, outline, ghost. solid with tone neutral = the identity colour. soft = tone soft fill with tone text; outline = a 1px tone border, no fill; ghost = the initials alone in the tone text. These replace the identity fill.
-- `tone`: neutral*, accent, success, warning, danger, info, agent. neutral keeps the identity colour in the solid variant; any other tone replaces it with the tone family (solid = tone solid with on initials).
+- `variant`: soft*, outline. soft (default) = muted identity wash (or status wash when tone is set); outline = quiet 1px ring on transparent fill.
+- `tone`: neutral*, accent, success, warning, danger, info, agent. neutral keeps the identity wash in soft; any other tone replaces it with that status wash or ring.
 - `radius`: none, xs, sm, md, lg, xl, full*. Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it.
 - `size`: xs, sm*, md, lg.
 

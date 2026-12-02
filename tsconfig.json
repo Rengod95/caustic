@@ -19,12 +19,15 @@
     "types": ["node"],
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "paths": {
+      "@caustic-ui/icons": ["./packages/icons/src/index.ts"],
+      "@caustic-ui/icons/icons": ["./packages/icons/src/icons.ts"],
+      "@caustic-ui/icons/meta": ["./packages/icons/src/meta.ts"],
+      "@caustic-ui/icons/svg": ["./packages/icons/src/svg.ts"],
       "@caustic-ui/react": ["./packages/react/src/index.ts"],
       "@caustic-ui/react/styles.css": ["./packages/react/src/styles.css"],
       "@caustic-ui/react/icons": ["./packages/react/src/icons/index.ts"],
       "@caustic-ui/react/orbs": ["./packages/react/src/icons/dot-orb.tsx"],
-      "@caustic-ui/catalog": ["./packages/catalog/src/index.ts"],
-      "lucide-react": ["./packages/react/node_modules/lucide-react"]
+      "@caustic-ui/catalog": ["./packages/catalog/src/index.ts"]
     }
   },
   "include": [

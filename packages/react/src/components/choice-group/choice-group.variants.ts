@@ -1,28 +1,20 @@
 import { cva } from 'class-variance-authority';
-import {
-  gapClass,
-  radiusClass,
-  type Gap,
-  type Variant,
-  type Radius,
-} from '../../lib/common-props.ts';
+import { gapClass, radiusClass, type Gap, type Radius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // Choice group. A bare grid: the items are the visible boxes. layout (answer, card) sets the item skin, the gap and the
 // default columns. Every item reads the common props:
-//   solid   the raised face (surface-raised)
-//   subtle  the soft face plus a 1px inside edge (border)
-//   soft    the soft face (surface-muted), no edge
-//   outline no face, a 1px edge (border)
-//   ghost   no face and no edge; the hover overlay only
+//   surface  borderless matte bg-surface option rows/cards (default)
+//   outline  transparent with a 1px schematic hairline
 // selection says how a chosen item is marked (the group's selection prop):
 //   invert  the default: the chosen item inverts to ink (surface-inverse with text-inverse) in every variant, and its
 //           indicator inverts with it (the mark is paper with an ink dot)
 //   tint    no inversion: the chosen item takes the fill-selected wash with its text unchanged, and a 1px inside edge
 //           one step stronger than the resting edge (border-strong). The indicator is an ink disc with a paper dot.
-// Hover is the fill-hover overlay, a background image over the face, so the face colour stays under it. Under tint an
-// outline item does not take the overlay: its edge steps to border-strong instead. Disabled is a colour, not opacity, and
-// drops the chosen marking of either selection.
+// Hover is the fill-hover overlay, a background image over the face, so the face colour stays under it. Disabled is a
+// colour, not opacity, and drops the chosen marking of either selection.
+
+export type ChoiceGroupVariant = 'surface' | 'outline';
 
 /** How a chosen item is marked: ink (invert, the default) or a wash with a stronger edge (tint). */
 export type ChoiceSelection = 'invert' | 'tint';
@@ -52,20 +44,19 @@ export const choiceGroupVariants: VariantFn<ChoiceGroupVariantAxes> = cva('grid 
     gap: gapClass,
   },
   compoundVariants: [
-    { gap: 'auto', layout: 'card', className: 'gap-10' },
-    { gap: 'auto', layout: 'answer', className: 'gap-6' },
+    { gap: 'auto', layout: 'card', className: 'gap-12' },
+    { gap: 'auto', layout: 'answer', className: 'gap-8' },
   ],
   defaultVariants: { layout: 'answer', columns: 'auto', gap: 'auto' },
 });
 
-// The question: the voice serif, 4px more under it than between the items, so the items group under it (10px question
-// to the first answer against 6px between answers). It spans every column.
+// The question: balanced prose heading, 4px extra breathing under it so the items group under it. It spans every column.
 export const choiceGroupQuestionVariants: StaticVariantFn = cva(
-  'col-span-full mb-4 font-ui text-prose text-text',
+  'col-span-full pb-4 font-ui text-prose text-balance text-text',
 );
 
 type ChoiceGroupCardVariantAxes = {
-  variant?: Variant;
+  variant?: ChoiceGroupVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: Radius;
   selection?: 'invert' | 'tint';
@@ -91,13 +82,11 @@ export const choiceGroupCardVariants: VariantFn<ChoiceGroupCardVariantAxes> = cv
   {
     variants: {
       variant: {
-        solid: 'bg-surface-raised',
-        subtle: 'bg-surface-muted inset-ring inset-ring-border',
-        soft: 'bg-surface-muted',
-        outline: 'bg-transparent shadow-edge',
-        ghost: 'bg-transparent',
+        surface: 'bg-surface',
+        outline:
+          'bg-transparent inset-ring inset-ring-border-subtle data-[state=unchecked]:not-disabled:hover:inset-ring-border',
       },
-      size: { xs: 'gap-2 p-8', sm: 'gap-4 p-10', md: 'gap-4 p-14', lg: 'gap-6 p-20' },
+      size: { xs: 'gap-4 p-8', sm: 'gap-4 p-12', md: 'gap-4 p-16', lg: 'gap-8 p-24' },
       radius: radiusClass,
       selection: {
         // The unchosen hover overlay (every variant) and the ink of a chosen card.
@@ -108,11 +97,9 @@ export const choiceGroupCardVariants: VariantFn<ChoiceGroupCardVariantAxes> = cv
       },
     },
     compoundVariants: [
-      // Tint, unchosen hover: the fill-hover overlay on the faces; an outline card keeps its face and steps its edge. The
-      // base lays an unconditional hover overlay, so the outline turns the background image off for the unchosen state.
       {
         selection: 'tint',
-        variant: ['solid', 'subtle', 'soft', 'ghost'],
+        variant: 'surface',
         className:
           'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
       },
@@ -120,10 +107,10 @@ export const choiceGroupCardVariants: VariantFn<ChoiceGroupCardVariantAxes> = cv
         selection: 'tint',
         variant: 'outline',
         className:
-          'data-[state=unchecked]:not-disabled:hover:bg-none data-[state=unchecked]:not-disabled:hover:shadow-edge-strong',
+          'data-[state=unchecked]:not-disabled:hover:bg-none data-[state=unchecked]:not-disabled:hover:inset-ring-border-strong',
       },
     ],
-    defaultVariants: { variant: 'outline', size: 'md', radius: 'md', selection: 'invert' },
+    defaultVariants: { variant: 'surface', size: 'md', radius: 'md', selection: 'invert' },
   },
 );
 
@@ -133,7 +120,7 @@ type ChoiceGroupCardTitleVariantAxes = {
 };
 
 export const choiceGroupCardTitleVariants: VariantFn<ChoiceGroupCardTitleVariantAxes> = cva(
-  'col-start-1 row-start-1 font-semibold text-text',
+  'col-start-1 row-start-1 font-medium text-balance text-text',
   {
     variants: {
       size: {
@@ -189,7 +176,7 @@ type ChoiceGroupCardDescriptionVariantAxes = {
 // chosen text is the inverted paper (the secondary lines at 75%); under tint it keeps its colour.
 // The description is text-small (12px), text-body (13px) on the large card.
 export const choiceGroupCardDescriptionVariants: VariantFn<ChoiceGroupCardDescriptionVariantAxes> =
-  cva('col-start-1 font-normal text-text-tertiary', {
+  cva('col-start-1 font-normal text-pretty text-text-secondary', {
     variants: {
       size: { xs: 'text-small', sm: 'text-small', md: 'text-small', lg: 'text-body' },
       selection: {
@@ -203,7 +190,7 @@ export const choiceGroupCardDescriptionVariants: VariantFn<ChoiceGroupCardDescri
 type ChoiceGroupPriceVariantAxes = { selection?: 'invert' | 'tint' };
 
 export const choiceGroupPriceVariants: VariantFn<ChoiceGroupPriceVariantAxes> = cva(
-  'col-span-full mt-6 text-title-lg tabular-nums text-text',
+  'col-span-full inline-flex items-baseline gap-4 pt-8 text-title-lg tabular-nums text-text',
   {
     variants: {
       selection: {
@@ -217,7 +204,7 @@ export const choiceGroupPriceVariants: VariantFn<ChoiceGroupPriceVariantAxes> = 
 type ChoiceGroupPriceUnitVariantAxes = { selection?: 'invert' | 'tint' };
 
 export const choiceGroupPriceUnitVariants: VariantFn<ChoiceGroupPriceUnitVariantAxes> = cva(
-  'ms-4 text-caption text-text-tertiary',
+  'text-caption text-text-tertiary',
   {
     variants: {
       selection: {
@@ -236,7 +223,7 @@ export const choiceGroupIconVariants: StaticVariantFn = cva(
 );
 
 type ChoiceGroupAnswerVariantAxes = {
-  variant?: Variant;
+  variant?: ChoiceGroupVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: Radius;
   selection?: 'invert' | 'tint';
@@ -257,19 +244,16 @@ export const choiceGroupAnswerVariants: VariantFn<ChoiceGroupAnswerVariantAxes> 
   {
     variants: {
       variant: {
-        solid: 'bg-surface-raised',
-        subtle: 'bg-surface-muted inset-ring inset-ring-border',
-        soft: 'bg-surface-muted',
-        // The hairline steps to border-strong on hover, so the hovered row reads raised, not faded.
+        surface: 'bg-surface',
+        // The hairline steps from border-subtle to border on hover, keeping resting rows quiet.
         outline:
-          'shadow-[inset_0_0_0_1px_var(--cs-color-border)] data-[state=unchecked]:not-disabled:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)]',
-        ghost: 'bg-transparent',
+          'bg-transparent inset-ring inset-ring-border-subtle data-[state=unchecked]:not-disabled:hover:inset-ring-border',
       },
       size: {
-        xs: 'p-6 text-caption',
+        xs: 'p-8 text-caption',
         sm: 'p-8 text-small font-medium',
-        md: 'p-10 text-body',
-        lg: 'p-12 text-body font-medium',
+        md: 'p-12 text-body',
+        lg: 'p-16 text-body font-medium',
       },
       radius: radiusClass,
       selection: {
@@ -281,15 +265,14 @@ export const choiceGroupAnswerVariants: VariantFn<ChoiceGroupAnswerVariantAxes> 
       },
     },
     compoundVariants: [
-      // Tint, unchosen hover: the fill-hover overlay on the faces; an outline row keeps its face and steps its edge (variant outline).
       {
         selection: 'tint',
-        variant: ['solid', 'subtle', 'soft', 'ghost'],
+        variant: 'surface',
         className:
           'data-[state=unchecked]:not-disabled:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
       },
     ],
-    defaultVariants: { variant: 'outline', size: 'md', radius: 'md', selection: 'invert' },
+    defaultVariants: { variant: 'surface', size: 'md', radius: 'md', selection: 'invert' },
   },
 );
 
@@ -329,7 +312,7 @@ type ChoiceGroupAnswerDescriptionVariantAxes = {
 // description is the inverted paper at 75%; under tint it keeps its colour. xs and sm are caption, md and lg are small.
 export const choiceGroupAnswerDescriptionVariants: VariantFn<ChoiceGroupAnswerDescriptionVariantAxes> =
   cva(
-    'block pt-4 font-normal text-text-tertiary group-disabled:text-text-disabled group-data-[state=checked]:group-disabled:text-text-disabled',
+    'block pt-4 font-normal text-pretty text-text-secondary group-disabled:text-text-disabled group-data-[state=checked]:group-disabled:text-text-disabled',
     {
       variants: {
         size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' },

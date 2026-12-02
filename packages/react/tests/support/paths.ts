@@ -11,5 +11,6 @@ export const harnessDir = join(testsDir, 'harness');
 export const componentsDir = resolve(testsDir, '../src/components');
 export const scenariosDir = join(testsDir, 'scenarios');
 export const axeKnownPath = join(testsDir, 'axe-known.json');
+export const geometryKnownPath = join(testsDir, 'geometry-known.json');
 /** Colour-language waivers (designOverContrast). They still live with the gateway package. */
 export const colourLanguagePath = join(repoRoot, 'packages/gateway/src/color-language.json');

@@ -38,5 +38,6 @@ What changed and what to decide: structural and token changes, policy and contra
 
 - Token changes read best in TokenDiff; line-level code changes belong in CodeDiff.
 - Approve or reject through AgentRequest in the panel, close to the findings it depends on.
+- Spatial profile (Compact/Inspector): T5 panel bands 24-32px, T4 groups 16px, T3 cards 12-16px, T0 lockup 2px; use data-density="compact" for tool chrome.
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.

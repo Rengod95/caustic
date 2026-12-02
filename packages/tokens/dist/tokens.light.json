@@ -1,36 +1,36 @@
 {
-  "$description": "Caustic 1.1.0 semantic tokens — light",
+  "$description": "Caustic 1.2.0 semantic tokens — light",
   "bg": {
     "$root": {
       "$type": "color",
-      "$value": "{color.gray.100}",
+      "$value": "{color.gray-light.100}",
       "$description": "Page background behind every other surface. Use as `bg-bg`."
     },
     "sunken": {
       "$type": "color",
-      "$value": "{color.gray.200}",
+      "$value": "{color.gray-light.200}",
       "$description": "Recessed area below the page level: wells, code blocks, track backgrounds. Use as `bg-bg-sunken`."
     }
   },
   "surface": {
     "$root": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray-light.50}",
       "$description": "Resting card, panel, field and dialog surface. Use as `bg-surface`."
     },
     "raised": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray-light.50}",
       "$description": "Surface that floats above other surfaces, such as a popover, menu or toast. Use as `bg-surface-raised` together with one elevation shadow."
     },
     "muted": {
       "$type": "color",
-      "$value": "{color.gray.200}",
+      "$value": "{color.gray-light.300}",
       "$description": "Pale fill for a quiet control, tag or track on a surface. Use as `bg-surface-muted`."
     },
     "inverse": {
       "$type": "color",
-      "$value": "{color.gray.900}",
+      "$value": "{color.gray-light.800}",
       "$description": "Deep fill for the primary button and for emphasis. Pair with `text-inverse`. Use as `bg-surface-inverse`."
     }
   },
@@ -40,12 +40,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.13,
+          0.18,
           0,
           0
         ],
         "alpha": 0.24,
-        "hex": "#070707"
+        "hex": "#121212"
       },
       "$description": "Dim layer behind a modal dialog or sheet. Translucent, so the page stays visible."
     }
@@ -53,27 +53,32 @@
   "text": {
     "$root": {
       "$type": "color",
-      "$value": "{color.gray.900}",
+      "$value": "{color.gray-light.950}",
       "$description": "Primary text and icons. Use as `text-text`."
     },
     "secondary": {
       "$type": "color",
-      "$value": "{color.gray.600}",
+      "$value": "{color.gray-light.700}",
       "$description": "Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`."
     },
     "tertiary": {
       "$type": "color",
-      "$value": "{color.gray.550}",
-      "$description": "Metadata, placeholders and hints. Use as `text-text-tertiary`."
+      "$value": "{color.gray-light.600}",
+      "$description": "Metadata and hints. Use as `text-text-tertiary`."
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.gray-light.500}",
+      "$description": "Placeholder text inside empty inputs and pickers. It is not measured for contrast."
     },
     "disabled": {
       "$type": "color",
-      "$value": "{color.gray.400}",
+      "$value": "{color.gray-light.500}",
       "$description": "Text and icons of a disabled control. It is not measured for contrast."
     },
     "inverse": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray-light.50}",
       "$description": "Text and icons on `surface-inverse` and other deep fills."
     },
     "inverse-secondary": {
@@ -81,12 +86,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.995,
+          1,
           0,
           0
         ],
         "alpha": 0.75,
-        "hex": "#fdfdfd"
+        "hex": "#ffffff"
       },
       "$description": "Secondary text and icons on `surface-inverse` and other deep fills."
     }
@@ -97,12 +102,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.995,
+          1,
           0,
           0
         ],
         "alpha": 0.15,
-        "hex": "#fdfdfd"
+        "hex": "#ffffff"
       },
       "$description": "Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`."
     },
@@ -111,12 +116,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.13,
+          0.18,
           0,
           0
         ],
         "alpha": 0.05,
-        "hex": "#070707"
+        "hex": "#121212"
       },
       "$description": "Translucent layer over any surface while the pointer is over it. Never define a separate hover color."
     },
@@ -125,12 +130,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.13,
+          0.18,
           0,
           0
         ],
         "alpha": 0.08,
-        "hex": "#070707"
+        "hex": "#121212"
       },
       "$description": "Translucent layer over any surface while it is pressed."
     },
@@ -139,12 +144,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.13,
+          0.18,
           0,
           0
         ],
-        "alpha": 0.12,
-        "hex": "#070707"
+        "alpha": 0.09,
+        "hex": "#121212"
       },
       "$description": "Translucent layer over a selected row, item or tab."
     }
@@ -152,7 +157,7 @@
   "track": {
     "off": {
       "$type": "color",
-      "$value": "{color.gray.500}",
+      "$value": "{color.gray-light.400}",
       "$description": "Track of a switch that is off."
     }
   },
@@ -162,12 +167,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.13,
+          0.18,
           0,
           0
         ],
         "alpha": 0.05,
-        "hex": "#070707"
+        "hex": "#121212"
       },
       "$description": "Faintest line: dividers inside a surface and the resting edge of a card."
     },
@@ -176,12 +181,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.13,
+          0.18,
           0,
           0
         ],
         "alpha": 0.08,
-        "hex": "#070707"
+        "hex": "#121212"
       },
       "$description": "Default line: field outlines, table rules and separators."
     },
@@ -190,12 +195,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.13,
+          0.18,
           0,
           0
         ],
-        "alpha": 0.12,
-        "hex": "#070707"
+        "alpha": 0.13,
+        "hex": "#121212"
       },
       "$description": "Emphasized line: a focused edge, a selected outline or a divider that must stay visible."
     }
@@ -203,7 +208,7 @@
   "focus": {
     "ring": {
       "$type": "color",
-      "$value": "{color.gray.900}",
+      "$value": "{color.gray-light.950}",
       "$description": "Outer ring of a keyboard-focused control."
     }
   },
@@ -299,7 +304,7 @@
     },
     "on": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray-light.50}",
       "$description": "Label and icon color on `danger-solid`."
     }
   },
@@ -351,12 +356,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.76,
-          0.2,
+          0.74,
+          0.135,
           150
         ],
         "alpha": 0.4,
-        "hex": "#25d367"
+        "hex": "#65c27c"
       },
       "$description": "Border of a green category chip or tile."
     },
@@ -381,11 +386,11 @@
         "colorSpace": "oklch",
         "components": [
           0.76,
-          0.151,
+          0.12,
           88
         ],
         "alpha": 0.4,
-        "hex": "#d9aa17"
+        "hex": "#d1ac4e"
       },
       "$description": "Border of a yellow category chip or tile."
     },
@@ -409,12 +414,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.64,
-          0.2,
+          0.66,
+          0.145,
           33
         ],
         "alpha": 0.4,
-        "hex": "#ec4e2f"
+        "hex": "#dc6c55"
       },
       "$description": "Border of a coral category chip or tile."
     },
@@ -439,11 +444,11 @@
         "colorSpace": "oklch",
         "components": [
           0.74,
-          0.152,
+          0.12,
           235
         ],
         "alpha": 0.4,
-        "hex": "#1cb8fc"
+        "hex": "#53b6eb"
       },
       "$description": "Border of a blue category chip or tile."
     },
@@ -631,7 +636,7 @@
     },
     "comment": {
       "$type": "color",
-      "$value": "{color.gray.550}",
+      "$value": "{color.gray-light.600}",
       "$description": "Comments in code."
     }
   },
@@ -707,14 +712,14 @@
   "control": {
     "thumb": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray-light.50}",
       "$description": "Thumb of a switch or slider. Stays light in both themes."
     }
   },
   "canvas": {
     "handle": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray-light.50}",
       "$description": "Fill of a selection handle on a design canvas. Fixed in both themes."
     },
     "guide-on": {
@@ -727,12 +732,12 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.63,
-          0.15,
+          0.62,
+          0.115,
           235
         ],
         "alpha": 0.6,
-        "hex": "#0094ce"
+        "hex": "#2d90c1"
       },
       "$description": "Outline of the element under the pointer on a design canvas."
     },
@@ -741,18 +746,18 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.63,
-          0.15,
+          0.62,
+          0.115,
           235
         ],
         "alpha": 0.14,
-        "hex": "#0094ce"
+        "hex": "#2d90c1"
       },
       "$description": "Fill of the drag-selection rectangle on a design canvas."
     },
     "artboard": {
       "$type": "color",
-      "$value": "{color.gray.50}",
+      "$value": "{color.gray-light.50}",
       "$description": "Fill of an artboard or frame on a design canvas. Paper in both themes."
     }
   }

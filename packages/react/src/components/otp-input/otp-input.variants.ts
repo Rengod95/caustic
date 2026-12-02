@@ -2,8 +2,10 @@ import { cva } from 'class-variance-authority';
 import { radiusClass, type Radius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
+export type OtpInputVariant = 'outline' | 'soft';
+
 type OtpCellVariantAxes = {
-  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  variant?: OtpInputVariant;
   radius?: Radius;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
@@ -12,11 +14,11 @@ type OtpCellVariantAxes = {
  * Each cell is its own field box: the native input draws the fill, edge and focus ring. OtpInput draws no shadow of its own.
  * Every state is one box-shadow built from two slots, so the variants compose with focus and invalid:
  * --otp-edge is the edge the variant rests on, --otp-ring the focus ring (none at rest).
- *   variant outline (default): the surface fill, a 1px border edge. soft: surface.muted, no edge. solid: the surface fill with
- *   a 1.5px border-strong edge. ghost: no fill, a 1px bottom rule.
- * Invalid keeps the face of the variant and swaps only the edge to the danger one (outline and soft 1px, solid 1.5px,
- * ghost a 2px bottom rule); focus on top adds the ring. A filled cell inverts (ink fill, paper text); invalid keeps the
- * ink and draws a 1.5px danger edge over it. Disabled is a colour: the disabled fill, text and edge.
+ *   variant outline (default): matte surface fill, a quiet 1px border edge.
+ *   variant soft: borderless recessed bg-bg-sunken cells.
+ * Invalid keeps the face of the variant and swaps only the edge to the danger one; focus on top adds the ring.
+ * A filled cell inverts (ink fill, paper text); invalid keeps the ink and draws a 1.5px danger edge over it.
+ * Disabled is a colour: the disabled fill, text and edge.
  * The next-character caret is a separate bar (OtpInput draws it), not part of this file.
  */
 export const otpCellVariants: VariantFn<OtpCellVariantAxes> = cva(
@@ -34,17 +36,13 @@ export const otpCellVariants: VariantFn<OtpCellVariantAxes> = cva(
     variants: {
       variant: {
         outline:
-          '[--otp-edge:inset_0_0_0_1px_var(--cs-color-border)] data-[invalid]:[--otp-edge:inset_0_0_0_1px_var(--cs-color-danger-edge)]',
-        soft: 'bg-surface-muted [--otp-edge:0_0_0_0_transparent] data-[invalid]:[--otp-edge:inset_0_0_0_1px_var(--cs-color-danger-edge)]',
-        solid:
-          '[--otp-edge:inset_0_0_0_1.5px_var(--cs-color-border-strong)] data-[invalid]:[--otp-edge:inset_0_0_0_1.5px_var(--cs-color-danger-edge)]',
-        ghost:
-          'bg-transparent [--otp-edge:inset_0_-1px_0_var(--cs-color-border)] data-[invalid]:[--otp-edge:inset_0_-2px_0_var(--cs-color-danger-edge)]',
+          '[--otp-edge:inset_0_0_0_1px_var(--cs-color-border-subtle)] hover:[--otp-edge:inset_0_0_0_1px_var(--cs-color-border)] data-[invalid]:[--otp-edge:inset_0_0_0_1px_var(--cs-color-danger-edge)]',
+        soft: 'bg-bg-sunken [--otp-edge:0_0_0_0_transparent] data-[invalid]:[--otp-edge:inset_0_0_0_1px_var(--cs-color-danger-edge)]',
       },
       radius: radiusClass,
       size: {
-        xs: 'h-40 w-32 text-code',
-        sm: 'h-48 w-40 text-code-sm',
+        xs: 'h-40 w-32 text-small',
+        sm: 'h-48 w-40 text-body',
         md: 'h-otp-h w-otp-w text-title-lg',
         lg: 'h-64 w-48 text-title-lg',
       },
@@ -52,16 +50,10 @@ export const otpCellVariants: VariantFn<OtpCellVariantAxes> = cva(
     compoundVariants: [
       // An inverted invalid cell keeps the ink and shows the danger edge over it.
       {
-        variant: ['outline', 'soft', 'solid'],
+        variant: ['outline', 'soft'],
         className:
           'data-[inverted]:data-[invalid]:[--otp-edge:inset_0_0_0_1.5px_var(--cs-color-danger-solid)]',
       },
-      {
-        variant: 'ghost',
-        className:
-          'data-[inverted]:data-[invalid]:[--otp-edge:inset_0_-2px_0_var(--cs-color-danger-solid)]',
-      },
-      { variant: 'ghost', className: 'data-[inverted]:rounded-b-none' },
     ],
     defaultVariants: { variant: 'outline', radius: 'md', size: 'md' },
   },

@@ -13,7 +13,7 @@ import {
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { Gap, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Gap, Size, Tone } from '../../lib/common-props.ts';
 import {
   radioGroupVariants,
   radioIndicatorVariants,
@@ -32,12 +32,11 @@ interface Ctx {
   disabled: boolean;
   stop: string | null | undefined;
   tone: Tone | undefined;
-  variant: Variant | undefined;
   size: RadioSize | undefined;
 }
 const RadioCtx = createContext<Ctx | null>(null);
 
-/** tone, variant and size apply to every item: tone and variant colour the checked circle, size steps it. */
+/** tone and size apply to every item: tone colours the checked circle, size steps it. */
 export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' | 'defaultValue'> {
   /** Space between items: auto (the size's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
   gap?: Gap;
@@ -48,7 +47,6 @@ export interface RadioGroupProps extends Omit<ComponentProps<'div'>, 'onChange' 
   orientation?: 'horizontal' | 'vertical';
   /** Colour of the checked circle. neutral is ink; a status tone takes the status colour. */
   tone?: Tone;
-  variant?: Variant;
   size?: RadioSize;
 }
 
@@ -59,7 +57,6 @@ export function RadioGroup({
   disabled = false,
   orientation = 'vertical',
   tone,
-  variant,
   size,
   gap,
   className,
@@ -106,8 +103,8 @@ export function RadioGroup({
     if (next?.dataset.value) setCurrent(next.dataset.value);
   };
   const context = useMemo(
-    () => ({ value: current, select: setCurrent, disabled, stop, tone, variant, size }),
-    [current, setCurrent, disabled, stop, tone, variant, size],
+    () => ({ value: current, select: setCurrent, disabled, stop, tone, size }),
+    [current, setCurrent, disabled, stop, tone, size],
   );
   return (
     <RadioCtx.Provider value={context}>
@@ -159,10 +156,7 @@ export function RadioGroupItem({
       tabIndex={tabStop ? 0 : -1}
       disabled={off}
       onClick={() => ctx?.select(value)}
-      className={cn(
-        radioItemVariants({ tone: ctx?.tone, variant: ctx?.variant, size: ctx?.size }),
-        className,
-      )}
+      className={cn(radioItemVariants({ tone: ctx?.tone, size: ctx?.size }), className)}
       {...props}
     >
       {checked && (
@@ -189,13 +183,13 @@ export function RadioGroupItem({
       className={radioLabelVariants({ size: ctx?.size, multiline: true })}
     >
       {radio}
-      <span data-slot="radio-group-text" className="grid min-w-0 gap-2">
+      <span data-slot="radio-group-text" className="grid min-w-0 gap-4">
         <span data-slot="radio-group-name" className={radioNameVariants({ checked })}>
           {children}
         </span>
         <span
           data-slot="radio-group-description"
-          className="text-caption text-text-tertiary has-disabled:text-text-disabled"
+          className="text-small text-pretty text-text-secondary has-disabled:text-text-disabled"
         >
           {description}
         </span>

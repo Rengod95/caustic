@@ -15,7 +15,7 @@ export const fixture: Fixture = defineFixture({
         showClose
         closeLabel="Close"
         anchor={
-          <Button variant="outline" size="sm">
+          <Button variant="soft" size="sm">
             Spacing
           </Button>
         }
@@ -35,7 +35,7 @@ export const fixture: Fixture = defineFixture({
             showClose
             closeLabel="Close"
             anchor={
-              <Button variant="outline" size="sm">
+              <Button variant="soft" size="sm">
                 <SlidersHorizontal />
                 Spacing
               </Button>

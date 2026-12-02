@@ -20,6 +20,7 @@
 - [ChangeDetail](../components/change-detail.md): List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.
 - [Checkbox](../components/checkbox.md): Mark options on or off in a form that is saved, with a mixed state for a partly checked set.
 - [FileUpload](../components/file-upload.md): Collect files through a drop zone and list each one with its upload progress, completion or failure.
+- [OverflowCluster](../components/overflow-cluster.md): Display a single horizontal row of badges, chips or inline items and collapse overflow into an interactive +N popover.
 - [Pagination](../components/pagination.md): Move between pages of a long result, with page numbers and Prev and Next.
 - [PolicyFindings](../components/policy-findings.md): The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.
 - [SettingsList](../components/settings-list.md): A settings section: a title over a surface of rows, each pairing a label with its control.

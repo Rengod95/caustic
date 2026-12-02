@@ -33,8 +33,7 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant:
-      'Look of the panel: solid (raised, default), subtle (wash plus edge), soft (wash), outline (raised plus rim).',
+    variant: 'Look of the panel: solid (matte raised, default) or soft (muted status wash).',
     tone: 'Status glyph colour. Danger also sets the detail to danger-text and the role to alert. neutral shows plain text with no glyph.',
     radius: 'Corner of the panel by radius token.',
     shadow: 'Height shadow of the floating panel.',
@@ -64,8 +63,8 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Look of the panel. solid = the raised surface (default); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = the raised surface with a 1px rim in the tone edge (neutral: border). No ghost: a floating panel is never see-through.',
-    tone: 'success = something finished; info = neutral news; warning = finished with a caveat; danger = a failure (role alert, never auto-dismisses); neutral = plain text, no glyph. Tone colours the glyph (and the detail on danger), and the wash or rim of the subtle, soft and outline variants.',
+      'Look of the panel. solid (default) = Polar matte bg-surface-raised floating panel; soft = muted status wash.',
+    tone: 'success = something finished; info = neutral news; warning = finished with a caveat; danger = a failure (role alert, never auto-dismisses); neutral = plain text, no glyph. Tone colours the glyph (and the detail on danger), and the wash of soft.',
     radius: 'Corner of the panel. md (14) is the default.',
     shadow:
       'Height shadow of the floating panel: md (default) for a toast; lg for a larger panel; none is flat.',

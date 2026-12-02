@@ -27,7 +27,7 @@
 The default value is marked with *.
 
 - `tone`: neutral*, success, warning, danger, info, category. Colour family. neutral is ink (its solid is surface-inverse); the status tones carry their own wash, solid, edge and text. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status.
-- `variant`: solid, subtle, soft*, outline, ghost. soft = the tone wash and text (neutral = fill-pressed with text-secondary); subtle = the soft face plus a 1px inside tone edge (neutral = border); solid = tone solid with on text (neutral = ink: surface-inverse with text-inverse); outline = no fill, a 1px tone edge (neutral = border); ghost = the tone text alone.
+- `variant`: soft*, outline, solid. soft (default) = tone wash and text (neutral = surface-muted with text-secondary); outline = no fill, a 1px tone edge (neutral = border-subtle); solid = tone solid with on text (neutral = surface-inverse with text-inverse).
 - `radius`: none, xs, sm, md, lg, xl, full*. Corner radius; default full (pill). xs is the square tag. Mono and lead default to sm.
 - `lead`: false*, true.
 - `token`: false*, true.
@@ -71,13 +71,13 @@ const noop = () => {};
     <Badge variant="outline" radius="xs">
       Instance
     </Badge>
-    <Badge variant="ghost">Agent edit</Badge>
+    <Badge variant="soft">Agent edit</Badge>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Chip radius="sm" variant="surface" icon={<Frame />} onRemove={noop}>
+    <Chip radius="sm" variant="outline" icon={<Frame />} onRemove={noop}>
       Pricing / Desktop
     </Chip>
-    <Chip radius="sm" variant="surface" icon={<FileCode />} onRemove={noop}>
+    <Chip radius="sm" variant="outline" icon={<FileCode />} onRemove={noop}>
       Button.tsx
     </Chip>
   </div>

@@ -1,6 +1,6 @@
 import { createContext, useContext, type Context } from 'react';
 import type { FieldSize } from './field.variants.ts';
-import type { Variant } from '../../lib/common-props.ts';
+import type { FieldVariant } from '../../lib/field-face.ts';
 
 /**
  * Lets a control inside <Field> pick up its id, description ids and invalid state.
@@ -13,7 +13,7 @@ export interface FieldContextValue {
   invalid: boolean;
   disabled: boolean;
   required: boolean;
-  variant?: Variant | undefined;
+  variant?: FieldVariant | undefined;
   size?: FieldSize | undefined;
 }
 export const FieldContext: Context<FieldContextValue | null> =

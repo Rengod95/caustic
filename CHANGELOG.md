@@ -1,6 +1,10 @@
 # Changelog
 
-Each package keeps its own CHANGELOG.md; the four published packages ([@caustic-ui/react](packages/react/CHANGELOG.md), [@caustic-ui/tokens](packages/tokens/CHANGELOG.md), [@caustic-ui/catalog](packages/catalog/CHANGELOG.md), [@caustic-ui/cli](packages/cli/CHANGELOG.md)) share one version.
+Each package keeps its own CHANGELOG.md; the five published packages ([@caustic-ui/react](packages/react/CHANGELOG.md), [@caustic-ui/tokens](packages/tokens/CHANGELOG.md), [@caustic-ui/icons](packages/icons/CHANGELOG.md), [@caustic-ui/catalog](packages/catalog/CHANGELOG.md), [@caustic-ui/cli](packages/cli/CHANGELOG.md)) share one version.
+
+## 1.2.0
+
+Introduces `@caustic-ui/icons` (330 custom icons paired with semantic icon size tokens), upgrades `AppShell` with Electron-friendly dual-rail & connected header support, expands layout primitives (`Cluster`, `Grid`, `Inline`, `Stack`, `BentoGrid`, `SplitLayout`, `PageContainer`, `Section`), redesigns the docs & showcase site in Obsidian/Paper monochrome, and adds `caustic grammar` plus expanded `catalog` metadata.
 
 ## 1.1.0
 

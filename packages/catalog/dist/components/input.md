@@ -27,7 +27,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Emphasis (default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge (the field that reads on a grey panel, which outline cannot do; xs makes it the 32px inspector field).
+- `variant`: outline*, ghost. Emphasis (default = outline). outline = matte surface fill with a quiet 1px border-subtle resting edge that crisps to border on hover/focus; ghost = bare inline field with fill-hover.
 - `addons`: true, false*.
 - `size`: xs, sm, md*, lg.
 

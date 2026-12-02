@@ -7,7 +7,12 @@
       "project": ["apps/docs/**"],
     },
     // fixtures.ts and dot-orb.tsx are public subpath exports; knip reads them from package.json, no entry needed.
+    "packages/icons": {
+      "entry": ["scripts/*.ts", "scripts/*.mjs"],
+      "project": ["src/**", "scripts/**"],
+    },
     "packages/react": { "project": ["src/**"] },
+    "packages/blocks": { "project": ["src/**"] },
     "packages/tokens": { "entry": ["src/*.mjs"], "project": ["src/**"] },
     // entries/*.ts and recipes/*.ts are loaded by directory scan in src/build.ts (named export `entry` / `recipe`).
     "packages/catalog": {

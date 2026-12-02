@@ -60,7 +60,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     variant:
-      'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.',
+      'Field emphasis, as Input (inside a Field the Field variant is the default): outline (default) = matte surface with a quiet border-subtle edge crispening on hover/focus; ghost = bare inline trigger with fill-hover. The listbox is the same Menu surface in every variant.',
     size: 'Steps the trigger (xs field-xs 32, sm field-sm 36, md field-md 40, lg field-lg 44) and the option rows (xs 32, sm 36, md 40, lg 44, the same as Menu and Combobox), so trigger and rows are the same height. Under data-density="desktop" the fields take the control scale (xs 24, sm 28, md 32, lg 40), the same heights as Button.',
     value: 'Controlled value.',
     defaultValue: 'Uncontrolled initial value.',
@@ -80,6 +80,6 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.',
+      'Field emphasis, as Input (inside a Field the Field variant is the default): outline (default) = matte surface with a quiet border-subtle edge crispening on hover/focus; ghost = bare inline trigger with fill-hover. The listbox is the same Menu surface in every variant.',
   },
 });

@@ -27,7 +27,7 @@
 
 The default value is marked with *.
 
-- `variant`: subtle, soft*, outline, ghost. Well emphasis, strongest first. subtle = the sunken well with a 1px inside border (neutral: border). soft (default) = the sunken well, no edge. outline = the surface with a 1px inside border. ghost = no face and no edge, the text sits on the page. There is no solid: an ink well would hide the mono text. Both components take it.
+- `variant`: soft*, ghost. Well emphasis. soft (default) = matte bg-surface command strip with a quiet border-subtle hairline; ghost = bare inline text with no face or edge. Both CopyLine and CodeBlock take it.
 - `radius`: none, xs, sm, md*, lg, xl, full. Corner radius of the well (a container takes no full corner). CopyLine also accepts full, because it is a single piece: a pill. CodeBlock takes the block set only.
 - `size`: xs, sm, md*, lg.
 

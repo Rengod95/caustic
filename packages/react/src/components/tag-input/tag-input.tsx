@@ -37,7 +37,7 @@ export interface TagInputProps extends Omit<
   onValueChange?: (value: string[]) => void;
   /** Class names for the outer container. */
   containerClassName?: string;
-  /** Field face: outline (default), subtle or soft. */
+  /** Field face: outline (default) or ghost. */
   variant?: TagInputVariant;
   /** Field corner by radius token. */
   radius?: Radius;
@@ -141,7 +141,10 @@ export function TagInput({
       data-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
       data-size={size ?? 'md'}
-      className={cn(tagInputVariants({ variant, size, radius, gap }), containerClassName)}
+      className={cn(
+        tagInputVariants({ variant: variant ?? field?.variant, size, radius, gap }),
+        containerClassName,
+      )}
       onMouseDown={(e) => {
         if (
           e.target !== control.current &&
@@ -158,7 +161,7 @@ export function TagInput({
           key={key}
           data-flip-id={key}
           data-state={present ? undefined : 'closed'}
-          variant="surface"
+          variant="soft"
           radius="sm"
           className={cn(
             'rounded-sm',
@@ -188,7 +191,7 @@ export function TagInput({
         disabled={isDisabled}
         value={draft}
         className={cn(
-          'h-tag-input-row min-w-tag-input-min flex-1 border-0 bg-transparent px-4 text-text outline-none placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+          'h-tag-input-row min-w-tag-input-min flex-1 border-0 bg-transparent px-4 text-text outline-none placeholder:text-text-placeholder disabled:text-text-disabled disabled:placeholder:text-text-disabled',
           className,
         )}
         onChange={(e) => setDraft(e.target.value)}

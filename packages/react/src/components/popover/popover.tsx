@@ -15,7 +15,7 @@ import {
 import { X } from '../../icons/index.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
 import { defined } from '../../lib/defined.ts';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
@@ -31,11 +31,9 @@ type Side = 'top' | 'bottom' | 'left' | 'right';
 type Align = 'start' | 'center' | 'end';
 
 export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children' | 'title'> {
-  /** Panel emphasis: solid (default), subtle, soft, outline or ghost. */
-  variant?: Variant;
   /** Corner radius of the panel. Default md. */
   radius?: BlockRadius;
-  /** Elevation of the panel. Default md; a ghost panel defaults to none. */
+  /** Elevation of the panel. Default md. */
   shadow?: Shadow;
   /** Panel width and inset. Default md. */
   size?: PopoverSize;
@@ -46,7 +44,7 @@ export interface PopoverProps extends Omit<ComponentProps<'div'>, 'children' | '
   anchor?: ReactNode;
   side?: Side;
   align?: Align;
-  /** Header title: a semibold heading that names the panel, with the close button at its end. A panel without one holds only its content. */
+  /** Header title: a medium heading that names the panel, with the close button at its end. A panel without one holds only its content. */
   title?: ReactNode;
   /** Close button at the end of the header. Needs closeLabel; without it no button is rendered. */
   showClose?: boolean;
@@ -70,7 +68,6 @@ const GAP = 10;
 /** Non-modal floating panel anchored to an element; opens on press. Hover previews belong to Tooltip. */
 export function Popover({
   size,
-  variant,
   radius,
   shadow,
   open,
@@ -100,13 +97,11 @@ export function Popover({
   // Inline: the panel stays mounted while it exits (data-state closed, inert), then leaves the DOM.
   const presence = usePresence(inline && shown ? ['popover'] : [], (key) => key);
   const entry = presence.entries[0];
-  // A ghost panel sits flat: unless a shadow is given, the elevation drops with the variant.
   const classes = cn(
     popoverVariants({
       size,
-      variant,
       radius,
-      shadow: shadow ?? (variant === 'ghost' ? 'none' : undefined),
+      shadow,
     }),
     popoverPanelBound,
     className,
@@ -114,7 +109,7 @@ export function Popover({
   const withContent = (close: ReactNode) => (
     <TitleContext.Provider value={ctx}>
       {((title !== null && title !== undefined) || (close !== null && close !== undefined)) && (
-        <div data-slot="popover-header" className="flex items-center gap-8">
+        <div data-slot="popover-header" className="flex items-center gap-12">
           {title !== null && title !== undefined ? (
             <PopoverTitle className="min-w-0 flex-1">{title}</PopoverTitle>
           ) : (
@@ -123,7 +118,7 @@ export function Popover({
           {close}
         </div>
       )}
-      <div data-slot="popover-body" className="-m-4 grid min-h-0 gap-10 overflow-y-auto p-4">
+      <div data-slot="popover-body" className="-m-4 grid min-h-0 gap-12 overflow-y-auto p-4">
         {children}
       </div>
       {arrow && <span data-slot="popover-arrow" aria-hidden className={popoverArrow()} />}
@@ -201,7 +196,7 @@ export function Popover({
   );
 }
 
-/** Semibold heading; names the panel (aria-labelledby). */
+/** Medium heading; names the panel (aria-labelledby). */
 export function PopoverTitle({ className, ...props }: ComponentProps<'b'>): JSX.Element {
   const t = useContext(TitleContext);
   const register = t?.register;
@@ -213,7 +208,7 @@ export function PopoverTitle({ className, ...props }: ComponentProps<'b'>): JSX.
     <b
       id={t?.id}
       data-slot="popover-title"
-      className={cn('text-body font-semibold text-text', className)}
+      className={cn('text-body font-medium text-balance text-text', className)}
       {...props}
     />
   );
@@ -224,7 +219,7 @@ export function PopoverDescription({ className, ...props }: ComponentProps<'p'>)
   return (
     <p
       data-slot="popover-description"
-      className={cn('m-0 text-body text-text-tertiary', className)}
+      className={cn('m-0 max-w-measure-narrow text-body text-pretty text-text-secondary', className)}
       {...props}
     />
   );

@@ -12,24 +12,24 @@ type StepperVariantAxes = {
 //   --stepper-rail   the height of the major groove (the separator); a fine groove is half of it
 //   --stepper-glyph  the check, cross and dash
 //   --stepper-live   the live mark box (the default particles scale to it from their 14px drawing)
-//   --stepper-vgap-auto the space between steps of a column when stepGap is unset (12, 16, 24, 32; a horizontal row has none)
-//   --stepper-head-gap  the space from the rail to the head (horizontal) and from the mark to the name
-// The name's type steps with it: xs caption 11/16, sm small 12/18, md body 13/20, lg prose 15/24.
+//   --stepper-vgap-auto the space between steps of a column when stepGap is unset (12, 16, 24, 32)
+//   --stepper-rail-gap  the vertical space between the horizontal groove rail and the step head below
+//   --stepper-head-gap  the horizontal space between the step mark and the title/description column
+// The name's type steps with it: xs caption 11/16, sm small 12/16, md body 14/20, lg prose 16/24.
 export const stepperVariants: VariantFn<StepperVariantAxes> = cva(
   'w-full text-start [--stepper-solid:var(--cs-color-surface-inverse)]',
   {
     variants: {
       size: {
-        xs: '[--stepper-line:16px] [--stepper-rail:10px] [--stepper-groove:5px] [--stepper-glyph:10px] [--stepper-live:12px] [--stepper-live-scale:0.857] [--stepper-vgap-auto:12px] [--stepper-head-gap:6px]',
-        sm: '[--stepper-line:18px] [--stepper-rail:12px] [--stepper-groove:6px] [--stepper-glyph:12px] [--stepper-live:14px] [--stepper-live-scale:1] [--stepper-vgap-auto:16px] [--stepper-head-gap:6px]',
-        md: '[--stepper-line:20px] [--stepper-rail:14px] [--stepper-groove:7px] [--stepper-glyph:14px] [--stepper-live:16px] [--stepper-live-scale:1.143] [--stepper-vgap-auto:24px] [--stepper-head-gap:8px]',
-        lg: '[--stepper-line:24px] [--stepper-rail:16px] [--stepper-groove:8px] [--stepper-glyph:16px] [--stepper-live:20px] [--stepper-live-scale:1.429] [--stepper-vgap-auto:32px] [--stepper-head-gap:10px]',
+        xs: '[--stepper-line:16px] [--stepper-rail:10px] [--stepper-groove:6px] [--stepper-glyph:10px] [--stepper-live:12px] [--stepper-live-scale:0.857] [--stepper-vgap-auto:12px] [--stepper-rail-gap:8px] [--stepper-head-gap:8px]',
+        sm: '[--stepper-line:16px] [--stepper-rail:12px] [--stepper-groove:7px] [--stepper-glyph:12px] [--stepper-live:14px] [--stepper-live-scale:1] [--stepper-vgap-auto:16px] [--stepper-rail-gap:12px] [--stepper-head-gap:8px]',
+        md: '[--stepper-line:20px] [--stepper-rail:14px] [--stepper-groove:8px] [--stepper-glyph:14px] [--stepper-live:16px] [--stepper-live-scale:1.143] [--stepper-vgap-auto:24px] [--stepper-rail-gap:12px] [--stepper-head-gap:8px]',
+        lg: '[--stepper-line:24px] [--stepper-rail:16px] [--stepper-groove:10px] [--stepper-glyph:16px] [--stepper-live:20px] [--stepper-live-scale:1.429] [--stepper-vgap-auto:32px] [--stepper-rail-gap:16px] [--stepper-head-gap:12px]',
       },
-      // The space between steps. auto keeps the size's own (a vertical column; a horizontal row has none). A set value
-      // spaces the columns of a row (--stepper-gap: 0, 4, 8, 12, 16, 24) and the steps of a column (--stepper-vgap: 0, 8, 12,
-      // 16, 24, 32): a column carries a text block under each mark, so it needs more air than a row of columns.
+      // The space between steps. auto gives horizontal columns 24px of clear separation (so interactive focus rings never
+      // collide with the sibling index) and vertical steps their size's own rhythm.
       stepGap: {
-        auto: '',
+        auto: '[--stepper-gap:24px]',
         none: '[--stepper-gap:0px] [--stepper-vgap:0px]',
         xs: '[--stepper-gap:var(--cs-gap-xs)] [--stepper-vgap:8px]',
         sm: '[--stepper-gap:var(--cs-gap-sm)] [--stepper-vgap:12px]',
@@ -46,7 +46,7 @@ type StepperStepsVariantAxes = { layout?: 'horizontal' | 'vertical' };
 
 /** The step list: a row of equal columns (horizontal) or a column (max-width 420). */
 export const stepperSteps: VariantFn<StepperStepsVariantAxes> = cva(
-  'm-0 w-full list-none p-0 [--stepper-lit:var(--cs-color-text-secondary)]',
+  'm-0 w-full list-none p-0 [--stepper-lit:var(--cs-color-surface-inverse)]',
   {
     variants: {
       layout: {
@@ -66,7 +66,7 @@ export const stepperItem: VariantFn<StepperItemVariantAxes> = cva('relative min-
   variants: {
     orientation: {
       horizontal:
-        'grid flex-1 basis-0 content-start gap-(--stepper-head-gap) data-[status=current]:in-data-compact:flex-none',
+        'grid flex-1 basis-0 content-start gap-y-(--stepper-rail-gap) data-[status=current]:in-data-compact:flex-none',
       vertical:
         '[--stepper-text-inset:12px] ps-[calc(var(--stepper-rail)+var(--stepper-text-inset))] pb-[var(--stepper-vgap,var(--stepper-vgap-auto))] last:pb-0',
     },
@@ -74,17 +74,14 @@ export const stepperItem: VariantFn<StepperItemVariantAxes> = cva('relative min-
   defaultVariants: { orientation: 'horizontal' },
 });
 
-/** The head of a step: mark and text, a head gap apart, 8px clear of the next rail (horizontal). */
-export const stepperHeadClass =
-  'flex w-full min-w-0 items-start text-start gap-(--stepper-head-gap) pe-8';
+/** The head of a step: mark and text column, aligned flush with the groove bar start. */
+export const stepperHeadClass = 'flex w-full min-w-0 items-start text-start gap-(--stepper-head-gap)';
 
 type StepperRailVariantAxes = { orientation?: 'horizontal' | 'vertical' };
 
-// The groove rail (owner 2026-11-13, dzV2 round 2): a lens profile unrolled. Each step is one run of fine grooves
-// (1px wide, half the rail high, full radius) whose spacing tightens toward the next step (about 2:1 from first to last, like the
-// rings of an optical lens toward its rim), opened by a major groove that is the separator. Light fills the grooves: done steps are
-// lit, the current step glows dim and, while busy, a glint runs through its grooves toward the next step; a failed step's light
-// stops a third of the way in (danger); skipped steps keep every other groove, 2px tall.
+// The groove rail: a lens profile unrolled. Each step is one run of grooves whose spacing tightens toward the next step,
+// opened by a major groove anchor. Done steps light every groove in crisp 2px surface-inverse ink; the current step lights
+// its leading grooves (or runs a glint while busy) against quiet 1px border grooves so progress is scannable at a glance.
 export const stepperRail: VariantFn<StepperRailVariantAxes> = cva('block', {
   variants: {
     orientation: {
@@ -96,17 +93,23 @@ export const stepperRail: VariantFn<StepperRailVariantAxes> = cva('block', {
 });
 type StepperMajorVariantAxes = { orientation?: 'horizontal' | 'vertical'; lit?: boolean };
 
-/** The separator groove at the start of the step. Lit once the step is reached. */
+/** The separator groove at the start of the step. Bold 2px ink once reached, quiet 1px border when upcoming. */
 export const stepperMajor: VariantFn<StepperMajorVariantAxes> = cva(
   'absolute rounded-full transition-colors duration-slow ease-out',
   {
     variants: {
       orientation: {
-        horizontal: 'start-0 top-0 h-(--stepper-rail) w-px',
-        vertical: 'start-0 top-[calc(var(--stepper-line)/2-0.5px)] h-px w-(--stepper-rail)',
+        horizontal: 'start-0 top-0 h-(--stepper-rail)',
+        vertical: 'start-0 top-[calc(var(--stepper-line)/2-0.5px)] w-(--stepper-rail)',
       },
-      lit: { true: 'bg-(--stepper-lit)', false: 'bg-border-strong' },
+      lit: { true: 'bg-surface-inverse opacity-100', false: 'bg-border' },
     },
+    compoundVariants: [
+      { orientation: 'horizontal', lit: true, className: 'w-2' },
+      { orientation: 'horizontal', lit: false, className: 'w-px' },
+      { orientation: 'vertical', lit: true, className: 'top-[calc(var(--stepper-line)/2-1px)] h-2' },
+      { orientation: 'vertical', lit: false, className: 'h-px' },
+    ],
     defaultVariants: { orientation: 'horizontal', lit: false },
   },
 );
@@ -123,20 +126,26 @@ export const stepperGroove: VariantFn<StepperGrooveVariantAxes> = cva(
     variants: {
       orientation: {
         horizontal:
-          'start-(--at) top-[calc((var(--stepper-rail)-var(--stepper-groove))/2)] h-(--stepper-groove) w-px',
+          'start-(--at) top-[calc((var(--stepper-rail)-var(--stepper-groove))/2)] h-(--stepper-groove)',
         vertical:
-          'start-[calc((var(--stepper-rail)-var(--stepper-groove))/2)] top-(--at) h-px w-(--stepper-groove)',
+          'start-[calc((var(--stepper-rail)-var(--stepper-groove))/2)] top-(--at) w-(--stepper-groove)',
       },
       light: {
-        lit: 'bg-(--stepper-lit)',
-        dim: 'bg-text-tertiary',
-        rest: 'bg-border-strong',
+        lit: 'bg-surface-inverse opacity-100',
+        dim: 'bg-text opacity-100',
+        rest: 'bg-border',
         glint: 'animate-glint bg-(--stepper-solid) [animation-delay:var(--delay)]',
-        danger: 'bg-danger-solid',
+        danger: 'bg-danger-solid opacity-100',
       },
       skipped: { true: '', false: '' },
     },
     compoundVariants: [
+      { orientation: 'horizontal', light: ['lit', 'dim', 'danger'], className: 'w-2' },
+      { orientation: 'horizontal', light: 'glint', className: 'w-[1.5px]' },
+      { orientation: 'horizontal', light: 'rest', className: 'w-px' },
+      { orientation: 'vertical', light: ['lit', 'dim', 'danger'], className: 'h-2' },
+      { orientation: 'vertical', light: 'glint', className: 'h-[1.5px]' },
+      { orientation: 'vertical', light: 'rest', className: 'h-px' },
       {
         orientation: 'horizontal',
         skipped: true,
@@ -160,7 +169,7 @@ type StepperMarkVariantAxes = {
 // The mark before the name, on the name's line (--stepper-line high):
 //   upcoming  the two-digit index, text-tertiary (tabular)
 //   current   the live mark: the app's own (live prop) or the default particle orb; still unless busy
-//   done      a check stroke, text-secondary
+//   done      a crisp check stroke, text
 //   failed    a cross stroke, danger-text
 //   skipped   a dash, text-tertiary
 export const stepperMark: VariantFn<StepperMarkVariantAxes> = cva(
@@ -168,7 +177,7 @@ export const stepperMark: VariantFn<StepperMarkVariantAxes> = cva(
   {
     variants: {
       status: {
-        done: 'text-text-secondary',
+        done: 'text-text',
         current: 'w-(--stepper-live)',
         upcoming: 'text-text-tertiary tabular-nums',
         failed: 'text-danger-text',
@@ -177,8 +186,8 @@ export const stepperMark: VariantFn<StepperMarkVariantAxes> = cva(
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { status: 'upcoming', size: ['xs', 'sm'], className: 'text-code-sm' },
-      { status: 'upcoming', size: ['md', 'lg'], className: 'text-code' },
+      { status: 'upcoming', size: ['xs', 'sm'], className: 'text-caption font-medium' },
+      { status: 'upcoming', size: ['md', 'lg'], className: 'text-small font-medium' },
     ],
     defaultVariants: { status: 'upcoming', size: 'md' },
   },
@@ -190,25 +199,33 @@ type StepperLabelVariantAxes = {
   orientation?: 'horizontal' | 'vertical';
 };
 
-// Names keep one size across states (no layout jump); the current step leads by weight and ink.
-// Done text-secondary, upcoming text-tertiary, failed danger-text, skipped text-tertiary struck through.
-export const stepperLabel: VariantFn<StepperLabelVariantAxes> = cva('block font-ui font-medium', {
-  variants: {
-    status: {
-      done: 'text-text-secondary',
-      current: 'font-semibold text-text',
-      upcoming: 'text-text-tertiary',
-      failed: 'text-danger-text',
-      skipped: 'text-text-tertiary line-through decoration-border-strong',
+// Titles stay primary across states: done and current take crisp medium ink; upcoming steps step down to text-secondary
+// so titles always clearly lead their subordinate descriptions.
+export const stepperLabel: VariantFn<StepperLabelVariantAxes> = cva(
+  'block font-ui font-medium text-balance',
+  {
+    variants: {
+      status: {
+        done: 'text-text',
+        current: 'text-text',
+        upcoming: 'text-text-secondary',
+        failed: 'text-danger-text',
+        skipped: 'font-normal text-text-tertiary line-through decoration-border-strong',
+      },
+      size: {
+        xs: 'text-caption leading-16',
+        sm: 'text-small leading-16',
+        md: 'text-body leading-20',
+        lg: 'text-prose leading-24',
+      },
+      orientation: { horizontal: 'truncate', vertical: '' },
     },
-    size: { xs: 'text-caption', sm: 'text-small', md: 'text-body leading-20', lg: 'text-prose' },
-    orientation: { horizontal: 'truncate', vertical: '' },
+    defaultVariants: { status: 'done', size: 'md', orientation: 'horizontal' },
   },
-  defaultVariants: { status: 'done', size: 'md', orientation: 'horizontal' },
-});
+);
 
-/** Text beside the mark: name over description. A narrow row hides it (sr-only): first on every step but the current one, then on all. */
-export const stepperTextClass = 'grid min-w-0';
+/** Text beside the mark: title over description, cleanly indented under the title with a 4px lockup gap. */
+export const stepperTextClass = 'grid min-w-0 flex-1 gap-4';
 export const stepperCompactHideClass = 'sr-only';
 
 type StepperDescriptionVariantAxes = {
@@ -216,9 +233,9 @@ type StepperDescriptionVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
-/** Description under the name, text-tertiary; one line horizontal, wraps vertical. caption for xs and sm, small for md, body for lg. */
+/** Description under the title: unmistakably subordinate regular tertiary copy spaced via parent gap. */
 export const stepperDescription: VariantFn<StepperDescriptionVariantAxes> = cva(
-  'font-ui text-text-tertiary',
+  'font-ui font-normal text-pretty text-text-tertiary',
   {
     variants: {
       orientation: { horizontal: 'block truncate', vertical: '' },
@@ -228,10 +245,11 @@ export const stepperDescription: VariantFn<StepperDescriptionVariantAxes> = cva(
   },
 );
 
-/** Header parts (StepperHeader, StepperTitle, StepperCount): title row, space-between, small semibold; the count is tertiary tabular numerals. */
+/** Header parts (StepperHeader, StepperTitle, StepperCount): title row, space-between, small medium; the count is tertiary tabular numerals. */
 export const stepperHeaderClass =
-  'flex items-center justify-between px-6 pb-6 pt-4 text-small font-semibold text-text';
+  'flex items-center justify-between px-4 pb-8 pt-4 text-small font-medium text-text';
 export const stepperCountClass = 'font-normal tabular-nums text-text-tertiary';
 
-/** A pressable step (onStepClick): the head (mark and name) as a button. */
-export const stepperPressClass = 'press cursor-pointer';
+/** A pressable step (onStepClick): padded rounded-sm button offset by 4px so content stays flush with the rail start while focus rings clear the next step. */
+export const stepperPressClass =
+  'press cursor-pointer -ms-4 -my-4 rounded-sm p-4 transition-control hover:bg-fill-hover outline-none focus-visible:shadow-focus';

@@ -13,33 +13,33 @@ export const composerVariants: StaticVariantFn = cva([
   'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--composer-elev)]',
 ]);
 
-/** The text: 12px start and end, 12px above and none below (the footer owns the space under it), 13px body. */
+/** The text: 16px start, end and top, none below (the footer owns the space under it), body text. */
 export const composerInputVariants: StaticVariantFn = cva(
-  'block max-h-stream-max-h min-h-48 w-full resize-none border-0 bg-transparent px-12 pt-12 pb-0 [[data-slot=composer-context]+&]:pt-16 text-body text-text outline-none [field-sizing:content] placeholder:text-text-tertiary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+  'block max-h-stream-max-h min-h-48 w-full resize-none border-0 bg-transparent px-16 pt-16 pb-0 [[data-slot=composer-context]+&]:pt-16 text-body text-pretty text-text outline-none [field-sizing:content] placeholder:text-text-placeholder disabled:text-text-disabled disabled:placeholder:text-text-disabled',
 );
 
-/** The attachment block at the top inside the box: the image row, then the file-chip row below it, 10px apart; 12px start, end and top like the text. The text below it gets 16px top padding, a clear break from the attachments. */
-export const composerContextVariants: StaticVariantFn = cva('flex flex-col gap-10 px-12 pt-12');
+/** The attachment block at the top inside the box: the image row, then the file-chip row below it, 8px apart; 16px start, end and top like the text. The text below it gets 16px top padding, a clear break from the attachments. */
+export const composerContextVariants: StaticVariantFn = cva('flex flex-col gap-8 px-16 pt-16');
 
-/** One attachment row (images, or file chips): wraps, items centred, 6px between them. */
-export const composerContextRowVariants: StaticVariantFn = cva('flex flex-wrap items-center gap-6');
+/** One attachment row (images, or file chips): wraps, items centred, 8px between them. */
+export const composerContextRowVariants: StaticVariantFn = cva('flex flex-wrap items-center gap-8');
 
 /** A notice above the box: a sunken band, 56px at least, the text one medium body line. */
 export const composerNoticeVariants: StaticVariantFn = cva(
-  'flex min-h-56 items-center gap-12 rounded-xl bg-bg-sunken px-16 py-12 text-body font-medium text-text',
+  'flex min-h-56 items-center gap-12 rounded-xl bg-bg-sunken px-16 py-12 text-body font-medium text-pretty text-text',
 );
 
-/** The footer row: 6px at the start (the attach glyph lines up with the text at 12), 8px at the end and below. */
+/** The footer row: 8px sides and bottom, 4px top breathing room under the text. */
 export const composerFooterVariants: StaticVariantFn = cva(
-  'flex items-center justify-between gap-8 pb-8 pl-6 pr-8',
+  'flex items-center justify-between gap-8 px-8 pt-4 pb-8',
 );
-export const composerActionsVariants: StaticVariantFn = cva('flex shrink-0 items-center gap-2');
+export const composerActionsVariants: StaticVariantFn = cva('flex shrink-0 items-center gap-4');
 /** The end of the footer: two groups 12px apart (the chip group, then the stop and send group). */
 export const composerControlsVariants: StaticVariantFn = cva('flex min-w-0 items-center gap-12');
 /** Group A: the reasoning-level and model chips, 4px apart. */
 export const composerChipsVariants: StaticVariantFn = cva('flex min-w-0 items-center gap-4');
-/** Group B: stop and send, 6px apart (one step wider than the chips). */
-export const composerSubmitVariants: StaticVariantFn = cva('flex shrink-0 items-center gap-6');
+/** Group B: stop and send, 8px apart (one step wider than the chips). */
+export const composerSubmitVariants: StaticVariantFn = cva('flex shrink-0 items-center gap-8');
 
 /** An image attachment above the box: a 56px rounded thumbnail (object-cover) with the remove button on its corner. */
 export const composerImageVariants: StaticVariantFn = cva(

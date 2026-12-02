@@ -26,9 +26,9 @@
 
 The default value is marked with *.
 
-- `variant`: solid*, soft, outline, ghost, gradient, alpha, ruler, dots, bars. Track. solid = neutral.track bar with the tone solid range (default); soft = the tone soft bar; outline = a 1px tone border edge, no bar fill; ghost = the range alone. Continuous tracks: gradient = any colour ramp (hue, channel), alpha = gradient over a checkerboard, ruler = tick marks with a line thumb. Discrete forms: dots = a radio row of dots, bars = a compact trigger with a three-bar glyph and the level name. Levels use the solid, soft, outline or ghost bar; the continuous tracks always draw solid.
+- `variant`: solid*, gradient, alpha, ruler, dots. Track. solid (default) = neutral.track bar with the tone solid range. Continuous tracks: gradient = colour ramp, alpha = gradient over a checkerboard, ruler = tick marks with a line thumb. Discrete form: dots = a radio row of dots. Levels always draw on the solid bar.
 - `tone`: neutral*, success, warning, danger, info. Colour of the range, the ruler line and knob, the filled and current marks, the current dot and the lit bars (neutral, the ink, by default). The thumb stays the control thumb.
-- `radius`: none, xs, sm, md, lg, xl. Track corner (the bars button corner for bars). xs (the default) keeps the built-in corner of each track (xs bar, sm gradient / alpha, lg at lg, none ruler, md bars); another value sets it.
+- `radius`: none, xs, sm, md, lg, xl. Track corner. xs (the default) keeps the built-in corner of each track (xs bar, sm gradient / alpha, lg at lg, none ruler); another value sets it.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Slider`
@@ -120,7 +120,7 @@ const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
     gradient="linear-gradient(90deg,transparent,#e2763f)"
   />
   <Slider label="Blur" field defaultValue={24} unit="px" variant="ruler" />
-  <div className="text-caption font-semibold leading-18 text-text-tertiary">Sizes</div>
+  <div className="text-caption font-medium leading-18 text-text-tertiary">Sizes</div>
   <div className="flex">
     <Slider aria-label="Small" size="sm" defaultValue={30} />
   </div>
@@ -164,7 +164,6 @@ const levels = ['Low', 'Medium', 'High', 'Max'];
   </div>
   <div className="flex items-center justify-between">
     <Slider variant="dots" min={1} max={4} defaultValue={2} aria-label="Density" />
-    <Slider variant="bars" levels={levels} defaultValue={1} aria-label="Reasoning effort" />
   </div>
 </>
 ```

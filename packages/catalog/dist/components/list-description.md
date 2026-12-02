@@ -23,7 +23,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Surface emphasis, strongest first. outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.
+- `variant`: surface*, ghost. Surface emphasis. surface (default) = borderless matte bg-surface container; ghost = bare transparent key-value rows (row dividers stay). The component has no tone.
 - `termWidth`: auto*, sm, md, lg. Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.
 - `flush`: true, false*.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface. A container takes no full corner. Unset keeps md, as List.

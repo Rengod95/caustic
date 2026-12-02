@@ -43,7 +43,7 @@ The default value is marked with *.
 - `optionalPlacement`: `'label' | 'row'`, default `label`. Where the optional mark sits. label (default): inside the label element, read as part of the label. row: a sibling after the label in the label row, outside the label element, so the control name stays the label alone.
 - `overLimit`: `boolean`, default `false`. Colours the count danger.text when the limit is exceeded.
 - `success`: `ReactNode`. Success message with a check icon (success.text). Ignored when error or warning is set.
-- `variant`: `'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'`. Face of the control inside the field: solid, subtle, soft, outline or ghost. An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).
+- `variant`: `'outline' | 'ghost'`. Face of the control inside the field: outline (default matte field) or ghost (bare inline field). An Input, Textarea, Select, Combobox, DatePicker, TagInput, NumberField or NumberStepper without its own variant takes it. Unset = each control keeps outline.
 - `warning`: `ReactNode`. Warning message with a triangle-alert icon (warning.text). Does not set invalid; ignored when error is set.
 
 ## Accessibility
@@ -94,15 +94,15 @@ Variants:
 const col = 'grid w-full max-w-[calc(var(--cs-size-dialog-md)-var(--spacing-control-xl))] gap-16';
 
 <div className={col}>
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+  {(['outline', 'ghost'] as const).map((v) => (
     <Field key={v} variant={v} label={v} hint="The hint stays the same in every variant.">
       <Input defaultValue="Quarterly plan" />
     </Field>
   ))}
-  <Field variant="soft" label="Description" hint="Textarea takes the Field variant too.">
+  <Field variant="outline" label="Description" hint="Textarea takes the Field variant too.">
     <Textarea defaultValue="A payments dashboard." rows={2} />
   </Field>
-  <Field variant="soft" label="Plan" hint="So does Select.">
+  <Field variant="outline" label="Plan" hint="So does Select.">
     <Select defaultValue="team">
       <SelectOption value="team">Team</SelectOption>
       <SelectOption value="free">Free</SelectOption>

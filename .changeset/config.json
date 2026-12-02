@@ -2,7 +2,15 @@
   "$schema": "https://unpkg.com/@changesets/config@3/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [["@caustic-ui/react", "@caustic-ui/tokens", "@caustic-ui/catalog", "@caustic-ui/cli"]],
+  "fixed": [
+    [
+      "@caustic-ui/react",
+      "@caustic-ui/tokens",
+      "@caustic-ui/icons",
+      "@caustic-ui/catalog",
+      "@caustic-ui/cli"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",

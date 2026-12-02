@@ -59,6 +59,28 @@ export const blockRadiusClass: Record<BlockRadius, string> = {
   xl: 'rounded-xl',
 };
 
+/** Concentric inner radius for items nested inside a padded container (outer radius steps down one notch). */
+export const concentricInnerRadius: Record<Radius, Radius> = {
+  none: 'none',
+  xs: 'xs',
+  sm: 'xs',
+  md: 'sm',
+  lg: 'md',
+  xl: 'lg',
+  full: 'full',
+};
+
+/** Tailwind class map matching concentricInnerRadius for nested controls (ButtonGroup, SegmentedControl, ToggleGroup). */
+export const concentricInnerRadiusClass: Record<Radius, string> = {
+  none: 'rounded-none',
+  xs: 'rounded-xs',
+  sm: 'rounded-xs',
+  md: 'rounded-sm',
+  lg: 'rounded-md',
+  xl: 'rounded-lg',
+  full: 'rounded-full',
+};
+
 /** Explicit elevation; `none` removes the component's own shadow. */
 export const shadowClass: Record<Shadow, string> = {
   none: 'shadow-none',
@@ -78,11 +100,11 @@ export const shadowFlatClass: Record<Shadow, string> = {
 export const gapClass: Record<Gap, string> = {
   auto: '',
   none: 'gap-0',
-  xs: 'gap-gap-xs',
-  sm: 'gap-gap-sm',
-  md: 'gap-gap-md',
-  lg: 'gap-gap-lg',
-  xl: 'gap-gap-xl',
+  xs: 'gap-xs',
+  sm: 'gap-sm',
+  md: 'gap-md',
+  lg: 'gap-lg',
+  xl: 'gap-xl',
 };
 
 /** A size axis that only carries the value (the component reads it elsewhere) and adds no class. */

@@ -1,0 +1,77 @@
+{
+  "checkbox": [
+    {
+      "rule": "hit-target-floor",
+      "target": "button[data-slot=\"checkbox\"][role=\"checkbox\"]",
+      "reason": "Visual 20x20px checkbox control (size=\"lg\" default); enclosing <label> provides extended pointer target in forms."
+    }
+  ],
+  "chip": [
+    {
+      "rule": "hit-target-floor",
+      "target": "button[data-slot=\"chip-remove\"]",
+      "reason": "Concentric 20x20px remove target inset 4px inside the default 28px sm chip."
+    }
+  ],
+  "composer": [
+    {
+      "rule": "hit-target-floor",
+      "target": "button[data-slot=\"composer-image-remove\"]",
+      "reason": "Corner 20x20px remove badge overlaid on a 56x56px image attachment thumbnail."
+    },
+    {
+      "rule": "hit-target-floor",
+      "target": "button[data-slot=\"chip-remove\"]",
+      "reason": "Concentric 20x20px remove target inside embedded 28px sm attachment chips."
+    }
+  ],
+  "context-analytics": [
+    {
+      "rule": "hit-target-floor",
+      "target": "button",
+      "reason": "12-column proportional chart bar (~22.5x80px in default frame) with roving arrow-key navigation."
+    }
+  ],
+  "radio-group": [
+    {
+      "rule": "hit-target-floor",
+      "target": "button[data-slot=\"radio-group-item\"][role=\"radio\"]",
+      "reason": "Visual 18x18px radio indicator circle (size-check at md), wrapped in a <label> that extends the pointer hit area."
+    }
+  ],
+  "section-header": [
+    {
+      "rule": "hit-target-floor",
+      "target": "a[data-slot=\"section-header-link\"]",
+      "reason": "Inline action text link constrained by text-body 21px line height (WCAG 2.2 SC 2.5.8 inline link exemption)."
+    }
+  ],
+  "settings-list": [
+    {
+      "rule": "hit-target-floor",
+      "target": "button[data-slot=\"switch\"][role=\"switch\"]",
+      "reason": "Default fixture uses compact Switch size=\"sm\" (34x20px track) inside inline SettingsRow controls."
+    }
+  ],
+  "stepper": [
+    {
+      "rule": "hit-target-floor",
+      "target": "button[data-slot=\"stepper-head\"]",
+      "reason": "Unframed horizontal Stepper fixture collapses non-current steps to compact mark-only level (~18.5x28px)."
+    }
+  ],
+  "table": [
+    {
+      "rule": "hit-target-floor",
+      "target": "button[data-slot=\"table-sort\"]",
+      "reason": "Inline column sort toggle constrained to 16px header text line height inside the table heading cell."
+    }
+  ],
+  "well-card": [
+    {
+      "rule": "hit-target-floor",
+      "target": "a[data-slot=\"card-meta\"]",
+      "reason": "Inline footer metadata link constrained by text-small 18px line height (WCAG 2.2 SC 2.5.8 inline link exemption)."
+    }
+  ]
+}

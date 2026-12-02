@@ -80,10 +80,10 @@ const rows = [
 // ---- ported from card-surface
 function Meter({ label, value, pct }: { label: string; value: string; pct: number }) {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-8">
       <div className="flex justify-between text-small font-normal leading-19">
         <span className="text-text-secondary">{label}</span>
-        <b className="font-semibold tabular-nums text-text">{value}</b>
+        <b className="font-medium tabular-nums text-text">{value}</b>
       </div>
       <Progress value={pct} aria-label={label} />
     </div>
@@ -129,7 +129,7 @@ function CaseCard(props: CaseProps) {
           Saved 2m ago
         </CardMeta>
         <CardSpacer />
-        <Button variant="outline" size="sm">
+        <Button variant="soft" size="sm">
           Open
         </Button>
       </CardFooter>
@@ -139,7 +139,7 @@ function CaseCard(props: CaseProps) {
 
 export const fixture: Fixture = defineFixture({
   id: 'card',
-  frame: (children) => <div className="w-320 max-w-full bg-surface">{children}</div>,
+  frame: (children) => <div className="w-320 max-w-full">{children}</div>,
   render: (props: CaseProps) => <CaseCard {...props} />,
   examples: {
     'header-variations': () => (
@@ -250,7 +250,7 @@ export const fixture: Fixture = defineFixture({
                 <Avatar name="Mina Kim" color="coral" />
                 <Avatar name="Jin Soo" color="iris" />
                 <Avatar name="Dae Ho" color="mint" />
-                <span className="relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-surface-muted font-ui text-caption font-semibold text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface)]">
+                <span className="relative inline-grid size-avatar-sm shrink-0 place-items-center rounded-full bg-surface-muted font-ui text-caption font-medium text-text-secondary shadow-[0_0_0_2px_var(--cs-color-surface)]">
                   +5
                 </span>
               </Stack>
@@ -346,7 +346,7 @@ export const fixture: Fixture = defineFixture({
               Saved 2m ago
             </CardMeta>
             <CardSpacer />
-            <Button variant="outline" size="sm">
+            <Button variant="soft" size="sm">
               Open
             </Button>
           </CardFooter>
@@ -505,7 +505,7 @@ export const fixture: Fixture = defineFixture({
             <CardMeta className="leading-19">Step 3 of 4: Apply spacing and radius</CardMeta>
           </CardBody>
           <CardFooter footer="end">
-            <Button variant="outline" size="sm">
+            <Button variant="soft" size="sm">
               Pause
             </Button>
             <Button size="sm">Open</Button>

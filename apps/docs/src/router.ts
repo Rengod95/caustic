@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 
-// Hash router: #/ (home), #/install, #/principles, #/design-language, #/changelog, #/agents, #/foundation/<slug>, #/c/<component-id>.
+// Hash router: #/ (home), #/showcase, #/icons, #/blocks, #/install, #/principles, #/design-language, #/changelog, #/agents, #/foundation/<slug>, #/c/<component-id>.
 type DocPage = 'install' | 'principles' | 'design-language' | 'changelog';
 const docPages: readonly DocPage[] = ['install', 'principles', 'design-language', 'changelog'];
 export type Route =
   | { page: 'home' }
+  | { page: 'showcase' }
+  | { page: 'icons' }
+  | { page: 'blocks' }
   | { page: 'install' }
   | { page: 'principles' }
   | { page: 'design-language' }
@@ -15,6 +18,9 @@ export type Route =
 
 function parseRoute(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (parts[0] === 'showcase') return { page: 'showcase' };
+  if (parts[0] === 'icons') return { page: 'icons' };
+  if (parts[0] === 'blocks') return { page: 'blocks' };
   if (parts[0] === 'agents') return { page: 'agents' };
   const doc = docPages.find((p) => p === parts[0]);
   if (doc) return { page: doc };
@@ -25,6 +31,9 @@ function parseRoute(hash: string): Route {
 
 export const hrefFor = {
   home: '#/',
+  showcase: '#/showcase',
+  icons: '#/icons',
+  blocks: '#/blocks',
   agents: '#/agents',
   install: '#/install',
   principles: '#/principles',

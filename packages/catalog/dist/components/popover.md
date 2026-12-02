@@ -27,9 +27,8 @@
 
 The default value is marked with *.
 
-- `variant`: solid*, subtle, soft, outline, ghost. Panel emphasis. solid (default) = raised fill with the shadow (a hued tone adds a 1px rim in its edge colour); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the panel. Default md (14).
-- `shadow`: none, sm, md*, lg. Elevation of the panel. Default md; none = flat. A ghost panel defaults to none.
+- `shadow`: none, sm, md*, lg. Elevation of the panel. Default md; none = flat.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Popover`
@@ -52,7 +51,7 @@ The default value is marked with *.
 
 ## Parts
 
-- `PopoverTitle`. Semibold heading; names the panel (aria-labelledby).
+- `PopoverTitle`. Medium heading; names the panel (aria-labelledby).
 - `PopoverDescription` (inside `Popover`). Secondary supporting text.
 
 ## Keyboard
@@ -84,7 +83,7 @@ Anchored:
       showClose
       closeLabel="Close"
       anchor={
-        <Button variant="outline" size="sm">
+        <Button variant="soft" size="sm">
           <SlidersHorizontal />
           Spacing
         </Button>
@@ -108,7 +107,7 @@ Anchored:
 ## Related
 
 Built from [icon-button](icon-button.md).
-Used by [calendar](calendar.md), [property-stack](property-stack.md).
+Used by [calendar](calendar.md), [overflow-cluster](overflow-cluster.md), [property-stack](property-stack.md).
 
 ## What to check
 

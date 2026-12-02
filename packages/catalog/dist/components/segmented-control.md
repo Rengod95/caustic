@@ -26,9 +26,9 @@
 
 The default value is marked with *.
 
-- `variant`: solid*, subtle, soft, outline, ghost. Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.
+- `variant`: solid*, ghost. Track and selection: solid (default) = recessed bg-bg-sunken track + flat matte bg-surface-raised active thumb (no shadow); ghost = bare trackless tabs with fill-selected.
 - `orientation`: horizontal*, vertical.
-- `radius`: none, xs, sm, md*, lg, xl. Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments.
+- `radius`: none, xs, sm, md*, lg, xl, full. Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `SegmentedControl`

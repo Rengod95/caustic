@@ -206,7 +206,7 @@ export function SidePanel({
           variant,
           attached,
           radius: radius ?? null,
-          shadow: shadow ?? (attached ? 'none' : 'md'),
+          shadow: shadow ?? 'none',
         }),
         sidePanelWidthClass,
         // The handle sits half outside the panel: lift the panel so the neighbouring stage does not cover the outer half.
@@ -234,7 +234,7 @@ export function SidePanel({
         )}
         {!hasHeader && <span aria-hidden className="flex-1" />}
         {actions !== null && actions !== undefined && (
-          <div data-slot="side-panel-actions" className="flex flex-none items-center gap-2">
+          <div data-slot="side-panel-actions" className="flex flex-none items-center gap-4">
             {actions}
           </div>
         )}
@@ -256,7 +256,7 @@ export function SidePanel({
         label={scrollLabel}
         onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)}
         className={cn(
-          'flex-1 rounded-t-none',
+          'flex-1 rounded-t-none text-pretty',
           footer !== null && footer !== undefined && 'rounded-b-none',
         )}
       >

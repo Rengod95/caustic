@@ -72,6 +72,7 @@ void describe('caustic mcp', () => {
       'check',
       'component_info',
       'find_components',
+      'grammar',
       'list_components',
       'plan',
       'prompt',
@@ -111,6 +112,38 @@ void describe('caustic mcp', () => {
     assert.ok(num(field(field(r.data, 'summary'), 'files')) > 0);
     assert.ok(Array.isArray(field(r.data, 'findings')));
     assert.equal((await call('check', { files: [] })).isError, true);
+  });
+  void it('exposes design grammar via tool and resources', async () => {
+    const full = await call('grammar', {});
+    assert.equal(full.isError, false);
+    assert.equal(field(full.data, 'version'), '2.0.0');
+    assert.ok(field(field(full.data, 'domains'), 'spatial'));
+
+    const domain = await call('grammar', { domain: 'typography' });
+    assert.equal(field(domain.data, 'id'), 'typography');
+
+    const md = await call('grammar', { domain: 'geometry', format: 'markdown' });
+    assert.match(text(field(md.data, 'text')), /^## Domain E: Geometry/);
+
+    const bad = await call('grammar', { domain: 'nope' });
+    assert.equal(bad.isError, true);
+    assert.match(text(bad.body), /unknown grammar domain/);
+
+    const { resources } = await client.listResources();
+    assert.deepEqual(resources.map((r) => r.uri).toSorted(), [
+      'caustic://grammar',
+      'caustic://grammar.md',
+    ]);
+    const jsonRes = await client.readResource({ uri: 'caustic://grammar' });
+    const jsonEntry = jsonRes.contents[0];
+    assert.ok(jsonEntry && 'text' in jsonEntry);
+    const parsed: unknown = JSON.parse(jsonEntry.text);
+    assert.equal(field(parsed, 'version'), '2.0.0');
+
+    const mdRes = await client.readResource({ uri: 'caustic://grammar.md' });
+    const mdEntry = mdRes.contents[0];
+    assert.ok(mdEntry && 'text' in mdEntry);
+    assert.match(mdEntry.text, /^# Caustic Design Grammar/);
   });
 });
 

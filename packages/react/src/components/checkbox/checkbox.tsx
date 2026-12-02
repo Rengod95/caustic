@@ -1,7 +1,7 @@
 'use client';
 import { useState, type ComponentProps, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Tone, Variant } from '../../lib/common-props.ts';
+import type { Tone } from '../../lib/common-props.ts';
 import { DrawnCheck } from '../../icons/drawn-check.tsx';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { checkboxMarkVariants, checkboxVariants } from './checkbox.variants.ts';
@@ -17,8 +17,6 @@ export interface CheckboxProps extends Omit<
   onCheckedChange?: (checked: CheckedState) => void;
   /** Colour of the checked and mixed box. neutral is ink, the default; the status tones colour the box only. */
   tone?: Tone;
-  /** Emphasis of the checked and mixed box: solid, subtle, soft, outline or ghost. */
-  variant?: Variant;
   /** Box size: xs 14, sm 16, md 18, lg 20 (default). */
   size?: 'xs' | 'sm' | 'md' | 'lg';
   /** Danger edge (shown together with the focus ring); sets aria-invalid. */
@@ -31,7 +29,6 @@ export function Checkbox({
   onCheckedChange,
   invalid = false,
   tone,
-  variant,
   size,
   disabled,
   className,
@@ -62,7 +59,7 @@ export function Checkbox({
       aria-checked={mixed ? 'mixed' : on}
       aria-invalid={invalid || undefined}
       disabled={disabled}
-      className={cn(checkboxVariants({ tone, variant, size }), className)}
+      className={cn(checkboxVariants({ tone, size }), className)}
       onClick={(e) => {
         onClick?.(e);
         if (!e.defaultPrevented) setState(mixed ? true : !on);

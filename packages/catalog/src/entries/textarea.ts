@@ -39,7 +39,7 @@ export const entry: CatalogEntryInput = defineEntry({
     value: 'Controlled value.',
     defaultValue: 'Uncontrolled initial value.',
     variant:
-      'Rest look of the field (see variants); solid = raised face with the edge, ghost = no face until hover; unset inside a Field = the Field variant.',
+      'Rest look of the field (see variants): outline (default matte field) or ghost (bare inline field). Unset inside a Field = the Field variant.',
     size: 'md = form field (92px minimum, padding 10 12, body text, resizable). lg = the form field with padding 12 16 and body medium. sm = inspector field: height follows rows, padding 8 10, body, no resize. xs = the inspector field with padding 6 8 and small text.',
     rows: 'Native rows; the 92px minimum height wins when rows is small.',
     placeholder: 'Placeholder text (text-tertiary).',
@@ -54,6 +54,6 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'outline = surface fill + 1px tone edge (border when neutral; hover steps a neutral edge to border-strong); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = tone wash fill (surface-muted when neutral), no edge;; ghost = no face until hover. Focus never changes the fill and never draws a grey edge: it keeps the resting edge and adds the focus ring.',
+      'outline (default) = matte surface fill with a quiet 1px border-subtle edge crispening to border on hover/focus; ghost = bare inline field with fill-hover. Focus keeps the face and adds the focus ring.',
   },
 });

@@ -132,6 +132,37 @@ void describe('caustic docs', () => {
   });
 });
 
+void describe('caustic grammar', () => {
+  void it('prints grammar.md by default and grammar.json with --json', () => {
+    const md = run('grammar');
+    assert.equal(md.status, 0, md.stderr);
+    assert.equal(md.stdout, readFileSync(join(dist, 'grammar.md'), 'utf8'));
+
+    const js = run('grammar', '--json');
+    assert.equal(js.status, 0, js.stderr);
+    assert.deepEqual(
+      JSON.parse(js.stdout),
+      JSON.parse(readFileSync(join(dist, 'grammar.json'), 'utf8')),
+    );
+  });
+  void it('filters to a single domain in markdown or --json and rejects unknown domains', () => {
+    const md = run('grammar', 'spatial');
+    assert.equal(md.status, 0, md.stderr);
+    assert.match(md.stdout, /^## Domain B: Spatial Decision Matrix/);
+    assert.doesNotMatch(md.stdout, /^## Domain C:/m);
+
+    const js = run('grammar', 'spatial', '--json');
+    assert.equal(js.status, 0, js.stderr);
+    const parsed = JSON.parse(js.stdout);
+    assert.equal(parsed.id, 'spatial');
+    assert.ok(parsed.SL1);
+
+    const bad = run('grammar', 'spatal');
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /closest: spatial/);
+  });
+});
+
 void describe('caustic info and tokens --values', () => {
   void it('info --json reports packages, catalog digest and tokens', () => {
     const r = run('info', '--json');

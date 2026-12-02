@@ -47,5 +47,6 @@ Properties of the selection in sections: frame, auto layout, fill, radius, effec
 - Canvas marks take canvas coordinates through rect; floating bars and hints go in the overlay layer above the stage.
 - The human selection is ink with square handles.
 - One primary action in the titlebar (Share); the rest of the chrome stays neutral.
+- Spatial profile (Compact/Inspector): T5 sections 24px, T3 panel padding 12-16px, T2 row gap 8px, T1 bezel 4px, T0 lockup 2px via data-density="compact".
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.

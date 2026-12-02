@@ -49,7 +49,7 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant: 'Field emphasis; unset is outline (NumberField is soft).',
+    variant: 'Field emphasis: outline (default matte field) or ghost (bare inline field).',
     size: 'Field height 32, 36, 40, 44. − and + are as wide as the field is tall. The centred input is 48, 64, 64, 80 wide. Type: xs small, sm and md body, lg prose.',
     value: 'Controlled value.',
     defaultValue: 'Uncontrolled initial value. An empty stepper starts stepping from min.',
@@ -73,6 +73,6 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.',
+      'Field emphasis. outline (default) = matte surface face with a quiet border-subtle edge crispening on hover/focus; ghost = bare inline field without border, for use inside a FloatingBar.',
   },
 });

@@ -1,30 +1,32 @@
 import { cva } from 'class-variance-authority';
-import type { Size, Variant } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
 import {
   fieldDisabledClass,
   fieldFaceClass,
   fieldHeightClass,
   fieldInvalidClass,
-  fieldPadXClass,
+  type FieldVariant,
 } from '../../lib/field-face.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
-/** Field sizes (height 32, 36, 40, 44). The field family has no xl. */
+/** Field sizes (height 28, 32, 36, 40). The field family has no xl. */
 export type FieldSize = Exclude<Size, 'xl'>;
 
-type InputVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg'; addons?: boolean };
+type InputVariantAxes = {
+  variant?: FieldVariant;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  addons?: boolean;
+};
 
 // One focus ring (P9): the container shows the ring; the inner input draws nothing. No black edge.
 // Invalid is the danger edge; invalid + focus keeps it and adds the focus ring (both visible).
 // Disabled is a colour (disabled fill, text and edge), not opacity. The invalid and readonly looks apply only while the
 // field is enabled, so a disabled field drops them.
-// The variant is the field emphasis: outline is the default field, a surface with a 1px border edge; soft is a filled face
-// with no edge; subtle is soft with a 1px border edge.
+// The variant is the field emphasis: outline is the default field (matte surface with a subtle border edge crispening on hover/focus);
+// ghost is a bare inline field with no face until hover.
 export const inputVariants: VariantFn<InputVariantAxes> = cva(
   [
     'flex min-w-0 cursor-text items-center gap-8 text-text-tertiary transition-control',
-    // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
-    'data-[invalid]:inset-ring-0 data-[disabled]:inset-ring-0',
     fieldInvalidClass,
     fieldDisabledClass,
   ],
@@ -36,18 +38,14 @@ export const inputVariants: VariantFn<InputVariantAxes> = cva(
           // A read-only field keeps its inset face and edge and adds the ring on focus; the text stays secondary.
           'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-focus)]',
         ],
-        // solid: the raised face (surface-raised) with the outline's edge and the same focus ring.
-        solid: fieldFaceClass.solid,
-        subtle: fieldFaceClass.subtle,
-        soft: fieldFaceClass.soft,
         // ghost: no face and no edge until hover; focus adds the ring.
         ghost: `${fieldFaceClass.ghost} hover:bg-fill-hover`,
       },
       size: {
-        xs: `${fieldHeightClass.xs} ${fieldPadXClass.xs} rounded-md text-small font-medium`,
-        sm: `${fieldHeightClass.sm} ${fieldPadXClass.sm} rounded-md text-body`,
-        md: `${fieldHeightClass.md} ${fieldPadXClass.md} rounded-md text-body`,
-        lg: `${fieldHeightClass.lg} ${fieldPadXClass.lg} rounded-md text-prose`,
+        xs: `${fieldHeightClass.xs} px-12 rounded-md text-small`,
+        sm: `${fieldHeightClass.sm} px-12 rounded-md text-body`,
+        md: `${fieldHeightClass.md} px-12 rounded-md text-body`,
+        lg: `${fieldHeightClass.lg} px-16 rounded-md text-prose`,
       },
       // Add-on mode: the prefix and suffix become full-height segments, so the box drops its own padding and gap,
       // stretches its items and clips the add-ons to its radius (the compound at the end wins).
@@ -61,19 +59,19 @@ export const inputVariants: VariantFn<InputVariantAxes> = cva(
   },
 );
 
-type InputPrefixVariantAxes = { variant?: Variant };
+type InputPrefixVariantAxes = { variant?: FieldVariant };
 
 // Icons size to 16 unless the icon sets its own size (:where keeps this default weaker than any class on the svg).
 export const inputPrefixVariants: VariantFn<InputPrefixVariantAxes> = cva(
   'inline-flex shrink-0 items-center text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md',
   {
-    variants: { variant: { outline: '', solid: '', subtle: '', soft: '', ghost: '' } },
+    variants: { variant: { outline: '', ghost: '' } },
     defaultVariants: { variant: 'outline' },
   },
 );
-// An IconButton in the suffix sits 6px closer to the edge so its hit area balances the padding.
+// An IconButton in the suffix sits 4px closer to the edge so its hit area balances the padding.
 export const inputSuffixClass =
-  'inline-flex shrink-0 items-center gap-8 text-body text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md [&_[data-slot=icon-button]]:-me-6';
+  'inline-flex shrink-0 items-center gap-8 text-body text-text-tertiary in-data-[disabled]:text-text-disabled [:where(&)_svg]:size-icon-md [&_[data-slot=icon-button]]:-me-4';
 
 type InputAddonVariantAxes = { side?: 'start' | 'end'; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
@@ -85,10 +83,10 @@ export const inputAddonVariants: VariantFn<InputAddonVariantAxes> = cva(
     variants: {
       side: { start: 'border-e', end: 'border-s' },
       size: {
-        xs: 'px-10 text-small font-medium',
+        xs: 'px-8 text-small',
         sm: 'text-body',
         md: 'text-body',
-        lg: 'text-body',
+        lg: 'px-16 text-prose',
       },
     },
     defaultVariants: { side: 'start', size: 'md' },

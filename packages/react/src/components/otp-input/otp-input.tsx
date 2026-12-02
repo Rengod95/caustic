@@ -12,11 +12,16 @@ import { cn } from '../../lib/cn.ts';
 import type { Radius } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { useFieldContext } from '../field/field-context.ts';
-import { otpBoxVariants, otpCaretVariants, otpCellVariants } from './otp-input.variants.ts';
+import {
+  otpBoxVariants,
+  otpCaretVariants,
+  otpCellVariants,
+  type OtpInputVariant,
+} from './otp-input.variants.ts';
 
 export interface OtpInputProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** Face of every cell (the cells are the field boxes; the root is a bare row): outline (default), soft, solid or ghost. Invalid keeps the face and swaps the edge. */
-  variant?: 'outline' | 'soft' | 'solid' | 'ghost';
+  /** Face of every cell: outline (default, matte squircle with quiet border) or soft (borderless recessed cells). */
+  variant?: OtpInputVariant;
   /** Corner radius of every cell (default md). */
   radius?: Radius;
   /** Cell box and type: xs 32 x 40, sm 40 x 48, md 44 x 52 (default), lg 48 x 64. */
@@ -227,7 +232,7 @@ export function OtpInput({
           key="separator"
           data-slot="otp-input-separator"
           aria-hidden
-          className="h-2 w-10 shrink-0 rounded-xs bg-border-strong"
+          className="h-2 w-8 shrink-0 rounded-xs bg-border-strong"
         />,
       );
   }

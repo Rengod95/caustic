@@ -61,7 +61,7 @@ Empty state:
         <Button size="sm" iconStart={<Plus />}>
           New project
         </Button>
-        <Button variant="outline" size="sm" iconStart={<WandSparkles />}>
+        <Button variant="soft" size="sm" iconStart={<WandSparkles />}>
           Describe a screen
         </Button>
       </>
@@ -74,7 +74,7 @@ Empty state:
     title="No tokens match “brnd”"
     description="Check the spelling or clear the filter."
     actions={
-      <Button variant="outline" size="xs">
+      <Button variant="soft" size="xs">
         Clear filter
       </Button>
     }

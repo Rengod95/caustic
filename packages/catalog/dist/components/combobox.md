@@ -27,7 +27,7 @@
 The default value is marked with *.
 
 - `mode`: inline*, popup.
-- `variant`: outline*, solid, subtle, soft, ghost.
+- `variant`: outline*, ghost.
 - `addons`: true, false*.
 - `size`: xs, sm, md*, lg.
 
@@ -126,7 +126,7 @@ const fonts: ComboboxOptionData[] = [
 ];
 
 <div className="grid w-full max-w-440 grid-cols-2 gap-12">
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+  {(['outline', 'ghost'] as const).map((v) => (
     <Combobox
       key={v}
       mode="popup"

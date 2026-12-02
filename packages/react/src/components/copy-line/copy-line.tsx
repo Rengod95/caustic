@@ -59,7 +59,7 @@ export interface CopyLineProps extends Omit<ComponentProps<'div'>, 'children' | 
   copiedLabel?: string;
   /** Field height: xs 32, sm 36, md 40 (default), lg 44. */
   size?: CopyLineSize;
-  /** Well emphasis: subtle, soft (default), outline or ghost. */
+  /** Well emphasis: soft (default, matte surface strip with subtle edge) or ghost (bare inline). */
   variant?: CopyLineVariant;
   /** Corner radius of the well. A single piece, so full (a pill) is allowed. */
   radius?: Radius;
@@ -116,7 +116,7 @@ export interface CodeBlockProps extends Omit<ComponentProps<'div'>, 'children' |
   copiedLabel?: string;
   /** Padding 8, 10, 12 or 16 (xs, sm, md default, lg) and the matching code step. */
   size?: CopyLineSize;
-  /** Well emphasis: subtle, soft (default), outline or ghost. */
+  /** Well emphasis: soft (default, matte surface strip with subtle edge) or ghost (bare inline). */
   variant?: CopyLineVariant;
   /** Corner radius of the well. A block, so no full corner. */
   radius?: BlockRadius;

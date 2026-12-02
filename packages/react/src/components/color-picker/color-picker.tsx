@@ -750,7 +750,7 @@ export function ColorPicker({
                 >
                   <Input
                     aria-label={labels.hex}
-                    variant="soft"
+                    variant="outline"
                     prefix="#"
                     className={hexInputClass}
                     disabled={isDisabled('hex')}

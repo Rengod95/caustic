@@ -25,7 +25,7 @@
 
 The default value is marked with *.
 
-- `variant`: outline*, soft, solid, ghost. Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top.
+- `variant`: outline*, soft. Cell face (OtpInput passes it to every cell). outline (default) = matte surface fill with quiet 1px border edge, inverting to ink on fill; soft = borderless recessed bg-bg-sunken cells. Invalid adds a danger edge; focus adds the ring on top.
 - `radius`: none, xs, sm, md*, lg, xl, full. Corner radius of every cell by radius token. Default md. The root is a bare row.
 - `size`: xs, sm, md*, lg.
 

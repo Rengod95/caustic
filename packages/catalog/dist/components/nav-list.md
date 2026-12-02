@@ -27,9 +27,9 @@
 The default value is marked with *.
 
 - `kind`: navigation*, pages, sessions. What the column holds; sets the corner, the colour and the count rule. navigation = sidebar items in text-secondary (default). pages (was page-list) = md-small radius page rows in text, a small title row with the add button, the count on hover only. sessions (was session-list) = md radius session rows in text, 1px apart, with the status column.
+- `variant`: ghost*, soft. Container style. ghost (default) = bare Polar sidebar list with bg-surface active item; soft = subtle matte bg-surface container with bg-surface-raised active item.
 - `radius`: none*, xs, sm, md, lg, xl. Corner radius of the landmark (BlockRadius2). Unset = none: the items sit on the sidebar; the links keep their own radius.
 - `gap`: none, xs, sm, md, lg, xl, auto*. Space between the items of a run. auto keeps the default spacing (2px; 1px on sessions); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `variant`: solid*, subtle, soft, outline, ghost. Emphasis of the hot counts (strongest first). solid (default) = the tone solid pill with the on text (neutral: surface-inverse, ink); subtle = soft pill with a 1px inside tone edge (neutral: border); soft = wash pill with the tone text; outline = 1px tone edge; ghost = the tone text alone.
 - `size`: xs, sm, md*, lg.
 
 On `NavListItem`:

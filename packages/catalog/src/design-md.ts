@@ -1,6 +1,7 @@
 // DESIGN.md: the design language as one file in the Google Labs DESIGN.md format (YAML tokens, then prose sections in a
 // fixed order). Every value is read from the token source (packages/tokens dist) and the catalog's semantic tokens; the
 // prose states rules and refers to values by name, so nothing is copied by hand.
+import { designGrammar, type DesignGrammar } from './grammar.ts';
 import type { Catalog } from './schema.ts';
 
 /** The part of dist/tokens.mjs this file reads. */
@@ -12,8 +13,18 @@ export type TokensSource = {
     [family: string, size: number, lineHeight: number, weight: number, tracking: number]
   >;
   radius: Record<string, number>;
+  spaceCanonical?: number[] | undefined;
   spaceSemantic: Record<string, number>;
-  size: { control: Record<string, number>; icon: Record<string, number> };
+  size: {
+    control: Record<string, number>;
+    field?: Record<string, number> | undefined;
+    'field-compact'?: Record<string, number> | undefined;
+    row?: Record<string, number> | undefined;
+    'row-compact'?: Record<string, number> | undefined;
+    icon: Record<string, number>;
+  };
+  tracking?: Record<string, number> | undefined;
+  measure?: Record<string, string> | undefined;
   elevation: { light: Record<string, string>; dark: Record<string, string> };
   motion: {
     duration: Record<string, number>;
@@ -135,7 +146,7 @@ function designTree(catalog: Catalog, t: TokensSource): Tree {
       textColor: '{colors.light.text-inverse}',
       typography: '{typography.body}',
       rounded: '{rounded.md}',
-      height: px(t.size.control.md ?? 0),
+      height: px(t.size.field?.md ?? t.size.control.md ?? 0),
     },
     card: {
       backgroundColor: '{colors.light.surface}',
@@ -164,11 +175,16 @@ function designTree(catalog: Catalog, t: TokensSource): Tree {
 
 const inline = (s: string) => `\`${s}\``;
 
-export function designMd(catalog: Catalog, t: TokensSource): { text: string; problems: string[] } {
+export function designMd(
+  catalog: Catalog,
+  t: TokensSource,
+  grammar: DesignGrammar = designGrammar,
+): { text: string; problems: string[] } {
   const tree = designTree(catalog, t);
   const problems = designTokenProblems(tree);
   const s = catalog.semantic;
-  const groupTitle = (g: string) => s.groups[g] ?? g;
+  const g = grammar.domains;
+  const groupTitle = (gKey: string) => s.groups[gKey] ?? gKey;
   const names = (group: string) =>
     Object.entries(s.tokens)
       .filter(([, v]) => v.group === group)
@@ -176,7 +192,20 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
   const radiusList = Object.entries(t.radius)
     .filter(([k]) => k !== 'none')
     .map(([k, v]) => `${inline(k)} ${v === 999 ? 'full pill' : px(v)}`);
+  const canonicalSteps = (t.spaceCanonical ?? g.spatial.SL4.canonicalLadderPx).join(', ');
   const gaps = Object.entries(t.spaceSemantic).map(([k, v]) => `${inline(k)} ${px(v)}`);
+  const fieldHeights = Object.entries(t.size.field ?? g.sizing.SZ1.families[0]?.heightsPx ?? {})
+    .map(([k, v]) => `${inline(k)} ${v}`)
+    .join(', ');
+  const rowHeights = Object.entries(t.size.row ?? g.sizing.SZ1.families[3]?.heightsPx ?? {})
+    .map(([k, v]) => `${inline(k)} ${v}`)
+    .join(', ');
+  const measureList = Object.entries(t.measure ?? g.typography.TL4.measureTokens)
+    .map(([k, v]) => `${inline(`max-w-measure-${k}`)} (${v})`)
+    .join(', ');
+  const concentricList = Object.entries(g.geometry.GL2.concentricInnerRadius)
+    .map(([outer, inner]) => `${inline(outer)} -> ${inline(inner)}`)
+    .join(', ');
   const durations = Object.entries(motionPurposes).map(
     ([k, m]) => `${inline(k)} (${m.duration} ${t.motion.duration[m.duration]}ms, ${m.easing})`,
   );
@@ -211,17 +240,17 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     '',
     '## Overview',
     '',
-    `${s.name} is a calm, neutral interface language for product screens and tools that host agents. The chrome is gray. Emphasis is ink: the primary action is the inverse of the page, dark on a light page and light on a dark page, and there is no tinted accent. Color carries meaning only: status colors show state, category colors show category. Surfaces are opaque, and each element shows depth with one cue. Motion is quick and has a job. Everything works in a light and a dark theme from the same token names.`,
+    `${s.name} is a calm, neutral interface language for product screens and tools that host agents. The chrome is monochrome gray. Emphasis is ink: at most one primary solid action per viewport band (${inline('surface-inverse')} + ${inline('text-inverse')}), with no tinted brand accent. Color carries meaning only: status colors show state, category colors show category. Surfaces form an opaque four-step matte ladder (${inline('bg-sunken')} -> ${inline('bg')} -> ${inline('surface')} -> ${inline('surface-raised')}), each element shows depth with one cue, diagrams use 1px non-scaling strokes with dotted guides and hollow junction nodes, and typography stays calm at weights 400 and 500. Everything works in a light and a dark theme from the same token names.`,
     '',
-    `Read the values in this file, then use the utilities of the same names (${inline('bg-surface')}, ${inline('text-text-secondary')}, ${inline('rounded-md')}). Do not write literal colors or lengths. The full list of components is in ${inline('llms.txt')}.`,
+    `Read the values in this file, then use the utilities of the same names (${inline('bg-surface')}, ${inline('text-text-secondary')}, ${inline('rounded-md')}). Do not write literal colors or lengths. The full component list is in ${inline('llms.txt')} and the typed generative design rules (v${grammar.version}) are in ${inline('grammar.md')} and ${inline('grammar.json')}.`,
     '',
     '## Colors',
     '',
     `Every color is a semantic token with a light and a dark value (${s.name} ${s.version}). Components read only these tokens. The theme changes the value; the name stays. Never use a ${inline('dark:')} variant.`,
     '',
-    `- **Surfaces.** Four depths: ${inline('bg-sunken')} below ${inline('bg')} below ${inline('surface')}, which is level with ${inline('surface-raised')}. Two fills: the pale ${inline('surface-muted')} and the deep ${inline('surface-inverse')}.`,
-    `- **Text.** ${names('text').join(', ')}. Use ${inline('text')} for primary text, ${inline('text-secondary')} for descriptions and ${inline('text-tertiary')} for metadata.`,
-    `- **Lines and states.** ${names('line').join(', ')}. Hover, pressed and selected are translucent layers over the surface below; never define a hover color per surface.`,
+    `- **Surfaces.** Four opaque matte depths: ${inline('bg-sunken')} below ${inline('bg')} below ${inline('surface')}, below floating ${inline('surface-raised')}. Two fills: the pale ${inline('surface-muted')} and the deep ${inline('surface-inverse')}.`,
+    `- **Text (4-tier ink hierarchy).** ${names('text').join(', ')}. Step cleanly from ${inline('text')} (primary) -> ${inline('text-secondary')} (descriptions, subtitles, table headers) -> ${inline('text-tertiary')} (metadata, timestamps) -> ${inline('text-placeholder')} (empty field placeholders) -> ${inline('text-disabled')}. Containers never override a child slot's ink color through descendant selectors.`,
+    `- **Lines and states.** ${names('line').join(', ')}. Hover, pressed and selected resolve to surface-relative opaque fills; never define a separate hover color per surface.`,
     '- **Status.** `success`, `warning`, `danger` and `info`, each with a mark, `-text`, `-wash`, `-edge`, `-solid` and `-on` token. Status colors show state and nothing else.',
     `- **Category.** Nine hues, each with a mark, \`-face\` and \`-ink\` token, for dots, tiles and chips that name a category. The name beside a dot is set in ${inline('text')}.`,
     `- **Primary.** ${inline('primary')} is the ink fill, the same value as ${inline('surface-inverse')} in each theme.`,
@@ -229,21 +258,21 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     ...colorTables,
     '## Typography',
     '',
-    `All human-readable text uses one sans-serif, ${family(t.font.ui)}, with a fallback for Korean text. Code uses ${family(t.font.mono)} and only code does. Numbers and names that are not code inherit the parent typeface; use ${inline('tabular-nums')} to align digits. There are ${Object.keys(t.type).length} text styles, used as ${inline('text-<name>')}: ${Object.keys(t.type).map(inline).join(', ')}. A style sets size, line height, tracking and weight together. Use ${inline('font-medium')} or ${inline('font-semibold')} for a heavier weight inside a style.`,
+    `All human-readable text uses one sans-serif, ${family(t.font.ui)}, with self-hosted ${inline('SUIT Variable')} for Hangul (${inline('word-break: keep-all')}, ${inline('-0.01em')} tracking under ${inline('[lang|="ko"]')}). Code uses ${family(t.font.mono)} and only code does. Numbers and names that are not code inherit the parent typeface; use ${inline('tabular-nums')} on ${inline('text-stat')}, counters, timestamps and numeric table columns. There are ${Object.keys(t.type).length} text styles with a ${g.typography.TL1.minFloorPx}px floor, used as ${inline('text-<name>')}: ${Object.keys(t.type).map(inline).join(', ')}. Below ${g.typography.TL1.responsiveBreakpointPx}px, the top four roles (${inline('display-lg')}, ${inline('display')}, ${inline('stat')}, ${inline('title-lg')}) automatically step down one tier.`,
+    '',
+    `Keep weight calm: ${inline('font-normal')} (400) for display roles, headings, body copy, stats and table cells; ${inline('font-medium')} (500) for control labels, ${inline('title-sm')}, KPI eyebrows and row labels; never use ${inline('font-semibold')} or ${inline('font-bold')}. Apply ${inline('text-balance')} to headings (standard ligatures suppressed at >= 24px with ${inline('liga 0')}), ${inline('text-pretty')} and semantic measure caps (${measureList}) to descriptions and prose, and ${inline('tracking-kicker')} (${t.tracking?.kicker ?? g.typography.TL4.kickerTracking.latinEm}em Latin, 0em Korean) to uppercase eyebrows.`,
     '',
     '## Layout',
     '',
-    `Spacing names are pixels: ${inline('p-12')} is 12px. Gaps and padding use only the scale steps, and a value off the scale has no class. Between things use the gap tokens, inside things use the padding tokens: ${gaps.join(', ')}. Separate siblings with ${inline('gap')}, never with a margin on each element. Use one gap step between the sections of a screen.`,
+    `Spacing names are pixels: ${inline('p-12')} is 12px. Layout gaps and paddings follow the 10-step canonical ladder (${canonicalSteps} px). Semantic tokens: ${gaps.join(', ')}. Separate siblings exclusively with parent ${inline('gap-*')}, never positive sibling margins (${inline('mt-*')}, ${inline('mb-*')}, ${inline('ml-*')}, ${inline('space-y-*')}). Margin is restricted to four legal exemptions: zero resets (${inline('m-0')}), auto alignment (${inline('mx-auto')}, ${inline('ml-auto')}), negative optical bleed (${inline('-mx-*')}), and audited component geometry exceptions. Maintain at least a ${g.spatial.SL2.minTierJumpRatio}x jump ratio between hierarchy tiers and a ${g.spatial.SL2.lockupToControlJumpRatio}x jump (${inline('gap-4')} -> ${inline('gap-16')}) from a text lockup to a stacked input or content block.`,
     '',
-    `Controls come in fixed heights (${Object.entries(t.size.control)
-      .map(([k, v]) => `${inline(k)} ${v}`)
-      .join(
-        ', ',
-      )}). Icons are ${Object.values(t.size.icon).join(', ')} px, and an icon sits in a box as tall as the line of the text beside it. When the text can wrap, align the icon to the first line.`,
+    `Escalate boundaries in strict order (${inline('Space -> Surface -> 1px Hairline')}) and never duplicate signals. Choose among three surface modes: **M1 Unframed** (direct on ${inline('bg-bg')}, ${inline('gap-24')} blocks / ${inline('gap-48')} sections, optional 1:1 symmetric ${inline('gap-24 + border-t pt-24')} hairlines), **M2 Standalone Matte** (${inline('bg-surface')} on ${inline('bg-bg')}, ${inline('gap-16')} grid / ${inline('gap-24')} editorial, ${inline('p-card')} 24px, no default outline border), and **M3 Framed Bento Shell** (${inline('bg-bg-sunken')} + 1px ${inline('border-subtle')} tray with ${inline('p-4')} bezel and ${inline('gap-4')} inner tile gaps around ${inline('bg-surface')} ${inline('p-card')} sheets). Divided card footers bleed with ${inline('-mx-[calc(inset-1px)]')} and ${inline('py-16')}; table headers stay light with a 1px ${inline('border-border-subtle')} rule rather than a ${inline('bg-bg-sunken')} fill.`,
+    '',
+    `Sizing families couple height, padding, text and icons together: Field & Button (${fieldHeights} px, default ${inline('md')} 36px; inside horizontal ${inline('SettingsRow')} ${inline('layout="inline"')} controls automatically step down one notch, 36px -> 32px), Static Badge (20, 24, 28, 32 px), Interactive Chip (24, 28, 32, 36 px), Row (${rowHeights} px, -4px under ${inline('data-density="compact"')}), and Switch Track (16, 20, 24, 28 px). Icons are ${Object.values(t.size.icon).join(', ')} px inside a ${inline('1lh')} box, aligned with ${inline('items-start')} whenever accompanying text can wrap. Every interactive target meets the >= ${g.sizing.SZ3.hitTargetFloorPx}px floor under ${inline('box-sizing: border-box')}.`,
     '',
     '## Elevation & Depth',
     '',
-    `Surfaces are opaque and there is one way to show depth per element. A resting element is drawn with ${inline('shadow-edge')}, a 1px inset line. A floating element uses one elevation shadow (${inline('shadow-sm')}, ${inline('shadow-md')} or ${inline('shadow-lg')}) and no edge line. Stacking order, lowest to highest: ${Object.keys(t.z).map(inline).join(', ')}.`,
+    `Surfaces are opaque and each element uses at most one depth cue per state (${inline('shadow-edge')} XOR ${inline('shadow-sm')} / ${inline('shadow-md')} / ${inline('shadow-lg')}). A resting element that sits on a same-luminance surface uses ${inline('shadow-edge')}, a 1px inset line. A floating element (${inline('bg-surface-raised')}) uses one elevation shadow and no edge line. Stacking order, lowest to highest: ${Object.keys(t.z).map(inline).join(', ')}.`,
     '',
     '```text',
     ...shadows('light').map((l) => `light  ${l}`),
@@ -252,7 +281,7 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     '',
     '## Shapes',
     '',
-    `Corners come from the radius tokens: ${radiusList.join(', ')}. A card uses ${inline('md')}. An inner radius is never larger than the outer one. Only single-piece components, such as a button, a chip or an input, may be fully round.`,
+    `Corners come from the radius tokens: ${radiusList.join(', ')}, rendered with ${g.geometry.GL1.squircleMultiplier}x ${inline('corner-shape: squircle')} smoothing (${g.geometry.GL1.fallbackScale}x circular fallback). A standalone card uses ${inline('md')} (14px). Nested layers obey concentricity (${inline('outer - 4px = inner')}: ${concentricList}; e.g. ${inline('lg')} 18px bento tray wrapping ${inline('md')} 14px sheets). Sliding thumbs and active indicators inherit the concentric inner radius and corner shape of their track. Only single-piece controls (button, badge, chip, input, switch, avatar) may use ${inline('rounded-full')}.`,
     '',
     '## Motion & Micro-interaction',
     '',
@@ -269,9 +298,10 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     `- Use tokens through utilities and use each semantic token for the job its description names. The groups are ${Object.keys(
       s.groups,
     )
-      .map((g) => groupTitle(g).toLowerCase())
+      .map((gKey) => groupTitle(gKey).toLowerCase())
       .join(', ')}.`,
-    '- Keep one primary (solid) action per area.',
+    '- Keep at most one primary solid action per viewport band and step secondary actions down to outline or ghost.',
+    '- Escalate boundaries cleanly as Space -> Surface -> 1px Hairline, and pick a composition archetype from `grammar.md` before laying out a screen.',
     '- Give every area that can lack data an empty, a loading and an error state.',
     `- Check contrast in both themes. Text and secondary text on the background and surfaces need ${t.contrastRules[0]?.[2] ?? 4.5} to 1.`,
     '- Compose existing components. Build the smallest part from tokens only when nothing fits.',
@@ -279,9 +309,11 @@ export function designMd(catalog: Catalog, t: TokensSource): { text: string; pro
     "### Don't",
     '',
     `- Do not write literal colors or lengths, ${inline('dark:')} variants or alpha modifiers on token colors.`,
-    '- Do not use a status color for decoration or a category color for state.',
-    '- Do not put a card inside a card, or build a whole screen from only cards and buttons.',
-    '- Do not add a shadow to a resting element, or an edge line to a floating one.',
+    '- Do not use status or category colors for decorative chrome (Decorative Chromaticity).',
+    '- Do not wrap every section in a bordered card or nest cards inside cards (Card Soup).',
+    '- Do not combine a resting edge line with a floating elevation shadow on the same element (Double Depth).',
+    '- Do not invert proximity ratios (inner gap >= outer gap) or push siblings apart with positive margins (Proximity Inversion, Margin Drift).',
+    `- Do not use ${inline('font-semibold')} / ${inline('font-bold')}, raw ${inline('max-w-[Nch]')} widths, ${inline('items-center')} on wrapping multi-line rows (Multi-Line Centering), or ancestor ${inline('[&_[data-slot=...]]')} color overrides.`,
     '- Do not override the inner color, padding, type step or radius of a component with classes. Choose an axis or a slot instead.',
     '- Do not use the monospace family outside code.',
     '',

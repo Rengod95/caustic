@@ -1,7 +1,16 @@
-# Docs site and component registry on GitHub Pages (https://rengod95.github.io/caustic/). Run by hand (workflow_dispatch).
-# The site serves the docs app, llms.txt, the component markdown and /registry/<id>.json, all from the committed catalog and registry output.
+# Docs site, llms.txt, component markdown, and component registry on GitHub Pages.
 name: pages
 on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/docs/**"
+      - "packages/react/**"
+      - "packages/icons/**"
+      - "packages/tokens/**"
+      - "packages/catalog/**"
+      - "*.md"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +30,8 @@ jobs:
           node-version-file: package.json
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm icons:check
+      - run: pnpm tokens:check
       - run: pnpm catalog:check
       - run: pnpm registry:check
       - run: pnpm docs:build

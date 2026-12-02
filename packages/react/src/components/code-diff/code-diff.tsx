@@ -269,7 +269,7 @@ export function CodeDiffHunk({
       {...props}
     >
       <span data-slot="code-diff-hunk-header" className={codeDiffHunkHeader()}>
-        <span data-slot="code-diff-hunk-title" className="min-w-0 break-all">
+        <span data-slot="code-diff-hunk-title" className="min-w-0 break-all text-balance">
           {header}
         </span>
         {actions && (
@@ -321,7 +321,7 @@ export function CodeDiffComment({
           {author}
         </b>
       )}
-      {children}
+      <span className="min-w-0 max-w-measure-body flex-1 text-pretty">{children}</span>
     </span>
   );
 }

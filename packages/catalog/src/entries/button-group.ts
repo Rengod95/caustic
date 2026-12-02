@@ -55,7 +55,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'The track: soft = neutral.track; solid = an opaque surface (surface.base); outline = a 1px border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton).',
+      'The track: soft (default) = recessed bg-bg-sunken track; ghost = bare row with no track. The items keep their own variant (ghost by default for IconButton).',
     radius: 'Track radius; default lg (the items keep md, concentric with the 2px padding).',
   },
 });

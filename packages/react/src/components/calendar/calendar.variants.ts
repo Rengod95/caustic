@@ -7,60 +7,53 @@ import {
 } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
+export type CalendarVariant = 'solid' | 'ghost';
+
 type CalendarVariantAxes = {
-  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  variant?: CalendarVariant;
   radius?: BlockRadius;
   shadow?: Shadow;
 };
 
 /**
- * Floating thick-glass panel. The glass utility gives its days' focus gap the panel material, not surface.base.
- * Common props (lib/common-props.ts); each axis' default is the own look and adds no class:
- *   variant  the panel: solid = thick glass (own); soft = the muted fill; outline = no fill and a 1px border;
- *            ghost = no panel (inline in a host surface).
- *   radius / shadow the panel (md, elevation lg). The glass shadow sets the material's shadow with the box shadow beside it.
- *            size: the day cells, xs 28, sm 32, md 36 (own), lg 40.
+ * Floating matte surface panel. Solid uses surface-raised with a whisper-quiet hairline and height shadow.
+ * Common props (lib/common-props.ts); each axis' default is the own look:
+ *   variant  the panel: solid = matte raised surface (own); ghost = no panel (bare inline grid in a host surface).
+ *   radius / shadow the panel (md, elevation lg).
+ *   size: the day cells, xs 28, sm 32, md 36 (own), lg 40.
  */
 export const calendarVariants: VariantFn<CalendarVariantAxes> = cva(
-  'relative grid w-calendar max-w-full gap-8 p-12 text-text',
+  'relative grid w-calendar max-w-full gap-16 p-16 text-text',
   {
     variants: {
-      // The own look is the thick glass; every other variant is a plain opaque fill (no glass, so no ordering fight
-      // between the glass utility and the fill or edge utilities). Ghost has neither a fill nor an edge.
       variant: {
-        solid: 'glass glass-thick',
-        soft: 'bg-surface-muted',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+        solid:
+          'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)] inset-ring inset-ring-border-subtle',
         ghost: 'bg-transparent shadow-none',
       },
       radius: blockRadiusClass,
-      shadow: {
-        none: `${shadowClass.none} [--cs-shadow:none]`,
-        sm: `glass-shadow-sm ${shadowClass.sm}`,
-        md: `glass-shadow-md ${shadowClass.md}`,
-        lg: `glass-shadow-lg ${shadowClass.lg}`,
-      },
+      shadow: shadowClass,
     },
     defaultVariants: { variant: 'solid', radius: 'md', shadow: 'lg' },
   },
 );
 
 export const calendarHeaderVariants: StaticVariantFn = cva(
-  'flex items-center justify-between px-2',
+  'flex items-center justify-between gap-8',
 );
 
 /** The title is a button that opens the month/year picker: the month title plus a small chevron, neutral.hover on hover. */
 export const calendarTitleVariants: StaticVariantFn = cva(
-  'group inline-flex h-control-sm items-center gap-4 rounded-sm px-6 text-body font-medium text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[state=open]:bg-fill-hover',
+  'group inline-flex h-control-lg items-center gap-4 rounded-sm px-8 text-body font-medium text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[state=open]:bg-fill-hover',
 );
 
-/** No column gap: the range span is one continuous box per week. The rows keep a 2px gap. */
+/** No column gap: the range span is one continuous box per week. The rows keep a 4px Polar breathing gap. */
 export const calendarGridVariants: StaticVariantFn = cva(
-  'grid grid-cols-7 gap-x-0 gap-y-2 text-center',
+  'grid grid-cols-7 gap-x-0 gap-y-4 text-center',
 );
 
 export const calendarWeekdayVariants: StaticVariantFn = cva(
-  'grid h-control-sm place-items-center text-caption font-medium text-text-tertiary',
+  'grid h-control-sm place-items-center text-caption font-normal text-text-tertiary',
 );
 
 type CalendarDayVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
@@ -78,12 +71,12 @@ export const calendarDayVariants: VariantFn<CalendarDayVariantAxes> = cva(
   [
     'group relative rounded-sm tabular-nums text-text outline-none transition-control',
     'not-data-[today]:hover:bg-fill-hover focus-visible:z-10 focus-visible:focus-ring',
-    'data-[today]:not-data-[selected]:not-data-[in-range]:bg-fill-pressed data-[today]:not-data-[selected]:not-data-[in-range]:hover:bg-fill-selected',
+    'data-[today]:not-data-[selected]:not-data-[in-range]:bg-surface-muted data-[today]:not-data-[selected]:not-data-[in-range]:hover:bg-fill-selected',
     'data-[in-range]:not-disabled:selected data-[in-range]:hover:bg-surface-inverse',
     // The selected endpoints: the ink solid, hover included.
     'data-[selected]:bg-surface-inverse data-[selected]:text-text-inverse data-[selected]:hover:bg-surface-inverse',
     'data-[span]:not-data-[segment-start]:rounded-l-none data-[span]:not-data-[segment-end]:rounded-r-none',
-    'data-[selected]:font-semibold',
+    'data-[selected]:font-medium',
     'disabled:pointer-events-none disabled:text-text-disabled',
   ],
   {
@@ -99,9 +92,9 @@ export const calendarDayVariants: VariantFn<CalendarDayVariantAxes> = cva(
   },
 );
 
-/** Shortcut row: hairline on top, 12px above the chips = the panel's 12px below them. */
+/** Shortcut row: hairline on top, symmetric 16px above and below the divider. */
 export const calendarFooterVariants: StaticVariantFn = cva(
-  'flex flex-wrap gap-6 border-t border-border-subtle pt-12',
+  'flex flex-wrap gap-8 border-t border-border-subtle pt-16',
 );
 
 /** Month/year picker (inside a Popover size xs): two scrolling columns side by side. */
@@ -109,10 +102,10 @@ export const calendarPickerVariants: StaticVariantFn = cva('grid grid-cols-2 gap
 
 /** One column: a listbox that scrolls (max 220px); 4px padding keeps the option focus ring inside the scroll clip. */
 export const calendarPickerColumnVariants: StaticVariantFn = cva(
-  'relative grid max-h-listbox-max content-start gap-2 overflow-y-auto overscroll-contain p-4 outline-none',
+  'relative grid max-h-listbox-max content-start gap-4 overflow-y-auto overscroll-contain p-4 outline-none',
 );
 
-/** A month or year row: 32px, md radius, neutral.hover on hover; the shown month and year use the selected utility. */
+/** A month or year row: 32px, sm radius, fill-hover on hover; the shown month and year use the selected utility. */
 export const calendarPickerOptionVariants: StaticVariantFn = cva(
-  'flex h-control-lg shrink-0 cursor-default select-none items-center rounded-sm px-10 text-body tabular-nums text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[selected]:selected data-[selected]:hover:bg-surface-inverse',
+  'flex h-control-lg shrink-0 cursor-default select-none items-center rounded-sm px-12 py-4 text-body tabular-nums text-text outline-none transition-control hover:bg-fill-hover focus-visible:focus-ring data-[selected]:selected data-[selected]:hover:bg-surface-inverse',
 );

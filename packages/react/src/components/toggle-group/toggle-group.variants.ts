@@ -1,45 +1,49 @@
 import { cva } from 'class-variance-authority';
-import { blockRadiusClass, type BlockRadius } from '../../lib/common-props.ts';
-import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
+import type { IndicatorShape } from '../../hooks/use-indicator.ts';
+import {
+  concentricInnerRadiusClass,
+  radiusClass,
+  type Radius,
+} from '../../lib/common-props.ts';
+import type { VariantFn } from '../../lib/cva-types.ts';
+
+/** Track treatment: solid (default, recessed bg-bg-sunken track) or ghost (bare trackless). */
+export type ToggleGroupVariant = 'solid' | 'ghost';
 
 type ToggleGroupVariantAxes = {
-  variant?: 'solid' | 'soft' | 'outline' | 'ghost';
+  variant?: ToggleGroupVariant;
   orientation?: 'horizontal' | 'vertical';
-  radius?: BlockRadius;
+  radius?: Radius;
 };
 
-// variant is the track: soft = inset fill + border-subtle hairline; outline = transparent + border hairline; solid = fill-pressed
-// track, no edge; ghost = no fill, no edge. The track is inset, not floating: no shadow axis.
+// variant is the track: solid = recessed bg-bg-sunken track with flat matte bg-surface-raised thumb; ghost = no track.
 // relative and group: a single group draws its sliding thumb in the track (toggleGroupThumb), under the items.
 export const toggleGroupVariants: VariantFn<ToggleGroupVariantAxes> = cva(
   'relative group/toggle-group inline-flex gap-2 p-4',
   {
     variants: {
       variant: {
-        soft: 'bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-        solid: 'bg-fill-pressed',
+        solid: 'bg-bg-sunken',
         ghost: 'bg-transparent',
       },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col' },
-      radius: blockRadiusClass,
+      radius: radiusClass,
     },
-    defaultVariants: { variant: 'soft', orientation: 'horizontal', radius: 'md' },
+    defaultVariants: { variant: 'solid', orientation: 'horizontal', radius: 'md' },
   },
 );
 
-type ToggleGroupItemVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+type ToggleGroupItemVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; radius?: Radius };
 
 export const toggleGroupItem: VariantFn<ToggleGroupItemVariantAxes> = cva(
   [
     // relative: the sliding thumb sits under the items (single groups).
-    'relative inline-grid shrink-0 place-items-center rounded-sm bg-transparent text-text-secondary',
+    'relative inline-grid shrink-0 place-items-center bg-transparent text-text-secondary',
     'transition-control outline-none',
-    // An off item hovers with a fill-hover well inside the track: a text colour change alone is too weak a cue on a 32px icon target.
     'hover:text-text data-[state=off]:hover:bg-fill-hover focus-visible:shadow-focus',
-    // On = the segment thumb (control family): raised fill + control edge.
+    // On = calm matte raised thumb (no floating shadow or bright ring).
     'data-[state=on]:bg-surface-raised data-[state=on]:text-text',
-    'data-[state=on]:shadow-[inset_0_0_0_1px_var(--cs-color-border)] data-[state=on]:focus-visible:shadow-focus',
+    'data-[state=on]:focus-visible:shadow-focus',
     // Disabled is a colour, not opacity: the label takes disabled.text and an on thumb flattens to disabled.fill.
     'disabled:pointer-events-none disabled:text-text-disabled disabled:data-[state=on]:bg-surface-muted disabled:data-[state=on]:text-text-disabled disabled:data-[state=on]:shadow-none',
     // While the thumb slides (data-moving on the group) the on item has no fill of its own and nothing transitions.
@@ -54,22 +58,41 @@ export const toggleGroupItem: VariantFn<ToggleGroupItemVariantAxes> = cva(
         md: 'size-control-lg press',
         lg: 'size-control-xl press',
       },
+      // Concentric inner radius derived from the track's radius (outer minus 4px inset).
+      radius: concentricInnerRadiusClass,
     },
-    defaultVariants: { size: 'md' },
+    defaultVariants: { size: 'md', radius: 'md' },
   },
 );
+
+type ToggleGroupThumbVariantAxes = {
+  shape?: IndicatorShape;
+};
 
 /**
  * The sliding thumb of a single group: the on fill (the control-raised segment thumb), drawn once under the items at the
  * on item's box (--thumb-* from useIndicator). Invisible at rest, where the on item draws its own fill; opaque while the
  * group has data-moving; it stays up until the item's fill is back (the opacity delay). A disabled on item takes the
- * disabled look.
+ * disabled look. shape selects rounded-full / rounded-none explicitly so circular pills and square items skip base.css's
+ * squircle rule.
  */
-export const toggleGroupThumb: StaticVariantFn = cva([
-  'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] opacity-0',
-  '[transition-property:translate,width,height,opacity] ease-snappy',
-  '[transition-duration:var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-instant)]',
-  '[transition-delay:var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-quick)]',
-  'group-data-[moving]/toggle-group:opacity-100 group-data-[moving]/toggle-group:[transition-delay:var(--cs-duration-instant)]',
-  'group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:bg-surface-muted group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:shadow-none',
-]);
+export const toggleGroupThumb: VariantFn<ToggleGroupThumbVariantAxes> = cva(
+  [
+    'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) bg-surface-raised opacity-0',
+    '[transition-property:translate,width,height,opacity] ease-snappy',
+    '[transition-duration:var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-instant)]',
+    '[transition-delay:var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-quick)]',
+    'group-data-[moving]/toggle-group:opacity-100 group-data-[moving]/toggle-group:[transition-delay:var(--cs-duration-instant)]',
+    'group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:bg-surface-muted group-has-[[data-slot=toggle-group-item][data-state=on]:disabled]/toggle-group:shadow-none',
+  ],
+  {
+    variants: {
+      shape: {
+        squircle: 'rounded-(--thumb-r)',
+        full: 'rounded-full',
+        none: 'rounded-none',
+      },
+    },
+    defaultVariants: { shape: 'squircle' },
+  },
+);

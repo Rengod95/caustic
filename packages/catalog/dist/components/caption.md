@@ -42,8 +42,8 @@ The default value is marked with *.
 Captions:
 
 ```tsx
-<div className="grid justify-items-start gap-gap-xs">
-  <span className="text-body font-semibold text-text">Sync</span>
+<div className="grid justify-items-start gap-xs">
+  <span className="text-body font-medium text-text">Sync</span>
   <Caption>Keeps this workspace in step with the server.</Caption>
   <Caption size="sm">Last synced two minutes ago.</Caption>
   <Caption muted>Changes apply after the next restart.</Caption>

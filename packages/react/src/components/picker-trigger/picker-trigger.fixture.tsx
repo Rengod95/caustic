@@ -30,7 +30,7 @@ export const fixture: Fixture = defineFixture({
     'inspector-select': () => (
       <div className="grid w-192 gap-8">
         <PickerTrigger
-          variant="soft"
+          variant="outline"
           trailing={<PickerTriggerChevron kind="dropdown" />}
           aria-label="Horizontal constraint, Left and right"
           leading={<MoveHorizontal />}
@@ -38,7 +38,7 @@ export const fixture: Fixture = defineFixture({
           Left & right
         </PickerTrigger>
         <PickerTrigger
-          variant="soft"
+          variant="outline"
           trailing={<PickerTriggerChevron kind="dropdown" />}
           aria-label="Vertical constraint, Top"
           leading={<MoveVertical />}
@@ -46,7 +46,7 @@ export const fixture: Fixture = defineFixture({
           Top
         </PickerTrigger>
         <PickerTrigger
-          variant="soft"
+          variant="ghost"
           trailing={<PickerTriggerChevron kind="dropdown" />}
           aria-label="Distribution, Packed"
         >

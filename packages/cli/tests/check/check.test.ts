@@ -76,6 +76,39 @@ void describe('caustic check', () => {
     );
   });
 
+  void it('token-literal: exempts CSS grid track templates while still flagging padding, gaps and non-grid widths', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'caustic-check-grid-'));
+    try {
+      const file = join(dir, 'grid.tsx');
+      writeFileSync(
+        file,
+        [
+          'export function Layout() {',
+          '  return (',
+          '    <div className="grid grid-cols-[15rem_1fr] grid-rows-[48px_1fr] min-[900px]:grid-cols-[15.5rem_1fr] @min-[48rem]:grid-rows-[14rem_1fr] [grid-template-columns:14rem_1fr] max-w-page-narrow max-w-page-md max-w-page-lg max-w-page-xl h-shell-header-h top-shell-header-h w-shell-rail w-shell-sidebar-sm w-shell-sidebar-md w-shell-list w-shell-list-lg w-shell-inspector w-shell-toc">',
+          '      <div className="p-[13px] gap-[18px] max-w-[54rem] text-[15px] rounded-[12px] bg-[#ff0000]" />',
+          '    </div>',
+          '  );',
+          '}',
+        ].join('\n'),
+      );
+      const r = await run([file], { cwd: dir, rules: ['token-literal', 'token-unknown-class'] }, catalog);
+      assert.deepEqual(
+        r.findings.map((f) => `${f.rule}:${f.line}:${f.severity}:${f.snippet}`),
+        [
+          'token-literal:4:warning:p-[13px]',
+          'token-literal:4:warning:gap-[18px]',
+          'token-literal:4:warning:max-w-[54rem]',
+          'token-literal:4:error:text-[15px]',
+          'token-literal:4:error:rounded-[12px]',
+          'token-literal:4:error:bg-[#ff0000]',
+        ],
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   void it('token-literal: numeric durations and delays are warnings that name the tokens', async () => {
     const fs = await findings('token-duration.tsx', { rules: ['token-literal'] });
     assert.deepEqual(
@@ -248,6 +281,85 @@ void describe('caustic check', () => {
     assert.deepEqual(await findings('no-caustic.tsx'), []);
   });
 
+  void it('layout-sibling-margin: flags sibling margins and space-x/y; allows 0, auto, negative bleeds, symmetric divider bands', async () => {
+    const fs = await findings('layout-sibling-margin.tsx', { rules: ['layout-sibling-margin'] });
+    assert.deepEqual(
+      fs.map((f) => `${f.line}:${f.severity}:${f.snippet}`),
+      [
+        '7:warning:mt-16',
+        '7:warning:mb-8',
+        '7:warning:ml-4',
+        '7:warning:mr-12',
+        '7:warning:ms-8',
+        '7:warning:me-8',
+        '8:warning:space-x-8',
+        '8:warning:space-y-16',
+        '9:warning:mt-24',
+        '10:warning:mt-24',
+      ],
+    );
+  });
+
+  void it('layout-card-in-card: error when Card or WellCard nests inside Card or WellCard', async () => {
+    const fs = await findings('layout-card-in-card.tsx', { rules: ['layout-card-in-card'] });
+    assert.deepEqual(
+      fs.map((f) => `${f.line}:${f.severity}:${f.snippet}`),
+      [
+        '4:error:<Card>',
+        '12:error:<Card>',
+        '13:error:<WellCard>',
+        '18:error:<Card>',
+        '19:error:<WellCard>',
+      ],
+    );
+    assert.match(fs[0]?.message ?? '', /<Card> is nested inside <Card>/);
+    assert.match(fs[2]?.message ?? '', /<WellCard> is nested inside <Card>/);
+    assert.match(fs[3]?.message ?? '', /<Card> is nested inside <WellCard>/);
+  });
+
+  void it('typo-semibold-banned: flags font-semibold in class strings', async () => {
+    const fs = await findings('typo-semibold-banned.tsx', { rules: ['typo-semibold-banned'] });
+    assert.deepEqual(
+      fs.map((f) => `${f.line}:${f.severity}:${f.snippet}`),
+      ['6:warning:font-semibold', '7:warning:hover:font-semibold'],
+    );
+  });
+
+  void it('typo-raw-measure: flags raw max-w-[Nch] arbitrary measures', async () => {
+    const fs = await findings('typo-raw-measure.tsx', { rules: ['typo-raw-measure'] });
+    assert.deepEqual(
+      fs.map((f) => `${f.line}:${f.severity}:${f.snippet}`),
+      ['6:warning:max-w-[45ch]', '7:warning:max-w-[65ch]', '8:warning:max-w-[72.5ch]'],
+    );
+    assert.match(fs[0]?.fix ?? '', /max-w-measure-narrow/);
+  });
+
+  void it('geometry-depth-double: error when shadow-edge coexists with shadow-sm/md/lg in the same unprefixed state', async () => {
+    const fs = await findings('geometry-depth-double.tsx', { rules: ['geometry-depth-double'] });
+    assert.deepEqual(
+      fs.map((f) => `${f.line}:${f.severity}:${f.snippet}`),
+      [
+        '6:error:shadow-edge shadow-md',
+        '7:error:shadow-edge-strong shadow-lg',
+        '8:error:shadow-edge shadow-sm',
+      ],
+    );
+  });
+
+  void it('compose-multi-primary: warns on 2+ non-danger solid Buttons in the same band; handles conditionals and nested scopes', async () => {
+    const fs = await findings('compose-multi-primary.tsx', { rules: ['compose-multi-primary'] });
+    assert.deepEqual(
+      fs.map((f) => `${f.line}:${f.severity}:${f.snippet}`),
+      [
+        '9:warning:<Button>',
+        '15:warning:<Button variant="solid" tone="info">',
+        '20:warning:<Button variant="solid">',
+        '24:warning:<Button>',
+        '30:warning:<Button>',
+      ],
+    );
+  });
+
   void it('suppression needs a reason and the matching rule', async () => {
     const r = await run([join(fixtures, 'suppression.tsx')], { cwd: fixtures }, catalog);
     assert.deepEqual(
@@ -348,7 +460,7 @@ void describe('caustic check', () => {
     assert.equal(exec('missing.tsx').status, 2);
     const list = exec('--list-rules', '--json');
     assert.equal(list.status, 0);
-    assert.equal(JSON.parse(list.stdout).rules.length, 16);
+    assert.equal(JSON.parse(list.stdout).rules.length, 22);
   });
 
   void it('check() returns the exit code', async (t) => {

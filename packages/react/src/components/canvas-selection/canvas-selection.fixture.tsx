@@ -92,7 +92,7 @@ export const fixture: Fixture = defineFixture({
         <div className="absolute top-(--y) left-(--x) z-10" style={at(452, 112)}>
           <FloatingBar label="Selection actions" size="sm">
             <Button
-              variant="outline"
+              variant="soft"
               radius="full"
               size="xs"
               iconStart={<WandSparkles />}
@@ -114,7 +114,7 @@ export const fixture: Fixture = defineFixture({
         />
         <div className="absolute top-34 right-14 z-20">
           <NumberStepper
-            variant="solid"
+            variant="outline"
             size="xs"
             defaultValue={100}
             min={10}

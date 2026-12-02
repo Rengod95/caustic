@@ -1,4 +1,15 @@
-import { useEffect, useMemo, useState, type ReactNode, type JSX } from 'react';
+import { useEffect, useMemo, useState, type JSX, type ReactNode } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Copy,
+  Maximize2,
+  Moon,
+  RotateCcw,
+  SlidersHorizontal,
+  Sun,
+} from '@caustic-ui/icons';
 import {
   Badge,
   Button,
@@ -15,14 +26,33 @@ import {
   catalog,
   components,
   groupOf,
+  isAgentComponent,
+  isLayoutComponent,
+  isPublicComponent,
   loadFixture,
   loadSource,
+  publicComponentOrder,
   type CatalogComponent,
   type CatalogProp,
   type CatalogSlot,
 } from '../data.ts';
 import { hrefFor } from '../router.ts';
-import { Boundary, Bullets, Chip, Mono, Page, PageHeader, Section, Specimen } from '../ui.tsx';
+import { useSettings, type Theme } from '../settings.tsx';
+import {
+  Boundary,
+  Bullets,
+  Chip,
+  FullscreenOverlay,
+  Mono,
+  Page,
+  PageHeader,
+  Section,
+  Specimen,
+  TocRail,
+  ViewportSwitcher,
+  type TocItem,
+  type ViewportPreset,
+} from '../ui.tsx';
 
 /** Examples are plain functions; calling them inside a component keeps any hooks they use valid. */
 function Call({ fn }: { fn: () => ReactNode }) {
@@ -34,10 +64,74 @@ const frameOf = (fx: Fixture) => fx.frame ?? ((n: ReactNode) => n);
 /** The playground state "no value": the prop is left out, so the component's own default applies. */
 const UNSET = '(unset)';
 
-// ───────────────────────── Root props
-// The playground drives only the main export's own props (catalog props). Each one it passes is a prop that export declares.
+// ───────────────────────── Shared Copy Button & Polar Code Block
 
-/** A root prop typed as a string-literal union: one segmented control or select. */
+function CopyButton({
+  text,
+  label = 'Copy',
+}: {
+  text: string;
+  label?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard blocked */
+    }
+  };
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        void onCopy();
+      }}
+      className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
+    >
+      {copied ? <Check className="size-icon-xs" /> : <Copy className="size-icon-xs" />}
+      <span>{copied ? 'Copied' : label}</span>
+    </button>
+  );
+}
+
+/** Polar-style line-numbered Geist Mono 13px/24px code block. */
+function CodeBlock({ code }: { code: string }) {
+  const lines = code
+    .replace(/\n$/, '')
+    .split('\n')
+    .map((text, index) => ({ lineNo: index + 1, text }));
+  return (
+    <div className="overflow-x-auto rounded-lg bg-surface p-20">
+      <pre className="m-0 font-mono text-code tabular-nums text-text">
+        <code>
+          {lines.map((entry) => (
+            <div key={entry.lineNo} className="flex gap-16">
+              <span
+                aria-hidden="true"
+                className="w-20 flex-none select-none text-right text-text-disabled"
+              >
+                {entry.lineNo}
+              </span>
+              <span
+                className={
+                  entry.text.trimStart().startsWith('//') ? 'text-text-tertiary' : 'text-text'
+                }
+              >
+                {entry.text.length > 0 ? entry.text : '\u00A0'}
+              </span>
+            </div>
+          ))}
+        </code>
+      </pre>
+    </div>
+  );
+}
+
+// ───────────────────────── Root props & Live JSX Generator
+
 type Choice = { name: string; values: string[]; default: string };
 
 const playable = (prop: CatalogProp) => prop.deprecated !== true;
@@ -52,7 +146,6 @@ function choicesOf(entry: CatalogComponent): Choice[] {
   });
 }
 
-/** A root boolean prop: one switch. `asChild` is a rendering switch, not a visual option, so it stays out. */
 function switchesOf(entry: CatalogComponent): { name: string; default: boolean }[] {
   return Object.entries(entry.props).flatMap(([name, p]) =>
     p.type.trim() === 'boolean' && name !== 'asChild' && playable(p)
@@ -61,15 +154,96 @@ function switchesOf(entry: CatalogComponent): { name: string; default: boolean }
   );
 }
 
-/** Events the playground records on the main export: the ones the catalog marks as owned by the root. Events of a part
- *  (Accordion's onOpenChange belongs to Disclosure) are left out, since the root would hand them to a DOM element. */
 function rootEventsOf(entry: CatalogComponent): string[] {
   return Object.entries(entry.events)
     .filter(([, e]) => e.owner === 'root')
     .map(([name]) => name);
 }
 
-// ───────────────────────── Playground
+function buildLiveSnippet(
+  entry: CatalogComponent,
+  choices: Choice[],
+  switches: { name: string; default: boolean }[],
+  values: Record<string, string>,
+  flags: Record<string, boolean>,
+): string {
+  const attrs: string[] = [];
+  for (const c of choices) {
+    const val = values[c.name] ?? c.default;
+    if (val !== UNSET && val !== c.default) {
+      attrs.push(`${c.name}="${val}"`);
+    }
+  }
+  for (const s of switches) {
+    const val = flags[s.name] ?? s.default;
+    if (val !== s.default) {
+      attrs.push(val ? s.name : `${s.name}={false}`);
+    }
+  }
+  const hasChildren = 'children' in entry.props;
+  const openTag =
+    attrs.length === 0
+      ? hasChildren
+        ? `<${entry.name}>${entry.name}</${entry.name}>`
+        : `<${entry.name} />`
+      : attrs.length <= 2
+        ? hasChildren
+          ? `<${entry.name} ${attrs.join(' ')}>${entry.name}</${entry.name}>`
+          : `<${entry.name} ${attrs.join(' ')} />`
+        : hasChildren
+          ? `<${entry.name}\n  ${attrs.join('\n  ')}\n>\n  ${entry.name}\n</${entry.name}>`
+          : `<${entry.name}\n  ${attrs.join('\n  ')}\n/>`;
+
+  return `${entry.import}\n\nexport function Example() {\n  return (\n    ${openTag.replace(/\n/g, '\n    ')}\n  );\n}`;
+}
+
+function formatDefault(value: unknown): string {
+  if (value === undefined) return '—';
+  if (typeof value === 'string') return `"${value}"`;
+  if (typeof value === 'boolean' || typeof value === 'number') return String(value);
+  try {
+    return JSON.stringify(value) ?? '—';
+  } catch {
+    return '—';
+  }
+}
+
+// ───────────────────────── Band 1: Install & Import Strip
+
+function InstallStrip({ entry }: { entry: CatalogComponent }) {
+  const [tab, setTab] = useState<'cli' | 'import'>('cli');
+  const cliCmd = `npx @caustic-ui/cli add ${entry.id}`;
+  const activeText = tab === 'cli' ? cliCmd : entry.import;
+
+  return (
+    <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+      <div className="flex flex-wrap items-center justify-between gap-10 px-12 py-6">
+        <SegmentedControl
+          size="xs"
+          aria-label="Install method"
+          value={tab}
+          onValueChange={(v) => {
+            if (v === 'cli' || v === 'import') setTab(v);
+          }}
+        >
+          <SegmentedControlItem value="cli">CLI</SegmentedControlItem>
+          <SegmentedControlItem value="import">Import</SegmentedControlItem>
+        </SegmentedControl>
+
+        <div className="flex items-center gap-8">
+          <CopyButton text={activeText} />
+          <CopyPrompt id={entry.id} compact />
+        </div>
+      </div>
+
+      <div className="overflow-x-auto rounded-lg bg-surface px-16 py-12">
+        <code className="font-mono text-code text-text">{activeText}</code>
+      </div>
+    </div>
+  );
+}
+
+// ───────────────────────── Band 2: Interactive Double-Bezel Playground
 
 function ChoiceControl({
   choice,
@@ -80,12 +254,10 @@ function ChoiceControl({
   value: string;
   onChange: (v: string) => void;
 }) {
-  const long = choice.values.length > 5 || choice.values.join('').length > 40;
+  const long = choice.values.length > 4 || choice.values.join('').length > 34;
   return (
     <div className="grid min-w-0 gap-6">
-      <span className="font-ui text-caption font-medium uppercase text-text-tertiary">
-        {choice.name}
-      </span>
+      <span className="font-mono text-caption text-text-tertiary">{choice.name}</span>
       {long ? (
         <Select aria-label={choice.name} value={value} onValueChange={onChange}>
           {choice.values.map((v) => (
@@ -114,7 +286,6 @@ function ChoiceControl({
   );
 }
 
-/** Text for a value JSON cannot write: functions, symbols and bigints by their own text, objects by their type tag. */
 const fallbackText = (v: unknown): string =>
   typeof v === 'function' || typeof v === 'symbol' || typeof v === 'bigint'
     ? String(v)
@@ -133,15 +304,26 @@ const brief = (v: unknown): string => {
 };
 
 function Playground({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
+  const { theme: globalTheme } = useSettings();
+  const [stageTheme, setStageTheme] = useState<Theme>(globalTheme);
+  const [mode, setMode] = useState<'preview' | 'code'>('preview');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [viewport, setViewport] = useState<ViewportPreset>('full');
+  const [showControls, setShowControls] = useState(true);
+  const isLayout = isLayoutComponent(entry);
+
   const choices = useMemo(() => choicesOf(entry), [entry]);
   const switches = useMemo(() => switchesOf(entry), [entry]);
   const eventNames = useMemo(() => rootEventsOf(entry), [entry]);
-  const [values, setValues] = useState<Record<string, string>>(() =>
-    Object.fromEntries(choices.map((c) => [c.name, c.default])),
+
+  const initialValues = useMemo(
+    () => Object.fromEntries(choices.map((c) => [c.name, c.default])),
+    [choices],
   );
+  const [values, setValues] = useState<Record<string, string>>(initialValues);
   const [flags, setFlags] = useState<Record<string, boolean>>({});
-  // Each entry gets the next id after the newest one, so ids stay unique while the list only grows at the front.
   const [log, setLog] = useState<{ id: number; text: string }[]>([]);
+
   const recorders = useMemo(
     () =>
       Object.fromEntries(
@@ -161,94 +343,489 @@ function Playground({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
       ),
     [eventNames],
   );
+
   const props: Record<string, unknown> = {
     ...recorders,
     ...Object.fromEntries(Object.entries(values).filter(([, v]) => v !== UNSET)),
     ...flags,
   };
-  if (choices.length === 0 && switches.length === 0 && eventNames.length === 0) {
-    return (
-      <Specimen title="Default">
-        <Boundary label={`${entry.id} playground`}>{frameOf(fx)(fx.render({}))}</Boundary>
-      </Specimen>
-    );
-  }
-  return (
-    <div className="grid min-w-0 gap-12 rounded-lg bg-surface p-12 shadow-[0_0_0_1px_var(--cs-color-border-subtle)] min-[1100px]:grid-cols-[minmax(0,1fr)_16rem]">
-      <div
-        className="canvas-grid relative grid min-h-160 min-w-0 grid-cols-[minmax(0,1fr)] content-center justify-items-start overflow-auto rounded-md p-20"
-        data-testid="playground-stage"
-      >
-        <Boundary key={JSON.stringify([values, flags])} label={`${entry.id} playground`}>
-          {frameOf(fx)(fx.render(props))}
-        </Boundary>
-      </div>
-      <div className="grid min-w-0 content-start gap-14 p-4">
-        {choices.map((c) => (
-          <ChoiceControl
-            key={c.name}
-            choice={c}
-            value={values[c.name] ?? c.default}
-            onChange={(v) => setValues((s) => ({ ...s, [c.name]: v }))}
-          />
-        ))}
-        {switches.length > 0 ? (
-          <div className="grid gap-8">
-            <span className="font-ui text-caption font-medium uppercase text-text-tertiary">
-              Props
-            </span>
-            {switches.map((s) => (
-              <label
-                key={s.name}
-                className="flex items-center justify-between gap-12 font-ui text-body text-text"
-              >
-                <Mono>{s.name}</Mono>
-                <Switch
-                  size="sm"
-                  aria-label={s.name}
-                  checked={flags[s.name] ?? s.default}
-                  onCheckedChange={(v) => setFlags((f) => ({ ...f, [s.name]: v }))}
-                />
-              </label>
-            ))}
-          </div>
-        ) : null}
-        {eventNames.length > 0 ? (
-          <div className="grid gap-6">
-            <div className="flex items-center justify-between">
-              <span className="font-ui text-caption font-medium uppercase text-text-tertiary">
-                Events
-              </span>
-              <Button size="xs" variant="ghost" onClick={() => setLog([])}>
-                Clear
-              </Button>
-            </div>
-            <ol
-              aria-live="polite"
-              className="m-0 grid min-h-56 list-none gap-2 rounded-md bg-bg-sunken p-8 font-mono text-code-sm text-text-secondary"
+
+  const liveCode = useMemo(
+    () => buildLiveSnippet(entry, choices, switches, values, flags),
+    [entry, choices, switches, values, flags],
+  );
+
+  const hasControls = choices.length > 0 || switches.length > 0 || eventNames.length > 0;
+
+  const reset = () => {
+    setValues(initialValues);
+    setFlags({});
+    setLog([]);
+  };
+
+  const renderStageContent = () => (
+    <Boundary key={JSON.stringify([values, flags])} label={`${entry.id} playground`}>
+      {frameOf(fx)(fx.render(props))}
+    </Boundary>
+  );
+
+  const controlsContent = hasControls ? (
+    <>
+      {choices.map((c) => (
+        <ChoiceControl
+          key={c.name}
+          choice={c}
+          value={values[c.name] ?? c.default}
+          onChange={(v) => setValues((s) => ({ ...s, [c.name]: v }))}
+        />
+      ))}
+
+      {switches.length > 0 ? (
+        <div className="grid gap-10 border-t border-border-subtle pt-12">
+          <span className="font-ui text-caption text-text-tertiary">Booleans</span>
+          {switches.map((s) => (
+            <label
+              key={s.name}
+              className="flex cursor-pointer items-center justify-between gap-12 font-ui text-body text-text"
             >
-              {log.length === 0 ? (
-                <li className="text-text-tertiary">Interact with the component.</li>
-              ) : (
-                log.map((item) => (
-                  <li key={item.id} className="break-all">
-                    {item.text}
-                  </li>
-                ))
-              )}
-            </ol>
+              <span className="font-mono text-code-sm text-text-secondary">{s.name}</span>
+              <Switch
+                size="xs"
+                aria-label={s.name}
+                checked={flags[s.name] ?? s.default}
+                onCheckedChange={(v) => setFlags((f) => ({ ...f, [s.name]: v }))}
+              />
+            </label>
+          ))}
+        </div>
+      ) : null}
+
+      {eventNames.length > 0 ? (
+        <div className="grid gap-8 border-t border-border-subtle pt-12">
+          <div className="flex items-center justify-between">
+            <span className="font-ui text-caption text-text-tertiary">Events</span>
+            {log.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setLog([])}
+                className="cursor-pointer font-ui text-caption text-text-tertiary hover:text-text"
+              >
+                Clear
+              </button>
+            ) : null}
           </div>
-        ) : null}
+          <ol
+            aria-live="polite"
+            className="m-0 grid min-h-48 list-none gap-2 rounded-md bg-bg-sunken p-10 font-mono text-code-sm text-text-secondary"
+          >
+            {log.length === 0 ? (
+              <li className="text-text-disabled">Interact to log events</li>
+            ) : (
+              log.map((item) => (
+                <li key={item.id} className="break-all">
+                  {item.text}
+                </li>
+              ))
+            )}
+          </ol>
+        </div>
+      ) : null}
+    </>
+  ) : null;
+
+  const themeToggleBtn = (
+    <button
+      type="button"
+      aria-label="Toggle preview stage theme"
+      onClick={() => setStageTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+      className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
+    >
+      {stageTheme === 'dark' ? (
+        <>
+          <Sun className="size-icon-xs" />
+          <span>Light stage</span>
+        </>
+      ) : (
+        <>
+          <Moon className="size-icon-xs" />
+          <span>Dark stage</span>
+        </>
+      )}
+    </button>
+  );
+
+  const resetBtn = hasControls ? (
+    <button
+      type="button"
+      onClick={reset}
+      className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
+    >
+      <RotateCcw className="size-icon-xs" />
+      <span>Reset</span>
+    </button>
+  ) : null;
+
+  return (
+    <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+      {/* Top double-bezel chrome bar */}
+      <div className="flex flex-wrap items-center justify-between gap-12 px-14 py-8">
+        <SegmentedControl
+          size="xs"
+          aria-label="Playground view"
+          value={mode}
+          onValueChange={(v) => {
+            if (v === 'preview' || v === 'code') setMode(v);
+          }}
+        >
+          <SegmentedControlItem value="preview">Preview</SegmentedControlItem>
+          <SegmentedControlItem value="code">Code</SegmentedControlItem>
+        </SegmentedControl>
+
+        <div className="flex flex-wrap items-center gap-8">
+          {mode === 'preview' ? themeToggleBtn : <CopyButton text={liveCode} />}
+          {resetBtn}
+          <Button
+            size="xs"
+            variant="soft"
+            onClick={() => {
+              setViewport('full');
+              setIsFullscreen(true);
+            }}
+            aria-label="Open playground in fullscreen"
+          >
+            <Maximize2 />
+            <span>Fullscreen</span>
+          </Button>
+        </div>
       </div>
+
+      {mode === 'code' ? (
+        <CodeBlock code={liveCode} />
+      ) : (
+        <div
+          className={`grid min-w-0 gap-4 ${
+            hasControls && !isLayout ? 'min-[1040px]:grid-cols-[minmax(0,1fr)_16rem]' : ''
+          }`}
+        >
+          <div
+            data-theme={stageTheme}
+            data-testid="playground-stage"
+            className={
+              isLayout
+                ? 'relative flex min-h-220 min-w-0 items-stretch justify-start overflow-x-auto rounded-lg bg-bg p-12 text-text'
+                : 'relative flex min-h-220 min-w-0 items-center justify-center overflow-x-auto rounded-lg bg-bg p-32 text-text'
+            }
+          >
+            {isFullscreen ? (
+              <div className="flex min-h-220 w-full items-center justify-center p-24 font-ui text-small text-text-tertiary">
+                Viewing in fullscreen
+              </div>
+            ) : (
+              <div className={isLayout ? 'w-full min-w-0' : 'min-w-0 max-w-full'}>
+                {renderStageContent()}
+              </div>
+            )}
+          </div>
+
+          {hasControls ? (
+            <div
+              className={
+                isLayout
+                  ? 'grid min-w-0 content-start gap-16 rounded-lg bg-surface p-16 min-[900px]:grid-cols-2'
+                  : 'grid min-w-0 content-start gap-16 rounded-lg bg-surface p-16'
+              }
+            >
+              {controlsContent}
+            </div>
+          ) : null}
+        </div>
+      )}
+
+      <FullscreenOverlay
+        open={isFullscreen}
+        onClose={() => setIsFullscreen(false)}
+        title={entry.name}
+        subtitle="Playground"
+        toolbar={
+          <>
+            <SegmentedControl
+              size="xs"
+              aria-label="Fullscreen playground view"
+              value={mode}
+              onValueChange={(v) => {
+                if (v === 'preview' || v === 'code') setMode(v);
+              }}
+            >
+              <SegmentedControlItem value="preview">Preview</SegmentedControlItem>
+              <SegmentedControlItem value="code">Code</SegmentedControlItem>
+            </SegmentedControl>
+            {mode === 'preview' ? (
+              <>
+                <div className="hidden min-[720px]:block">
+                  <ViewportSwitcher value={viewport} onChange={setViewport} />
+                </div>
+                {themeToggleBtn}
+                {hasControls ? (
+                  <Button
+                    size="xs"
+                    variant={showControls ? 'solid' : 'soft'}
+                    aria-pressed={showControls}
+                    onClick={() => setShowControls((v) => !v)}
+                  >
+                    <SlidersHorizontal />
+                    <span>Controls</span>
+                  </Button>
+                ) : null}
+                {resetBtn}
+              </>
+            ) : (
+              <CopyButton text={liveCode} />
+            )}
+          </>
+        }
+      >
+        {mode === 'code' ? (
+          <div className="min-h-0 flex-1 overflow-auto p-24">
+            <div className="mx-auto max-w-page-lg">
+              <CodeBlock code={liveCode} />
+            </div>
+          </div>
+        ) : (
+          <div className="flex min-h-0 flex-1 overflow-hidden">
+            <div className="min-w-0 flex-1 overflow-hidden">
+              {viewport === 'full' ? (
+                <div
+                  data-theme={stageTheme}
+                  className={
+                    isLayout
+                      ? 'docs-fullscreen-layout-stage h-full w-full overflow-auto bg-bg text-text'
+                      : 'flex h-full w-full items-center justify-center overflow-auto bg-bg p-32 text-text'
+                  }
+                >
+                  {renderStageContent()}
+                </div>
+              ) : (
+                <div className="flex h-full w-full justify-center overflow-auto bg-bg-sunken p-24">
+                  <div
+                    data-theme={stageTheme}
+                    style={{ width: `${viewport}px`, maxWidth: '100%' }}
+                    className={
+                      isLayout
+                        ? 'docs-fullscreen-layout-stage h-full shrink-0 overflow-auto rounded-lg border border-border-subtle bg-bg text-text'
+                        : 'flex h-full shrink-0 items-center justify-center overflow-auto rounded-lg border border-border-subtle bg-bg p-32 text-text'
+                    }
+                  >
+                    {renderStageContent()}
+                  </div>
+                </div>
+              )}
+            </div>
+            {hasControls && showControls ? (
+              <aside
+                aria-label="Playground controls"
+                className="hidden w-shell-list shrink-0 overflow-y-auto border-l border-border-subtle bg-surface p-16 min-[900px]:grid min-[900px]:content-start min-[900px]:gap-16"
+              >
+                {controlsContent}
+              </aside>
+            ) : null}
+          </div>
+        )}
+      </FullscreenOverlay>
     </div>
   );
 }
 
-// ───────────────────────── Anatomy
+// ───────────────────────── Band 3: Examples (with Preview | Code toggle when code exists)
+
+function ExampleCard({
+  entryId,
+  title,
+  code,
+  render,
+  isLayout,
+}: {
+  entryId: string;
+  title: string;
+  code: string | undefined;
+  render: () => ReactNode;
+  isLayout: boolean;
+}) {
+  const [view, setView] = useState<'preview' | 'code'>('preview');
+  return (
+    <Specimen
+      title={title}
+      actions={
+        code ? (
+          <div className="flex items-center gap-8">
+            <SegmentedControl
+              size="xs"
+              aria-label={`${title} view`}
+              value={view}
+              onValueChange={(v) => {
+                if (v === 'preview' || v === 'code') setView(v);
+              }}
+            >
+              <SegmentedControlItem value="preview">Preview</SegmentedControlItem>
+              <SegmentedControlItem value="code">Code</SegmentedControlItem>
+            </SegmentedControl>
+            {view === 'code' ? <CopyButton text={code} /> : null}
+          </div>
+        ) : undefined
+      }
+      flush={(view === 'code' && Boolean(code)) || isLayout}
+      fullscreenable={view === 'preview'}
+      fullscreenLayout={isLayout}
+    >
+      {view === 'code' && code ? (
+        <CodeBlock code={code} />
+      ) : (
+        <div className={isLayout ? 'min-w-0 w-full p-12' : 'min-w-0'}>
+          <Boundary label={`${entryId} ${title}`}>
+            <Call fn={render} />
+          </Boundary>
+        </div>
+      )}
+    </Specimen>
+  );
+}
+
+function Examples({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
+  const list = Object.entries(fx.examples);
+  const isLayout = isLayoutComponent(entry);
+  return (
+    <div className="grid min-w-0 gap-20">
+      {list.map(([name, render]) => {
+        const meta = entry.examples.find((e) => e.id === name);
+        return (
+          <ExampleCard
+            key={name}
+            entryId={entry.id}
+            title={meta?.title ?? name}
+            code={meta?.code}
+            render={render}
+            isLayout={isLayout}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+// ───────────────────────── Band 5: API Reference (Props & Events)
+
+function ApiReference({ entry }: { entry: CatalogComponent }) {
+  const [showDeprecated, setShowDeprecated] = useState(false);
+  const allProps = Object.entries(entry.props);
+  const activeProps = allProps.filter(([, p]) => p.deprecated !== true);
+  const deprecatedCount = allProps.length - activeProps.length;
+  const visibleProps = showDeprecated ? allProps : activeProps;
+  const events = Object.entries(entry.events);
+
+  return (
+    <div className="grid min-w-0 gap-24">
+      <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+        <div className="flex items-center justify-between gap-12 px-16 py-8">
+          <span className="font-ui text-small text-text-secondary">
+            Props ({visibleProps.length})
+          </span>
+          {deprecatedCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => setShowDeprecated((s) => !s)}
+              className="cursor-pointer font-ui text-caption text-text-tertiary hover:text-text"
+            >
+              {showDeprecated ? 'Hide deprecated' : `Show ${deprecatedCount} deprecated`}
+            </button>
+          ) : null}
+        </div>
+        <div className="overflow-x-auto rounded-lg bg-surface">
+          <table className="w-full border-collapse text-left font-ui text-body">
+            <thead>
+              <tr className="border-b border-border-subtle text-small text-text-tertiary">
+                <th className="whitespace-nowrap px-16 py-10 font-normal">Prop</th>
+                <th className="whitespace-nowrap px-16 py-10 font-normal">Type</th>
+                <th className="whitespace-nowrap px-16 py-10 font-normal">Default</th>
+                <th className="px-16 py-10 font-normal">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visibleProps.map(([name, prop]) => (
+                <tr key={name} className="border-b border-border-subtle last:border-b-0">
+                  <td className="whitespace-nowrap px-16 py-12 align-top">
+                    <span className="inline-flex items-center gap-6 font-mono text-code-sm text-text">
+                      {name}
+                      {prop.required ? (
+                        <span
+                          title="Required"
+                          className="inline-block size-6 rounded-full bg-text"
+                        />
+                      ) : null}
+                      {prop.deprecated ? (
+                        <Badge size="xs" variant="soft">
+                          deprecated
+                        </Badge>
+                      ) : null}
+                    </span>
+                  </td>
+                  <td className="px-16 py-12 align-top font-mono text-code-sm text-text-secondary">
+                    <span className="break-words">{prop.type}</span>
+                  </td>
+                  <td className="whitespace-nowrap px-16 py-12 align-top font-mono text-code-sm text-text-tertiary">
+                    {formatDefault(prop.default)}
+                  </td>
+                  <td className="min-w-224 px-16 py-12 align-top text-body text-text-secondary">
+                    {prop.description || '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {events.length > 0 ? (
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="px-16 py-8">
+            <span className="font-ui text-small text-text-secondary">
+              Events ({events.length})
+            </span>
+          </div>
+          <div className="overflow-x-auto rounded-lg bg-surface">
+            <table className="w-full border-collapse text-left font-ui text-body">
+              <thead>
+                <tr className="border-b border-border-subtle text-small text-text-tertiary">
+                  <th className="whitespace-nowrap px-16 py-10 font-normal">Event</th>
+                  <th className="whitespace-nowrap px-16 py-10 font-normal">Payload</th>
+                  <th className="px-16 py-10 font-normal">When</th>
+                </tr>
+              </thead>
+              <tbody>
+                {events.map(([name, ev]) => (
+                  <tr key={name} className="border-b border-border-subtle last:border-b-0">
+                    <td className="whitespace-nowrap px-16 py-12 align-top font-mono text-code-sm text-text">
+                      {name}
+                    </td>
+                    <td className="px-16 py-12 align-top font-mono text-code-sm text-text-secondary">
+                      {ev.payload}
+                    </td>
+                    <td className="min-w-224 px-16 py-12 align-top text-body text-text-secondary">
+                      {ev.when}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+// ───────────────────────── Band 6: Anatomy & Composition
 
 type SlotNode = { slot: CatalogSlot; children: SlotNode[] };
 
-/** Nests the data-slots by `parent`. A slot whose parent is missing or unknown sits directly under the root. */
 function slotTree(slots: CatalogSlot[]): SlotNode[] {
   const names = new Set(slots.map((s) => s.slot));
   const parentOf = (s: CatalogSlot) =>
@@ -265,88 +842,33 @@ function slotTree(slots: CatalogSlot[]): SlotNode[] {
 function SlotList({ nodes, nested = false }: { nodes: SlotNode[]; nested?: boolean }) {
   return (
     <ul
-      className={`m-0 grid list-none gap-8 p-0 ${nested ? 'ml-12 border-l border-border pl-16' : ''}`}
+      className={`m-0 grid list-none gap-8 p-0 ${nested ? 'border-l border-border pl-16' : ''}`}
     >
       {nodes.map(({ slot, children }) => (
         <li key={`${slot.slot}-${slot.dataSlot}`} className="grid gap-4">
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-8">
             <Mono>data-slot="{slot.dataSlot}"</Mono>
             <Chip>{slot.el === 'any' ? 'any element' : `<${slot.el}>`}</Chip>
-            {slot.optional ? <Badge variant="outline">optional</Badge> : null}
+            {slot.optional ? (
+              <Badge size="xs" variant="outline">
+                optional
+              </Badge>
+            ) : null}
           </div>
-          {children.length > 0 ? <SlotList nodes={children} nested /> : null}
+          {children.length > 0 ? (
+            <div className="pl-12">
+              <SlotList nodes={children} nested />
+            </div>
+          ) : null}
         </li>
       ))}
     </ul>
   );
 }
 
-// ───────────────────────── Variants & sizes
+// ───────────────────────── Agent Prompt Helper
 
-function Variants({ entry, fx }: { entry: CatalogComponent; fx: Fixture | undefined }) {
-  const choices = choicesOf(entry);
-  const base = Object.fromEntries(
-    choices.filter((c) => c.default !== UNSET).map((c) => [c.name, c.default]),
-  );
-  return (
-    <div className="grid min-w-0 gap-20">
-      {choices.length === 0 ? (
-        <p className="m-0 font-ui text-body text-text-tertiary">No variant props.</p>
-      ) : null}
-      {fx
-        ? choices.map((c) => (
-            <Specimen key={c.name} title={c.name} meta="live">
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] items-start gap-x-16 gap-y-20">
-                {c.values
-                  .filter((v) => v !== UNSET)
-                  .map((v) => (
-                    <div key={v} className="grid min-w-0 content-start gap-6">
-                      <div className="relative min-w-0 overflow-x-auto">
-                        <Boundary label={`${entry.id} ${c.name}=${v}`}>
-                          {frameOf(fx)(fx.render({ ...base, [c.name]: v }))}
-                        </Boundary>
-                      </div>
-                      <span className="font-mono text-code-sm text-text-tertiary">
-                        {c.name}="{v}"
-                      </span>
-                    </div>
-                  ))}
-              </div>
-            </Specimen>
-          ))
-        : null}
-    </div>
-  );
-}
-
-// ───────────────────────── Examples
-
-/** The fixture's own examples (a state row, a labelled box, icon beside text): live, each in its own specimen. */
-function Examples({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
-  const list = Object.entries(fx.examples);
-  return (
-    <div className="grid min-w-0 gap-20">
-      {list.map(([name, render]) => (
-        <Specimen
-          key={name}
-          title={entry.examples.find((e) => e.id === name)?.title ?? name}
-          meta="example"
-        >
-          <div className="min-w-0">
-            <Boundary label={`${entry.id} ${name}`}>
-              <Call fn={render} />
-            </Boundary>
-          </div>
-        </Specimen>
-      ))}
-    </div>
-  );
-}
-
-// ───────────────────────── Agent context: the prompt and the markdown file
-
-/** Builds the same prompt as `caustic prompt <id>` (with the component source) and copies it. */
-function CopyPrompt({ id }: { id: string }) {
+function CopyPrompt({ id, compact = false }: { id: string; compact?: boolean }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const copy = async () => {
     try {
@@ -359,20 +881,37 @@ function CopyPrompt({ id }: { id: string }) {
     }
     window.setTimeout(() => setState('idle'), 2000);
   };
+
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          void copy();
+        }}
+        className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
+      >
+        {state === 'copied' ? <Check className="size-icon-xs" /> : <Copy className="size-icon-xs" />}
+        <span>{state === 'copied' ? 'Prompt copied' : state === 'failed' ? 'Failed' : 'Copy prompt'}</span>
+      </button>
+    );
+  }
+
   return (
-    <div className="flex flex-wrap items-center gap-8">
+    <div className="flex flex-wrap items-center gap-12">
       <Button
-        variant="outline"
+        variant="solid"
         size="sm"
+        radius="full"
         onClick={() => {
           void copy();
         }}
       >
-        {state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy prompt'}
+        {state === 'copied' ? 'Copied prompt' : state === 'failed' ? 'Copy failed' : 'Copy prompt'}
       </Button>
       <a
         href={`./components/${id}.md`}
-        className="font-mono text-code-sm text-text-secondary hover:text-text"
+        className="font-mono text-code-sm text-text-secondary no-underline hover:text-text"
       >
         components/{id}.md
       </a>
@@ -380,14 +919,13 @@ function CopyPrompt({ id }: { id: string }) {
   );
 }
 
-// ───────────────────────── Page
-// Kept small on purpose: the playground and the live variants show the component; anatomy, keyboard and accessibility
-// come from the catalog. "For agents" is the LLM context: when and how to apply the component.
+// ───────────────────────── Main 8-Band Component Page
 
 export function ComponentPage({ id }: { id: string }): JSX.Element {
   const entry = components[id];
   const [fx, setFx] = useState<Fixture | undefined | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+
   useEffect(() => {
     let live = true;
     const load = async () => {
@@ -407,25 +945,32 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
     };
   }, [id]);
 
-  if (!entry)
+  if (!entry) {
     return (
       <Page>
         <PageHeader title="Not found" lead={`There is no component “${id}”.`} />
       </Page>
     );
+  }
 
   const hasKeyboard = Object.keys(entry.keyboard).length > 0;
   const hasPointer = entry.pointer.length > 0;
-  const hasA11y = entry.a11y.notes.length > 0;
-  const sections: { id: string; title: string; show: boolean }[] = [
-    { id: 'playground', title: 'Playground', show: true },
-    { id: 'variants', title: 'Variants & sizes', show: true },
-    { id: 'examples', title: 'Examples', show: !!fx && Object.keys(fx.examples).length > 0 },
-    { id: 'anatomy', title: 'Anatomy', show: entry.slots.length > 0 },
-    { id: 'keyboard', title: 'Keyboard', show: hasKeyboard || hasPointer },
-    { id: 'accessibility', title: 'Accessibility', show: hasA11y },
-    { id: 'agents', title: 'For agents', show: true },
-  ].filter((s) => s.show);
+  const hasA11y = entry.a11y.notes.length > 0 || entry.a11y.labelRequired;
+  const hasAccessibilityBand = hasKeyboard || hasPointer || hasA11y;
+  const publicUsedBy = entry.usedBy.filter((u) => isPublicComponent(u));
+  const hasAnatomyBand = entry.slots.length > 0 || publicUsedBy.length > 0;
+  const hasPropsOrEvents =
+    Object.keys(entry.props).length > 0 || Object.keys(entry.events).length > 0;
+  const hasExamples = Boolean(fx && Object.keys(fx.examples).length > 0);
+
+  const tocItems: TocItem[] = [
+    { id: 'playground', title: 'Playground' },
+    ...(hasExamples ? [{ id: 'examples', title: 'Examples' }] : []),
+    ...(hasPropsOrEvents ? [{ id: 'api', title: 'API Reference' }] : []),
+    ...(hasAnatomyBand ? [{ id: 'anatomy', title: 'Anatomy' }] : []),
+    ...(hasAccessibilityBand ? [{ id: 'accessibility', title: 'Accessibility' }] : []),
+    { id: 'agents', title: 'For agents' },
+  ];
 
   const keyboard = Object.entries(entry.keyboard);
   const tree = slotTree(entry.slots);
@@ -436,40 +981,62 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
         .filter(Boolean)
     : [];
   const loading = fx === null;
+
+  const orderIndex = publicComponentOrder.findIndex((c) => c.id === entry.id);
+  const prevComp = orderIndex > 0 ? publicComponentOrder[orderIndex - 1] : undefined;
+  const nextComp =
+    orderIndex >= 0 && orderIndex < publicComponentOrder.length - 1
+      ? publicComponentOrder[orderIndex + 1]
+      : undefined;
+
   return (
-    <Page>
-      <PageHeader
-        eyebrow={
-          <>
-            <a href={hrefFor.home} className="text-text-tertiary hover:text-text">
-              Docs
-            </a>
-            <span aria-hidden>/</span>
-            <span>{groupOf(entry)}</span>
-          </>
-        }
-        title={entry.name}
-        lead={entry.intent}
-      />
+    <Page
+      aside={
+        <TocRail
+          items={tocItems}
+          footer={
+            <div className="grid gap-8">
+              <span className="font-ui text-caption text-text-tertiary">Quick actions</span>
+              <CopyPrompt id={id} compact />
+            </div>
+          }
+        />
+      }
+    >
+      {/* Band 1: Editorial Header + 1-Click Install/Import Bar */}
+      <div className="grid gap-24">
+        <PageHeader
+          eyebrow={
+            <>
+              <a href={hrefFor.home} className="text-text-tertiary no-underline hover:text-text">
+                Docs
+              </a>
+              <span aria-hidden>/</span>
+              <span>{groupOf(entry)}</span>
+              {isAgentComponent(entry) ? (
+                <span className="rounded-full bg-surface px-8 py-2 font-mono text-caption text-text-tertiary">
+                  Preview
+                </span>
+              ) : null}
+            </>
+          }
+          title={entry.name}
+          lead={entry.intent}
+        />
 
-      <nav aria-label="On this page" className="-mt-16 flex gap-4 overflow-x-auto">
-        {sections.map((s) => (
-          <Button
-            key={s.id}
-            variant="ghost"
-            size="sm"
-            onClick={() => document.querySelector(`[data-section="${s.id}"]`)?.scrollIntoView()}
-          >
-            {s.title}
-          </Button>
-        ))}
-      </nav>
+        <InstallStrip entry={entry} />
+      </div>
 
+      {/* Band 2: Interactive Double-Bezel Playground */}
       <Section id="playground" title="Playground">
         {loading ? (
-          <p className="m-0 font-ui text-body text-text-tertiary">Loading…</p>
+          <div className="rounded-xl bg-bg-sunken p-4">
+            <div className="flex min-h-220 items-center justify-center rounded-lg bg-surface text-body text-text-tertiary">
+              Loading specimen…
+            </div>
+          </div>
         ) : fx ? (
-          <Playground entry={entry} fx={fx} />
+          <Playground key={entry.id} entry={entry} fx={fx} />
         ) : (
           <p role="alert" className="m-0 font-ui text-body text-danger-text">
             No fixture found for {id}
@@ -478,94 +1045,127 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
         )}
       </Section>
 
-      <Section id="variants" title="Variants & sizes">
-        <Variants entry={entry} fx={fx ?? undefined} />
-      </Section>
-
+      {/* Band 3: Examples */}
       {fx && Object.keys(fx.examples).length > 0 ? (
         <Section id="examples" title="Examples">
           <Examples entry={entry} fx={fx} />
         </Section>
       ) : null}
 
-      {entry.slots.length > 0 ? (
-        <Section id="anatomy" title="Anatomy">
-          <div className="rounded-md bg-surface p-16 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
-            <SlotList nodes={tree} />
-          </div>
+      {/* Band 5: API Reference (Props & Events) */}
+      {hasPropsOrEvents ? (
+        <Section
+          id="api"
+          title="API Reference"
+          description="Root props and events derived directly from the component source."
+        >
+          <ApiReference entry={entry} />
         </Section>
       ) : null}
 
-      {hasKeyboard || hasPointer ? (
-        <Section id="keyboard" title="Keyboard">
-          {hasKeyboard ? (
-            <dl className="m-0 grid gap-6">
-              {keyboard.map(([k, action]) => (
-                <div
-                  key={k}
-                  className="grid items-center gap-x-16 gap-y-4 border-b border-border-subtle py-6 min-[700px]:grid-cols-[14rem_1fr]"
-                >
-                  <dt className="flex flex-wrap items-center gap-4">
-                    {k.split('+').map((part, i) => (
-                      <span key={part.trim()} className="inline-flex items-center gap-4">
-                        {i > 0 ? <span className="text-text-tertiary">+</span> : null}
-                        <Kbd>{part.trim()}</Kbd>
-                      </span>
-                    ))}
-                  </dt>
-                  <dd className="m-0 font-ui text-body text-text-secondary">{action}</dd>
-                </div>
-              ))}
-            </dl>
+      {/* Band 6: Anatomy & Composition */}
+      {hasAnatomyBand ? (
+        <Section id="anatomy" title="Anatomy & composition">
+          {entry.slots.length > 0 ? (
+            <div className="rounded-lg bg-surface p-20">
+              <SlotList nodes={tree} />
+            </div>
           ) : null}
+
+          {publicUsedBy.length > 0 ? (
+            <div className="grid gap-10">
+              <span className="font-ui text-small text-text-tertiary">Used by</span>
+              <div className="flex flex-wrap gap-8">
+                {publicUsedBy.map((uid) => {
+                  const target = components[uid];
+                  return (
+                    <a
+                      key={uid}
+                      href={hrefFor.component(uid)}
+                      className="rounded-full bg-surface px-12 py-6 font-ui text-small text-text-secondary no-underline transition-colors duration-quick hover:bg-surface-raised hover:text-text"
+                    >
+                      {target?.name ?? uid}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+        </Section>
+      ) : null}
+
+      {/* Band 7: Accessibility & Keyboard */}
+      {hasAccessibilityBand ? (
+        <Section id="accessibility" title="Accessibility & keyboard">
+          {hasKeyboard ? (
+            <div className="rounded-lg bg-surface px-20 py-8">
+              <dl className="m-0 grid">
+                {keyboard.map(([k, action]) => (
+                  <div
+                    key={k}
+                    className="grid items-center gap-x-16 gap-y-4 border-b border-border-subtle py-10 last:border-b-0 min-[700px]:grid-cols-[14rem_1fr]"
+                  >
+                    <dt className="flex flex-wrap items-center gap-4">
+                      {k.split('+').map((part, i) => (
+                        <span key={part.trim()} className="inline-flex items-center gap-4">
+                          {i > 0 ? <span className="text-text-tertiary">+</span> : null}
+                          <Kbd>{part.trim()}</Kbd>
+                        </span>
+                      ))}
+                    </dt>
+                    <dd className="m-0 font-ui text-body text-text-secondary">{action}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ) : null}
+
           {hasPointer ? (
-            <div className="grid gap-8">
-              <span className="font-ui text-caption font-medium uppercase text-text-tertiary">
-                Pointer
-              </span>
+            <div className="grid gap-10">
+              <span className="font-ui text-small text-text-tertiary">Pointer</span>
               <Bullets items={entry.pointer} />
             </div>
           ) : null}
-        </Section>
-      ) : null}
 
-      {hasA11y ? (
-        <Section id="accessibility" title="Accessibility">
-          {entry.a11y.labelRequired ? (
-            <div>
-              <Badge variant="outline">label required</Badge>
+          {hasA11y ? (
+            <div className="grid gap-10">
+              <div className="flex items-center gap-10">
+                <span className="font-ui text-small text-text-tertiary">Accessibility</span>
+                {entry.a11y.labelRequired ? (
+                  <Badge size="xs" variant="outline">
+                    label required
+                  </Badge>
+                ) : null}
+              </div>
+              {entry.a11y.notes.length > 0 ? <Bullets items={entry.a11y.notes} /> : null}
             </div>
           ) : null}
-          <Bullets items={entry.a11y.notes} />
         </Section>
       ) : null}
 
+      {/* Band 8: For Agents & Prev/Next Footer */}
       <Section
         id="agents"
         title="For agents"
-        description="When to use it, which variant fits which situation, and what to use instead. Injected into agent context."
+        description="Usage guidance and agent context injected by the Caustic CLI."
       >
         <CopyPrompt id={id} />
-        <p className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">
-          Install it with <Mono>{entry.import}</Mono> or copy the source with{' '}
-          <Mono>{`npx @caustic-ui/cli add ${id}`}</Mono>. The prompt holds both paths, the rules for
-          fitting it in, what not to change, the checks and the source.
-        </p>
+
         {entry.guidance.length > 0 ? (
           <Bullets items={entry.guidance} />
         ) : (
           <p className="m-0 font-ui text-body text-text-tertiary">No guidance written yet.</p>
         )}
+
         {details.map((p) => (
-          <p key={p} className="m-0 max-w-[70ch] font-ui text-body text-text-secondary">
+          <p key={p} className="m-0 max-w-measure-prose font-ui text-body text-text-secondary text-pretty">
             {p}
           </p>
         ))}
+
         {entry.keywords.length > 0 ? (
-          <div className="grid gap-8">
-            <span className="font-ui text-caption font-medium uppercase text-text-tertiary">
-              Keywords
-            </span>
+          <div className="grid gap-8 pt-4">
+            <span className="font-ui text-small text-text-tertiary">Keywords</span>
             <div className="flex flex-wrap gap-6">
               {entry.keywords.map((k) => (
                 <Chip key={k}>{k}</Chip>
@@ -574,6 +1174,45 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
           </div>
         ) : null}
       </Section>
+
+      {prevComp || nextComp ? (
+        <nav
+          aria-label="Component pagination"
+          className="grid grid-cols-1 gap-12 border-t border-border-subtle pt-28 min-[640px]:grid-cols-2"
+        >
+          {prevComp ? (
+            <a
+              href={hrefFor.component(prevComp.id)}
+              className="group grid gap-6 rounded-lg bg-surface p-20 no-underline transition-colors duration-quick hover:bg-surface-raised"
+            >
+              <span className="inline-flex items-center gap-6 text-small text-text-tertiary">
+                <ArrowLeft className="size-icon-xs" />
+                <span>Previous</span>
+              </span>
+              <span className="text-title font-normal text-text">{prevComp.name}</span>
+              <span className="text-small text-text-secondary">{groupOf(prevComp)}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextComp ? (
+            <a
+              href={hrefFor.component(nextComp.id)}
+              className="group grid justify-items-end gap-6 rounded-lg bg-surface p-20 text-right no-underline transition-colors duration-quick hover:bg-surface-raised"
+            >
+              <span className="inline-flex items-center gap-6 text-small text-text-tertiary">
+                <span>Next</span>
+                <ArrowRight className="size-icon-xs" />
+              </span>
+              <span className="text-title font-normal text-text">{nextComp.name}</span>
+              <span className="text-small text-text-secondary">{groupOf(nextComp)}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      ) : null}
     </Page>
   );
 }

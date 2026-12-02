@@ -2,7 +2,7 @@
 import { Check, CircleAlert, TriangleAlert } from '../../icons/index.ts';
 import { useId, useMemo, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Variant } from '../../lib/common-props.ts';
+import type { FieldVariant } from '../../lib/field-face.ts';
 import { FieldContext } from './field-context.ts';
 import {
   fieldHintVariants,
@@ -34,8 +34,8 @@ interface FieldBaseProps extends Omit<ComponentProps<'div'>, 'children'> {
   /** Control id; generated when omitted. */
   controlId?: string;
   children?: ReactNode;
-  /** Face of the control inside the field: solid, subtle, soft, outline or ghost. An Input, Textarea, Select or NumberField without its own variant takes it; the hint and messages do not change. Unset = each control's own default. */
-  variant?: Variant | undefined;
+  /** Face of the control inside the field: outline (default matte field) or ghost (bare inline field). Unset = each control's own default. */
+  variant?: FieldVariant | undefined;
   /** Size of the whole field: the gap and label type (xs and sm use the caption label, md and lg the body label) and the control inside (an Input, Textarea, Select, NumberField... without its own size takes it). Unset = each control keeps its default size. */
   size?: FieldSize | undefined;
 }
@@ -214,7 +214,7 @@ function marks(required: boolean, optional: boolean, optionalLabel: string | und
         <span
           data-slot="field-required-mark"
           aria-hidden
-          className="text-small font-semibold text-danger-text"
+          className="text-small font-medium text-danger-text"
         >
           *
         </span>

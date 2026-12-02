@@ -79,7 +79,7 @@ export const entry: CatalogEntryInput = defineEntry({
     defaultMonthPickerOpen: 'Open the month/year picker on mount, for docs and tests.',
     shortcuts:
       'true = Today, Next 7 days (today through today + 6), This month (first to last day). false hides the footer.',
-    variant: 'Panel emphasis (solid = thick glass).',
+    variant: 'Panel emphasis: solid (default, matte raised surface) or ghost (bare inline grid).',
     radius: 'Panel radius. Unset keeps 2xl.',
     shadow: 'Panel elevation. Unset keeps 4.',
     size: 'Day cell height and type: xs 28 / ui-sm, sm 32 / ui-sm, md 36 / ui, lg 40 / ui-lg.',
@@ -94,7 +94,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'The panel: solid = thick glass with elevation 4; soft = the tint (neutral.tint or the tone tint); outline = no fill and a 1px tone border; ghost = no panel and no elevation (inline in a host surface).',
+      'The panel: solid (default) = matte bg-surface-raised floating panel with quiet border-subtle hairline; ghost = bare inline grid with no panel or elevation.',
     radius: 'Panel radius; default 2xl.',
     shadow: 'Panel elevation; default 4 (the floating glass).',
   },

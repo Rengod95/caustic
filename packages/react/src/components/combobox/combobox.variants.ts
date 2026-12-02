@@ -13,15 +13,16 @@ type ComboboxVariantAxes = { mode?: 'inline' | 'popup'; size?: 'xs' | 'sm' | 'md
  * (font picker; the gap steps with the size: xs 8, sm 12). Floating, the root holds only the trigger.
  */
 export const comboboxVariants: VariantFn<ComboboxVariantAxes> = cva(
-  'grid min-w-0 gap-6 outline-none',
+  'grid min-w-0 gap-8 outline-none',
   {
     variants: {
-      mode: { inline: '', popup: 'gap-14' },
+      mode: { inline: '', popup: 'gap-12' },
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
       { mode: 'popup', size: 'xs', className: 'gap-8' },
       { mode: 'popup', size: 'sm', className: 'gap-12' },
+      { mode: 'popup', size: 'lg', className: 'gap-16' },
     ],
     defaultVariants: { mode: 'inline', size: 'md' },
   },
@@ -31,17 +32,13 @@ type ComboboxListboxVariantAxes = { mode?: 'inline' | 'popup'; grouped?: boolean
 
 /**
  * The listbox. inline mode: it is the menu surface itself (applied in the component), follows the input width and
- * scrolls past 220px. popup mode: a plain block inside the panel. Rows are 2px apart (owner 2026-10-27 / 10-28, font
- * picker and model menu: rows never touch, so a hovered row and the inverted chosen row stay separate). Ungrouped in a
- * panel it sits 8px under the search (4px search margin + 4px here; owner 2026-10-27, font picker); grouped, the heading
- * margin gives the space (model menu).
+ * scrolls past 220px. popup mode: a plain block inside the panel. Spacing above the list comes from the panel's flex gap.
  */
 export const comboboxListboxVariants: VariantFn<ComboboxListboxVariantAxes> = cva('grid min-w-0', {
   variants: {
     mode: { inline: 'max-h-listbox-max overflow-y-auto', popup: '' },
     grouped: { true: 'gap-4', false: 'gap-4' },
   },
-  compoundVariants: [{ mode: 'popup', grouped: false, className: 'mt-4' }],
   defaultVariants: { mode: 'inline', grouped: false },
 });
 
@@ -58,6 +55,7 @@ export const comboboxGroupVariants: StaticVariantFn = cva('grid gap-4');
 export const comboboxOptionVariants: StaticVariantFn = cva([
   // Height, padding and gap come from the option row scale (menuItemVariants size = optionRowSize); the row grows from its
   // min-height with two-line content. Selected is the same fill-selected as Menu and Select.
+  'px-12 py-4',
   'data-[selected]:not-data-[disabled]:bg-fill-selected',
   'data-[selected]:not-data-[disabled]:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))] data-[selected]:not-data-[disabled]:data-[highlighted]:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
   'data-[disabled]:data-[selected]:bg-surface-muted',
@@ -86,14 +84,14 @@ type ComboboxCheckVariantAxes = { end?: boolean };
 export const comboboxCheckVariants: VariantFn<ComboboxCheckVariantAxes> = cva(
   'inline-flex shrink-0 items-center text-text-secondary group-data-[disabled]:text-text-disabled [&_svg]:size-icon-sm',
   {
-    variants: { end: { true: 'ml-auto', false: '' } },
+    variants: { end: { true: 'ms-auto', false: '' } },
     defaultVariants: { end: true },
   },
 );
 
 /** Right-aligned type or hint (color, dimension). Tertiary; secondary on the chosen option, and never on a disabled one. */
 export const comboboxMetaVariants: StaticVariantFn = cva(
-  'ml-auto shrink-0 text-caption text-text-tertiary group-data-[selected]:not-group-data-[disabled]:text-text-secondary',
+  'ms-auto shrink-0 text-caption tabular-nums text-text-tertiary group-data-[selected]:not-group-data-[disabled]:text-text-secondary',
 );
 
 /** Trailing badge (Project, Missing) of an option that is not chosen; the check takes its place on the chosen one. */
@@ -102,7 +100,7 @@ export const comboboxBadgeVariants: StaticVariantFn = cva('inline-flex shrink-0 
 type ComboboxEmptyVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const comboboxEmptyVariants: VariantFn<ComboboxEmptyVariantAxes> = cva(
-  'flex items-center text-body text-text-tertiary',
+  'flex items-center px-12 text-body text-pretty text-text-tertiary',
   {
     variants: { size: optionRowSize },
     defaultVariants: { size: 'md' },
@@ -113,11 +111,10 @@ type ComboboxPanelVariantAxes = { inline?: boolean };
 
 /**
  * popup mode: the panel is the Menu surface (raised face, md corner, shadow md by default) holding the search, the listbox
- * and the footer. A column flex, so the search and listbox margins add up. The panel is as wide as the trigger. In place it centres in its column and shrinks with it; floating it scrolls within
- * the available height.
+ * and the footer. Parent gap owns the separation between search, listbox and footer. The panel is as wide as the trigger.
  */
 export const comboboxPanelVariants: VariantFn<ComboboxPanelVariantAxes> = cva(
-  'flex min-w-0 flex-col',
+  'flex min-w-0 flex-col gap-8 p-4',
   {
     variants: {
       // The panel is as wide as the trigger. In place there is no Radix trigger variable: it follows the width of the combobox, which is the trigger's.
@@ -132,8 +129,8 @@ export const comboboxPanelVariants: VariantFn<ComboboxPanelVariantAxes> = cva(
   },
 );
 
-/** The search Input wrapper, 4px above the list. */
-export const comboboxSearchVariants: StaticVariantFn = cva('mb-4 text-body');
+/** The search Input wrapper inside the popup panel (spaced by the panel's flex gap). */
+export const comboboxSearchVariants: StaticVariantFn = cva('text-body');
 
 /** Footer rows after the listbox, 2px apart and 2px under it. */
 export const comboboxFooterVariants: StaticVariantFn = cva('grid gap-4');
@@ -174,5 +171,5 @@ export const comboboxRowLabelVariants: VariantFn<ComboboxRowLabelVariantAxes> = 
  * disabled option.
  */
 export const comboboxTileVariants: StaticVariantFn = cva(
-  'inline-grid size-check shrink-0 place-items-center rounded-sm bg-fill-pressed text-caption font-semibold text-text-secondary group-data-[disabled]:bg-surface-muted group-data-[disabled]:text-text-disabled [&_svg]:size-icon-xs',
+  'inline-grid size-check shrink-0 place-items-center rounded-sm bg-surface-muted text-caption font-medium text-text-secondary group-data-[disabled]:bg-surface-muted group-data-[disabled]:text-text-disabled [&_svg]:size-icon-xs',
 );

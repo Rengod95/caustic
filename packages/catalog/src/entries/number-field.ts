@@ -42,7 +42,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     variant:
-      'Field emphasis. soft (default): muted background. subtle: soft background with a tone-colored edge. solid: raised surface with a border edge. outline: surface background with an edge. ghost: no background or edge until hover.',
+      'Field emphasis: outline (default matte surface with subtle edge crispening on hover/focus) or ghost (bare inline field).',
     size: 'Field height 32, 36, 40 or 44 for xs, sm, md or lg. Same sizes as Input. md is the default. Text: xs is small, sm and md are body text, lg is prose.',
     parse:
       'Replaces the format parser (text to value; null = syntax error). Blank text is handled before it (empty).',
@@ -81,6 +81,6 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Field emphasis, the same family as Input. soft (default): muted background (surface-muted, as Input soft). A status tone tints the background. No edge. subtle: soft background with a 1px inside edge in the tone (neutral uses the border color), for a soft background that needs a boundary, such as on a grey or tinted surface or beside other soft fields. solid: raised surface with a border edge (with a tone, the edge takes that tone). outline: surface background with a 1px edge. ghost: no background or edge until hover. A tone has no effect.',
+      'Field emphasis, the same family as Input. outline (default): matte surface background with a quiet border-subtle resting edge crispening on hover/focus; ghost: bare inline field with fill-hover.',
   },
 });

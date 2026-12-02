@@ -383,7 +383,7 @@ export function TextProperties({
           </Select>
         ) : (
           <PickerTrigger
-            variant="soft"
+            variant="outline"
             trailing={<PickerTriggerChevron kind="dropdown" />}
             data-slot="text-properties-weight"
             aria-label={labels.weight}
@@ -531,7 +531,7 @@ export function TextProperties({
         <div data-slot="text-properties-italic-row" className={textPropertiesRowVariants()}>
           <Button
             data-slot="text-properties-italic"
-            variant="outline"
+            variant="soft"
             size="xs"
             aria-pressed={isMixed('italic') ? 'mixed' : v.italic}
             disabled={isDisabled('italic')}

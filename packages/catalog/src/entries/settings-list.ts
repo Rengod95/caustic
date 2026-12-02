@@ -66,7 +66,7 @@ export const entry: CatalogEntryInput = defineEntry({
     notes: 'SettingsNote items below the row, 4px apart.',
     children:
       'SettingsList: SettingsRow, SettingsNote or any node (a list, an empty state). SettingsRow: the control. SettingsNote: the note text.',
-    variant: 'SettingsList: surface emphasis, outline by default.',
+    variant: 'SettingsList: surface emphasis, surface by default.',
     radius: 'SettingsList: corner of the surface, md by default.',
     gap: 'SettingsList: space between the rows; auto keeps the dividers.',
     size: 'SettingsList: size of the rows, passed to them by context. SettingsRow: overrides the list size for that row.',
@@ -79,7 +79,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Surface emphasis, strongest first. outline (default): the surface fill with a 1px border-subtle hairline (hued: the tone edge). subtle: the soft face with a 1px inside edge (neutral: border). soft: the soft face (neutral: surface-muted), no edge. solid: the surface, no edge (hued: the tone edge). ghost: no face and no edge; the row dividers stay.',
+      'Surface emphasis. surface (default): borderless matte bg-surface card with quiet border-subtle row dividers. ghost: bare transparent rows (row dividers stay).',
     radius:
       'Corner radius of the surface (a container takes no full corner). Unset keeps md, the List corner.',
     gap: 'Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',

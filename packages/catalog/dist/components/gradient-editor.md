@@ -82,7 +82,7 @@ The default value is marked with *.
 - `selected`: `number`. Controlled index of the selected stop.
 - `showTypeSwitch`: `boolean`, default `true`. true (default) shows the Linear / Radial / Angular switch. false hides it. Pick the paint type in a select above the editor instead; that select can also offer Diamond.
 - `value`: `GradientEditorValue`. Controlled gradient. start and end are percentages of the preview box; stops are position 0–100 and a CSS color.
-- `variant`: `'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'`, default `outline`. Style of every inner field (see variants). The same styles apply to NumberField and Input.
+- `variant`: `'outline' | 'ghost'`, default `outline`. Style of every inner field (see variants). The same styles apply to NumberField and Input.
 
 ## Events
 

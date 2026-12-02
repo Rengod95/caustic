@@ -26,7 +26,7 @@ export interface DisclosureProps {
 }
 
 /**
- * One bare folding section: a ghost Accordion with a single item, the chevron before the title and a count after it.
+ * One bare folding section: a single-item Accordion with the chevron before the title and a count after it.
  * Use it for "advanced" fields, a group of rows or a thinking block that the person can fold.
  */
 export function Disclosure({
@@ -47,7 +47,7 @@ export function Disclosure({
     <Accordion
       type="single"
       collapsible
-      variant="ghost"
+      variant="flush"
       size={size}
       radius={radius}
       disabled={disabled ?? false}
@@ -57,7 +57,7 @@ export function Disclosure({
         : { defaultValue: defaultOpen ? 'item' : '' })}
       onValueChange={(next) => onOpenChange?.(next === 'item')}
     >
-      <AccordionItem value="item">
+      <AccordionItem value="item" className="border-b-0">
         <AccordionTrigger
           chevron="start"
           icon={icon}

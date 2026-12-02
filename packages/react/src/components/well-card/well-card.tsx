@@ -13,20 +13,20 @@ import {
 } from './well-card.variants.ts';
 
 export interface WellCardProps extends ComponentProps<'div'> {
-  /** The two surfaces: surface (default, the shell is the surface and the panel sunken), soft (the shell sunken and the panel the surface) or outline (an edge on the shell, the panel sunken). */
+  /** Shell appearance: surface (default, recessed bg-bg-sunken shell with hairline) or outline (transparent shell with hairline), both framing a matte bg-surface panel. */
   variant?: WellCardVariant;
-  /** Corner radius of the shell: none, xs, sm, md (default), lg or xl. The panel radius follows it (shell radius less the bezel). */
+  /** Corner radius of the shell: none, xs, sm, md, lg (default) or xl. The panel radius follows it (shell radius less the bezel). */
   radius?: BlockRadius;
-  /** Elevation: none (default, the shell keeps its line), sm, md or lg. */
+  /** Elevation: none (default), sm, md or lg. */
   shadow?: Shadow;
   /** Bezel, paddings and type together: xs, sm, md (default), lg. */
   size?: WellCardSize;
 }
 
 /**
- * The double bezel: a shell with a WellCardPanel inside that holds the content (a figure, a chart, a list of rows). The
- * shell and the panel take opposite faces (variant). The title and the footer sit on the shell, around the panel. Use it
- * for one figure or one short list that should read as a well; use Card for general content.
+ * The double bezel: a recessed outer shell with a WellCardPanel inside that holds the content (a figure, a chart, a list of rows).
+ * The title and the footer sit on the shell, around the matte inner panel. Use it
+ * for one figure or one short list that should read as a nested shell; use Card for general content.
  */
 export function WellCard({
   variant,
@@ -44,7 +44,7 @@ export function WellCard({
       data-variant={v}
       data-size={s}
       className={cn(
-        wellCardVariants({ variant: v, radius: radius ?? 'md', shadow: shadow ?? 'none', size: s }),
+        wellCardVariants({ variant: v, radius: radius ?? 'lg', shadow: shadow ?? 'none', size: s }),
         className,
       )}
       {...props}

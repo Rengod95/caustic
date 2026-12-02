@@ -1,8 +1,6 @@
 # @caustic-ui/cli
 
-`@caustic-ui/cli` answers the questions that come up while building UI with `@caustic-ui/react`: which component fits a need,
-what its API is, which token utilities exist, and whether code follows the tokens and the component API. It reads the catalog shipped
-in `@caustic-ui/catalog`, so it works offline and returns only what the catalog defines.
+`@caustic-ui/cli` prevents AI UI drift and gives teams full ownership of `@caustic-ui/react` source files. It installs the offline agent skill and catalog (`init`), plans layouts before JSX is written (`plan`), serves live component context (`mcp`), copies diffable source files (`add` / `diff` / `update`), and catches design or accessibility violations offline (`check`).
 
 ## Install
 
@@ -32,10 +30,13 @@ Every command takes `--json`, which writes structured output to stdout. Text out
 | `npx @caustic-ui/cli plan "<requirement>"` | A screen composition for a requirement: a recipe, its components with their roles, install commands and prompts. |
 | `npx @caustic-ui/cli info` | Installed versions, catalog digest, token count and the installed skill. |
 | `npx @caustic-ui/cli docs <guide\|tokens\|design\|llms\|llms-full>` | A bundled document as plain text. `llms` and `llms-full` are the agent-facing references. |
+| `npx @caustic-ui/cli grammar [domain]` | Prints machine-readable Design Grammar v2 domains (`boundary`, `spatial`, `sizing`, `typography`, `geometry`, `composition`, `pagePolicies`). |
 | `npx @caustic-ui/cli check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]` | Checks code against the tokens and the component API. `--rules` runs only the named rules, `--github` prints GitHub annotations, `--advisory` also shows advisory findings, and `--list-rules` lists every rule. Rules and files listed as `ignoreRules` and `ignoreFiles` in `.caustic/config.json` are skipped. |
 | `npx @caustic-ui/cli init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]` | Writes `caustic.json`, which records the component folder, import alias, stylesheet entry and registry, and installs the agent skill into `.claude/skills/caustic`. `--dir` changes the skill folder, `--no-skill` skips the skill, and `--force` rewrites an existing `caustic.json`. |
 | `npx @caustic-ui/cli init --client claude\|agents\|cursor [--dry-run]` | Writes or refreshes the Caustic block in `CLAUDE.md`, `AGENTS.md` or `.cursor/rules/caustic.mdc`. For `claude` and `cursor`, also adds the `caustic` MCP server to `.mcp.json` or `.cursor/mcp.json`. Only the text between the Caustic markers is replaced, and other entries stay. `--dry-run` prints the diff instead of writing. |
-| `npx @caustic-ui/cli add <id…> [--force] [--install] [--registry location]` | Copies components, with the components and styles they use, from the registry into the app. `recipe-<id>` copies a recipe's notes and every component it names, for example `recipe-agent-session`. A file that differs from the registry is not overwritten unless `--force` is given. `--install` runs the package install command. `--registry` reads from another registry location, in place of `CAUSTIC_REGISTRY` and the one in `caustic.json`. |
+| `npx @caustic-ui/cli login <key> [--registry url]` | Saves your Caustic Pro license key (`~/.caustic/auth.json`) for authenticated `pro/<id>` installs. |
+| `npx @caustic-ui/cli logout` | Removes saved Caustic Pro credentials. |
+| `npx @caustic-ui/cli add <id…> [--force] [--install] [--registry location]` | Copies components, with the components and styles they use, from the registry into the app. Prefix `pro/<id>` to install from your authenticated Pro registry, or `recipe-<id>` for recipes. A file that differs from the registry is not overwritten unless `--force` is given. `--install` runs the package install command. `--registry` reads from another registry location, in place of `CAUSTIC_REGISTRY` and the one in `caustic.json`. |
 | `npx @caustic-ui/cli diff [id…]` | Shows how the app's copies differ from the registry. Prints `the app matches the registry` when nothing differs. |
 | `npx @caustic-ui/cli update [id…] [--force] [--dry-run] [--install]` | Brings copies up to date. Files you edited are kept. A file that both you and the registry changed is refused unless `--force` is given. `--dry-run` previews the changes. |
 | `npx -y -p @caustic-ui/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp` | Runs the local MCP server on stdio. See [For agents](#for-agents). |

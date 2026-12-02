@@ -539,7 +539,7 @@ export function StrokeEditor({
                 {...wrapField('dashPattern')}
               >
                 <Input
-                  variant="soft"
+                  variant="outline"
                   size="xs"
                   aria-label={labels.dashPattern}
                   placeholder={labels.dashPatternPlaceholder}

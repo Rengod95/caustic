@@ -7,10 +7,14 @@ import { fixture as alert } from './components/alert/alert.fixture.tsx';
 import { fixture as aliasChain } from './components/alias-chain/alias-chain.fixture.tsx';
 import { fixture as alignmentPad } from './components/alignment-pad/alignment-pad.fixture.tsx';
 import { fixture as angleDial } from './components/angle-dial/angle-dial.fixture.tsx';
+import { fixture as appShell } from './components/app-shell/app-shell.fixture.tsx';
 import { fixture as appTile } from './components/app-tile/app-tile.fixture.tsx';
+import { fixture as aspectFrame } from './components/aspect-frame/aspect-frame.fixture.tsx';
+import { fixture as autoGrid } from './components/auto-grid/auto-grid.fixture.tsx';
 import { fixture as autoLayout } from './components/auto-layout/auto-layout.fixture.tsx';
 import { fixture as avatar } from './components/avatar/avatar.fixture.tsx';
 import { fixture as badge } from './components/badge/badge.fixture.tsx';
+import { fixture as bentoGrid } from './components/bento-grid/bento-grid.fixture.tsx';
 import { fixture as breadcrumb } from './components/breadcrumb/breadcrumb.fixture.tsx';
 import { fixture as button } from './components/button/button.fixture.tsx';
 import { fixture as buttonGroup } from './components/button-group/button-group.fixture.tsx';
@@ -38,6 +42,7 @@ import { fixture as constraintsControl } from './components/constraints-control/
 import { fixture as contextAnalytics } from './components/context-analytics/context-analytics.fixture.tsx';
 import { fixture as copyLine } from './components/copy-line/copy-line.fixture.tsx';
 import { fixture as cornerRadius } from './components/corner-radius/corner-radius.fixture.tsx';
+import { fixture as cover } from './components/cover/cover.fixture.tsx';
 import { fixture as datePicker } from './components/date-picker/date-picker.fixture.tsx';
 import { fixture as dialog } from './components/dialog/dialog.fixture.tsx';
 import { fixture as easingCurve } from './components/easing-curve/easing-curve.fixture.tsx';
@@ -58,12 +63,15 @@ import { fixture as list } from './components/list/list.fixture.tsx';
 import { fixture as listDescription } from './components/list-description/list-description.fixture.tsx';
 import { fixture as listRowButton } from './components/list-row-button/list-row-button.fixture.tsx';
 import { fixture as loadingIndicator } from './components/loading-indicator/loading-indicator.fixture.tsx';
+import { fixture as masonryGrid } from './components/masonry-grid/masonry-grid.fixture.tsx';
 import { fixture as menu } from './components/menu/menu.fixture.tsx';
 import { fixture as message } from './components/message/message.fixture.tsx';
 import { fixture as navList } from './components/nav-list/nav-list.fixture.tsx';
 import { fixture as numberField } from './components/number-field/number-field.fixture.tsx';
 import { fixture as numberStepper } from './components/number-stepper/number-stepper.fixture.tsx';
 import { fixture as otpInput } from './components/otp-input/otp-input.fixture.tsx';
+import { fixture as overflowCluster } from './components/overflow-cluster/overflow-cluster.fixture.tsx';
+import { fixture as pageContainer } from './components/page-container/page-container.fixture.tsx';
 import { fixture as pagination } from './components/pagination/pagination.fixture.tsx';
 import { fixture as paintWell } from './components/paint-well/paint-well.fixture.tsx';
 import { fixture as pickerTrigger } from './components/picker-trigger/picker-trigger.fixture.tsx';
@@ -74,8 +82,10 @@ import { fixture as progress } from './components/progress/progress.fixture.tsx'
 import { fixture as propertyStack } from './components/property-stack/property-stack.fixture.tsx';
 import { fixture as radioGroup } from './components/radio-group/radio-group.fixture.tsx';
 import { fixture as readingOrder } from './components/reading-order/reading-order.fixture.tsx';
+import { fixture as resizableSplit } from './components/resizable-split/resizable-split.fixture.tsx';
 import { fixture as resizeHandle } from './components/resize-handle/resize-handle.fixture.tsx';
 import { fixture as scrollArea } from './components/scroll-area/scroll-area.fixture.tsx';
+import { fixture as scrollRail } from './components/scroll-rail/scroll-rail.fixture.tsx';
 import { fixture as sectionHeader } from './components/section-header/section-header.fixture.tsx';
 import { fixture as segmentedControl } from './components/segmented-control/segmented-control.fixture.tsx';
 import { fixture as select } from './components/select/select.fixture.tsx';
@@ -86,10 +96,12 @@ import { fixture as shimmerText } from './components/shimmer-text/shimmer-text.f
 import { fixture as sidePanel } from './components/side-panel/side-panel.fixture.tsx';
 import { fixture as skeleton } from './components/skeleton/skeleton.fixture.tsx';
 import { fixture as slider } from './components/slider/slider.fixture.tsx';
+import { fixture as splitLayout } from './components/split-layout/split-layout.fixture.tsx';
 import { fixture as stackRow } from './components/stack-row/stack-row.fixture.tsx';
 import { fixture as stepper } from './components/stepper/stepper.fixture.tsx';
 import { fixture as strokeEditor } from './components/stroke-editor/stroke-editor.fixture.tsx';
 import { fixture as switch_ } from './components/switch/switch.fixture.tsx';
+import { fixture as switcher } from './components/switcher/switcher.fixture.tsx';
 import { fixture as systemRow } from './components/system-row/system-row.fixture.tsx';
 import { fixture as table } from './components/table/table.fixture.tsx';
 import { fixture as tabs } from './components/tabs/tabs.fixture.tsx';
@@ -107,49 +119,54 @@ import { fixture as tooltip } from './components/tooltip/tooltip.fixture.tsx';
 import { fixture as wellCard } from './components/well-card/well-card.fixture.tsx';
 
 export const fixtures: Record<string, Fixture> = {
-  accordion: accordion,
+  'accordion': accordion,
   'activity-tree': activityTree,
   'agent-request': agentRequest,
-  alert: alert,
+  'alert': alert,
   'alias-chain': aliasChain,
   'alignment-pad': alignmentPad,
   'angle-dial': angleDial,
+  'app-shell': appShell,
   'app-tile': appTile,
+  'aspect-frame': aspectFrame,
+  'auto-grid': autoGrid,
   'auto-layout': autoLayout,
-  avatar: avatar,
-  badge: badge,
-  breadcrumb: breadcrumb,
-  button: button,
+  'avatar': avatar,
+  'badge': badge,
+  'bento-grid': bentoGrid,
+  'breadcrumb': breadcrumb,
+  'button': button,
   'button-group': buttonGroup,
-  calendar: calendar,
+  'calendar': calendar,
   'canvas-comment': canvasComment,
   'canvas-guide': canvasGuide,
   'canvas-ruler': canvasRuler,
   'canvas-selection': canvasSelection,
-  caption: caption,
-  card: card,
+  'caption': caption,
+  'card': card,
   'change-detail': changeDetail,
   'channel-slider': channelSlider,
-  checkbox: checkbox,
-  chip: chip,
+  'checkbox': checkbox,
+  'chip': chip,
   'choice-group': choiceGroup,
   'choice-tiles': choiceTiles,
   'code-diff': codeDiff,
   'color-picker': colorPicker,
   'color-tile': colorTile,
   'color-well': colorWell,
-  combobox: combobox,
+  'combobox': combobox,
   'command-palette': commandPalette,
-  composer: composer,
+  'composer': composer,
   'constraints-control': constraintsControl,
   'context-analytics': contextAnalytics,
   'copy-line': copyLine,
   'corner-radius': cornerRadius,
+  'cover': cover,
   'date-picker': datePicker,
-  dialog: dialog,
+  'dialog': dialog,
   'easing-curve': easingCurve,
   'empty-state': emptyState,
-  field: field,
+  'field': field,
   'file-upload': fileUpload,
   'floating-bar': floatingBar,
   'font-options': fontOptions,
@@ -157,59 +174,66 @@ export const fixtures: Record<string, Fixture> = {
   'gradient-editor': gradientEditor,
   'grid-tracks': gridTracks,
   'icon-button': iconButton,
-  input: input,
+  'input': input,
   'inspector-bindings': inspectorBindings,
-  kbd: kbd,
+  'kbd': kbd,
   'layer-tree': layerTree,
-  list: list,
+  'list': list,
   'list-description': listDescription,
   'list-row-button': listRowButton,
   'loading-indicator': loadingIndicator,
-  menu: menu,
-  message: message,
+  'masonry-grid': masonryGrid,
+  'menu': menu,
+  'message': message,
   'nav-list': navList,
   'number-field': numberField,
   'number-stepper': numberStepper,
   'otp-input': otpInput,
-  pagination: pagination,
+  'overflow-cluster': overflowCluster,
+  'page-container': pageContainer,
+  'pagination': pagination,
   'paint-well': paintWell,
   'picker-trigger': pickerTrigger,
   'policy-findings': policyFindings,
-  popover: popover,
+  'popover': popover,
   'position-size': positionSize,
-  progress: progress,
+  'progress': progress,
   'property-stack': propertyStack,
   'radio-group': radioGroup,
   'reading-order': readingOrder,
+  'resizable-split': resizableSplit,
   'resize-handle': resizeHandle,
   'scroll-area': scrollArea,
+  'scroll-rail': scrollRail,
   'section-header': sectionHeader,
   'segmented-control': segmentedControl,
-  select: select,
-  separator: separator,
+  'select': select,
+  'separator': separator,
   'settings-list': settingsList,
-  sheet: sheet,
+  'sheet': sheet,
   'shimmer-text': shimmerText,
   'side-panel': sidePanel,
-  skeleton: skeleton,
-  slider: slider,
+  'skeleton': skeleton,
+  'slider': slider,
+  'split-layout': splitLayout,
   'stack-row': stackRow,
-  stepper: stepper,
+  'stepper': stepper,
   'stroke-editor': strokeEditor,
-  switch: switch_,
+  'switch': switch_,
+  'switcher': switcher,
   'system-row': systemRow,
-  table: table,
-  tabs: tabs,
+  'table': table,
+  'tabs': tabs,
   'tag-input': tagInput,
   'text-properties': textProperties,
-  textarea: textarea,
+  'textarea': textarea,
   'theme-gallery': themeGallery,
-  thinking: thinking,
-  timeline: timeline,
-  toast: toast,
+  'thinking': thinking,
+  'timeline': timeline,
+  'toast': toast,
   'toggle-group': toggleGroup,
   'token-diff': tokenDiff,
   'tool-call': toolCall,
-  tooltip: tooltip,
+  'tooltip': tooltip,
   'well-card': wellCard,
 };

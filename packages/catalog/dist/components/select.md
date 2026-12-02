@@ -26,7 +26,7 @@
 
 The default value is marked with *.
 
-- `variant`: outline*, solid, subtle, soft, ghost. Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.
+- `variant`: outline*, ghost. Field emphasis, as Input (inside a Field the Field variant is the default): outline (default) = matte surface with a quiet border-subtle edge crispening on hover/focus; ghost = bare inline trigger with fill-hover. The listbox is the same Menu surface in every variant.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Select`
@@ -102,15 +102,15 @@ const options = (selected: boolean) => (
 );
 
 <div className="grid w-400 grid-cols-2 gap-12">
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+  {(['outline', 'ghost'] as const).map((v) => (
     <Select key={v} variant={v} aria-label={v} defaultValue="editor">
       {options(false)}
     </Select>
   ))}
-  <Field label="Role" variant="soft">
+  <Field label="Role" variant="outline">
     <Select defaultValue="admin">{options(false)}</Select>
   </Field>
-  <Field label="Role" variant="subtle" size="sm">
+  <Field label="Role" variant="ghost" size="sm">
     <Select defaultValue="admin">{options(false)}</Select>
   </Field>
 </div>

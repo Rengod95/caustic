@@ -53,7 +53,7 @@ export const entry: CatalogEntryInput = defineEntry({
     copiedLabel:
       'Accessible name of the copy button after a copy, and the text the live region announces. The copied state lasts 1.5 seconds.',
     size: 'CopyLine: minimum height 32, 36, 40 or 44 (the field family), mono text-code-sm at xs and sm. CodeBlock: padding 8, 10, 12 or 16 and the same type steps.',
-    variant: 'Well emphasis (see the variant axis). No solid.',
+    variant: 'Well emphasis: soft (default) or ghost.',
     radius: 'Well corner. CopyLine also takes full (a pill). CodeBlock takes the block set only.',
     wrap: 'CodeBlock prop. false keeps each line whole and scrolls it sideways; true wraps the lines (whitespace pre-wrap, break-words).',
     maxHeight: 'CodeBlock prop. Maximum height in px, default 240. Taller code scrolls vertically.',
@@ -65,7 +65,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Well emphasis, strongest first. subtle = the sunken well with a 1px inside border (neutral: border). soft (default) = the sunken well, no edge. outline = the surface with a 1px inside border. ghost = no face and no edge, the text sits on the page. There is no solid: an ink well would hide the mono text. Both components take it.',
+      'Well emphasis. soft (default) = matte bg-surface command strip with a quiet border-subtle hairline; ghost = bare inline text with no face or edge. Both CopyLine and CodeBlock take it.',
     radius:
       'Corner radius of the well (a container takes no full corner). CopyLine also accepts full, because it is a single piece: a pill. CodeBlock takes the block set only.',
   },

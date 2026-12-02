@@ -11,7 +11,7 @@
 
 ## When to use
 
-- Use grouped for a settings form. Use opaque for an inspector collection that ends with an add row.
+- Use grouped (default) for a borderless matte surface container; use ghost for bare rows.
 - It is an inline surface; floating lists belong to Menu and Select.
 - Often placed with [section-header](section-header.md), [switch](switch.md), [avatar](avatar.md), [badge](badge.md), [icon-button](icon-button.md), [button](button.md).
 
@@ -27,10 +27,10 @@
 
 The default value is marked with *.
 
-- `variant`: grouped*, opaque, subtle, soft, outline, ghost. List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.
+- `variant`: grouped*, ghost. List surface. grouped (default) = borderless matte bg-surface container with quiet border-subtle row dividers; ghost = bare transparent rows. The list has no tone.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface by radius token. Default md (14).
-- `rowSize`: xs, sm, md*, lg. Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop).
 - `dividers`: true*, false.
+- `rowSize`: xs, sm, md*, lg. Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop).
 - `reorder`: true, false*.
 
 On `ListRow`:

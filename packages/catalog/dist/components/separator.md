@@ -71,7 +71,7 @@ Separator and spinner:
     <LoadingIndicator layout="ring" />
     <LoadingIndicator layout="ring" size="lg" />
     <LoadingIndicator layout="ring" />
-    <Button variant="outline" size="sm" loading>
+    <Button variant="soft" size="sm" loading>
       Saving
     </Button>
   </div>

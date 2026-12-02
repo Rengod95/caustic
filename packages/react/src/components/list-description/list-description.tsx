@@ -2,7 +2,7 @@
 import { Copy } from '../../icons/index.ts';
 import { createContext, useContext, type ComponentProps, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius } from '../../lib/common-props.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
   listDescriptionAction,
@@ -12,6 +12,7 @@ import {
   listDescriptionValue,
   listDescriptionValueText,
   listDescriptionVariants,
+  type ListDescriptionVariant,
 } from './list-description.variants.ts';
 
 /** Row scale: minimum height 32, 36, 44, 52 (xs, sm, md, lg). */
@@ -37,8 +38,8 @@ export interface ListDescriptionRowProps extends Omit<
 }
 
 export interface ListDescriptionProps extends ComponentProps<'dl'> {
-  /** Surface emphasis: outline (default), subtle, soft, solid or ghost. */
-  variant?: Variant;
+  /** Surface emphasis: surface (default, matte bg-surface container) or ghost (bare rows). */
+  variant?: ListDescriptionVariant;
   /** Corner radius of the surface; unset keeps md. */
   radius?: BlockRadius;
   /** Whole-row size: minimum height, the padding above and below the separator, and the type. */

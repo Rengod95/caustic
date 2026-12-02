@@ -28,7 +28,7 @@ The default value is marked with *.
 
 - `layout`: bar*, ring. Inner shape. bar = horizontal track (default); ring = compact arc for inline use.
 - `tone`: neutral*, success, warning, danger, info. Status colour of the fill. neutral (default) is the ink: surface-inverse on a bar, the same ink arc on a ring. success = finished, warning = at risk, danger = failed, info = informational; each fills with its status solid.
-- `variant`: solid*, subtle, soft, outline, ghost. Track emphasis: solid = fill-pressed track (a bar adds a 1px border-subtle edge); subtle = the soft track with a 1px edge in the tone (border for neutral); soft = the tone wash track (surface-muted for neutral); outline = the tone edge (bar) or edge track (ring), no fill; ghost = no track. The fill keeps the tone solid.
+- `variant`: solid*, soft. Track emphasis: solid (default) = crisp hairline surface-muted track; soft = muted status wash track. The fill keeps the tone solid.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Progress`
@@ -64,8 +64,8 @@ Progress ring:
   </div>
   <div className="flex flex-wrap items-center gap-16">
     <Progress layout="ring" label="Upload" value={64} variant="soft" tone="info" />
-    <Progress layout="ring" label="Upload" value={64} variant="outline" tone="success" />
-    <Progress layout="ring" label="Upload" value={64} variant="ghost" tone="danger" />
+    <Progress layout="ring" label="Upload" value={64} variant="soft" tone="success" />
+    <Progress layout="ring" label="Upload" value={64} variant="soft" tone="danger" />
   </div>
 </div>
 ```

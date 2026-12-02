@@ -53,7 +53,7 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
   description?: ReactNode;
   /**
    * One to three actions. Button elements, or 1–3 action objects: the first is the primary Button (ink), the
-   * second secondary (neutral outline), the third quiet (neutral ghost), at the size's button step. An object's own
+   * second secondary (neutral soft), the third quiet (neutral ghost), at the size's button step. An object's own
    * tone / variant / size win.
    */
   actions?: ReactNode | EmptyStateActions;
@@ -62,7 +62,7 @@ export interface EmptyStateProps extends Omit<ComponentProps<'div'>, 'title'> {
 /** Emphasis ladder for action objects: primary, secondary, quiet (at most one primary action). */
 const LADDER: Pick<ButtonProps, 'tone' | 'variant'>[] = [
   { tone: 'neutral', variant: 'solid' },
-  { tone: 'neutral', variant: 'outline' },
+  { tone: 'neutral', variant: 'soft' },
   { tone: 'neutral', variant: 'ghost' },
 ];
 const BUTTON_SIZE: Record<EmptyStateSize, EmptyStateSize> = {

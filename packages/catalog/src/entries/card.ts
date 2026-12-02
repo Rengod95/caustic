@@ -49,10 +49,10 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge.',
+      'Emphasis: surface (default) is a borderless matte bg-surface container separated by luminance; outline is a transparent schematic container with a crisp 1px border (hover:border-strong).',
     radius:
       'Root corner radius by radius token. md (14) is the card default. Cards take no full corner.',
     shadow:
-      'Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); the subtle and outline edges still show.',
+      'Root elevation for a floating card. none keeps the flat matte surface.',
   },
 });

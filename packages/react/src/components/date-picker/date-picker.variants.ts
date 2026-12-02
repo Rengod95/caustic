@@ -13,4 +13,4 @@ export const datePickerVariants: VariantFn<DatePickerVariantAxes> = cva('grid ga
 });
 
 /** The range length (“7 days”) at the right end of the trigger, left of the chevron: tertiary. */
-export const datePickerLengthVariants: StaticVariantFn = cva('text-text-tertiary');
+export const datePickerLengthVariants: StaticVariantFn = cva('tabular-nums text-text-tertiary');

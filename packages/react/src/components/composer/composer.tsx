@@ -161,7 +161,7 @@ export function Composer({
       data-slot="composer"
       data-disabled={disabled || undefined}
       data-running={running || undefined}
-      className={cn('grid min-w-0 gap-6', className)}
+      className={cn('grid min-w-0 gap-8', className)}
       onSubmit={handleSubmit}
       onMouseDown={handleMouseDown}
       {...props}

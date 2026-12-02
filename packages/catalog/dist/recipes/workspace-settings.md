@@ -61,5 +61,6 @@ A danger zone whose destructive action asks for typed confirmation in a dialog.
 - A switch applies at once; fields in the form save with the form footer.
 - Keep one primary action on the page (the upgrade); other actions are outline or ghost.
 - Destructive actions use the danger tone and confirm in a Dialog; nothing else needs a modal.
+- Spatial profile (Product): T5 sections 48px with 1:1 dividers, T4 form blocks 24px, T3 cards 24px / inner 16px, T0 lockup 4px; cap copy at measure-body.
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.

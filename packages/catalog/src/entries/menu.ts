@@ -46,9 +46,8 @@ export const entry: CatalogEntryInput = defineEntry({
     MenuSeparator: 'Thin line between groups of items.',
   },
   props: {
-    variant: 'Surface emphasis. Subtle is the soft surface with a 1px edge in the tone.',
     radius: 'Corner radius of the surface.',
-    shadow: 'Elevation of the surface. Default md; a ghost menu defaults to none.',
+    shadow: 'Elevation of the surface. Default md.',
     size: 'The option row scale on every MenuItem (shared with Select and Combobox): xs 32 (default), sm 36, md 40, lg 44; padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10, body text.',
     open: 'Controlled open state.',
     defaultOpen: 'Uncontrolled initial state.',
@@ -69,9 +68,7 @@ export const entry: CatalogEntryInput = defineEntry({
     onSelect: 'an item is activated by pointer, Enter or Space (MenuItem prop)',
   },
   variants: {
-    variant:
-      'Surface emphasis. solid (default) = raised fill with the shadow; subtle = the soft wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating surface is never see-through).',
-    radius: 'Corner radius of the surface. Default md (14). Items keep md.',
-    shadow: 'Elevation of the surface. Default md; none = flat. A ghost menu defaults to none.',
+    radius: 'Corner radius of the surface. Default md (14). Items keep sm.',
+    shadow: 'Elevation of the surface. Default md; none = flat.',
   },
 });

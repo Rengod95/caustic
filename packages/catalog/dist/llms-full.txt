@@ -1,6 +1,6 @@
 # Caustic
 
-> 105 React components and a token set for product screens and agent tools, imported from '@caustic-ui/react'. Styles come from Tailwind 4 and the semantic tokens of '@caustic-ui/tokens'.
+> 117 React components and a token set for product screens and agent tools, imported from '@caustic-ui/react'. Styles come from Tailwind 4 and the semantic tokens of '@caustic-ui/tokens'.
 
 ## For agents
 
@@ -64,11 +64,13 @@ After you draw the screen, zoom in and check the following.
 - **Text inside a control with a fixed height**: The text is centered within the control's height, and the line height does not push the control to grow.
 - **Text of different sizes on one line**: The baselines line up.
 - **Rows of the same kind**: Start edges, baselines, and end edges line up with each other.
-- **Spacing between siblings**: Siblings are spaced with `gap`, and no margin is added to each element.
-- **Spacing between areas**: Spacing between areas uses one step of the spacing token across the screen.
-- **Text and icon size**: No icon is taller than the line height of the adjacent text. Functional text is not smaller than 11px.
-- **Depth**: A surface that sits flat has only a single 1px line, and a floating surface has only a single shadow. Do not use both together.
-- **Radius**: The inner radius is not larger than the outer radius.
+- **Spacing roles (`SL1`)**: Siblings are spaced exclusively with parent `gap` (`mt-*`, `mb-*`, `ml-*`, `ms-*`, `mr-*`, `me-*`, `space-y-*`, `space-x-*` are forbidden between siblings), containers breathe with `padding`, and `margin` is reserved strictly for the four legal exemptions: `reset` (`m-0`), `auto` (`mx-auto`/`ms-auto`/`mt-auto`), `negative-bleed` (`-mx-*`), and audited `design-allow`.
+- **Boundary & surface modes (`BL1`–`BL2`)**: Boundaries escalate strictly as `Space → Surface → 1px Hairline` without duplication (no outline border on a resting `bg-surface` sheet on `bg-bg`, no card-in-card). Layouts match the 3-Mode Surface–Gap Inversion Matrix: `M1 Unframed` (`gap-24`/`48`), `M2 Standalone Matte` (`gap-16`/`24`, `p-card` `24px`), `M3 Framed Bento Shell` (`bg-bg-sunken` + `1px` tray, `p-4` bezel, `gap-4` inner tiles, `p-card` `24px` inside each tile).
+- **Spatial rhythm & jump ratio (`SL2`–`SL4`)**: Every step up in hierarchy increases separation by at least `2x` (`4x` from a `gap-4` lockup to a `gap-16` stacked control). Spacing follows the 9-row Canonical Relationship Decision Table (`SL3`) and Polar 10-step canonical ladder (`0 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`, `SL4`), with high-density inspectors opting into `data-density="compact"`.
+- **Hairline governance (`BL3`)**: Equal vertical bands divide at `1:1` optical symmetry (`gap-24 + border-t border-border-subtle pt-24`); divided card footers bleed via `-mx-[calc(inset-1px)]` with `py-16`; table headers stay light with a single `1px border-border-subtle` bottom rule (never `bg-bg-sunken`).
+- **Typography & pairings (`TL1`–`TL4`)**: Minimum functional size floor is `12px` (`caption 12px`..`display-lg 48px`). Only `400` (`font-normal`) and `500` (`font-medium`) are used (`font-semibold`/`font-bold` are banned). Ink follows the 4-tier hierarchy (`text → text-secondary → text-tertiary → text-placeholder` + `text-disabled`). Copy uses the 4 Canonical Pairing Formulas (`TL3-1`..`TL3-4`), `text-balance` on titles, `text-pretty` on descriptions, ligature suppression `>= 24px`, `tracking-kicker` on kickers, and Reading Measure tiers (`45ch` / `60ch` / `68ch`).
+- **Sizing & icon boxes (`SZ1`–`SZ3`)**: Families scale height, padding, text, and icons together (`Field & Button` `28/32/36/40` `md=36px`, `Static Badge` `20/24/28/32`, `Interactive Chip` `24/28/32/36`). Inside `SettingsRow layout="inline"`, nested controls downshift automatically (`md 36px → 32px`). Icons sit in a `1lh` box (`items-start` for multi-line, `items-center` strictly for single-line), interactive targets are `>= 24px`, and `box-sizing: border-box` holds globally.
+- **Geometry & depth (`GL1`–`GL3`)**: Rounded surfaces use the `1.65x` squircle scale (`0.941x` fallback), nested corners and sliding thumbs derive from `concentricInnerRadius(outer)`, and every element carries at most one depth cue (`shadow-edge` XOR `shadow-sm/md/lg`).
 - **Primary action**: Each area has one primary `solid` button.
 - **Empty, loading, and error states**: Each area that may lack data has these states.
 - **Light and dark themes**: Readable in both themes. Changes with tokens alone, without a `dark:` variant.
@@ -94,94 +96,95 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 
 # Caustic semantic tokens
 
-> The semantic colors of Caustic 1.1.0 with their light and dark values and where to use each. Components read only these. Use them as utilities: `bg-surface`, `text-text-secondary`, `border-border`.
+> The semantic colors of Caustic 1.2.0 with their light and dark values and where to use each. Components read only these. Use them as utilities: `bg-surface`, `text-text-secondary`, `border-border`.
 
 ## Backgrounds and surfaces
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#f7f7f7` | `#070707` | Page background behind every other surface. Use as `bg-bg`. |
-| `bg-sunken` | `#ededed` | `#020202` | Recessed area below the page level: wells, code blocks, track backgrounds. Use as `bg-bg-sunken`. |
-| `surface` | `#fdfdfd` | `#121212` | Resting card, panel, field and dialog surface. Use as `bg-surface`. |
-| `surface-raised` | `#fdfdfd` | `#1c1c1c` | Surface that floats above other surfaces, such as a popover, menu or toast. Use as `bg-surface-raised` together with one elevation shadow. |
-| `surface-muted` | `#ededed` | `#2b2b2b` | Pale fill for a quiet control, tag or track on a surface. Use as `bg-surface-muted`. |
-| `surface-inverse` | `#070707` | `#f7f7f7` | Deep fill for the primary button and for emphasis. Pair with `text-inverse`. Use as `bg-surface-inverse`. |
-| `scrim` | `#0707073d` | `#00000080` | Dim layer behind a modal dialog or sheet. Translucent, so the page stays visible. |
+| `bg` | `#f7f7f7` | `#090909` | Page background behind every other surface. Use as `bg-bg`. |
+| `bg-sunken` | `#f0f0f0` | `#090909` | Recessed area below the page level: wells, code blocks, track backgrounds. Use as `bg-bg-sunken`. |
+| `surface` | `#ffffff` | `#101010` | Resting card, panel, field and dialog surface. Use as `bg-surface`. |
+| `surface-raised` | `#ffffff` | `#181818` | Surface that floats above other surfaces, such as a popover, menu or toast. Use as `bg-surface-raised` together with one elevation shadow. |
+| `surface-muted` | `#ebebeb` | `#212121` | Pale fill for a quiet control, tag or track on a surface. Use as `bg-surface-muted`. |
+| `surface-inverse` | `#484848` | `#c9c9c9` | Deep fill for the primary button and for emphasis. Pair with `text-inverse`. Use as `bg-surface-inverse`. |
+| `scrim` | `#1212123d` | `#00000080` | Dim layer behind a modal dialog or sheet. Translucent, so the page stays visible. |
 
 ## Text
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `text` | `#070707` | `#f7f7f7` | Primary text and icons. Use as `text-text`. |
-| `text-secondary` | `#585858` | `#b1b1b1` | Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`. |
-| `text-tertiary` | `#636363` | `#989898` | Metadata, placeholders and hints. Use as `text-text-tertiary`. |
-| `text-disabled` | `#8c8c8c` | `#696969` | Text and icons of a disabled control. It is not measured for contrast. |
-| `text-inverse` | `#fdfdfd` | `#070707` | Text and icons on `surface-inverse` and other deep fills. |
-| `text-inverse-secondary` | `#fdfdfdbf` | `#070707bf` | Secondary text and icons on `surface-inverse` and other deep fills. |
+| `text` | `#121212` | `#fefefe` | Primary text and icons. Use as `text-text`. |
+| `text-secondary` | `#4e4e4e` | `#b1b1b1` | Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`. |
+| `text-tertiary` | `#656565` | `#8f8f8f` | Metadata and hints. Use as `text-text-tertiary`. |
+| `text-placeholder` | `#989898` | `#696969` | Placeholder text inside empty inputs and pickers. It is not measured for contrast. |
+| `text-disabled` | `#989898` | `#696969` | Text and icons of a disabled control. It is not measured for contrast. |
+| `text-inverse` | `#ffffff` | `#090909` | Text and icons on `surface-inverse` and other deep fills. |
+| `text-inverse-secondary` | `#ffffffbf` | `#090909bf` | Secondary text and icons on `surface-inverse` and other deep fills. |
 
 ## Lines and state layers
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `fill-inverse` | `#fdfdfd26` | `#07070726` | Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`. |
-| `track-off` | `#696969` | `#585858` | Track of a switch that is off. |
-| `border-subtle` | `#0707070d` | `#ffffff0d` | Faintest line: dividers inside a surface and the resting edge of a card. |
-| `border` | `#07070714` | `#ffffff14` | Default line: field outlines, table rules and separators. |
-| `border-strong` | `#0707071f` | `#ffffff1f` | Emphasized line: a focused edge, a selected outline or a divider that must stay visible. |
-| `fill-hover` | `#0707070d` | `#ffffff0d` | Translucent layer over any surface while the pointer is over it. Never define a separate hover color. |
-| `fill-pressed` | `#07070714` | `#ffffff14` | Translucent layer over any surface while it is pressed. |
-| `fill-selected` | `#0707071f` | `#ffffff1f` | Translucent layer over a selected row, item or tab. |
-| `focus-ring` | `#070707` | `#f7f7f7` | Outer ring of a keyboard-focused control. |
+| `fill-inverse` | `#ffffff26` | `#09090926` | Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`. |
+| `track-off` | `#d4d4d4` | `#484848` | Track of a switch that is off. |
+| `border-subtle` | `#1212120d` | `#ffffff0a` | Faintest line: dividers inside a surface and the resting edge of a card. |
+| `border` | `#12121214` | `#ffffff12` | Default line: field outlines, table rules and separators. |
+| `border-strong` | `#12121221` | `#ffffff1c` | Emphasized line: a focused edge, a selected outline or a divider that must stay visible. |
+| `fill-hover` | `#1212120d` | `#ffffff0d` | Translucent layer over any surface while the pointer is over it. Never define a separate hover color. |
+| `fill-pressed` | `#12121214` | `#ffffff14` | Translucent layer over any surface while it is pressed. |
+| `fill-selected` | `#12121217` | `#ffffff1a` | Translucent layer over a selected row, item or tab. |
+| `focus-ring` | `#121212` | `#fefefe` | Outer ring of a keyboard-focused control. |
 
 ## Status
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `success` | `#00a149` | `#25d367` | Mark for success: a completed action, an added line, an enabled state. Draws dots, icons and chart marks, never body text. |
-| `success-text` | `#027835` | `#45e77a` | Text and icon ink for success on `bg`, `surface` or the success wash. |
-| `success-wash` | `#dcf7e1` | `#0c2e16` | Pale fill behind success content: an alert, a badge or a diff line. |
-| `success-edge` | `#7bee98` | `#005e28` | Border of a success alert, badge or field. |
-| `success-solid` | `#25d367` | `#25d367` | Strong fill of a success button or badge. Pair the label with `success-on`. |
-| `success-on` | `#002d0f` | `#002d0f` | Label and icon color on `success-solid`. |
-| `warning` | `#ad8604` | `#d9aa17` | Mark for warning: something that needs attention before it goes wrong. Draws dots, icons and chart marks, never body text. |
-| `warning-text` | `#826404` | `#f8c20d` | Text and icon ink for warning on `bg`, `surface` or the warning wash. |
-| `warning-wash` | `#fbedcd` | `#312504` | Pale fill behind warning content: an alert, a badge or a diff line. |
-| `warning-edge` | `#fdca3a` | `#614900` | Border of a warning alert, badge or field. |
-| `warning-solid` | `#d9aa17` | `#d9aa17` | Strong fill of a warning button or badge. Pair the label with `warning-on`. |
-| `warning-on` | `#2f2200` | `#2f2200` | Label and icon color on `warning-solid`. |
-| `danger` | `#d73817` | `#ec4e2f` | Mark for danger: an error, a failure, a removed line or a destructive action. Draws dots, icons and chart marks, never body text. |
-| `danger-text` | `#c52f0f` | `#fe6749` | Text and icon ink for danger on `bg`, `surface` or the danger wash. |
-| `danger-wash` | `#ffe9e4` | `#42170e` | Pale fill behind danger content: an alert, a badge or a diff line. |
-| `danger-edge` | `#ffa28d` | `#8c1f07` | Border of a danger alert, badge or field. |
-| `danger-solid` | `#d73817` | `#d73817` | Strong fill of a danger button or badge. Pair the label with `danger-on`. |
-| `danger-on` | `#fdfdfd` | `#fdfdfd` | Label and icon color on `danger-solid`. |
-| `info` | `#0094ce` | `#1cb8fc` | Mark for info: neutral information and guidance. Draws dots, icons and chart marks, never body text. |
-| `info-text` | `#016f9b` | `#4bc1fd` | Text and icon ink for info on `bg`, `surface` or the info wash. |
-| `info-wash` | `#dff2fd` | `#0c2a39` | Pale fill behind info content: an alert, a badge or a diff line. |
-| `info-edge` | `#9edafe` | `#135372` | Border of a info alert, badge or field. |
-| `info-solid` | `#1cb8fc` | `#1cb8fc` | Strong fill of a info button or badge. Pair the label with `info-on`. |
-| `info-on` | `#00283b` | `#00283b` | Label and icon color on `info-solid`. |
+| `success` | `#3f9557` | `#65c27c` | Mark for success: a completed action, an added line, an enabled state. Draws dots, icons and chart marks, never body text. |
+| `success-text` | `#27713d` | `#79d68f` | Text and icon ink for success on `bg`, `surface` or the success wash. |
+| `success-wash` | `#e3f4e6` | `#122717` | Pale fill behind success content: an alert, a badge or a diff line. |
+| `success-edge` | `#a2e8b0` | `#225a31` | Border of a success alert, badge or field. |
+| `success-solid` | `#65c27c` | `#65c27c` | Strong fill of a success button or badge. Pair the label with `success-on`. |
+| `success-on` | `#00280c` | `#00280c` | Label and icon color on `success-solid`. |
+| `warning` | `#a78838` | `#d1ac4e` | Mark for warning: something that needs attention before it goes wrong. Draws dots, icons and chart marks, never body text. |
+| `warning-text` | `#7c631f` | `#e9c260` | Text and icon ink for warning on `bg`, `surface` or the warning wash. |
+| `warning-wash` | `#f7eed8` | `#29210c` | Pale fill behind warning content: an alert, a badge or a diff line. |
+| `warning-edge` | `#f1d181` | `#5d4a18` | Border of a warning alert, badge or field. |
+| `warning-solid` | `#d1ac4e` | `#d1ac4e` | Strong fill of a warning button or badge. Pair the label with `warning-on`. |
+| `warning-on` | `#291d00` | `#291d00` | Label and icon color on `warning-solid`. |
+| `danger` | `#ba4e38` | `#dc6c55` | Mark for danger: an error, a failure, a removed line or a destructive action. Draws dots, icons and chart marks, never body text. |
+| `danger-text` | `#a84532` | `#ed826c` | Text and icon ink for danger on `bg`, `surface` or the danger wash. |
+| `danger-wash` | `#fceae6` | `#361811` | Pale fill behind danger content: an alert, a badge or a diff line. |
+| `danger-edge` | `#f6b0a1` | `#7c3325` | Border of a danger alert, badge or field. |
+| `danger-solid` | `#ba4e38` | `#ba4e38` | Strong fill of a danger button or badge. Pair the label with `danger-on`. |
+| `danger-on` | `#ffffff` | `#ffffff` | Label and icon color on `danger-solid`. |
+| `info` | `#2d90c1` | `#53b6eb` | Mark for info: neutral information and guidance. Draws dots, icons and chart marks, never body text. |
+| `info-text` | `#1c6b91` | `#6bc3f4` | Text and icon ink for info on `bg`, `surface` or the info wash. |
+| `info-wash` | `#e2f1fa` | `#0f2430` | Pale fill behind info content: an alert, a badge or a diff line. |
+| `info-edge` | `#addcf8` | `#22536d` | Border of a info alert, badge or field. |
+| `info-solid` | `#53b6eb` | `#53b6eb` | Strong fill of a info button or badge. Pair the label with `info-on`. |
+| `info-on` | `#002334` | `#002334` | Label and icon color on `info-solid`. |
 
 ## Category
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `category-green` | `#25d367` | `#25d367` | Mark for the green category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
-| `category-green-face` | `#7bee98` | `#7bee98` | Pale face of a green category chip or tile. |
-| `category-green-edge` | `#25d36766` | `#25d36766` | Border of a green category chip or tile. |
-| `category-green-ink` | `#002d0f` | `#002d0f` | Ink on `category-green-face`. |
-| `category-yellow` | `#d9aa17` | `#d9aa17` | Mark for the yellow category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
-| `category-yellow-face` | `#fdca3a` | `#fdca3a` | Pale face of a yellow category chip or tile. |
-| `category-yellow-edge` | `#d9aa1766` | `#d9aa1766` | Border of a yellow category chip or tile. |
-| `category-yellow-ink` | `#2f2200` | `#2f2200` | Ink on `category-yellow-face`. |
-| `category-coral` | `#ec4e2f` | `#ec4e2f` | Mark for the coral category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
-| `category-coral-face` | `#ffa28d` | `#ffa28d` | Pale face of a coral category chip or tile. |
-| `category-coral-edge` | `#ec4e2f66` | `#ec4e2f66` | Border of a coral category chip or tile. |
+| `category-green` | `#65c27c` | `#65c27c` | Mark for the green category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
+| `category-green-face` | `#a2e8b0` | `#a2e8b0` | Pale face of a green category chip or tile. |
+| `category-green-edge` | `#65c27c66` | `#65c27c66` | Border of a green category chip or tile. |
+| `category-green-ink` | `#00280c` | `#00280c` | Ink on `category-green-face`. |
+| `category-yellow` | `#d1ac4e` | `#d1ac4e` | Mark for the yellow category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
+| `category-yellow-face` | `#f1d181` | `#f1d181` | Pale face of a yellow category chip or tile. |
+| `category-yellow-edge` | `#d1ac4e66` | `#d1ac4e66` | Border of a yellow category chip or tile. |
+| `category-yellow-ink` | `#291d00` | `#291d00` | Ink on `category-yellow-face`. |
+| `category-coral` | `#dc6c55` | `#dc6c55` | Mark for the coral category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
+| `category-coral-face` | `#f6b0a1` | `#f6b0a1` | Pale face of a coral category chip or tile. |
+| `category-coral-edge` | `#dc6c5566` | `#dc6c5566` | Border of a coral category chip or tile. |
 | `category-coral-ink` | `#380400` | `#380400` | Ink on `category-coral-face`. |
-| `category-blue` | `#1cb8fc` | `#1cb8fc` | Mark for the blue category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
-| `category-blue-face` | `#9edafe` | `#9edafe` | Pale face of a blue category chip or tile. |
-| `category-blue-edge` | `#1cb8fc66` | `#1cb8fc66` | Border of a blue category chip or tile. |
-| `category-blue-ink` | `#00283b` | `#00283b` | Ink on `category-blue-face`. |
+| `category-blue` | `#53b6eb` | `#53b6eb` | Mark for the blue category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
+| `category-blue-face` | `#addcf8` | `#addcf8` | Pale face of a blue category chip or tile. |
+| `category-blue-edge` | `#53b6eb66` | `#53b6eb66` | Border of a blue category chip or tile. |
+| `category-blue-ink` | `#002334` | `#002334` | Ink on `category-blue-face`. |
 | `category-purple` | `#8a70fc` | `#8a70fc` | Mark for the purple category: a dot, tile or chip accent. The name beside a dot is set in `text`. |
 | `category-purple-face` | `#b4abfd` | `#b4abfd` | Pale face of a purple category chip or tile. |
 | `category-purple-edge` | `#8a70fc66` | `#8a70fc66` | Border of a purple category chip or tile. |
@@ -208,12 +211,12 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `syntax-keyword` | `#b82989` | `#fb72c6` | Language keywords in code, such as `if` and `return`. |
-| `syntax-string` | `#027835` | `#45e77a` | String and template literals in code. |
-| `syntax-property` | `#016f9b` | `#4bc1fd` | Property names and attributes in code. |
+| `syntax-string` | `#27713d` | `#79d68f` | String and template literals in code. |
+| `syntax-property` | `#1c6b91` | `#6bc3f4` | Property names and attributes in code. |
 | `syntax-number` | `#9b540c` | `#fd8d18` | Numbers and constants in code. |
 | `syntax-function` | `#105fd9` | `#4187fc` | Function and method names in code. |
 | `syntax-type` | `#0a7381` | `#1ac6de` | Type and class names in code. |
-| `syntax-comment` | `#636363` | `#989898` | Comments in code. |
+| `syntax-comment` | `#656565` | `#8f8f8f` | Comments in code. |
 
 ## Fixed colors for media, swatches and the canvas
 
@@ -224,14 +227,306 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 | `media-scrim` | `#0000008c` | `#0000008c` | Darkening gradient behind text that sits on a photo or video. Fixed in both themes. |
 | `media-shade` | `#000000` | `#000000` | Solid black shade for media letterboxing. Fixed in both themes. |
 | `swatch-edge` | `#0000001a` | `#0000001a` | Hairline around a color swatch so a light swatch stays visible on a light surface. Fixed in both themes. |
-| `control-thumb` | `#fdfdfd` | `#fdfdfd` | Thumb of a switch or slider. Stays light in both themes. |
-| `canvas-handle` | `#fdfdfd` | `#fdfdfd` | Fill of a selection handle on a design canvas. Fixed in both themes. |
+| `control-thumb` | `#ffffff` | `#ffffff` | Thumb of a switch or slider. Stays light in both themes. |
+| `canvas-handle` | `#ffffff` | `#ffffff` | Fill of a selection handle on a design canvas. Fixed in both themes. |
 | `canvas-guide-on` | `#450030` | `#450030` | Label color on a canvas smart guide. Fixed in both themes. |
-| `canvas-hover` | `#0094ce99` | `#0094ce99` | Outline of the element under the pointer on a design canvas. |
-| `canvas-marquee` | `#0094ce24` | `#0094ce24` | Fill of the drag-selection rectangle on a design canvas. |
-| `canvas-artboard` | `#fdfdfd` | `#fdfdfd` | Fill of an artboard or frame on a design canvas. Paper in both themes. |
+| `canvas-hover` | `#2d90c199` | `#2d90c199` | Outline of the element under the pointer on a design canvas. |
+| `canvas-marquee` | `#2d90c124` | `#2d90c124` | Fill of the drag-selection rectangle on a design canvas. |
+| `canvas-artboard` | `#ffffff` | `#ffffff` | Fill of an artboard or frame on a design canvas. Paper in both themes. |
 
 The other token groups (size, spacing, radius, shadow, text, font, motion) are listed by `npx @caustic-ui/cli tokens`.
+
+---
+
+# Caustic Design Grammar (v2.0.0)
+
+> Typed generative grammar for Caustic interfaces across seven domains: Boundary, Spatial, Sizing, Typography, Geometry, Composition, and Page Layout & Shells.
+
+This file is generated from `packages/catalog/src/grammar.ts` (`dist/grammar.json`). Read alongside `DESIGN.md` and `tokens.md` before composing screens or editing components.
+
+## Domain A: Boundary & Surface Law (BL1-BL3)
+
+### BL1: Boundary Escalation
+
+- **Escalation order:** `space` -> `surface` -> `hairline`
+- **Rule:** Separate content using the weakest sufficient boundary signal in order: Space -> Surface -> 1px Hairline. Never combine redundant boundaries for the same grouping.
+- Do not add a default outline border to a resting bg-surface sheet sitting on bg-bg; surface contrast already defines the boundary.
+- Do not nest a bordered card inside another card.
+- Do not combine a resting hairline edge with a floating drop shadow on the same element.
+
+### BL2: 3-Mode Surface-Gap Inversion Matrix
+
+Higher framing tightness inverts external gaps: unframed content breathes with wide gaps, standalone matte cards use medium gaps, and framed bento trays collapse bezel and tile gaps to 4px while keeping generous 24px internal sheet padding.
+
+| Mode | Surfaces | Outer Bezel | Gap | Inner Pad | Concentric |
+|---|---|---|---|---|---|
+| **M1 Unframed** | bg-bg | none | gap-24 (block) / gap-48 (section) | none | n/a |
+| **M2 Standalone Matte** | bg-surface on bg-bg | none | gap-16 (grid) / gap-24 (editorial) | 24px (`p-card`) | md (14px) |
+| **M3 Framed Bento Shell** | bg-bg-sunken + 1px border-subtle tray wrapping bg-surface sheets | 4px (`p-4`) | gap-4 | 24px (`p-card`) | outer - 4px = inner (lg 18px -> md 14px, xl 24px -> lg 18px) |
+
+### BL3: Hairline Governance
+
+- **Symmetric band divider:** Separate equal vertical bands with 1:1 optical symmetry: 24px gap before the rule and 24px top padding after the rule. (`gap-24 + border-t border-border-subtle pt-24`).
+- **Divided footer bleed:** A divided card footer bleeds horizontally to the inner 1px edge using -mx-[calc(inset-1px)] with py-16 vertical symmetry. Bleed tokens: `card-bleed-xs` 7px, `card-bleed-lg` 19px.
+- **Resting card borders:** Resting bg-surface cards on bg-bg carry no default outline border; apply shadow-edge only when a resting sheet sits on a same-luminance surface.
+- **Table headers:** Do not paint table headers with a heavy bg-bg-sunken fill; keep the header light and separate it from rows with a single 1px border-border-subtle bottom rule.
+
+## Domain B: Spatial Decision Matrix & Jump Ratio (SL1-SL4)
+
+### SL1: Role Separation & Legal Margin Exemptions
+
+Separate sibling elements exclusively with parent gap utilities (flex/grid gap-*). Padding belongs to containers; margin is reserved strictly for the four legal exemptions.
+
+- **Forbidden sibling utilities:** `mt-*`, `mb-*`, `ml-*`, `ms-*`, `mr-*`, `me-*`, `space-y-*`, `space-x-*`
+- **Four legal margin exemptions:**
+  - **reset** (`m-0, mx-0, my-0`): Explicitly zero inherited browser or prose element margins.
+  - **auto** (`mx-auto, ml-auto, ms-auto, mr-auto, me-auto, mt-auto`): Horizontal centering or pushing trailing controls to the opposite rail edge.
+  - **negative-bleed** (`-mx-*, -mb-*, -mt-*, -mr-*, -ms-*, -me-*`): Optical bleed for divided footers, hairline alignment, and full-bleed dividers.
+  - **design-allow** (`Documented geometry exceptions in designAllow`): Audited internal component geometry offsets that cannot be expressed as flex/grid gaps.
+
+### SL2: Minimum Jump Ratio
+
+- **Minimum tier jump:** >= 2x across adjacent hierarchy tiers.
+- **Lockup-to-control jump:** 4x (gap-4 (label + description) -> gap-16 (stacked input or content block)).
+- **Rule:** Every step up in structural hierarchy increases separation by at least 2x so grouping reads instantaneously; a text lockup stepping to a stacked input or content block jumps 4x (4px -> 16px).
+
+### SL3: Canonical Relationship-to-Token Decision Table
+
+Choose spacing by structural relationship and density profile rather than guessing raw pixel numbers.
+
+| Relationship | Tier | Product Default | Spacious | Compact |
+|---|---|---|---|---|
+| Editorial 2-Tone title + subtitle | `T0` | gap-0 | gap-0 | gap-0 |
+| Control/row label + description (T0 Lockup) | `T0` | gap-4 | gap-4 | gap-2 |
+| Icon to label / Bento bezel & tile (T1) | `T1` | gap-4 / p-4 | gap-8 / p-4 | gap-4 |
+| Inline action group / filter chips / list item internals (T2) | `T2` | gap-8 | gap-12 | gap-4 |
+| Stacked label+description to input control | `T2-T3` | gap-16 | gap-16 | gap-12 |
+| Section header to section content / card internal stack (T3) | `T3` | gap-16 | gap-24 | gap-12 |
+| Card/sheet/dialog standard internal padding (T3) | `T3` | p-24 (p-card) | p-24 / p-32 | p-16 (p-card-sm) |
+| Standalone card grid / form field stack (T4) | `T4` | gap-16 / gap-24 | gap-24 / gap-32 | gap-12 |
+| Top-level page section separation (T5) | `T5` | gap-32 / gap-48 | gap-64 / gap-96 | gap-24 |
+
+### SL4: Polar 10-Step Canonical Ladder & Unified Surface Paddings
+
+Use only the 10-step canonical ladder (0, 4, 8, 12, 16, 24, 32, 48, 64, 96) for layout gaps and paddings; intermediate steps exist only for audited micro-geometry inside primitives.
+
+- **Canonical 10-step ladder (px):** `0`, `4`, `8`, `12`, `16`, `24`, `32`, `48`, `64`, `96`
+- **Semantic gap aliases:** `none` 0px, `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 24px, `2xl` 32px, `3xl` 48px, `4xl` 64px, `5xl` 96px
+- **Unified surface paddings:** `card-sm` 16px, `card` 24px, `panel` 24px, `section` 48px, `section-lg` 64px, `page` 48px, `pad-control-x` 12px, `pad-control-y` 6px
+
+## Domain C: Sizing & Contextual Scale Law (SZ1-SZ3)
+
+### SZ1: 6-Family Coupled Sizing Table
+
+Each component family scales height, horizontal padding, text role, and icon size together so sizes stay visually proportional.
+
+| Family | Scale | Default | Compact Delta | Notes |
+|---|---|---|---|---|
+| **Field & Button** | `xs` 28px, `sm` 32px, `md` 36px, `lg` 40px | `md` | -4px | Inputs, buttons, select triggers, and pickers share the 28/32/36/40 ladder (md=36px; compact 24/28/32/36). Large controls step up text and icon together (text-prose + size-icon-lg). |
+| **Static Badge** | `xs` 20px, `sm` 24px, `md` 28px, `lg` 32px | `sm` | n/a | Non-interactive status, count, and category pills; never used as clickable filters. |
+| **Interactive Chip** | `xs` 24px, `sm` 28px, `md` 32px, `lg` 36px | `sm` | n/a | Interactive filter, toggle, and removable chips; xs starts at 24px to satisfy the interactive hit-target floor. |
+| **Row (List & Table)** | `sm` 32px, `md` 36px, `lg` 40px, `xl` 44px, `2xl` 48px | `md` | -4px | Table and list rows default to row-md (36px) matching 14/21 body text; data-density="compact" steps every row down 4px (28/32/36/40/44). |
+| **Option Row** | `menu-item` 30px, `tab-h` 34px, `list-row` 52px, `option-tile-h` 54px | `menu-item` | n/a | Selectable menu items, tabs, two-line list rows, and option tiles use fixed named component height tokens. |
+| **Switch Track** | `xs` 16px, `sm` 20px, `md` 24px, `lg` 28px | `md` | n/a | Track widths scale proportionally (28/34/40/48px) with a 2px-inset capsule thumb (12/16/20/24px) that widens on press. |
+
+### SZ2: Contextual Inline SettingsRow Downshift
+
+Inside a horizontal SettingsRow (layout="inline"), nested fields, pickers, and buttons automatically step down one notch (md 36px -> 32px) via zero-specificity cycle-free compact field tokens.
+
+- **Selector:** `:where([data-slot="settings-list-row"][data-layout="inline"] [data-slot="settings-list-row-control"])`
+- **Token remap:** `--cs-field-* and --spacing-field-* -> var(--cs-field-compact-*)`
+- **Step-down:** `xs` 28px -> 24px, `sm` 32px -> 28px, `md` 36px -> 32px, `lg` 40px -> 36px
+
+### SZ3: Icon Box Alignment, Hit Target Floor & Box-Sizing
+
+- **Icon scale:** `xs` 12px, `sm` 14px, `md` 16px, `lg` 20px, `xl` 24px
+- **Icon box:** Wrap leading and trailing icons next to text in a 1lh box (h-[1lh]) so the glyph centers optically on the text cap height.
+- **Multi-line alignment:** Use items-start whenever accompanying text can wrap to multiple lines; reserve items-center strictly for single-line controls.
+- **Hit target floor:** >= 24px
+- **Box sizing:** `box-sizing: border-box`
+
+## Domain D: Typography & Pairing Grammar (TL1-TL4)
+
+### TL1: 12px-Floor 10-Step UI Scale & Responsive Step-Down
+
+Minimum size floor: 12px. Below 720px (breakpoint.compact), the top four roles (display-lg, display, stat, title-lg) automatically step down one tier via CSS custom properties.
+
+| Role | Family | Size / Line-Height | Weight | Tracking | Below 720px |
+|---|---|---|---|---|---|
+| `caption` | ui | 12/16px | 400 | 0.01em | same |
+| `small` | ui | 13/18px | 400 | 0.005em | same |
+| `body` | ui | 14/21px | 400 | 0em | same |
+| `prose` | ui | 16/24px | 400 | 0.005em | same |
+| `title-sm` | ui | 16/22px | 500 | -0.01em | same |
+| `title` | ui | 20/28px | 400 | -0.015em | same |
+| `title-lg` | ui | 24/33px | 400 | -0.015em | 20/28px |
+| `stat` | ui | 30/40px | 400 | -0.02em | 24/33px |
+| `display` | ui | 36/45px | 400 | -0.02em | 30/40px |
+| `display-lg` | ui | 48/52px | 400 | -0.025em | 36/45px |
+| `code-sm` | mono | 12/18px | 400 | 0em | same |
+| `code` | mono | 13/24px | 400 | 0em | same |
+
+### TL2: Weight Governance & 4-Tier Ink Hierarchy
+
+- **Regular (400, `font-normal`):** Display roles, section headings, body copy, prose, stat values, and table data cells.
+- **Medium (500, `font-medium`):** Control labels, title-sm subheadings, KPI eyebrows, table headers, and interactive row labels.
+- **Banned weights:** `font-semibold`, `font-bold`, `font-extrabold`
+- **Ink hierarchy:** `text` (Primary titles, active labels, values, and primary icons.) -> `text-secondary` (Descriptions, supporting subtitles, table headers, and secondary labels.) -> `text-tertiary` (Timestamps, counts, footnotes, and quiet metadata.) -> `text-placeholder` (Empty input and picker placeholders (placeholder:text-text-placeholder).) -> `text-disabled` (Disabled controls and non-interactive unavailable labels.)
+- **Slot color ownership:** Never override child slot ink from an ancestor via invasive selectors such as [&_[data-slot=...]]:text-text; every slot owns its own semantic text token.
+
+### TL3: 4 Canonical Typographic Pairing Formulas
+
+Pair hierarchy through size and ink contrast rather than heavy weights.
+
+| Code | Pairing | Primary Slot | Secondary / Supporting | Gap Rule |
+|---|---|---|---|---|
+| `TL3-1` | **Editorial 2-Tone** | text-display / text-title-lg / text-title font-normal text-text text-balance | Same or one-step smaller role, font-normal text-text-secondary text-pretty | gap-0 (zero gap; line-height provides the cadence) |
+| `TL3-2` | **Control / Settings Row** | text-body font-medium text-text | text-small font-normal text-text-secondary text-pretty | gap-4 lockup (compact: gap-2); gap-16 before stacked controls |
+| `TL3-3` | **KPI / Metric Card** | text-stat font-normal tabular-nums text-text | Eyebrow: text-small font-medium text-text-secondary; Delta/meta: text-small font-normal text-text-tertiary + optional Badge size="xs" | gap-4 eyebrow-to-stat or gap-16 card internal stack inside p-card (24px) |
+| `TL3-4` | **Data Table** | Cells: text-body font-normal text-text (numeric cells add tabular-nums) | Headers: text-caption font-medium text-text-secondary on light surface; Sub-labels: text-small font-normal text-text-tertiary | Row height row-md (36px), compact 32px; 1px border-border-subtle row dividers |
+
+### TL4: Wrapping, Ligatures, Measure, Tracking & Hangul
+
+- **Headings:** Apply text-balance to multi-word headings and titles (title-sm through display-lg).
+- **Ligature suppression (>= 24px):** `title-lg`, `stat`, `display`, `display-lg` apply `font-variant-ligatures: none; font-feature-settings: "liga" 0, "ss01";`
+- **Descriptions:** Apply text-pretty to descriptions, subtitles, and paragraph copy to prevent orphan words.
+- **Measure tokens:** `max-w-measure-narrow` (45ch), `max-w-measure-body` (60ch), `max-w-measure-prose` (68ch)
+- **Kicker tracking:** `tracking-kicker` (0.05em Latin, 0em Korean)
+- **Tabular numerals:** Apply tabular-nums on text-stat, counters, pricing, timestamps, progress readouts, and numeric table columns.
+- **Monospace:** Restrict font-mono (Geist Mono) strictly to code, diffs, CLI commands, and literal token identifiers; prose numbers inherit the UI sans.
+- **Hangul:** Korean text resolves to self-hosted SUIT Variable (unicode-range scoped to Hangul and CJK punctuation) with -0.01em tracking under [lang|="ko"], 0em kicker tracking, and word-break: keep-all.
+
+## Domain E: Geometry & Concentricity Law (GL1-GL3)
+
+### GL1: Squircle Radius Scale
+
+- **Squircle scaling:** 1.65x under `corner-shape: squircle`, 0.941x circular fallback.
+- **Base radii:** `none` 0px, `xs` 6px, `sm` 10px, `md` 14px, `lg` 18px, `xl` 24px, `full` full pill
+- **Full pill rule:** Only single-piece controls (Button, IconButton, Badge, Chip, Input, Switch, Avatar, Pill Tabs) may use rounded-full; multi-child containers cap at block radii (none through xl).
+
+### GL2: Concentric Inner Radius & Sliding Thumb Sync
+
+- **Formula:** innerRadius = outerRadius - bezel (step down one radius token per padded nesting layer)
+- **Concentric inner radius map:** `none` -> `none`, `xs` -> `xs`, `sm` -> `xs`, `md` -> `sm`, `lg` -> `md`, `xl` -> `lg`, `full` -> `full`
+- **Sliding thumb sync:** Sliding indicators and active thumbs (SegmentedControl, ToggleGroup, ButtonGroup, Tabs, Switch) derive their corner radius from concentricInnerRadius(outer) and inherit corner-shape.
+
+### GL3: Single Depth Cue
+
+- **Rule:** An element carries at most one depth cue in a given state: resting shadow-edge (or inset-ring) XOR floating shadow-sm / shadow-md / shadow-lg.
+- **Resting cue:** shadow-edge (1px inset border-subtle hairline)
+- **Floating cues:** `shadow-sm`, `shadow-md`, `shadow-lg`
+
+## Domain F: Creative Composition Grammar (CG)
+
+### Mood Invariants (5)
+
+1. **Monochrome ink first.** Chrome is neutral gray and emphasis is inverse ink (surface-inverse + text-inverse). Chromatic hues appear only for status or category meaning.
+2. **Emphasis budget.** At most one Button variant="solid" per viewport band; adjacent actions step down to outline or ghost.
+3. **Opaque 4-step matte surfaces.** Layer surfaces cleanly across bg-sunken -> bg -> surface -> surface-raised without backdrop blur or translucent chrome noise.
+4. **1px hairline diagram grammar.** Structural diagrams use 1px vector-effect="non-scaling-stroke", 0.1 4 dotted guides with round caps, and hollow junction nodes filled with their parent surface.
+5. **Calm 400/500 typography.** Establish hierarchy through scale, measure, and four-tier ink contrast with regular (400) headings/body and medium (500) labels; never shout with semibold or bold.
+
+### Generative Composition Archetypes (7)
+
+| Archetype | Mode | Spatial Signature | Best For |
+|---|---|---|---|
+| `asymmetric-narrative-chapter` (**Asymmetric Narrative Chapter**) | `M1/M2` | T5 gap-48/64 between chapters, T3 gap-16/24 copy stack, measure-narrow/body | Product narrative sections, landing chapters, feature walkthroughs, and docs introductions. |
+| `concentric-bento-tray` (**Concentric Bento Tray**) | `M3` | M3 p-4 outer bezel, gap-4 inner tile gaps, p-card (24px) inside every sheet | Feature showcases, token maps, theme galleries, and dense multi-tile KPI clusters. |
+| `borderless-ruled-flow` (**Borderless Ruled Flow**) | `M1` | T5 gap-48 sections, BL3 gap-24 + border-t pt-24 rules, T4 gap-24 form stacks, measure-body | Workspace settings, account preferences, multi-section forms, and configuration pages. |
+| `recessed-metric-well` (**Recessed Metric Well**) | `M2/M3` | T5 gap-48 bands, M3 p-4/gap-4 KPI tray or M2 gap-24 chart grid, TL3-3 stat + TL3-4 table | Analytics dashboards, billing overviews, usage telemetry, and financial summaries. |
+| `pinned-footer-comparison-grid` (**Pinned-Footer Comparison Grid**) | `M2` | M2 gap-16/24 grid, p-card (24px), BL3 -mx-[calc(inset-1px)] + py-16 divided footer | Plan tiers, model comparisons, template pickers, and option matrices. |
+| `contextual-product-shell` (**Contextual Product Shell**) | `M2` | data-density="compact" chrome (T5 gap-24, T3 p-16, T2 gap-8, T0 gap-2), SZ2 inline rows | Design editors, canvas reviews, code-review studios, and multi-pane IDEs. |
+| `centered-reading-rail` (**Centered Reading Rail**) | `M1/M2` | max-w-measure-prose (68ch / ~42rem), T5 gap-32/48 turns, T3 p-card / gap-16 internals | Agent sessions, technical documentation, changelogs, and long-form reviews. |
+
+### Creative Anti-Patterns (8)
+
+| Anti-Pattern | Violates | Symptom | Remedy |
+|---|---|---|---|
+| **Card Soup** (`card-soup`) | `BL1` | Wrapping every group in a bordered card or nesting cards inside cards. | Escalate boundaries strictly as Space -> Surface -> Hairline; reserve cards for distinct peers. |
+| **Double Depth** (`double-depth`) | `GL3` | Combining shadow-edge or a 1px border with shadow-sm/md/lg on the same resting or floating element. | Use shadow-edge only for resting elements and a single elevation shadow only for floating elements. |
+| **Proximity Inversion** (`proximity-inversion`) | `SL2` | Inner group gaps equal or exceed outer container gaps, blurring which label owns which control. | Maintain at least a 2x jump ratio across tiers and 4x (4px -> 16px) from lockup to stacked control. |
+| **Margin Drift** (`margin-drift`) | `SL1` | Pushing siblings apart with ad-hoc mt-*, mb-*, ml-*, or space-y-* classes. | Move sibling spacing to parent flex/grid gap-* and keep margins strictly to the four legal exemptions. |
+| **Flat Size Scaling** (`flat-size-scaling`) | `SZ1` | Growing control height from sm to lg while leaving font size, icon size, or padding static. | Couple height, padding, text role, and icon size across every step of the sizing family. |
+| **Multi-Line Centering** (`multi-line-centering`) | `SZ3` | Using items-center on a row whose text wraps, leaving the leading icon floating between lines. | Use items-start and place the icon in a 1lh box aligned to the first line of text. |
+| **Multi-Primary Competition** (`multi-primary-competition`) | `CG` | Rendering two or more Button variant="solid" ink actions inside the same viewport band. | Keep one solid primary action per band and step secondary commands down to outline or ghost. |
+| **Decorative Chromaticity** (`decorative-chromaticity`) | `CG` | Applying status or category hues to decorative banners, brand tints, or neutral chrome. | Keep chrome neutral monochrome ink; reserve color exclusively for state (status) and classification (category). |
+
+## Domain G: Page Layout & Shell Policies (PL1-PL6)
+
+App shells, purpose-built page layouts, and core structural primitives share four page-width tokens, fixed shell chrome dimensions, predictable responsive collapse breakpoints, and single-scroll-owner panes.
+
+### Page Layout & Shell Policies (PL1-PL6)
+
+- **PL1 Page Width 4-Tier Tokens:** Constrain centered page content with PageContainer or the four semantic max-w-page-* tokens (max-w-page-narrow 52rem, max-w-page-md 64rem, max-w-page-lg 72rem, max-w-page-xl 80rem) or full for workspace canvases; never write ad-hoc max-w-[Nrem] page wrappers.
+- **PL2 Shell Chrome Proportions:** Size persistent shell chrome from the --cs-shell-* tokens (48px sticky header, 60px optional AppShellRail, 220px/248px navigation sidebar, 320px/360px list/grid tracks, 320px inspector, 200px outline rail) so landmarks remain stable across routes.
+- **PL3 Responsive Collapse & Gutters:** Collapse layout chrome progressively across four breakpoints: below 720px display typography steps down one tier, below 900px AppShell sidebars collapse into a Sheet and SplitLayout / ResizableSplit stack vertically, below 1024px inspector splits stack when stackBelow="lg", and below 1280px AppShellAside rails hide. Scale horizontal gutters from 16px to 32px in product views and from 24px to 48px in editorial views.
+- **PL4 Single Scroll Owner & Sticky Offset Contract:** Give each independent vertical or horizontal region inside a workspace shell a single scroll owner (min-h-0 flex-1 overflow-y-auto, or AppShellMain with contained=true) to avoid nested double scrollbars. Offset sticky inner headers, rails, and SplitLayout columns by var(--cs-shell-header-h, 48px).
+- **PL5 Core Structure vs. Domain Block Boundary:** Core @caustic-ui/react ships only domain-agnostic Layout Primitives (11) and the unified AppShell. Domain-composed workspace shells and SaaS page templates belong in the private caustic-pro repository, separated from MIT Core primitives.
+- **PL6 Grid-Track vs Token Policy:** Custom CSS Grid track templates (grid-cols-[...] and grid-rows-[...]) are legitimate for proportional pane splits and asymmetric columns, while container max-widths, paddings, and gaps must use PageContainer and semantic tokens (max-w-page-*, p-*, gap-*).
+
+### Page Width Tokens
+
+| Token | Size (rem) | Size (px) | Use Case |
+|---|---|---|---|
+| `page-narrow` | `52rem` | `832px` | Settings forms, single-column wizards, status pages, and focused reading flows. |
+| `page-md` | `64rem` | `1024px` | Activity feeds, checkout flows, and moderate two-column product screens. |
+| `page-lg` | `72rem` | `1152px` | Resource detail views, pricing comparisons, documentation guides, and editorial chapters. |
+| `page-xl` | `80rem` | `1280px` | Executive dashboards, telemetry stages, data collections, and marketplace galleries. |
+| `full` | `100%` | `100%` | Full-bleed workspace shells, kanban boards, calendars, workbenches, and infinite canvases. |
+
+### Shell Chrome Dimensions
+
+| Token | CSS Variable | Size (px) | Role |
+|---|---|---|---|
+| `shell-header-h` | `--cs-shell-header-h` | 48px | Sticky application top bar and AppShellSidebarHeader baseline height. |
+| `shell-rail` | `--cs-shell-rail` | 60px | Optional far-left product or organization icon rail via AppShellRail. |
+| `shell-sidebar-sm` | `--cs-shell-sidebar-sm` | 220px | Compact AppShellSidebar width and secondary navigation rail. |
+| `shell-sidebar-md` | `--cs-shell-sidebar-md` | 248px | Standard AppShellSidebar width and AutoGrid small card minimum width. |
+| `shell-list` | `--cs-shell-list` | 320px | Standard AutoGrid medium item width and master list pane width in caustic-pro blocks. |
+| `shell-list-lg` | `--cs-shell-list-lg` | 360px | Wide AutoGrid large item width and spacious list pane width in caustic-pro blocks. |
+| `shell-inspector` | `--cs-shell-inspector` | 320px | Trailing inspector width in AppShellAside (width="inspector") and SplitLayout rails. |
+| `shell-toc` | `--cs-shell-toc` | 200px | Sticky on-this-page outline width in AppShellAside (width="toc") and SplitLayout (ratio="main-toc"). |
+
+### Layout & Shell Selection Directory (32 Components)
+
+#### Core Structural Primitives (11)
+
+| Component | Role | Default Width |
+|---|---|---|
+| `page-container` | Centered max-width page wrapper with density rhythm and responsive gutters. | page-lg (narrow \| md \| lg \| xl \| full) |
+| `bento-grid` | Responsive multi-column grid enforcing M3 sunken bento tray or M2 standalone matte cards. | full |
+| `split-layout` | Equal or asymmetric two-column layout with optional sticky column and responsive stacking. | full |
+| `auto-grid` | Zero-breakpoint intrinsic grid resolving uniform columns via auto-fill/auto-fit and shell width tokens. | full |
+| `resizable-split` | Interactive two-pane divider composing ResizeHandle with keyboard/pointer resizing, double-click reset, and persistence. | full |
+| `scroll-rail` | Horizontal scroll track with snap alignment, ResizeObserver edge fade masks, and optional step buttons. | full |
+| `cover` | Vertical optical-centering shell pinning optional top/bottom bands to viewport or dialog edges. | full |
+| `aspect-frame` | Locked aspect-ratio media/chart frame with optional Polar double bezel and corner overlay slots. | inherit |
+| `masonry-grid` | Pure CSS multi-column masonry flow with break-inside-avoid item protection and canonical gaps. | full |
+| `overflow-cluster` | ResizeObserver single-row cluster that collapses overflowing chips/tags into an accessible +N Popover. | inherit |
+| `switcher` | Container-query horizontal-to-vertical layout switcher reacting to parent box width without viewport media queries. | full |
+
+#### Unified Application Shell (1)
+
+| Component | Role | Default Width |
+|---|---|---|
+| `app-shell` | Unified application shell with optional 60px AppShellRail, collapsible sidebar + mobile Sheet, Electron connected/full-span chrome + trafficLightInset, standalone panel triggers, and trailing AppShellAside. | full |
+
+#### Private Domain Blocks (caustic-pro, 12)
+
+| Component | Role | Default Width |
+|---|---|---|
+| `master-detail-shell` | Split workspace into independent scrollable list, detail, and optional inspector panes. | full |
+| `document-shell` | Knowledge base or doc workspace with page tree, cover band, reading canvas, and outline rail. | full |
+| `workbench-layout` | Split prompt or editor pane beside live preview pane and collapsible bottom console drawer. | full |
+| `auth-layout` | Centered matte card or split form-and-media authentication screen. | page-narrow / full |
+| `wizard-layout` | Multi-step onboarding or upgrade flow with progress header, single or split body, and action footer. | page-narrow / page-lg |
+| `settings-layout` | Workspace preferences screen with sticky section rail, narrow settings stack, and unsaved save bar. | page-lg / page-narrow |
+| `checkout-layout` | Hosted checkout flow pairing a sticky order summary with a billing form and trust footer. | page-md |
+| `comparison-layout` | Plan and model tier comparison with billing cycle controls, equal-height tier cards, matrix, and FAQ. | page-lg |
+| `status-page-layout` | Centered uptime and trust page with operational health banner, service rows, and incident history. | page-narrow |
+| `calendar-layout` | Scheduling workspace with toolbar, collapsible mini-calendar rail, time grid, and event detail pane. | full |
+| `diff-review-layout` | Code or document review workspace with decision bar, file tree, diff stage, and comments rail. | full |
+| `catalog-gallery-layout` | Marketplace gallery with search header, featured strip, sticky facet filters, and card grid. | page-xl |
 
 ---
 
@@ -283,6 +578,7 @@ Review of the agent work: preview, revisions, structural changes, policy finding
 - Keep the transcript in one centred column (about 42rem) so prose, tool calls and diffs share one reading line.
 - Questions the agent asks inline use ChoiceGroup layout="answer"; approvals use AgentRequest, not a dialog.
 - Hide the side panels at narrow widths before shrinking the transcript.
+- Spatial profile (Product/Agent): T5 turns 32-48px, T4 panes 24px, T3 message padding 24px / inner 16px, T0 lockup 4px; cap prose at measure-prose (68ch).
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.
 
@@ -351,6 +647,7 @@ Recent activity by people and the agent, paged, beside a card that is still load
 - One primary action in the page header; the other header and toolbar actions stay outline or ghost.
 - Filters reset the table to page one and offer a way to clear them all.
 - Show loading with Skeleton in the final layout, not a spinner over the page.
+- Spatial profile (Product): T5 sections 48px, T4 card grids 24px, T3 cards 24px / inner 16px, T0 lockup 4px; Bento KPI trays keep 4px bezel and 4px gap.
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.
 
@@ -396,6 +693,7 @@ What changed and what to decide: structural and token changes, policy and contra
 
 - Token changes read best in TokenDiff; line-level code changes belong in CodeDiff.
 - Approve or reject through AgentRequest in the panel, close to the findings it depends on.
+- Spatial profile (Compact/Inspector): T5 panel bands 24-32px, T4 groups 16px, T3 cards 12-16px, T0 lockup 2px; use data-density="compact" for tool chrome.
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.
 
@@ -450,6 +748,7 @@ Properties of the selection in sections: frame, auto layout, fill, radius, effec
 - Canvas marks take canvas coordinates through rect; floating bars and hints go in the overlay layer above the stage.
 - The human selection is ink with square handles.
 - One primary action in the titlebar (Share); the rest of the chrome stays neutral.
+- Spatial profile (Compact/Inspector): T5 sections 24px, T3 panel padding 12-16px, T2 row gap 8px, T1 bezel 4px, T0 lockup 2px via data-density="compact".
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.
 
@@ -487,6 +786,7 @@ The generated code as a diff the user accepts or rejects, and the accept action.
 ## Notes
 
 - Keep the accept action on the diff itself so the decision sits next to the code.
+- Spatial profile (Product/Agent): T5 phases 32-48px, T4 panes 24px, T3 cards 24px / inner 16px, T0 lockup 4px; cap transcript prose at measure-prose (68ch).
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.
 
@@ -532,6 +832,7 @@ Review the token changes in a dialog.
 
 - Swatch colours are data, set through a CSS custom property; the chrome around them still uses tokens.
 - ColorPicker is the popover a ColorWell opens; reach for the well first, not an inline picker.
+- Spatial profile (Product): T5 ramps 48px, T4 swatch groups 24px, T3 panels 24px / inner 16px, T1 Bento trays 4px bezel/gap, T0 token/hex lockup 4px.
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.
 
@@ -600,6 +901,7 @@ A danger zone whose destructive action asks for typed confirmation in a dialog.
 - A switch applies at once; fields in the form save with the form footer.
 - Keep one primary action on the page (the upgrade); other actions are outline or ghost.
 - Destructive actions use the danger tone and confirm in a Dialog; nothing else needs a modal.
+- Spatial profile (Product): T5 sections 48px with 1:1 dividers, T4 form blocks 24px, T3 cards 24px / inner 16px, T0 lockup 4px; cap copy at measure-body.
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.
 
@@ -984,6 +1286,7 @@ Compare the components before you pick one: read the "When not to use" list of e
 - [ChangeDetail](../components/change-detail.md): List the changes in one revision: modified, added or deleted, on which layer or property, with the old and new values.
 - [Checkbox](../components/checkbox.md): Mark options on or off in a form that is saved, with a mixed state for a partly checked set.
 - [FileUpload](../components/file-upload.md): Collect files through a drop zone and list each one with its upload progress, completion or failure.
+- [OverflowCluster](../components/overflow-cluster.md): Display a single horizontal row of badges, chips or inline items and collapse overflow into an interactive +N popover.
 - [Pagination](../components/pagination.md): Move between pages of a long result, with page numbers and Prev and Next.
 - [PolicyFindings](../components/policy-findings.md): The result of a policy or lint check: counts of errors, warnings and passes, then one row per finding with its action.
 - [SettingsList](../components/settings-list.md): A settings section: a title over a surface of rows, each pairing a label with its control.
@@ -1437,15 +1740,24 @@ Compare the components before you pick one: read the "When not to use" list of e
 ## Components
 
 - [Accordion](../components/accordion.md): Fold a long page, FAQ or settings group into titled sections that open in place.
+- [AspectFrame](../components/aspect-frame.md): Lock media, video or preview surfaces to a fixed aspect ratio with an optional sunken double-bezel frame and corner overlays.
 - [Card](../components/card.md): Group related content into one static surface with a header, a body and a footer.
 - [ScrollArea](../components/scroll-area.md): A scroll container with a thin themed scrollbar and an optional edge fade, keeping native scrolling.
+- [ScrollRail](../components/scroll-rail.md): Present a horizontal row of cards or tiles with CSS scroll-snap, automatic overflow fade masks and optional Previous and Next controls.
 - [SettingsList](../components/settings-list.md): A settings section: a title over a surface of rows, each pairing a label with its control.
 - [SidePanel](../components/side-panel.md): The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.
 - [WellCard](../components/well-card.md): The double-bezel card: a shell with a lighter title, an inner panel for one figure, chart or short list, and a footer, with the two faces in opposite colours.
 
 ## Also fits
 
+- [AutoGrid](../components/auto-grid.md): Arrange homogeneous cards or tiles in an intrinsic responsive grid driven by a minimum item width without viewport breakpoints.
+- [BentoGrid](../components/bento-grid.md): Arrange metric and feature cards in a responsive asymmetric grid as a nested sunken tray or standalone layout.
+- [Cover](../components/cover.md): Center one focal element vertically inside a full-height or fixed-height container while optionally pinning top and bottom bands to the edges.
+- [MasonryGrid](../components/masonry-grid.md): Pack variable-height cards, notes or media tiles into a responsive multi-column flow without uneven row gaps.
+- [PageContainer](../components/page-container.md): Center a page canvas with semantic max-width bounds, responsive gutters and vertical band spacing.
+- [ResizableSplit](../components/resizable-split.md): Split a workspace into two user-resizable panels with pointer dragging, keyboard arrow stepping, double-click reset and optional persistence.
 - [Sheet](../components/sheet.md): A panel that slides in at the right, left or bottom edge for settings, filters or a short sharing flow.
+- [Switcher](../components/switcher.md): Flip a group of sibling items directly between a vertical stack and a horizontal row based on its own container width.
 - [Tabs](../components/tabs.md): Switch between sibling panels of content under the same heading.
 - [Thinking](../components/thinking.md): Show the agent reasoning as one quiet line that opens into the thought, with a moving orb and a shimmering word while the agent is still thinking.
 
@@ -1482,10 +1794,25 @@ Compare the components before you pick one: read the "When not to use" list of e
 
 ## Components
 
+- [AppShell](../components/app-shell.md): Frame a web or desktop workspace with an optional icon rail, collapsible sidebar, sticky 48px header, fluid main stage and optional trailing aside.
+- [AutoGrid](../components/auto-grid.md): Arrange homogeneous cards or tiles in an intrinsic responsive grid driven by a minimum item width without viewport breakpoints.
+- [BentoGrid](../components/bento-grid.md): Arrange metric and feature cards in a responsive asymmetric grid as a nested sunken tray or standalone layout.
 - [Caption](../components/caption.md): One or two sentences of description under a section title or beside a control, muted for hints and meta.
+- [Cover](../components/cover.md): Center one focal element vertically inside a full-height or fixed-height container while optionally pinning top and bottom bands to the edges.
+- [MasonryGrid](../components/masonry-grid.md): Pack variable-height cards, notes or media tiles into a responsive multi-column flow without uneven row gaps.
+- [OverflowCluster](../components/overflow-cluster.md): Display a single horizontal row of badges, chips or inline items and collapse overflow into an interactive +N popover.
+- [PageContainer](../components/page-container.md): Center a page canvas with semantic max-width bounds, responsive gutters and vertical band spacing.
+- [ResizableSplit](../components/resizable-split.md): Split a workspace into two user-resizable panels with pointer dragging, keyboard arrow stepping, double-click reset and optional persistence.
 - [ResizeHandle](../components/resize-handle.md): A draggable, keyboard-operable divider that sets the size of the panel next to it.
+- [ScrollRail](../components/scroll-rail.md): Present a horizontal row of cards or tiles with CSS scroll-snap, automatic overflow fade masks and optional Previous and Next controls.
 - [SectionHeader](../components/section-header.md): Open a page, section or grouped list with a title, one sentence of description and one action.
 - [Separator](../components/separator.md): A thin rule that divides rows, toolbar groups or inline items, optionally with a centred label.
+- [SplitLayout](../components/split-layout.md): Arrange two related regions side by side with equal or asymmetric tracks, responsive stacking and an optional sticky column.
+- [Switcher](../components/switcher.md): Flip a group of sibling items directly between a vertical stack and a horizontal row based on its own container width.
+
+## Also fits
+
+- [AspectFrame](../components/aspect-frame.md): Lock media, video or preview surfaces to a fixed aspect ratio with an optional sunken double-bezel frame and corner overlays.
 
 ## Used in recipes
 
@@ -1502,6 +1829,7 @@ Compare the components before you pick one: read the "When not to use" list of e
 
 ## Components
 
+- [AppShell](../components/app-shell.md): Frame a web or desktop workspace with an optional icon rail, collapsible sidebar, sticky 48px header, fluid main stage and optional trailing aside.
 - [NavList](../components/nav-list.md): A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
 - [SidePanel](../components/side-panel.md): The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.
 
@@ -1720,10 +2048,10 @@ Compare the components before you pick one: read the "When not to use" list of e
 
 The default value is marked with *.
 
-- `variant`: flush*, separated, solid, subtle, soft, outline, ghost. flush = hairline rows; separated = one card per item on the surface with a hairline edge. solid, subtle, soft, outline and ghost (the common emphasis values, strongest first) = cards with the separated geometry: solid = the tone solid face with its on text (neutral is ink); subtle = the soft face plus a 1px inside tone edge; soft = the tone wash; outline = no face, a 1px tone edge; ghost = no face or edge, tone text only.
-- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `radius`: none, xs, sm, md, lg, xl. Item corner radius (BlockRadius2: items are containers, so no full). Cards default to md; flush rows are none unless set.
-- `shadow`: none*, sm, md, lg. Item elevation (2.0 height shadows). Default none: the hairline is the only depth cue. An elevation replaces the separated hairline (both are box-shadow).
+- `variant`: flush*, separated. flush = hairline rows (default); separated = one borderless matte surface card per item.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto gives 8 between separated cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `radius`: none, xs, sm, md, lg, xl. Item corner radius (BlockRadius: items are containers, so no full). Separated cards default to md; flush rows are none unless set.
+- `shadow`: none*, sm, md, lg. Item elevation (2.0 height shadows). Default none.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Accordion`
@@ -1748,7 +2076,7 @@ On `Disclosure`:
 - `AccordionItem` (inside `Accordion`). One section: wraps a trigger and its content, keyed by the item value. Props: `asChild`, `disabled`, `value`.
 - `AccordionTrigger` (inside `AccordionItem`). Header button with a trailing chevron; toggles the section and its aria-expanded state. Props: `accessory`, `asChild`, `chevron`, `icon`.
 - `AccordionContent` (inside `AccordionItem`). The body. Radix keeps the region mounted (forceMount) so the close can run; the Collapse preset animates its height from the motion presets (open: layout duration, panel ease; close: exit-layout duration, standard ease) and unmounts the body once closed. Reduced motion switches at once. Props: `asChild`, `forceMount`.
-- `Disclosure`. One bare folding section: a ghost Accordion with a single item, the chevron before the title and a count after it. Use it for "advanced" fields, a group of rows or a thinking block that the person can fold. Props: `children`, `className`, `count`, `defaultOpen`, `disabled`, `icon`, `onOpenChange`, `open`, `radius`, `size`, `title`.
+- `Disclosure`. One bare folding section: a single-item Accordion with the chevron before the title and a count after it. Use it for "advanced" fields, a group of rows or a thinking block that the person can fold. Props: `children`, `className`, `count`, `defaultOpen`, `disabled`, `icon`, `onOpenChange`, `open`, `radius`, `size`, `title`.
 
 ## Keyboard
 
@@ -1988,7 +2316,7 @@ const Proposal = (props: Record<string, unknown>) => (
   </AgentRequest>
 );
 
-<div className="grid gap-14">
+<div className="grid gap-16">
   <Proposal />
   <ChoiceGroup
     layout="answer"
@@ -2045,7 +2373,7 @@ Built from [badge](badge.md), [button](button.md), [card](card.md).
 
 The default value is marked with *.
 
-- `variant`: outline*, subtle, soft, ghost. outline (the default) = the surface fill with a 1px status -edge border, text ink and the status icon; subtle = the status -wash fill with -text ink and a 1px status -edge (neutral: border), with soft buttons inside; soft = the status -wash fill with -text ink and no edge, and the buttons inside are soft buttons. The default is a bordered surface. Solid and ghost values are not offered.
+- `variant`: soft, outline*. outline (default) = matte surface with a 1px status -edge border, text ink and status icon; soft = status -wash fill with -text ink and no edge, with soft buttons inside.
 - `tone`: neutral, success, warning, danger, info*. Status. Sets the edge (-edge), the icon colour, and on soft the wash fill and -text ink. neutral uses border-strong, text-tertiary and surface-muted.
 - `size`: xs, sm, md*, lg.
 
@@ -2096,7 +2424,7 @@ Alert tones:
 </>
 ```
 
-More examples: Alert notice; Alert ghost; Alert dismissible; Feedback. Read them with `npx @caustic-ui/cli show alert --depth full`.
+More examples: Alert notice; Alert soft; Alert dismissible; Feedback. Read them with `npx @caustic-ui/cli show alert --depth full`.
 
 ## Related
 
@@ -2322,6 +2650,164 @@ Used by [gradient-editor](gradient-editor.md).
 
 ---
 
+# AppShell
+
+> Frame a web or desktop workspace with an optional icon rail, collapsible sidebar, sticky 48px header, fluid main stage and optional trailing aside.
+
+- Import: `import { AppShell, AppShellAside, AppShellAsideTrigger, AppShellHeader, AppShellMain, AppShellMobileTrigger, AppShellRail, AppShellSidebar, AppShellSidebarHeader, AppShellSidebarTrigger } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add app-shell`
+- Id: `app-shell`, category structure
+- Roles: `layout.structure`, `navigation.global`
+- Placement: page, stage
+- Also known as: console shell, desktop shell, connected chrome, dual rail, sidebar layout, inset shell, titlebar, mobile drawer
+
+## When to use
+
+- Use variant="connected" with trafficLightInset and header draggable for desktop apps where rail, sidebar and titlebar share one continuous sunken frame.
+- Place AppShellSidebarTrigger and AppShellAsideTrigger anywhere inside AppShell to toggle panels without wiring manual context state.
+- Omit AppShellRail when a single sidebar is enough; its auto grid track collapses cleanly to zero width.
+- Often placed with [nav-list](nav-list.md), [breadcrumb](breadcrumb.md), [page-container](page-container.md), [side-panel](side-panel.md), [sheet](sheet.md), [section-header](section-header.md).
+
+## When not to use
+
+- Use [split-layout](split-layout.md) instead when the screen only needs a two-column split inside an existing page rather than full application chrome.
+- Use [side-panel](side-panel.md) instead when only one docked resizable panel is needed inside an existing workspace layout.
+- Use [page-container](page-container.md) instead when the page uses a centered reading or marketing layout without persistent navigation rails.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `variant`: flat*, inset, connected. Surface separation style: flat hairlines, inset rounded stage, or connected continuous sunken desktop chrome.
+- `contained`: true, false*. Switches between full-viewport min-h-dvh and parent-bounded h-full scroll.
+- `headerSpan`: stage*, full. Header placement across stage and aside only, or across the full window width.
+- `trafficLightInset`: true, false*. Applies macOS traffic-light safe leading inset to the top-left header band.
+
+On `AppShellAside`:
+- `width`: toc*, inspector. Desktop rail width token for sidebar (220px or 248px) and aside (200px or 320px).
+
+On `AppShellAsideTrigger`:
+- `radius`: none, xs, sm, md, lg, xl, full*.
+
+## Props of `AppShell`
+
+- `asideOpen`: `boolean`. Controlled open state of the trailing aside at 1280px and wider.
+- `children`: `ReactNode`. Optional AppShellRail, AppShellSidebar (with optional AppShellSidebarHeader), AppShellHeader, AppShellMain and optional AppShellAside.
+- `defaultAsideOpen`: `boolean`, default `true`. Initial uncontrolled open state of the trailing aside. Default true.
+- `defaultMobileNavOpen`: `boolean`, default `false`. Initial uncontrolled open state of the mobile navigation Sheet.
+- `defaultSidebarOpen`: `boolean`, default `true`. Initial uncontrolled open state of the desktop sidebar. Default true.
+- `draggable`: `Booleanish`, default `false`. AppShellHeader or AppShellSidebarHeader prop enabling desktop window dragging while keeping interactive controls clickable.
+- `mobileNavOpen`: `boolean`. Controlled open state of the mobile navigation Sheet below 900px.
+- `mobileNavTitle`: `string`, default `Navigation`. Accessible title of the mobile navigation Sheet. Default "Navigation".
+- `sidebarOpen`: `boolean`. Controlled open state of the desktop sidebar at 900px and wider.
+- `sidebarWidth`: `'sm' | 'md'`, default `sm`. Width of the desktop sidebar rail: sm (220px, default) or md (248px).
+
+## Events
+
+- `onAsideOpenChange(boolean)`: Fires when the trailing aside opens or closes.
+- `onMobileNavOpenChange(boolean)`: Fires when the mobile navigation Sheet opens or closes.
+- `onSidebarOpenChange(boolean)`: Fires when the desktop sidebar opens or closes.
+
+On `AppShellAsideTrigger`:
+- `onPressedChange(boolean)`: 
+
+## Parts
+
+- `AppShellAside` (inside `AppShell`). Trailing contextual rail in an AppShell. Shown at 1280px and wider when asideOpen is true. Props: `label`, `width`.
+- `AppShellAsideTrigger` (inside `AppShellHeader`). Standalone IconButton that toggles the trailing AppShellAside from anywhere inside AppShell. Props: `children`, `defaultPressed`, `disabled`, `label`, `onPressedChange`, `pressed`, `radius`, `size`, `variant`.
+- `AppShellHeader` (inside `AppShell`). Sticky 48px header band at the top of the AppShell stage or across the full desktop window width. Props: `draggable`.
+- `AppShellMain` (inside `AppShell`). Primary workspace stage inside an AppShell. Owns vertical scroll when contained is true.
+- `AppShellMobileTrigger`. Button shown below 900px inside AppShellHeader to toggle the mobile navigation Sheet. Props: `children`, `defaultPressed`, `disabled`, `label`, `onPressedChange`, `pressed`, `radius`, `size`, `variant`.
+- `AppShellRail` (inside `AppShell`). Optional far-left 60px workspace icon rail. Hidden below 900px and collapses to 0px when omitted. Props: `label`.
+- `AppShellSidebar` (inside `AppShell`). Leading navigation sidebar in an AppShell. Docks at 900px and wider when sidebarOpen is true, and opens inside a left Sheet below 900px when mobileNavOpen is true. Props: `label`, `width`.
+- `AppShellSidebarHeader` (inside `AppShellSidebar`). 48px header band at the top of AppShellSidebar matching AppShellHeader rhythm and traffic-light padding. Props: `draggable`.
+- `AppShellSidebarTrigger` (inside `AppShellHeader`). Standalone IconButton that toggles the desktop sidebar at 900px and wider and the mobile navigation Sheet below 900px. Can be placed anywhere inside AppShell. Props: `children`, `defaultPressed`, `disabled`, `label`, `onPressedChange`, `pressed`, `radius`, `size`, `variant`.
+
+## Accessibility
+
+- AppShellRail, AppShellSidebar, AppShellHeader, AppShellMain and AppShellAside render semantic nav, aside, header and main landmarks.
+- Supply distinct label props on AppShellRail, AppShellSidebar and AppShellAside when multiple landmarks appear on the same page.
+- Below 900px the sidebar opens inside a modal Sheet with focus trapping and Escape dismissal.
+
+## Examples
+
+DualRail:
+
+```tsx
+const CHANNELS = ['Metrics', 'Logs', 'Traces', 'Alerts', 'Dashboards'];
+
+<div className="h-[340px] w-full overflow-hidden rounded-md border border-border-subtle">
+  <AppShell variant="connected" headerSpan="full" trafficLightInset contained>
+    <AppShellHeader draggable>
+      <div className="flex items-center gap-8">
+        <AppShellSidebarTrigger />
+        <span className="font-ui text-title-sm font-medium text-balance text-text">
+          Observability
+        </span>
+      </div>
+      <Button size="xs">Create alert</Button>
+    </AppShellHeader>
+    <AppShellRail>
+      <IconButton label="Explore" size="sm" variant="soft" radius="sm">
+        <Compass />
+      </IconButton>
+      <IconButton label="Inbox" size="sm" variant="ghost" radius="sm">
+        <Inbox />
+      </IconButton>
+      <IconButton label="Stacks" size="sm" variant="ghost" radius="sm">
+        <Layers />
+      </IconButton>
+      <IconButton label="Settings" size="sm" variant="ghost" radius="sm">
+        <Settings />
+      </IconButton>
+    </AppShellRail>
+    <AppShellSidebar>
+      <nav aria-label="Observability sections" className="flex flex-col gap-4 p-12">
+        {CHANNELS.map((item, i) => (
+          <a
+            key={item}
+            href={`#${item.toLowerCase()}`}
+            aria-current={i === 0 ? 'page' : undefined}
+            className={
+              i === 0
+                ? 'rounded-sm bg-fill-selected px-8 py-4 font-ui text-body font-medium text-text'
+                : 'rounded-sm px-8 py-4 font-ui text-body text-text-secondary hover:bg-fill-hover'
+            }
+          >
+            {item}
+          </a>
+        ))}
+      </nav>
+    </AppShellSidebar>
+    <AppShellMain>
+      <div className="flex flex-col gap-12 p-24">
+        <h2 className="font-ui text-title-sm font-medium text-balance text-text">
+          Service throughput
+        </h2>
+        <p className="max-w-measure-body font-ui text-body text-pretty text-text-secondary">
+          Pair AppShellRail with a full-span draggable titlebar for multi-tier desktop tools.
+        </p>
+      </div>
+    </AppShellMain>
+  </AppShell>
+</div>
+```
+
+More examples: Inset. Read them with `npx @caustic-ui/cli show app-shell --depth full`.
+
+## Related
+
+Built from [icon-button](icon-button.md), [sheet](sheet.md).
+
+## What to check
+
+- Place each part inside its parent: `AppShellAside` in `AppShell`, `AppShellAsideTrigger` in `AppShellHeader`, `AppShellHeader` in `AppShell`, `AppShellMain` in `AppShell`, `AppShellRail` in `AppShell`, `AppShellSidebar` in `AppShell`, `AppShellSidebarHeader` in `AppShellSidebar`, `AppShellSidebarTrigger` in `AppShellHeader`.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
 # AppTile
 
 > A tile card for one app, plugin or link: glyph, name, two-line description. Free trailing slot (put a Menu there) and meta slot.
@@ -2444,6 +2930,193 @@ More examples: App tile menu; App tile link; App tile plain. Read them with `npx
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
+# AspectFrame
+
+> Lock media, video or preview surfaces to a fixed aspect ratio with an optional sunken double-bezel frame and corner overlays.
+
+- Import: `import { AspectFrame, AspectFrameOverlay } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add aspect-frame`
+- Id: `aspect-frame`, category structure
+- Roles: `layout.container`, also fits `layout.structure`
+- Placement: card, page, stage
+- Also known as: aspect ratio, media frame, thumbnail, video container, bezel, overlay
+
+## When to use
+
+- Enable framed to wrap the viewport in a recessed 4px double-bezel tray with concentric inner corners.
+- Use fit="contain" for diagrams, charts or artwork that must never crop at the edges.
+- Place badges, duration pills or action triggers inside AspectFrameOverlay so they anchor cleanly inside the media bounds.
+- Often placed with [card](card.md), [badge](badge.md), [button](button.md), [bento-grid](bento-grid.md).
+
+## When not to use
+
+- Use [card](card.md) instead when grouping titled text content and actions rather than a ratio-locked media surface.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `ratio`: 16/9*, 4/3, 1/1, 3/2, 21/9. Locks the container height to the requested width-to-height proportion.
+- `fit`: cover*, contain. Switches direct media children between full-bleed cover cropping and uncropped contain fitting.
+- `radius`: none, sm, md, lg*, xl. Controls the outer corner radius, stepping inner corners down one notch when framed.
+- `framed`: false*, true. Adds a recessed 4px outer tray and 1px subtle border around the media viewport.
+
+On `AspectFrameOverlay`:
+- `placement`: top-start, top-end, bottom-start*, bottom-end, center. Positions AspectFrameOverlay at one of four corners or centered over the frame.
+
+## Props of `AspectFrame`
+
+- `children`: `ReactNode`. Direct media element (img, video, svg, canvas) and optional AspectFrameOverlay slots.
+
+## Parts
+
+- `AspectFrameOverlay` (inside `AspectFrame`). Positioned overlay slot anchored to a corner or the center of an AspectFrame. Props: `placement`.
+
+## Accessibility
+
+- Provide meaningful alt text on child img elements or mark decorative media aria-hidden.
+- Ensure controls or labels placed inside AspectFrameOverlay maintain contrast over the underlying media.
+
+## Example
+
+FramedAndRatios:
+
+```tsx
+function PreviewArtwork() {
+  return (
+    <svg viewBox="0 0 640 360" aria-hidden className="bg-surface-muted text-border-strong">
+      <rect x="48" y="48" width="224" height="144" rx="12" className="fill-surface" />
+      <rect x="296" y="48" width="296" height="64" rx="12" className="fill-surface" />
+      <rect x="296" y="128" width="296" height="184" rx="12" className="fill-surface" />
+      <rect x="48" y="216" width="224" height="96" rx="12" className="fill-surface" />
+    </svg>
+  );
+}
+
+<div className="grid w-full grid-cols-1 gap-16 min-[640px]:grid-cols-2">
+  <AspectFrame ratio="4/3" framed>
+    <PreviewArtwork />
+    <AspectFrameOverlay placement="top-start">
+      <Badge variant="soft">4:3 framed</Badge>
+    </AspectFrameOverlay>
+  </AspectFrame>
+  <AspectFrame ratio="1/1" fit="contain" radius="xl" framed>
+    <PreviewArtwork />
+    <AspectFrameOverlay placement="center">
+      <Badge variant="solid">1:1 contain</Badge>
+    </AspectFrameOverlay>
+  </AspectFrame>
+</div>
+```
+
+## What to check
+
+- Place each part inside its parent: `AspectFrameOverlay` in `AspectFrame`.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
+# AutoGrid
+
+> Arrange homogeneous cards or tiles in an intrinsic responsive grid driven by a minimum item width without viewport breakpoints.
+
+- Import: `import { AutoGrid } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add auto-grid`
+- Id: `auto-grid`, category structure
+- Roles: `layout.structure`, also fits `layout.container`
+- Placement: page, stage, card
+- Also known as: auto fill, auto fit, card grid, responsive grid, gallery, tiles
+
+## When to use
+
+- Use mode="fill" (default) for catalogs and galleries so sparse final rows keep the same card width as full rows.
+- Use mode="fit" for short summary strips where two or three items should expand evenly across the full row.
+- Choose minItemWidth from xs (200px) to lg (360px) so cards wrap based on container space rather than screen size.
+- Often placed with [card](card.md), [well-card](well-card.md), [page-container](page-container.md), [section-header](section-header.md).
+
+## When not to use
+
+- Use [bento-grid](bento-grid.md) instead when cells span multiple columns or rows in an asymmetric dashboard tray.
+- Use [scroll-rail](scroll-rail.md) instead when items should stay on one horizontal row with snapping rather than wrapping vertically.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `minItemWidth`: xs, sm, md*, lg. Token-backed minimum track width controlling intrinsic column wrapping.
+- `mode`: fill*, fit. Switches between auto-fill and auto-fit CSS Grid track repetition.
+- `gap`: sm, md, lg*, xl. Space between grid columns and rows.
+- `align`: stretch*, start. Cross-axis item alignment inside each row.
+
+## Props of `AutoGrid`
+
+- `children`: `ReactNode`. Grid items such as Card, WellCard or tile blocks.
+
+## Accessibility
+
+- Renders a neutral CSS grid container; visual order matches DOM order across every wrapped row.
+- Use list or landmark markup inside or around the grid when items form a semantic collection.
+
+## Examples
+
+Modes:
+
+```tsx
+const ITEMS = [
+  { title: 'API gateway', summary: 'Route requests with rate limits and header normalization.' },
+  { title: 'Job queue', summary: 'Schedule retries and backoff policies for background workers.' },
+  { title: 'Audit trail', summary: 'Inspect immutable event logs across workspace members.' },
+  { title: 'Webhook sink', summary: 'Verify payloads and inspect recent delivery latencies.' },
+];
+
+<div className="grid w-full gap-24">
+  <AutoGrid minItemWidth="xs" mode="fill" gap="md">
+    {ITEMS.slice(0, 2).map((item) => (
+      <Card key={item.title} size="sm">
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>{item.title}</CardTitle>
+          </CardHeading>
+        </CardHeader>
+        <CardBody>
+          <p className="text-small text-text-secondary">
+            Auto-fill keeps track width steady.
+          </p>
+        </CardBody>
+      </Card>
+    ))}
+  </AutoGrid>
+  <AutoGrid minItemWidth="xs" mode="fit" gap="md">
+    {ITEMS.slice(0, 2).map((item) => (
+      <Card key={item.title} size="sm">
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>{item.title}</CardTitle>
+          </CardHeading>
+        </CardHeader>
+        <CardBody>
+          <p className="text-small text-text-secondary">
+            Auto-fit expands sparse rows across the container.
+          </p>
+        </CardBody>
+      </Card>
+    ))}
+  </AutoGrid>
+</div>
+```
+
+More examples: Widths. Read them with `npx @caustic-ui/cli show auto-grid --depth full`.
+
+## What to check
+
 - Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
@@ -2664,8 +3337,8 @@ The default value is marked with *.
 
 - `kind`: person*, agent.
 - `color`: coral*, iris, mint, amber, slate. Identity color for people.
-- `variant`: solid*, soft, outline, ghost. solid with tone neutral = the identity colour. soft = tone soft fill with tone text; outline = a 1px tone border, no fill; ghost = the initials alone in the tone text. These replace the identity fill.
-- `tone`: neutral*, accent, success, warning, danger, info, agent. neutral keeps the identity colour in the solid variant; any other tone replaces it with the tone family (solid = tone solid with on initials).
+- `variant`: soft*, outline. soft (default) = muted identity wash (or status wash when tone is set); outline = quiet 1px ring on transparent fill.
+- `tone`: neutral*, accent, success, warning, danger, info, agent. neutral keeps the identity wash in soft; any other tone replaces it with that status wash or ring.
 - `radius`: none, xs, sm, md, lg, xl, full*. Corner shape: full (circle, default), md (rounded square) or none (square). The agent core follows it.
 - `size`: xs, sm*, md, lg.
 
@@ -2710,7 +3383,7 @@ The default value is marked with *.
 The default value is marked with *.
 
 - `tone`: neutral*, success, warning, danger, info, category. Colour family. neutral is ink (its solid is surface-inverse); the status tones carry their own wash, solid, edge and text. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status.
-- `variant`: solid, subtle, soft*, outline, ghost. soft = the tone wash and text (neutral = fill-pressed with text-secondary); subtle = the soft face plus a 1px inside tone edge (neutral = border); solid = tone solid with on text (neutral = ink: surface-inverse with text-inverse); outline = no fill, a 1px tone edge (neutral = border); ghost = the tone text alone.
+- `variant`: soft*, outline, solid. soft (default) = tone wash and text (neutral = surface-muted with text-secondary); outline = no fill, a 1px tone edge (neutral = border-subtle); solid = tone solid with on text (neutral = surface-inverse with text-inverse).
 - `radius`: none, xs, sm, md, lg, xl, full*. Corner radius; default full (pill). xs is the square tag. Mono and lead default to sm.
 - `lead`: false*, true.
 - `token`: false*, true.
@@ -2754,13 +3427,13 @@ const noop = () => {};
     <Badge variant="outline" radius="xs">
       Instance
     </Badge>
-    <Badge variant="ghost">Agent edit</Badge>
+    <Badge variant="soft">Agent edit</Badge>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Chip radius="sm" variant="surface" icon={<Frame />} onRemove={noop}>
+    <Chip radius="sm" variant="outline" icon={<Frame />} onRemove={noop}>
       Pricing / Desktop
     </Chip>
-    <Chip radius="sm" variant="surface" icon={<FileCode />} onRemove={noop}>
+    <Chip radius="sm" variant="outline" icon={<FileCode />} onRemove={noop}>
       Button.tsx
     </Chip>
   </div>
@@ -2781,6 +3454,112 @@ Used by [agent-request](agent-request.md), [alias-chain](alias-chain.md), [inspe
 
 ## What to check
 
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
+# BentoGrid
+
+> Arrange metric and feature cards in a responsive asymmetric grid as a nested sunken tray or standalone layout.
+
+- Import: `import { BentoGrid, BentoItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add bento-grid`
+- Id: `bento-grid`, category structure
+- Roles: `layout.structure`, also fits `layout.container`
+- Placement: page, stage
+- Also known as: bento, grid, tray, masonry, kpi grid, dashboard grid
+
+## When to use
+
+- Use variant="tray" (default) to lock a recessed 4px outer bezel and 4px seam around matte cards.
+- Use variant="standalone" with gap="lg" or "xl" when cards sit directly on the page background.
+- Wrap spanning cells in BentoItem so colSpan and rowSpan collapse cleanly to a single column on narrow screens.
+- Often placed with [card](card.md), [well-card](well-card.md), [auto-grid](auto-grid.md), [page-container](page-container.md).
+
+## When not to use
+
+- Use [auto-grid](auto-grid.md) instead when all cards share uniform width without spanning cells.
+- Use [card](card.md) instead when placing one standalone surface rather than a multi-tile grid arrangement.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `variant`: tray*, standalone. Switches between the sunken 4px nested tray shell and an unframed standalone grid.
+- `columns`: 1, 2, 3*, 4. Responsive column count stepping from 1 column up to the configured desktop count.
+- `gap`: sm, md, lg*, xl. Tile spacing applied in standalone mode.
+
+## Props of `BentoGrid`
+
+- `children`: `ReactNode`. BentoItem wrappers or direct tile elements such as Card.
+
+## Accessibility
+
+- Renders generic grid containers; preserve logical DOM reading order across BentoItem cells.
+- Individual tiles keep their own headings or landmarks as needed.
+
+## Example
+
+Modes:
+
+```tsx
+<div className="flex w-full flex-col gap-32">
+  <BentoGrid variant="tray" columns={3}>
+    <BentoItem colSpan={2}>
+      <Card>
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Tray mode</CardTitle>
+            <CardDescription>
+              Sunken outer shell with locked 4px gap between inner matte tiles.
+            </CardDescription>
+          </CardHeading>
+        </CardHeader>
+      </Card>
+    </BentoItem>
+    <BentoItem>
+      <Card>
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Tight seam</CardTitle>
+            <CardDescription>Concentric shell framing.</CardDescription>
+          </CardHeading>
+        </CardHeader>
+      </Card>
+    </BentoItem>
+  </BentoGrid>
+  <BentoGrid variant="standalone" columns={3} gap="lg">
+    <BentoItem>
+      <Card>
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Standalone tile</CardTitle>
+            <CardDescription>Direct grid spacing on the page canvas.</CardDescription>
+          </CardHeading>
+        </CardHeader>
+      </Card>
+    </BentoItem>
+    <BentoItem colSpan={2}>
+      <Card>
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Wide feature tile</CardTitle>
+            <CardDescription>
+              Spans two columns on desktop and stacks cleanly below 720px.
+            </CardDescription>
+          </CardHeading>
+        </CardHeader>
+      </Card>
+    </BentoItem>
+  </BentoGrid>
+</div>
+```
+
+## What to check
+
+- Place each part inside its parent: `BentoItem` in `BentoGrid`.
 - Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
@@ -2813,8 +3592,8 @@ Used by [agent-request](agent-request.md), [alias-chain](alias-chain.md), [inspe
 
 The default value is marked with *.
 
-- `variant`: ghost*, soft, outline, solid. The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.
-- `radius`: none, xs, sm*, md, lg, xl. Item and current-page corner radius; default sm. The row corners sit one step up.
+- `variant`: ghost*, soft. The face of the whole row (the nav): ghost (default) = bare trail with no face; soft = subtle pill trail on bg-surface.
+- `radius`: none, xs, sm*, md, lg, xl, full. Item and current-page corner radius; default sm on ghost, full on soft.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Breadcrumb`
@@ -2913,10 +3692,10 @@ Built from [icon-button](icon-button.md).
 
 The default value is marked with *.
 
-- `tone`: neutral*, success, warning, danger, info. Status colour only. neutral solid = ink (surface-inverse, text-inverse), the primary action; danger solid = the confirming action of a destructive decision; danger soft or outline = a quiet destructive option. There is no accent or agent tone: emphasis is the ink button.
-- `variant`: solid*, subtle, soft, outline, ghost. solid = the tone solid face with its on text (neutral = ink); subtle = the soft face plus a 1px inside tone edge (neutral = border); soft = the tone wash (neutral = surface-muted); outline = a 1px tone edge and no fill (neutral = border-strong); ghost = no fill until hover. Hover and pressed are the fill-hover and fill-pressed overlays on every variant.
+- `tone`: neutral*, success, warning, danger, info. Status colour only. neutral solid = ink (surface-inverse, text-inverse), the primary action; danger solid = the confirming action of a destructive decision; danger soft or ghost = a quiet destructive option. There is no accent or agent tone: emphasis is the ink button.
+- `variant`: solid*, soft, ghost. solid = the tone solid face with its on text (neutral = ink with crisp hover opacity); soft = matte surface-muted / tone wash secondary button; ghost = transparent quiet action with fill-hover.
 - `fieldHeight`: true, false*.
-- `radius`: none, xs, sm, md, lg, xl, full. Corner radius token. Unset keeps the size radius (xs sm, the other sizes md). full is the pill.
+- `radius`: none, xs, sm, md, lg, xl, full*. Corner radius token. Defaults to full (pill); pass md or sm for a squircle override.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Button`
@@ -2956,7 +3735,6 @@ Variants:
 <div className="flex flex-wrap items-center gap-8">
   <Button>Publish</Button>
   <Button variant="soft">Duplicate</Button>
-  <Button variant="outline">Duplicate</Button>
   <Button variant="ghost">Cancel</Button>
   <Button tone="danger" iconStart={<Trash2 />}>
     Delete
@@ -2971,7 +3749,7 @@ More examples: Sizes. Read them with `npx @caustic-ui/cli show button --depth fu
 
 ## Related
 
-Used by [agent-request](agent-request.md), [alert](alert.md), [auto-layout](auto-layout.md), [button-group](button-group.md), [code-diff](code-diff.md), [composer](composer.md), [empty-state](empty-state.md), [file-upload](file-upload.md), [property-stack](property-stack.md), [system-row](system-row.md), [text-properties](text-properties.md), [toast](toast.md).
+Used by [agent-request](agent-request.md), [alert](alert.md), [auto-layout](auto-layout.md), [button-group](button-group.md), [code-diff](code-diff.md), [composer](composer.md), [empty-state](empty-state.md), [file-upload](file-upload.md), [overflow-cluster](overflow-cluster.md), [property-stack](property-stack.md), [system-row](system-row.md), [text-properties](text-properties.md), [toast](toast.md).
 
 ## What to check
 
@@ -3010,8 +3788,8 @@ Used by [agent-request](agent-request.md), [alert](alert.md), [auto-layout](auto
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. The track: soft = neutral.track; solid = an opaque surface (surface.base); outline = a 1px border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton).
-- `radius`: none, xs, sm, md*, lg, xl. Track radius; default lg (the items keep md, concentric with the 2px padding).
+- `variant`: soft*, ghost. The track: soft (default) = recessed bg-bg-sunken track; ghost = bare row with no track. The items keep their own variant (ghost by default for IconButton).
+- `radius`: none, xs, sm, md*, lg, xl, full. Track radius; default lg (the items keep md, concentric with the 2px padding).
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ButtonGroup`
@@ -3130,7 +3908,7 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 The default value is marked with *.
 
-- `variant`: solid*, soft, outline, ghost. The panel: solid = thick glass with elevation 4; soft = the tint (neutral.tint or the tone tint); outline = no fill and a 1px tone border; ghost = no panel and no elevation (inline in a host surface).
+- `variant`: solid*, ghost. The panel: solid (default) = matte bg-surface-raised floating panel with quiet border-subtle hairline; ghost = bare inline grid with no panel or elevation.
 - `radius`: none, xs, sm, md*, lg, xl. Panel radius; default 2xl.
 - `shadow`: none, sm, md, lg*. Panel elevation; default 4 (the floating glass).
 - `size`: xs, sm, md*, lg.
@@ -3538,8 +4316,8 @@ The default value is marked with *.
 Captions:
 
 ```tsx
-<div className="grid justify-items-start gap-gap-xs">
-  <span className="text-body font-semibold text-text">Sync</span>
+<div className="grid justify-items-start gap-xs">
+  <span className="text-body font-medium text-text">Sync</span>
   <Caption>Keeps this workspace in step with the server.</Caption>
   <Caption size="sm">Last synced two minutes ago.</Caption>
   <Caption muted>Changes apply after the next restart.</Caption>
@@ -3582,9 +4360,9 @@ Captions:
 
 The default value is marked with *.
 
-- `variant`: surface*, solid, subtle, soft, outline, ghost. Emphasis, strongest first. surface (default) is the resting card: surface fill with the 1px inside line (shadow-edge). solid = ink (surface-inverse with text-inverse). subtle = the soft face (surface-muted) with a 1px edge (inset ring). soft = surface-muted, no edge. outline = no fill, a 1px edge (border, border-strong on hover); its text is the same as every other variant. ghost = transparent, no edge.
+- `variant`: surface*, outline. Emphasis: surface (default) is a borderless matte bg-surface container separated by luminance; outline is a transparent schematic container with a crisp 1px border (hover:border-strong).
 - `radius`: none, xs, sm, md*, lg, xl. Root corner radius by radius token. md (14) is the card default. Cards take no full corner.
-- `shadow`: none*, sm, md, lg. Root elevation for a floating card. none keeps the resting line. An explicit elevation replaces the resting surface line (one depth cue); the subtle and outline edges still show.
+- `shadow`: none*, sm, md, lg. Root elevation for a floating card. none keeps the flat matte surface.
 - `flush`: true, false*.
 - `divided`: true, false*.
 - `size`: xs, sm, md*, lg.
@@ -3603,11 +4381,11 @@ On `CardFooter`:
 
 - `CardHeader` (inside `Card`). Row: optional leading CardIcon, a CardHeading (flexible) and an optional CardTrailing. Use headerAlign="center" with a tile, badge or switch. Props: `badge`, `headerAlign`.
 - `CardIcon` (inside `CardHeader`). Leading tile for an 18px icon glyph. Decorative, so it is hidden from assistive technology.
-- `CardHeading` (inside `CardHeader`). Grid that stacks title and description with a 2px gap.
+- `CardHeading` (inside `CardHeader`). Grid that stacks title and description with a 4px gap.
 - `CardTitle` (inside `CardHeading`). Card title: title-sm, in the header or the body. Props: `as`.
 - `CardDescription` (inside `CardHeading`). One sentence under the title.
 - `CardTrailing` (inside `CardHeader`). Direct control in a header: IconButton sm, Badge or Switch. Pulled up so its hit area does not push the title down; an IconButton is also pulled to the right edge.
-- `CardBody` (inside `Card`). Secondary-colored content grid (primary on the reading surface card). Bleed rows with a negative inline margin equal to the inset.
+- `CardBody` (inside `Card`). Secondary-colored content grid. Bleed rows with a negative inline margin equal to the inset.
 - `CardFooter` (inside `Card`). Row of actions or meta. footer: start (free), end (actions right), divided (hairline above) or block (full-width button). Props: `footer`.
 - `CardMeta` (inside `CardFooter`). Tertiary 12px line with an optional 14px icon. Valid in a footer or a header. Props: `href`.
 - `CardSpacer` (inside `CardFooter`). Flexible filler that pushes what follows to the end of a footer.
@@ -3812,7 +4590,7 @@ const Changes = ({
 
 The default value is marked with *.
 
-- `variant`: solid*, soft, outline, ghost. Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost.
+- `variant`: solid*, ghost. Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ChannelSlider`
@@ -3907,8 +4685,7 @@ Built from [input](input.md), [segmented-control](segmented-control.md), [slider
 
 The default value is marked with *.
 
-- `tone`: neutral*, success, warning, danger, info. Colour of the checked and mixed box. neutral is ink, the default; the status tones colour the box only. The unchecked box is the same in every tone.
-- `variant`: solid*, subtle, soft, outline, ghost. Checked / mixed emphasis: solid = tone solid fill with the tone on mark (default; neutral is surface-inverse with a text-inverse mark); subtle = soft plus a 1px tone edge (neutral: border); soft = tone wash fill, tone text mark; outline = 1.5px tone edge (border-strong for neutral), tone text mark; ghost = the mark alone in tone text.
+- `tone`: neutral*, success, warning, danger, info. Colour of the checked and mixed box. neutral is ink (surface-inverse fill with text-inverse mark); status tones colour the checked/mixed fill only. The unchecked box keeps border-strong in every tone.
 - `size`: xs, sm, md, lg*.
 
 ## Props of `Checkbox`
@@ -3947,7 +4724,7 @@ States:
 </div>
 ```
 
-More examples: Variants; Sizes; Labelled. Read them with `npx @caustic-ui/cli show checkbox --depth full`.
+More examples: Tones; Sizes; Labelled. Read them with `npx @caustic-ui/cli show checkbox --depth full`.
 
 ## Related
 
@@ -3990,8 +4767,8 @@ Used by [table](table.md).
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft*, outline, ghost, dashed, surface. The emphasis (common axis). solid = ink fill (surface-inverse, text-inverse); subtle = muted fill plus a 1px inside edge in the tone (border when neutral); soft = muted fill; outline = 1px inner edge; ghost = no fill or edge until hover. dashed and surface are the chip's own: dashed is the add-new affordance, a dashed edge in text-tertiary that reads quieter than the outline; surface is the token form's face, an opaque surface with a hairline edge. A neutral on chip inverts to ink; surface inverts in every status tone. A category chip never inverts: on, it keeps its hue.
-- `tone`: neutral*, success, warning, danger, info, category. Status hue (common axis). neutral is ink and carries no status. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status. A hued chip keeps its hue in every state: soft and ghost on take the wash, outline on takes the wash and a 1.5px mark edge, dashed on takes the wash and mark dashes.
+- `variant`: soft*, outline. Emphasis: soft (default) = matte surface-muted / tone wash fill; outline = transparent with a 1px hairline border (border-subtle when neutral). A neutral on chip inverts to ink; a category or hued chip keeps its hue when on.
+- `tone`: neutral*, success, warning, danger, info, category. Status hue (common axis). neutral is ink and carries no status. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status. A hued chip keeps its hue in every state: soft on adds the tone edge, outline on takes the wash and a 1.5px mark edge.
 - `live`: true, false*.
 - `size`: xs, sm*, md, lg.
 
@@ -4037,11 +4814,9 @@ Chips and segmented:
 <>
   <div className="flex flex-wrap items-center gap-8">
     <Chip>Soft</Chip>
-    <Chip variant="subtle">Subtle</Chip>
     <Chip variant="outline">Outline</Chip>
-    <Chip variant="solid">Solid</Chip>
-    <Chip variant="dashed" icon={<Plus />}>
-      Dashed
+    <Chip variant="outline" icon={<Plus />}>
+      Add tag
     </Chip>
   </div>
   <div className="flex flex-wrap items-center gap-8">
@@ -4069,12 +4844,12 @@ Chips and segmented:
   </div>
   <div className="flex flex-wrap items-start gap-12">
     <div className="grid gap-8">
-      <SegmentedControl aria-label="Outline" variant="outline" defaultValue="a">
-        <SegmentedControlItem value="a">Outline</SegmentedControlItem>
+      <SegmentedControl aria-label="Solid" variant="solid" defaultValue="a">
+        <SegmentedControlItem value="a">Solid</SegmentedControlItem>
         <SegmentedControlItem value="b">B</SegmentedControlItem>
       </SegmentedControl>
-      <SegmentedControl aria-label="Subtle" variant="ghost" defaultValue="a">
-        <SegmentedControlItem value="a">Subtle</SegmentedControlItem>
+      <SegmentedControl aria-label="Ghost" variant="ghost" defaultValue="a">
+        <SegmentedControlItem value="a">Ghost</SegmentedControlItem>
         <SegmentedControlItem value="b">B</SegmentedControlItem>
       </SegmentedControl>
     </div>
@@ -4137,7 +4912,7 @@ The default value is marked with *.
 - `layout`: answer*, card. The item layout: answer (the default: rows of an indicator, a label and a hint under a question) or card (whole-card options with a title, description and price). Equal tiles are the separate ChoiceTiles component.
 - `columns`: auto*, 1, 2, 3, 4, 5.
 - `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto keeps the gap of the layout (card 10, answer 6); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `variant`: solid, subtle, soft, outline*, ghost. The item face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face (neutral). ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.
+- `variant`: surface*, outline. The item face. surface (default): borderless matte bg-surface option rows or cards. outline: transparent with a 1px schematic hairline. Both invert cleanly when chosen.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of every item by radius token (composite: no full).
 - `selection`: invert*, tint. How the chosen item is marked. invert (default): an ink face with paper text, and the indicator inverts with it. tint: no inversion; the chosen item takes the tone wash (neutral: fill-selected) with its text unchanged and a 1px inside edge one step stronger than the resting edge (neutral: border-strong; a tone: its edge). A neutral indicator is an ink disc with a paper dot. Disabled items drop the marking under both values.
 - `type`: single*, multiple.
@@ -4239,7 +5014,7 @@ The default value is marked with *.
 
 - `columns`: 1, 2, 3, 4*, 5.
 - `gap`: auto*, none, xs, sm, md, lg, xl. Space between tiles. auto is 6; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `variant`: solid, subtle, soft, outline*, ghost. The tile face. outline (default): no face, a 1px border edge. subtle: the soft face plus a 1px inside edge (border). soft: the surface-muted face, no edge. solid: the raised face. ghost: no face and no edge until hover. Every variant inverts when chosen. Hover is the fill-hover overlay.
+- `variant`: surface*, outline. The tile face. surface (default): borderless matte bg-surface tile. outline: transparent with a 1px schematic hairline. Both invert cleanly when chosen.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of every tile by radius token (composite: no full).
 - `shadow`: none*, sm, md, lg. Elevation of every tile. Default none: one depth cue, the edge; an elevation replaces the edge.
 - `selection`: invert*, tint. How the chosen tile is marked. invert (default): an ink face with paper text. tint: no inversion; the chosen tile takes the fill-selected wash with its text unchanged and a 1px inside edge one step stronger than the resting edge (border-strong). Disabled tiles drop the marking under both values.
@@ -4324,8 +5099,8 @@ const SourceTiles = (props: P) => (
 
 <div className="grid w-400 max-w-full gap-16">
   <FormatTiles />
-  <FormatTiles variant="soft" />
-  <SourceTiles variant="soft" />
+  <FormatTiles variant="outline" />
+  <SourceTiles />
   <FormatTiles check />
 </div>
 ```
@@ -4887,7 +5662,7 @@ Used by [gradient-editor](gradient-editor.md), [paint-well](paint-well.md), [pro
 The default value is marked with *.
 
 - `mode`: inline*, popup.
-- `variant`: outline*, solid, subtle, soft, ghost.
+- `variant`: outline*, ghost.
 - `addons`: true, false*.
 - `size`: xs, sm, md*, lg.
 
@@ -4986,7 +5761,7 @@ const fonts: ComboboxOptionData[] = [
 ];
 
 <div className="grid w-full max-w-440 grid-cols-2 gap-12">
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+  {(['outline', 'ghost'] as const).map((v) => (
     <Combobox
       key={v}
       mode="popup"
@@ -5119,7 +5894,7 @@ Built from [combobox](combobox.md), [dialog](dialog.md), [kbd](kbd.md).
 The default value is marked with *.
 
 On `ComposerChip`:
-- `radius`: none, xs, sm, md, lg, xl, full.
+- `radius`: none, xs, sm, md, lg, xl, full*.
 
 ## Props of `Composer`
 
@@ -5339,10 +6114,10 @@ Alignment and constraints:
     <Badge>3 frames</Badge>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>
+    <Button variant="soft" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>
       Distribute H
     </Button>
-    <Button variant="outline" size="xs" iconStart={<AlignVerticalDistributeCenter />}>
+    <Button variant="soft" size="xs" iconStart={<AlignVerticalDistributeCenter />}>
       Distribute V
     </Button>
     <Button variant="ghost" size="xs" iconStart={<Scan />}>
@@ -5522,7 +6297,7 @@ const segments = (series: ContextAnalyticsSeries = 'scene') => [
 
 The default value is marked with *.
 
-- `variant`: subtle, soft*, outline, ghost. Well emphasis, strongest first. subtle = the sunken well with a 1px inside border (neutral: border). soft (default) = the sunken well, no edge. outline = the surface with a 1px inside border. ghost = no face and no edge, the text sits on the page. There is no solid: an ink well would hide the mono text. Both components take it.
+- `variant`: soft*, ghost. Well emphasis. soft (default) = matte bg-surface command strip with a quiet border-subtle hairline; ghost = bare inline text with no face or edge. Both CopyLine and CodeBlock take it.
 - `radius`: none, xs, sm, md*, lg, xl, full. Corner radius of the well (a container takes no full corner). CopyLine also accepts full, because it is a single piece: a pill. CodeBlock takes the block set only.
 - `size`: xs, sm, md*, lg.
 
@@ -5670,6 +6445,92 @@ Built from [icon-button](icon-button.md), [number-field](number-field.md).
 
 ---
 
+# Cover
+
+> Center one focal element vertically inside a full-height or fixed-height container while optionally pinning top and bottom bands to the edges.
+
+- Import: `import { Cover, CoverTop, CoverCenter, CoverBottom } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add cover`
+- Id: `cover`, category structure
+- Roles: `layout.structure`, also fits `layout.container`
+- Placement: page, stage, overlay
+- Also known as: vertical center, hero, full height, splash, centered layout, empty stage
+
+## When to use
+
+- Use minHeight="viewport" for standalone sign-in, onboarding or hero pages that occupy the entire viewport.
+- Use minHeight="contained" (default) inside a bounded parent such as a modal, card or pane so Cover fills its parent height cleanly.
+- Place the focal content inside CoverCenter so automatic vertical margins keep it centered even when CoverTop or CoverBottom are omitted.
+- Often placed with [card](card.md), [empty-state](empty-state.md), [button](button.md), [page-container](page-container.md).
+
+## When not to use
+
+- Use [page-container](page-container.md) instead when content flows naturally from top to bottom with a horizontal max-width constraint.
+- Use [split-layout](split-layout.md) instead when the screen pairs two side-by-side columns rather than centering one focal block.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `minHeight`: viewport, contained*, dialog. Sets the minimum block size of the centering container.
+- `padding`: none, md, lg*, xl. Outer inset around all Cover slots.
+- `gap`: md, lg*, xl. Minimum vertical breathing space between pinned and centered slots.
+- `surface`: bg*, sunken, surface. Opaque background surface fill with matching focus offset.
+
+## Props of `Cover`
+
+- `children`: `ReactNode`. CoverCenter with optional CoverTop and CoverBottom slots.
+
+## Parts
+
+- `CoverTop` (inside `Cover`). Optional top header or brand slot pinned to the start edge of Cover.
+- `CoverCenter` (inside `Cover`). Primary focal content vertically centered within Cover via automatic vertical margins.
+- `CoverBottom` (inside `Cover`). Optional footer or legal slot pinned to the end edge of Cover.
+
+## Accessibility
+
+- Cover renders neutral layout containers; place header, main and footer landmarks inside CoverTop, CoverCenter and CoverBottom as the page outline requires.
+- Visual top-to-bottom order matches DOM order across every height preset.
+
+## Examples
+
+DialogHeight:
+
+```tsx
+<Cover
+  minHeight="dialog"
+  padding="xl"
+  gap="xl"
+  surface="sunken"
+  className="rounded-lg border border-border-subtle"
+>
+  <CoverCenter>
+    <div className="mx-auto flex max-w-measure-narrow flex-col items-center gap-16 text-center">
+      <h2 className="text-title font-normal text-balance text-text">
+        All environments healthy
+      </h2>
+      <p className="text-body text-pretty text-text-secondary">
+        No active incidents reported across production or staging clusters.
+      </p>
+      <Button variant="soft" size="sm">
+        View history
+      </Button>
+    </div>
+  </CoverCenter>
+</Cover>
+```
+
+More examples: SurfaceFrame. Read them with `npx @caustic-ui/cli show cover --depth full`.
+
+## What to check
+
+- Place each part inside its parent: `CoverTop` in `Cover`, `CoverCenter` in `Cover`, `CoverBottom` in `Cover`.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
 # DatePicker
 
 > Choose a date or a date range in a form, from a field that opens a calendar panel.
@@ -5715,7 +6576,7 @@ The default value is marked with *.
 - `shortcuts`: `boolean | CalendarShortcut[]`. Passed to the Calendar footer.
 - `today`: `string`. Override of today (ISO date).
 - `value`: `DateValue`. Controlled value: ISO date (single) or { from, to } (range).
-- `variant`: `'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'`. Common prop. Forwarded to the PickerTrigger. outline = the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.
+- `variant`: `'outline' | 'ghost'`. Common prop. Forwarded to the PickerTrigger: outline (default matte field) or ghost (bare inline trigger).
 
 ## Events
 
@@ -6075,7 +6936,7 @@ Empty state:
         <Button size="sm" iconStart={<Plus />}>
           New project
         </Button>
-        <Button variant="outline" size="sm" iconStart={<WandSparkles />}>
+        <Button variant="soft" size="sm" iconStart={<WandSparkles />}>
           Describe a screen
         </Button>
       </>
@@ -6088,7 +6949,7 @@ Empty state:
     title="No tokens match “brnd”"
     description="Check the spelling or clear the filter."
     actions={
-      <Button variant="outline" size="xs">
+      <Button variant="soft" size="xs">
         Clear filter
       </Button>
     }
@@ -6154,7 +7015,7 @@ The default value is marked with *.
 - `optionalPlacement`: `'label' | 'row'`, default `label`. Where the optional mark sits. label (default): inside the label element, read as part of the label. row: a sibling after the label in the label row, outside the label element, so the control name stays the label alone.
 - `overLimit`: `boolean`, default `false`. Colours the count danger.text when the limit is exceeded.
 - `success`: `ReactNode`. Success message with a check icon (success.text). Ignored when error or warning is set.
-- `variant`: `'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'`. Face of the control inside the field: solid, subtle, soft, outline or ghost. An Input, Textarea, Select or NumberField that sets no variant of its own takes it; one that does keeps its own. The hint and the messages do not change with it. Unset = each control keeps its default face (outline).
+- `variant`: `'outline' | 'ghost'`. Face of the control inside the field: outline (default matte field) or ghost (bare inline field). An Input, Textarea, Select, Combobox, DatePicker, TagInput, NumberField or NumberStepper without its own variant takes it. Unset = each control keeps outline.
 - `warning`: `ReactNode`. Warning message with a triangle-alert icon (warning.text). Does not set invalid; ignored when error is set.
 
 ## Accessibility
@@ -6673,7 +7534,7 @@ The default value is marked with *.
 - `selected`: `number`. Controlled index of the selected stop.
 - `showTypeSwitch`: `boolean`, default `true`. true (default) shows the Linear / Radial / Angular switch. false hides it. Pick the paint type in a select above the editor instead; that select can also offer Diamond.
 - `value`: `GradientEditorValue`. Controlled gradient. start and end are percentages of the preview box; stops are position 0–100 and a CSS color.
-- `variant`: `'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'`, default `outline`. Style of every inner field (see variants). The same styles apply to NumberField and Input.
+- `variant`: `'outline' | 'ghost'`, default `outline`. Style of every inner field (see variants). The same styles apply to NumberField and Input.
 
 ## Events
 
@@ -6850,7 +7711,7 @@ function Sample(props: Partial<GridTracksProps>) {
         autoLabel="Auto"
         footer={
           <Button
-            variant="outline"
+            variant="soft"
             size="sm"
             iconStart={<Plus />}
             className="w-full"
@@ -6920,8 +7781,8 @@ Used by [auto-layout](auto-layout.md).
 The default value is marked with *.
 
 - `tone`: neutral*, success, warning, danger, info. Status colour of the emphasis. neutral is ink / text. There is no accent or agent tone.
-- `variant`: solid, subtle, soft, outline, ghost*. Emphasis. ghost = quiet, fill-hover on hover; subtle = the soft face with a 1px tone edge (neutral border); soft = the kind-tile face: the category face of the tone with its ink (success green, warning yellow, danger coral, info blue; neutral surface-muted with text-secondary); outline = a 1px tone edge (neutral border-strong); solid = the category fill with its on colour (neutral = ink, the send button). Hover and pressed are the fill-hover and fill-pressed overlays. A toggle that is on inverts in every variant.
-- `radius`: none, xs, sm, md, lg, xl, full. Corner radius token. Unset keeps the size radius (xs sm, the others md); full is the circle.
+- `variant`: solid, soft, ghost*. Emphasis. ghost = quiet, fill-hover on hover (default); soft = matte surface-muted / category face with its ink; solid = ink action (neutral) or category fill with its on colour. A toggle that is on inverts in every variant.
+- `radius`: none, xs, sm, md, lg, xl, full*. Corner radius token. Defaults to full (circle); pass sm or md for a squircle override.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `IconButton`
@@ -6989,7 +7850,7 @@ More examples: Icon toggle states; Info help; Kind glyph buttons. Read them with
 
 ## Related
 
-Used by [alert](alert.md), [breadcrumb](breadcrumb.md), [button-group](button-group.md), [calendar](calendar.md), [color-picker](color-picker.md), [composer](composer.md), [copy-line](copy-line.md), [corner-radius](corner-radius.md), [dialog](dialog.md), [file-upload](file-upload.md), [gradient-editor](gradient-editor.md), [grid-tracks](grid-tracks.md), [inspector-bindings](inspector-bindings.md), [list](list.md), [list-description](list-description.md), [message](message.md), [nav-list](nav-list.md), [paint-well](paint-well.md), [popover](popover.md), [position-size](position-size.md), [property-stack](property-stack.md), [side-panel](side-panel.md), [stack-row](stack-row.md), [stroke-editor](stroke-editor.md), [toast](toast.md).
+Used by [alert](alert.md), [app-shell](app-shell.md), [breadcrumb](breadcrumb.md), [button-group](button-group.md), [calendar](calendar.md), [color-picker](color-picker.md), [composer](composer.md), [copy-line](copy-line.md), [corner-radius](corner-radius.md), [dialog](dialog.md), [file-upload](file-upload.md), [gradient-editor](gradient-editor.md), [grid-tracks](grid-tracks.md), [inspector-bindings](inspector-bindings.md), [list](list.md), [list-description](list-description.md), [message](message.md), [nav-list](nav-list.md), [paint-well](paint-well.md), [popover](popover.md), [position-size](position-size.md), [property-stack](property-stack.md), [scroll-rail](scroll-rail.md), [side-panel](side-panel.md), [stack-row](stack-row.md), [stroke-editor](stroke-editor.md), [toast](toast.md).
 
 ## What to check
 
@@ -7029,7 +7890,7 @@ Used by [alert](alert.md), [breadcrumb](breadcrumb.md), [button-group](button-gr
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Emphasis (default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge (the field that reads on a grey panel, which outline cannot do; xs makes it the 32px inspector field).
+- `variant`: outline*, ghost. Emphasis (default = outline). outline = matte surface fill with a quiet 1px border-subtle resting edge that crisps to border on hover/focus; ghost = bare inline field with fill-hover.
 - `addons`: true, false*.
 - `size`: xs, sm, md*, lg.
 
@@ -7241,8 +8102,8 @@ Built from [badge](badge.md), [icon-button](icon-button.md), [select](select.md)
 
 The default value is marked with *.
 
-- `tone`: neutral*, success, warning, danger, info. Colour of the cap. neutral is ink (solid) or the resting key (outline); a status tone colours the face, text and edge per variant.
-- `variant`: solid, subtle, soft, outline*, ghost. Emphasis, strongest first. solid = ink (neutral: surface-inverse with text-inverse) or the tone solid face with its on text; subtle = the soft face plus a 1px inside edge in the tone (neutral: border); soft = surface-muted (neutral) or the tone wash with its text; outline (default) = the resting key: surface-muted face, a border hairline and a 1px bottom lip in border (a tone: no face, a 1px tone edge and lip, tone text); ghost = text only.
+- `tone`: neutral*, success, warning, danger, info. Colour of the cap. neutral is the resting key; a status tone colours the edge and text.
+- `variant`: outline*, ghost. Emphasis. outline (default) = flat sunken keycap with border-subtle hairline; ghost = bare mono shortcut with no face or border.
 - `radius`: none, xs, sm*, md, lg, xl, full. Corner radius token of the cap. Default sm. full is allowed because a key is one piece.
 - `size`: xs*, sm, md, lg.
 
@@ -7453,7 +8314,7 @@ More examples: Layers. Read them with `npx @caustic-ui/cli show layer-tree --dep
 
 ## When to use
 
-- Use grouped for a settings form. Use opaque for an inspector collection that ends with an add row.
+- Use grouped (default) for a borderless matte surface container; use ghost for bare rows.
 - It is an inline surface; floating lists belong to Menu and Select.
 - Often placed with [section-header](section-header.md), [switch](switch.md), [avatar](avatar.md), [badge](badge.md), [icon-button](icon-button.md), [button](button.md).
 
@@ -7469,10 +8330,10 @@ More examples: Layers. Read them with `npx @caustic-ui/cli show layer-tree --dep
 
 The default value is marked with *.
 
-- `variant`: grouped*, opaque, subtle, soft, outline, ghost. List surface. grouped (default) = the inset-grouped surface: surface fill with the shadow-edge hairline. opaque = the same fill with compact rows, a full-width top edge, the semibold heading and the add row. subtle = the soft fill (surface-muted) plus a 1px inside edge (border). soft = the surface-muted fill, no edge. outline = no fill, one 1px border edge; the heading does not redraw it, so the header edge and the container edge are one line. ghost = no fill, no edge. The list has no tone.
+- `variant`: grouped*, ghost. List surface. grouped (default) = borderless matte bg-surface container with quiet border-subtle row dividers; ghost = bare transparent rows. The list has no tone.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface by radius token. Default md (14).
-- `rowSize`: xs, sm, md*, lg. Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop).
 - `dividers`: true*, false.
+- `rowSize`: xs, sm, md*, lg. Row size: minimum height 40, 48, 52, 64. With dividers false the gap between the rows steps with it: 2, 4, 4, 8 (there is no separate row gap prop).
 - `reorder`: true, false*.
 
 On `ListRow`:
@@ -7640,7 +8501,7 @@ Built from [icon-button](icon-button.md).
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Surface emphasis, strongest first. outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.
+- `variant`: surface*, ghost. Surface emphasis. surface (default) = borderless matte bg-surface container; ghost = bare transparent key-value rows (row dividers stay). The component has no tone.
 - `termWidth`: auto*, sm, md, lg. Width of the term column. auto = 140 (size-list-term); sm 96, md 128, lg 160, built from space tokens. Below 480px the term still sits on its own line.
 - `flush`: true, false*.
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface. A container takes no full corner. Unset keeps md, as List.
@@ -7743,7 +8604,7 @@ Built from [icon-button](icon-button.md).
 The default value is marked with *.
 
 - `danger`: true, false*.
-- `variant`: subtle, soft, outline, ghost*. Face emphasis, strongest first. subtle = the soft face plus a 1px inside edge (neutral: border; danger: danger edge). soft = the surface-muted face (danger: danger-wash). outline = no face, a 1px inside border-subtle hairline (danger: danger edge). ghost = no face until hover. Hover and pressed draw fill-hover and fill-pressed over the face in every variant.
+- `variant`: soft, ghost*. Face emphasis. soft = matte bg-surface resting row (danger: danger-wash). ghost = no face until hover (default). Hover and pressed draw fill-hover and fill-pressed over the face.
 - `radius`: none, xs, sm*, md, lg, xl. Corner radius of the row. Default sm (8), concentric inside a md panel. full is not offered.
 - `size`: xs*, sm, md, lg.
 
@@ -7880,6 +8741,95 @@ Used by [file-upload](file-upload.md).
 
 ---
 
+# MasonryGrid
+
+> Pack variable-height cards, notes or media tiles into a responsive multi-column flow without uneven row gaps.
+
+- Import: `import { MasonryGrid, MasonryItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add masonry-grid`
+- Id: `masonry-grid`, category structure
+- Roles: `layout.structure`, also fits `layout.container`
+- Placement: page, stage
+- Also known as: masonry, columns, pinterest, waterfall, gallery, variable height
+
+## When to use
+
+- Wrap every tile in MasonryItem so cards never split across column boundaries.
+- Use MasonryGrid for browsing collections where top-to-bottom column flow is natural rather than strict left-to-right chronology.
+- Pair columns={2} or columns={3} with gap="lg" on standard pages, stepping to columns={4} only on wide showcases.
+- Often placed with [card](card.md), [well-card](well-card.md), [aspect-frame](aspect-frame.md), [page-container](page-container.md).
+
+## When not to use
+
+- Use [bento-grid](bento-grid.md) instead when tiles align to an explicit row-first grid with spanning hero cells or a sunken bezel tray.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `columns`: 2, 3*, 4. Responsive column count stepping up from 1 column on narrow screens.
+- `gap`: sm, md, lg*, xl. Uniform horizontal column-gap and vertical item spacing on the canonical ladder.
+
+## Props of `MasonryGrid`
+
+- `children`: `ReactNode`. MasonryItem wrappers around variable-height cards or media frames.
+
+## Accessibility
+
+- CSS multi-column layout flows items top-to-bottom within each column; keep items independent so reading order stays clear.
+- Individual tiles provide their own headings or interactive labels.
+
+## Example
+
+TwoColumnCompact:
+
+```tsx
+<MasonryGrid columns={2} gap="md">
+  <MasonryItem>
+    <Card>
+      <CardHeader>
+        <CardHeading>
+          <CardTitle>Short summary</CardTitle>
+          <CardDescription>Compact two-column gallery layout.</CardDescription>
+        </CardHeading>
+      </CardHeader>
+    </Card>
+  </MasonryItem>
+  <MasonryItem>
+    <Card>
+      <CardHeader>
+        <CardHeading>
+          <CardTitle>Longer note</CardTitle>
+          <CardDescription>
+            Variable-height items flow naturally down each column without leaving uneven blank
+            gaps beneath shorter neighbours.
+          </CardDescription>
+        </CardHeading>
+      </CardHeader>
+    </Card>
+  </MasonryItem>
+  <MasonryItem>
+    <Card>
+      <CardHeader>
+        <CardHeading>
+          <CardTitle>Third card</CardTitle>
+          <CardDescription>Packs directly beneath the shorter column.</CardDescription>
+        </CardHeading>
+      </CardHeader>
+    </Card>
+  </MasonryItem>
+</MasonryGrid>
+```
+
+## What to check
+
+- Place each part inside its parent: `MasonryItem` in `MasonryGrid`.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
 # Menu
 
 > A floating list of actions and choices opened from a button, with icons, shortcuts and groups.
@@ -7907,9 +8857,8 @@ Used by [file-upload](file-upload.md).
 
 The default value is marked with *.
 
-- `variant`: solid*, subtle, soft, outline, ghost. Surface emphasis. solid (default) = raised fill with the shadow; subtle = the soft wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating surface is never see-through).
-- `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface. Default md (14). Items keep md.
-- `shadow`: none, sm, md*, lg. Elevation of the surface. Default md; none = flat. A ghost menu defaults to none.
+- `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface. Default md (14). Items keep sm.
+- `shadow`: none, sm, md*, lg. Elevation of the surface. Default md; none = flat.
 - `size`: xs*, sm, md, lg.
 
 ## Props of `Menu`
@@ -8084,7 +9033,7 @@ The default value is marked with *.
 Messages and thinking:
 
 ```tsx
-<div className="grid gap-12">
+<div className="grid gap-16">
   <Message>Generate a dark variant of the theme. Keep the buttons recognizable.</Message>
   <Thinking defaultOpen>
     Dark surfaces need the text colour to flip. Moving the fill from surface-inverse to
@@ -8147,9 +9096,9 @@ Built from [icon-button](icon-button.md).
 The default value is marked with *.
 
 - `kind`: navigation*, pages, sessions. What the column holds; sets the corner, the colour and the count rule. navigation = sidebar items in text-secondary (default). pages (was page-list) = md-small radius page rows in text, a small title row with the add button, the count on hover only. sessions (was session-list) = md radius session rows in text, 1px apart, with the status column.
+- `variant`: ghost*, soft. Container style. ghost (default) = bare Polar sidebar list with bg-surface active item; soft = subtle matte bg-surface container with bg-surface-raised active item.
 - `radius`: none*, xs, sm, md, lg, xl. Corner radius of the landmark (BlockRadius2). Unset = none: the items sit on the sidebar; the links keep their own radius.
 - `gap`: none, xs, sm, md, lg, xl, auto*. Space between the items of a run. auto keeps the default spacing (2px; 1px on sessions); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `variant`: solid*, subtle, soft, outline, ghost. Emphasis of the hot counts (strongest first). solid (default) = the tone solid pill with the on text (neutral: surface-inverse, ink); subtle = soft pill with a 1px inside tone edge (neutral: border); soft = wash pill with the tone text; outline = 1px tone edge; ghost = the tone text alone.
 - `size`: xs, sm, md*, lg.
 
 On `NavListItem`:
@@ -8292,7 +9241,7 @@ Built from [icon-button](icon-button.md), [menu](menu.md).
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft*, outline, ghost. Field emphasis, the same family as Input. soft (default): muted background (surface-muted, as Input soft). A status tone tints the background. No edge. subtle: soft background with a 1px inside edge in the tone (neutral uses the border color), for a soft background that needs a boundary, such as on a grey or tinted surface or beside other soft fields. solid: raised surface with a border edge (with a tone, the edge takes that tone). outline: surface background with a 1px edge. ghost: no background or edge until hover. A tone has no effect.
+- `variant`: outline*, ghost. Field emphasis, the same family as Input. outline (default): matte surface background with a quiet border-subtle resting edge crispening on hover/focus; ghost: bare inline field with fill-hover.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `NumberField`
@@ -8349,32 +9298,32 @@ Prefix and suffix:
 
 ```tsx
 <div className="grid w-240 gap-6">
-  <NumberField variant="solid" aria-label="Width" defaultValue={320} suffix="px" />
+  <NumberField variant="outline" aria-label="Width" defaultValue={320} suffix="px" />
   <NumberField
-    variant="solid"
+    variant="outline"
     aria-label="Opacity"
     defaultValue={64}
     min={0}
     max={100}
     suffix="%"
   />
-  <NumberField variant="solid" aria-label="Price" defaultValue={12} prefix="$" />
+  <NumberField variant="outline" aria-label="Price" defaultValue={12} prefix="$" />
   <NumberField
-    variant="solid"
+    variant="outline"
     aria-label="Fill"
     defaultValue={80}
     prefix={<Droplet />}
     suffix="%"
   />
   <NumberField
-    variant="solid"
+    variant="outline"
     aria-label="Rotation"
     label={<RotateCw />}
     defaultValue={0}
     suffix="°"
   />
   <NumberField
-    variant="solid"
+    variant="outline"
     aria-label="Gap"
     label={<SquareDashed />}
     defaultValue={12}
@@ -8428,7 +9377,7 @@ Used by [auto-layout](auto-layout.md), [color-picker](color-picker.md), [corner-
 
 The default value is marked with *.
 
-- `variant`: outline*, subtle, soft, solid, ghost. Field emphasis. outline (default) = surface face with a 1px edge, the form field. subtle = the tone fill plus a 1px tone edge. soft = the tone fill, no edge. solid = raised face with an edge. ghost = no face or edge until focus, for use inside a FloatingBar.
+- `variant`: outline*, ghost. Field emphasis. outline (default) = matte surface face with a quiet border-subtle edge crispening on hover/focus; ghost = bare inline field without border, for use inside a FloatingBar.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `NumberStepper`
@@ -8551,7 +9500,7 @@ Built from [field](field.md), [input](input.md).
 
 The default value is marked with *.
 
-- `variant`: outline*, soft, solid, ghost. Cell face (OtpInput passes it to every cell). outline (default) = the surface fill with a 1px border edge; soft = surface.muted, no edge; solid = the surface fill with a 1.5px border-strong edge; ghost = no fill, a 1px bottom rule. Invalid keeps the face of the variant and swaps only the edge to danger (outline and soft 1px, solid 1.5px, ghost a 2px bottom rule); focus adds the ring on top.
+- `variant`: outline*, soft. Cell face (OtpInput passes it to every cell). outline (default) = matte surface fill with quiet 1px border edge, inverting to ink on fill; soft = borderless recessed bg-bg-sunken cells. Invalid adds a danger edge; focus adds the ring on top.
 - `radius`: none, xs, sm, md*, lg, xl, full. Corner radius of every cell by radius token. Default md. The root is a bare row.
 - `size`: xs, sm, md*, lg.
 
@@ -8630,6 +9579,196 @@ Built from [field](field.md).
 
 ---
 
+# OverflowCluster
+
+> Display a single horizontal row of badges, chips or inline items and collapse overflow into an interactive +N popover.
+
+- Import: `import { OverflowCluster } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add overflow-cluster`
+- Id: `overflow-cluster`, category structure
+- Roles: `layout.structure`, also fits `collection.list`
+- Placement: card, toolbar, page, stage
+- Also known as: overflow, cluster, truncate, tags, chips, more, collapse
+
+## When to use
+
+- Pass stable ReactNode arrays via items so ResizeObserver recalculates cleanly only when width or content changes.
+- Keep popoverLabel descriptive (such as Remaining tags) so keyboard and screen-reader users know what the +N trigger opens.
+- All items render initially during server rendering and collapse accurately once measured on the client.
+- Often placed with [badge](badge.md), [chip](chip.md), [avatar](avatar.md), [button](button.md), [popover](popover.md).
+
+## When not to use
+
+- Use [tag-input](tag-input.md) instead when users add or remove tags directly inside an editable field rather than viewing a read-only strip.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `gap`: xs, sm*, md. Controls horizontal spacing between visible items and inside the overflow Popover.
+
+## Props of `OverflowCluster`
+
+- `items`: `readonly ReactNode[]`, required. Ordered array of inline elements to display in a single row before collapsing.
+- `overflowLabel`: `(count: number) => string`. Formatter for the overflow trigger text. Defaults to +{count}.
+- `popoverLabel`: `string`, default `More items`. Heading shown inside the overflow Popover and announced on the trigger. Defaults to More items.
+
+## Keyboard
+
+- `Enter / Space`: Opens or closes the overflow Popover when focus is on the +N trigger.
+- `Escape`: Closes the open overflow Popover and returns focus to the +N trigger.
+
+## Pointer and motion
+
+- Clicking the +N trigger toggles the Popover containing all hidden items.
+
+## Accessibility
+
+- The hidden measurement track uses aria-hidden and inert so screen readers and keyboard focus never see duplicate nodes.
+- The +N trigger includes both the visible count text and popoverLabel in its accessible name.
+
+## Example
+
+ConstrainedWidths:
+
+```tsx
+const TAGS = [
+  'Design tokens',
+  'Accessibility',
+  'Typography',
+  'Layout',
+  'Motion',
+  'Dark theme',
+  'Keyboard',
+  'Localization',
+].map((label) => (
+  <Badge key={label} variant="soft">
+    {label}
+  </Badge>
+));
+
+<div className="flex w-full flex-col gap-16">
+  <div className="w-full max-w-popover-sm rounded-md border border-border-subtle bg-surface p-12">
+    <OverflowCluster items={TAGS} gap="xs" popoverLabel="Remaining labels" />
+  </div>
+  <div className="w-full max-w-dialog-md rounded-md border border-border-subtle bg-surface p-12">
+    <OverflowCluster
+      items={TAGS}
+      gap="sm"
+      overflowLabel={(count) => `+${count} more`}
+      popoverLabel="Additional tags"
+    />
+  </div>
+</div>
+```
+
+## Related
+
+Built from [button](button.md), [popover](popover.md).
+
+## What to check
+
+- Keyboard handling is built in. Do not add the same key handling again.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
+# PageContainer
+
+> Center a page canvas with semantic max-width bounds, responsive gutters and vertical band spacing.
+
+- Import: `import { PageContainer } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add page-container`
+- Id: `page-container`, category structure
+- Roles: `layout.structure`, also fits `layout.container`
+- Placement: page, stage
+- Also known as: container, wrapper, max-width, gutter, page canvas, shell
+
+## When to use
+
+- Use narrow for settings and prose, md or lg for product dashboards, and xl for wide showcases.
+- Let density control vertical gaps between top-level bands instead of adding outer margins on children.
+- Render as="main" once per document when the container owns the primary page landmark.
+- Often placed with [section-header](section-header.md), [bento-grid](bento-grid.md), [split-layout](split-layout.md), [card](card.md).
+
+## When not to use
+
+- Use [cover](cover.md) instead when centering content vertically across a full viewport or dialog height.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `width`: narrow, md, lg*, xl, full. Page width ceiling mapped to the semantic page-width tokens.
+- `density`: compact, product*, editorial, spacious. Vertical band cadence controlling stack gap and top/bottom padding.
+- `gutters`: none, product*, editorial. Horizontal padding stepping up cleanly at wider viewports.
+
+## Props of `PageContainer`
+
+- `as`: `'div' | 'article' | 'main'`, default `div`. Root HTML element: div (default), article or main.
+- `children`: `ReactNode`. Top-level page sections such as screen headers, grids, and split views.
+- `ref`: `Ref<HTMLElement>`. Ref forwarded to the underlying div, article, or main element.
+
+## Accessibility
+
+- Renders a div by default; pass as="main" only when there is no enclosing main landmark.
+- Use as="article" for standalone editorial or documentation entries.
+
+## Example
+
+Widths:
+
+```tsx
+<div className="flex w-full flex-col gap-24">
+  <PageContainer width="narrow" density="compact">
+    <Card>
+      <CardHeader>
+        <CardHeading>
+          <CardTitle>Narrow (52rem)</CardTitle>
+          <CardDescription>
+            Best for focused settings, forms, and long-form reading.
+          </CardDescription>
+        </CardHeading>
+      </CardHeader>
+    </Card>
+  </PageContainer>
+  <PageContainer width="lg" density="product">
+    <Card>
+      <CardHeader>
+        <CardHeading>
+          <CardTitle>Large (72rem)</CardTitle>
+          <CardDescription>
+            Default measure for dashboards and workspace pages.
+          </CardDescription>
+        </CardHeading>
+      </CardHeader>
+    </Card>
+  </PageContainer>
+  <PageContainer width="xl" density="editorial" gutters="editorial">
+    <Card>
+      <CardHeader>
+        <CardHeading>
+          <CardTitle>Extra large (80rem)</CardTitle>
+          <CardDescription>
+            Wide showcase and marketing layouts with generous editorial gutters.
+          </CardDescription>
+        </CardHeading>
+      </CardHeader>
+    </Card>
+  </PageContainer>
+</div>
+```
+
+## What to check
+
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
 # Pagination
 
 > Move between pages of a long result, with page numbers and Prev and Next.
@@ -8655,8 +9794,8 @@ Built from [field](field.md).
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline, ghost*. Button emphasis (Pagination passes it to every button). ghost (default) = no fill until hover; soft = neutral.track; outline = a 1px border; solid = ink. The current page keeps the thumb; disabled drops to bare disabled text.
-- `radius`: none, xs, sm*, md, lg, xl, full. Corner radius of every button by radius token. Default md. The root is a bare row.
+- `variant`: ghost*, soft. Button emphasis (Pagination passes it to every button). ghost (default) = quiet rounded-full pill buttons with bg-surface-raised active; soft = muted surface-muted pill buttons.
+- `radius`: none, xs, sm, md, lg, xl, full*. Corner radius of every button by radius token. Default full (pill). The root is a bare row.
 - `stepLabel`: text*, icon. Prev and Next. text = chevron and word; icon = the chevron alone in a square button the height of the page buttons. The aria-labels stay.
 - `size`: xs, sm, md*, lg.
 
@@ -8847,7 +9986,7 @@ Used by [stroke-editor](stroke-editor.md).
 ## When to use
 
 - It has no popup logic: pass aria-haspopup, aria-expanded and the open handler, or use asChild under a trigger.
-- variant="soft" is the sunken well of an inspector row; the other variants are the form field look.
+- Use outline (default) for standard form fields and ghost for quiet inline triggers; bare is reserved for wrappers like Select.
 - Often placed with [popover](popover.md), [menu](menu.md), [field](field.md), [calendar](calendar.md).
 
 ## When not to use
@@ -8861,8 +10000,8 @@ Used by [stroke-editor](stroke-editor.md).
 
 The default value is marked with *.
 
-- `variant`: solid, outline*, subtle, soft, ghost, bare. bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).
-- `radius`: none, xs, sm, md, lg, xl, full. Corner radius of the field by radius token. xl (the default) keeps the box radius: xl for the field variants, the size radius for soft; any other value replaces it.
+- `variant`: outline*, ghost, bare. outline (default) = matte surface fill with a quiet border-subtle resting edge crispening on hover/focus; ghost = bare inline trigger with fill-hover; bare = unstyled hook for Select and Combobox.
+- `radius`: none, xs, sm, md, lg, xl, full. Corner radius of the field by radius token. Defaults to md.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `PickerTrigger`
@@ -8907,7 +10046,7 @@ Inspector select:
 ```tsx
 <div className="grid w-192 gap-8">
   <PickerTrigger
-    variant="soft"
+    variant="outline"
     trailing={<PickerTriggerChevron kind="dropdown" />}
     aria-label="Horizontal constraint, Left and right"
     leading={<MoveHorizontal />}
@@ -8915,7 +10054,7 @@ Inspector select:
     Left & right
   </PickerTrigger>
   <PickerTrigger
-    variant="soft"
+    variant="outline"
     trailing={<PickerTriggerChevron kind="dropdown" />}
     aria-label="Vertical constraint, Top"
     leading={<MoveVertical />}
@@ -8923,7 +10062,7 @@ Inspector select:
     Top
   </PickerTrigger>
   <PickerTrigger
-    variant="soft"
+    variant="ghost"
     trailing={<PickerTriggerChevron kind="dropdown" />}
     aria-label="Distribution, Packed"
   >
@@ -9101,9 +10240,8 @@ Built from [chip](chip.md).
 
 The default value is marked with *.
 
-- `variant`: solid*, subtle, soft, outline, ghost. Panel emphasis. solid (default) = raised fill with the shadow (a hued tone adds a 1px rim in its edge colour); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the panel. Default md (14).
-- `shadow`: none, sm, md*, lg. Elevation of the panel. Default md; none = flat. A ghost panel defaults to none.
+- `shadow`: none, sm, md*, lg. Elevation of the panel. Default md; none = flat.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Popover`
@@ -9126,7 +10264,7 @@ The default value is marked with *.
 
 ## Parts
 
-- `PopoverTitle`. Semibold heading; names the panel (aria-labelledby).
+- `PopoverTitle`. Medium heading; names the panel (aria-labelledby).
 - `PopoverDescription` (inside `Popover`). Secondary supporting text.
 
 ## Keyboard
@@ -9158,7 +10296,7 @@ Anchored:
       showClose
       closeLabel="Close"
       anchor={
-        <Button variant="outline" size="sm">
+        <Button variant="soft" size="sm">
           <SlidersHorizontal />
           Spacing
         </Button>
@@ -9182,7 +10320,7 @@ Anchored:
 ## Related
 
 Built from [icon-button](icon-button.md).
-Used by [calendar](calendar.md), [property-stack](property-stack.md).
+Used by [calendar](calendar.md), [overflow-cluster](overflow-cluster.md), [property-stack](property-stack.md).
 
 ## What to check
 
@@ -9363,7 +10501,7 @@ The default value is marked with *.
 
 - `layout`: bar*, ring. Inner shape. bar = horizontal track (default); ring = compact arc for inline use.
 - `tone`: neutral*, success, warning, danger, info. Status colour of the fill. neutral (default) is the ink: surface-inverse on a bar, the same ink arc on a ring. success = finished, warning = at risk, danger = failed, info = informational; each fills with its status solid.
-- `variant`: solid*, subtle, soft, outline, ghost. Track emphasis: solid = fill-pressed track (a bar adds a 1px border-subtle edge); subtle = the soft track with a 1px edge in the tone (border for neutral); soft = the tone wash track (surface-muted for neutral); outline = the tone edge (bar) or edge track (ring), no fill; ghost = no track. The fill keeps the tone solid.
+- `variant`: solid*, soft. Track emphasis: solid (default) = crisp hairline surface-muted track; soft = muted status wash track. The fill keeps the tone solid.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Progress`
@@ -9399,8 +10537,8 @@ Progress ring:
   </div>
   <div className="flex flex-wrap items-center gap-16">
     <Progress layout="ring" label="Upload" value={64} variant="soft" tone="info" />
-    <Progress layout="ring" label="Upload" value={64} variant="outline" tone="success" />
-    <Progress layout="ring" label="Upload" value={64} variant="ghost" tone="danger" />
+    <Progress layout="ring" label="Upload" value={64} variant="soft" tone="success" />
+    <Progress layout="ring" label="Upload" value={64} variant="soft" tone="danger" />
   </div>
 </div>
 ```
@@ -9611,8 +10749,7 @@ The default value is marked with *.
 
 - `orientation`: horizontal, vertical*.
 - `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto keeps the gap of the size and orientation (vertical 4, 6, 8, 10; horizontal 8, 10, 12, 16 for xs, sm, md, lg); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `tone`: neutral*, success, warning, danger, info. Colour of the checked circle. neutral (default) is ink; a status tone takes its solid fill (solid), wash and edge (soft), or edge and dot (outline). Set on the group; every item reads it.
-- `variant`: solid*, subtle, soft, outline, ghost. Emphasis of the checked circle: solid = ink (neutral) or the tone solid fill, with the dot in text-inverse or the tone on colour (default); subtle = soft plus a 1px tone edge (neutral: border), tone text dot; soft = tone wash, tone edge, tone text dot; outline = surface fill, 1.5px tone solid edge, tone solid dot; ghost = the control edge stays, tone solid dot only.
+- `tone`: neutral*, success, warning, danger, info. Colour of the checked circle. neutral (default) is ink (surface-inverse with text-inverse dot); status tones take their solid fill and on-colour dot.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `RadioGroup`
@@ -9743,6 +10880,131 @@ Built from [badge](badge.md).
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Place each part inside its parent: `ReadingOrderItem` in `ReadingOrder`.
+- Keyboard handling is built in. Do not add the same key handling again.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
+# ResizableSplit
+
+> Split a workspace into two user-resizable panels with pointer dragging, keyboard arrow stepping, double-click reset and optional persistence.
+
+- Import: `import { ResizableSplit, ResizableSplitPrimary, ResizableSplitSecondary } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add resizable-split`
+- Id: `resizable-split`, category structure
+- Roles: `layout.structure`, also fits `layout.container`
+- Placement: stage, page, start
+- Also known as: split pane, draggable divider, splitter, resizable panels, workspace split
+
+## When to use
+
+- Give vertical splits an explicit height on the container or parent flex region so both rows share bounded space.
+- Enable collapsible when the primary panel can tuck completely away and let the secondary panel fill the full width.
+- Pass storageKey only for uncontrolled splits that should remember the user ratio across reloads.
+- Often placed with [card](card.md), [scroll-area](scroll-area.md), [resize-handle](resize-handle.md), [side-panel](side-panel.md).
+
+## When not to use
+
+- Use [split-layout](split-layout.md) instead when the two columns have fixed responsive proportions and should not be dragged by the user.
+- Use [side-panel](side-panel.md) instead when a single collapsible side region needs a built-in header, shortcut and complementary landmark.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `direction`: horizontal*, vertical. Orients the split tracks and separator horizontally or vertically.
+- `stackBelow`: sm, md*, none. Responsive breakpoint at which horizontal panels sit side by side.
+- `gap`: none*, sm, md. Space between each panel and the resize handle.
+
+## Props of `ResizableSplit`
+
+- `children`: `ReactNode`. ResizableSplitPrimary and ResizableSplitSecondary slots.
+- `collapsible`: `boolean`, default `false`. Allow collapsing the primary panel to 0 when dragged or stepped below minRatio.
+- `defaultRatio`: `number`, default `0.4`. Initial uncontrolled primary panel ratio (0 to 1, default 0.4) and the double-click reset target.
+- `handleLabel`: `string`, default `Resize panels`. Accessible label for the separator handle. Defaults to "Resize panels".
+- `maxRatio`: `number`, default `0.8`. Highest allowed primary panel ratio (default 0.8).
+- `minRatio`: `number`, default `0.2`. Lowest allowed primary panel ratio (default 0.2).
+- `ratio`: `number`. Controlled primary panel ratio between 0 and 1.
+- `storageKey`: `string`. Optional localStorage key used on the client to persist and restore the uncontrolled split ratio.
+
+## Events
+
+- `onRatioChange(number)`: Fires with the clamped ratio (0 to 1) whenever the user resizes or resets the split.
+
+## Parts
+
+- `ResizableSplitPrimary` (inside `ResizableSplit`). Primary (start or top) panel of a ResizableSplit. Receives the controlled split ratio and becomes inert when collapsed.
+- `ResizableSplitSecondary` (inside `ResizableSplit`). Secondary (end or bottom) panel of a ResizableSplit. Expands to fill the remaining track.
+
+## Keyboard
+
+- `ArrowRight / ArrowDown`: increase primary panel ratio by 2% (horizontal / vertical)
+- `ArrowLeft / ArrowUp`: decrease primary panel ratio by 2% (horizontal / vertical)
+- `Shift+Arrow`: adjust primary panel ratio by 10%
+- `Home`: jump to minRatio (or collapse to 0 when collapsible is true)
+- `End`: jump to maxRatio
+- `Escape`: cancel an active pointer drag and restore the ratio from drag start
+
+## Pointer and motion
+
+- drag the ResizeHandle along the split axis to resize panels smoothly
+- double-click the handle to reset the split to defaultRatio
+- when collapsible is true, dragging past half of minRatio snaps the primary panel closed
+
+## Accessibility
+
+- Composes ResizeHandle as a focusable role="separator" wired via aria-controls to ResizableSplitPrimary with percentage aria-valuetext.
+- When collapsed, ResizableSplitPrimary receives inert so keyboard focus skips hidden controls inside it.
+- Supply a localized handleLabel when the application is translated.
+
+## Examples
+
+Vertical:
+
+```tsx
+<div className="h-[360px] w-full">
+  <ResizableSplit direction="vertical" defaultRatio={0.55} gap="sm" className="h-full">
+    <ResizableSplitPrimary>
+      <Card size="sm" className="h-full">
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Editor buffer</CardTitle>
+          </CardHeading>
+        </CardHeader>
+        <CardBody>
+          <p className="text-small text-text-secondary">Primary top pane sized by ratio.</p>
+        </CardBody>
+      </Card>
+    </ResizableSplitPrimary>
+    <ResizableSplitSecondary>
+      <Card size="sm" className="h-full">
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Output console</CardTitle>
+          </CardHeading>
+        </CardHeader>
+        <CardBody>
+          <p className="text-small text-text-secondary">
+            Drag the horizontal handle upward to inspect more logs.
+          </p>
+        </CardBody>
+      </Card>
+    </ResizableSplitSecondary>
+  </ResizableSplit>
+</div>
+```
+
+More examples: Collapsible. Read them with `npx @caustic-ui/cli show resizable-split --depth full`.
+
+## Related
+
+Built from [resize-handle](resize-handle.md).
+
+## What to check
+
+- Place each part inside its parent: `ResizableSplitPrimary` in `ResizableSplit`, `ResizableSplitSecondary` in `ResizableSplit`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
@@ -9893,7 +11155,7 @@ function Stage({ frameClass, ...p }: Props & { frameClass?: string }) {
 
 ## Related
 
-Used by [side-panel](side-panel.md).
+Used by [resizable-split](resizable-split.md), [side-panel](side-panel.md).
 
 ## What to check
 
@@ -10013,6 +11275,117 @@ Used by [side-panel](side-panel.md).
 
 ## What to check
 
+- Keyboard handling is built in. Do not add the same key handling again.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
+# ScrollRail
+
+> Present a horizontal row of cards or tiles with CSS scroll-snap, automatic overflow fade masks and optional Previous and Next controls.
+
+- Import: `import { ScrollRail, ScrollRailItem } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add scroll-rail`
+- Id: `scroll-rail`, category structure
+- Roles: `layout.structure`, `layout.container`
+- Placement: page, stage, card
+- Also known as: carousel, horizontal scroll, snap rail, card strip, shelf, scroller
+
+## When to use
+
+- Wrap each child in ScrollRailItem with a token itemWidth (sm, md or lg) so cards hold consistent proportions across viewports.
+- Enable controls on desktop-oriented shelves so mouse users without horizontal trackpads can page through items cleanly.
+- Keep fadeEdges enabled on solid surfaces so partially clipped cards signal scrollable continuation.
+- Often placed with [card](card.md), [well-card](well-card.md), [section-header](section-header.md), [icon-button](icon-button.md).
+
+## When not to use
+
+- Use [auto-grid](auto-grid.md) instead when all items should wrap into multi-row columns visible at once rather than scrolling horizontally.
+- Use [scroll-area](scroll-area.md) instead when vertical or two-axis scrolling with a themed visible scrollbar is needed.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `fadeEdges`: true*, false. Enables gradient mask fades driven by data-can-scroll-start and data-can-scroll-end.
+- `snap`: start*, center, none. Scroll-snap alignment applied to the track and inherited by ScrollRailItem.
+- `gap`: sm, md, lg*, xl. Spacing between items along the horizontal rail.
+
+On `ScrollRailItem`:
+- `itemWidth`: auto*, sm, md, lg. ScrollRailItem width preset mapped to shell width tokens.
+
+## Props of `ScrollRail`
+
+- `children`: `ReactNode`. ScrollRailItem entries.
+- `controls`: `boolean`, default `false`. Render floating Previous and Next IconButton controls while the rail overflows. Default false.
+- `label`: `string`. Accessible region name applied to the scrolling track while it overflows.
+- `nextLabel`: `string`, default `Scroll forward`. Accessible label for the Next button. Defaults to "Scroll forward".
+- `previousLabel`: `string`, default `Scroll backward`. Accessible label for the Previous button. Defaults to "Scroll backward".
+
+## Parts
+
+- `ScrollRailItem` (inside `ScrollRail`). Item container inside ScrollRail that inherits scroll-snap alignment and locks shrink behavior. Props: `itemWidth`.
+
+## Keyboard
+
+- `ArrowLeft / ArrowRight`: scroll horizontally along the track when the track is focused
+- `Home`: jump to the start of the rail
+- `End`: jump to the end of the rail
+- `Enter / Space`: activate the focused Previous or Next control button
+
+## Pointer and motion
+
+- touch swipe, trackpad gesture and horizontal wheel scroll natively with CSS scroll-snap
+- clicking Previous or Next scrolls smoothly by 80% of the visible track width (instant under reduced motion)
+
+## Accessibility
+
+- When content overflows, the scrolling track takes tabIndex 0 so keyboard users can reach and scroll it.
+- Supply label to expose role="region" and aria-label on the overflowing track when the rail is a primary browsing shelf.
+- Previous and Next buttons disable cleanly at the scroll boundaries without removing focusable controls unexpectedly.
+
+## Examples
+
+Centered:
+
+```tsx
+const RELEASES = [
+  { name: 'Edge runtime', summary: 'Sub-millisecond cold starts across 32 regional nodes.' },
+  { name: 'Vector index', summary: 'Hybrid keyword and semantic retrieval with instant sync.' },
+  { name: 'Workflow runner', summary: 'Durable state machines with replayable execution logs.' },
+  { name: 'Policy engine', summary: 'Evaluate fine-grained access rules before each request.' },
+  { name: 'Secret vault', summary: 'Automatic key rotation with scoped environment bindings.' },
+];
+
+<ScrollRail snap="center" gap="xl" fadeEdges controls label="Centered templates">
+  {RELEASES.map((item) => (
+    <ScrollRailItem key={item.name} itemWidth="md">
+      <Card size="sm">
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>{item.name}</CardTitle>
+          </CardHeading>
+        </CardHeader>
+        <CardBody>
+          <p className="text-small text-text-secondary">{item.summary}</p>
+        </CardBody>
+      </Card>
+    </ScrollRailItem>
+  ))}
+</ScrollRail>
+```
+
+More examples: Plain. Read them with `npx @caustic-ui/cli show scroll-rail --depth full`.
+
+## Related
+
+Built from [icon-button](icon-button.md).
+
+## What to check
+
+- Place each part inside its parent: `ScrollRailItem` in `ScrollRail`.
 - Keyboard handling is built in. Do not add the same key handling again.
 - Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
@@ -10142,9 +11515,9 @@ Sizes:
 
 The default value is marked with *.
 
-- `variant`: solid*, subtle, soft, outline, ghost. Track and selection: solid = sunken track with a border-subtle edge and the raised thumb (default); subtle = soft plus a 1px tone edge (neutral: border) on the track only (the selection looks the same as in soft, outline and ghost); soft = sunken track without the edge, tone wash selection; outline = transparent track with a border edge and a flat selection; ghost = no track, flat selection.
+- `variant`: solid*, ghost. Track and selection: solid (default) = recessed bg-bg-sunken track + flat matte bg-surface-raised active thumb (no shadow); ghost = bare trackless tabs with fill-selected.
 - `orientation`: horizontal*, vertical.
-- `radius`: none, xs, sm, md*, lg, xl. Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments.
+- `radius`: none, xs, sm, md*, lg, xl, full. Track radius. md (default) is the track at every size, with sm segments inside its 4px inset. Another value sets the track; none also sets the segments.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `SegmentedControl`
@@ -10276,7 +11649,7 @@ Used by [auto-layout](auto-layout.md), [channel-slider](channel-slider.md), [col
 
 The default value is marked with *.
 
-- `variant`: outline*, solid, subtle, soft, ghost. Field emphasis, as Input (solid = raised face with the edge; ghost = no face until hover; inside a Field the Field variant is the default): outline (default) is a white field with a 1px edge; subtle is soft with a 1px tone edge (border when neutral); soft is a grey well with no edge at all, the same fill as Input soft, for a select on a grey panel. The faces match Input state for state: the same fill and edge for the same variant. The listbox is the same Menu surface in every variant.
+- `variant`: outline*, ghost. Field emphasis, as Input (inside a Field the Field variant is the default): outline (default) = matte surface with a quiet border-subtle edge crispening on hover/focus; ghost = bare inline trigger with fill-hover. The listbox is the same Menu surface in every variant.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Select`
@@ -10352,15 +11725,15 @@ const options = (selected: boolean) => (
 );
 
 <div className="grid w-400 grid-cols-2 gap-12">
-  {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+  {(['outline', 'ghost'] as const).map((v) => (
     <Select key={v} variant={v} aria-label={v} defaultValue="editor">
       {options(false)}
     </Select>
   ))}
-  <Field label="Role" variant="soft">
+  <Field label="Role" variant="outline">
     <Select defaultValue="admin">{options(false)}</Select>
   </Field>
-  <Field label="Role" variant="subtle" size="sm">
+  <Field label="Role" variant="ghost" size="sm">
     <Select defaultValue="admin">{options(false)}</Select>
   </Field>
 </div>
@@ -10475,7 +11848,7 @@ More examples: Separator and spinner. Read them with `npx @caustic-ui/cli show s
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. Surface emphasis, strongest first. outline (default): the surface fill with a 1px border-subtle hairline (hued: the tone edge). subtle: the soft face with a 1px inside edge (neutral: border). soft: the soft face (neutral: surface-muted), no edge. solid: the surface, no edge (hued: the tone edge). ghost: no face and no edge; the row dividers stay.
+- `variant`: surface*, ghost. Surface emphasis. surface (default): borderless matte bg-surface card with quiet border-subtle row dividers. ghost: bare transparent rows (row dividers stay).
 - `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface (a container takes no full corner). Unset keeps md, the List corner.
 - `gap`: auto*, none, xs, sm, md, lg, xl. Space between the rows. auto keeps them flush with a 1px border-subtle divider between them. A token adds that space and drops the dividers: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `size`: xs, sm, md*, lg.
@@ -10651,13 +12024,13 @@ const Count = ({ children }: { children: ReactNode }) => (
     </Sheet>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="sm" iconStart={<PanelRight />}>
+    <Button variant="soft" size="sm" iconStart={<PanelRight />}>
       Open side sheet
     </Button>
-    <Button variant="outline" size="sm" iconStart={<PanelLeft />}>
+    <Button variant="soft" size="sm" iconStart={<PanelLeft />}>
       Open left sheet
     </Button>
-    <Button variant="outline" size="sm" iconStart={<PanelBottom />}>
+    <Button variant="soft" size="sm" iconStart={<PanelBottom />}>
       Open bottom sheet
     </Button>
   </div>
@@ -10669,6 +12042,7 @@ More examples: Left; Padding; Bottom. Read them with `npx @caustic-ui/cli show s
 ## Related
 
 Built from [dialog](dialog.md).
+Used by [app-shell](app-shell.md).
 
 ## What to check
 
@@ -10753,7 +12127,7 @@ The default value is marked with *.
 - `variant`: solid*, subtle. Look of the surface; both use the surface fill. solid (default) = the plain fill. subtle = the same fill with a 1px inside edge (border). Structure (attached, shadow) is not a variant.
 - `attached`: true, false*.
 - `radius`: none, xs, sm, md, lg, xl. Corner radius. Default md when floating and none when attached. A value sets every corner to that radius token.
-- `shadow`: none, sm, md, lg. Height shadow, as on Card. Default md when floating and none when attached; an explicit value applies to either.
+- `shadow`: none*, sm, md, lg. Height shadow, as on Card. Default md when floating and none when attached; an explicit value applies to either.
 - `dividers`: true*, false.
 - `size`: xs, sm, md*, lg.
 
@@ -10946,9 +12320,9 @@ The default value is marked with *.
 
 The default value is marked with *.
 
-- `variant`: solid*, soft, outline, ghost, gradient, alpha, ruler, dots, bars. Track. solid = neutral.track bar with the tone solid range (default); soft = the tone soft bar; outline = a 1px tone border edge, no bar fill; ghost = the range alone. Continuous tracks: gradient = any colour ramp (hue, channel), alpha = gradient over a checkerboard, ruler = tick marks with a line thumb. Discrete forms: dots = a radio row of dots, bars = a compact trigger with a three-bar glyph and the level name. Levels use the solid, soft, outline or ghost bar; the continuous tracks always draw solid.
+- `variant`: solid*, gradient, alpha, ruler, dots. Track. solid (default) = neutral.track bar with the tone solid range. Continuous tracks: gradient = colour ramp, alpha = gradient over a checkerboard, ruler = tick marks with a line thumb. Discrete form: dots = a radio row of dots. Levels always draw on the solid bar.
 - `tone`: neutral*, success, warning, danger, info. Colour of the range, the ruler line and knob, the filled and current marks, the current dot and the lit bars (neutral, the ink, by default). The thumb stays the control thumb.
-- `radius`: none, xs, sm, md, lg, xl. Track corner (the bars button corner for bars). xs (the default) keeps the built-in corner of each track (xs bar, sm gradient / alpha, lg at lg, none ruler, md bars); another value sets it.
+- `radius`: none, xs, sm, md, lg, xl. Track corner. xs (the default) keeps the built-in corner of each track (xs bar, sm gradient / alpha, lg at lg, none ruler); another value sets it.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Slider`
@@ -11040,7 +12414,7 @@ const rgbHue = 'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
     gradient="linear-gradient(90deg,transparent,#e2763f)"
   />
   <Slider label="Blur" field defaultValue={24} unit="px" variant="ruler" />
-  <div className="text-caption font-semibold leading-18 text-text-tertiary">Sizes</div>
+  <div className="text-caption font-medium leading-18 text-text-tertiary">Sizes</div>
   <div className="flex">
     <Slider aria-label="Small" size="sm" defaultValue={30} />
   </div>
@@ -11072,6 +12446,107 @@ Used by [channel-slider](channel-slider.md), [color-picker](color-picker.md), [f
 
 - Give it an accessible name: a visible label, `aria-label` or `aria-labelledby`.
 - Keyboard handling is built in. Do not add the same key handling again.
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
+# SplitLayout
+
+> Arrange two related regions side by side with equal or asymmetric tracks, responsive stacking and an optional sticky column.
+
+- Import: `import { SplitLayout, SplitLayoutPrimary, SplitLayoutSecondary } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add split-layout`
+- Id: `split-layout`, category structure
+- Roles: `layout.structure`
+- Placement: page, stage, form
+- Also known as: two column, grid, split, aside, sticky rail, master detail
+
+## When to use
+
+- Use SplitLayoutPrimary and SplitLayoutSecondary so sticky offsets track the shell header automatically.
+- Choose rail-main for settings or section navigation beside content, and main-toc for documentation reading.
+- Keep stackBelow at md for most pages; use sm for compact pairs and none for narrow split comparisons.
+- Often placed with [card](card.md), [section-header](section-header.md), [nav-list](nav-list.md), [settings-list](settings-list.md).
+
+## When not to use
+
+- Use [resizable-split](resizable-split.md) instead when the divider needs interactive pointer/keyboard drag resizing or persistence.
+- Use [switcher](switcher.md) instead when side-by-side layout depends on parent container width rather than viewport breakpoints.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `ratio`: equal*, main-aside, aside-main, rail-main, main-toc. Two-column track template paired with stackBelow.
+- `stackBelow`: sm, md*, lg, none. Responsive breakpoint at which the two columns sit side by side.
+- `sticky`: none*, start, end. Which slot sticks below the shell header while the page scrolls.
+- `gap`: md, lg, xl*. Spacing between the two columns: md 12px, lg 16px, xl 24px.
+- `align`: start*, stretch, center. Vertical alignment of the columns inside the grid row.
+
+## Props of `SplitLayout`
+
+- `children`: `ReactNode`. SplitLayoutPrimary and SplitLayoutSecondary slots.
+
+## Parts
+
+- `SplitLayoutPrimary` (inside `SplitLayout`). First (start) column of a SplitLayout. Sticks below the shell header when parent sticky is "start".
+- `SplitLayoutSecondary` (inside `SplitLayout`). Second (end) column of a SplitLayout. Sticks below the shell header when parent sticky is "end".
+
+## Accessibility
+
+- SplitLayout is a visual grid container and adds no landmarks; place nav, main or aside elements inside its slots as the page outline requires.
+- Visual order matches DOM order so keyboard focus flows cleanly when columns stack.
+
+## Example
+
+Ratios:
+
+```tsx
+<div className="grid w-full gap-24">
+  <SplitLayout ratio="equal" stackBelow="sm">
+    <SplitLayoutPrimary>
+      <Card size="sm">
+        <CardTitle>Equal start</CardTitle>
+      </Card>
+    </SplitLayoutPrimary>
+    <SplitLayoutSecondary>
+      <Card size="sm">
+        <CardTitle>Equal end</CardTitle>
+      </Card>
+    </SplitLayoutSecondary>
+  </SplitLayout>
+  <SplitLayout ratio="rail-main" stackBelow="sm" sticky="start">
+    <SplitLayoutPrimary>
+      <Card size="sm">
+        <CardTitle>Navigation rail</CardTitle>
+      </Card>
+    </SplitLayoutPrimary>
+    <SplitLayoutSecondary>
+      <Card size="sm">
+        <CardTitle>Main content</CardTitle>
+      </Card>
+    </SplitLayoutSecondary>
+  </SplitLayout>
+  <SplitLayout ratio="main-toc" stackBelow="sm" sticky="end">
+    <SplitLayoutPrimary>
+      <Card size="sm">
+        <CardTitle>Article body</CardTitle>
+      </Card>
+    </SplitLayoutPrimary>
+    <SplitLayoutSecondary>
+      <Card size="sm">
+        <CardTitle>On this page</CardTitle>
+      </Card>
+    </SplitLayoutSecondary>
+  </SplitLayout>
+</div>
+```
+
+## What to check
+
+- Place each part inside its parent: `SplitLayoutPrimary` in `SplitLayout`, `SplitLayoutSecondary` in `SplitLayout`.
 - Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
 - Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
 
@@ -11415,8 +12890,7 @@ Built from [icon-button](icon-button.md), [input](input.md), [number-field](numb
 
 The default value is marked with *.
 
-- `tone`: neutral*, success, warning, danger, info. Colour family of the on state (track and thumb). neutral is ink, the default; the status tones colour the on state only.
-- `variant`: solid*, subtle, outline. solid = tone solid track when on; the thumb is the same light control thumb on every status tone (neutral: surface-inverse track, text-inverse thumb, so the ink track inverts in both themes); subtle = off: a darker track with a border-strong edge, on: tone wash track with a tone solid thumb and no edge; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb.
+- `tone`: neutral*, success, warning, danger, info. Colour family of the on state (track and thumb). neutral uses Caustic charcoal text-secondary track with inverted capsule thumb; status tones colour the on track.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Switch`
@@ -11502,6 +12976,106 @@ Used by [auto-layout](auto-layout.md), [stroke-editor](stroke-editor.md).
 
 ---
 
+# Switcher
+
+> Flip a group of sibling items directly between a vertical stack and a horizontal row based on its own container width.
+
+- Import: `import { Switcher } from '@caustic-ui/react';`
+- Copy the source instead: `npx @caustic-ui/cli add switcher`
+- Id: `switcher`, category structure
+- Roles: `layout.structure`, also fits `layout.container`
+- Placement: card, page, stage, form, inspector
+- Also known as: container query, responsive, row, stack, horizontal, vertical, flex
+
+## When to use
+
+- Use Switcher inside reusable panels, sidebars or cards where available width depends on the enclosing container rather than the window.
+- Keep equalWidth enabled for balanced peer cards or summary metrics, and disable it when items keep intrinsic widths such as a label beside an action.
+- Choose threshold="xs" or "sm" for compact pairs inside drawers and "md" or "lg" for three-item groups.
+- Often placed with [card](card.md), [well-card](well-card.md), [field](field.md), [button](button.md), [aspect-frame](aspect-frame.md).
+
+## When not to use
+
+- Use [split-layout](split-layout.md) instead when arranging two asymmetric page columns with sticky behaviour keyed to viewport breakpoints.
+- Use [bento-grid](bento-grid.md) instead when building a multi-row asymmetric card grid with explicit column or row spans.
+- If nothing here fits your situation, see [When no component fits](../guide.md#when-no-component-fits) and do not force this component in.
+
+## Variants
+
+The default value is marked with *.
+
+- `threshold`: xs, sm, md*, lg. Container-query inline-size threshold switching flex direction from column to row.
+- `gap`: sm, md, lg*, xl. Gap between children on the canonical spacing ladder.
+- `align`: stretch*, start, center. Cross-axis alignment applied to sibling items.
+- `equalWidth`: true*, false. Toggles equal flex sharing across direct children.
+
+## Props of `Switcher`
+
+- `children`: `ReactNode`. Direct sibling elements that switch together between vertical and horizontal layout.
+
+## Accessibility
+
+- Preserves DOM order in both stacked and horizontal orientations so keyboard focus remains predictable.
+- Adds no ARIA landmarks; place headings or regions inside child items as needed.
+
+## Example
+
+ContainerAware:
+
+```tsx
+<div className="flex w-full flex-col gap-24">
+  <div className="w-full max-w-dialog-lg rounded-lg border border-border-subtle bg-bg-sunken p-12">
+    <Switcher threshold="sm" gap="md">
+      <Card>
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Wide container</CardTitle>
+            <CardDescription>
+              Container exceeds 480px so items align in a row.
+            </CardDescription>
+          </CardHeading>
+        </CardHeader>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Companion pane</CardTitle>
+            <CardDescription>Shares width equally with its sibling.</CardDescription>
+          </CardHeading>
+        </CardHeader>
+      </Card>
+    </Switcher>
+  </div>
+  <div className="w-full max-w-popover-md rounded-lg border border-border-subtle bg-bg-sunken p-12">
+    <Switcher threshold="sm" gap="md">
+      <Card>
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Narrow container</CardTitle>
+            <CardDescription>Same Switcher stacks automatically below 480px.</CardDescription>
+          </CardHeading>
+        </CardHeader>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardHeading>
+            <CardTitle>Stacked pane</CardTitle>
+            <CardDescription>No viewport media query required.</CardDescription>
+          </CardHeading>
+        </CardHeader>
+      </Card>
+    </Switcher>
+  </div>
+</div>
+```
+
+## What to check
+
+- Run `npx @caustic-ui/cli check <file>` after you write the code and fix every error.
+- Then check alignment, spacing, states and both themes by eye: [Checking](../guide.md#checking).
+
+---
+
 # SystemRow
 
 > Show something the system did in a chat transcript as one quiet line with a muted icon and at most one action.
@@ -11575,7 +13149,7 @@ Built from [button](button.md).
 
 The default value is marked with *.
 
-- `variant`: outline*, subtle, soft, ghost. Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the default). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone.
+- `variant`: outline*, ghost. Container face and matching header. outline (default) = matte bg-surface container + bg-bg-sunken header + quiet border-subtle hairlines. ghost = bare hairline table with no fill or outer border, sitting directly on the page. A table is a layout component and has no tone.
 - `radius`: none, xs, sm, md*, lg, xl. Container corner by radius token. md is the card corner.
 - `dividers`: true*, false.
 - `size`: sm, md*, lg, xl.
@@ -11688,9 +13262,9 @@ Built from [checkbox](checkbox.md).
 
 The default value is marked with *.
 
-- `variant`: subtle, soft, ghost, underline*. underline (the default): text tabs on a hairline, with a 2px bar under the selected one. subtle = the selected pill on surface.muted plus a 1px inside edge (border). soft = the selected pill on surface.muted. ghost = the selected pill with no fill. Pills show fill.hover on hover.
+- `variant`: soft, underline*. underline (default): text tabs on a hairline with a 1.5px ink bar under the selected tab. soft: rounded-full Polar pill tabs on bg-surface-raised.
 - `gap`: none, xs, sm, md, lg, xl, auto*. Space between triggers. auto: 20 on underline, 4 between pills; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `radius`: none, xs, sm*, md, lg, xl. Pill corner: sm (8) is the built-in corner of a pill. Underline tabs draw none.
+- `radius`: none, xs, sm, md, lg, xl, full*. Pill corner: full by default on soft pill tabs. Underline tabs draw none.
 - `size`: sm, md*, lg.
 
 ## Props of `Tabs`
@@ -11767,7 +13341,7 @@ The default value is marked with *.
 
 The default value is marked with *.
 
-- `variant`: outline*, subtle, soft. The field face. outline (default) = surface face and a 1px border edge; subtle = the soft face plus a 1px inside border; soft = the surface-muted face, no edge. Focus is a fill change in every variant (outline turns bg-sunken, subtle and soft surface-raised).
+- `variant`: outline*, ghost. The field face. outline (default) = matte surface face with a quiet border-subtle resting edge crispening on hover/focus; ghost = bare inline field with fill-hover.
 - `radius`: none, xs, sm, md*, lg, xl, full. Field corner by radius token. The field is one input, so full is a pill; the tags sit one step under it.
 - `gap`: auto*, none, xs, sm, md, lg, xl. Space between the tags. auto is 4 (gap-xs); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
 - `size`: xs, sm, md*, lg.
@@ -12017,7 +13591,7 @@ Built from [button](button.md), [number-field](number-field.md), [picker-trigger
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft, outline*, ghost. outline = surface fill + 1px tone edge (border when neutral; hover steps a neutral edge to border-strong); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = tone wash fill (surface-muted when neutral), no edge;; ghost = no face until hover. Focus never changes the fill and never draws a grey edge: it keeps the resting edge and adds the focus ring.
+- `variant`: outline*, ghost. outline (default) = matte surface fill with a quiet 1px border-subtle edge crispening to border on hover/focus; ghost = bare inline field with fill-hover. Focus keeps the face and adds the focus ring.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Textarea`
@@ -12162,7 +13736,7 @@ Theme gallery:
 <div className="grid gap-14">
   <div className="flex items-center justify-between gap-8">
     <Input
-      variant="soft"
+      variant="outline"
       size="xs"
       containerClassName="max-w-240"
       prefix={<Search />}
@@ -12395,8 +13969,8 @@ More examples: Revision history revisions; List activity activity feed. Read the
 
 The default value is marked with *.
 
-- `variant`: solid*, subtle, soft, outline. Look of the panel. solid = the raised surface (default); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = the raised surface with a 1px rim in the tone edge (neutral: border). No ghost: a floating panel is never see-through.
-- `tone`: neutral, success*, warning, danger, info. success = something finished; info = neutral news; warning = finished with a caveat; danger = a failure (role alert, never auto-dismisses); neutral = plain text, no glyph. Tone colours the glyph (and the detail on danger), and the wash or rim of the subtle, soft and outline variants.
+- `variant`: solid*, soft. Look of the panel. solid (default) = Polar matte bg-surface-raised floating panel; soft = muted status wash.
+- `tone`: neutral, success*, warning, danger, info. success = something finished; info = neutral news; warning = finished with a caveat; danger = a failure (role alert, never auto-dismisses); neutral = plain text, no glyph. Tone colours the glyph (and the detail on danger), and the wash of soft.
 - `action`: true, false*.
 - `radius`: none, xs, sm, md*, lg, xl. Corner of the panel. md (14) is the default.
 - `shadow`: none, sm, md*, lg. Height shadow of the floating panel: md (default) for a toast; lg for a larger panel; none is flat.
@@ -12498,9 +14072,9 @@ Built from [button](button.md), [icon-button](icon-button.md).
 
 The default value is marked with *.
 
-- `variant`: soft*, outline, solid, ghost. Track: soft = inset fill with a border.subtle hairline (the default); outline = transparent with a border.default hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge.
+- `variant`: solid*, ghost. Track: solid (default) = recessed bg-bg-sunken track with flat matte bg-surface-raised active thumb; ghost = bare trackless row.
 - `orientation`: horizontal*, vertical.
-- `radius`: none, xs, sm, md*, lg, xl. Track corner; xl is the built-in radius (the items keep md, track minus padding).
+- `radius`: none, xs, sm, md*, lg, xl, full. Track corner; md is the default.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ToggleGroup`
@@ -12555,7 +14129,7 @@ Toggle group:
       icon={<Strikethrough />}
     />
   </ToggleGroup>
-  <ToggleGroup type="single" variant="outline" aria-label="Alignment" defaultValue="left">
+  <ToggleGroup type="single" variant="ghost" aria-label="Alignment" defaultValue="left">
     <ToggleGroupItem value="left" aria-label="Left" icon={<AlignLeft />} />
     <ToggleGroupItem value="center" aria-label="Center" icon={<AlignCenter />} />
     <ToggleGroupItem value="right" aria-label="Right" icon={<AlignRight />} />
@@ -12718,7 +14292,7 @@ The default value is marked with *.
 States:
 
 ```tsx
-<div className="grid w-480 max-w-full gap-2">
+<div className="grid w-480 max-w-full gap-4">
   <ToolCall
     icon={<FileText />}
     verb="Read"
@@ -12886,7 +14460,7 @@ Used by [toggle-group](toggle-group.md).
 ## When to use
 
 - Title and meta go in WellCardHeader, the content in one WellCardPanel, notes in WellCardFooter.
-- The shell is the surface and the panel the sunken face by default; variant soft swaps them, outline draws an edge on the shell. Use flush on the panel for rows.
+- The outer shell is a recessed bg-bg-sunken bezel framing a matte bg-surface inner panel; outline makes the shell transparent. Use flush on the panel for rows.
 - Often placed with [card](card.md), [badge](badge.md), [icon-button](icon-button.md), [progress](progress.md).
 
 ## When not to use
@@ -12898,9 +14472,9 @@ Used by [toggle-group](toggle-group.md).
 
 The default value is marked with *.
 
-- `variant`: surface*, soft, outline. The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.
-- `radius`: none, xs, sm, md*, lg, xl. Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0).
-- `shadow`: none*, sm, md, lg. Shell elevation. An elevation replaces the resting line of the surface variant (one depth cue).
+- `variant`: surface*, outline. Shell appearance: surface (default) is a recessed bg-bg-sunken double-bezel shell with border-border-subtle framing a matte bg-surface panel; outline is a transparent shell with border-border-subtle framing the matte panel.
+- `radius`: none, xs, sm, md, lg*, xl. Shell corner radius by radius token (lg default). The panel radius follows concentrically (shell radius less the bezel, never below 0).
+- `shadow`: none*, sm, md, lg. Shell elevation.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `WellCard`
@@ -12978,7 +14552,6 @@ function Usage(props: WellCardProps) {
 
 <div className={gridTwo}>
   <Usage variant="surface" />
-  <Usage variant="soft" />
   <Usage variant="outline" />
 </div>
 ```

@@ -1,17 +1,14 @@
 import { cva } from 'class-variance-authority';
-import {
-  radiusClass,
-  subtleEdgeClass,
-  type Tone,
-  type Variant,
-  type Radius,
-} from '../../lib/common-props.ts';
+import { radiusClass, type Tone, type Radius } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
+
+/** Button emphasis tiers: solid (primary pill), soft (secondary matte fill), ghost (quiet action). */
+export type ButtonVariant = 'solid' | 'soft' | 'ghost';
 
 // Emphasis is ink, so neutral solid (surface-inverse, text-inverse) is the primary
 // button. Hover and pressed are a translucent overlay (fill-hover, fill-pressed) over the face, never a separate colour:
 // a filled face takes it as a background image on top of its colour, a transparent face takes it as its colour. Status
-// tones are tone-solid / tone-on (solid), tone-wash + tone-text (soft), tone-wash + tone-text + tone edge (subtle), tone-edge + tone-text (outline), tone-text (ghost).
+// tones are tone-solid / tone-on (solid), tone-wash + tone-text (soft), tone-text (ghost).
 const OVERLAY_HOVER =
   'hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]';
 const OVERLAY_PRESSED =
@@ -21,17 +18,17 @@ const CLEAR = 'disabled:bg-transparent aria-disabled:bg-transparent';
 
 type ButtonVariantAxes = {
   tone?: Tone;
-  variant?: Variant;
+  variant?: ButtonVariant;
   fieldHeight?: boolean;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
 export const buttonVariants: VariantFn<ButtonVariantAxes> = cva(
   [
-    'relative inline-flex items-center justify-center whitespace-nowrap select-none',
+    'relative inline-flex items-center justify-center whitespace-nowrap select-none rounded-full',
     'font-ui transition-control press',
     'outline-none focus-visible:shadow-focus',
-    // Disabled is a colour, not opacity: the tone drops out, and so does the subtle edge (an inset ring, which shadow-none leaves).
+    // Disabled is a colour, not opacity: the tone drops out.
     'disabled:pointer-events-none disabled:bg-surface-muted disabled:bg-none disabled:text-text-disabled disabled:shadow-none disabled:inset-ring-0',
     'aria-disabled:pointer-events-none aria-disabled:bg-surface-muted aria-disabled:bg-none aria-disabled:text-text-disabled aria-disabled:shadow-none aria-disabled:inset-ring-0',
     '[&_svg]:shrink-0',
@@ -39,27 +36,22 @@ export const buttonVariants: VariantFn<ButtonVariantAxes> = cva(
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
-      // Opt-in: the height of the Input of the same size name (field-xs 32, sm 36, md 40, lg 44; under data-density="desktop"
-      // the fields take the control scale, so this changes nothing there) for a button beside a field.
+      variant: { solid: '', soft: '', ghost: '' },
+      // Kept for compatibility; default heights already match the Input field scale (xs 28, sm 32, md 36, lg 40).
       fieldHeight: { true: '', false: '' },
       size: {
-        xs: 'h-control-sm gap-4 px-8 text-small font-medium rounded-sm [&_svg]:size-icon-sm',
-        sm: 'h-control-md gap-6 px-10 text-body font-medium rounded-md [&_svg]:size-icon-md',
-        md: 'h-control-lg gap-6 px-12 text-body font-medium rounded-md [&_svg]:size-icon-md',
-        lg: 'h-control-xl gap-6 px-16 text-body font-medium rounded-md [&_svg]:size-icon-md',
+        xs: 'h-field-xs gap-4 px-12 text-small font-medium [&_svg]:size-icon-sm',
+        sm: 'h-field-sm gap-8 px-16 text-body font-medium [&_svg]:size-icon-md',
+        md: 'h-field-md gap-8 px-16 text-body font-medium [&_svg]:size-icon-md',
+        lg: 'h-field-lg gap-8 px-24 text-prose font-medium [&_svg]:size-icon-lg',
       },
     },
     compoundVariants: [
-      { fieldHeight: true, size: 'xs', className: 'h-field-xs' },
-      { fieldHeight: true, size: 'sm', className: 'h-field-sm' },
-      { fieldHeight: true, size: 'md', className: 'h-field-md' },
-      { fieldHeight: true, size: 'lg', className: 'h-field-lg' },
-      // solid: neutral = ink
+      // solid: neutral = ink with crisp opacity settle on hover
       {
         variant: 'solid',
         tone: 'neutral',
-        className: `bg-surface-inverse text-text-inverse ${OVERLAY}`,
+        className: 'bg-surface-inverse text-text-inverse hover:opacity-85 active:opacity-80',
       },
       {
         variant: 'solid',
@@ -87,58 +79,6 @@ export const buttonVariants: VariantFn<ButtonVariantAxes> = cva(
       },
       { variant: 'soft', tone: 'danger', className: `bg-danger-wash text-danger-text ${OVERLAY}` },
       { variant: 'soft', tone: 'info', className: `bg-info-wash text-info-text ${OVERLAY}` },
-      // subtle: the soft face (above) plus a 1px inside edge in the tone (neutral = border)
-      {
-        variant: 'subtle',
-        tone: 'neutral',
-        className: `bg-surface-muted text-text ${OVERLAY} ${subtleEdgeClass.neutral}`,
-      },
-      {
-        variant: 'subtle',
-        tone: 'success',
-        className: `bg-success-wash text-success-text ${OVERLAY} ${subtleEdgeClass.success}`,
-      },
-      {
-        variant: 'subtle',
-        tone: 'warning',
-        className: `bg-warning-wash text-warning-text ${OVERLAY} ${subtleEdgeClass.warning}`,
-      },
-      {
-        variant: 'subtle',
-        tone: 'danger',
-        className: `bg-danger-wash text-danger-text ${OVERLAY} ${subtleEdgeClass.danger}`,
-      },
-      {
-        variant: 'subtle',
-        tone: 'info',
-        className: `bg-info-wash text-info-text ${OVERLAY} ${subtleEdgeClass.info}`,
-      },
-      // outline: a 1px inside edge on the page face, the overlay on hover
-      {
-        variant: 'outline',
-        tone: 'neutral',
-        className: `bg-transparent text-text shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] hover:bg-fill-hover active:bg-fill-pressed ${CLEAR}`,
-      },
-      {
-        variant: 'outline',
-        tone: 'success',
-        className: `bg-transparent text-success-text shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)] hover:bg-fill-hover active:bg-fill-pressed ${CLEAR}`,
-      },
-      {
-        variant: 'outline',
-        tone: 'warning',
-        className: `bg-transparent text-warning-text shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)] hover:bg-fill-hover active:bg-fill-pressed ${CLEAR}`,
-      },
-      {
-        variant: 'outline',
-        tone: 'danger',
-        className: `bg-transparent text-danger-text shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] hover:bg-fill-hover active:bg-fill-pressed ${CLEAR}`,
-      },
-      {
-        variant: 'outline',
-        tone: 'info',
-        className: `bg-transparent text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)] hover:bg-fill-hover active:bg-fill-pressed ${CLEAR}`,
-      },
       // ghost: no face until hover
       {
         variant: 'ghost',
@@ -172,9 +112,10 @@ export const buttonVariants: VariantFn<ButtonVariantAxes> = cva(
 
 type ButtonFrameVariantAxes = { radius?: Radius };
 
-/** Radius token, applied after the button classes so an explicit value wins. No default: unset keeps the size radius. */
+/** Radius token, applied after the button classes so an explicit value wins. Defaults to full (pill). */
 export const buttonFrameVariants: VariantFn<ButtonFrameVariantAxes> = cva('', {
   variants: {
     radius: radiusClass,
   },
+  defaultVariants: { radius: 'full' },
 });

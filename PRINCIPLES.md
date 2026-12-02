@@ -28,7 +28,7 @@ Caustic's information is split across the sources below. Read them from the top,
 | 3 | Component details | `brief` shows usage and parts, `api` shows props, style axis values, events, and whether a label is required, and `full` shows keyboard behavior, example code, and guidance. | `npx @caustic-ui/cli show <id…> --depth brief\|api\|full` |
 | 4 | Screen layout recipes | A layout scheme for each kind of screen. It divides the screen into regions and lists the components commonly placed in each region. | `npx @caustic-ui/cli recipes [id]` |
 | 5 | Documentation page | Shows each component as it renders. The page layout is described in section 5.1. | `#/c/<id>` on the documentation site |
-| 6 | Tokens | Lists the utility names you can use, grouped by set. FOUNDATION.md defines their values and meanings. | `npx @caustic-ui/cli tokens [group]` |
+| 6 | Tokens & Design Grammar v2 | Lists utility names grouped by set (`tokens`) and the seven-domain generative grammar (`BL / SL / SZ / TL / GL / CG / PL`). FOUNDATION.md defines their values and meanings. | `npx @caustic-ui/cli tokens [group]`, `packages/catalog/dist/grammar.json` (`grammar.md`) |
 | 7 | Check | Checks whether your code follows the token and component contracts. | `npx @caustic-ui/cli check <file…>` |
 | 8 | Source | The source of truth for component contracts: the component's types, cva axes, `data-slot` names and fixture, from which the catalog is generated. | `packages/react/src/components/<id>/` |
 
@@ -91,13 +91,13 @@ Every component lives in `packages/react/src/components`. A component's id is it
 | Feedback | `alert`, `toast`, `progress`, `loading-indicator`, `skeleton`, `shimmer-text`, `empty-state` | |
 | Navigation | `tabs`, `breadcrumb`, `pagination`, `stepper`, `nav-list` | |
 | Overlay | `dialog`, `sheet`, `popover`, `tooltip`, `menu`, `floating-bar` | `command-palette` |
-| Layout and structure | `accordion`, `side-panel`, `section-header`, `separator`, `scroll-area`, `resize-handle` | `card`, `well-card`, `app-tile`, `settings-list` |
+| Layout and structure | `accordion`, `side-panel`, `section-header`, `separator`, `scroll-area`, `resize-handle`, `page-container`, `split-layout`, `bento-grid`, `auto-grid`, `resizable-split`, `scroll-rail`, `cover`, `aspect-frame`, `masonry-grid`, `overflow-cluster`, `switcher` | `card`, `well-card`, `app-tile`, `settings-list`, `app-shell` (domain templates & shells live in private `@caustic-ui/blocks`) |
 | Conversation and agents | | `composer`, `message`, `thinking`, `tool-call`, `agent-request`, `activity-tree`, `system-row`, `context-analytics` |
 | Design editing: properties | | `position-size`, `auto-layout`, `alignment-pad`, `constraints-control`, `grid-tracks`, `corner-radius`, `angle-dial`, `color-picker`, `color-well`, `paint-well`, `channel-slider`, `gradient-editor`, `stroke-editor`, `text-properties`, `font-options`, `easing-curve`, `property-stack`, `stack-row`, `inspector-bindings`, `theme-gallery` |
 | Design editing: tokens and checks | | `color-tile`, `alias-chain`, `token-diff`, `change-detail`, `policy-findings`, `reading-order` |
 | Canvas | | `canvas-selection`, `canvas-guide`, `canvas-ruler`, `canvas-comment`, `frame-label`, `layer-tree` |
 
-There are 55 primitives and 50 composites. Icons and the status dot (`DotOrb`) are not components. Import icons from `@caustic-ui/react/icons` and the status dot and progress orb from `@caustic-ui/react/orbs`.
+There are 63 primitives and 74 composites (including the 32-component Layout & Shell system in section 6.2). Icons and the status dot (`DotOrb`) are not components. Import icons from `@caustic-ui/react/icons` and the status dot and progress orb from `@caustic-ui/react/orbs`.
 
 ## 3. Choosing a component
 
@@ -517,11 +517,13 @@ After you draw the screen, zoom in and check the following.
 | Text inside a control with a fixed height | The text is centered within the control's height, and the line height does not push the control to grow. |
 | Text of different sizes on one line | The baselines line up. |
 | Rows of the same kind | Start edges, baselines, and end edges line up with each other. |
-| Spacing between siblings | Siblings are spaced with `gap`, and no margin is added to each element. |
-| Spacing between areas | Spacing between areas uses one step of the spacing token across the screen. |
-| Text and icon size | No icon is taller than the line height of the adjacent text. Functional text is not smaller than 11px. |
-| Depth | A surface that sits flat has only a single 1px line, and a floating surface has only a single shadow. Do not use both together. |
-| Radius | The inner radius is not larger than the outer radius. |
+| Spacing roles (`SL1`) | Siblings are spaced exclusively with parent `gap` (`mt-*`, `mb-*`, `ml-*`, `ms-*`, `mr-*`, `me-*`, `space-y-*`, `space-x-*` are forbidden between siblings), containers breathe with `padding`, and `margin` is reserved strictly for the four legal exemptions: `reset` (`m-0`), `auto` (`mx-auto`/`ms-auto`/`mt-auto`), `negative-bleed` (`-mx-*`), and audited `design-allow`. |
+| Boundary & surface modes (`BL1`–`BL2`) | Boundaries escalate strictly as `Space → Surface → 1px Hairline` without duplication (no outline border on a resting `bg-surface` sheet on `bg-bg`, no card-in-card). Layouts match the 3-Mode Surface–Gap Inversion Matrix: `M1 Unframed` (`gap-24`/`48`), `M2 Standalone Matte` (`gap-16`/`24`, `p-card` `24px`), `M3 Framed Bento Shell` (`bg-bg-sunken` + `1px` tray, `p-4` bezel, `gap-4` inner tiles, `p-card` `24px` inside each tile). |
+| Spatial rhythm & jump ratio (`SL2`–`SL4`) | Every step up in hierarchy increases separation by at least `2x` (`4x` from a `gap-4` lockup to a `gap-16` stacked control). Spacing follows the 9-row Canonical Relationship Decision Table (`SL3`) and Polar 10-step canonical ladder (`0 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`, `SL4`), with high-density inspectors opting into `data-density="compact"`. |
+| Hairline governance (`BL3`) | Equal vertical bands divide at `1:1` optical symmetry (`gap-24 + border-t border-border-subtle pt-24`); divided card footers bleed via `-mx-[calc(inset-1px)]` with `py-16`; table headers stay light with a single `1px border-border-subtle` bottom rule (never `bg-bg-sunken`). |
+| Typography & pairings (`TL1`–`TL4`) | Minimum functional size floor is `12px` (`caption 12px`..`display-lg 48px`). Only `400` (`font-normal`) and `500` (`font-medium`) are used (`font-semibold`/`font-bold` are banned). Ink follows the 4-tier hierarchy (`text → text-secondary → text-tertiary → text-placeholder` + `text-disabled`). Copy uses the 4 Canonical Pairing Formulas (`TL3-1`..`TL3-4`), `text-balance` on titles, `text-pretty` on descriptions, ligature suppression `>= 24px`, `tracking-kicker` on kickers, and Reading Measure tiers (`45ch` / `60ch` / `68ch`). |
+| Sizing & icon boxes (`SZ1`–`SZ3`) | Families scale height, padding, text, and icons together (`Field & Button` `28/32/36/40` `md=36px`, `Static Badge` `20/24/28/32`, `Interactive Chip` `24/28/32/36`). Inside `SettingsRow layout="inline"`, nested controls downshift automatically (`md 36px → 32px`). Icons sit in a `1lh` box (`items-start` for multi-line, `items-center` strictly for single-line), interactive targets are `>= 24px`, and `box-sizing: border-box` holds globally. |
+| Geometry & depth (`GL1`–`GL3`) | Rounded surfaces use the `1.65x` squircle scale (`0.941x` fallback), nested corners and sliding thumbs derive from `concentricInnerRadius(outer)`, and every element carries at most one depth cue (`shadow-edge` XOR `shadow-sm/md/lg`). |
 | Primary action | Each area has one primary `solid` button. |
 | Empty, loading, and error states | Each area that may lack data has these states. |
 | Light and dark themes | Readable in both themes. Changes with tokens alone, without a `dark:` variant. |
@@ -556,13 +558,82 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 - **Pass state in one way only.** Use `value`, `defaultValue`, and `onValueChange` for values; `open`, `defaultOpen`, and `onOpenChange` for open state; and `checked`, `defaultChecked`, and `onCheckedChange` for checked state. Do not use a controlled prop and its default-value prop on the same instance.
 - **Give icon-only controls a label.** Keyboard behavior is built into the component, so do not add the same key handling again.
 
-### 6.2 Layout
+### 6.2 Layout & Creative Composition (Design Grammar v2)
 
-Caustic does not provide layout-only components such as `Box` or `Stack`. Build layout directly with flex and grid utilities.
+Caustic avoids generic wrapper primitives such as `Box` or `Stack`, and instead pairs Tailwind flex/grid utilities with a **32-Component Layout & Shell System** governed by **Design Grammar v2 (`BL / SL / SZ / TL / GL / CG / PL`)** defined in `packages/catalog/dist/grammar.json` (`grammar.md`) and [FOUNDATION.md](FOUNDATION.md):
 
-- Use semantic spacing tokens for gaps: `gap-xs` for an icon and its text, `gap-sm` for items within one line, `gap-md` for a group inside a card, `gap-lg` for cards and blocks, `gap-xl` for sections, and `gap-2xl` for large areas of a screen. Check utility names with `npx @caustic-ui/cli tokens spacing`.
-- For inner padding, use `pad-card`, `pad-panel`, or `pad-page`.
-- Components that handle structure are `section-header`, `separator`, `scroll-area`, `side-panel`, and `resize-handle`. `npx @caustic-ui/cli recipes` shows how regions are arranged for each kind of screen.
+- **Boundary & Surface Law (`BL1`–`BL3`):** Escalate boundaries strictly in order: `Space → Surface → 1px Hairline`. Never duplicate boundaries (no default outline border on a resting `bg-surface` sheet sitting on `bg-bg`, no card inside a card, no resting hairline combined with a floating shadow). Pick a surface mode from the **3-Mode Surface–Gap Inversion Matrix**: `M1 Unframed` (`bg-bg`, `gap-24` block / `gap-48` section), `M2 Standalone Matte` (`bg-surface` on `bg-bg`, `gap-16` grid / `gap-24` editorial, `p-card` `24px`), or `M3 Framed Bento Shell` (`bg-bg-sunken` + `1px border-subtle` tray, `p-4` bezel, `gap-4` inner tile gaps, `p-card` `24px` inside each sheet, concentric `lg → md` or `xl → lg`). Separate equal bands with `gap-24 + border-t border-border-subtle pt-24`, bleed divided footers via `-mx-[calc(inset-1px)]` + `py-16`, and keep table headers light with a `1px` bottom rule (never `bg-bg-sunken`).
+- **Spatial Decision Matrix & Jump Ratio (`SL1`–`SL4`):** Separate siblings strictly with parent `gap-*` (forbidding `mt-*`, `mb-*`, `ml-*`, `ms-*`, `mr-*`, `me-*`, `space-y-*`, `space-x-*`), reserve `margin` strictly for the four legal exemptions (`reset`, `auto`, `negative-bleed`, `design-allow`), maintain a `>= 2x` jump ratio across hierarchy tiers (`4x` from a `gap-4` label+description lockup to a `gap-16` stacked control), pick tokens from the 9-row Canonical Relationship Decision Table (`SL3`), and stay on the Polar 10-step canonical ladder (`0 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`) and unified surface paddings (`p-card-sm` 16, `p-card` 24, `p-panel` 24, `py-section` 48, `py-section-lg` 64, `px-page` 48).
+- **Sizing, Typography & Geometry (`SZ` / `TL` / `GL`):** Scale coupled sizing families together (`Field & Button` `28/32/36/40` `md=36px`, `Static Badge` `20/24/28/32`, `Interactive Chip` `24/28/32/36`), let `SettingsRow layout="inline"` automatically downshift nested `md` controls (`36px → 32px`), wrap adjacent icons in `1lh` boxes (`items-start` for multi-line), enforce the `12px` type floor and `400`/`500` weight governance (`font-semibold` banned) across the 4-tier ink hierarchy (`text → text-secondary → text-tertiary → text-placeholder`) and 4 Canonical Pairing Formulas (`TL3-1`..`TL3-4`), cap prose with Reading Measure tiers (`max-w-measure-narrow` `45ch`, `max-w-measure-body` `60ch`, `max-w-measure-prose` `68ch`), apply `text-balance`/`text-pretty`/`tracking-kicker`, and derive nested corners and sliding thumbs via `concentricInnerRadius` under the `1.65x` squircle scale with a single depth cue.
+- **Page Layout & Shell Policies (`PL1`–`PL6`):** Constrain page canvases with `PageContainer` (`max-w-page-narrow/md/lg/xl` — `52 / 64 / 72 / 80rem`, `PL1`), size application chrome with `--cs-shell-*` tokens (`48 / 60 / 220 / 248 / 320 / 360 / 320 / 200`, `PL2`), degrade progressively at `<720 / <900 / <1024 / <1280` (`PL3`), isolate independent column scrollers inside `Pane` with `var(--cs-shell-header-h, 48px)` sticky offsets (`PL4`), keep shells and layouts strictly structural without domain logic (`PL5`), and reserve arbitrary CSS grid tracks for `grid-cols-[...]`/`grid-rows-[...]` while using `max-w-page-*` for outer page bounds (`PL6`).
+- Components that handle low-level chrome are `section-header`, `separator`, `scroll-area`, `side-panel`, and `resize-handle`. `npx @caustic-ui/cli recipes` shows how regions and spatial profiles are arranged for each kind of screen.
+
+#### Layout, Shell & Block Architecture (`PL1`–`PL6`)
+
+Compose screens in three clean layers: **1) Frame the viewport with `AppShell`** (supporting single-sidebar, dual-rail via `AppShellRail`, Electron `connected`/`full`-span chrome, and standalone `AppShellSidebarTrigger`/`AppShellAsideTrigger`), **2) Arrange domain-agnostic page geometry with the 11 Core Layout Primitives**, and **3) Reach for `@caustic-ui/blocks`** (private workspace templates, excluded from npm Core) when scaffolding full multi-region SaaS workflows.
+
+**1. Unified App Shell (`AppShell`)** — Single composable chrome primitive for web apps and Electron/desktop apps (`variant: flat | inset | connected`, `headerSpan: stage | full`, `trafficLightInset`, `AppShellHeader draggable`, collapsible desktop rails, `<900px` mobile `Sheet`, and `useAppShell()`).
+
+**2. Core Layout Primitives (11)** — Domain-agnostic structural building blocks solving non-trivial CSS layout geometry and responsive algorithms (`@caustic-ui/react`):
+
+| Component | Responsibility | Key Props & Tokens | Pairs With |
+|---|---|---|---|
+| `page-container` | Centers a page canvas with `max-w-page-*`, responsive gutters, and vertical band rhythm | `width` (`narrow\|md\|lg\|xl\|full`), `density`, `gutters`, `as` | `bento-grid`, `split-layout`, `auto-grid` |
+| `bento-grid` | Asymmetric responsive card grid supporting `M3` sunken tray (`p-4`/`gap-4`) or `M2` standalone mode | `variant` (`tray\|standalone`), `columns` (`1..4`), `gap`, `BentoItem` (`colSpan`, `rowSpan`) | `well-card`, `card`, metric strips |
+| `split-layout` | Two-column responsive split with equal or asymmetric tracks and optional sticky column | `ratio` (`equal\|main-aside\|aside-main\|rail-main\|main-toc`), `stackBelow`, `sticky`, `gap` | `page-container`, `card`, `nav-list` |
+| `auto-grid` | Zero-breakpoint intrinsic grid using `auto-fill` / `auto-fit` constrained by `--cs-shell-*` min widths | `minItemWidth` (`xs\|sm\|md\|lg`), `mode` (`fill\|fit`), `gap`, `align` | `card`, `app-tile`, card directories |
+| `resizable-split` | Interactive draggable/keyboard two-pane divider composing `ResizeHandle` with persistence and collapse | `direction`, `ratio`, `minRatio`, `maxRatio`, `collapsible`, `storageKey`, `stackBelow` | `scroll-area`, `side-panel`, workbenches |
+| `scroll-rail` | Horizontal scroll track with snap points, `ResizeObserver` edge fade masks, and optional step buttons | `snap` (`start\|center\|none`), `gap`, `fadeEdges`, `controls`, `ScrollRailItem` (`itemWidth`) | `card`, `aspect-frame`, chip strips |
+| `cover` | Full-height optical vertical centering container with pinned optional top and bottom bands | `minHeight` (`viewport\|contained\|dialog`), `padding`, `gap`, `surface`, `CoverTop`/`Center`/`Bottom` | `empty-state`, `card`, onboarding & auth flows |
+| `aspect-frame` | Locked aspect-ratio media/diagram container with Polar `framed` double bezel and corner overlays | `ratio` (`16/9\|4/3\|1/1\|3/2\|21/9`), `fit`, `radius`, `framed`, `AspectFrameOverlay` | `card`, media thumbnails, diagrams |
+| `masonry-grid` | Pure CSS multi-column masonry flow protecting card integrity with `break-inside-avoid` | `columns` (`2\|3\|4`), `gap` (`sm\|md\|lg\|xl`), `MasonryItem` | `card`, showcase galleries, feeds |
+| `overflow-cluster` | Single-row horizontal cluster measuring fit via `ResizeObserver` and collapsing extras into `+N` `Popover` | `items`, `gap`, `overflowLabel`, `popoverLabel` | `chip`, `badge`, filter & tag toolbars |
+| `switcher` | Container-query horizontal-to-vertical row switcher responding to parent width without media queries | `threshold` (`xs\|sm\|md\|lg`), `gap`, `align`, `equalWidth` | `card`, `bento-grid`, sidebar-aware panels |
+
+**3. Private Domain Blocks (`@caustic-ui/blocks`, 12)** — Workspace-only (`"private": true`, excluded from npm releases) SaaS shells and full-page flow templates composing Core primitives and `@caustic-ui/icons`: `master-detail-shell`, `document-shell`, `workbench-layout`, `auth-layout`, `wizard-layout`, `settings-layout`, `checkout-layout`, `comparison-layout`, `status-page-layout`, `calendar-layout`, `diff-review-layout`, and `catalog-gallery-layout`.
+
+#### Mood Invariants vs. Creative Degrees of Freedom (`CG`)
+
+Caustic guarantees brand cohesion through **five non-negotiable Mood Invariants** while giving designers and agents broad **Creative Degrees of Freedom** to compose varied, expressive layouts:
+
+**Five Mood Invariants (never violate):**
+1. **Monochrome ink first.** Chrome is neutral gray and emphasis is inverse ink (`surface-inverse` + `text-inverse`). Chromatic hues appear only for status or category meaning.
+2. **Emphasis budget.** At most one `Button variant="solid"` per viewport band; adjacent actions step down to `outline` or `ghost`.
+3. **Opaque 4-step matte surfaces.** Layer surfaces cleanly across `bg-sunken → bg → surface → surface-raised` without backdrop blur or translucent chrome noise.
+4. **1px hairline diagram grammar.** Structural diagrams use `1px` `vector-effect="non-scaling-stroke"`, `0.1 4` dotted guides with round caps, and hollow junction nodes filled with their parent surface.
+5. **Calm 400/500 typography.** Establish hierarchy through scale, measure, and four-tier ink contrast with regular (`400`) headings/body and medium (`500`) labels; never shout with `font-semibold` or `font-bold`.
+
+**Creative Degrees of Freedom (vary freely per screen):**
+- **Archetype selection & band sequencing:** Mix and pace the seven composition archetypes below across a screen or product flow to match the task's reading and interaction cadence.
+- **Surface mode pairing:** Alternate `M1 Unframed`, `M2 Standalone Matte`, and `M3 Framed Bento Shell` across distinct vertical bands (without nesting cards inside cards).
+- **Density profile:** Choose Product Default, Spacious (editorial/cover), or explicit `data-density="compact"` (dense tool/inspector shells) to fit the screen's information load.
+- **Asymmetry, editorial pacing & staging:** Vary column ratios, interactive preview staging, hairline diagrams, and copy rhythm within `measure-*` rails.
+- **Purposeful category coloration:** Assign the 9 category hues to charts, data classifications, and taxonomy marks whenever categorical distinction helps users scan.
+
+#### Seven Generative Composition Archetypes (`CG`)
+
+| Archetype | Mode | Spatial signature | Summary & best for |
+|---|---|---|---|
+| **Asymmetric Narrative Chapter** (`asymmetric-narrative-chapter`) | `M1/M2` | T5 `gap-48/64` between chapters, T3 `gap-16/24` copy stack, `measure-narrow/body` | Two-column editorial chapter pairing a constrained Editorial 2-Tone copy rail with an interactive preview or diagram stage. Best for product narrative sections, landing chapters, feature walkthroughs, and docs introductions. |
+| **Concentric Bento Tray** (`concentric-bento-tray`) | `M3` | M3 `p-4` outer bezel, `gap-4` inner tile gaps, `p-card` (`24px`) inside every sheet | Recessed `bg-bg-sunken` + `1px border-subtle` tray hugging bright `bg-surface` sheets with concentric corners (`lg → md` or `xl → lg`). Best for feature showcases, token maps, theme galleries, and dense multi-tile KPI clusters. |
+| **Borderless Ruled Flow** (`borderless-ruled-flow`) | `M1` | T5 `gap-48` sections, BL3 `gap-24 + border-t pt-24` rules, T4 `gap-24` form stacks, `measure-body` | Unframed vertical sections on `bg-bg` separated by symmetric 1:1 hairlines instead of boxing every form group in cards. Best for workspace settings, account preferences, multi-section forms, and configuration pages. |
+| **Recessed Metric Well** (`recessed-metric-well`) | `M2/M3` | T5 `gap-48` bands, M3 `p-4/gap-4` KPI tray or M2 `gap-24` chart grid, `TL3-3` stat + `TL3-4` table | Analytics stage pairing KPI metric tiles, category-colored charts, and a light-header sortable data table. Best for analytics dashboards, billing overviews, usage telemetry, and financial summaries. |
+| **Pinned-Footer Comparison Grid** (`pinned-footer-comparison-grid`) | `M2` | M2 `gap-16/24` grid, `p-card` (`24px`), BL3 `-mx-[calc(inset-1px)]` + `py-16` divided footer | Equal-height matte cards in a multi-column grid with divided negative-bleed action footers aligned across the bottom edge. Best for plan tiers, model comparisons, template pickers, and option matrices. |
+| **Contextual Product Shell** (`contextual-product-shell`) | `M2` | `data-density="compact"` chrome (T5 `gap-24`, T3 `p-16`, T2 `gap-8`, T0 `gap-2`), `SZ2` inline rows | Full-viewport tool frame with a slim titlebar, collapsible start/end `SidePanel`s, central work stage, and floating overlay controls. Best for design editors, canvas reviews, code-review studios, and multi-pane IDEs. |
+| **Centered Reading Rail** (`centered-reading-rail`) | `M1/M2` | `max-w-measure-prose` (`68ch` / ~42rem), T5 `gap-32/48` turns, T3 `p-card` / `gap-16` internals | Single centered reading column keeping prose, agent transcripts, tool calls, and code diffs aligned to one scan line. Best for agent sessions, technical documentation, changelogs, and long-form reviews. |
+
+#### Eight Creative Anti-Patterns (`CG`)
+
+| Anti-Pattern | Violates | Symptom | Remedy |
+|---|---|---|---|
+| **Card Soup** (`card-soup`) | `BL1` | Wrapping every group in a bordered card or nesting cards inside cards. | Escalate boundaries strictly as `Space → Surface → Hairline`; reserve cards for distinct peers. |
+| **Double Depth** (`double-depth`) | `GL3` | Combining `shadow-edge` or a 1px border with `shadow-sm/md/lg` on the same resting or floating element. | Use `shadow-edge` only for resting elements and a single elevation shadow only for floating elements. |
+| **Proximity Inversion** (`proximity-inversion`) | `SL2` | Inner group gaps equal or exceed outer container gaps, blurring which label owns which control. | Maintain at least a `2x` jump ratio across tiers and `4x` (`4px → 16px`) from lockup to stacked control. |
+| **Margin Drift** (`margin-drift`) | `SL1` | Pushing siblings apart with ad-hoc `mt-*`, `mb-*`, `ml-*`, or `space-y-*` classes. | Move sibling spacing to parent flex/grid `gap-*` and keep margins strictly to the four legal exemptions. |
+| **Flat Size Scaling** (`flat-size-scaling`) | `SZ1` | Growing control height from `sm` to `lg` while leaving font size, icon size, or padding static. | Couple height, padding, text role, and icon size across every step of the sizing family. |
+| **Multi-Line Centering** (`multi-line-centering`) | `SZ3` | Using `items-center` on a row whose text wraps, leaving the leading icon floating between lines. | Use `items-start` and place the icon in a `1lh` box aligned to the first line of text. |
+| **Multi-Primary Competition** (`multi-primary-competition`) | `CG` | Rendering two or more `Button variant="solid"` ink actions inside the same viewport band. | Keep one solid primary action per band and step secondary commands down to `outline` or `ghost`. |
+| **Decorative Chromaticity** (`decorative-chromaticity`) | `CG` | Applying status or category hues to decorative banners, brand tints, or neutral chrome. | Keep chrome neutral monochrome ink; reserve color exclusively for state (status) and classification (category). |
 
 ### 6.3 Adapting a component
 
@@ -667,9 +738,9 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: Centers drifting apart because of line height is the most common defect.
 - Check: After rendering, zoom in and measure the difference between the icon's center and the text's center.
 
-**B18. Space siblings with `gap`, and use tokens only for values.** Do not add margins to individual elements. Do not write arbitrary values for spacing, radius, or text.
-- Reason: Margins break the spacing when items are reordered or removed.
-- Check: Gate G2 flags values that are not tokens.
+**B18. Follow Design Grammar v2 (`BL / SL / SZ / TL / GL / CG`) using tokens only.** Escalate boundaries strictly as `Space → Surface → 1px Hairline` (`BL1`), apply the 3-Mode Surface–Gap Inversion Matrix (`M1 Unframed`, `M2 Standalone Matte`, `M3 Framed Bento Shell`, `BL2`), and follow Hairline Governance (`BL3`). Separate siblings exclusively with parent `gap-*` and restrict `margin` to the four legal exemptions (`reset`, `auto`, `negative-bleed`, `design-allow`, `SL1`). Preserve the Minimum Jump Ratio (`>= 2x` across tiers, `4x` lockup-to-control, `SL2`) using the 9-row Canonical Relationship Decision Table (`SL3`), the Polar 10-step canonical ladder (`0 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96`), and unified surface paddings (`p-card-sm`, `p-card`, `p-panel`, `py-section`, `px-page`, `SL4`). Enforce the `12px` type floor, `400`/`500` weight governance (`font-semibold` banned), 4-tier ink hierarchy (`text-placeholder`), 4 Canonical Pairing Formulas (`TL3-1`..`TL3-4`), `text-balance`/`text-pretty`, `tracking-kicker`, Reading Measure tiers (`45ch` / `60ch` / `68ch`), and universal `concentricInnerRadius` (`GL2`). Do not write arbitrary values for spacing, radius, or text.
+- Reason: Per-item margins break when items reorder or hide, ad-hoc spacing dissolves hierarchy, and unbalanced titles or unbounded lines hurt scannability (especially under Korean `word-break: keep-all`).
+- Check: Gate G2 flags values that are not tokens; visually verify boundary escalation, jump ratios, divider symmetry, `text-balance`/`text-pretty`, weight governance, and reading measure against `packages/catalog/dist/grammar.json` and `FOUNDATION.md`.
 
 **B19. Do not draw middle dots as separators.** Separate items with layout (`gap`) or slots.
 - Reason: Separator characters break line wrapping and alignment, and screen readers read them aloud.
@@ -685,7 +756,7 @@ From here on, these rules apply to people and agents who create or change Causti
 - Reason: If the library includes a part used in only one place, the library becomes a copy of that one product.
 - Check: Ask whether you can name a second screen that would use the component.
 
-**B22. Design quality is built on purpose.** Keep forms simple, measure spacing before setting it, and give interactive components a brief response to lift, press, and value changes. Match the surface, height, and typography step of other components in the same family (chips match badges, and value fields match input fields).
+**B22. Design quality is built on purpose.** Keep forms simple, measure spacing before setting it, and give interactive components a brief response to lift, press, and value changes. Match the surface, height, and typography step of other components in the same sizing family (`SZ1`: `Field & Button` share `28/32/36/40` `md=36px`, `Static Badge` runs `20/24/28/32`, and `Interactive Chip` runs `24/28/32/36`).
 - Reason: Following the rules alone does not make a design good.
 - Check: Render components from the same family side by side on one screen.
 

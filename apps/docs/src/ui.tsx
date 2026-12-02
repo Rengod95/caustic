@@ -1,5 +1,15 @@
-import { Component, isValidElement, type ReactNode, type JSX } from 'react';
-import { Badge, SectionHeader } from '@caustic-ui/react';
+import {
+  Component,
+  isValidElement,
+  useEffect,
+  useState,
+  type JSX,
+  type ReactNode,
+} from 'react';
+import { createPortal } from 'react-dom';
+import { Maximize2, Minimize2, Moon, Sun } from '@caustic-ui/icons';
+import { Badge, Button, SegmentedControl, SegmentedControlItem } from '@caustic-ui/react';
+import { useSettings, type Theme } from './settings.tsx';
 
 /** Catches a failing live example so one broken specimen never blanks the page. */
 export class Boundary extends Component<
@@ -25,9 +35,27 @@ export class Boundary extends Component<
   }
 }
 
-export function Page({ children }: { children: ReactNode }): JSX.Element {
+export function Page({
+  aside,
+  children,
+}: {
+  aside?: ReactNode;
+  children: ReactNode;
+}): JSX.Element {
+  if (aside) {
+    return (
+      <div className="mx-auto grid w-full min-w-0 max-w-page-lg grid-cols-[minmax(0,1fr)] items-start gap-section px-20 py-36 min-[900px]:px-page min-[900px]:py-48 min-[1280px]:grid-cols-[minmax(0,var(--cs-page-narrow))_var(--cs-shell-toc)] min-[1280px]:justify-between">
+        <article className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-section">
+          {children}
+        </article>
+        <aside className="hidden min-[1280px]:sticky min-[1280px]:top-96 min-[1280px]:block">
+          {aside}
+        </aside>
+      </div>
+    );
+  }
   return (
-    <article className="mx-auto grid w-full min-w-0 max-w-[60rem] grid-cols-[minmax(0,1fr)] content-start gap-40 px-16 py-32 min-[900px]:px-40 min-[900px]:py-40">
+    <article className="mx-auto grid w-full min-w-0 max-w-page-narrow grid-cols-[minmax(0,1fr)] content-start gap-section px-20 py-36 min-[900px]:px-page min-[900px]:py-48">
       {children}
     </article>
   );
@@ -38,26 +66,33 @@ export function PageHeader({
   title,
   lead,
   badges,
+  actions,
 }: {
   eyebrow?: ReactNode;
   title: string;
   lead?: ReactNode;
   badges?: ReactNode;
+  actions?: ReactNode;
 }): JSX.Element {
   return (
-    <header className="grid gap-12">
+    <header className="grid gap-14">
       {eyebrow ? (
-        <div className="flex flex-wrap items-center gap-6 text-small font-medium text-text-tertiary">
+        <div className="flex flex-wrap items-center gap-8 text-small text-text-tertiary">
           {eyebrow}
         </div>
       ) : null}
-      <h1 className="m-0 font-ui text-display text-text text-balance max-[899px]:text-title-lg">
-        {title}
-      </h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-16">
+        <h1 className="m-0 font-ui text-display font-normal text-text text-balance">
+          {title}
+        </h1>
+        {actions ? <div className="flex flex-wrap items-center gap-8">{actions}</div> : null}
+      </div>
       {lead ? (
-        <p className="m-0 max-w-[66ch] font-ui text-prose text-text-secondary">{lead}</p>
+        <p className="m-0 max-w-measure-prose font-ui text-prose text-text-secondary text-pretty">
+          {lead}
+        </p>
       ) : null}
-      {badges ? <div className="flex flex-wrap items-center gap-6">{badges}</div> : null}
+      {badges ? <div className="flex flex-wrap items-center gap-8 pt-4">{badges}</div> : null}
     </header>
   );
 }
@@ -66,49 +101,330 @@ export function Section({
   id,
   title,
   description,
+  actions,
   children,
 }: {
   id?: string;
   title: string;
   description?: ReactNode;
+  actions?: ReactNode;
   children: ReactNode;
 }): JSX.Element {
   return (
-    <section id={id} data-section={id} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-16">
-      <SectionHeader title={title} description={description} divided />
+    <section
+      id={id}
+      data-section={id}
+      className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-20 border-t border-border-subtle pt-32"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-12">
+        <div className="grid gap-6">
+          <h2 className="m-0 font-ui text-title-lg font-normal text-text text-balance">{title}</h2>
+          {description ? (
+            <p className="m-0 max-w-measure-body font-ui text-body text-text-secondary text-pretty">
+              {description}
+            </p>
+          ) : null}
+        </div>
+        {actions ? <div className="flex items-center gap-8">{actions}</div> : null}
+      </div>
       {children}
     </section>
   );
 }
 
-/** A framed live specimen: title bar over a dot-grid canvas. */
+export type ViewportPreset = 'full' | '1280' | '900' | '390';
+
+function isViewportPreset(v: string): v is ViewportPreset {
+  return v === 'full' || v === '1280' || v === '900' || v === '390';
+}
+
+export function ViewportSwitcher({
+  value,
+  onChange,
+}: {
+  value: ViewportPreset;
+  onChange: (value: ViewportPreset) => void;
+}): JSX.Element {
+  return (
+    <SegmentedControl
+      size="xs"
+      aria-label="Preview viewport width"
+      value={value}
+      onValueChange={(v) => {
+        if (isViewportPreset(v)) onChange(v);
+      }}
+    >
+      <SegmentedControlItem value="full">Full</SegmentedControlItem>
+      <SegmentedControlItem value="1280">1280</SegmentedControlItem>
+      <SegmentedControlItem value="900">900</SegmentedControlItem>
+      <SegmentedControlItem value="390">390</SegmentedControlItem>
+    </SegmentedControl>
+  );
+}
+
+/** Full-viewport preview portal with ESC close and body scroll lock. */
+export function FullscreenOverlay({
+  open,
+  onClose,
+  title,
+  subtitle,
+  toolbar,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  subtitle?: string;
+  toolbar?: ReactNode;
+  children: ReactNode;
+}): JSX.Element | null {
+  useEffect(() => {
+    if (!open) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !e.defaultPrevented) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!open || typeof document === 'undefined') return null;
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} fullscreen preview`}
+      className="fixed inset-0 z-50 flex flex-col bg-bg text-text"
+    >
+      <header className="flex h-shell-header-h shrink-0 items-center justify-between gap-12 border-b border-border-subtle bg-bg-sunken px-16">
+        <div className="flex min-w-0 items-center gap-10">
+          <span className="truncate font-ui text-small font-medium text-text">{title}</span>
+          {subtitle ? (
+            <span className="hidden font-mono text-code-sm text-text-tertiary min-[640px]:inline">
+              {subtitle}
+            </span>
+          ) : null}
+        </div>
+        <div className="flex flex-wrap items-center gap-8">
+          {toolbar}
+          <Button
+            size="xs"
+            variant="soft"
+            onClick={onClose}
+            aria-label="Exit fullscreen preview"
+          >
+            <Minimize2 />
+            <span>Esc</span>
+          </Button>
+        </div>
+      </header>
+      <div className="flex min-h-0 flex-1 overflow-hidden">{children}</div>
+    </div>,
+    document.body,
+  );
+}
+
+/** Polar-style double-bezel live specimen: #090909 outer bezel with quiet hairline + bg-bg canvas stage so matte bg-surface cards visibly pop. */
 export function Specimen({
   title,
   meta,
+  actions,
+  stageTheme,
   children,
   flush = false,
+  fullscreenable = false,
+  fullscreenLayout = false,
 }: {
   title: string;
   meta?: ReactNode;
+  actions?: ReactNode;
+  stageTheme?: 'light' | 'dark';
   children: ReactNode;
   flush?: boolean;
+  fullscreenable?: boolean;
+  fullscreenLayout?: boolean;
 }): JSX.Element {
+  const { theme: globalTheme } = useSettings();
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [viewport, setViewport] = useState<ViewportPreset>('full');
+  const [fsTheme, setFsTheme] = useState<Theme>(stageTheme ?? globalTheme);
+
+  const openFullscreen = () => {
+    setFsTheme(stageTheme ?? globalTheme);
+    setViewport('full');
+    setIsFullscreen(true);
+  };
+
+  const fsStageClass = fullscreenLayout
+    ? 'docs-fullscreen-layout-stage h-full w-full overflow-auto bg-bg text-text'
+    : 'flex h-full w-full items-center justify-center overflow-auto bg-bg p-32 text-text';
+
   return (
-    <figure className="m-0 min-w-0 overflow-hidden rounded-lg bg-surface shadow-[0_0_0_1px_var(--cs-color-border-subtle)]">
-      <figcaption className="flex items-center justify-between gap-12 border-b border-border-subtle bg-surface-raised px-14 py-8">
-        <span className="font-ui text-body font-medium text-text">{title}</span>
-        {meta ? <span className="font-mono text-code-sm text-text-tertiary">{meta}</span> : null}
+    <figure className="m-0 min-w-0 rounded-xl border border-border-subtle bg-bg-sunken p-4">
+      <figcaption className="flex flex-wrap items-center justify-between gap-12 px-16 py-8">
+        <span className="font-ui text-small text-text-secondary">{title}</span>
+        <div className="flex flex-wrap items-center gap-10">
+          {meta ? <span className="font-mono text-code-sm text-text-tertiary">{meta}</span> : null}
+          {actions}
+          {fullscreenable ? (
+            <Button
+              size="xs"
+              variant="soft"
+              onClick={openFullscreen}
+              aria-label={`Open ${title} in fullscreen`}
+            >
+              <Maximize2 />
+              <span>Fullscreen</span>
+            </Button>
+          ) : null}
+        </div>
       </figcaption>
       <div
+        data-theme={stageTheme}
         className={
           flush
-            ? 'relative min-w-0 overflow-x-auto'
-            : 'canvas-grid relative grid min-w-0 content-start gap-14 overflow-x-auto px-16 py-24 min-[900px]:px-24'
+            ? 'relative min-w-0 overflow-x-auto rounded-lg bg-bg text-text'
+            : 'relative grid min-w-0 content-start gap-16 overflow-x-auto rounded-lg bg-bg px-20 py-28 text-text min-[900px]:px-28'
         }
       >
-        {children}
+        {isFullscreen ? (
+          <div className="flex min-h-220 items-center justify-center p-24 font-ui text-small text-text-tertiary">
+            Viewing in fullscreen
+          </div>
+        ) : (
+          children
+        )}
       </div>
+      {fullscreenable ? (
+        <FullscreenOverlay
+          open={isFullscreen}
+          onClose={() => setIsFullscreen(false)}
+          title={title}
+          subtitle="Example"
+          toolbar={
+            <>
+              <div className="hidden min-[720px]:block">
+                <ViewportSwitcher value={viewport} onChange={setViewport} />
+              </div>
+              <Button
+                size="xs"
+                variant="soft"
+                aria-label="Toggle fullscreen preview theme"
+                onClick={() => setFsTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              >
+                {fsTheme === 'dark' ? (
+                  <>
+                    <Sun />
+                    <span>Light</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon />
+                    <span>Dark</span>
+                  </>
+                )}
+              </Button>
+            </>
+          }
+        >
+          {viewport === 'full' ? (
+            <div data-theme={fsTheme} className={fsStageClass}>
+              {children}
+            </div>
+          ) : (
+            <div className="flex h-full w-full justify-center overflow-auto bg-bg-sunken p-24">
+              <div
+                data-theme={fsTheme}
+                style={{ width: `${viewport}px`, maxWidth: '100%' }}
+                className={
+                  fullscreenLayout
+                    ? 'docs-fullscreen-layout-stage h-full shrink-0 overflow-auto rounded-lg border border-border-subtle bg-bg text-text'
+                    : 'flex h-full shrink-0 items-center justify-center overflow-auto rounded-lg border border-border-subtle bg-bg p-32 text-text'
+                }
+              >
+                {children}
+              </div>
+            </div>
+          )}
+        </FullscreenOverlay>
+      ) : null}
     </figure>
+  );
+}
+
+export interface TocItem {
+  id: string;
+  title: string;
+}
+
+/** Sticky right-side "On this page" table of contents with active scroll indicator. */
+export function TocRail({ items, footer }: { items: readonly TocItem[]; footer?: ReactNode }): JSX.Element {
+  const [activeId, setActiveId] = useState<string>(items[0]?.id ?? '');
+  const currentActive = items.some((item) => item.id === activeId) ? activeId : (items[0]?.id ?? '');
+
+  useEffect(() => {
+    if (items.length === 0 || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const elements = items
+      .map((item) => document.querySelector(`[data-section="${item.id}"]`))
+      .filter((el): el is Element => el !== null);
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .toSorted((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const top = visible[0];
+        if (top) {
+          const id = top.target.getAttribute('data-section');
+          if (id) setActiveId(id);
+        }
+      },
+      { rootMargin: '-88px 0px -65% 0px', threshold: 0 },
+    );
+
+    for (const el of elements) observer.observe(el);
+    return () => observer.disconnect();
+  }, [items]);
+
+  return (
+    <nav aria-label="On this page" className="grid gap-14">
+      <span className="font-ui text-small text-text-tertiary">On this page</span>
+      <ul className="m-0 grid list-none gap-2 border-l border-border-subtle p-0">
+        {items.map((item) => {
+          const active = item.id === currentActive;
+          return (
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveId(item.id);
+                  document
+                    .querySelector(`[data-section="${item.id}"]`)
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className={`-ml-px block w-full cursor-pointer border-l py-4 pl-12 text-left font-ui text-small transition-colors duration-quick ${
+                  active
+                    ? 'border-text text-text'
+                    : 'border-transparent text-text-tertiary hover:text-text-secondary'
+                }`}
+              >
+                {item.title}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {footer ? <div className="border-t border-border-subtle pt-14">{footer}</div> : null}
+    </nav>
   );
 }
 
@@ -118,7 +434,7 @@ export function Mono({ children }: { children: ReactNode }): JSX.Element {
 
 export function Chip({ children }: { children: ReactNode }): JSX.Element {
   return (
-    <Badge radius="xs" className="font-mono">
+    <Badge radius="xs" variant="soft" className="font-mono">
       {children}
     </Badge>
   );
@@ -137,7 +453,7 @@ export function Bullets({ items }: { items: ReactNode[] }): JSX.Element {
       {items.map((t) => (
         <li
           key={bulletKey(t)}
-          className="relative max-w-[70ch] pl-16 font-ui text-body text-text-secondary before:absolute before:left-4 before:top-8 before:size-5 before:rounded-full before:bg-text-tertiary"
+          className="relative max-w-measure-prose pl-16 font-ui text-body text-text-secondary text-pretty before:absolute before:left-4 before:top-8 before:size-5 before:rounded-full before:bg-text-tertiary"
         >
           {t}
         </li>

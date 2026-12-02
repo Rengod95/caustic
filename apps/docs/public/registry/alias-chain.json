@@ -3,7 +3,7 @@
   "id": "alias-chain",
   "kind": "component",
   "title": "alias-chain",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "components/alias-chain/alias-chain.tsx",

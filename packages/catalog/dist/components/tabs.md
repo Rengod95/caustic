@@ -25,9 +25,9 @@
 
 The default value is marked with *.
 
-- `variant`: subtle, soft, ghost, underline*. underline (the default): text tabs on a hairline, with a 2px bar under the selected one. subtle = the selected pill on surface.muted plus a 1px inside edge (border). soft = the selected pill on surface.muted. ghost = the selected pill with no fill. Pills show fill.hover on hover.
+- `variant`: soft, underline*. underline (default): text tabs on a hairline with a 1.5px ink bar under the selected tab. soft: rounded-full Polar pill tabs on bg-surface-raised.
 - `gap`: none, xs, sm, md, lg, xl, auto*. Space between triggers. auto: 20 on underline, 4 between pills; a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `radius`: none, xs, sm*, md, lg, xl. Pill corner: sm (8) is the built-in corner of a pill. Underline tabs draw none.
+- `radius`: none, xs, sm, md, lg, xl, full*. Pill corner: full by default on soft pill tabs. Underline tabs draw none.
 - `size`: sm, md*, lg.
 
 ## Props of `Tabs`

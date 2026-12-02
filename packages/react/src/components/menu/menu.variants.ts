@@ -1,40 +1,32 @@
 import { cva } from 'class-variance-authority';
-import type { BlockRadius, Shadow, Variant } from '../../lib/common-props.ts';
-import { blockRadiusClass, shadowClass, subtleEdgeClass } from '../../lib/common-props.ts';
+import type { BlockRadius, Shadow } from '../../lib/common-props.ts';
+import { blockRadiusClass, shadowClass } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
 // The raised fill and its focus gap: a focus ring inside the panel gets the panel colour, not the page colour.
 const raised = 'bg-surface-raised [--cs-focus-offset:var(--color-surface-raised)]';
 
 /**
- * The floating surface: a raised solid fill with one shadow, the elevation step. Select, Combobox and DatePicker import it:
- * edit the anatomy here only. variant solid (default) is the raised fill; soft fills with surface-muted; subtle is the
- * soft fill with a 1px inside edge; outline draws a 1px rim in the border colour; ghost is the raised fill without
- * shadow (Menu passes shadow none). radius replaces the md corner; shadow picks the elevation. Each axis value is one
- * class, so no two classes set the same property.
+ * The floating surface: a single crisp Polar matte bg-surface-raised floating overlay with quiet border-subtle
+ * hairline and elevation shadow. Select, Combobox and DatePicker import it: edit the anatomy here only.
  */
-const menuSurfaceCva = cva('relative min-w-menu-min p-4 text-body text-text outline-none', {
-  variants: {
-    // css plays the CSS enter and exit keyframes. none leaves the motion to the component (Menu and Select use motion/react).
-    enter: {
-      css: 'data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
-      none: '',
+const menuSurfaceCva = cva(
+  `relative min-w-menu-min p-4 text-body text-text outline-none ${raised} border border-border-subtle`,
+  {
+    variants: {
+      // css plays the CSS enter and exit keyframes. none leaves the motion to the component (Menu and Select use motion/react).
+      enter: {
+        css: 'data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side',
+        none: '',
+      },
+      radius: blockRadiusClass,
+      shadow: shadowClass,
     },
-    variant: {
-      solid: raised,
-      subtle: `bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)] ${subtleEdgeClass.neutral}`,
-      soft: 'bg-surface-muted [--cs-focus-offset:var(--color-surface-muted)]',
-      outline: `${raised} outline outline-1 -outline-offset-1 outline-border`,
-      ghost: raised,
-    },
-    radius: blockRadiusClass,
-    shadow: shadowClass,
+    defaultVariants: { enter: 'css', radius: 'md', shadow: 'md' },
   },
-  defaultVariants: { enter: 'css', variant: 'solid', radius: 'md', shadow: 'md' },
-});
+);
 
 export interface MenuSurfaceProps {
-  variant?: Variant | undefined;
   radius?: BlockRadius | undefined;
   shadow?: Shadow | undefined;
   /** css (default) plays the CSS enter and exit. none when the component animates the surface itself. */
@@ -45,7 +37,6 @@ export interface MenuSurfaceProps {
 export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
   return menuSurfaceCva({
     enter: props.enter,
-    variant: props.variant,
     radius: props.radius,
     shadow: props.shadow,
   });
@@ -54,18 +45,20 @@ export function menuSurfaceVariants(props: MenuSurfaceProps = {}): string {
 type MenuHeadingVariantAxes = { caps?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /**
- * Group heading: non-interactive label. The 3px / 1px margins bring the block to the specimen height (28px) while the
- * padding stays 5px. caps (Menu and the Combobox groups) is the uppercase tracked caption, as the List
- * heading, so the groups read at a glance; caps false is the earlier sentence-case label role, kept as the default for the
- * importers that have not moved yet (Select).
+ * Group heading: non-interactive label. Uses padding (pt-8 pb-4, first:pt-4) with zero sibling margins.
+ * caps (Menu and the Combobox groups) is the uppercase tracked caption (tracking-kicker), as the List
+ * heading, so the groups read at a glance; caps false is the sentence-case label role for Select.
  */
 export const menuHeadingVariants: VariantFn<MenuHeadingVariantAxes> = cva(
-  'mb-2 mt-4 py-6 text-text-tertiary',
+  'pb-4 pt-8 first:pt-4 text-balance text-text-tertiary',
   {
     variants: {
-      caps: { false: 'text-caption font-medium', true: 'text-caption font-medium uppercase' },
+      caps: {
+        false: 'text-caption font-medium',
+        true: 'text-caption font-medium uppercase tracking-kicker',
+      },
       // The heading starts where the item label starts (the item's inline padding, optionRowSize).
-      size: { xs: 'px-8', sm: 'px-10', md: 'px-12', lg: 'px-12' },
+      size: { xs: 'px-12', sm: 'px-12', md: 'px-12', lg: 'px-16' },
     },
     defaultVariants: { caps: false, size: 'xs' },
   },
@@ -74,15 +67,15 @@ export const menuHeadingVariants: VariantFn<MenuHeadingVariantAxes> = cva(
 /**
  * The option row scale, shared by every row that lists choices in a floating surface: Menu items, Select options,
  * Combobox options and rows. The same size name is the same row everywhere:
- *   xs 32 (row-md), sm 36 (row-lg), md 40 (row-xl), lg 44 (row-2xl); inline padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10,
+ *   xs 32 (row-md), sm 36 (row-lg), md 40 (row-xl), lg 44 (row-2xl); inline padding 12 / 12 / 12 / 16, gap 8 / 8 / 8 / 12,
  *   body text, 16px icons centred on the row (items-center on a single-line row; a two-line row grows from min-height).
  * There is no 28px row: it reads too thin.
  */
 export const optionRowSize = {
-  xs: 'min-h-row-md gap-8 px-8',
-  sm: 'min-h-row-lg gap-8 px-10',
-  md: 'min-h-row-xl gap-10 px-12',
-  lg: 'min-h-row-2xl gap-10 px-12',
+  xs: 'min-h-row-md gap-8 px-12',
+  sm: 'min-h-row-lg gap-8 px-12',
+  md: 'min-h-row-xl gap-8 px-12',
+  lg: 'min-h-row-2xl gap-12 px-16',
 } as const;
 export type OptionRowSize = keyof typeof optionRowSize;
 
@@ -136,8 +129,10 @@ export const menuIconVariants: VariantFn<MenuIconVariantAxes> = cva(
 
 /** Trailing meta text, shortcut chord or check, pushed to the end. Tertiary (the selected item keeps it); disabled colour. */
 export const menuEndVariants: StaticVariantFn = cva(
-  'ml-auto flex shrink-0 items-center gap-4 text-text-tertiary group-data-[disabled]:text-text-disabled',
+  'ms-auto flex shrink-0 items-center gap-8 ps-12 text-small text-pretty text-text-tertiary group-data-[disabled]:text-text-disabled',
 );
 
-/** A 1px rule. The list gap (4px) spaces it from the rows, so it has no vertical margin of its own. */
-export const menuSeparatorVariants: StaticVariantFn = cva('mx-8 h-px shrink-0 bg-border-subtle');
+/** A 1px rule. The list gap spaces it symmetrically from the rows. */
+export const menuSeparatorVariants: StaticVariantFn = cva(
+  'h-px w-full shrink-0 bg-border-subtle',
+);

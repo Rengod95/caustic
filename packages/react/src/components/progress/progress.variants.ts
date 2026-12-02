@@ -1,26 +1,24 @@
 import { cva } from 'class-variance-authority';
-import { subtleEdgeClass, type Tone, type Variant } from '../../lib/common-props.ts';
+import { type Tone } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
+
+export type ProgressVariant = 'solid' | 'soft';
 
 type ProgressVariantAxes = {
   layout?: 'bar' | 'ring';
   tone?: Tone;
-  variant?: Variant;
+  variant?: ProgressVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
 // Progress on foundation 2.0 (FOUNDATION colour and elevation, D8): a known amount only (busy work with no amount is LoadingIndicator; the former
-// Meter is kind="meter"). layout is the inner shape: bar (horizontal track) or ring. tone is the status colour of the fill; neutral is the ink (surface-inverse), so ordinary progress is ink and
-// only finished, at-risk and failed work takes a status colour. variant is the track: solid = fill-pressed with a 1px
-// border-subtle edge on a bar (shadow-edge, the resting depth cue); subtle = the soft track plus a 1px inside edge in the tone (border for neutral); soft = the tone wash (surface-muted for neutral);
-// outline = the tone edge on a bar, or the tone edge as the ring track, no fill; ghost = no track. The fill keeps the
-// tone's solid. No radius or shadow axis: D8 gives those only to cards, chips, buttons and floating panels. A bar is
-// radius sm and a ring is full. Ring sizes step the ring and its stroke (xs 12, sm 14, md 20, lg 28).
+// Meter is kind="meter"). layout is the inner shape: bar (horizontal track) or ring. tone is the status colour of the fill; neutral is the ink (surface-inverse).
+// variant is the track: solid (default, crisp hairline surface-muted track) or soft (muted status wash track).
 export const progressVariants: VariantFn<ProgressVariantAxes> = cva('relative overflow-hidden', {
   variants: {
-    layout: { bar: 'block w-full rounded-sm', ring: 'inline-block shrink-0 rounded-full' },
+    layout: { bar: 'block w-full rounded-full', ring: 'inline-block shrink-0 rounded-full' },
     tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-    variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+    variant: { solid: '', soft: '' },
     size: { xs: '', sm: '', md: '', lg: '' },
   },
   compoundVariants: [
@@ -32,73 +30,12 @@ export const progressVariants: VariantFn<ProgressVariantAxes> = cva('relative ov
     { layout: 'ring', size: 'sm', className: 'size-icon-sm' },
     { layout: 'ring', size: 'md', className: 'size-icon-lg' },
     { layout: 'ring', size: 'lg', className: 'size-spinner-lg' },
-    { layout: 'bar', variant: 'solid', className: 'bg-fill-pressed shadow-edge' },
-    { layout: 'bar', variant: ['outline', 'ghost'], className: 'bg-transparent' },
+    { layout: 'bar', variant: 'solid', className: 'bg-surface-muted' },
     { layout: 'bar', variant: 'soft', tone: 'neutral', className: 'bg-surface-muted' },
     { layout: 'bar', variant: 'soft', tone: 'success', className: 'bg-success-wash' },
     { layout: 'bar', variant: 'soft', tone: 'warning', className: 'bg-warning-wash' },
     { layout: 'bar', variant: 'soft', tone: 'danger', className: 'bg-danger-wash' },
     { layout: 'bar', variant: 'soft', tone: 'info', className: 'bg-info-wash' },
-    {
-      layout: 'bar',
-      variant: 'subtle',
-      tone: 'neutral',
-      className: `bg-surface-muted ${subtleEdgeClass.neutral}`,
-    },
-    {
-      layout: 'bar',
-      variant: 'subtle',
-      tone: 'success',
-      className: `bg-success-wash ${subtleEdgeClass.success}`,
-    },
-    {
-      layout: 'bar',
-      variant: 'subtle',
-      tone: 'warning',
-      className: `bg-warning-wash ${subtleEdgeClass.warning}`,
-    },
-    {
-      layout: 'bar',
-      variant: 'subtle',
-      tone: 'danger',
-      className: `bg-danger-wash ${subtleEdgeClass.danger}`,
-    },
-    {
-      layout: 'bar',
-      variant: 'subtle',
-      tone: 'info',
-      className: `bg-info-wash ${subtleEdgeClass.info}`,
-    },
-    {
-      layout: 'bar',
-      variant: 'outline',
-      tone: 'neutral',
-      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-    },
-    {
-      layout: 'bar',
-      variant: 'outline',
-      tone: 'success',
-      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-success-edge)]',
-    },
-    {
-      layout: 'bar',
-      variant: 'outline',
-      tone: 'warning',
-      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-warning-edge)]',
-    },
-    {
-      layout: 'bar',
-      variant: 'outline',
-      tone: 'danger',
-      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)]',
-    },
-    {
-      layout: 'bar',
-      variant: 'outline',
-      tone: 'info',
-      className: 'shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]',
-    },
   ],
   defaultVariants: { layout: 'bar', tone: 'neutral', variant: 'solid', size: 'md' },
 });
@@ -124,11 +61,11 @@ export const progressIndicator: VariantFn<ProgressIndicatorVariantAxes> = cva(
 type ProgressRingTrackVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   tone?: Tone;
-  variant?: Variant;
+  variant?: ProgressVariant;
 };
 
-// Ring track: solid = fill-pressed; soft = the tone wash; outline = the tone edge; ghost = no track (the arc alone).
-// Stroke: xs / sm 1.5px, md / lg 2px (the former Spinner's hairlines).
+// Ring track: solid = surface-muted; soft = the muted status wash.
+// Stroke: xs / sm 1.5px, md / lg 2px.
 export const progressRingTrack: VariantFn<ProgressRingTrackVariantAxes> = cva(
   'absolute inset-0 rounded-[inherit] border-solid',
   {
@@ -136,11 +73,8 @@ export const progressRingTrack: VariantFn<ProgressRingTrackVariantAxes> = cva(
       size: { xs: 'border-[1.5px]', sm: 'border-[1.5px]', md: 'border-2', lg: 'border-2' },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
       variant: {
-        solid: 'border-fill-pressed',
-        subtle: '',
+        solid: 'border-surface-muted',
         soft: '',
-        outline: '',
-        ghost: 'border-transparent',
       },
     },
     compoundVariants: [
@@ -149,32 +83,6 @@ export const progressRingTrack: VariantFn<ProgressRingTrackVariantAxes> = cva(
       { variant: 'soft', tone: 'warning', className: 'border-warning-wash' },
       { variant: 'soft', tone: 'danger', className: 'border-danger-wash' },
       { variant: 'soft', tone: 'info', className: 'border-info-wash' },
-      {
-        variant: 'subtle',
-        tone: 'neutral',
-        className: `border-surface-muted ${subtleEdgeClass.neutral}`,
-      },
-      {
-        variant: 'subtle',
-        tone: 'success',
-        className: `border-success-wash ${subtleEdgeClass.success}`,
-      },
-      {
-        variant: 'subtle',
-        tone: 'warning',
-        className: `border-warning-wash ${subtleEdgeClass.warning}`,
-      },
-      {
-        variant: 'subtle',
-        tone: 'danger',
-        className: `border-danger-wash ${subtleEdgeClass.danger}`,
-      },
-      { variant: 'subtle', tone: 'info', className: `border-info-wash ${subtleEdgeClass.info}` },
-      { variant: 'outline', tone: 'neutral', className: 'border-border' },
-      { variant: 'outline', tone: 'success', className: 'border-success-edge' },
-      { variant: 'outline', tone: 'warning', className: 'border-warning-edge' },
-      { variant: 'outline', tone: 'danger', className: 'border-danger-edge' },
-      { variant: 'outline', tone: 'info', className: 'border-info-edge' },
     ],
   },
 );

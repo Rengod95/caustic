@@ -25,9 +25,9 @@
 
 The default value is marked with *.
 
-- `variant`: soft*, outline, solid, ghost. Track: soft = inset fill with a border.subtle hairline (the default); outline = transparent with a border.default hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge.
+- `variant`: solid*, ghost. Track: solid (default) = recessed bg-bg-sunken track with flat matte bg-surface-raised active thumb; ghost = bare trackless row.
 - `orientation`: horizontal*, vertical.
-- `radius`: none, xs, sm, md*, lg, xl. Track corner; xl is the built-in radius (the items keep md, track minus padding).
+- `radius`: none, xs, sm, md*, lg, xl, full. Track corner; md is the default.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ToggleGroup`
@@ -82,7 +82,7 @@ Toggle group:
       icon={<Strikethrough />}
     />
   </ToggleGroup>
-  <ToggleGroup type="single" variant="outline" aria-label="Alignment" defaultValue="left">
+  <ToggleGroup type="single" variant="ghost" aria-label="Alignment" defaultValue="left">
     <ToggleGroupItem value="left" aria-label="Left" icon={<AlignLeft />} />
     <ToggleGroupItem value="center" aria-label="Center" icon={<AlignCenter />} />
     <ToggleGroupItem value="right" aria-label="Right" icon={<AlignRight />} />

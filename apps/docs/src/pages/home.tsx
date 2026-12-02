@@ -1,204 +1,281 @@
-import foundationSource from '../../../../FOUNDATION.md?raw';
+import { useState, type JSX } from 'react';
+import { ArrowRight, Check, Copy } from '@caustic-ui/icons';
+import { Button } from '@caustic-ui/react';
 import {
-  Badge,
-  Card,
-  CardBody,
-  CardDescription,
-  CardHeader,
-  CardHeading,
-  CardTitle,
-  SectionHeader,
-} from '@caustic-ui/react';
-import { componentGroups, componentIds, foundationPages } from '../data.ts';
+  agentComponentGroup,
+  componentIds,
+  coreComponentGroups,
+  foundationPages,
+} from '../data.ts';
 import { hrefFor } from '../router.ts';
-import { Page, PageHeader, Section } from '../ui.tsx';
-import type { JSX } from 'react';
+import { CausticMark } from '../shell.tsx';
+import { Page, Section } from '../ui.tsx';
 
-const grid =
-  'grid grid-cols-[repeat(auto-fill,minmax(min(100%,calc(var(--spacing)*260)),1fr))] gap-14';
+const QUICK_START_LINES = [
+  { num: 1, kind: 'comment', text: '# Initialize tokens, Tailwind v4 theme and agent catalog' },
+  { num: 2, kind: 'cmd', cmd: 'npx', args: ' @caustic-ui/cli init' },
+  { num: 3, kind: 'blank', text: '' },
+  { num: 4, kind: 'comment', text: '# Add owned primitives directly into your codebase' },
+  { num: 5, kind: 'cmd', cmd: 'npx', args: ' @caustic-ui/cli add button card dialog' },
+  { num: 6, kind: 'blank', text: '' },
+  { num: 7, kind: 'comment', text: '# Verify semantic tokens, props and contrast offline' },
+  { num: 8, kind: 'cmd', cmd: 'npx', args: ' @caustic-ui/cli check src/' },
+] as const;
 
-/** The numbered rules under "Policy" in FOUNDATION.md, so the home page and the Design language page share one text. */
-function parsePolicies(source: string): { title: string; rule: string }[] {
-  const start = source.indexOf('\n## Policy');
-  if (start === -1) return [];
-  const rest = source
-    .slice(start + 1)
-    .split('\n')
-    .slice(1);
-  const end = rest.findIndex((line) => line.startsWith('## '));
-  const lines = end === -1 ? rest : rest.slice(0, end);
-  return lines.flatMap((line) => {
-    const m = /^\d+\.\s+\*\*(.+?)\.?\*\*\s*(.*)$/.exec(line);
-    // A sentence that points at another part of that document ("the table above") does not read on its own here.
-    const rule = (m?.[2] ?? '')
-      .replace(/`/g, '')
-      .split(/(?<=\.)\s+/)
-      .filter((sentence) => !/\babove\b/.test(sentence))
-      .join(' ');
-    return m ? [{ title: (m[1] ?? '').replace(/`/g, ''), rule }] : [];
-  });
-}
-const policies = parsePolicies(foundationSource);
+const QUICK_START_COPY = [
+  'npx @caustic-ui/cli init',
+  'npx @caustic-ui/cli add button card dialog',
+  'npx @caustic-ui/cli check src/',
+].join('\n');
 
-/** One headline number with its label. */
-function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
-  return (
-    <Card>
-      <CardBody>
-        <span className="text-small text-text-secondary">{label}</span>
-        <span className="flex items-baseline gap-6 text-stat tabular-nums text-text">
-          {value}
-          {unit ? <small className="text-body font-medium text-text-tertiary">{unit}</small> : null}
-        </span>
-      </CardBody>
-    </Card>
-  );
-}
+const GUIDE_CARDS = [
+  {
+    title: 'Install',
+    desc: 'Package installation, Tailwind v4 setup and CLI workflow.',
+    href: hrefFor.install,
+  },
+  {
+    title: 'Principles',
+    desc: 'Composition patterns, variant contracts and building rules.',
+    href: hrefFor.principles,
+  },
+  {
+    title: 'Design language',
+    desc: 'Quiet ink hierarchy, bilingual typography, and disciplined layout rules.',
+    href: hrefFor.designLanguage,
+  },
+  {
+    title: 'For agents',
+    desc: 'Offline routing catalog, CLI prompts and static checks.',
+    href: hrefFor.agents,
+  },
+] as const;
 
 export function Home(): JSX.Element {
+  const [copied, setCopied] = useState(false);
+
+  const copyQuickStart = async () => {
+    try {
+      await navigator.clipboard.writeText(QUICK_START_COPY);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
+
   return (
     <Page>
-      <PageHeader
-        eyebrow={<Badge>React, Tailwind 4, Radix</Badge>}
-        title="Caustic"
-        lead="A component library with one small design language: solid surfaces, emphasis carried by ink, and color only through tokens. People and coding agents build with it. Every component here is documented from its catalog entry: intent, props, anatomy, keyboard and a live specimen."
-      />
-
-      <div className={grid}>
-        <Stat label="Components" value={String(componentIds.length)} />
-        <Stat label="Policies" value={String(policies.length)} />
-        <Stat label="Foundation pages" value={String(foundationPages.length)} />
-      </div>
-
-      <Section id="what" title="What it is" description="Three layers, each with one job.">
-        <div className={grid}>
-          <Card>
-            <CardHeader>
-              <CardHeading>
-                <CardTitle>One source of values</CardTitle>
-              </CardHeading>
-            </CardHeader>
-            <CardBody>
-              <CardDescription>
-                Color primitives, semantic roles per theme, type, space, radius, elevation and
-                motion are generated once and read as Tailwind utilities. Components never use
-                literal colors.
-              </CardDescription>
-            </CardBody>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardHeading>
-                <CardTitle>One catalog entry per component</CardTitle>
-              </CardHeading>
-            </CardHeader>
-            <CardBody>
-              <CardDescription>
-                Props, events, slots and defaults are read from the source. Intent, guidance and
-                keyboard notes are written once beside them. The docs on every page below come from
-                the entry.
-              </CardDescription>
-            </CardBody>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardHeading>
-                <CardTitle>A check against the code</CardTitle>
-              </CardHeading>
-            </CardHeader>
-            <CardBody>
-              <CardDescription>
-                catalog:check fails when a note names a prop, event or variant axis that the code no
-                longer has, so the docs cannot drift behind the code.
-              </CardDescription>
-            </CardBody>
-          </Card>
+      {/* Editorial two-tone Polar header */}
+      <header className="grid gap-24">
+        <div className="grid gap-4">
+          <h1 className="m-0 font-ui text-display font-normal text-text text-balance max-[899px]:text-stat">
+            The UI system built for real SaaS
+          </h1>
+          <p className="m-0 font-ui text-display font-normal text-text-secondary text-balance max-[899px]:text-stat">
+            and the coding agents building it.
+          </p>
         </div>
-      </Section>
 
+        <p className="m-0 max-w-measure-body font-ui text-prose text-text-secondary text-pretty">
+          Beyond AI slop and generic templates. {componentIds.length} production-grade React 19
+          components paired with an explicit design language, agent guides, and a static linter so
+          your interface never drifts.
+        </p>
+
+        <div className="flex flex-wrap items-center gap-10">
+          <Button
+            size="lg"
+            variant="solid"
+            radius="full"
+            className="h-40 px-18 text-body font-medium"
+            onClick={() => {
+              window.location.hash = hrefFor.showcase;
+            }}
+          >
+            <span>Explore Live Showcase</span>
+            <ArrowRight className="size-icon-sm" />
+          </Button>
+          <Button
+            size="lg"
+            variant="soft"
+            radius="full"
+            className="h-40 px-18 text-body font-medium"
+            onClick={() => {
+              window.location.hash = hrefFor.install;
+            }}
+          >
+            Verify with MIT Core
+          </Button>
+        </div>
+      </header>
+
+      {/* Compact Double-Bezel Quick Start CLI */}
       <Section
-        id="principles"
-        title="Policies"
-        description={
-          <>
-            The rules the design language follows. The rules for building components are in{' '}
-            <a href={hrefFor.principles} className="text-text underline underline-offset-2">
-              Principles
-            </a>
-            , and the values are in{' '}
-            <a href={hrefFor.designLanguage} className="text-text underline underline-offset-2">
-              Design language
-            </a>
-            .
-          </>
-        }
+        id="quick-start"
+        title="Quick start"
+        description="Three commands from token setup to verified production components."
       >
-        <div className={grid}>
-          {policies.map((p) => (
-            <Card key={p.title} size="sm">
-              <CardHeader>
-                <CardTitle>{p.title}</CardTitle>
-              </CardHeader>
-              <CardBody>
-                <CardDescription>{p.rule}</CardDescription>
-              </CardBody>
-            </Card>
-          ))}
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="flex items-center justify-between gap-12 px-16 py-8">
+            <div className="flex items-center gap-8">
+              <CausticMark size={15} />
+              <span className="font-ui text-small text-text-secondary">Caustic CLI</span>
+            </div>
+
+            <div className="flex items-center gap-10">
+              <span className="font-mono text-code-sm text-text-tertiary">zsh</span>
+              <button
+                type="button"
+                onClick={() => {
+                  void copyQuickStart();
+                }}
+                className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
+              >
+                {copied ? <Check className="size-icon-xs" /> : <Copy className="size-icon-xs" />}
+                <span>{copied ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-lg bg-surface p-20">
+            <pre className="m-0 font-mono text-code tabular-nums">
+              <code>
+                {QUICK_START_LINES.map((line) => (
+                  <div key={line.num} className="flex gap-16">
+                    <span
+                      aria-hidden="true"
+                      className="w-16 flex-none select-none text-right text-text-disabled"
+                    >
+                      {line.num}
+                    </span>
+                    {line.kind === 'blank' ? (
+                      <span>&nbsp;</span>
+                    ) : line.kind === 'comment' ? (
+                      <span className="text-text-tertiary">{line.text}</span>
+                    ) : (
+                      <span>
+                        <span className="text-text">{line.cmd}</span>
+                        <span className="text-text-secondary">{line.args}</span>
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </code>
+            </pre>
+          </div>
         </div>
       </Section>
 
-      <Section id="browse" title="Browse" description="Components grouped by category.">
-        <div className={grid}>
-          <Card size="sm">
-            <SectionHeader
-              size="sm"
-              title="Foundation"
-              description={`${foundationPages.length} pages`}
-            />
-            <CardBody>
-              <ul className="m-0 grid list-none gap-2 p-0">
-                {foundationPages.map((p) => (
-                  <li key={p.slug}>
+      {/* Core Primitives Directory (11 functional groups) */}
+      <Section
+        id="directory"
+        title="Core Primitives"
+        description="Organized by UI function across 11 groups. Click any component to open its live playground and API."
+      >
+        <div className="grid grid-cols-1 gap-12 min-[640px]:grid-cols-2 min-[1024px]:grid-cols-3">
+          {coreComponentGroups.map((group) => (
+            <div
+              key={group.id}
+              className="grid content-start gap-14 rounded-lg bg-surface p-20"
+            >
+              <div className="flex items-baseline justify-between gap-8 border-b border-border-subtle pb-10">
+                <h3 className="m-0 font-ui text-title-sm font-medium text-text">{group.title}</h3>
+                <span className="font-mono text-caption tabular-nums text-text-tertiary">
+                  {group.items.length}
+                </span>
+              </div>
+
+              <ul className="m-0 grid list-none gap-6 p-0">
+                {group.items.map((comp) => (
+                  <li key={comp.id}>
                     <a
-                      href={hrefFor.foundation(p.slug)}
-                      className="font-ui text-body text-text-secondary hover:text-text"
+                      href={hrefFor.component(comp.id)}
+                      className="block font-ui text-body text-text-secondary no-underline transition-colors duration-quick hover:text-text"
                     >
-                      {p.title}
+                      {comp.name}
                     </a>
                   </li>
                 ))}
               </ul>
-            </CardBody>
-          </Card>
-          {componentGroups.map((g) => (
-            <Card key={g.title} size="sm">
-              <SectionHeader
-                size="sm"
-                title={g.title}
-                description={`${g.items.length} components`}
-              />
-              <CardBody>
-                <ul className="m-0 flex list-none flex-wrap gap-x-12 gap-y-2 p-0">
-                  {g.items.slice(0, 12).map((s) => (
-                    <li key={s.id}>
-                      <a
-                        href={hrefFor.component(s.id)}
-                        className="font-ui text-body text-text-secondary hover:text-text"
-                      >
-                        {s.name}
-                      </a>
-                    </li>
-                  ))}
-                  {g.items.length > 12 ? (
-                    <li className="font-ui text-body text-text-tertiary">
-                      +{g.items.length - 12} more
-                    </li>
-                  ) : null}
-                </ul>
-              </CardBody>
-            </Card>
+            </div>
           ))}
         </div>
+      </Section>
+
+      {/* Foundation & Guides */}
+      <Section
+        id="foundation"
+        title="Foundation & guides"
+        description="Tokens, typography, spacing, contrast rules and architecture guides."
+      >
+        <div className="grid grid-cols-1 gap-12 min-[640px]:grid-cols-2">
+          {GUIDE_CARDS.map((card) => (
+            <a
+              key={card.title}
+              href={card.href}
+              className="group grid content-between gap-12 rounded-lg bg-surface p-20 no-underline transition-colors duration-quick hover:bg-surface-raised"
+            >
+              <div className="grid gap-6">
+                <span className="font-ui text-title font-normal text-text">{card.title}</span>
+                <span className="font-ui text-body text-text-secondary">{card.desc}</span>
+              </div>
+              <span className="inline-flex items-center gap-6 font-ui text-small text-text-tertiary group-hover:text-text">
+                <span>Read guide</span>
+                <ArrowRight className="size-icon-xs" />
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <div className="grid gap-16 rounded-lg bg-surface p-20">
+          <div className="flex items-baseline justify-between gap-8 border-b border-border-subtle pb-10">
+            <h3 className="m-0 font-ui text-title-sm font-medium text-text">Foundation tokens</h3>
+            <span className="font-mono text-caption tabular-nums text-text-tertiary">
+              {foundationPages.length} pages
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-8">
+            {foundationPages.map((p) => (
+              <a
+                key={p.slug}
+                href={hrefFor.foundation(p.slug)}
+                className="rounded-full bg-bg-sunken px-12 py-6 font-ui text-small text-text-secondary no-underline transition-colors duration-quick hover:bg-surface-raised hover:text-text"
+              >
+                {p.title}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {agentComponentGroup ? (
+          <div className="grid gap-16 rounded-lg bg-surface p-20">
+            <div className="flex flex-wrap items-center justify-between gap-8 border-b border-border-subtle pb-10">
+              <div className="flex items-center gap-10">
+                <h3 className="m-0 font-ui text-title-sm font-medium text-text">
+                  {agentComponentGroup.title}
+                </h3>
+                <span className="rounded-full bg-bg-sunken px-8 py-2 font-mono text-caption text-text-tertiary">
+                  Preview
+                </span>
+              </div>
+              <span className="font-mono text-caption tabular-nums text-text-tertiary">
+                {agentComponentGroup.items.length} components
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-8">
+              {agentComponentGroup.items.map((comp) => (
+                <a
+                  key={comp.id}
+                  href={hrefFor.component(comp.id)}
+                  className="rounded-full bg-bg-sunken px-12 py-6 font-ui text-small text-text-secondary no-underline transition-colors duration-quick hover:bg-surface-raised hover:text-text"
+                >
+                  {comp.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </Section>
     </Page>
   );

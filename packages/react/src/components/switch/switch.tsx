@@ -9,11 +9,9 @@ export interface SwitchProps extends Omit<
   ComponentProps<'button'>,
   'onChange' | 'value' | 'defaultValue'
 > {
-  /** Colour of the on state. neutral is ink, the default; the status tones colour the on state only. */
+  /** Colour of the on state. neutral is charcoal, the default; the status tones colour the on state only. */
   tone?: Tone;
-  /** Look of the track: solid (default), subtle (a darker bordered off track, a tone wash when on) or outline. */
-  variant?: 'solid' | 'subtle' | 'outline';
-  /** Track size: xs and sm take the small track, md (default) and lg the medium one. */
+  /** Track size: xs, sm, md (default) or lg. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
   checked?: boolean;
   defaultChecked?: boolean;
@@ -26,7 +24,6 @@ export function Switch({
   defaultChecked = false,
   onCheckedChange,
   tone,
-  variant,
   size,
   disabled,
   className,
@@ -48,7 +45,7 @@ export function Switch({
       data-size={size ?? 'md'}
       aria-checked={on}
       disabled={disabled}
-      className={cn(switchVariants({ tone, variant, size }), className)}
+      className={cn(switchVariants({ tone, size }), className)}
       onClick={(e) => {
         onClick?.(e);
         if (!e.defaultPrevented) setOn(!on);
@@ -58,7 +55,7 @@ export function Switch({
       <span
         data-slot="switch-thumb"
         data-state={state}
-        className={switchThumb({ variant, size })}
+        className={switchThumb({ size })}
       />
     </button>
   );

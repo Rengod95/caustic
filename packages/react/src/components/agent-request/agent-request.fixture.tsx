@@ -129,7 +129,7 @@ export const fixture: Fixture = defineFixture({
   },
   examples: {
     'proposal-proposal-and-clarification': () => (
-      <div className="grid gap-14">
+      <div className="grid gap-16">
         <Proposal />
         <ChoiceGroup
           layout="answer"
@@ -147,7 +147,7 @@ export const fixture: Fixture = defineFixture({
     ),
     'review-request-review-request': () => <Review />,
     'permission-request-permission-request': () => (
-      <div className="grid gap-14">
+      <div className="grid gap-16">
         <Permission />
         <AgentRequest
           kind="permission"

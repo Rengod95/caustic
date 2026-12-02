@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "cover",
+  "kind": "component",
+  "title": "cover",
+  "version": "1.2.0",
+  "files": [
+    {
+      "path": "components/cover/cover.tsx",
+      "content": "'use client';\n\nimport type { ComponentProps, JSX } from 'react';\nimport { cn } from '../../lib/cn.ts';\nimport {\n  coverBottomVariants,\n  coverCenterVariants,\n  coverTopVariants,\n  coverVariants,\n  type CoverGap,\n  type CoverMinHeight,\n  type CoverPadding,\n  type CoverSurface,\n} from './cover.variants.ts';\n\nexport interface CoverProps extends ComponentProps<'div'> {\n  /** Minimum height preset: viewport (100dvh), contained (100%, default), or dialog (640px). */\n  minHeight?: CoverMinHeight;\n  /** Inner container padding: none (0px), md (16px), lg (24px, default), or xl (32px). */\n  padding?: CoverPadding;\n  /** Minimum vertical gap between top, center and bottom slots: md (16px), lg (24px, default), or xl (32px). */\n  gap?: CoverGap;\n  /** Background surface tone: bg (default), sunken, or surface. */\n  surface?: CoverSurface;\n}\n\n/**\n * Full-height vertical centering container with optional pinned header and footer bands.\n * Compose with CoverTop, CoverCenter and CoverBottom.\n */\nexport function Cover({\n  minHeight,\n  padding,\n  gap,\n  surface,\n  className,\n  ...props\n}: CoverProps): JSX.Element {\n  const mh = minHeight ?? 'contained';\n  const p = padding ?? 'lg';\n  const g = gap ?? 'lg';\n  const s = surface ?? 'bg';\n\n  return (\n    <div\n      data-slot=\"cover\"\n      data-min-height={mh}\n      data-padding={p}\n      data-gap={g}\n      data-surface={s}\n      className={cn(coverVariants({ minHeight: mh, padding: p, gap: g, surface: s }), className)}\n      {...props}\n    />\n  );\n}\n\nexport type CoverTopProps = ComponentProps<'div'>;\n\n/** Optional top header or brand slot pinned to the start edge of Cover. */\nexport function CoverTop({ className, ...props }: CoverTopProps): JSX.Element {\n  return <div data-slot=\"cover-top\" className={cn(coverTopVariants(), className)} {...props} />;\n}\n\nexport type CoverCenterProps = ComponentProps<'div'>;\n\n/** Primary focal content vertically centered within Cover via automatic vertical margins. */\nexport function CoverCenter({ className, ...props }: CoverCenterProps): JSX.Element {\n  return (\n    <div data-slot=\"cover-center\" className={cn(coverCenterVariants(), className)} {...props} />\n  );\n}\n\nexport type CoverBottomProps = ComponentProps<'div'>;\n\n/** Optional footer or legal slot pinned to the end edge of Cover. */\nexport function CoverBottom({ className, ...props }: CoverBottomProps): JSX.Element {\n  return (\n    <div data-slot=\"cover-bottom\" className={cn(coverBottomVariants(), className)} {...props} />\n  );\n}\n",
+      "sha256": "202e79ebb061752d2e77173b930b77c47571dad5a56fe0af77d0f5cffa8db3d9"
+    },
+    {
+      "path": "components/cover/cover.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\nimport type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';\n\n/** Minimum block height preset of Cover: viewport (100dvh), contained (100%), or dialog (640px). */\nexport type CoverMinHeight = 'viewport' | 'contained' | 'dialog';\n\n/** Outer container inset on the canonical spacing ladder: none (0px), md (16px), lg (24px), or xl (32px). */\nexport type CoverPadding = 'none' | 'md' | 'lg' | 'xl';\n\n/** Vertical space separating CoverTop, CoverCenter and CoverBottom: md (16px), lg (24px), or xl (32px). */\nexport type CoverGap = 'md' | 'lg' | 'xl';\n\n/** Opaque semantic background surface of Cover. */\nexport type CoverSurface = 'bg' | 'sunken' | 'surface';\n\ntype CoverVariantAxes = {\n  minHeight?: CoverMinHeight;\n  padding?: CoverPadding;\n  gap?: CoverGap;\n  surface?: CoverSurface;\n};\n\n/**\n * Full-height vertical centering layout container. Keeps CoverCenter optically centered via `my-auto`\n * while optional CoverTop and CoverBottom bands stay pinned to the start and end edges.\n */\nexport const coverVariants: VariantFn<CoverVariantAxes> = cva(\n  'flex w-full min-w-0 flex-col font-ui text-text',\n  {\n    variants: {\n      minHeight: {\n        viewport: 'min-h-dvh',\n        contained: 'min-h-full',\n        dialog: 'min-h-dialog-lg',\n      },\n      padding: {\n        none: 'p-0',\n        md: 'p-16',\n        lg: 'p-24',\n        xl: 'p-32',\n      },\n      gap: {\n        md: 'gap-16',\n        lg: 'gap-24',\n        xl: 'gap-32',\n      },\n      surface: {\n        bg: 'bg-bg [--cs-focus-offset:var(--color-bg)]',\n        sunken: 'bg-bg-sunken [--cs-focus-offset:var(--color-bg-sunken)]',\n        surface: 'bg-surface [--cs-focus-offset:var(--color-surface)]',\n      },\n    },\n    defaultVariants: {\n      minHeight: 'contained',\n      padding: 'lg',\n      gap: 'lg',\n      surface: 'bg',\n    },\n  },\n);\n\n/** Optional top band pinned to the block-start edge of Cover. */\nexport const coverTopVariants: StaticVariantFn = cva('w-full min-w-0 shrink-0');\n\n/** Primary centered focal region of Cover, vertically centered with `my-auto`. */\nexport const coverCenterVariants: StaticVariantFn = cva('my-auto w-full min-w-0');\n\n/** Optional bottom band pinned to the block-end edge of Cover. */\nexport const coverBottomVariants: StaticVariantFn = cva('w-full min-w-0 shrink-0');\n",
+      "sha256": "dc491c2744c55966f9f446afdc91dd01e0ad1ea9da932b867d1e4639f93f3537"
+    },
+    {
+      "path": "components/cover/index.ts",
+      "content": "export {\n  Cover,\n  CoverTop,\n  CoverCenter,\n  CoverBottom,\n  type CoverProps,\n  type CoverTopProps,\n  type CoverCenterProps,\n  type CoverBottomProps,\n} from './cover.tsx';\nexport {\n  coverVariants,\n  coverTopVariants,\n  coverCenterVariants,\n  coverBottomVariants,\n  type CoverGap,\n  type CoverMinHeight,\n  type CoverPadding,\n  type CoverSurface,\n} from './cover.variants.ts';\n",
+      "sha256": "4e89859a993ebcd23cacbc18a4887ea6ff52086de5e881ed81e4bcfd0c811207"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "lib-cn",
+    "lib-cva-types"
+  ]
+}

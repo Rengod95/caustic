@@ -2,10 +2,8 @@ import { cva } from 'class-variance-authority';
 import {
   gapClass,
   radiusClass,
-  subtleEdgeClass,
   type Radius,
   type Gap,
-  type Variant,
 } from '../../lib/common-props.ts';
 import { optionRowSize } from '../menu/menu.variants.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
@@ -14,28 +12,35 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 // lg 44. The landmark publishes the row's inline padding, gap and icon width per size (--nav-pad, --nav-gap, --nav-icon), so
 // a nested list indents to the parent label and its guide sits under the parent icon at every size.
 
+export type NavListVariant = 'ghost' | 'soft';
+
 type NavListVariantAxes = {
   kind?: 'navigation' | 'pages' | 'sessions';
+  variant?: NavListVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
 /**
  * The landmark. kind names what the column holds and sets the row metrics of its parts (read from context): navigation
- * (sidebar pages, the default), pages (a project's canvas pages, was page-list) or sessions (agent sessions, was
- * session-list). size sets the row scale and publishes the item icon width and inline padding (--nav-icon, --nav-pad,
- * --nav-gap), which place the nesting guides.
+ * (sidebar pages, the default), pages (a project's canvas pages) or sessions (agent sessions).
+ * variant: ghost (default, bare Polar sidebar list with bg-surface active item) or soft (subtle matte bg-surface container).
+ * size sets the row scale and publishes the item icon width and inline padding (--nav-icon, --nav-pad, --nav-gap).
  */
-export const navListVariants: VariantFn<NavListVariantAxes> = cva('grid w-full gap-2', {
+export const navListVariants: VariantFn<NavListVariantAxes> = cva('grid w-full gap-4', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },
+    variant: {
+      ghost: '',
+      soft: 'bg-surface p-4',
+    },
     size: {
-      xs: '[--nav-icon:var(--cs-icon-sm)] [--nav-pad:calc(var(--spacing)*8)] [--nav-gap:calc(var(--spacing)*8)]',
-      sm: '[--nav-icon:var(--cs-icon-md)] [--nav-pad:calc(var(--spacing)*10)] [--nav-gap:calc(var(--spacing)*8)]',
-      md: '[--nav-icon:var(--cs-icon-md)] [--nav-pad:calc(var(--spacing)*12)] [--nav-gap:calc(var(--spacing)*10)]',
-      lg: '[--nav-icon:var(--cs-icon-lg)] [--nav-pad:calc(var(--spacing)*12)] [--nav-gap:calc(var(--spacing)*10)]',
+      xs: '[--nav-icon:var(--cs-icon-sm)] [--nav-pad:calc(var(--spacing)*12)] [--nav-gap:calc(var(--spacing)*8)]',
+      sm: '[--nav-icon:var(--cs-icon-md)] [--nav-pad:calc(var(--spacing)*12)] [--nav-gap:calc(var(--spacing)*8)]',
+      md: '[--nav-icon:var(--cs-icon-md)] [--nav-pad:calc(var(--spacing)*12)] [--nav-gap:calc(var(--spacing)*8)]',
+      lg: '[--nav-icon:var(--cs-icon-lg)] [--nav-pad:calc(var(--spacing)*16)] [--nav-gap:calc(var(--spacing)*12)]',
     },
   },
-  defaultVariants: { kind: 'navigation', size: 'md' },
+  defaultVariants: { kind: 'navigation', variant: 'ghost', size: 'md' },
 });
 
 type NavListFrameVariantAxes = { radius?: Radius };
@@ -59,10 +64,10 @@ export const navListHeading: VariantFn<NavListHeadingVariantAxes> = cva(
     variants: {
       kind: {
         navigation:
-          'pb-4 pt-12 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase text-text-tertiary',
-        pages: 'gap-8 text-caption font-semibold text-text-tertiary',
+          'pb-8 pt-16 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase tracking-kicker text-balance text-text-tertiary',
+        pages: 'gap-8 text-caption font-medium text-balance text-text-tertiary',
         sessions:
-          'pb-4 pt-12 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase text-text-tertiary',
+          'pb-8 pt-16 ps-[calc(var(--nav-pad)-2px)] pe-[var(--nav-pad)] font-ui text-caption font-medium uppercase tracking-kicker text-balance text-text-tertiary',
       },
     },
     defaultVariants: { kind: 'navigation' },
@@ -93,14 +98,14 @@ export const navListHeadingAction: VariantFn<NavListHeadingActionVariantAxes> = 
 
 type NavListGroupVariantAxes = { kind?: 'navigation' | 'pages' | 'sessions'; gap?: Gap };
 
-/** A run of items. gap sets the space between them; auto keeps the default spacing for each kind (2px; sessions 1px). */
+/** A run of items. gap sets the space between them; auto keeps the default spacing for each kind (4px; sessions 1px). */
 export const navListGroup: VariantFn<NavListGroupVariantAxes> = cva('m-0 grid list-none p-0', {
   variants: {
     kind: { navigation: '', pages: '', sessions: '' },
     gap: gapClass,
   },
   compoundVariants: [
-    { gap: 'auto', kind: ['navigation', 'pages'], className: 'gap-2' },
+    { gap: 'auto', kind: ['navigation', 'pages'], className: 'gap-4' },
     { gap: 'auto', kind: 'sessions', className: 'gap-px' },
   ],
   defaultVariants: { kind: 'navigation', gap: 'auto' },
@@ -108,30 +113,33 @@ export const navListGroup: VariantFn<NavListGroupVariantAxes> = cva('m-0 grid li
 
 type NavListLinkVariantAxes = {
   kind?: 'navigation' | 'pages' | 'sessions';
+  variant?: NavListVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
 /**
  * One link. The row scale (optionRowSize) gives its height, inline padding and gap; kind sets the corner and the colour.
- * The current page is the segment thumb (surface-raised with a 1px border edge, as the selected segment of a segmented
- * control). Under the pointer the thumb keeps its face and takes the fill-hover overlay; focus keeps the edge.
+ * On ghost (bare sidebar), the current page sits on matte bg-surface; on soft (bg-surface container), it lifts to bg-surface-raised.
  */
 export const navListLink: VariantFn<NavListLinkVariantAxes> = cva(
   [
     'group flex w-full cursor-pointer items-center text-start font-ui no-underline outline-none ease-out',
     'hover:bg-fill-hover',
-    'aria-[current=page]:bg-surface-raised aria-[current=page]:font-medium aria-[current=page]:text-text',
-    'aria-[current=page]:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-    'aria-[current=page]:hover:bg-surface-raised aria-[current=page]:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
-    'focus-visible:shadow-focus aria-[current=page]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+    'aria-[current=page]:font-medium aria-[current=page]:text-text',
+    'focus-visible:shadow-focus',
   ],
   {
     variants: {
       kind: {
         navigation:
           'rounded-md text-text-secondary hover:text-text transition-control [&_svg]:shrink-0',
-        pages: 'rounded-sm text-text transition-control',
-        sessions: 'rounded-md text-text transition-control',
+        pages: 'rounded-sm text-text-secondary hover:text-text transition-control',
+        sessions: 'rounded-md text-text-secondary hover:text-text transition-control',
+      },
+      variant: {
+        ghost:
+          'aria-[current=page]:bg-surface aria-[current=page]:hover:bg-surface',
+        soft: 'aria-[current=page]:bg-surface-raised aria-[current=page]:hover:bg-surface-raised',
       },
       size: optionRowSize,
     },
@@ -149,7 +157,7 @@ export const navListLink: VariantFn<NavListLinkVariantAxes> = cva(
       { kind: 'sessions', size: 'md', className: 'text-body' },
       { kind: 'sessions', size: 'lg', className: 'text-body' },
     ],
-    defaultVariants: { kind: 'navigation', size: 'md' },
+    defaultVariants: { kind: 'navigation', variant: 'ghost', size: 'md' },
   },
 );
 
@@ -220,21 +228,16 @@ export const navListCheck: StaticVariantFn = cva('size-icon-sm animate-pop strok
 type NavListCountVariantAxes = {
   hot?: boolean;
   kind?: 'navigation' | 'pages' | 'sessions';
-  variant?: Variant;
 };
 
 /**
- * The count. A hot count is a pill whose emphasis is the variant, in ink: solid = surface-inverse with text-inverse; subtle =
- * the muted face with a 1px inside edge; soft = the muted face; outline = a 1px edge with secondary text; ghost = secondary
- * text alone. A plain count is text-tertiary.
- * pages (was page-list): the frame count is caption tertiary and shows only on the current page, under the
- * pointer and while the row has keyboard focus; on devices without hover it stays visible. Hidden by opacity, so it stays
- * in the row's accessible name.
+ * The count. A hot count is a crisp ink pill (surface-inverse with text-inverse). A plain count is text-tertiary.
+ * pages: the frame count is caption tertiary and shows only on the current page, under the pointer and while focused.
  */
 export const navListCount: VariantFn<NavListCountVariantAxes> = cva('ms-auto shrink-0 font-ui', {
   variants: {
     hot: {
-      true: 'grid h-control-compact-xs min-w-control-compact-xs place-items-center rounded-full px-6 font-semibold',
+      true: 'grid h-control-compact-xs min-w-control-compact-xs place-items-center rounded-full bg-surface-inverse px-4 font-medium text-text-inverse',
       false: '',
     },
     kind: {
@@ -242,7 +245,6 @@ export const navListCount: VariantFn<NavListCountVariantAxes> = cva('ms-auto shr
       pages: 'text-caption',
       sessions: 'text-caption tabular-nums',
     },
-    variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
   },
   compoundVariants: [
     { hot: false, kind: ['navigation', 'sessions'], className: 'text-text-tertiary' },
@@ -254,18 +256,8 @@ export const navListCount: VariantFn<NavListCountVariantAxes> = cva('ms-auto shr
         'group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-[current=page]:opacity-100 [@media(hover:none)]:opacity-100',
       ],
     },
-    // The hot count is in ink: the landmark has one look, so no status colour is set here.
-    { hot: true, variant: 'solid', className: 'bg-surface-inverse text-text-inverse' },
-    {
-      hot: true,
-      variant: 'subtle',
-      className: ['bg-surface-muted text-text', subtleEdgeClass.neutral],
-    },
-    { hot: true, variant: 'soft', className: 'bg-surface-muted text-text' },
-    { hot: true, variant: 'outline', className: ['text-text-secondary', subtleEdgeClass.neutral] },
-    { hot: true, variant: 'ghost', className: 'text-text-secondary' },
   ],
-  defaultVariants: { hot: false, kind: 'navigation', variant: 'solid' },
+  defaultVariants: { hot: false, kind: 'navigation' },
 });
 
 export const navListChevron: StaticVariantFn = cva(
@@ -281,7 +273,7 @@ type NavListSubVariantAxes = { depth?: 2 | 3 };
  * centre of the parent icon. Depth 3 rows start one tree indent further, and its guide 4px before them.
  */
 export const navListSub: VariantFn<NavListSubVariantAxes> = cva(
-  'relative mx-0 mb-0 mt-2 grid list-none gap-2 py-0 pe-0 before:pointer-events-none before:absolute before:inset-y-0 before:w-px before:bg-text-secondary',
+  'relative m-0 grid list-none gap-4 pb-0 pe-0 pt-4 before:pointer-events-none before:absolute before:bottom-0 before:top-4 before:w-px before:bg-border-subtle',
   {
     variants: {
       depth: {
@@ -293,21 +285,23 @@ export const navListSub: VariantFn<NavListSubVariantAxes> = cva(
   },
 );
 
-type NavListSubLinkVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; depth?: 2 | 3 };
+type NavListSubLinkVariantAxes = {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  depth?: 2 | 3;
+  variant?: NavListVariant;
+};
 
 /**
- * A nested link keeps its own scale (24, 28, 30, 32, not the option row scale): text-secondary, the same current thumb
+ * A nested link keeps its own scale (24, 28, 30, 32, not the option row scale): text-secondary, the same current surface
  * and fill-hover as a top-level link. The row begins at its list's start padding, right of the guides.
  */
 export const navListSubLink: VariantFn<NavListSubLinkVariantAxes> = cva(
   [
-    'flex w-full cursor-pointer items-center gap-10 rounded-md pe-10 text-start font-ui text-text-secondary no-underline outline-none',
+    'flex w-full cursor-pointer items-center gap-8 rounded-md pe-12 text-start font-ui text-text-secondary no-underline outline-none',
     'transition-control',
     'hover:bg-fill-hover hover:text-text',
-    'aria-[current=page]:bg-surface-raised aria-[current=page]:font-medium aria-[current=page]:text-text',
-    'aria-[current=page]:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
-    'aria-[current=page]:hover:bg-surface-raised aria-[current=page]:hover:bg-[image:linear-gradient(var(--cs-color-fill-hover),var(--cs-color-fill-hover))]',
-    'focus-visible:shadow-focus aria-[current=page]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+    'aria-[current=page]:font-medium aria-[current=page]:text-text',
+    'focus-visible:shadow-focus',
   ],
   {
     variants: {
@@ -317,10 +311,14 @@ export const navListSubLink: VariantFn<NavListSubLinkVariantAxes> = cva(
         md: 'h-menu-item text-body',
         lg: 'h-control-lg text-body',
       },
+      variant: {
+        ghost: 'aria-[current=page]:bg-surface aria-[current=page]:hover:bg-surface',
+        soft: 'aria-[current=page]:bg-surface-raised aria-[current=page]:hover:bg-surface-raised',
+      },
       // The row begins at its list's start padding (right of the guides); one tree indent inside it the text lands under the
       // parent label on level 2 and one tree indent further on level 3.
       depth: { 2: 'ps-tree-indent', 3: 'ps-tree-indent' },
     },
-    defaultVariants: { size: 'md', depth: 2 },
+    defaultVariants: { size: 'md', depth: 2, variant: 'ghost' },
   },
 );

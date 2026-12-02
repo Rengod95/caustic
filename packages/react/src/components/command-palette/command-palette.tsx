@@ -128,7 +128,7 @@ export function CommandPalette({
       inline={inline}
       trigger={trigger}
       size="md"
-      className={cn('z-(--cs-z-palette)', className)}
+      className={cn('z-(--cs-z-palette) gap-0 p-12', className)}
       {...props}
     >
       <DialogTitle data-slot="command-palette-title" className="sr-only">
@@ -142,7 +142,11 @@ export function CommandPalette({
           placeholder={placeholder}
           groups={comboGroups}
           value=""
-          emptyMessage={emptyMessage}
+          emptyMessage={
+            emptyMessage !== null && emptyMessage !== undefined ? (
+              <span className="max-w-measure-narrow text-pretty">{emptyMessage}</span>
+            ) : undefined
+          }
           resultsLabel={resultsLabel}
           data-slot="command-palette-search"
           onValueChange={(v) => {

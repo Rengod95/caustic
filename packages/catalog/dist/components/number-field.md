@@ -27,7 +27,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid, subtle, soft*, outline, ghost. Field emphasis, the same family as Input. soft (default): muted background (surface-muted, as Input soft). A status tone tints the background. No edge. subtle: soft background with a 1px inside edge in the tone (neutral uses the border color), for a soft background that needs a boundary, such as on a grey or tinted surface or beside other soft fields. solid: raised surface with a border edge (with a tone, the edge takes that tone). outline: surface background with a 1px edge. ghost: no background or edge until hover. A tone has no effect.
+- `variant`: outline*, ghost. Field emphasis, the same family as Input. outline (default): matte surface background with a quiet border-subtle resting edge crispening on hover/focus; ghost: bare inline field with fill-hover.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `NumberField`
@@ -84,32 +84,32 @@ Prefix and suffix:
 
 ```tsx
 <div className="grid w-240 gap-6">
-  <NumberField variant="solid" aria-label="Width" defaultValue={320} suffix="px" />
+  <NumberField variant="outline" aria-label="Width" defaultValue={320} suffix="px" />
   <NumberField
-    variant="solid"
+    variant="outline"
     aria-label="Opacity"
     defaultValue={64}
     min={0}
     max={100}
     suffix="%"
   />
-  <NumberField variant="solid" aria-label="Price" defaultValue={12} prefix="$" />
+  <NumberField variant="outline" aria-label="Price" defaultValue={12} prefix="$" />
   <NumberField
-    variant="solid"
+    variant="outline"
     aria-label="Fill"
     defaultValue={80}
     prefix={<Droplet />}
     suffix="%"
   />
   <NumberField
-    variant="solid"
+    variant="outline"
     aria-label="Rotation"
     label={<RotateCw />}
     defaultValue={0}
     suffix="°"
   />
   <NumberField
-    variant="solid"
+    variant="outline"
     aria-label="Gap"
     label={<SquareDashed />}
     defaultValue={12}

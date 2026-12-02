@@ -1,24 +1,21 @@
 import { cva } from 'class-variance-authority';
-import {
-  radiusClass,
-  subtleEdgeClass,
-  type Variant,
-  type Radius,
-  type Tone,
-} from '../../lib/common-props.ts';
+import { radiusClass, type Radius, type Tone } from '../../lib/common-props.ts';
 import type { CategoryHue } from '../../lib/category.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
+/** Badge emphasis tiers: soft (default tinted fill), outline (hairline edge), solid (high-emphasis fill). */
+export type BadgeVariant = 'soft' | 'outline' | 'solid';
+
 type BadgeVariantAxes = {
   tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category';
-  variant?: Variant;
+  variant?: BadgeVariant;
   radius?: Radius;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   lead?: boolean;
 };
 
 // Badge (2.0). tone is the colour family, variant the emphasis. Neutral is ink: its solid is surface-inverse with
-// text-inverse, its soft is fill-pressed with text-secondary. A status tone takes its own wash (soft), solid, edge
+// text-inverse, its soft is surface-muted with text-secondary. A status tone takes its own wash (soft), solid, edge
 // (outline) and text. Colour is set per tone and variant in compounds, so no two colour classes meet on one element.
 // tone category has no compounds of its own: Badge adds the category classes (categoryTagClass, or the token slots of
 // badgeCategoryTokenClass) after these, so the neutral and status compounds never apply to a category badge.
@@ -30,52 +27,26 @@ export const badgeVariants: VariantFn<BadgeVariantAxes> = cva(
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '', category: '' },
-      variant: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+      variant: { soft: '', outline: '', solid: '' },
       radius: radiusClass,
       size: {
         xs: 'h-control-xs text-caption',
         sm: 'h-control-sm text-small',
-        md: 'h-control-md gap-6 text-body',
-        lg: 'h-control-lg gap-6 text-body',
+        md: 'h-control-md gap-4 text-body',
+        lg: 'h-control-lg gap-8 text-body',
       },
-      lead: { false: '', true: 'gap-6 ps-4 pe-8' },
+      lead: { false: '', true: 'gap-4 ps-4 pe-8' },
     },
     compoundVariants: [
-      { lead: false, size: 'xs', className: 'px-6' },
+      { lead: false, size: 'xs', className: 'px-8' },
       { lead: false, size: 'sm', className: 'px-8' },
-      { lead: false, size: 'md', className: 'px-10' },
-      { lead: false, size: 'lg', className: 'px-12' },
-      { tone: 'neutral', variant: 'soft', className: 'bg-fill-pressed text-text-secondary' },
+      { lead: false, size: 'md', className: 'px-12' },
+      { lead: false, size: 'lg', className: 'px-16' },
+      { tone: 'neutral', variant: 'soft', className: 'bg-surface-muted text-text-secondary' },
       { tone: 'success', variant: 'soft', className: 'bg-success-wash text-success-text' },
       { tone: 'warning', variant: 'soft', className: 'bg-warning-wash text-warning-text' },
       { tone: 'danger', variant: 'soft', className: 'bg-danger-wash text-danger-text' },
       { tone: 'info', variant: 'soft', className: 'bg-info-wash text-info-text' },
-      // subtle = the soft face plus a 1px inside edge in the tone (neutral = border)
-      {
-        tone: 'neutral',
-        variant: 'subtle',
-        className: `bg-fill-pressed text-text-secondary ${subtleEdgeClass.neutral}`,
-      },
-      {
-        tone: 'success',
-        variant: 'subtle',
-        className: `bg-success-wash text-success-text ${subtleEdgeClass.success}`,
-      },
-      {
-        tone: 'warning',
-        variant: 'subtle',
-        className: `bg-warning-wash text-warning-text ${subtleEdgeClass.warning}`,
-      },
-      {
-        tone: 'danger',
-        variant: 'subtle',
-        className: `bg-danger-wash text-danger-text ${subtleEdgeClass.danger}`,
-      },
-      {
-        tone: 'info',
-        variant: 'subtle',
-        className: `bg-info-wash text-info-text ${subtleEdgeClass.info}`,
-      },
       { tone: 'neutral', variant: 'solid', className: 'bg-surface-inverse text-text-inverse' },
       { tone: 'success', variant: 'solid', className: 'bg-success-solid text-success-on' },
       { tone: 'warning', variant: 'solid', className: 'bg-warning-solid text-warning-on' },
@@ -85,7 +56,7 @@ export const badgeVariants: VariantFn<BadgeVariantAxes> = cva(
         tone: 'neutral',
         variant: 'outline',
         className:
-          'bg-transparent text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+          'bg-transparent text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
       },
       {
         tone: 'success',
@@ -111,11 +82,6 @@ export const badgeVariants: VariantFn<BadgeVariantAxes> = cva(
         className:
           'bg-transparent text-info-text shadow-[inset_0_0_0_1px_var(--cs-color-info-edge)]',
       },
-      { tone: 'neutral', variant: 'ghost', className: 'bg-transparent text-text-secondary' },
-      { tone: 'success', variant: 'ghost', className: 'bg-transparent text-success-text' },
-      { tone: 'warning', variant: 'ghost', className: 'bg-transparent text-warning-text' },
-      { tone: 'danger', variant: 'ghost', className: 'bg-transparent text-danger-text' },
-      { tone: 'info', variant: 'ghost', className: 'bg-transparent text-info-text' },
     ],
     defaultVariants: { tone: 'neutral', variant: 'soft', radius: 'full', size: 'xs', lead: false },
   },
@@ -136,12 +102,11 @@ export const badgeIconVariants: VariantFn<BadgeIconVariantAxes> = cva(
   },
 );
 
-// The token form's soft already draws its tone edge, so subtle is the same face.
 const MONO_SOFT = 'bg-(--tone-fill) text-text shadow-[inset_0_0_0_1px_var(--chip-edge)]';
 
 type BadgeTokenVariantAxes = {
   tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'category';
-  variant?: Variant;
+  variant?: BadgeVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   radius?: Radius;
 };
@@ -150,15 +115,15 @@ type BadgeTokenVariantAxes = {
  * The token name form (the token prop): names a design token. The root is the token name in the UI font, with the sm corner
  * (Badge passes it unless a radius is given), 4px start / 8px end padding at md. tone sets the --tone-* slots: neutral is
  * the sunken well with the border edge; each status tone takes its wash and its edge (neutral solid = ink).
- * variant: soft = fill + edge (default); subtle = the same as soft (the edge is already drawn); outline = edge only; solid = tone solid with on text; ghost = text only.
+ * variant: soft = fill + edge (default); outline = edge only; solid = tone solid with on text.
  */
 export const badgeTokenVariants: VariantFn<BadgeTokenVariantAxes> = cva(
-  'inline-flex shrink-0 items-center gap-6 whitespace-nowrap',
+  'inline-flex shrink-0 items-center gap-4 whitespace-nowrap',
   {
     variants: {
       tone: {
         neutral:
-          '[--tone-fill:var(--cs-color-bg-sunken)] [--chip-edge:var(--cs-color-border)] [--tone-solid:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)]',
+          '[--tone-fill:var(--cs-color-bg-sunken)] [--chip-edge:var(--cs-color-border-subtle)] [--tone-solid:var(--cs-color-surface-inverse)] [--tone-on:var(--cs-color-text-inverse)]',
         success:
           '[--tone-fill:var(--cs-color-success-wash)] [--chip-edge:var(--cs-color-success-edge)] [--tone-solid:var(--cs-color-success-solid)] [--tone-on:var(--cs-color-success-on)]',
         warning:
@@ -169,17 +134,15 @@ export const badgeTokenVariants: VariantFn<BadgeTokenVariantAxes> = cva(
         category: '',
       },
       variant: {
-        subtle: MONO_SOFT,
         soft: MONO_SOFT,
         outline: 'bg-transparent text-text shadow-[inset_0_0_0_1px_var(--chip-edge)]',
         solid: 'bg-(--tone-solid) text-(--tone-on)',
-        ghost: 'bg-transparent text-text',
       },
       size: {
-        xs: 'h-control-xs gap-4 pl-2 pr-6 text-code-sm',
+        xs: 'h-control-xs pl-4 pr-8 text-code-sm',
         sm: 'h-control-sm pl-4 pr-8 text-code-sm',
-        md: 'h-control-md pl-4 pr-10 text-code-sm',
-        lg: 'h-control-lg pl-6 pr-12 text-code',
+        md: 'h-control-md pl-4 pr-12 text-code-sm',
+        lg: 'h-control-lg pl-8 pr-12 text-code',
       },
       radius: radiusClass,
     },
@@ -228,7 +191,7 @@ export const badgeTokenLabelClass =
 
 type BadgeLeadVariantAxes = {
   tone?: Tone;
-  on?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+  on?: BadgeVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
 };
 
@@ -238,40 +201,40 @@ type BadgeLeadVariantAxes = {
  * 14 / 16 / 20 / 24px tall: the badge height minus 6 (xs) or 8.
  */
 export const badgeLeadVariants: VariantFn<BadgeLeadVariantAxes> = cva(
-  'inline-flex items-center rounded-xs px-4 text-caption font-semibold',
+  'inline-flex items-center rounded-xs px-4 text-caption font-medium',
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      on: { solid: '', subtle: '', soft: '', outline: '', ghost: '' },
+      on: { solid: '', soft: '', outline: '' },
       size: { xs: 'h-14', sm: 'h-icon-md', md: 'h-icon-lg', lg: 'h-icon-xl' },
     },
     compoundVariants: [
       {
-        on: ['subtle', 'soft', 'outline', 'ghost'],
+        on: ['soft', 'outline'],
         tone: 'neutral',
         className: 'bg-surface-inverse text-text-inverse',
       },
       {
-        on: ['subtle', 'soft', 'outline', 'ghost'],
+        on: ['soft', 'outline'],
         tone: 'success',
         className: 'bg-success-solid text-success-on',
       },
       {
-        on: ['subtle', 'soft', 'outline', 'ghost'],
+        on: ['soft', 'outline'],
         tone: 'warning',
         className: 'bg-warning-solid text-warning-on',
       },
       {
-        on: ['subtle', 'soft', 'outline', 'ghost'],
+        on: ['soft', 'outline'],
         tone: 'danger',
         className: 'bg-danger-solid text-danger-on',
       },
       {
-        on: ['subtle', 'soft', 'outline', 'ghost'],
+        on: ['soft', 'outline'],
         tone: 'info',
         className: 'bg-info-solid text-info-on',
       },
-      { on: 'solid', tone: 'neutral', className: 'bg-fill-pressed text-text-secondary' },
+      { on: 'solid', tone: 'neutral', className: 'bg-surface-muted text-text-secondary' },
       { on: 'solid', tone: 'success', className: 'bg-success-wash text-success-text' },
       { on: 'solid', tone: 'warning', className: 'bg-warning-wash text-warning-text' },
       { on: 'solid', tone: 'danger', className: 'bg-danger-wash text-danger-text' },

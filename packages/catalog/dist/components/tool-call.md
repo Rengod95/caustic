@@ -66,7 +66,7 @@ The default value is marked with *.
 States:
 
 ```tsx
-<div className="grid w-480 max-w-full gap-2">
+<div className="grid w-480 max-w-full gap-4">
   <ToolCall
     icon={<FileText />}
     verb="Read"
@@ -122,7 +122,7 @@ States:
 Statuses:
 
 ```tsx
-<div className="grid w-480 max-w-full gap-2">
+<div className="grid w-480 max-w-full gap-4">
   <ToolCall icon={<Terminal />} verb="Run" target="running, no label" status="running" />
   <ToolCall icon={<Terminal />} verb="Run" target="waiting, no label" status="waiting" />
   <ToolCall icon={<Terminal />} verb="Run" target="done" status="done" />

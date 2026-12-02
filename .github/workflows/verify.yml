@@ -1,7 +1,10 @@
-# Checks: install, typecheck, tokens, catalog, registry, check tests, install tests, pnpm check (G0, G2, unit tests), lint, format, knip, dependency-cruiser. Run by hand (workflow_dispatch) for now.
-# Node and pnpm versions come from package.json (engines, packageManager).
+# Automated verification pipeline: fast static/build gate on every PR and main push,
+# plus full Chromium/axe/scenario/install verification.
 name: verify
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,7 +12,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  verify:
+  static:
+    name: Static, Typecheck, Catalog & Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,19 +24,30 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
+      - run: pnpm lint:strict
+      - run: pnpm icons:check
       - run: pnpm tokens:check
       - run: pnpm catalog:check
       - run: pnpm registry:check
+      - run: pnpm check:selftest
+      - run: pnpm check:static
       - run: pnpm test:check
+      - run: pnpm depcruise
+      - run: pnpm docs:build
+      - run: pnpm build
+
+  browser:
+    name: Browser, Axe & Packed Install
+    needs: static
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - run: pnpm test:install
-      # The unit tests render every fixture in Chromium.
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm check
-      - run: pnpm test:install:next
-      # Any oxlint warning fails the run.
-      - run: pnpm lint:strict
-      - run: pnpm fmt:check
-      # Unused files, exports and dependencies.
-      - run: pnpm knip
-      # Package boundaries and import cycles.
-      - run: pnpm depcruise

@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      radix-ui:
+        patterns:
+          - "@radix-ui/*"
+      tooling-and-types:
+        dependency-type: development
+    ignore:
+      - dependency-name: "tailwindcss"
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

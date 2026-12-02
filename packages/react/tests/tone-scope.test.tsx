@@ -33,13 +33,13 @@ void test('scopedTone resolves tone and variant', () => {
     tone: 'danger',
     variant: 'solid',
   });
-  assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, 'neutral', 'outline', 'soft'), {
+  assert.deepEqual(scopedTone({ tone: 'danger', variant: 'soft' }, 'neutral', 'soft', 'soft'), {
     tone: 'neutral',
-    variant: 'outline',
+    variant: 'soft',
   });
   assert.deepEqual(scopedTone({ tone: 'warning', variant: 'solid' }, undefined, 'ghost', 'soft'), {
     tone: 'neutral',
-    variant: 'outline',
+    variant: 'soft',
   });
 });
 
@@ -71,7 +71,7 @@ void test('an explicit tone wins and the dismiss takes the tone', () => {
       dismissible
       dismissLabel="Dismiss"
       action={
-        <Button size="xs" tone="neutral" variant="outline">
+        <Button size="xs" tone="neutral" variant="soft">
           Open
         </Button>
       }
@@ -79,7 +79,7 @@ void test('an explicit tone wins and the dismiss takes the tone', () => {
       Settings file changed.
     </Alert>,
   );
-  assert.deepEqual(tones(html, 'button'), ['neutral/outline']);
+  assert.deepEqual(tones(html, 'button'), ['neutral/soft']);
   assert.deepEqual(tones(html, 'alert-dismiss'), ['warning/ghost']);
 });
 

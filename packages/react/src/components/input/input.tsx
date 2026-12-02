@@ -11,15 +11,17 @@ import {
 } from './input.variants.ts';
 import { IconEmphasisProvider } from '../../icons/index.ts';
 
-/** Field emphasis (2.0): outline (default), solid (raised face with the edge), subtle (soft with a 1px edge), soft, or ghost (no face until hover). Inside a Field the Field's variant is the default. */
-type InputVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+import type { FieldVariant } from '../../lib/field-face.ts';
+
+/** Field emphasis: outline (default matte surface with subtle edge) or ghost (bare inline field). Inside a Field the Field's variant is the default. */
+type InputVariant = FieldVariant;
 
 export interface InputProps extends Omit<ComponentProps<'input'>, 'size' | 'prefix' | 'value'> {
   /** The text. null is a mixed or empty value: the field is blank and shows its placeholder. */
   value?: string | number | readonly string[] | null | undefined;
-  /** Field height 32, 36, 40, 44 (xs, sm, md, lg). */
+  /** Field height 28, 32, 36, 40 (xs, sm, md, lg). */
   size?: FieldSize;
-  /** Field emphasis: outline (default), solid, subtle, soft, or ghost. Unset inside a Field = the Field's variant. */
+  /** Field emphasis: outline (default) or ghost. Unset inside a Field = the Field's variant. */
   variant?: InputVariant;
   /** Leading content: an icon or a short text such as "$". */
   prefix?: ReactNode;
@@ -105,7 +107,7 @@ export function Input({
         readOnly={readOnly}
         {...(value === undefined ? {} : { value: value ?? '' })}
         className={cn(
-          'h-full w-full min-w-0 flex-1 border-0 bg-transparent px-2 text-text outline-none placeholder:text-text-tertiary in-data-[readonly]:not-disabled:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+          'h-full w-full min-w-0 flex-1 border-0 bg-transparent px-2 text-text outline-none placeholder:text-text-placeholder in-data-[readonly]:not-disabled:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
           addons && 'px-12',
           className,
         )}

@@ -123,7 +123,7 @@ const toolbar = (
       />
     </div>
     <span className="flex-1" />
-    <Button variant="outline" size="sm" iconStart={<Filter />}>
+    <Button variant="soft" size="sm" iconStart={<Filter />}>
       Role
     </Button>
     <Button size="sm" iconStart={<UserPlus />}>

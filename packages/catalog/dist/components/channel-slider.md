@@ -24,7 +24,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid*, soft, outline, ghost. Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost.
+- `variant`: solid*, ghost. Variant of the space switch (SegmentedControl variant): solid (default, the raised segment), soft, outline or ghost.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ChannelSlider`

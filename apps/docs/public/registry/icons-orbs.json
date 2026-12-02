@@ -3,7 +3,7 @@
   "id": "icons-orbs",
   "kind": "lib",
   "title": "orb marks (animated status dot and progress orb)",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "icons/dot-orb.tsx",

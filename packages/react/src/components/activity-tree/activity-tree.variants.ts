@@ -18,12 +18,12 @@ type ActivityTreeVariantAxes = {
 // subtle = the soft fill plus a 1px edge; outline = a 1px edge). solid is not offered: the rows keep their own text colours,
 // and a tree box is a tint or an edge, never a solid face. radius is the box corner (BlockRadius, md
 // by default). The status marks are DotOrb (D6), not colour.
-export const activityTreeVariants: VariantFn<ActivityTreeVariantAxes> = cva('grid gap-14', {
+export const activityTreeVariants: VariantFn<ActivityTreeVariantAxes> = cva('grid gap-16', {
   variants: {
     variant: {
-      subtle: `p-12 bg-surface-muted ${subtleEdgeClass.neutral}`,
-      soft: 'p-12 bg-surface-muted',
-      outline: 'p-12 bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+      subtle: `p-card-sm bg-surface-muted ${subtleEdgeClass.neutral}`,
+      soft: 'p-card-sm bg-surface-muted',
+      outline: 'p-card-sm bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
       ghost: '',
     },
     radius: radiusClass,
@@ -42,12 +42,12 @@ export const activityListVariants: VariantFn<ActivityListVariantAxes> = cva(
   },
 );
 
-/** Row type, height and gutter by size. md and lg differ in type (body 13 against prose 15), height (28 against 32) and gap (8 against 10). */
+/** Row type, height and gutter by size. md and lg step in type (body against prose), height (32 against 36) and gap (8 against 12). */
 const ROW_SIZE = {
   xs: 'min-h-24 gap-8 text-caption',
   sm: 'min-h-24 gap-8 text-small font-medium',
-  md: 'min-h-28 gap-8 text-body',
-  lg: 'min-h-32 gap-10 text-prose',
+  md: 'min-h-32 gap-8 text-body',
+  lg: 'min-h-36 gap-12 text-prose',
 } as const;
 
 type ActivityStepVariantAxes = { rise?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' };
@@ -89,12 +89,15 @@ export const activityCallVariants: VariantFn<ActivityCallVariantAxes> = cva(
 type ActivityNameVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** Call name and the end text step with the row size. The name keeps the family of its parent. */
-export const activityNameVariants: VariantFn<ActivityNameVariantAxes> = cva('text-text-secondary', {
-  variants: {
-    size: { xs: 'text-code-sm', sm: 'text-code-sm', md: 'text-code-sm', lg: 'text-code' },
+export const activityNameVariants: VariantFn<ActivityNameVariantAxes> = cva(
+  'text-pretty text-text-secondary',
+  {
+    variants: {
+      size: { xs: 'text-code-sm', sm: 'text-code-sm', md: 'text-code-sm', lg: 'text-code' },
+    },
+    defaultVariants: { size: 'md' },
   },
-  defaultVariants: { size: 'md' },
-});
+);
 type ActivityMetaVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const activityMetaVariants: VariantFn<ActivityMetaVariantAxes> = cva(
@@ -109,7 +112,7 @@ export const activityMetaVariants: VariantFn<ActivityMetaVariantAxes> = cva(
 type ActivityLabelVariantAxes = { status?: 'done' | 'active' | 'failed' | 'pending' | 'skipped' };
 
 /** Step label: a finished step steps back to secondary, the running one stays primary in medium weight (owner B). */
-export const activityLabelVariants: VariantFn<ActivityLabelVariantAxes> = cva('', {
+export const activityLabelVariants: VariantFn<ActivityLabelVariantAxes> = cva('text-pretty', {
   variants: {
     status: {
       done: 'text-text-secondary',

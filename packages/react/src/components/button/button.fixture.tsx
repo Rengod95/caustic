@@ -16,7 +16,6 @@ export const fixture: Fixture = defineFixture({
       <div className="flex flex-wrap items-center gap-8">
         <Button>Publish</Button>
         <Button variant="soft">Duplicate</Button>
-        <Button variant="outline">Duplicate</Button>
         <Button variant="ghost">Cancel</Button>
         <Button tone="danger" iconStart={<Trash2 />}>
           Delete
@@ -36,14 +35,12 @@ export const fixture: Fixture = defineFixture({
         </div>
         <div className="flex flex-wrap items-center gap-8">
           <Button loading>Exporting</Button>
-          <Button variant="outline" disabled>
+          <Button variant="soft" disabled>
             Disabled
           </Button>
-          <Button radius="full" iconStart={<Share />}>
-            Share
-          </Button>
-          <Button variant="outline" radius="full" iconEnd={<ChevronDown />}>
-            Pill outline
+          <Button iconStart={<Share />}>Share</Button>
+          <Button variant="soft" radius="md" iconEnd={<ChevronDown />}>
+            Squircle soft
           </Button>
         </div>
       </>

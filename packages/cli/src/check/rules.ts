@@ -13,6 +13,12 @@ export type RuleId =
   | 'prop-missing-label'
   | 'compose-outside-parent'
   | 'compose-reinvented'
+  | 'compose-multi-primary'
+  | 'layout-sibling-margin'
+  | 'layout-card-in-card'
+  | 'typo-semibold-banned'
+  | 'typo-raw-measure'
+  | 'geometry-depth-double'
   | 'motion-literal'
   | 'motion-overshoot'
   | 'a11y-click-on-static'
@@ -75,6 +81,41 @@ export const rules: Rule[] = [
     id: 'compose-reinvented',
     severity: 'warning',
     description: 'Raw HTML that a Caustic component covers, in a file that already uses Caustic.',
+  },
+  {
+    id: 'compose-multi-primary',
+    severity: 'warning',
+    description:
+      'Two or more non-danger solid <Button> elements inside the same <section>, <header>, <footer>, <CardFooter>, or <DialogFooter> scope.',
+  },
+  {
+    id: 'layout-sibling-margin',
+    severity: 'warning',
+    description:
+      'A positive sibling margin (mt-*, mb-*, ml-*, mr-*, ms-*, me-*, space-x-*, space-y-*) on a JSX element; space siblings with parent flex/grid gap-* instead.',
+  },
+  {
+    id: 'layout-card-in-card',
+    severity: 'error',
+    description: '<Card> or <WellCard> nested inside another <Card> or <WellCard>.',
+  },
+  {
+    id: 'typo-semibold-banned',
+    severity: 'warning',
+    description:
+      'font-semibold in a class string; Caustic typography uses font-normal (400) and font-medium (500) only.',
+  },
+  {
+    id: 'typo-raw-measure',
+    severity: 'warning',
+    description:
+      'A raw max-w-[Nch] measure; use max-w-measure-narrow, max-w-measure-body, or max-w-measure-prose.',
+  },
+  {
+    id: 'geometry-depth-double',
+    severity: 'error',
+    description:
+      'shadow-edge or shadow-edge-strong coexisting with shadow-sm, shadow-md, or shadow-lg in the same unprefixed state on a JSX element.',
   },
   {
     id: 'motion-literal',

@@ -15,6 +15,21 @@ import {
   type Source,
 } from './checks/color-language.ts';
 import {
+  checkComponent as checkSpatial,
+  type RuleId as SpatialRuleId,
+  type SpatialConfig,
+} from './checks/spatial-language.ts';
+import {
+  checkComponent as checkTypography,
+  type RuleId as TypographyRuleId,
+  type TypographyConfig,
+} from './checks/typography-language.ts';
+import {
+  checkComponent as checkGeometry,
+  type GeometryConfig,
+  type RuleId as GeometryRuleId,
+} from './checks/geometry-language.ts';
+import {
   fontMonoHits,
   literalColorHits,
   middleDotHits,
@@ -613,6 +628,42 @@ const snippetCases: SnippetCase[] = [
     run: (_id, rel, text) => literalColorHits(rel, text),
   },
   {
+    check: 'P4 voices',
+    name: 'text-code with font-mono in same literal',
+    id: 'code-diff',
+    file: 'code-diff/code-diff.variants.ts',
+    hit: false,
+    text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('font-mono text-code');\n",
+    run: principleHits,
+  },
+  {
+    check: 'P4 voices',
+    name: 'text-code-sm inherits font-mono from cva base',
+    id: 'copy-line',
+    file: 'copy-line/copy-line.variants.ts',
+    hit: false,
+    text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('font-mono', { variants: { size: { sm: 'text-code-sm' } } });\n",
+    run: principleHits,
+  },
+  {
+    check: 'P4 voices',
+    name: 'text-code without font-mono',
+    id: 'code-diff',
+    file: 'code-diff/code-diff.variants.ts',
+    hit: true,
+    text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('text-code');\n",
+    run: principleHits,
+  },
+  {
+    check: 'P4 voices',
+    name: 'text-code-sm without font-mono',
+    id: 'code-diff',
+    file: 'code-diff/code-diff.variants.ts',
+    hit: true,
+    text: "import { cva } from 'class-variance-authority';\nexport const xVariants = cva('text-code-sm');\n",
+    run: principleHits,
+  },
+  {
     check: 'literal-color',
     name: 'literal colour in a string',
     id: 'x',
@@ -622,6 +673,369 @@ const snippetCases: SnippetCase[] = [
     run: (_id, rel, text) => literalColorHits(rel, text),
   },
 ];
+
+// ── Spatial (SL1–SL5), Typography (TL1–TL6), Geometry (GL1–GL4) rule cases ──
+const spatialCfg: SpatialConfig = {
+  migrated: ['x', 'card'],
+  opticalBleedAllow: { timeline: ['ms-4'] },
+  designAllow: {},
+};
+const typographyCfg: TypographyConfig = {
+  migrated: ['x'],
+  designAllow: {},
+};
+const geometryCfg: GeometryConfig = {
+  migrated: ['x', 'card', 'button'],
+  singlePieceFullAllow: ['button', 'badge', 'avatar'],
+  designAllow: {},
+};
+
+const tsx = (body: string): Source[] => [{ rel: 'x/x.tsx', text: body, fixture: false }];
+
+interface SpatialCase {
+  rule: SpatialRuleId;
+  name: string;
+  id?: string;
+  src: Source[];
+  hit: boolean;
+}
+const spatialCases: SpatialCase[] = [
+  {
+    rule: 'SL1',
+    hit: false,
+    name: 'm-0 reset, auto alignment, negative bleed, and parent gap',
+    src: v("export const x = cva('m-0 mx-0 mt-auto ms-auto -mx-16 -mb-16 flex gap-12');"),
+  },
+  {
+    rule: 'SL1',
+    hit: false,
+    name: 'first:mt-0 zero reset and pseudo after:ms-2 caret',
+    src: v("export const x = cva('first:mt-0 after:ms-2 absolute bottom-full mb-12');"),
+  },
+  {
+    rule: 'SL1',
+    hit: false,
+    name: 'opticalBleedAllow token passes for timeline',
+    id: 'timeline',
+    src: v("export const x = cva('ms-4');"),
+  },
+  {
+    rule: 'SL1',
+    hit: true,
+    name: 'positive flow margin mt-4',
+    src: v("export const x = cva('mt-4 flex');"),
+  },
+  {
+    rule: 'SL1',
+    hit: true,
+    name: 'space-y-8 sibling utility',
+    src: v("export const x = cva('space-y-8');"),
+  },
+  {
+    rule: 'SL2',
+    hit: false,
+    name: 'short semantic spacing tokens',
+    src: v("export const x = cva('gap-md p-card px-page');"),
+  },
+  {
+    rule: 'SL2',
+    hit: true,
+    name: 'legacy doubled gap-gap-md',
+    src: v("export const x = cva('gap-gap-md');"),
+  },
+  {
+    rule: 'SL2',
+    hit: true,
+    name: 'legacy p-pad-card and inset-regular',
+    src: v("export const x = cva('p-pad-card inset-regular');"),
+  },
+  {
+    rule: 'SL3',
+    hit: false,
+    name: 'Polar 10-step canonical spacing',
+    src: v("export const x = cva('gap-12 p-16 px-24 py-8');"),
+  },
+  {
+    rule: 'SL3',
+    hit: true,
+    name: 'off-Polar gap-6',
+    src: v("export const x = cva('gap-6');"),
+  },
+  {
+    rule: 'SL3',
+    hit: true,
+    name: 'off-Polar px-14',
+    src: v("export const x = cva('px-14 py-10');"),
+  },
+  {
+    rule: 'SL4',
+    hit: false,
+    name: 'container gap <= padding',
+    src: v("export const cardVariants = cva('flex flex-col', { variants: { size: { md: 'gap-16 p-24' } } });"),
+  },
+  {
+    rule: 'SL4',
+    hit: false,
+    name: 'scroll-bleed -m-4 paired with p-4 is exempt',
+    src: v("export const x = cva('-m-4 grid gap-12 p-4');"),
+  },
+  {
+    rule: 'SL4',
+    hit: true,
+    name: 'container gap-24 exceeds p-12',
+    src: v("export const cardVariants = cva('flex flex-col', { variants: { size: { md: 'gap-24 p-12' } } });"),
+  },
+  {
+    rule: 'SL5',
+    hit: false,
+    name: 'border-t paired with pt-12',
+    src: v("export const x = cva('border-t border-border-subtle pt-12');"),
+  },
+  {
+    rule: 'SL5',
+    hit: false,
+    name: 'child selector [&>*+*]:border-t is not bare border-t',
+    src: v("export const x = cva('[&>*+*]:border-t [&>*+*]:border-border-subtle');"),
+  },
+  {
+    rule: 'SL5',
+    hit: true,
+    name: 'bare border-t without pt/py/p padding',
+    src: v("export const x = cva('flex border-t border-border-subtle');"),
+  },
+];
+
+interface TypographyCase {
+  rule: TypographyRuleId;
+  name: string;
+  id?: string;
+  src: Source[];
+  hit: boolean;
+}
+const typographyCases: TypographyCase[] = [
+  {
+    rule: 'TL1',
+    hit: false,
+    name: 'font-medium and CSS var text size',
+    src: v("export const x = cva('font-medium text-body text-(--cs-text-body) leading-none');"),
+  },
+  {
+    rule: 'TL1',
+    hit: true,
+    name: 'font-semibold disallowed',
+    src: v("export const x = cva('text-title-sm font-semibold');"),
+  },
+  {
+    rule: 'TL1',
+    hit: true,
+    name: 'arbitrary text-[15px] disallowed',
+    src: v("export const x = cva('text-[15px]');"),
+  },
+  {
+    rule: 'TL1',
+    hit: true,
+    name: 'arbitrary leading-[22px] disallowed',
+    src: v("export const x = cva('leading-[22px]');"),
+  },
+  {
+    rule: 'TL2',
+    hit: false,
+    name: 'heading with text-balance in cva base',
+    src: v("export const x = cva('text-balance', { variants: { size: { lg: 'text-title-lg' } } });"),
+  },
+  {
+    rule: 'TL2',
+    hit: false,
+    name: 'single-line heading with truncate',
+    src: v("export const x = cva('text-title truncate');"),
+  },
+  {
+    rule: 'TL2',
+    hit: true,
+    name: 'heading text-display without balance or truncate',
+    src: v("export const x = cva('text-display text-text');"),
+  },
+  {
+    rule: 'TL3',
+    hit: false,
+    name: 'semantic measure token max-w-measure-body',
+    src: v("export const x = cva('max-w-measure-body text-pretty');"),
+  },
+  {
+    rule: 'TL3',
+    hit: true,
+    name: 'raw max-w-[60ch] disallowed',
+    src: v("export const x = cva('max-w-[60ch]');"),
+  },
+  {
+    rule: 'TL4',
+    hit: false,
+    name: 'uppercase paired with tracking-kicker',
+    src: v("export const x = cva('text-caption uppercase tracking-kicker');"),
+  },
+  {
+    rule: 'TL4',
+    hit: true,
+    name: 'uppercase without tracking-kicker or cs-caption',
+    src: v("export const x = cva('text-caption uppercase text-text-tertiary');"),
+  },
+  {
+    rule: 'TL5',
+    hit: false,
+    name: 'text-stat paired with tabular-nums',
+    src: v("export const x = cva('text-stat tabular-nums');"),
+  },
+  {
+    rule: 'TL5',
+    hit: true,
+    name: 'text-stat without tabular-nums',
+    src: v("export const x = cva('text-stat text-text');"),
+  },
+  {
+    rule: 'TL6',
+    hit: false,
+    name: 'placeholder uses text-placeholder or text-disabled',
+    src: v("export const x = cva('placeholder:text-text-placeholder disabled:placeholder:text-text-disabled');"),
+  },
+  {
+    rule: 'TL6',
+    hit: true,
+    name: 'placeholder:text-text-tertiary disallowed',
+    src: v("export const x = cva('placeholder:text-text-tertiary');"),
+  },
+  {
+    rule: 'TL6',
+    hit: true,
+    name: 'placeholder:text-text-secondary disallowed',
+    src: v("export const x = cva('placeholder:text-text-secondary');"),
+  },
+];
+
+interface GeometryCase {
+  rule: GeometryRuleId;
+  name: string;
+  id?: string;
+  src: Source[];
+  hit: boolean;
+}
+const geometryCases: GeometryCase[] = [
+  {
+    rule: 'GL1',
+    hit: false,
+    name: 'single depth cue at rest; hover/focus state ignored',
+    src: v("export const x = cva('shadow-edge hover:shadow-sm focus-visible:shadow-focus');"),
+  },
+  {
+    rule: 'GL1',
+    hit: true,
+    name: 'shadow-edge and shadow-md coexist at rest',
+    src: v("export const x = cva('bg-surface shadow-edge shadow-md');"),
+  },
+  {
+    rule: 'GL1',
+    hit: true,
+    name: 'inset-ring and shadow-sm coexist at rest',
+    src: v("export const x = cva('inset-ring inset-ring-border shadow-sm');"),
+  },
+  {
+    rule: 'GL2',
+    hit: false,
+    name: 'single-piece button allows rounded-full',
+    id: 'button',
+    src: v("export const buttonVariants = cva('inline-flex rounded-full h-field-md');"),
+  },
+  {
+    rule: 'GL2',
+    hit: false,
+    name: 'small indicator dot inside container component is allowed',
+    id: 'card',
+    src: v("export const cardDotVariants = cva('size-radio-dot rounded-full bg-current');"),
+  },
+  {
+    rule: 'GL2',
+    hit: true,
+    name: 'multi-child <ul> container cannot use rounded-full',
+    id: 'button',
+    src: tsx('export const X = () => <ul className="flex gap-8 rounded-full"><li /></ul>;\n'),
+  },
+  {
+    rule: 'GL2',
+    hit: true,
+    name: 'container component outside singlePieceFullAllow cannot use rounded-full',
+    id: 'card',
+    src: v("export const cardVariants = cva('flex flex-col rounded-full bg-surface p-24');"),
+  },
+  {
+    rule: 'GL3',
+    hit: false,
+    name: 'disabled descendant text-text-disabled is allowed',
+    src: v("export const x = cva('data-[disabled]:[&_[data-slot=chip]]:text-text-disabled');"),
+  },
+  {
+    rule: 'GL3',
+    hit: true,
+    name: 'box-content is disallowed',
+    src: v("export const x = cva('box-content p-12');"),
+  },
+  {
+    rule: 'GL3',
+    hit: true,
+    name: 'invasive [&_[data-slot=card-body]]:text-text override is disallowed',
+    src: v("export const x = cva('[&_[data-slot=card-body]]:text-text');"),
+  },
+  {
+    rule: 'GL4',
+    hit: false,
+    name: 'monotonic size ladder passes',
+    src: v(
+      "export const btnVariants = cva('', { variants: { size: { xs: 'h-field-xs text-small', sm: 'h-field-sm text-body', md: 'h-field-md text-body', lg: 'h-field-lg text-prose' } } });",
+    ),
+  },
+  {
+    rule: 'GL4',
+    hit: true,
+    name: 'inverted text scale in variants.size',
+    src: v(
+      "export const otpVariants = cva('', { variants: { size: { xs: 'text-code', sm: 'text-code-sm', md: 'text-title-lg' } } });",
+    ),
+  },
+  {
+    rule: 'GL4',
+    hit: true,
+    name: 'flat text role across 3+ size steps',
+    src: v(
+      "export const flatVariants = cva('', { variants: { size: { xs: 'h-field-xs text-body', sm: 'h-field-sm text-body', md: 'h-field-md text-body', lg: 'h-field-lg text-body' } } });",
+    ),
+  },
+];
+
+let langFailed = 0;
+for (const k of spatialCases) {
+  const mine = checkSpatial(k.id ?? 'x', k.src, spatialCfg).filter((h) => h.rule === k.rule);
+  const ok = k.hit ? mine.length > 0 : mine.length === 0;
+  if (!ok) langFailed++;
+  console.log(
+    `${ok ? (k.hit ? 'CATCH' : 'PASS ') : 'MISS '} ${k.rule} ${k.name}${ok ? '' : `: expected ${k.hit ? 'a hit' : 'no hit'}, got ${mine.map((h) => `${h.where} ${h.message}`).join(' | ') || 'nothing'}`}`,
+  );
+}
+for (const k of typographyCases) {
+  const mine = checkTypography(k.id ?? 'x', k.src, typographyCfg).filter((h) => h.rule === k.rule);
+  const ok = k.hit ? mine.length > 0 : mine.length === 0;
+  if (!ok) langFailed++;
+  console.log(
+    `${ok ? (k.hit ? 'CATCH' : 'PASS ') : 'MISS '} ${k.rule} ${k.name}${ok ? '' : `: expected ${k.hit ? 'a hit' : 'no hit'}, got ${mine.map((h) => `${h.where} ${h.message}`).join(' | ') || 'nothing'}`}`,
+  );
+}
+for (const k of geometryCases) {
+  const mine = checkGeometry(k.id ?? 'x', k.src, geometryCfg).filter((h) => h.rule === k.rule);
+  const ok = k.hit ? mine.length > 0 : mine.length === 0;
+  if (!ok) langFailed++;
+  console.log(
+    `${ok ? (k.hit ? 'CATCH' : 'PASS ') : 'MISS '} ${k.rule} ${k.name}${ok ? '' : `: expected ${k.hit ? 'a hit' : 'no hit'}, got ${mine.map((h) => `${h.where} ${h.message}`).join(' | ') || 'nothing'}`}`,
+  );
+}
+const totalLangCases = spatialCases.length + typographyCases.length + geometryCases.length;
+console.log(`\n${totalLangCases - langFailed}/${totalLangCases} SL/TL/GL rule cases correct\n`);
 
 const dir = mkdtempSync(join(tmpdir(), 'caustic-selftest-'));
 let snippetFailed = 0;
@@ -643,4 +1057,4 @@ try {
 console.log(
   `\n${snippetCases.length - snippetFailed}/${snippetCases.length} G2 rule cases correct`,
 );
-process.exit(ruleFailed || snippetFailed ? 1 : 0);
+process.exit(ruleFailed || langFailed || snippetFailed ? 1 : 0);

@@ -68,7 +68,7 @@ export const fixture: Fixture = defineFixture({
         />
       </>
     ),
-    // The look axis: solid (raised, default), subtle, soft and outline, each with an action and a close button.
+    // The look axis: solid (matte raised, default) and soft (muted status wash), each with an action and a close button.
     'toast-variants': () => (
       <>
         <Toast
@@ -80,30 +80,11 @@ export const fixture: Fixture = defineFixture({
         />
         <Toast
           inline
-          variant="subtle"
-          tone="info"
-          title="Sync paused"
-          description="Reconnects when you are back online"
-          actionLabel="Details"
-          dismissLabel="Dismiss"
-        />
-        <Toast
-          inline
           variant="soft"
           tone="warning"
           title="2 tokens fail AA in dark"
           description="text/tertiary on surface is 3.9 : 1"
           actionLabel="Fix"
-          dismissLabel="Dismiss"
-        />
-        <Toast
-          inline
-          variant="outline"
-          tone="danger"
-          statusLabel="Failed"
-          title="Publish failed"
-          description="orbit-pay.caustic.app is unreachable"
-          actionLabel="Retry"
           dismissLabel="Dismiss"
         />
       </>
@@ -136,7 +117,7 @@ export const fixture: Fixture = defineFixture({
         tone="info"
         title="Link copied"
         action={
-          <Button variant="outline" size="xs">
+          <Button variant="soft" size="xs">
             Undo
           </Button>
         }
@@ -177,7 +158,7 @@ export const fixture: Fixture = defineFixture({
           description="14 tokens derived, 0 contrast issues"
           actionLabel="Review"
         />
-        <Button variant="outline" size="sm" iconStart={<Bell />} className="w-full">
+        <Button variant="soft" size="sm" iconStart={<Bell />} className="w-full">
           Show a toast
         </Button>
       </>

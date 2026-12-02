@@ -5,6 +5,9 @@ export const recipe: RecipeInput = defineRecipe({
   title: 'Workspace settings',
   intent:
     'A settings page for a team: section navigation, forms, members, plan and billing, notifications and a danger zone.',
+  archetype: 'borderless-ruled-flow',
+  spatialProfile:
+    'BL2 M1 unframed bands + BL3 symmetric 1:1 dividers (gap-24 + border-t pt-24); SL3 productDefault (T5 gap-48, T4 gap-24, T3 p-card/gap-16, T0 gap-4); SZ2 inline SettingsRow 36px -> 32px.',
   regions: [
     {
       placement: 'page',
@@ -59,5 +62,6 @@ export const recipe: RecipeInput = defineRecipe({
     'A switch applies at once; fields in the form save with the form footer.',
     'Keep one primary action on the page (the upgrade); other actions are outline or ghost.',
     'Destructive actions use the danger tone and confirm in a Dialog; nothing else needs a modal.',
+    'Spatial profile (Product): T5 sections 48px with 1:1 dividers, T4 form blocks 24px, T3 cards 24px / inner 16px, T0 lockup 4px; cap copy at measure-body.',
   ],
 });

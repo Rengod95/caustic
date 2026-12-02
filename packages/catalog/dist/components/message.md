@@ -61,7 +61,7 @@ The default value is marked with *.
 Messages and thinking:
 
 ```tsx
-<div className="grid gap-12">
+<div className="grid gap-16">
   <Message>Generate a dark variant of the theme. Keep the buttons recognizable.</Message>
   <Thinking defaultOpen>
     Dark surfaces need the text colour to flip. Moving the fill from surface-inverse to

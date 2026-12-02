@@ -51,7 +51,7 @@ export const entry: CatalogEntryInput = defineEntry({
     'aria-label': 'Accessible name of the landmark ("Workspace").',
     kind: 'What the column holds; sets the corner, the colour and the count rule (see variants).',
     as: 'Root element: a nav landmark, or a div with role group for a column that is not site navigation (a session list).',
-    variant: 'Emphasis of the hot counts.',
+    variant: 'Container style: ghost (default) or soft.',
     radius: 'Landmark radius; unset = none.',
     gap: 'Space between the items of a run: auto or a gap token.',
     size: 'Row scale (optionRowSize): rows 32, 36, 40, 44; inline padding 8, 8, 12, 12 with gap 8, 8, 10, 10; text small (medium), body, body, body (medium); icons 14, 16, 16, 20. Nested links keep 24, 28, 30, 32.',
@@ -84,7 +84,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Emphasis of the hot counts (strongest first). solid (default) = the tone solid pill with the on text (neutral: surface-inverse, ink); subtle = soft pill with a 1px inside tone edge (neutral: border); soft = wash pill with the tone text; outline = 1px tone edge; ghost = the tone text alone.',
+      'Container style. ghost (default) = bare Polar sidebar list with bg-surface active item; soft = subtle matte bg-surface container with bg-surface-raised active item.',
     radius:
       'Corner radius of the landmark (BlockRadius2). Unset = none: the items sit on the sidebar; the links keep their own radius.',
     gap: 'Space between the items of a run. auto keeps the default spacing (2px; 1px on sessions); a token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.',

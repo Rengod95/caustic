@@ -46,5 +46,6 @@ Review of the agent work: preview, revisions, structural changes, policy finding
 - Keep the transcript in one centred column (about 42rem) so prose, tool calls and diffs share one reading line.
 - Questions the agent asks inline use ChoiceGroup layout="answer"; approvals use AgentRequest, not a dialog.
 - Hide the side panels at narrow widths before shrinking the transcript.
+- Spatial profile (Product/Agent): T5 turns 32-48px, T4 panes 24px, T3 message padding 24px / inner 16px, T0 lockup 4px; cap prose at measure-prose (68ch).
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.

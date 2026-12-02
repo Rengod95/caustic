@@ -29,7 +29,7 @@ The default value is marked with *.
 - `variant`: solid*, subtle. Look of the surface; both use the surface fill. solid (default) = the plain fill. subtle = the same fill with a 1px inside edge (border). Structure (attached, shadow) is not a variant.
 - `attached`: true, false*.
 - `radius`: none, xs, sm, md, lg, xl. Corner radius. Default md when floating and none when attached. A value sets every corner to that radius token.
-- `shadow`: none, sm, md, lg. Height shadow, as on Card. Default md when floating and none when attached; an explicit value applies to either.
+- `shadow`: none*, sm, md, lg. Height shadow, as on Card. Default md when floating and none when attached; an explicit value applies to either.
 - `dividers`: true*, false.
 - `size`: xs, sm, md*, lg.
 

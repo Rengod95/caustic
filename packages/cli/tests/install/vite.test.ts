@@ -64,16 +64,20 @@ void describe('empty Vite app', () => {
     dirs.push(app);
     const packs = tempApp('packs');
     dirs.push(packs);
-    for (const pkg of ['tokens', 'react'])
+    for (const pkg of ['tokens', 'icons', 'react'])
       must('pnpm', ['pack', '--pack-destination', packs], join(repo, 'packages', pkg));
     const tars = readdirSync(packs)
       .filter((f) => f.endsWith('.tgz'))
       .map((f) => join(packs, f));
-    assert.equal(tars.length, 2);
+    assert.equal(tars.length, 3);
     const tokensTar = tars.find((t) => t.includes('tokens'));
+    const iconsTar = tars.find((t) => t.includes('icons'));
+    const overrides: Record<string, string> = {};
+    if (tokensTar) overrides['@caustic-ui/tokens'] = `file:${tokensTar}`;
+    if (iconsTar) overrides['@caustic-ui/icons'] = `file:${iconsTar}`;
     scaffoldVite(app, {
       alias: false,
-      overrides: tokensTar ? { '@caustic-ui/tokens': `file:${tokensTar}` } : {},
+      overrides,
     });
     installOffline(app);
     must('pnpm', ['add', '--offline', ...tars], app);

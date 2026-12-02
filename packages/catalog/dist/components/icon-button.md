@@ -27,8 +27,8 @@
 The default value is marked with *.
 
 - `tone`: neutral*, success, warning, danger, info. Status colour of the emphasis. neutral is ink / text. There is no accent or agent tone.
-- `variant`: solid, subtle, soft, outline, ghost*. Emphasis. ghost = quiet, fill-hover on hover; subtle = the soft face with a 1px tone edge (neutral border); soft = the kind-tile face: the category face of the tone with its ink (success green, warning yellow, danger coral, info blue; neutral surface-muted with text-secondary); outline = a 1px tone edge (neutral border-strong); solid = the category fill with its on colour (neutral = ink, the send button). Hover and pressed are the fill-hover and fill-pressed overlays. A toggle that is on inverts in every variant.
-- `radius`: none, xs, sm, md, lg, xl, full. Corner radius token. Unset keeps the size radius (xs sm, the others md); full is the circle.
+- `variant`: solid, soft, ghost*. Emphasis. ghost = quiet, fill-hover on hover (default); soft = matte surface-muted / category face with its ink; solid = ink action (neutral) or category fill with its on colour. A toggle that is on inverts in every variant.
+- `radius`: none, xs, sm, md, lg, xl, full*. Corner radius token. Defaults to full (circle); pass sm or md for a squircle override.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `IconButton`
@@ -121,7 +121,7 @@ More examples: Info help; Kind glyph buttons. Read them with `npx @caustic-ui/cl
 
 ## Related
 
-Used by [alert](alert.md), [breadcrumb](breadcrumb.md), [button-group](button-group.md), [calendar](calendar.md), [color-picker](color-picker.md), [composer](composer.md), [copy-line](copy-line.md), [corner-radius](corner-radius.md), [dialog](dialog.md), [file-upload](file-upload.md), [gradient-editor](gradient-editor.md), [grid-tracks](grid-tracks.md), [inspector-bindings](inspector-bindings.md), [list](list.md), [list-description](list-description.md), [message](message.md), [nav-list](nav-list.md), [paint-well](paint-well.md), [popover](popover.md), [position-size](position-size.md), [property-stack](property-stack.md), [side-panel](side-panel.md), [stack-row](stack-row.md), [stroke-editor](stroke-editor.md), [toast](toast.md).
+Used by [alert](alert.md), [app-shell](app-shell.md), [breadcrumb](breadcrumb.md), [button-group](button-group.md), [calendar](calendar.md), [color-picker](color-picker.md), [composer](composer.md), [copy-line](copy-line.md), [corner-radius](corner-radius.md), [dialog](dialog.md), [file-upload](file-upload.md), [gradient-editor](gradient-editor.md), [grid-tracks](grid-tracks.md), [inspector-bindings](inspector-bindings.md), [list](list.md), [list-description](list-description.md), [message](message.md), [nav-list](nav-list.md), [paint-well](paint-well.md), [popover](popover.md), [position-size](position-size.md), [property-stack](property-stack.md), [scroll-rail](scroll-rail.md), [side-panel](side-panel.md), [stack-row](stack-row.md), [stroke-editor](stroke-editor.md), [toast](toast.md).
 
 ## What to check
 

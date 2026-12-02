@@ -1,7 +1,7 @@
 'use client';
 import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size, Tone } from '../../lib/common-props.ts';
 import { DotOrb } from '../../icons/dot-orb.tsx';
 import {
   categoryKey,
@@ -17,6 +17,7 @@ import {
   badgeTokenVariants,
   badgeSwatchVariants,
   badgeVariants,
+  type BadgeVariant,
 } from './badge.variants.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
@@ -25,8 +26,8 @@ export interface BadgeProps extends ComponentProps<'span'> {
   tone?: Tone | 'category';
   /** The hue of tone category: 1 to 9 (1 green … 9 pink), or a kind: inject cobalt, hook yellow, drive purple, tool green, block neutral. Unset is blue. Ignored unless tone is category. */
   category?: CategoryIndex | CategoryKind;
-  /** Emphasis: soft (default) tinted fill, subtle (the same fill with a 1px tone edge), solid fill, outline edge or ghost text. */
-  variant?: Variant;
+  /** Emphasis: soft (default) tinted fill, outline hairline edge, or solid fill. */
+  variant?: BadgeVariant;
   /** Corner radius: full (pill) by default, xs is the square tag. Mono and lead default to sm. */
   radius?: Radius;
   /** Height and type: xs 18, sm 20 (default), md 24, lg 28. */
@@ -64,7 +65,7 @@ export function Badge({
   ...props
 }: BadgeProps): JSX.Element {
   const tone: Tone | 'category' = toneProp ?? 'neutral';
-  const variant: Variant = variantProp ?? 'soft';
+  const variant: BadgeVariant = variantProp ?? 'soft';
   const sz = size ?? 'xs';
   const hasLead = present(lead);
   // The token and lead forms keep their own sm corner unless a radius is given.

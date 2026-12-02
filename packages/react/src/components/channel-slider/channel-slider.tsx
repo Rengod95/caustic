@@ -2,7 +2,8 @@
 import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import type { Size, Variant } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
+import type { SegmentedControlVariant } from '../segmented-control/segmented-control.variants.ts';
 import { clamp, parseHex, rgbToHex, type Rgb } from '../../lib/color-math.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { hexInputClass, useHexInput } from '../../hooks/use-hex-input.ts';
@@ -45,8 +46,8 @@ export interface ChannelSliderProps extends Omit<
   /** Footnote under the rows. */
   note?: ReactNode;
   disabled?: boolean;
-  /** Emphasis of the space switch: solid (default), soft, outline or ghost. */
-  variant?: Exclude<Variant, 'subtle'>;
+  /** Emphasis of the space switch: solid (default) or ghost. */
+  variant?: SegmentedControlVariant;
   /** Swatch, readout and row size: xs, sm, md (default) or lg. */
   size?: Exclude<Size, 'xl'>;
 }
@@ -342,7 +343,7 @@ export function ChannelSlider({
               aria-label="Hex"
               prefix="#"
               size="xs"
-              variant="soft"
+              variant="outline"
               disabled={disabled}
               containerClassName="min-w-0 flex-1"
               className={hexInputClass}

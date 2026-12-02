@@ -12,13 +12,13 @@ type EmptyStateVariantAxes = {
 // description) and the actions. The one variant axis is the region's outline: plain (default: no outline,
 // no fill) or dashed. The icon is a bare glyph (no tile); tone colours it.
 export const emptyStateVariants: VariantFn<EmptyStateVariantAxes> = cva(
-  'animate-enter grid w-full justify-items-center px-16 text-center',
+  'animate-enter grid w-full justify-items-center text-center',
   {
     variants: {
-      // plain = no outline or fill (default); dashed = 1px dashed border-strong outline inside the edge.
+      // plain = no outline or fill (default); dashed = 1px dashed border outline inside the edge.
       variant: {
         plain: '',
-        dashed: 'outline-1 -outline-offset-1 outline-dashed outline-border-strong',
+        dashed: 'outline-1 -outline-offset-1 outline-dashed outline-border',
       },
       radius: radiusClass,
       // Padding and the gap between the groups (mark, text, actions) step with the size; md is the empty page, sm an empty
@@ -26,10 +26,10 @@ export const emptyStateVariants: VariantFn<EmptyStateVariantAxes> = cva(
       size: { xs: '', sm: '', md: '', lg: '' },
     },
     compoundVariants: [
-      { size: 'xs', className: 'gap-8 px-12 py-12' },
-      { size: 'sm', className: 'gap-12 py-20' },
-      { size: 'md', className: 'gap-16 py-28' },
-      { size: 'lg', className: 'gap-20 py-40' },
+      { size: 'xs', className: 'gap-12 p-16' },
+      { size: 'sm', className: 'gap-12 p-24' },
+      { size: 'md', className: 'gap-16 p-32' },
+      { size: 'lg', className: 'gap-24 px-32 py-48' },
     ],
     defaultVariants: { variant: 'plain', radius: 'md', size: 'md' },
   },
@@ -37,16 +37,16 @@ export const emptyStateVariants: VariantFn<EmptyStateVariantAxes> = cva(
 
 type EmptyStateIconVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; tone?: Tone };
 
-// The icon: a bare glyph, no tile or fill behind it. icon-md at xs, icon-lg at sm, icon-xl at md and lg. The tone colours it.
+// The icon sits in a quiet matte frame; tone colours the glyph.
 export const emptyStateIcon: VariantFn<EmptyStateIconVariantAxes> = cva(
-  'inline-flex flex-none items-center justify-center',
+  'inline-flex flex-none items-center justify-center rounded-lg border border-border-subtle bg-surface-muted',
   {
     variants: {
       size: {
-        xs: 'size-icon-md [&_svg]:size-icon-md',
-        sm: 'size-icon-lg [&_svg]:size-icon-lg',
-        md: 'size-icon-xl [&_svg]:size-icon-xl',
-        lg: 'size-icon-xl [&_svg]:size-icon-xl',
+        xs: 'size-32 [&_svg]:size-icon-sm',
+        sm: 'size-40 [&_svg]:size-icon-md',
+        md: 'size-48 [&_svg]:size-icon-lg',
+        lg: 'size-56 [&_svg]:size-icon-xl',
       },
       tone: {
         neutral: 'text-text-secondary',
@@ -62,31 +62,31 @@ export const emptyStateIcon: VariantFn<EmptyStateIconVariantAxes> = cva(
 
 type EmptyStateTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-/** The title: sans in the root ink. md is one step up from title-sm; lg follows; xs keeps the list step. */
-export const emptyStateTitle: VariantFn<EmptyStateTitleVariantAxes> = cva('text-text', {
+/** The title: sans in the root ink. Calm medium/normal weights override the bold default of <b>. */
+export const emptyStateTitle: VariantFn<EmptyStateTitleVariantAxes> = cva('text-balance text-text', {
   variants: {
     size: {
       xs: 'text-body font-medium',
-      sm: 'text-title-sm',
-      md: 'text-title-sm',
-      lg: 'text-title-lg',
+      sm: 'text-title-sm font-medium',
+      md: 'text-title-sm font-medium',
+      lg: 'text-title-lg font-normal',
     },
   },
   defaultVariants: { size: 'md' },
 });
 
-/** Reason and next step: secondary body text at 40ch. */
+/** Reason and next step: secondary body text at measure-narrow (45ch). */
 export const emptyStateDescription: StaticVariantFn = cva(
-  'm-0 max-w-[40ch] text-body text-text-secondary',
+  'm-0 max-w-measure-narrow text-body text-pretty text-text-secondary',
 );
 
 type EmptyStateTextVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-/** Title and description: one group, tighter than the gap between the groups. */
+/** Title and description: one group, tightly locked (Law 4) so tone separates hierarchy before space. */
 export const emptyStateText: VariantFn<EmptyStateTextVariantAxes> = cva(
   'grid justify-items-center',
   {
-    variants: { size: { xs: 'gap-2', sm: 'gap-4', md: 'gap-4', lg: 'gap-6' } },
+    variants: { size: { xs: 'gap-4', sm: 'gap-4', md: 'gap-4', lg: 'gap-8' } },
     defaultVariants: { size: 'md' },
   },
 );
@@ -99,7 +99,7 @@ export const emptyStateMedia: VariantFn<EmptyStateMediaVariantAxes> = cva(
   {
     variants: {
       size: {
-        xs: 'gap-6 [&_img]:max-h-control-md [&_svg]:size-icon-md',
+        xs: 'gap-4 [&_img]:max-h-control-md [&_svg]:size-icon-md',
         sm: 'gap-8 [&_img]:max-h-control-lg [&_svg]:size-icon-lg',
         md: 'gap-8 [&_img]:max-h-control-2xl [&_svg]:size-icon-xl',
         lg: 'gap-12 [&_img]:max-h-control-2xl [&_svg]:size-icon-xl',

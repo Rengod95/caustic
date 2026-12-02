@@ -16,7 +16,7 @@ type SeparatorVariantAxes = {
 //            (border.strong)
 //   size     line thickness (xs 0.5px, sm and md 1px, lg 2px) and the label type and gap
 //   spacing  the space kept on both sides across the line (above and below a horizontal rule, left and right of a vertical one):
-//            none 0, xs 4, sm 8, md 12, lg 16, xl 24
+//            none 0, xs 4, sm 8, md 16, lg 24, xl 32 (Polar canonical steps, 1:1 symmetric)
 export const separatorVariants: VariantFn<SeparatorVariantAxes> = cva('shrink-0', {
   variants: {
     orientation: {
@@ -38,7 +38,7 @@ export const separatorVariants: VariantFn<SeparatorVariantAxes> = cva('shrink-0'
     { orientation: 'vertical', size: 'xs', className: 'w-[0.5px]' },
     { orientation: 'vertical', size: ['sm', 'md'], className: 'w-px' },
     { orientation: 'vertical', size: 'lg', className: 'w-2' },
-    { labeled: true, size: 'xs', className: 'gap-6 text-caption font-medium' },
+    { labeled: true, size: 'xs', className: 'gap-4 text-caption font-medium' },
     { labeled: true, size: 'sm', className: 'gap-8 text-caption' },
     { labeled: true, size: 'md', className: 'gap-12 text-small font-medium' },
     { labeled: true, size: 'lg', className: 'gap-16 text-body' },
@@ -47,14 +47,14 @@ export const separatorVariants: VariantFn<SeparatorVariantAxes> = cva('shrink-0'
     { labeled: false, variant: 'outline', className: 'bg-border-strong' },
     { orientation: 'horizontal', spacing: 'xs', className: 'my-4' },
     { orientation: 'horizontal', spacing: 'sm', className: 'my-8' },
-    { orientation: 'horizontal', spacing: 'md', className: 'my-12' },
-    { orientation: 'horizontal', spacing: 'lg', className: 'my-16' },
-    { orientation: 'horizontal', spacing: 'xl', className: 'my-24' },
+    { orientation: 'horizontal', spacing: 'md', className: 'my-16' },
+    { orientation: 'horizontal', spacing: 'lg', className: 'my-24' },
+    { orientation: 'horizontal', spacing: 'xl', className: 'my-32' },
     { orientation: 'vertical', spacing: 'xs', className: 'mx-4' },
     { orientation: 'vertical', spacing: 'sm', className: 'mx-8' },
-    { orientation: 'vertical', spacing: 'md', className: 'mx-12' },
-    { orientation: 'vertical', spacing: 'lg', className: 'mx-16' },
-    { orientation: 'vertical', spacing: 'xl', className: 'mx-24' },
+    { orientation: 'vertical', spacing: 'md', className: 'mx-16' },
+    { orientation: 'vertical', spacing: 'lg', className: 'mx-24' },
+    { orientation: 'vertical', spacing: 'xl', className: 'mx-32' },
   ],
   defaultVariants: {
     orientation: 'horizontal',
@@ -79,8 +79,5 @@ export const separatorLineVariants: VariantFn<SeparatorLineVariantAxes> = cva('f
   defaultVariants: { variant: 'solid', size: 'md' },
 });
 
-/** The label reads as a section heading (owner 2026-10-28, proposal A): uppercase with the caption tracking, like a
- *  SectionHeader eyebrow; the size keeps its type step and the root's text.tertiary. */
-export const separatorLabelVariants: StaticVariantFn = cva(
-  'uppercase tracking-[var(--cs-text-caption-tracking)]',
-);
+/** The label reads as a section kicker: uppercase with widened Latin kicker tracking (0em in Korean via tracking-kicker). */
+export const separatorLabelVariants: StaticVariantFn = cva('uppercase tracking-kicker');

@@ -1,11 +1,5 @@
 import { cva } from 'class-variance-authority';
-import {
-  radiusClass,
-  shadowClass,
-  subtleEdgeClass,
-  type Radius,
-  type Shadow,
-} from '../../lib/common-props.ts';
+import { radiusClass, shadowClass, type Radius, type Shadow } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
 /** Density of the header and footer. */
@@ -47,13 +41,15 @@ export const sidePanelVariants: VariantFn<SidePanelVariantAxes> = cva(
       shadow: shadowClass,
     },
     compoundVariants: [
-      // Floating subtle: a 1px inside edge (neutral: border).
-      { variant: 'subtle', attached: false, className: subtleEdgeClass.neutral },
+      // Resting solid panel: whisper-quiet 1px inside hairline when flat (shadow none).
+      { variant: 'solid', attached: false, shadow: 'none', className: 'shadow-edge' },
+      // Floating subtle: a 1px inside subtle edge.
+      { variant: 'subtle', attached: false, className: 'inset-ring inset-ring-border-subtle' },
       // Attached: the hairline on the edge that faces the stage.
-      { attached: true, placement: 'start', className: 'border-r border-border' },
-      { attached: true, placement: 'end', className: 'border-l border-border' },
+      { attached: true, placement: 'start', className: 'border-r border-border-subtle' },
+      { attached: true, placement: 'end', className: 'border-l border-border-subtle' },
     ],
-    defaultVariants: { placement: 'start', variant: 'solid', attached: false },
+    defaultVariants: { placement: 'start', variant: 'solid', attached: false, shadow: 'none' },
   },
 );
 
@@ -64,15 +60,15 @@ type SidePanelHeaderVariantAxes = { dividers?: boolean; size?: 'xs' | 'sm' | 'md
  * dividers only once the body has scrolled, so the hairline never doubles a first row's own line at rest.
  */
 export const sidePanelHeaderVariants: VariantFn<SidePanelHeaderVariantAxes> = cva(
-  'group/side-panel-header flex flex-none items-center gap-8 border-b px-inset-regular-x transition-colors duration-quick ease-standard',
+  'group/side-panel-header flex flex-none items-center gap-16 border-b px-panel transition-colors duration-quick ease-standard',
   {
     variants: {
       dividers: { true: 'border-border-subtle', false: 'border-transparent' },
       size: {
-        xs: 'min-h-control-lg py-4',
-        sm: 'min-h-control-xl py-6',
-        md: 'min-h-control-2xl py-8',
-        lg: 'min-h-control-2xl py-10',
+        xs: 'min-h-control-lg py-8',
+        sm: 'min-h-control-xl py-12',
+        md: 'min-h-control-2xl py-16',
+        lg: 'min-h-56 py-24',
       },
     },
     defaultVariants: { dividers: true, size: 'md' },
@@ -82,14 +78,14 @@ export const sidePanelHeaderVariants: VariantFn<SidePanelHeaderVariantAxes> = cv
 type SidePanelTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const sidePanelTitleVariants: VariantFn<SidePanelTitleVariantAxes> = cva(
-  'min-w-0 flex-1 truncate font-ui text-text',
+  'min-w-0 flex-1 truncate font-ui text-balance text-text',
   {
     variants: {
       size: {
         xs: 'text-body font-medium',
         sm: 'text-body font-medium',
-        md: 'text-title-sm',
-        lg: 'text-title-sm',
+        md: 'text-title-sm font-medium',
+        lg: 'text-title font-normal',
       },
     },
     defaultVariants: { size: 'md' },
@@ -99,11 +95,11 @@ export const sidePanelTitleVariants: VariantFn<SidePanelTitleVariantAxes> = cva(
 type SidePanelFooterVariantAxes = { dividers?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const sidePanelFooterVariants: VariantFn<SidePanelFooterVariantAxes> = cva(
-  'flex flex-none items-center gap-8 border-t px-inset-regular-x',
+  'flex flex-none items-center gap-12 border-t px-panel',
   {
     variants: {
       dividers: { true: 'border-border-subtle', false: 'border-transparent' },
-      size: { xs: 'py-6', sm: 'py-8', md: 'py-12', lg: 'py-14' },
+      size: { xs: 'py-8', sm: 'py-12', md: 'py-16', lg: 'py-24' },
     },
     defaultVariants: { dividers: true, size: 'md' },
   },

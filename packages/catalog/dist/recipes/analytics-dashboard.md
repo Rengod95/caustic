@@ -61,5 +61,6 @@ Recent activity by people and the agent, paged, beside a card that is still load
 - One primary action in the page header; the other header and toolbar actions stay outline or ghost.
 - Filters reset the table to page one and offer a way to clear them all.
 - Show loading with Skeleton in the final layout, not a spinner over the page.
+- Spatial profile (Product): T5 sections 48px, T4 card grids 24px, T3 cards 24px / inner 16px, T0 lockup 4px; Bento KPI trays keep 4px bezel and 4px gap.
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.

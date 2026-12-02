@@ -109,6 +109,7 @@ const options = (
 type Props = Record<string, unknown> & {
   selectionMode?: 'none' | 'single' | 'multiple';
   reorderable?: boolean;
+  addRow?: boolean;
   rowActions?: 'none' | 'hover' | 'swipe';
   tint?: ListRowProps['tint'];
   dragging?: boolean;
@@ -128,6 +129,7 @@ export const fixture: Fixture = defineFixture({
     const {
       selectionMode = 'none',
       reorderable = false,
+      addRow = false,
       rowActions = 'none',
       tint,
       dragging,
@@ -231,7 +233,7 @@ export const fixture: Fixture = defineFixture({
         </List>
       );
     }
-    if (rest.variant === 'opaque') {
+    if (addRow) {
       return (
         <List heading="Variant axes" headingEnd={options} {...rest}>
           {axes}
@@ -263,7 +265,7 @@ export const fixture: Fixture = defineFixture({
             leading={<Avatar name="Mina Kang" color="coral" size="lg" />}
             title="Mina Kang"
             description="Editing Pricing"
-            end={<Switch size="sm" defaultChecked aria-label="Notify Mina" />}
+            end={<Switch defaultChecked aria-label="Notify Mina" />}
           />
         </List>
         <ListGroupFooter>Changes apply to the whole workspace.</ListGroupFooter>
@@ -492,15 +494,15 @@ export const fixture: Fixture = defineFixture({
         </List>
       </div>
     ),
-    // ── Former AppendList (variant opaque + ListAddRow)
+    // ── Collection with add row (ListAddRow)
     'append-list': () => (
-      <List variant="opaque" heading="Variant axes" headingEnd={options}>
+      <List rowSize="xs" heading="Variant axes" headingEnd={options}>
         {axes}
         <ListAddRow>Add axis</ListAddRow>
       </List>
     ),
     'append-list-heading-band': () => (
-      <List variant="opaque" headingBand heading="Variant axes" headingEnd={options}>
+      <List rowSize="xs" headingBand heading="Variant axes" headingEnd={options}>
         {axes}
         <ListAddRow>Add axis</ListAddRow>
       </List>

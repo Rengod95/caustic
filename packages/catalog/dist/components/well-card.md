@@ -12,7 +12,7 @@
 ## When to use
 
 - Title and meta go in WellCardHeader, the content in one WellCardPanel, notes in WellCardFooter.
-- The shell is the surface and the panel the sunken face by default; variant soft swaps them, outline draws an edge on the shell. Use flush on the panel for rows.
+- The outer shell is a recessed bg-bg-sunken bezel framing a matte bg-surface inner panel; outline makes the shell transparent. Use flush on the panel for rows.
 - Often placed with [card](card.md), [badge](badge.md), [icon-button](icon-button.md), [progress](progress.md).
 
 ## When not to use
@@ -24,9 +24,9 @@
 
 The default value is marked with *.
 
-- `variant`: surface*, soft, outline. The faces. surface: the shell is the surface with the 1px inside line, the panel is surface-muted with no border. soft: the shell is surface-muted without an edge, the panel is the surface. outline: no shell fill, a 1px edge (border) on the shell, the panel is surface-muted.
-- `radius`: none, xs, sm, md*, lg, xl. Shell corner radius by radius token. The panel radius follows (shell radius less the bezel, never below 0).
-- `shadow`: none*, sm, md, lg. Shell elevation. An elevation replaces the resting line of the surface variant (one depth cue).
+- `variant`: surface*, outline. Shell appearance: surface (default) is a recessed bg-bg-sunken double-bezel shell with border-border-subtle framing a matte bg-surface panel; outline is a transparent shell with border-border-subtle framing the matte panel.
+- `radius`: none, xs, sm, md, lg*, xl. Shell corner radius by radius token (lg default). The panel radius follows concentrically (shell radius less the bezel, never below 0).
+- `shadow`: none*, sm, md, lg. Shell elevation.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `WellCard`
@@ -104,7 +104,6 @@ function Usage(props: WellCardProps) {
 
 <div className={gridTwo}>
   <Usage variant="surface" />
-  <Usage variant="soft" />
   <Usage variant="outline" />
 </div>
 ```

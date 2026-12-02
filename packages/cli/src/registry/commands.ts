@@ -16,12 +16,25 @@ import {
 import { fileBytes, RegistryFormatError, sha256, type RegistryItem } from './item.ts';
 import { rewriteImports, unifiedDiff } from './rewrite.ts';
 import { openRegistry, RegistryUnavailableError, type RegistrySource } from './source.ts';
+import {
+  clearAuth,
+  maskToken,
+  readAuth,
+  resolveAuthToken,
+  resolveProRegistry,
+  writeAuth,
+} from './auth.ts';
 import { run } from '../run.ts';
 
 export const REGISTRY_COMMANDS = {
   add: { bools: ['force', 'install'], values: ['cwd', 'registry'] },
   diff: { bools: [], values: ['cwd', 'registry'] },
   update: { bools: ['force', 'dry-run', 'install'], values: ['cwd', 'registry'] },
+} as const;
+
+export const AUTH_COMMANDS = {
+  login: { bools: [], values: ['registry'] },
+  logout: { bools: [], values: [] },
 } as const;
 
 /** Extra init flags for caustic.json (init itself lives in cli.ts because it also installs the skill). */
@@ -113,15 +126,38 @@ export async function initProject(p: Parsed, cwd: string): Promise<InitResult> {
 
 // ---- shared ----
 
-type Context = { cwd: string; config: CausticConfig; source: RegistrySource; asJson: boolean };
+type Context = {
+  cwd: string;
+  config: CausticConfig;
+  source: RegistrySource;
+  proSource: () => RegistrySource;
+  asJson: boolean;
+};
+
+function resolveLocation(cwd: string, raw: string): string {
+  return /^(https?|file):/.test(raw) || isAbsolute(raw) ? raw : resolve(cwd, raw);
+}
 
 function context(p: Parsed): Context {
   const cwd = resolve(str(p.flags.cwd) ?? '.');
   const config = readConfig(cwd);
-  const location = str(p.flags.registry) ?? process.env.CAUSTIC_REGISTRY ?? config.registry;
-  const resolved =
-    /^(https?|file):/.test(location) || isAbsolute(location) ? location : resolve(cwd, location);
-  return { cwd, config, source: openRegistry(resolved), asJson: Boolean(p.flags.json) };
+  const token = resolveAuthToken();
+  const explicitRegistry = str(p.flags.registry);
+  const location = explicitRegistry ?? process.env.CAUSTIC_REGISTRY ?? config.registry;
+  let cachedPro: RegistrySource | undefined;
+  return {
+    cwd,
+    config,
+    source: openRegistry(resolveLocation(cwd, location), { token }),
+    proSource: () => {
+      if (!cachedPro) {
+        const proLoc = resolveProRegistry(explicitRegistry);
+        cachedPro = openRegistry(resolveLocation(cwd, proLoc), { token: resolveAuthToken() });
+      }
+      return cachedPro;
+    },
+    asJson: Boolean(p.flags.json),
+  };
 }
 
 type Materialized = { path: string; abs: string; bytes: Buffer; hash: string };
@@ -138,6 +174,16 @@ function materialize(ctx: Context, item: RegistryItem): Materialized[] {
   });
 }
 
+const PRO_PREFIX = 'pro/';
+const isProId = (id: string) => id.startsWith(PRO_PREFIX);
+const bareProId = (id: string) => id.slice(PRO_PREFIX.length);
+
+async function fetchInstalledItem(ctx: Context, id: string): Promise<RegistryItem> {
+  if (!isProId(id)) return ctx.source.item(id);
+  const item = await ctx.proSource().item(bareProId(id));
+  return { ...item, id };
+}
+
 /** The ids to install, dependencies first. Ids already in `skip` (installed) are not visited again. */
 async function resolveItems(
   ctx: Context,
@@ -146,17 +192,57 @@ async function resolveItems(
 ): Promise<RegistryItem[]> {
   const seen = new Set<string>();
   const order: RegistryItem[] = [];
-  const known = (await ctx.source.index()).items.map((i) => i.id);
-  const visit = async (id: string, requested: boolean): Promise<void> => {
-    if (seen.has(id) || (!requested && skip.has(id))) return;
-    seen.add(id);
-    if (!known.includes(id))
-      throw new UsageError(`unknown registry item "${id}"`, closest(id, known));
-    const item = await ctx.source.item(id);
-    await eachSequentially(item.registryDependencies, (dep) => visit(dep, false));
-    order.push(item);
+  let coreKnown: string[] | undefined;
+  let proKnown: string[] | undefined;
+
+  const ensureCoreKnown = async (): Promise<string[]> => {
+    if (!coreKnown) coreKnown = (await ctx.source.index()).items.map((i) => i.id);
+    return coreKnown;
   };
-  await eachSequentially(ids, (id) => visit(id, true));
+  const ensureProKnown = async (): Promise<string[]> => {
+    if (!proKnown) proKnown = (await ctx.proSource().index()).items.map((i) => i.id);
+    return proKnown;
+  };
+
+  const visit = async (id: string, requested: boolean, fromPro: boolean): Promise<void> => {
+    let resolvedKey = id;
+    let fetchFromPro = false;
+    let bareId = id;
+
+    if (isProId(id)) {
+      fetchFromPro = true;
+      bareId = bareProId(id);
+      const known = await ensureProKnown();
+      if (!known.includes(bareId))
+        throw new UsageError(
+          `unknown Pro registry item "${id}"`,
+          closest(bareId, known).map((k) => `${PRO_PREFIX}${k}`),
+        );
+    } else if (fromPro) {
+      const pKnown = await ensureProKnown();
+      if (pKnown.includes(id)) {
+        fetchFromPro = true;
+        resolvedKey = `${PRO_PREFIX}${id}`;
+      } else {
+        const cKnown = await ensureCoreKnown();
+        if (!cKnown.includes(id))
+          throw new UsageError(`unknown registry item "${id}"`, closest(id, cKnown));
+      }
+    } else {
+      const cKnown = await ensureCoreKnown();
+      if (!cKnown.includes(id))
+        throw new UsageError(`unknown registry item "${id}"`, closest(id, cKnown));
+    }
+
+    if (seen.has(resolvedKey) || (!requested && skip.has(resolvedKey))) return;
+    seen.add(resolvedKey);
+
+    const item = fetchFromPro ? await ctx.proSource().item(bareId) : await ctx.source.item(bareId);
+    await eachSequentially(item.registryDependencies, (dep) => visit(dep, false, fetchFromPro));
+    order.push(fetchFromPro ? { ...item, id: resolvedKey } : item);
+  };
+
+  await eachSequentially(ids, (id) => visit(id, true, isProId(id)));
   return order;
 }
 
@@ -403,7 +489,7 @@ async function diffCommand(p: Parsed): Promise<number> {
   const lines: string[] = [];
   const report: { id: string; path: string; state: FileState }[] = [];
   const ids = targets(ctx, p);
-  const fetched = await mapSequentially(ids, (id) => ctx.source.item(id));
+  const fetched = await mapSequentially(ids, (id) => fetchInstalledItem(ctx, id));
   for (const [n, id] of ids.entries()) {
     const item = fetched[n];
     if (!item) throw new Error(`registry item "${id}" was not fetched`);
@@ -502,6 +588,38 @@ async function updateCommand(p: Parsed): Promise<number> {
   if (ctx.asJson) json({ ...result, packages: missing });
   else out(lines.length ? lines : ['everything is up to date']);
   return result.refused.length ? 1 : 0;
+}
+
+export function authCommand(name: 'login' | 'logout', p: Parsed): number {
+  const asJson = Boolean(p.flags.json);
+  if (name === 'logout') {
+    const removed = clearAuth();
+    if (asJson) json({ removed });
+    else out([removed ? 'removed saved Caustic Pro credentials' : 'no saved credentials found']);
+    return 0;
+  }
+
+  const key = (p.positionals[0] ?? process.env.CAUSTIC_LICENSE_KEY ?? '').trim();
+  if (!key) {
+    throw new UsageError(
+      `usage: ${run('login <license-key> [--registry url]')} (or set CAUSTIC_LICENSE_KEY)`,
+    );
+  }
+
+  const existing = readAuth();
+  const proRegistry = str(p.flags.registry)?.trim() ?? existing.proRegistry;
+  const path = writeAuth({ token: key, proRegistry });
+  const activeRegistry = resolveProRegistry(proRegistry);
+  const masked = maskToken(key);
+  if (asJson) json({ path, token: masked, proRegistry: activeRegistry });
+  else {
+    out([
+      `saved license key (${masked}) to ${path}`,
+      `pro registry: ${activeRegistry}`,
+      `next: ${run('add pro/<block-id>')}`,
+    ]);
+  }
+  return 0;
 }
 
 // ---- dispatch ----

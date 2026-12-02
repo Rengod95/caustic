@@ -25,7 +25,7 @@ function Sample(props: Partial<GridTracksProps>) {
         autoLabel="Auto"
         footer={
           <Button
-            variant="outline"
+            variant="soft"
             size="sm"
             iconStart={<Plus />}
             className="w-full"

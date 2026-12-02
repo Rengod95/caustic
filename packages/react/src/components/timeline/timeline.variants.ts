@@ -15,7 +15,7 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 /** Soft face (surface-muted, as Alert soft). */
 const SOFT_FACE = 'bg-surface-muted';
 /** A 1px inside edge (outline). */
-const EDGE = 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]';
+const EDGE = 'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
 /** The 1.5px ring of the selected node (outline), ink. */
 const RING = 'shadow-[inset_0_0_0_1.5px_var(--cs-color-text)]';
 
@@ -50,28 +50,28 @@ export const timelineRowVariants: VariantFn<TimelineRowVariantAxes> = cva(
         solid:
           'aria-selected:selected aria-selected:hover:bg-surface-inverse aria-selected:[--row-sub:var(--cs-color-text-inverse-secondary)]',
         subtle:
-          'aria-selected:bg-surface-muted aria-selected:hover:bg-surface-muted aria-selected:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+          'aria-selected:bg-surface-muted aria-selected:hover:bg-surface-muted aria-selected:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
         soft: 'aria-selected:bg-surface-muted aria-selected:hover:bg-surface-muted',
         outline:
-          'aria-selected:bg-transparent aria-selected:hover:bg-transparent aria-selected:shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
+          'aria-selected:bg-transparent aria-selected:hover:bg-transparent aria-selected:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
         ghost: 'aria-selected:bg-fill-selected aria-selected:hover:bg-fill-selected',
       },
-      // A little block padding so the two text lines do not touch the row edge: md 40 → 44.
+      // Comfortable vertical rhythm so two-line rows breathe cleanly (md 44, lg 48).
       size: {
-        xs: 'min-h-control-md py-2',
+        xs: 'min-h-control-md py-4',
         sm: 'min-h-control-lg py-4',
-        md: 'min-h-control-xl py-4',
-        lg: 'min-h-control-2xl py-6',
+        md: 'min-h-field-lg py-8',
+        lg: 'min-h-control-2xl py-8',
       },
     },
     defaultVariants: { variant: 'solid', size: 'md', rise: true },
   },
 );
 
-/** The spine of a row: 1px border-strong through the node centre (8px inset + half the 22px cell), half the item gap past each row edge to
+/** The spine of a row: 1px border through the node centre (8px inset + half the 22px cell), half the item gap past each row edge to
  *  bridge the row gap; the first row starts at its middle and the last ends at its middle. */
 export const timelineRowSpineVariants: StaticVariantFn = cva(
-  'absolute -top-[calc(var(--timeline-gap)/2)] -bottom-[calc(var(--timeline-gap)/2)] left-[calc(var(--spacing)*19)] w-px -translate-x-1/2 bg-border-strong group-first:top-1/2 group-last:bottom-1/2',
+  'absolute -top-[calc(var(--timeline-gap)/2)] -bottom-[calc(var(--timeline-gap)/2)] left-[calc(var(--spacing)*19)] w-px -translate-x-1/2 bg-border group-first:top-1/2 group-last:bottom-1/2',
 );
 
 export const timelineRowNodeVariants: StaticVariantFn = cva('grid h-full place-items-center');
@@ -79,7 +79,7 @@ export const timelineRowNodeVariants: StaticVariantFn = cva('grid h-full place-i
 type TimelineRowTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const timelineRowTitleVariants: VariantFn<TimelineRowTitleVariantAxes> = cva(
-  'block truncate font-ui font-medium text-text',
+  'block truncate font-ui font-medium text-balance text-text',
   {
     variants: { size: { xs: 'text-caption', sm: 'text-small', md: 'text-body', lg: 'text-prose' } },
     defaultVariants: { size: 'md' },
@@ -89,7 +89,7 @@ type TimelineRowDetailVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // The detail and the time take --row-sub: text-tertiary, or on the inverted (solid) chosen row the inverse text at 75%.
 export const timelineRowDetailVariants: VariantFn<TimelineRowDetailVariantAxes> = cva(
-  'block font-ui font-normal text-(--row-sub) transition-colors duration-quick ease-standard',
+  'block font-ui font-normal text-pretty text-(--row-sub) transition-colors duration-quick ease-standard',
   {
     variants: {
       size: { xs: 'text-caption', sm: 'text-caption', md: 'text-small', lg: 'text-small' },
@@ -127,9 +127,9 @@ export const timelineMarkerItemVariants: VariantFn<TimelineMarkerItemVariantAxes
       rise: { true: 'animate-rise', false: '' },
       size: {
         xs: 'grid-cols-[calc(var(--spacing)*24)_1fr] gap-8',
-        sm: 'grid-cols-[calc(var(--spacing)*28)_1fr] gap-10',
+        sm: 'grid-cols-[calc(var(--spacing)*28)_1fr] gap-12',
         md: 'grid-cols-[calc(var(--spacing)*32)_1fr] gap-12',
-        lg: 'grid-cols-[calc(var(--spacing)*40)_1fr] gap-14',
+        lg: 'grid-cols-[calc(var(--spacing)*40)_1fr] gap-16',
       },
     },
     defaultVariants: { rise: true, size: 'md' },
@@ -140,7 +140,7 @@ type TimelineMarkerSpineVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The spine of a feed entry: 1px border centred under the marker, from 2px below it to 2px above the entry end; hidden on the last entry. */
 export const timelineMarkerSpineVariants: VariantFn<TimelineMarkerSpineVariantAxes> = cva(
-  'absolute bottom-2 w-[1px] bg-border group-last:hidden',
+  'absolute bottom-2 w-[1px] bg-border-subtle group-last:hidden',
   {
     variants: {
       size: {
@@ -183,7 +183,7 @@ export const timelineIconVariants: VariantFn<TimelineIconVariantAxes> = cva(
     variants: {
       variant: {
         solid: 'bg-surface-inverse text-text-inverse',
-        subtle: `${SOFT_FACE} text-text-secondary inset-ring inset-ring-border`,
+        subtle: `${SOFT_FACE} text-text-secondary inset-ring inset-ring-border-subtle`,
         soft: `${SOFT_FACE} text-text-secondary`,
         outline: `text-text-secondary ${EDGE}`,
         ghost: 'text-text-secondary',
@@ -199,21 +199,25 @@ export const timelineIconVariants: VariantFn<TimelineIconVariantAxes> = cva(
   },
 );
 
-type TimelineMarkerBodyVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
+type TimelineMarkerBodyVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg'; hasQuote?: boolean };
 
 /** Content column of a feed entry; the top padding centres the first line on the marker. */
 export const timelineMarkerBodyVariants: VariantFn<TimelineMarkerBodyVariantAxes> = cva(
-  'min-w-0 pb-[1px] font-ui text-text-secondary',
+  'grid min-w-0 pb-[1px] font-ui text-pretty text-text-secondary',
   {
     variants: {
       size: {
-        xs: 'pt-2 text-small',
+        xs: 'pt-4 text-small',
         sm: 'pt-4 text-small',
-        md: 'pt-6 text-body',
+        md: 'pt-4 text-body',
         lg: 'pt-8 text-prose',
       },
+      hasQuote: {
+        true: 'gap-8',
+        false: 'gap-4',
+      },
     },
-    defaultVariants: { size: 'md' },
+    defaultVariants: { size: 'md', hasQuote: false },
   },
 );
 
@@ -222,14 +226,14 @@ export const timelineStrongVariants: StaticVariantFn = cva('font-medium text-tex
 /** A quoted comment: a hairline card with a 2px border-strong rule inside its start edge, so it reads as quoted words. The rule is an
  *  inset shadow (no layout shift) and flips with the direction. The card is opaque surface (2.0 has no translucent faces). */
 export const timelineQuoteVariants: StaticVariantFn = cva([
-  'mt-8 rounded-md bg-surface px-12 py-10 font-ui text-body text-text',
+  'max-w-measure-body rounded-md bg-surface px-16 py-12 font-ui text-body text-pretty text-text',
   'shadow-[inset_2px_0_0_var(--cs-color-border-strong),0_0_0_1px_var(--cs-color-border-subtle)]',
   'rtl:shadow-[inset_-2px_0_0_var(--cs-color-border-strong),0_0_0_1px_var(--cs-color-border-subtle)]',
 ]);
 
 /** The time of a feed entry: on its own line under the sentence or the quote. */
 export const timelineMarkerTimeVariants: StaticVariantFn = cva(
-  'mt-2 block font-ui text-caption text-text-tertiary',
+  'block font-ui text-caption tabular-nums text-text-tertiary',
 );
 
 /* ── node layout (default) ─────────────────────────────────────────────────────────────────────────────────────────── */
@@ -243,9 +247,9 @@ export const timelineItemVariants: VariantFn<TimelineItemVariantAxes> = cva(
     variants: {
       rise: { true: 'animate-rise', false: '' },
       size: {
-        xs: 'grid-cols-[calc(var(--spacing)*14)_1fr_auto] gap-6',
+        xs: 'grid-cols-[calc(var(--spacing)*14)_1fr_auto] gap-8',
         sm: 'grid-cols-[calc(var(--spacing)*16)_1fr_auto] gap-8',
-        md: 'grid-cols-[var(--cs-size-check)_1fr_auto] gap-10',
+        md: 'grid-cols-[var(--cs-size-check)_1fr_auto] gap-12',
         lg: 'grid-cols-[calc(var(--spacing)*20)_1fr_auto] gap-12',
       },
     },
@@ -257,7 +261,7 @@ type TimelineSpineVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 /** The spine: 1px line from below the node to the row bottom, centred under the node; hidden on the last entry. */
 export const timelineSpineVariants: VariantFn<TimelineSpineVariantAxes> = cva(
-  'absolute bottom-0 left-[calc(var(--spacing)*8.5)] top-check w-[1px] bg-border group-last:hidden',
+  'absolute bottom-0 left-[calc(var(--spacing)*8.5)] top-check w-[1px] bg-border-subtle group-last:hidden',
   {
     variants: {
       size: {
@@ -312,12 +316,12 @@ export const timelineDotVariants: VariantFn<TimelineDotVariantAxes> = cva(
 );
 
 /** The node body: the item gap (--timeline-gap) is its bottom padding, so the spine runs through it. */
-export const timelineBodyVariants: StaticVariantFn = cva('min-w-0 pb-(--timeline-gap)');
+export const timelineBodyVariants: StaticVariantFn = cva('grid min-w-0 gap-4 pb-(--timeline-gap)');
 
 type TimelineTitleVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const timelineTitleVariants: VariantFn<TimelineTitleVariantAxes> = cva(
-  'block font-ui font-medium text-text',
+  'block font-ui font-medium text-balance text-text',
   {
     variants: { size: { xs: 'text-caption', sm: 'text-small', md: 'text-body', lg: 'text-prose' } },
     defaultVariants: { size: 'md' },
@@ -327,14 +331,14 @@ export const timelineTitleVariants: VariantFn<TimelineTitleVariantAxes> = cva(
 type TimelineDetailVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const timelineDetailVariants: VariantFn<TimelineDetailVariantAxes> = cva(
-  'block font-ui text-text-tertiary',
+  'block font-ui text-pretty text-text-tertiary',
   {
     variants: {
       size: {
         xs: 'text-caption',
         sm: 'text-caption',
         md: 'text-small',
-        lg: 'text-small font-medium',
+        lg: 'text-small font-normal',
       },
     },
     defaultVariants: { size: 'md' },
@@ -344,14 +348,14 @@ export const timelineDetailVariants: VariantFn<TimelineDetailVariantAxes> = cva(
 type TimelineTimeVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const timelineTimeVariants: VariantFn<TimelineTimeVariantAxes> = cva(
-  'font-ui text-text-tertiary',
+  'font-ui tabular-nums text-text-tertiary',
   {
     variants: {
       size: {
         xs: 'text-caption',
         sm: 'text-caption',
         md: 'text-small',
-        lg: 'text-small font-medium',
+        lg: 'text-small font-normal',
       },
     },
     defaultVariants: { size: 'md' },

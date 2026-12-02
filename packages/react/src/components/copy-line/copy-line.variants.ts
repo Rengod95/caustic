@@ -2,30 +2,23 @@ import { cva } from 'class-variance-authority';
 import {
   blockRadiusClass,
   radiusClass,
-  subtleEdgeClass,
   type BlockRadius,
-  type Variant,
   type Radius,
 } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
-// The copy well is a single piece of sunken or surface fill with mono text and a copy IconButton xs
-// (24px) at the end. CopyLine is one line (field family heights 32, 36, 40 and 44); CodeBlock is several lines in the same
-// well (padding 8, 10, 12 and 16). The variant is the well emphasis, with no solid: an ink well would hide the text.
-//   subtle   the sunken well with a 1px inside border (neutral: border)
-//   soft     the sunken well (bg-sunken), no edge; the default
-//   outline  the surface with a 1px inside border
-//   ghost    no face and no edge
+// The copy well holds mono text and a copy IconButton xs (24px) at the end. CopyLine is one line (field family
+// heights 32, 36, 40 and 44); CodeBlock is several lines in the same well (padding 8, 10, 12 and 16).
+//   soft   matte bg-surface command strip with a quiet border-subtle hairline; the default
+//   ghost  bare inline, no face or edge
 // radius: CopyLine takes Radius (a single piece, so full is a pill); CodeBlock takes the block set.
 
-/** The well emphasis. solid is left out: an ink well would hide the mono text. */
-export type CopyLineVariant = Exclude<Variant, 'solid'>;
+/** The well emphasis: soft (matte surface strip with subtle edge) or ghost (bare inline). */
+export type CopyLineVariant = 'soft' | 'ghost';
 
-/** The well face per variant. subtle and outline add the neutral edge below. */
+/** The well face per variant. */
 const wellFace: Record<CopyLineVariant, string> = {
-  subtle: 'bg-bg-sunken',
-  soft: 'bg-bg-sunken',
-  outline: 'bg-surface',
+  soft: 'bg-surface inset-ring inset-ring-border-subtle',
   ghost: 'bg-transparent',
 };
 
@@ -41,15 +34,14 @@ export const copyLineVariants: VariantFn<CopyLineVariantAxes> = cva(
   {
     variants: {
       size: {
-        xs: 'min-h-field-xs ps-12 pe-12',
-        sm: 'min-h-field-sm ps-12 pe-12',
-        md: 'min-h-field-md ps-12 pe-12',
-        lg: 'min-h-field-lg ps-12 pe-12',
+        xs: 'min-h-field-xs ps-12 pe-8',
+        sm: 'min-h-field-sm ps-12 pe-8',
+        md: 'min-h-field-md ps-16 pe-12',
+        lg: 'min-h-field-lg ps-16 pe-12',
       },
       variant: wellFace,
       radius: radiusClass,
     },
-    compoundVariants: [{ variant: ['subtle', 'outline'], className: subtleEdgeClass.neutral }],
     defaultVariants: { size: 'md', variant: 'soft', radius: 'md' },
   },
 );
@@ -82,7 +74,6 @@ export const codeBlockFrameVariants: VariantFn<CodeBlockFrameVariantAxes> = cva(
       variant: wellFace,
       radius: blockRadiusClass,
     },
-    compoundVariants: [{ variant: ['subtle', 'outline'], className: subtleEdgeClass.neutral }],
     defaultVariants: { variant: 'soft', radius: 'md' },
   },
 );
@@ -96,10 +87,10 @@ export const codeBlockTextVariants: VariantFn<CodeBlockTextVariantAxes> = cva(
   {
     variants: {
       size: {
-        xs: 'p-8 pe-40 text-code-sm',
-        sm: 'p-10 pe-40 text-code-sm',
-        md: 'p-12 pe-40 text-code',
-        lg: 'p-16 pe-40 text-code',
+        xs: 'p-8 pe-48 text-code-sm',
+        sm: 'p-12 pe-48 text-code-sm',
+        md: 'p-16 pe-48 text-code',
+        lg: 'p-24 pe-48 text-code',
       },
       wrap: {
         true: 'whitespace-pre-wrap break-words',

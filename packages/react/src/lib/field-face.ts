@@ -1,35 +1,29 @@
-import { subtleEdgeClass, type Variant } from './common-props.ts';
-
 // The face of a field control (input, number field, select, combobox trigger, picker trigger, textarea, tag input, number
-// stepper). One definition of the five emphasis values and the field heights; a field imports these and adds only what
+// stepper). Two emphasis tiers (outline and ghost) and the field heights; a field imports these and adds only what
 // differs (hover, readonly, padding, type size). Focus keeps the face and the edge and adds the focus ring (--cs-focus).
 
-/** The 1px border edge a field draws with an inset shadow (the hairline does not change the box size). */
-const EDGE = 'shadow-[inset_0_0_0_1px_var(--cs-color-border)]';
-const EDGE_FOCUS = 'focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
+/** Field emphasis: outline (default, matte surface with a subtle edge) or ghost (bare inline field). */
+export type FieldVariant = 'outline' | 'ghost';
 
-/** The edge ring of an outline or solid field: the resting edge, and the same edge plus the focus ring while focused. */
+/** The 1px border edge a field draws with an inset shadow (the hairline does not change the box size). */
+const EDGE =
+  'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)]';
+const EDGE_FOCUS =
+  'focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
+
+/** The edge ring of an outline field: the resting edge, and the same edge plus the focus ring while focused. */
 const fieldEdgeClass: string = `${EDGE} ${EDGE_FOCUS}`;
 
-/** Faces by emphasis. outline = surface and border edge, solid = raised surface and border edge, soft = muted fill,
- *  subtle = soft plus a 1px inside edge, ghost = no face or edge. */
-export const fieldFaceClass: Readonly<Record<Variant, string>> = {
+/** Faces by emphasis. outline = surface and border-subtle edge crispening on hover/focus, ghost = no face or edge. */
+export const fieldFaceClass: Readonly<Record<FieldVariant, string>> = {
   outline: `bg-surface ${fieldEdgeClass}`,
-  solid: `bg-surface-raised ${fieldEdgeClass}`,
-  subtle: `bg-surface-muted focus-within:shadow-focus ${subtleEdgeClass.neutral}`,
-  soft: 'bg-surface-muted focus-within:shadow-focus',
   ghost: 'bg-transparent focus-within:shadow-focus',
 } as const;
 
-/** The faces a field can draw from its custom properties. */
-type FieldFaceVar = Extract<Variant, 'outline' | 'soft' | 'ghost'>;
-
-/** The same faces drawn from the --field-edge / --field-fill / --field-raised custom properties, for fields whose root sets them
- *  (tag input, number stepper). subtle differs per field and stays with it. */
-export const fieldFaceVarClass: Readonly<Record<FieldFaceVar, string>> = {
+/** The same faces drawn from the --field-edge custom property, for fields whose root sets it (tag input, number stepper). */
+export const fieldFaceVarClass: Readonly<Record<FieldVariant, string>> = {
   outline:
-    'bg-surface shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
-  soft: 'bg-(--field-fill) focus-within:shadow-focus',
+    'bg-surface shadow-[inset_0_0_0_1px_var(--field-edge)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
   ghost: fieldFaceClass.ghost,
 } as const;
 
@@ -49,8 +43,8 @@ export const fieldMinHeightClass = {
   lg: 'min-h-field-lg',
 } as const;
 
-/** Horizontal inset of a field at each size (10, 10, 12, 14). */
-export const fieldPadXClass = { xs: 'px-10', sm: 'px-10', md: 'px-12', lg: 'px-14' } as const;
+/** Horizontal inset of a field at each size (10, 12, 14, 16). */
+export const fieldPadXClass = { xs: 'px-10', sm: 'px-12', md: 'px-14', lg: 'px-16' } as const;
 
 /** Disabled is a colour (disabled fill, text and edge), not opacity. */
 export const fieldDisabledClass =

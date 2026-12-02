@@ -48,7 +48,7 @@ export const fixture: Fixture = defineFixture({
             icon={<Strikethrough />}
           />
         </ToggleGroup>
-        <ToggleGroup type="single" variant="outline" aria-label="Alignment" defaultValue="left">
+        <ToggleGroup type="single" variant="ghost" aria-label="Alignment" defaultValue="left">
           <ToggleGroupItem value="left" aria-label="Left" icon={<AlignLeft />} />
           <ToggleGroupItem value="center" aria-label="Center" icon={<AlignCenter />} />
           <ToggleGroupItem value="right" aria-label="Right" icon={<AlignRight />} />

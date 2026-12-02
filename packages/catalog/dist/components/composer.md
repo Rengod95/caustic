@@ -27,7 +27,7 @@
 The default value is marked with *.
 
 On `ComposerChip`:
-- `radius`: none, xs, sm, md, lg, xl, full.
+- `radius`: none, xs, sm, md, lg, xl, full*.
 
 ## Props of `Composer`
 

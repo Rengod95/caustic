@@ -60,10 +60,10 @@ const GAP_PX: Record<Exclude<Gap, 'auto'>, number> = {
   lg: 16,
   xl: 24,
 };
-/** The unset itemGap of each layout, by size: node entries and feed entries step with the size; rows keep a 2px gap. */
-const NODE_GAP: Record<TimelineSize, number> = { xs: 10, sm: 12, md: 14, lg: 16 };
-const MARKER_GAP: Record<TimelineSize, number> = { xs: 12, sm: 14, md: 16, lg: 20 };
-const ROW_GAP = 2;
+/** The unset itemGap of each layout, by size: node entries and feed entries step with the size; rows keep a 4px gap. */
+const NODE_GAP: Record<TimelineSize, number> = { xs: 8, sm: 12, md: 16, lg: 24 };
+const MARKER_GAP: Record<TimelineSize, number> = { xs: 12, sm: 16, md: 24, lg: 24 };
+const ROW_GAP = 4;
 const gapVar = (px: number): CSSProperties => cssVars({ '--timeline-gap': `${px}px` });
 
 interface Ctx {
@@ -298,7 +298,7 @@ function NodeItem({
             {detail}
           </span>
         )}
-        {children}
+        {children !== null && children !== undefined && <div className="text-pretty">{children}</div>}
         {quote !== null && quote !== undefined && (
           <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>
             {quote}
@@ -380,7 +380,7 @@ function RowItem({
           />
         </span>
       </span>
-      <div data-slot="timeline-body" className="grid min-w-0">
+      <div data-slot="timeline-body" className="grid min-w-0 gap-4">
         {title !== null && title !== undefined && (
           <b data-slot="timeline-title" className={cn(timelineRowTitleVariants({ size }))}>
             {title}
@@ -391,7 +391,7 @@ function RowItem({
             {detail}
           </span>
         )}
-        {children}
+        {children !== null && children !== undefined && <div className="text-pretty">{children}</div>}
         {quote !== null && quote !== undefined && (
           <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>
             {quote}
@@ -470,7 +470,12 @@ function MarkerItem({
           </span>
         )}
       </span>
-      <div data-slot="timeline-body" className={cn(timelineMarkerBodyVariants({ size }))}>
+      <div
+        data-slot="timeline-body"
+        className={cn(
+          timelineMarkerBodyVariants({ size, hasQuote: quote !== null && quote !== undefined }),
+        )}
+      >
         {title !== null && title !== undefined && (
           <b data-slot="timeline-title" className={cn(timelineTitleVariants({ size }))}>
             {title}
@@ -481,7 +486,7 @@ function MarkerItem({
             {detail}
           </span>
         )}
-        {children}
+        {children !== null && children !== undefined && <div className="text-pretty">{children}</div>}
         {quote !== null && quote !== undefined && (
           <div data-slot="timeline-quote" className={cn(timelineQuoteVariants())}>
             {quote}

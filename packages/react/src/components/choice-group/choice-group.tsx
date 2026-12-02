@@ -13,7 +13,7 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap } from '../../lib/common-props.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   choiceGroupAnswerDescriptionVariants,
@@ -28,6 +28,7 @@ import {
   choiceGroupPriceVariants,
   choiceGroupQuestionVariants,
   choiceGroupVariants,
+  type ChoiceGroupVariant,
   type ChoiceLayout,
   type ChoiceSelection,
 } from './choice-group.variants.ts';
@@ -43,7 +44,7 @@ interface Ctx {
   value: string | string[];
   select: (v: string) => void;
   disabled: boolean;
-  variant: Variant | undefined;
+  variant: ChoiceGroupVariant | undefined;
   radius: BlockRadius | undefined;
   size: ChoiceSize | undefined;
   selection: ChoiceSelection;
@@ -80,7 +81,8 @@ export interface ChoiceGroupProps extends Omit<
   disabled?: boolean;
   /** Space between items: auto (the layout's own gap) or a gap token none / xs 4 / sm 8 / md 12 / lg 16 / xl 24. */
   gap?: Gap;
-  variant?: Variant;
+  /** Item face: surface (default, borderless matte bg-surface) or outline (1px schematic hairline). */
+  variant?: ChoiceGroupVariant;
   /** How the chosen item is marked. invert (default): an ink face with paper text. tint: a soft wash with a stronger
    *  edge and no inversion, for a short list of choices where an ink block would be too loud. */
   selection?: ChoiceSelection;
@@ -262,7 +264,7 @@ export function ChoiceGroupItem({
         {...common}
         {...state}
         data-type={role}
-        data-variant={ctx.variant ?? 'outline'}
+        data-variant={ctx.variant ?? 'surface'}
         className={cn(
           choiceGroupCardVariants({
             variant: ctx.variant,

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const bin = fileURLToPath(new URL('../src/bin.ts', import.meta.url));
 const SUBCOMMANDS =
-  'list|find|show|roles|recipes|tokens|prompt|plan|mcp|info|docs|check|init|add|diff|update|help';
+  'list|find|show|roles|recipes|tokens|grammar|prompt|plan|mcp|info|docs|check|init|login|logout|add|diff|update|help';
 // A bare `caustic <subcommand>` that is not preceded by `@` or `/` (as in `@caustic-ui/cli`) nor part of `caustic.json`.
 const BARE = new RegExp(`(^|[^@/\\w-])caustic (${SUBCOMMANDS})\\b`, 'm');
 
@@ -26,6 +26,7 @@ void test('printed hints never start a command with the bare bin name', () => {
     ['roles'],
     ['recipes'],
     ['tokens'],
+    ['grammar'],
     ['plan', 'a settings screen'],
     ['check'],
   ];
@@ -39,7 +40,14 @@ void test('printed hints never start a command with the bare bin name', () => {
 void test('the shipped guide and llms files never give a bare command', () => {
   // Headings name a command (`#### \`caustic check\``) and the MCP line runs the bin through npx -p; both are fine.
   const dist = new URL('../../catalog/dist/', import.meta.url);
-  for (const name of ['guide.md', 'llms.txt', 'llms-full.txt', 'DESIGN.md', 'tokens.md']) {
+  for (const name of [
+    'guide.md',
+    'llms.txt',
+    'llms-full.txt',
+    'DESIGN.md',
+    'tokens.md',
+    'grammar.md',
+  ]) {
     const lines = readFileSync(new URL(name, dist), 'utf8').split('\n');
     const bare = lines.filter(
       (line) => !line.startsWith('#') && !line.includes('npx -y -p') && BARE.test(line),

@@ -14,7 +14,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-feature-settings: "cv11", "ss01";
+  font-feature-settings: "ss01";
 }
 [hidden] { display: none !important; }
 
@@ -49,8 +49,21 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
    draws nothing, and no outer ring or halo is added. One edge, never three. */
 :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, select):focus-visible { box-shadow: none; outline: none; }
 ::selection { background: var(--cs-color-fill-selected); }
-::placeholder { color: var(--cs-color-text-tertiary); opacity: 1; }
+::placeholder { color: var(--cs-color-text-placeholder); opacity: 1; }
 :where(:lang(ko)) { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Contextual density inside horizontal SettingsRow controls: fields, pickers and buttons step down one notch
+   (md 36px -> 32px, sm 32px -> 28px, lg 40px -> 36px, xs 28px -> 24px) via cycle-free field-compact tokens. */
+:where([data-slot="settings-list-row"][data-layout="inline"] [data-slot="settings-list-row-control"]) {
+  --cs-field-xs: var(--cs-field-compact-xs);
+  --cs-field-sm: var(--cs-field-compact-sm);
+  --cs-field-md: var(--cs-field-compact-md);
+  --cs-field-lg: var(--cs-field-compact-lg);
+  --spacing-field-xs: var(--cs-field-compact-xs);
+  --spacing-field-sm: var(--cs-field-compact-sm);
+  --spacing-field-md: var(--cs-field-compact-md);
+  --spacing-field-lg: var(--cs-field-compact-lg);
+}
 
 /* Scrollbars: thin, quiet, theme-aware */
 * { scrollbar-width: thin; scrollbar-color: var(--cs-color-border-strong) transparent; }
@@ -58,22 +71,29 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 /* ── Type roles ── */
 .cs-display   { font: var(--cs-text-display);  letter-spacing: var(--cs-text-display-tracking); text-wrap: balance; }
 .cs-title-1   { font: var(--cs-text-title-lg);  letter-spacing: var(--cs-text-title-lg-tracking); text-wrap: balance; }
-.cs-title-2   { font: var(--cs-text-title-sm);  letter-spacing: var(--cs-text-title-sm-tracking); text-wrap: balance; }
-.cs-title-3   { font: var(--cs-text-title-sm);  letter-spacing: var(--cs-text-title-sm-tracking); }
+/* Suppress standard ligatures on large display/heading roles for crisp geometric spacing (Geist ss01 kept). */
+:where(.cs-display, .cs-title-1, [class~="text-display-lg"], [class~="text-display"], [class~="text-stat"], [class~="text-title-lg"]) {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "ss01";
+}
+.cs-title-2   { font: var(--cs-text-title);     letter-spacing: var(--cs-text-title-tracking); text-wrap: balance; }
+.cs-title-3   { font: var(--cs-text-title-sm);  letter-spacing: var(--cs-text-title-sm-tracking); text-wrap: balance; }
 .cs-body      { font: var(--cs-text-prose);     letter-spacing: var(--cs-text-prose-tracking); text-wrap: pretty; }
 .cs-ui        { font: var(--cs-text-body);       letter-spacing: var(--cs-text-body-tracking); }
-.cs-ui-strong { font: var(--cs-text-body); letter-spacing: var(--cs-text-body-tracking); }
+.cs-ui-strong { font: var(--cs-text-body); font-weight: 500; letter-spacing: var(--cs-text-body-tracking); }
 .cs-footnote  { font: var(--cs-text-small); letter-spacing: var(--cs-text-small-tracking); }
 .cs-label     { font: var(--cs-text-caption);    letter-spacing: var(--cs-text-caption-tracking); }
-.cs-caption   { font: var(--cs-text-caption);  letter-spacing: var(--cs-text-caption-tracking); text-transform: uppercase; }
+.cs-caption   { font: var(--cs-text-caption);  letter-spacing: var(--cs-tracking-kicker); text-transform: uppercase; }
+.cs-caption:where(:lang(ko)) { letter-spacing: 0em; }
 .cs-voice     { font: var(--cs-text-prose);    letter-spacing: var(--cs-text-prose-tracking); font-optical-sizing: auto; text-wrap: pretty; }
-.cs-voice-sm  { font: var(--cs-text-prose); letter-spacing: var(--cs-text-prose-tracking); font-optical-sizing: auto; }
+.cs-voice-sm  { font: var(--cs-text-body);     letter-spacing: var(--cs-text-body-tracking); font-optical-sizing: auto; text-wrap: pretty; }
 .cs-thought   { font: var(--cs-text-prose);  font-style: italic; color: var(--cs-color-text-secondary); }
 .cs-mono      { font: var(--cs-text-code); font-variant-numeric: tabular-nums; }
 .cs-mono-sm   { font: var(--cs-text-code-sm); font-variant-numeric: tabular-nums; }
 .cs-num       { font-variant-numeric: tabular-nums; }
 /* Korean tracking is token-driven: a [lang|="ko"] block in the token layer re-points every --cs-text-<role>-tracking
-   (tokens.mjs `hangul`, DP-11), so the classes above need no per-language rule. */
+   (tokens.mjs `hangul`, DP-11), so the token-backed classes above need no per-language rule; .cs-caption resets its
+   uppercase kicker tracking to 0em for Korean above. */
 
 /* ── Surfaces ───────────────────────────────────────────────────────
    Floating layers are solid: a flat fill plus one elevation shadow. No blur,

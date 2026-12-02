@@ -25,8 +25,8 @@
 
 The default value is marked with *.
 
-- `variant`: ghost*, soft, outline, solid. The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.
-- `radius`: none, xs, sm*, md, lg, xl. Item and current-page corner radius; default sm. The row corners sit one step up.
+- `variant`: ghost*, soft. The face of the whole row (the nav): ghost (default) = bare trail with no face; soft = subtle pill trail on bg-surface.
+- `radius`: none, xs, sm*, md, lg, xl, full. Item and current-page corner radius; default sm on ghost, full on soft.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Breadcrumb`

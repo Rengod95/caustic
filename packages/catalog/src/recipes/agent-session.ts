@@ -5,6 +5,9 @@ export const recipe: RecipeInput = defineRecipe({
   title: 'Agent session',
   intent:
     'A coding or design session with an agent: past sessions, the live transcript and a review pane for what changed.',
+  archetype: 'centered-reading-rail',
+  spatialProfile:
+    'BL2 M1/M2 centered rail (max-w-measure-prose 68ch); SL3 productDefault (T5 gap-32/48, T4 gap-24, T3 p-card/gap-16, T0 gap-4); SZ1 field-md 36px, row-md 36px.',
   regions: [
     {
       placement: 'start',
@@ -61,5 +64,6 @@ export const recipe: RecipeInput = defineRecipe({
     'Keep the transcript in one centred column (about 42rem) so prose, tool calls and diffs share one reading line.',
     'Questions the agent asks inline use ChoiceGroup layout="answer"; approvals use AgentRequest, not a dialog.',
     'Hide the side panels at narrow widths before shrinking the transcript.',
+    'Spatial profile (Product/Agent): T5 turns 32-48px, T4 panes 24px, T3 message padding 24px / inner 16px, T0 lockup 4px; cap prose at measure-prose (68ch).',
   ],
 });

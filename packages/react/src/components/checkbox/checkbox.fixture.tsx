@@ -2,7 +2,6 @@ import { defineFixture, type Fixture } from '../../lib/fixture.ts';
 import { Checkbox } from './checkbox.tsx';
 
 const tones = ['neutral', 'success', 'warning', 'danger', 'info'] as const;
-const variants = ['solid', 'subtle', 'soft', 'outline', 'ghost'] as const;
 const sizes = ['xs', 'sm', 'md', 'lg'] as const;
 
 export const fixture: Fixture = defineFixture({
@@ -21,22 +20,24 @@ export const fixture: Fixture = defineFixture({
         <Checkbox aria-label="Checked and disabled" defaultChecked disabled />
       </div>
     ),
-    // The checked face of every variant in every tone. The unchecked box is the same in all of them.
-    variants: () => (
-      <div className="grid w-fit grid-cols-[auto_repeat(5,auto)] items-center gap-x-24 gap-y-12">
-        <span />
+    // Every status tone in checked and mixed states.
+    tones: () => (
+      <div className="grid w-fit grid-cols-[repeat(5,auto)] items-center gap-x-24 gap-y-12">
         {tones.map((t) => (
           <span key={t} className="text-caption text-text-tertiary">
             {t}
           </span>
         ))}
-        {variants.map((v) => (
-          <div key={v} className="contents">
-            <span className="text-caption text-text-tertiary">{v}</span>
-            {tones.map((t) => (
-              <Checkbox key={t} variant={v} tone={t} defaultChecked aria-label={`${v} ${t}`} />
-            ))}
-          </div>
+        {tones.map((t) => (
+          <Checkbox key={t} tone={t} defaultChecked aria-label={`Checked ${t}`} />
+        ))}
+        {tones.map((t) => (
+          <Checkbox
+            key={`mixed-${t}`}
+            tone={t}
+            defaultChecked="indeterminate"
+            aria-label={`Mixed ${t}`}
+          />
         ))}
       </div>
     ),

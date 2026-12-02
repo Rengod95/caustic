@@ -11,10 +11,14 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
+import { concentricInnerRadius, type Radius, type Size } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
-import { buttonGroupSeparatorVariants, buttonGroupVariants } from './button-group.variants.ts';
+import {
+  buttonGroupSeparatorVariants,
+  buttonGroupVariants,
+  type ButtonGroupVariant,
+} from './button-group.variants.ts';
 
 type GroupSize = Exclude<Size, 'xl'>;
 
@@ -24,10 +28,10 @@ const itemSlot = { 'data-slot': 'button-group-item' };
 
 /** Common props: variant and radius style the track; size steps the items and the separator. */
 export interface ButtonGroupProps extends ComponentProps<'div'> {
-  /** The track: soft (default, the neutral track), solid (an opaque surface), outline (a 1px border) or ghost (no track). */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
-  /** Corner of the track. Unset keeps md. */
-  radius?: BlockRadius | undefined;
+  /** The track: soft (default, recessed bg-bg-sunken track) or ghost (bare row, no track). */
+  variant?: ButtonGroupVariant | undefined;
+  /** Corner of the track (none, xs, sm, md, lg, xl or full). Unset keeps md. */
+  radius?: Radius | undefined;
   /** Steps the items that set no size of their own, and the separator. Unset keeps md. */
   size?: GroupSize | undefined;
   /** Names the group (aria-label), e.g. "Align". */
@@ -49,20 +53,26 @@ export function ButtonGroup({
   ...props
 }: ButtonGroupProps): JSX.Element {
   const step = size ?? 'md';
+  const trackRadius: Radius = radius ?? 'md';
+  const innerRadius: Radius = concentricInnerRadius[trackRadius];
   const groupCtx = useMemo(() => ({ size: step }), [step]);
-  // Items take the group slot and, unless they set their own, the group size. Wrapped items (a Tooltip around an
-  // IconButton) keep their own size and still get the track's hover through the direct-child rule.
+  // Items take the group slot and, unless they set their own, the group size and concentric inner radius. Wrapped items
+  // (a Tooltip around an IconButton) keep their own props and still get the track's hover through the direct-child rule.
   const items = Children.map(children, (child) => {
     if (!isValidElement<ComponentProps<typeof IconButton>>(child)) return child;
     if (child.type !== IconButton && child.type !== Button) return child;
-    return cloneElement(child, { ...itemSlot, size: child.props.size ?? step });
+    return cloneElement(child, {
+      ...itemSlot,
+      size: child.props.size ?? step,
+      radius: child.props.radius ?? innerRadius,
+    });
   });
   return (
     <GroupCtx.Provider value={groupCtx}>
       <div
         data-slot="button-group"
         role="group"
-        className={cn(buttonGroupVariants({ variant, radius }), className)}
+        className={cn(buttonGroupVariants({ variant, radius: trackRadius }), className)}
         {...props}
       >
         {items}

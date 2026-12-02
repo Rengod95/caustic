@@ -259,7 +259,7 @@ export const scenarios = [
         slot: 'row',
         by: {
           x: 0,
-          y: 60,
+          y: 96,
         },
       },
     ],
@@ -371,7 +371,7 @@ export const scenarios = [
   {
     name: 'add row reports',
     props: {
-      variant: 'opaque',
+      addRow: true,
     },
     steps: [
       {

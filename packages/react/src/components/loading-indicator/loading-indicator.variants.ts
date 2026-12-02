@@ -16,7 +16,7 @@ export const loadingIndicatorVariants: VariantFn<LoadingIndicatorVariantAxes> = 
   {
     variants: {
       layout: {
-        bar: 'block w-full rounded-sm bg-fill-pressed',
+        bar: 'block w-full rounded-full bg-surface-muted',
         ring: 'inline-grid shrink-0 place-items-center rounded-full',
       },
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },

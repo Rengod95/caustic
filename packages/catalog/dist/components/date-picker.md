@@ -43,7 +43,7 @@ The default value is marked with *.
 - `shortcuts`: `boolean | CalendarShortcut[]`. Passed to the Calendar footer.
 - `today`: `string`. Override of today (ISO date).
 - `value`: `DateValue`. Controlled value: ISO date (single) or { from, to } (range).
-- `variant`: `'solid' | 'subtle' | 'soft' | 'outline' | 'ghost'`. Common prop. Forwarded to the PickerTrigger. outline = the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.
+- `variant`: `'outline' | 'ghost'`. Common prop. Forwarded to the PickerTrigger: outline (default matte field) or ghost (bare inline trigger).
 
 ## Events
 

@@ -42,7 +42,6 @@ import {
   listDotVariants,
   listDurationVariants,
   listEndVariants,
-  listGlyphVariants,
   listGroupFooterVariants,
   listGroupHeadingVariants,
   listGroupVariants,
@@ -52,14 +51,9 @@ import {
   listHeadingVariants,
   listIndexVariants,
   listIndicatorVariants,
-  listInlineDescriptionVariants,
-  listInlineEndVariants,
-  listInlineTextVariants,
   listItemsVariants,
   listLeadVariants,
   listLeadWrapVariants,
-  listOpaqueRowVariants,
-  listOpaqueVariants,
   listRowBoxVariants,
   listRowVariants,
   listTextVariants,
@@ -94,15 +88,13 @@ import {
 } from './use-row-actions.ts';
 import { cssVars } from '../../lib/css-vars.ts';
 
-type Surface = 'grouped' | 'opaque';
 /** Row sizes: xs, sm, md, lg (the list has no xl). */
 type ListSize = Exclude<Size, 'xl'>;
-/** The List surfaces: grouped (default, inset-grouped), opaque (the inspector collection), and the common subtle, soft, outline, ghost. */
-export type ListVariant = 'grouped' | 'opaque' | 'subtle' | 'soft' | 'outline' | 'ghost';
+/** The List surfaces: grouped (default, borderless matte surface container) or ghost (bare rows). */
+export type ListVariant = 'grouped' | 'ghost';
 
 interface ListCtx {
   rowSize: ListSize;
-  surface: Surface;
   rowActions: ListRowActionsMode;
   disabled: boolean;
   /** The first enabled choice: the tab stop of a single selection with nothing chosen. */
@@ -110,7 +102,6 @@ interface ListCtx {
 }
 const ListContext = createContext<ListCtx>({
   rowSize: 'md',
-  surface: 'grouped',
   rowActions: 'none',
   disabled: false,
   firstValue: undefined,
@@ -179,9 +170,9 @@ export function ListGroupFooter({ className, ...props }: ComponentProps<'div'>):
 // ── List
 
 interface ListBaseProps extends Omit<ComponentProps<'div'>, 'defaultValue' | 'onChange'> {
-  /** Row size: minimum height 40, 48, 52, 64 (xs, sm, md, lg). A row may override it. Opaque: the row type and padding. */
+  /** Row size: minimum height 40, 48, 52, 64 (xs, sm, md, lg). A row may override it. */
   rowSize?: ListSize;
-  /** grouped (default) = the inset-grouped surface; opaque = the inspector collection; subtle, soft, outline, ghost change the surface. */
+  /** grouped (default) = borderless matte surface container with quiet row dividers; ghost = bare rows. */
   variant?: ListVariant;
   /** Corner radius of the surface. Default md. */
   radius?: BlockRadius;
@@ -286,7 +277,6 @@ export function List(props: ListProps): JSX.Element {
     ...rest
   } = props;
   const headingId = useId();
-  const surface: Surface = variant === 'opaque' ? 'opaque' : 'grouped';
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   // Memoized on children: usePresence compares items by identity, and toArray returns new elements on every call.
@@ -402,8 +392,8 @@ export function List(props: ListProps): JSX.Element {
   };
   const surfaceVariant: ListVariant = variant ?? 'grouped';
   const listCtx = useMemo<ListCtx>(
-    () => ({ rowSize, surface, rowActions: actionsMode, disabled, firstValue }),
-    [rowSize, surface, actionsMode, disabled, firstValue],
+    () => ({ rowSize, rowActions: actionsMode, disabled, firstValue }),
+    [rowSize, actionsMode, disabled, firstValue],
   );
 
   return (
@@ -429,7 +419,6 @@ export function List(props: ListProps): JSX.Element {
             }
             className={cn(
               listVariants({ variant: surfaceVariant, radius }),
-              surface === 'opaque' && listOpaqueVariants({ rowSize }),
               listDividersVariants({ dividers }),
               className,
             )}
@@ -443,7 +432,7 @@ export function List(props: ListProps): JSX.Element {
               <div
                 data-slot="list-heading"
                 data-band={headingBand || undefined}
-                className={cn(listHeadingVariants({ surface, rowSize, band: headingBand }))}
+                className={cn(listHeadingVariants({ band: headingBand }))}
               >
                 <span
                   data-slot="list-heading-title"
@@ -453,10 +442,7 @@ export function List(props: ListProps): JSX.Element {
                   {heading}
                 </span>
                 {headingEnd !== null && headingEnd !== undefined && (
-                  <span
-                    data-slot="list-heading-end"
-                    className={listHeadingEndVariants({ surface })}
-                  >
+                  <span data-slot="list-heading-end" className={listHeadingEndVariants()}>
                     {headingEnd}
                   </span>
                 )}
@@ -733,53 +719,6 @@ export function ListRow({
     'data-size': rowSize,
     'data-item-value': itemValue,
   };
-
-  // Opaque: the compact collection row (the former AppendList row).
-  if (list.surface === 'opaque') {
-    return (
-      <li
-        data-slot="list-row"
-        {...common}
-        data-lead="none"
-        ref={setRow}
-        className={cn(listOpaqueRowVariants({ rowSize, enter }), className)}
-        style={style}
-        onKeyDown={keyDown}
-        {...props}
-      >
-        {trigger}
-        {icon !== null && icon !== undefined ? (
-          <span data-slot="list-glyph" aria-hidden className={listGlyphVariants()}>
-            {icon}
-          </span>
-        ) : (
-          (leading ?? <span aria-hidden />)
-        )}
-        <span data-slot="list-text" className={listInlineTextVariants()}>
-          <span data-slot="list-title" id={titleId}>
-            {title}
-          </span>
-          {description !== null && description !== undefined && (
-            <>
-              {' '}
-              <span
-                data-slot="list-row-description"
-                id={descId}
-                className={listInlineDescriptionVariants()}
-              >
-                {description}
-              </span>
-            </>
-          )}
-        </span>
-        {end !== null && end !== undefined && (
-          <span data-slot="list-end" className={listInlineEndVariants()}>
-            {end}
-          </span>
-        )}
-      </li>
-    );
-  }
 
   const y = moving !== null && rowId !== null ? moving.offset(rowId) : 0;
   const rowStyle = y !== 0 ? { ...style, ...cssVars({ '--li-y': `${y}px` }) } : style;
@@ -1068,7 +1007,7 @@ export function ListAddRow({ onAdd, className, children, ...props }: ListAddRowP
       <button
         type="button"
         data-slot="list-add"
-        className={cn(listAddVariants({ surface: list.surface, rowSize: list.rowSize }), className)}
+        className={cn(listAddVariants({ rowSize: list.rowSize }), className)}
         onClick={onAdd}
         {...props}
       >

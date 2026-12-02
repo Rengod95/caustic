@@ -362,7 +362,7 @@ function ConstraintSelect<T extends string>({
   const body = (
     <>
       <PickerTrigger
-        variant="soft"
+        variant="outline"
         trailing={<PickerTriggerChevron kind="dropdown" />}
         aria-label={`${label}, ${text}`}
         aria-controls={isOpen ? listId : undefined}

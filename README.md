@@ -1,101 +1,175 @@
-# Caustic
+<div align="center">
+  <h1>Caustic</h1>
+  <p><strong>The UI system built for real SaaS — and the coding agents building it.</strong></p>
+  <p>
+    Beyond AI slop and generic templates. Production-grade React 19 primitives paired with an explicit design language, agent guides, and a static linter (<code>caustic check</code>) so your interface never drifts.
+  </p>
+  <p>
+    <a href="https://www.npmjs.com/package/@caustic-ui/react"><img src="https://img.shields.io/npm/v/@caustic-ui/react?color=18181b&label=npm" alt="npm version" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-18181b" alt="MIT License" /></a>
+    <a href="https://github.com/Rengod95/caustic/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/Rengod95/caustic/verify.yml?branch=main&color=18181b&label=verify" alt="CI verify status" /></a>
+  </p>
+</div>
 
-Caustic is a React component library for product UI, built on Tailwind CSS 4 and a small set of design tokens. It ships 100+ components in two forms: an npm package you import, and a registry whose sources `npx @caustic-ui/cli add` copies into your app so you can edit them. A catalog and a command line help people and coding agents find the right component and check the result.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/preview-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/preview-light.png" />
+  <img src="./docs/assets/preview-light.png" alt="Caustic Lumen Cloud interactive showcase in light and dark themes" width="100%" />
+</picture>
 
-Documentation: https://rengod95.github.io/caustic/ (it also serves `llms.txt`, one markdown file per component and the registry).
+> **Documentation & Live Previews:** [rengod95.github.io/caustic](https://rengod95.github.io/caustic/) — includes the interactive SaaS showcase, full API & exception-state previews, `llms.txt`, `llms-full.txt`, and the CLI registry.
+
+---
+
+## Why Caustic
+
+**Other kits ship files. Caustic ships the harness.**
+
+- **Agent-ready design governance**: When Claude Code, Cursor, or Codex modifies most UI kits, spacing breaks, cards nest inside cards, and visual hierarchy dissolves. Caustic embeds design principles, an offline component catalog, workflow rules, an MCP server (`caustic mcp`), and a static linter (`caustic check`) so agent-written UI stays on-brand before code reaches review.
+- **Production SaaS density — not marketing toys**: Built for real B2B applications, workspace frames, tables, settings rows, billing workflows, and AI approval panels across light, dark, and compact modes, including an Electron-ready `AppShell` and 11 layout primitives (`PageContainer`, `BentoGrid`, `SplitLayout`, `AutoGrid`, `ResizableSplit`, `ScrollRail`, `Cover`, `AspectFrame`, `MasonryGrid`, `OverflowCluster`, `Switcher`).
+- **Discerning monochrome craft & bilingual precision**: Color is earned strictly by semantic meaning rather than decorative noise, backed by balanced English and Korean (`SUIT`) typography and a dedicated **330-icon MIT set** (`@caustic-ui/icons`) with built-in emphasis states.
+- **MIT Core to verify free — clean boundaries for brand adaptation**: Every line of Core is MIT-licensed so your team can audit the code and run static checks in your own app first. Semantic token contracts sit cleanly at the boundary, letting teams adapt brand tone and density without fighting the system.
+
+---
+
+## Stop AI UI Drift Before Merge
+
+Wire Caustic into your repo once so both developers and coding agents build from the same spec and lint every change before merge:
+
+```bash
+# 1. Install agent catalog, skills, and project configuration
+npx @caustic-ui/cli init --client claude   # or: cursor | agents
+
+# 2. Plan a screen layout from roles & recipes before writing JSX
+npx @caustic-ui/cli plan "workspace billing settings with invoice table"
+
+# 3. Catch nested cards, raw literal colors, unlabelled controls, and spacing drift offline
+npx @caustic-ui/cli check src/
+```
+
+Example static harness check on agent-generated JSX:
+
+```text
+$ npx @caustic-ui/cli check src/billing-panel.tsx
+ERR  layout-card-in-card  src/billing-panel.tsx:18  Flatten nested Card -> use hairline divider or surface contrast
+ERR  token-literal        src/billing-panel.tsx:24  Replace hardcoded fill with semantic surface/intent token
+```
+
+---
+
+## Packages (MIT Core — Free to Verify)
+
+Caustic Core ships **5 public MIT packages** versioned in lockstep:
+
+| Package | Role | Install |
+|---|---|---|
+| [`@caustic-ui/react`](./packages/react/README.md) | React 19 SaaS primitives, 11 layout primitives, unified `AppShell`, and Agent UI | `npm install @caustic-ui/react` |
+| [`@caustic-ui/icons`](./packages/icons/README.md) | 330 dedicated MIT icons with `muted` / `default` / `selected` emphasis states | `npm install @caustic-ui/icons` |
+| [`@caustic-ui/tokens`](./packages/tokens/README.md) | Semantic light, dark, and compact density tokens, Tailwind v4 `@theme`, and Hangul typography (`SUIT`) | `npm install @caustic-ui/tokens` |
+| [`@caustic-ui/catalog`](./packages/catalog/README.md) | Machine-readable component catalog, Design Grammar v2, and `llms.txt` specs for coding agents | `npm install @caustic-ui/catalog` |
+| [`@caustic-ui/cli`](./packages/cli/README.md) | Source registry CLI (`add` / `diff` / `update`), static linter (`check`), planner (`plan`), and MCP server | `npx @caustic-ui/cli init` |
+
+---
 
 ## Requirements
 
-React 19 and Tailwind CSS 4 (Vite plugin, PostCSS plugin or CLI). Node 20 or later for the command line.
+- **React 19** (`^19`)
+- **Tailwind CSS 4** (Vite plugin, PostCSS, or Tailwind CLI)
+- **Node.js ≥ 24.19** (or Node 20+ when invoking `@caustic-ui/cli`)
 
-## Install from npm
+---
+
+## Quick Start
+
+### Option A — Install packages from npm
 
 ```bash
 npm install @caustic-ui/react
 ```
 
-Add the stylesheet once, in the CSS file Tailwind compiles. It imports Tailwind, the design tokens and a `@source` line that reads the built components, so Tailwind emits the classes they use. It replaces your own `@import "tailwindcss";`, so remove that line; importing Tailwind twice duplicates its layers:
+Import Caustic's stylesheet once in your Tailwind CSS entry file (do not duplicate `@import "tailwindcss";`):
 
 ```css
 /* src/index.css */
 @import "@caustic-ui/react/styles.css";
+/* Optional self-hosted Hangul / CJK punctuation font (SUIT): */
+@import "@caustic-ui/tokens/fonts.css";
 ```
 
-The font stacks name Geist and Geist Mono first and fall back to system faces. Caustic does not ship Geist; load it from your own host or a font service if you want it. `@import "@caustic-ui/tokens/fonts.css";` self-hosts the Hangul face (SUIT), limited to Hangul and CJK punctuation so Latin text keeps Geist.
-
-Then import components:
+Build a connected workspace shell (web or Electron):
 
 ```tsx
-import { Button } from '@caustic-ui/react';
+import {
+  AppShell,
+  AppShellHeader,
+  AppShellMain,
+  AppShellSidebar,
+  AppShellSidebarTrigger,
+  Button,
+} from '@caustic-ui/react';
+import { Plus } from '@caustic-ui/icons';
 
-export function Save() {
-  return <Button>Save</Button>;
+export function WorkspaceApp() {
+  return (
+    <AppShell variant="connected" headerSpan="full" trafficLightInset>
+      <AppShellHeader draggable>
+        <AppShellSidebarTrigger />
+        <Button size="sm" iconStart={<Plus />}>
+          New workspace
+        </Button>
+      </AppShellHeader>
+      <AppShellSidebar>Navigation</AppShellSidebar>
+      <AppShellMain>Content</AppShellMain>
+    </AppShell>
+  );
 }
 ```
 
-Icons come from `@caustic-ui/react/icons`. The status orbs (`DotOrb`, `ProgressOrb`) come from `@caustic-ui/react/orbs`.
+### Option B — Own editable source files via CLI
 
-## Install with the registry
-
-The registry copies a component and everything it uses into your app. You own the files from then on.
+Copy components directly into your codebase with diffable hash tracking:
 
 ```bash
-npx @caustic-ui/cli init                 # writes caustic.json: folder, import alias, CSS entry
-npx @caustic-ui/cli add button composer  # copies the components, their dependencies and the stylesheet
+npx @caustic-ui/cli init
+npx @caustic-ui/cli add button card dialog app-shell
+npx @caustic-ui/cli check src/
 ```
 
-`add` prints the npm packages the copied files import (pass `--install` to run your package manager) and creates or tells you to edit your CSS entry so it imports the copied `styles.css`. Then import from the folder:
-
-```tsx
-import { Button } from '@/caustic/components/button';
-```
-
-`caustic.json` records what was copied, with a hash per file:
+Common agent and maintenance commands:
 
 ```bash
-npx @caustic-ui/cli diff [id]     # how your copy differs from the registry
-npx @caustic-ui/cli update [id]   # take the registry version; files you edited are kept unless you pass --force
+npx @caustic-ui/cli diff [id]     # inspect local edits against upstream registry
+npx @caustic-ui/cli update [id]   # pull registry improvements without overwriting customizations
+npx @caustic-ui/cli plan <brief>  # generate layout roles and component plan
+npx @caustic-ui/cli mcp           # start offline MCP server for Cursor / Claude Code / Codex
 ```
 
-The registry location comes from `caustic.json` (`registry`), the `--registry` flag or `CAUSTIC_REGISTRY`. It can be an https URL or a local folder. The default is the hosted registry, `https://rengod95.github.io/caustic/registry`. To try unreleased components, run `pnpm registry:build` in a clone of this repository and pass `--registry <clone>/apps/docs/public/registry`.
+---
 
-## Set up your coding agent
+## Beyond Core: Pro Blocks & Bespoke Brand Adaptation
 
-The command line also prepares a project for coding agents and plans screens from a requirement:
+Caustic Core is complete, free under the MIT license, and production-ready on its own.
 
-```bash
-npx @caustic-ui/cli init --client claude     # or agents, cursor: writes the Caustic block into CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc
-npx @caustic-ui/cli init --client claude --dry-run   # prints the change without writing it
-npx -y -p @caustic-ui/cli -p @modelcontextprotocol/sdk@1.32.2 caustic mcp                      # runs the local MCP server on stdio: list, find, info, prompt, tokens, check, plan
-npx @caustic-ui/cli plan "a review screen with a transcript and a diff"   # recipe, components with roles, install commands, prompts
-npx @caustic-ui/cli add recipe-agent-session # copies the recipe guide and the components it uses
-```
+For teams shipping faster on recurring SaaS surfaces or needing a distinct brand identity on top of Caustic's architecture:
 
-`init --client` replaces only the text between its own markers, so you can run it again to refresh the block. `init` also installs the Caustic skill into `.claude/skills/caustic` unless you pass `--no-skill`.
+- **Pro SaaS & Agentic Blocks**: Multi-component domain packs with complete empty, loading, error, compact, and dark states for agent workflows, billing, RBAC, and data workbenches (distributable via private registry alongside Core).
+- **Bespoke Brand Adaptation**: Custom brand token presets, domain-specific workflow blocks, and team-tailored `caustic check` / `catalog` harnesses built without breaking system consistency.
 
-## Find and check components
+Follow releases or start a conversation in [GitHub Discussions](https://github.com/Rengod95/caustic/discussions).
 
-```bash
-npx @caustic-ui/cli find "confirm a destructive action"
-npx @caustic-ui/cli show dialog --depth api
-npx @caustic-ui/cli check src          # token, prop and composition rules on your code and on copied files
-```
+---
 
-## Packages
+## Architecture & Technical Specs
 
-| Package | What it is |
-|---|---|
-| `@caustic-ui/react` | The components, icons and the stylesheet entry (ESM with types) |
-| `@caustic-ui/tokens` | CSS variables, the Tailwind 4 theme, fonts and DTCG token files |
-| `@caustic-ui/catalog` | The component catalog for agents: roles, intent, props, `llms.txt` |
-| `@caustic-ui/cli` | The `caustic` command: find, show, check, init, add, diff, update |
+For engineering rules, contrast verification methods, motion curves, and contributor checks:
 
-The four packages share one version.
-
-## Design
-
-[PRINCIPLES.md](PRINCIPLES.md) says how to choose and compose components. [FOUNDATION.md](FOUNDATION.md) defines the design language: tokens, scales and the shared props. To work on Caustic itself, read [CONTRIBUTING.md](CONTRIBUTING.md).
+- [Foundation (`FOUNDATION.md`)](./FOUNDATION.md) — color tokens, contrast methodology, spatial/typography/geometry rules, and page layout policies (`PL1`–`PL6`)
+- [Principles (`PRINCIPLES.md`)](./PRINCIPLES.md) — component selection matrix, composition archetypes, and contributor rules
+- [Design Grammar (`DESIGN.md`)](./DESIGN.md) — compiled Design Grammar v2 reference
+- [Contributing (`CONTRIBUTING.md`)](./CONTRIBUTING.md) — local setup, verification gates, and architecture roles
+- [Changelog (`CHANGELOG.md`)](./CHANGELOG.md) — release history and migration notes
+- [Security (`SECURITY.md`)](./SECURITY.md) — vulnerability reporting policy
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Icons use the Solar set (CC BY 4.0) and the fonts are SIL OFL; see [`packages/react/ICONS-NOTICE.md`](packages/react/ICONS-NOTICE.md) and `packages/tokens/fonts`.
+[MIT](./LICENSE) — see [ICONS-NOTICE.md](./packages/react/ICONS-NOTICE.md) for status orb & font attribution notes.

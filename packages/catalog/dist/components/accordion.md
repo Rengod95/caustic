@@ -23,10 +23,10 @@
 
 The default value is marked with *.
 
-- `variant`: flush*, separated, solid, subtle, soft, outline, ghost. flush = hairline rows; separated = one card per item on the surface with a hairline edge. solid, subtle, soft, outline and ghost (the common emphasis values, strongest first) = cards with the separated geometry: solid = the tone solid face with its on text (neutral is ink); subtle = the soft face plus a 1px inside tone edge; soft = the tone wash; outline = no face, a 1px tone edge; ghost = no face or edge, tone text only.
-- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto gives 8 between cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
-- `radius`: none, xs, sm, md, lg, xl. Item corner radius (BlockRadius2: items are containers, so no full). Cards default to md; flush rows are none unless set.
-- `shadow`: none*, sm, md, lg. Item elevation (2.0 height shadows). Default none: the hairline is the only depth cue. An elevation replaces the separated hairline (both are box-shadow).
+- `variant`: flush*, separated. flush = hairline rows (default); separated = one borderless matte surface card per item.
+- `gap`: auto*, none, xs, sm, md, lg, xl. Space between items. auto gives 8 between separated cards and none between flush rows. A token sets it: none 0, xs 4, sm 8, md 12, lg 16, xl 24.
+- `radius`: none, xs, sm, md, lg, xl. Item corner radius (BlockRadius: items are containers, so no full). Separated cards default to md; flush rows are none unless set.
+- `shadow`: none*, sm, md, lg. Item elevation (2.0 height shadows). Default none.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Accordion`
@@ -51,7 +51,7 @@ On `Disclosure`:
 - `AccordionItem` (inside `Accordion`). One section: wraps a trigger and its content, keyed by the item value. Props: `asChild`, `disabled`, `value`.
 - `AccordionTrigger` (inside `AccordionItem`). Header button with a trailing chevron; toggles the section and its aria-expanded state. Props: `accessory`, `asChild`, `chevron`, `icon`.
 - `AccordionContent` (inside `AccordionItem`). The body. Radix keeps the region mounted (forceMount) so the close can run; the Collapse preset animates its height from the motion presets (open: layout duration, panel ease; close: exit-layout duration, standard ease) and unmounts the body once closed. Reduced motion switches at once. Props: `asChild`, `forceMount`.
-- `Disclosure`. One bare folding section: a ghost Accordion with a single item, the chevron before the title and a count after it. Use it for "advanced" fields, a group of rows or a thinking block that the person can fold. Props: `children`, `className`, `count`, `defaultOpen`, `disabled`, `icon`, `onOpenChange`, `open`, `radius`, `size`, `title`.
+- `Disclosure`. One bare folding section: a single-item Accordion with the chevron before the title and a count after it. Use it for "advanced" fields, a group of rows or a thinking block that the person can fold. Props: `children`, `className`, `count`, `defaultOpen`, `disabled`, `icon`, `onOpenChange`, `open`, `radius`, `size`, `title`.
 
 ## Keyboard
 

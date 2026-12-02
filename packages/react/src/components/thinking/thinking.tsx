@@ -7,6 +7,7 @@ import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import {
   thinkingBodyVariants,
+  thinkingBodyWrapVariants,
   thinkingGlyphVariants,
   thinkingHeadVariants,
   thinkingPreviewVariants,
@@ -76,7 +77,7 @@ export function Thinking({
         )}
       </span>
       {live ? (
-        <ShimmerText className="shrink-0 font-medium">{label}</ShimmerText>
+        <ShimmerText className="shrink-0 font-medium text-balance tabular-nums">{label}</ShimmerText>
       ) : (
         <span data-slot="thinking-label" className={thinkingVerbVariants()}>
           {label}
@@ -126,8 +127,10 @@ export function Thinking({
           className="reveal"
         >
           <div>
-            <div id={bodyId} data-slot="thinking-body" className={thinkingBodyVariants()}>
-              {children}
+            <div className={thinkingBodyWrapVariants()}>
+              <div id={bodyId} data-slot="thinking-body" className={thinkingBodyVariants()}>
+                {children}
+              </div>
             </div>
           </div>
         </div>

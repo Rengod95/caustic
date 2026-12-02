@@ -26,8 +26,8 @@
 
 The default value is marked with *.
 
-- `variant`: solid, soft*, outline, ghost. The track: soft = neutral.track; solid = an opaque surface (surface.base); outline = a 1px border and no fill; ghost = no track. The items keep their own variant (ghost by default for IconButton).
-- `radius`: none, xs, sm, md*, lg, xl. Track radius; default lg (the items keep md, concentric with the 2px padding).
+- `variant`: soft*, ghost. The track: soft (default) = recessed bg-bg-sunken track; ghost = bare row with no track. The items keep their own variant (ghost by default for IconButton).
+- `radius`: none, xs, sm, md*, lg, xl, full. Track radius; default lg (the items keep md, concentric with the 2px padding).
 - `size`: xs, sm, md*, lg.
 
 ## Props of `ButtonGroup`

@@ -49,6 +49,66 @@ const CLASS_FNS = new Set([
 // Exports of @caustic-ui/react that are not components (utilities and hooks); the catalog lists components only.
 const NON_COMPONENT_EXPORTS = new Set(['cn', 'useControllableState', 'useScrub', 'scrubValue']);
 
+// ---- design grammar helpers ----
+const RAW_MEASURE_RE = /^max-w-\[\d+(?:\.\d+)?ch\]$/;
+const RESTING_EDGE_RE = /^shadow-edge(?:-strong)?$/;
+const FLOATING_SHADOW_RE = /^shadow-(?:sm|md|lg)$/;
+const SEMANTIC_MARGIN_VALUE =
+  /^(?:px|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl|card|card-sm|panel|section|section-lg|page)$/;
+const SEMANTIC_SPACE_VALUE = /^(?:px|xs|sm|md|lg|xl|2xl|3xl|4xl|5xl)$/;
+const PRIMARY_SCOPE_INTRINSIC = new Set(['section', 'header', 'footer']);
+const PRIMARY_SCOPE_CAUSTIC = new Set(['CardFooter', 'DialogFooter']);
+const CARD_EXPORTS = new Set(['Card', 'WellCard']);
+const MAX_CLASS_BRANCHES = 32;
+
+type ClassToken = { cls: string; at: number; variants: string[]; utility: string };
+
+function isPositiveSpaceValue(value: string, allowSurface: boolean): boolean {
+  if (value === '0' || value === 'auto' || value === 'reverse') return false;
+  if (/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) return Number(value) > 0;
+  if ((allowSurface ? SEMANTIC_MARGIN_VALUE : SEMANTIC_SPACE_VALUE).test(value)) return true;
+  if (/^\[.+\]$/.test(value)) {
+    const inner = value.slice(1, -1).trim();
+    if (inner.startsWith('-') || /^0(?:[a-z%]+)?$/i.test(inner)) return false;
+    return true;
+  }
+  if (/^\(--.+\)$/.test(value)) return true;
+  return false;
+}
+
+function mergeClassBranches(a: ClassToken[][], b: ClassToken[][]): ClassToken[][] {
+  if (b.length === 1 && (b[0]?.length ?? 0) === 0) return a;
+  if (a.length === 1 && (a[0]?.length ?? 0) === 0) return b;
+  const out: ClassToken[][] = [];
+  for (const left of a) {
+    for (const right of b) {
+      out.push([...left, ...right]);
+      if (out.length >= MAX_CLASS_BRANCHES) return out;
+    }
+  }
+  return out;
+}
+
+function parseClassTokens(
+  s: string,
+  base: number,
+  wholeStart: boolean,
+  wholeEnd: boolean,
+): ClassToken[] {
+  const out: ClassToken[] = [];
+  const re = /\S+/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(s))) {
+    if (m.index === 0 && !wholeStart) continue;
+    if (m.index + m[0].length === s.length && !wholeEnd) continue;
+    const cls = m[0];
+    if (!cls || cls.length > 200) continue;
+    const { variants, utility } = splitVariants(cls);
+    out.push({ cls, at: base + m.index, variants, utility });
+  }
+  return out;
+}
+
 // ---- motion helpers ----
 const MOTION_STYLE_TIME = /^(transition|animation)(Duration|Delay)?$/;
 const MOTION_STYLE_CURVE = /^(transition|animation)TimingFunction$/;
@@ -563,27 +623,50 @@ export function analyzeFile(
     }
     const arb = arbitraryValue(utility);
     if (arb && !arb.property?.startsWith('--')) {
-      const root = utility.slice(0, utility.indexOf('-['));
-      const textual =
-        ['content', 'font', 'grid-areas', 'animate', 'transition'].includes(root) ||
-        (arb.property &&
-          /^(content|font-family|grid-template-areas|grid-area|transition-property|will-change)$/.test(
-            arb.property,
-          ));
-      const lits = literalsIn(arb.value, { namedColors: !textual });
-      const tokenised = arb.property
-        ? TOKENISED_PROPERTY.test(arb.property)
-        : TOKENISED_ROOT.test(root);
-      reportLiterals(
-        lits,
-        tokenised,
-        at,
-        cls,
-        `"${cls}" hard-codes`,
-        'Use a token utility (bg-surface, text-small font-medium, rounded-md, shadow-2 …) or var(--cs-*) inside the brackets. Only the hairlines 0.5px, 1px, 1.5px and 2px may be literal.',
-      );
+      const root = arb.property ? '' : utility.slice(0, utility.indexOf('-['));
+      const isGridTrack = arb.property
+        ? /^grid-template-(columns|rows)$/.test(arb.property)
+        : root === 'grid-cols' || root === 'grid-rows';
+      if (!isGridTrack) {
+        const textual =
+          ['content', 'font', 'grid-areas', 'animate', 'transition'].includes(root) ||
+          (arb.property &&
+            /^(content|font-family|grid-template-areas|grid-area|transition-property|will-change)$/.test(
+              arb.property,
+            ));
+        const lits = literalsIn(arb.value, { namedColors: !textual });
+        const tokenised = arb.property
+          ? TOKENISED_PROPERTY.test(arb.property)
+          : TOKENISED_ROOT.test(root);
+        reportLiterals(
+          lits,
+          tokenised,
+          at,
+          cls,
+          `"${cls}" hard-codes`,
+          'Use a token utility (bg-surface, text-small font-medium, rounded-md, shadow-2 …) or var(--cs-*) inside the brackets. Only the hairlines 0.5px, 1px, 1.5px and 2px may be literal.',
+        );
+      }
     }
     checkMotionClass(cls, utility, arb, at);
+    if (utility === 'font-semibold') {
+      report(
+        'typo-semibold-banned',
+        at,
+        cls,
+        `"${cls}" uses font-semibold, which is disallowed in Caustic typography.`,
+        'Use font-medium (500) for labels and emphasis, or font-normal (400) for headings, body copy, and stats.',
+      );
+    }
+    if (RAW_MEASURE_RE.test(utility)) {
+      report(
+        'typo-raw-measure',
+        at,
+        cls,
+        `"${cls}" uses a raw character-width measure.`,
+        'Use a semantic measure token: max-w-measure-narrow (45ch), max-w-measure-body (60ch), or max-w-measure-prose (68ch).',
+      );
+    }
     const timing = utility.match(/^(duration|delay)-(\d+)$/);
     if (timing)
       report(
@@ -715,6 +798,160 @@ export function analyzeFile(
       return;
     }
     for (const a of call.arguments) visitClassExpr(a, true);
+  };
+
+  // ---- per-element class branches (layout-sibling-margin, geometry-depth-double) ----
+  const collectClassBranches = (e: ts.Node | undefined, inFn: boolean): ClassToken[][] => {
+    if (!e) return [[]];
+    if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e))
+      return [parseClassTokens(e.text, e.getStart() + 1, true, true)];
+    if (ts.isTemplateExpression(e)) {
+      let acc: ClassToken[][] = [parseClassTokens(e.head.text, e.head.getStart() + 1, true, false)];
+      e.templateSpans.forEach((span, i) => {
+        acc = mergeClassBranches(acc, collectClassBranches(span.expression, inFn));
+        const last = i === e.templateSpans.length - 1;
+        acc = mergeClassBranches(acc, [
+          parseClassTokens(span.literal.text, span.literal.getStart() + 1, false, last),
+        ]);
+      });
+      return acc;
+    }
+    if (
+      ts.isJsxExpression(e) ||
+      ts.isParenthesizedExpression(e) ||
+      ts.isAsExpression(e) ||
+      ts.isSatisfiesExpression(e) ||
+      ts.isNonNullExpression(e)
+    ) {
+      return collectClassBranches(e.expression, inFn);
+    }
+    if (ts.isConditionalExpression(e)) {
+      return [
+        ...collectClassBranches(e.whenTrue, inFn),
+        ...collectClassBranches(e.whenFalse, inFn),
+      ].slice(0, MAX_CLASS_BRANCHES);
+    }
+    if (ts.isBinaryExpression(e)) {
+      const op = e.operatorToken.kind;
+      if (op === ts.SyntaxKind.AmpersandAmpersandToken) return collectClassBranches(e.right, inFn);
+      if (op === ts.SyntaxKind.BarBarToken || op === ts.SyntaxKind.QuestionQuestionToken) {
+        return [
+          ...collectClassBranches(e.left, inFn),
+          ...collectClassBranches(e.right, inFn),
+        ].slice(0, MAX_CLASS_BRANCHES);
+      }
+      if (op === ts.SyntaxKind.PlusToken) {
+        return mergeClassBranches(
+          collectClassBranches(e.left, inFn),
+          collectClassBranches(e.right, inFn),
+        );
+      }
+      return [[]];
+    }
+    if (ts.isArrayLiteralExpression(e)) {
+      let acc: ClassToken[][] = [[]];
+      for (const el of e.elements) acc = mergeClassBranches(acc, collectClassBranches(el, inFn));
+      return acc;
+    }
+    if (
+      ts.isCallExpression(e) &&
+      ts.isIdentifier(e.expression) &&
+      CLASS_FNS.has(e.expression.text) &&
+      e.expression.text !== 'cva' &&
+      e.expression.text !== 'tv'
+    ) {
+      let acc: ClassToken[][] = [[]];
+      for (const arg of e.arguments) acc = mergeClassBranches(acc, collectClassBranches(arg, true));
+      return acc;
+    }
+    if (ts.isObjectLiteralExpression(e) && inFn) {
+      const alts: ClassToken[][] = [];
+      for (const p of e.properties) {
+        if (
+          ts.isPropertyAssignment(p) &&
+          (ts.isStringLiteral(p.name) || ts.isNoSubstitutionTemplateLiteral(p.name))
+        ) {
+          alts.push(parseClassTokens(p.name.text, p.name.getStart() + 1, true, true));
+        }
+      }
+      return alts.length ? alts.slice(0, MAX_CLASS_BRANCHES) : [[]];
+    }
+    return [[]];
+  };
+
+  const checkElementClasses = (init: ts.JsxAttributeValue) => {
+    const needMargin = usesCaustic && enabled.has('layout-sibling-margin');
+    const needDepth = enabled.has('geometry-depth-double');
+    if (!needMargin && !needDepth) return;
+    const branches = collectClassBranches(init, false);
+
+    if (needMargin) {
+      const reported = new Set<string>();
+      for (const branch of branches) {
+        const hasTopBorder = branch.some(
+          (t) => t.utility === 'border-t' || t.utility.startsWith('border-t-'),
+        );
+        for (const t of branch) {
+          const key = `${t.at}:${t.cls}`;
+          if (reported.has(key)) continue;
+          if (t.variants.some((v) => v === 'before' || v === 'after')) continue;
+          if (t.utility.startsWith('-')) continue;
+          const spaceMatch = t.utility.match(/^space-[xy]-(.+)$/);
+          if (spaceMatch) {
+            const val = spaceMatch[1] ?? '';
+            if (isPositiveSpaceValue(val, false)) {
+              reported.add(key);
+              report(
+                'layout-sibling-margin',
+                t.at,
+                t.cls,
+                `"${t.cls}" spaces siblings with space-x/y instead of parent gap.`,
+                'Move sibling spacing to parent flex/grid gap-* (m-0 resets, *-auto alignment, negative optical bleeds, and symmetric border-t + pt-X + mt-X divider bands are allowed).',
+              );
+            }
+            continue;
+          }
+          const marginMatch = t.utility.match(/^m([trblxyse])?-(.+)$/);
+          if (!marginMatch) continue;
+          const axis = marginMatch[1];
+          const val = marginMatch[2] ?? '';
+          if (!isPositiveSpaceValue(val, true)) continue;
+          if (
+            axis === 't' &&
+            hasTopBorder &&
+            branch.some((u) => u.utility === `pt-${val}` || u.utility === `py-${val}`)
+          ) {
+            continue;
+          }
+          reported.add(key);
+          report(
+            'layout-sibling-margin',
+            t.at,
+            t.cls,
+            `"${t.cls}" uses a positive sibling margin instead of parent gap.`,
+            'Move sibling spacing to parent flex/grid gap-* (m-0 resets, *-auto alignment, negative optical bleeds, and symmetric border-t + pt-X + mt-X divider bands are allowed).',
+          );
+        }
+      }
+    }
+
+    if (needDepth) {
+      for (const branch of branches) {
+        const unprefixed = branch.filter((t) => t.variants.length === 0);
+        const edge = unprefixed.find((t) => RESTING_EDGE_RE.test(t.utility));
+        const elevation = unprefixed.find((t) => FLOATING_SHADOW_RE.test(t.utility));
+        if (edge && elevation) {
+          report(
+            'geometry-depth-double',
+            elevation.at,
+            `${edge.cls} ${elevation.cls}`,
+            `Resting edge ("${edge.cls}") and floating shadow ("${elevation.cls}") coexist in the same unprefixed state.`,
+            'Use at most one depth cue per state: shadow-edge (or shadow-edge-strong) for resting surfaces, or shadow-sm / shadow-md / shadow-lg for floating surfaces.',
+          );
+          break;
+        }
+      }
+    }
   };
 
   // ---- style objects ----
@@ -922,6 +1159,28 @@ export function analyzeFile(
         );
       }
     }
+
+    // layout-card-in-card
+    if (CARD_EXPORTS.has(exp) && enabled.has('layout-card-in-card')) {
+      let enclosingCard: string | undefined;
+      const cardAncestorTest = (ancestor: Opening): Step => {
+        const aExp = resolveTag(ancestor.tagName);
+        if (aExp && CARD_EXPORTS.has(aExp)) {
+          enclosingCard ??= aExp;
+          return 'yes';
+        }
+        return 'nested';
+      };
+      if (contextOf(elementOf(o), cardAncestorTest, 'no') === 'yes') {
+        report(
+          'layout-card-in-card',
+          o.getStart(),
+          firstLine(o.getText(sf)),
+          `<${exp}> is nested inside <${enclosingCard ?? 'Card'}>.`,
+          'Do not nest cards inside cards. Separate inner groups with spacing (gap-16 / gap-24), a 1px hairline divider (border-t border-border-subtle pt-24), or a recessed tray (bg-bg-sunken p-4 gap-4) wrapping sibling cards.',
+        );
+      }
+    }
   };
 
   const suggestNames = (names: string[]) =>
@@ -1087,12 +1346,126 @@ export function analyzeFile(
     }
   };
 
+  // ---- multi-primary emphasis budget (compose-multi-primary) ----
+  const primaryScopeName = (o: Opening): string | undefined => {
+    if (
+      isIntrinsic(o.tagName) &&
+      ts.isIdentifier(o.tagName) &&
+      PRIMARY_SCOPE_INTRINSIC.has(o.tagName.text)
+    )
+      return o.tagName.text;
+    const exp = resolveTag(o.tagName);
+    if (exp && PRIMARY_SCOPE_CAUSTIC.has(exp)) return exp;
+    return undefined;
+  };
+  const isPrimarySolidButton = (o: Opening): boolean => {
+    if (resolveTag(o.tagName) !== 'Button') return false;
+    const hasSpread = attrsOf(o).some((a) => ts.isJsxSpreadAttribute(a));
+    const variantAttr = attrNamed(o, 'variant');
+    if (variantAttr) {
+      const vals = stringValues(variantAttr);
+      if (!vals.length || !vals.every((v) => v.value === 'solid')) return false;
+    } else if (hasSpread) {
+      return false;
+    }
+    const toneAttr = attrNamed(o, 'tone');
+    if (toneAttr) {
+      const vals = stringValues(toneAttr);
+      if (vals.length > 0 && vals.every((v) => v.value === 'danger')) return false;
+    }
+    return true;
+  };
+  type PrimaryCount = { maxCount: number; buttons: Opening[] };
+  const EMPTY_PRIMARY: PrimaryCount = { maxCount: 0, buttons: [] };
+  const combinePrimary = (items: PrimaryCount[]): PrimaryCount => {
+    let maxCount = 0;
+    const buttons: Opening[] = [];
+    for (const item of items) {
+      maxCount += item.maxCount;
+      buttons.push(...item.buttons);
+    }
+    return { maxCount, buttons };
+  };
+  const countPrimaryButtons = (node: ts.Node, scopeRoot: ts.Node): PrimaryCount => {
+    if (ts.isJsxElement(node)) {
+      if (node !== scopeRoot && primaryScopeName(node.openingElement)) return EMPTY_PRIMARY;
+      const parts: PrimaryCount[] = [];
+      if (node !== scopeRoot && isPrimarySolidButton(node.openingElement))
+        parts.push({ maxCount: 1, buttons: [node.openingElement] });
+      if (node !== scopeRoot)
+        parts.push(countPrimaryButtons(node.openingElement.attributes, scopeRoot));
+      for (const child of node.children) parts.push(countPrimaryButtons(child, scopeRoot));
+      return combinePrimary(parts);
+    }
+    if (ts.isJsxSelfClosingElement(node)) {
+      if (node !== scopeRoot && primaryScopeName(node)) return EMPTY_PRIMARY;
+      const parts: PrimaryCount[] = [];
+      if (isPrimarySolidButton(node)) parts.push({ maxCount: 1, buttons: [node] });
+      parts.push(countPrimaryButtons(node.attributes, scopeRoot));
+      return combinePrimary(parts);
+    }
+    if (ts.isJsxFragment(node))
+      return combinePrimary(node.children.map((c) => countPrimaryButtons(c, scopeRoot)));
+    if (ts.isJsxExpression(node))
+      return node.expression ? countPrimaryButtons(node.expression, scopeRoot) : EMPTY_PRIMARY;
+    if (ts.isJsxAttributes(node))
+      return combinePrimary(node.properties.map((p) => countPrimaryButtons(p, scopeRoot)));
+    if (ts.isJsxAttribute(node))
+      return node.initializer && ts.isJsxExpression(node.initializer)
+        ? countPrimaryButtons(node.initializer, scopeRoot)
+        : EMPTY_PRIMARY;
+    if (
+      ts.isParenthesizedExpression(node) ||
+      ts.isAsExpression(node) ||
+      ts.isSatisfiesExpression(node) ||
+      ts.isNonNullExpression(node)
+    )
+      return countPrimaryButtons(node.expression, scopeRoot);
+    if (ts.isConditionalExpression(node)) {
+      const t = countPrimaryButtons(node.whenTrue, scopeRoot);
+      const f = countPrimaryButtons(node.whenFalse, scopeRoot);
+      return t.maxCount >= f.maxCount ? t : f;
+    }
+    if (ts.isBinaryExpression(node)) {
+      const op = node.operatorToken.kind;
+      if (op === ts.SyntaxKind.AmpersandAmpersandToken)
+        return countPrimaryButtons(node.right, scopeRoot);
+      if (op === ts.SyntaxKind.BarBarToken || op === ts.SyntaxKind.QuestionQuestionToken) {
+        const l = countPrimaryButtons(node.left, scopeRoot);
+        const r = countPrimaryButtons(node.right, scopeRoot);
+        return l.maxCount >= r.maxCount ? l : r;
+      }
+      return EMPTY_PRIMARY;
+    }
+    if (ts.isArrayLiteralExpression(node))
+      return combinePrimary(node.elements.map((el) => countPrimaryButtons(el, scopeRoot)));
+    return EMPTY_PRIMARY;
+  };
+  const checkMultiPrimary = (el: ts.JsxElement) => {
+    if (!usesCaustic || !enabled.has('compose-multi-primary')) return;
+    const scopeName = primaryScopeName(el.openingElement);
+    if (!scopeName) return;
+    const { maxCount, buttons } = countPrimaryButtons(el, el);
+    if (maxCount < 2) return;
+    for (const extra of buttons.slice(1)) {
+      report(
+        'compose-multi-primary',
+        extra.getStart(),
+        firstLine(extra.getText(sf)),
+        `Multiple primary solid <Button> actions (${maxCount}) inside the same <${scopeName}> scope.`,
+        'Keep at most one non-danger solid <Button> per band (<section>, <header>, <footer>, <CardFooter>, <DialogFooter>); step secondary actions down to variant="soft" or variant="ghost".',
+      );
+    }
+  };
+
   // ---- walk ----
   const visit = (n: ts.Node) => {
     if (ts.isJsxAttribute(n) && ts.isIdentifier(n.name)) {
       const name = n.name.text;
-      if (/^(className|class)$|ClassName$/.test(name) && n.initializer)
+      if (/^(className|class)$|ClassName$/.test(name) && n.initializer) {
         visitClassExpr(n.initializer, false);
+        checkElementClasses(n.initializer);
+      }
       if (
         name === 'style' &&
         n.initializer &&
@@ -1104,6 +1477,7 @@ export function analyzeFile(
     }
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && CLASS_FNS.has(n.expression.text))
       visitClassCall(n, n.expression.text);
+    if (ts.isJsxElement(n)) checkMultiPrimary(n);
     if (ts.isJsxOpeningElement(n) || ts.isJsxSelfClosingElement(n)) {
       checkA11y(n);
       if (isIntrinsic(n.tagName)) checkRaw(n);

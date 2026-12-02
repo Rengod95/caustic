@@ -34,10 +34,8 @@ export const entry: CatalogEntryInput = defineEntry({
     ],
   },
   props: {
-    variant:
-      'Panel emphasis. solid (default) = raised fill with the shadow; subtle = the tone wash with a 1px inside edge in the tone; soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).',
     radius: 'Corner radius of the panel.',
-    shadow: 'Elevation of the panel. Default md; a ghost panel defaults to none.',
+    shadow: 'Elevation of the panel. Default md.',
     size: 'Width and inset. xs: 240 wide, 10px padding, small type. sm: 240 wide, 14px padding. md: 280 wide, 14px padding. lg: 320 wide, 20px padding. Maximum width is 100% of the container.',
     open: 'Controlled open state.',
     defaultOpen: 'Uncontrolled initial state.',
@@ -56,9 +54,7 @@ export const entry: CatalogEntryInput = defineEntry({
     onOpenChange: 'the anchor opens it; Escape or an outside press closes it',
   },
   variants: {
-    variant:
-      'Panel emphasis. solid (default) = raised fill with the shadow (a hued tone adds a 1px rim in its edge colour); subtle = the tone wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash (the arrow follows); outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating panel is never see-through).',
     radius: 'Corner radius of the panel. Default md (14).',
-    shadow: 'Elevation of the panel. Default md; none = flat. A ghost panel defaults to none.',
+    shadow: 'Elevation of the panel. Default md; none = flat.',
   },
 });

@@ -12,8 +12,8 @@ type SkeletonVariantAxes = { radius?: Radius };
 export const skeletonVariants: VariantFn<SkeletonVariantAxes> = cva(
   [
     'block h-10 w-(--skeleton-w) shrink-0',
-    'bg-fill-pressed bg-[length:300%_100%] motion-reduce:bg-none',
-    'bg-[linear-gradient(90deg,var(--cs-color-fill-pressed)_25%,var(--cs-color-fill-hover)_50%,var(--cs-color-fill-pressed)_75%)]',
+    'bg-surface-muted bg-[length:300%_100%] motion-reduce:bg-none',
+    'bg-[linear-gradient(90deg,var(--cs-color-surface-muted)_25%,var(--cs-color-surface-raised)_50%,var(--cs-color-surface-muted)_75%)]',
     'animate-slide [animation-duration:var(--cs-duration-shimmer)]',
   ],
   {

@@ -30,5 +30,6 @@ The generated code as a diff the user accepts or rejects, and the accept action.
 ## Notes
 
 - Keep the accept action on the diff itself so the decision sits next to the code.
+- Spatial profile (Product/Agent): T5 phases 32-48px, T4 panes 24px, T3 cards 24px / inner 16px, T0 lockup 4px; cap transcript prose at measure-prose (68ch).
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.

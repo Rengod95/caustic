@@ -3,12 +3,18 @@
 // does. Nothing is written to stdout except protocol messages.
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import {
+  CallToolRequestSchema,
+  ListResourcesRequestSchema,
+  ListToolsRequestSchema,
+  ReadResourceRequestSchema,
+} from '@modelcontextprotocol/sdk/types.js';
 import { promptFor, type Catalog } from '@caustic-ui/catalog';
-import { UsageError } from './args.ts';
+import { closest, UsageError } from './args.ts';
 import { component, DEPTHS, showData, type Depth } from './show.ts';
 import { InputError, run as runCheck } from './check/index.ts';
 import { find } from './find.ts';
+import { grammarDomainMarkdown, readGrammarJson, readGrammarMarkdown } from './info.ts';
 import { planFor } from './plan.ts';
 import { readComponentSource } from './prompt.ts';
 import { semanticTokens } from './values.ts';
@@ -105,6 +111,49 @@ export const TOOLS: Tool[] = [
       properties: { requirement: { type: 'string' } },
       required: ['requirement'],
     },
+  },
+  {
+    name: 'grammar',
+    description:
+      'Caustic design grammar across six domains (boundary, spatial, sizing, typography, geometry, composition). Returns typed JSON by default, or markdown when format="markdown".',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        domain: {
+          type: 'string',
+          enum: ['boundary', 'spatial', 'sizing', 'typography', 'geometry', 'composition'],
+          description: 'Optional domain to return; omit for the full grammar.',
+        },
+        format: {
+          type: 'string',
+          enum: ['json', 'markdown'],
+          description: 'Output format: json (default) or markdown.',
+        },
+      },
+    },
+  },
+];
+
+type Resource = {
+  uri: string;
+  name: string;
+  description: string;
+  mimeType: string;
+};
+
+export const RESOURCES: Resource[] = [
+  {
+    uri: 'caustic://grammar',
+    name: 'Caustic Design Grammar (JSON)',
+    description:
+      'Typed generative design grammar across boundary, spatial, sizing, typography, geometry, and composition.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'caustic://grammar.md',
+    name: 'Caustic Design Grammar (Markdown)',
+    description: 'Markdown reference for the Caustic design grammar.',
+    mimeType: 'text/markdown',
   },
 ];
 
@@ -212,6 +261,33 @@ export async function callTool(
     }
     case 'plan':
       return planFor(catalog, need(a, 'requirement'));
+    case 'grammar': {
+      const grammar = readGrammarJson();
+      const domain = text(a, 'domain');
+      const format = text(a, 'format') ?? 'json';
+      if (format !== 'json' && format !== 'markdown')
+        throw new UsageError(`format must be json or markdown, got "${format}"`);
+      if (domain) {
+        const domains = Object.keys(grammar.domains);
+        const section = grammar.domains[domain];
+        if (!section)
+          throw new UsageError(
+            `unknown grammar domain "${domain}"; domains: ${domains.join(', ')}`,
+            closest(domain, domains),
+          );
+        if (format === 'markdown') {
+          const title = typeof section.title === 'string' ? section.title : domain;
+          return {
+            format: 'markdown',
+            domain,
+            text: grammarDomainMarkdown(readGrammarMarkdown(), title),
+          };
+        }
+        return section;
+      }
+      if (format === 'markdown') return { format: 'markdown', text: readGrammarMarkdown() };
+      return grammar;
+    }
     default:
       throw new UsageError(`unknown tool "${name}"`);
   }
@@ -220,9 +296,36 @@ export async function callTool(
 export function createServer(catalog: Catalog, cwd: string): Server {
   const server = new Server(
     { name: 'caustic', version: catalog.version },
-    { capabilities: { tools: {} } },
+    { capabilities: { tools: {}, resources: {} } },
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOLS }));
+  server.setRequestHandler(ListResourcesRequestSchema, async () => ({ resources: RESOURCES }));
+  server.setRequestHandler(ReadResourceRequestSchema, async (req) => {
+    const uri = req.params.uri;
+    if (uri === 'caustic://grammar') {
+      return {
+        contents: [
+          {
+            uri,
+            mimeType: 'application/json',
+            text: JSON.stringify(readGrammarJson(), null, 2),
+          },
+        ],
+      };
+    }
+    if (uri === 'caustic://grammar.md') {
+      return {
+        contents: [
+          {
+            uri,
+            mimeType: 'text/markdown',
+            text: readGrammarMarkdown(),
+          },
+        ],
+      };
+    }
+    throw new Error(`unknown resource "${uri}"`);
+  });
   server.setRequestHandler(CallToolRequestSchema, async (req) => {
     try {
       const data = await callTool(catalog, req.params.name, req.params.arguments ?? {}, cwd);

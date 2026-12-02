@@ -75,7 +75,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Container face and matching header. outline = surface fill + 1px inset edge (border-subtle), raised header set off by a line (the default). subtle = bg-sunken fill + 1px inset edge, muted header with a line. soft = bg-sunken fill, no edge, header a darker tint of the fill, no line. ghost = no fill, no edge, header with no fill and a hairline only, so the grid sits on the page. A table is a layout component and has no tone.',
+      'Container face and matching header. outline (default) = matte bg-surface container + bg-bg-sunken header + quiet border-subtle hairlines. ghost = bare hairline table with no fill or outer border, sitting directly on the page. A table is a layout component and has no tone.',
     radius: 'Container corner by radius token. md is the card corner.',
   },
 });

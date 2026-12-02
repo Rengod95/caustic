@@ -12,6 +12,8 @@ declare module '@caustic-ui/tokens/tokens' {
   interface Tokens {
     meta: { name: string; version: string; prefix: string };
     gray: Record<string, number>;
+    grayLight: Record<string, number>;
+    grayDark: Record<string, number>;
     /** hue name → [hue angle, step → [lightness, chroma]] */
     hues: Record<string, [number, Record<string, [number, number]>]>;
     /** Semantic group id → heading, in display order. */

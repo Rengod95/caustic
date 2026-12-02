@@ -2,12 +2,13 @@
 import type { ComponentProps, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { cssVars } from '../../lib/css-vars.ts';
-import type { Tone, Variant } from '../../lib/common-props.ts';
+import type { Tone } from '../../lib/common-props.ts';
 import {
   progressIndicator,
   progressRingIndicator,
   progressRingTrack,
   progressVariants,
+  type ProgressVariant,
 } from './progress.variants.ts';
 
 export interface ProgressProps extends Omit<ComponentProps<'div'>, 'children'> {
@@ -25,8 +26,8 @@ export interface ProgressProps extends Omit<ComponentProps<'div'>, 'children'> {
   layout?: 'bar' | 'ring' | undefined;
   /** Status colour of the fill. neutral (default) is the ink; the status tones fill with the status solid. */
   tone?: Tone | undefined;
-  /** Track emphasis: solid (default), subtle, soft, outline or ghost. The fill keeps the tone's solid. */
-  variant?: Variant | undefined;
+  /** Track emphasis: solid (default, crisp hairline bar/ring) or soft (muted wash). The fill keeps the tone's solid. */
+  variant?: ProgressVariant | undefined;
   /** Bar height 2, 4, 6 or 8 px; ring 12, 14, 20 or 28 px. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   /** Accessible name (aria-label); or use aria-labelledby. */

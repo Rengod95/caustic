@@ -71,11 +71,10 @@ export const fixture: Fixture = defineFixture({
   frame: (children) => <div className="w-320 max-w-full">{children}</div>,
   render: (props) => <Usage {...props} />,
   examples: {
-    // The three variants: the shell and the panel take opposite faces.
+    // The two nested shell variants: recessed bg-bg-sunken surface or transparent outline framing the matte inner panel.
     'well-card-variants': () => (
       <div className={gridTwo}>
         <Usage variant="surface" />
-        <Usage variant="soft" />
         <Usage variant="outline" />
       </div>
     ),
@@ -126,7 +125,7 @@ export const fixture: Fixture = defineFixture({
                       Live
                     </Badge>
                   ) : (
-                    <Button variant="outline" size="xs">
+                    <Button variant="soft" size="xs">
                       Connect
                     </Button>
                   )}

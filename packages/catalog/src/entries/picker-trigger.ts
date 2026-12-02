@@ -23,7 +23,7 @@ export const entry: CatalogEntryInput = defineEntry({
   ],
   guidance: [
     'It has no popup logic: pass aria-haspopup, aria-expanded and the open handler, or use asChild under a trigger.',
-    'variant="soft" is the sunken well of an inspector row; the other variants are the form field look.',
+    'Use outline (default) for standard form fields and ghost for quiet inline triggers; bare is reserved for wrappers like Select.',
   ],
   category: 'form',
   keyboard: {
@@ -41,10 +41,9 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     variant:
-      'bare = no face or edge of its own (Select and Combobox bring the field look of Input). Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).',
-    radius:
-      'Corner radius of the field by radius token. xl (the default) keeps the box radius (xl, or the size radius for soft).',
-    size: 'Height, inline padding and type: xs field-xs / 8 / ui-sm, sm field-sm / 10 / ui, md field-md / 12 / ui, lg field-lg / 14 / ui-md (32, 36, 40, 44; under data-density="desktop" 24, 28, 32, 40). soft (inspector) is on the control scale: xs 24 / 8 / ui-xs / 12px glyphs, sm 28 / 10 / ui-sm, md 32 / 10 / ui-sm (the inspector row), lg 40 / 12 / ui / 16px glyphs.',
+      'outline (default) = matte surface with quiet border-subtle edge crispening on hover/focus; ghost = bare inline trigger with fill-hover; bare = unstyled hook used by Select and Combobox.',
+    radius: 'Corner radius of the field by radius token. Defaults to md.',
+    size: 'Field height, inline padding and type: xs 32, sm 36, md 40 (default), lg 44.',
     leading:
       'Slot before the value: any icon or chip. The box is one text line high and centres its content.',
     trailing:
@@ -62,8 +61,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'bare = no face or edge of its own: Select and Combobox pass it and bring the field look of Input themselves. Field emphasis. outline (default) = the opaque surface fill with a border.default edge (a hue: its border 6); solid = surface.base with the edge; ghost = no fill or edge until hover (neutral.hover). soft = the inspector appearance:neutral.well, no edge, neutral.hover under the pointer, the same well while focused (focus never changes the fill), on the control scale (xs 24 / sm 28 / md 32 / lg 40, ui-sm type, ui at lg) with the size radius (md, md, lg, xl); a hue fills it with its soft 3 (hover soft-hover 4).',
-    radius:
-      'Corner radius of the field by radius token. xl (the default) keeps the box radius: xl for the field variants, the size radius for soft; any other value replaces it.',
+      'outline (default) = matte surface fill with a quiet border-subtle resting edge crispening on hover/focus; ghost = bare inline trigger with fill-hover; bare = unstyled hook for Select and Combobox.',
+    radius: 'Corner radius of the field by radius token. Defaults to md.',
   },
 });

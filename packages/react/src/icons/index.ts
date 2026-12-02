@@ -1,10 +1,10 @@
-// Caustic icons: one import path for every glyph. The set is Solar: Linear for muted and default, Bold for selected.
+// Caustic icons: one import path for every glyph. Powered by @caustic-ui/icons (MIT, zero runtime deps):
+// 24x24 G2 squircle geometry, 1.5px stroke default, 1.25px muted, Optical Solid selected.
 //
 //   import { Check, Search } from '@caustic-ui/react/icons'      (inside packages/react: '../../icons/index.ts')
 //
-// Names follow lucide (Check, ChevronRight, Trash2...), so the lucide call sites moved without edits. Each icon takes lucide's props
-// (size, className, aria-*, strokeWidth, which is ignored) plus `emphasis` ('muted' | 'default' | 'selected'), also settable for a subtree
-// with <IconEmphasisProvider>. Names Solar has no glyph for are caustic-drawn (./gaps.tsx). Solar is CC BY 4.0: see ICONS-NOTICE.md.
+// Each icon accepts standard Lucide-compatible props (size, className, aria-*) plus `emphasis`
+// ('muted' | 'default' | 'selected'), also settable for a subtree with <IconEmphasisProvider>.
 export type { Icon, IconEmphasis, IconProps, IconSetName } from './lib/types.ts';
 export {
   IconEmphasisProvider,
@@ -12,7 +12,7 @@ export {
   type IconEmphasisProviderProps,
 } from './lib/emphasis.tsx';
 export { customIcon } from './lib/custom.tsx';
-export * from './sets/solar.ts';
+export * from './sets/caustic.ts';
 
 // Status and kind marks: the status tone map, the self-drawing check and the plugin kind glyph. All are icons, not components.
 // The animated dot orb (DotOrb, ProgressOrb) is not in this barrel. It has its own subpath, @caustic-ui/react/orbs, so that

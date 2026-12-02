@@ -54,7 +54,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Surface emphasis, strongest first. outline (default) = the List surface: surface fill with a border-subtle hairline; subtle = soft face with a 1px inside border; soft = soft face (surface-muted), no edge; solid = surface, no edge; ghost = no fill or edge (the row dividers stay). The component has no tone.',
+      'Surface emphasis. surface (default) = borderless matte bg-surface container; ghost = bare transparent key-value rows (row dividers stay). The component has no tone.',
     radius:
       'Corner radius of the surface. A container takes no full corner. Unset keeps md, as List.',
     termWidth:

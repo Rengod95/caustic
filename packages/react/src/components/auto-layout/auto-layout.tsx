@@ -666,7 +666,7 @@ export function AutoLayout({
             footer={
               <Button
                 data-slot="auto-layout-add-track"
-                variant="outline"
+                variant="soft"
                 size="sm"
                 iconStart={<Plus />}
                 className="w-full"
@@ -762,7 +762,7 @@ function LayoutChoice<T extends string>({
       {...(readOnly ? { 'aria-busy': true, 'data-readonly': true } : {})}
     >
       <PickerTrigger
-        variant="soft"
+        variant="outline"
         trailing={<PickerTriggerChevron kind="dropdown" />}
         aria-label={`${label}, ${text}`}
         aria-controls={isOpen ? listId : undefined}

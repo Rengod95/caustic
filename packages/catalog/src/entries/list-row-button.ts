@@ -61,7 +61,7 @@ export const entry: CatalogEntryInput = defineEntry({
     chevron: 'Trailing ChevronRight for a row that opens a deeper view.',
     selected:
       'The current row: fill-selected, data-selected and aria-current="true". It keeps the fill under the pointer.',
-    variant: 'Face emphasis: subtle, soft, outline or ghost. Default ghost.',
+    variant: 'Face emphasis: soft or ghost. Default ghost.',
     size: 'The option-row scale shared with Menu items: xs 32 (default), sm 36, md 40, lg 44; padding 8 / 10 / 12 / 12, gap 8 / 8 / 10 / 10, body text.',
     radius: 'Corner radius of the row. Default sm.',
     disabled: 'Native disabled: text-disabled, no pointer events, no hover.',
@@ -73,7 +73,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Face emphasis, strongest first. subtle = the soft face plus a 1px inside edge (neutral: border; danger: danger edge). soft = the surface-muted face (danger: danger-wash). outline = no face, a 1px inside border-subtle hairline (danger: danger edge). ghost = no face until hover. Hover and pressed draw fill-hover and fill-pressed over the face in every variant.',
+      'Face emphasis. soft = matte bg-surface resting row (danger: danger-wash). ghost = no face until hover (default). Hover and pressed draw fill-hover and fill-pressed over the face.',
     radius:
       'Corner radius of the row. Default sm (8), concentric inside a md panel. full is not offered.',
   },

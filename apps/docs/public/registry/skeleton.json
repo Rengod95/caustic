@@ -3,7 +3,7 @@
   "id": "skeleton",
   "kind": "component",
   "title": "skeleton",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "components/skeleton/index.ts",
@@ -17,8 +17,8 @@
     },
     {
       "path": "components/skeleton/skeleton.variants.ts",
-      "content": "import { cva } from 'class-variance-authority';\nimport { radiusClass, type Radius } from '../../lib/common-props.ts';\nimport type { VariantFn } from '../../lib/cva-types.ts';\n\ntype SkeletonVariantAxes = { radius?: Radius };\n\n// Foundation 2.0. One look: the rest fill is fill-pressed with a quiet fill-hover band that passes slowly over it (never\n// the hover or selected interaction states, just their translucent layers). Under reduced motion the band stops and the\n// block stays at the rest fill. Axes:\n//   radius  corner token (full for text lines by default, so a line reads as text; md for tiles)\n// There is no size axis: the shape comes from width and height (a line is 10px high when no height is given).\nexport const skeletonVariants: VariantFn<SkeletonVariantAxes> = cva(\n  [\n    'block h-10 w-(--skeleton-w) shrink-0',\n    'bg-fill-pressed bg-[length:300%_100%] motion-reduce:bg-none',\n    'bg-[linear-gradient(90deg,var(--cs-color-fill-pressed)_25%,var(--cs-color-fill-hover)_50%,var(--cs-color-fill-pressed)_75%)]',\n    'animate-slide [animation-duration:var(--cs-duration-shimmer)]',\n  ],\n  {\n    variants: {\n      radius: radiusClass,\n    },\n    defaultVariants: { radius: 'full' },\n  },\n);\n",
-      "sha256": "8f9ffb07cbd59aaa03d0c2103972b6df3b446b91961d80c889026582723d719c"
+      "content": "import { cva } from 'class-variance-authority';\nimport { radiusClass, type Radius } from '../../lib/common-props.ts';\nimport type { VariantFn } from '../../lib/cva-types.ts';\n\ntype SkeletonVariantAxes = { radius?: Radius };\n\n// Foundation 2.0. One look: the rest fill is fill-pressed with a quiet fill-hover band that passes slowly over it (never\n// the hover or selected interaction states, just their translucent layers). Under reduced motion the band stops and the\n// block stays at the rest fill. Axes:\n//   radius  corner token (full for text lines by default, so a line reads as text; md for tiles)\n// There is no size axis: the shape comes from width and height (a line is 10px high when no height is given).\nexport const skeletonVariants: VariantFn<SkeletonVariantAxes> = cva(\n  [\n    'block h-10 w-(--skeleton-w) shrink-0',\n    'bg-surface-muted bg-[length:300%_100%] motion-reduce:bg-none',\n    'bg-[linear-gradient(90deg,var(--cs-color-surface-muted)_25%,var(--cs-color-surface-raised)_50%,var(--cs-color-surface-muted)_75%)]',\n    'animate-slide [animation-duration:var(--cs-duration-shimmer)]',\n  ],\n  {\n    variants: {\n      radius: radiusClass,\n    },\n    defaultVariants: { radius: 'full' },\n  },\n);\n",
+      "sha256": "c1e74f6f01f703c10d74613afe4645ebf6f132085f1d757ad8bfa651bebe0640"
     }
   ],
   "dependencies": {

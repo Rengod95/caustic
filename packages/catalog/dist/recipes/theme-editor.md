@@ -38,5 +38,6 @@ Review the token changes in a dialog.
 
 - Swatch colours are data, set through a CSS custom property; the chrome around them still uses tokens.
 - ColorPicker is the popover a ColorWell opens; reach for the well first, not an inline picker.
+- Spatial profile (Product): T5 ramps 48px, T4 swatch groups 24px, T3 panels 24px / inner 16px, T1 Bento trays 4px bezel/gap, T0 token/hex lockup 4px.
 
 Start from this layout and change it to fit the brief. Do not keep a region that the screen does not need.

@@ -11,24 +11,37 @@ export const meta = {
 };
 
 /* ── Colour (FOUNDATION.md) ─────────────────────────────
-   Primitives are theme-free OKLCH values named in 50/100 steps, lighter first. Semantic tokens point at one primitive
-   per theme. Alpha primitives are written in place: black-aN is gray-900/0.0N, white-aN is white/0.0N, black-a50 is black/0.5. */
-export const gray = {
-  50: 0.995,
-  100: 0.975,
-  200: 0.945,
-  300: 0.76,
-  350: 0.68,
-  400: 0.64,
-  500: 0.52,
-  550: 0.5,
-  600: 0.46,
-  700: 0.29,
-  750: 0.225,
-  800: 0.18,
-  900: 0.13,
-  950: 0.09,
+   Primitives are OKLCH values named in 50/100 steps. Dedicated 11-step Light and Dark neutral ladders (grayLight,
+   grayDark) both run from background/surface (50..300) to primary ink (950), giving each theme crisp Polar-grade
+   separation without squeezing midtones. Alpha primitives are written in place: black-aN is gray-light-950/0.0N,
+   white-aN is white/0.0N, black-a50 is black/0.5. */
+export const grayLight = {
+  50: 1.0,
+  100: 0.976,
+  200: 0.955,
+  300: 0.94,
+  400: 0.87,
+  500: 0.68,
+  600: 0.508,
+  700: 0.425,
+  800: 0.4,
+  900: 0.24,
+  950: 0.18,
 };
+export const grayDark = {
+  50: 0.14,
+  100: 0.175,
+  200: 0.208,
+  300: 0.248,
+  400: 0.281,
+  500: 0.4,
+  600: 0.52,
+  700: 0.65,
+  800: 0.76,
+  900: 0.835,
+  950: 0.996,
+};
+export const gray = grayDark;
 export const alphaSteps = [5, 8, 12, 24, 50];
 // Hue steps: 50 light wash, 100 face and light edge, 200 text on dark, 300 mark, 400 white-text fill and light status mark,
 // 500 text on light, 600 dark edge, 800 dark wash, 900 ink on a face. A category-only hue has only the steps it needs.
@@ -36,57 +49,57 @@ export const hues = {
   green: [
     150,
     {
-      50: [0.95, 0.04],
-      100: [0.86, 0.16],
-      200: [0.82, 0.2],
-      300: [0.76, 0.2],
-      400: [0.62, 0.18],
-      500: [0.5, 0.137],
-      600: [0.42, 0.116],
-      800: [0.27, 0.06],
-      900: [0.26, 0.096],
+      50: [0.95, 0.025],
+      100: [0.87, 0.105],
+      200: [0.8, 0.135],
+      300: [0.74, 0.135],
+      400: [0.6, 0.125],
+      500: [0.49, 0.11],
+      600: [0.42, 0.09],
+      800: [0.25, 0.042],
+      900: [0.24, 0.068],
     },
   ],
   yellow: [
     88,
     {
-      50: [0.95, 0.045],
-      100: [0.86, 0.16],
-      200: [0.84, 0.17],
-      300: [0.76, 0.151],
-      400: [0.64, 0.13],
-      500: [0.52, 0.105],
-      600: [0.42, 0.087],
-      800: [0.27, 0.05],
-      900: [0.26, 0.072],
+      50: [0.95, 0.03],
+      100: [0.87, 0.105],
+      200: [0.83, 0.125],
+      300: [0.76, 0.12],
+      400: [0.64, 0.105],
+      500: [0.51, 0.09],
+      600: [0.42, 0.072],
+      800: [0.25, 0.036],
+      900: [0.24, 0.055],
     },
   ],
   coral: [
     33,
     {
-      50: [0.95, 0.025],
-      100: [0.8, 0.116],
-      200: [0.7, 0.19],
-      300: [0.64, 0.2],
-      400: [0.58, 0.2],
-      500: [0.54, 0.19],
-      600: [0.42, 0.148],
-      800: [0.27, 0.07],
-      900: [0.22, 0.129],
+      50: [0.95, 0.02],
+      100: [0.82, 0.085],
+      200: [0.72, 0.135],
+      300: [0.66, 0.145],
+      400: [0.56, 0.145],
+      500: [0.52, 0.135],
+      600: [0.42, 0.105],
+      800: [0.25, 0.05],
+      900: [0.22, 0.085],
     },
   ],
   blue: [
     235,
     {
-      50: [0.95, 0.025],
-      100: [0.86, 0.079],
-      200: [0.77, 0.135],
-      300: [0.74, 0.152],
-      400: [0.63, 0.15],
-      500: [0.51, 0.108],
-      600: [0.42, 0.08],
-      800: [0.27, 0.045],
-      900: [0.26, 0.074],
+      50: [0.95, 0.02],
+      100: [0.87, 0.062],
+      200: [0.78, 0.11],
+      300: [0.74, 0.12],
+      400: [0.62, 0.115],
+      500: [0.5, 0.095],
+      600: [0.42, 0.068],
+      800: [0.25, 0.036],
+      900: [0.24, 0.058],
     },
   ],
   purple: [288, { 100: [0.78, 0.115], 300: [0.64, 0.199], 500: [0.53, 0.142], 900: [0.26, 0.13] }],
@@ -104,9 +117,10 @@ export const hues = {
     },
   ],
 };
-/** name → [L, C, h] for every primitive (gray-*, <hue>-*) */
+/** name → [L, C, h] for every primitive (gray-light-*, gray-dark-*, <hue>-*) */
 export const primitives = {
-  ...Object.fromEntries(Object.entries(gray).map(([s, L]) => [`gray-${s}`, [L, 0, 0]])),
+  ...Object.fromEntries(Object.entries(grayLight).map(([s, L]) => [`gray-light-${s}`, [L, 0, 0]])),
+  ...Object.fromEntries(Object.entries(grayDark).map(([s, L]) => [`gray-dark-${s}`, [L, 0, 0]])),
   ...Object.fromEntries(
     Object.entries(hues).flatMap(([name, [h, steps]]) =>
       Object.entries(steps).map(([s, [L, C]]) => [`${name}-${s}`, [L, C, h]]),
@@ -129,31 +143,31 @@ export const categoryHues = [
 ];
 /** The semantic tokens: name → [light spec, dark spec]. */
 export const semantic = {
-  bg: ['gray-100', 'gray-900'],
-  'bg-sunken': ['gray-200', 'gray-950'],
-  surface: ['gray-50', 'gray-800'],
-  'surface-raised': ['gray-50', 'gray-750'],
-  'surface-muted': ['gray-200', 'gray-700'],
-  'surface-inverse': ['gray-900', 'gray-100'],
-  scrim: ['gray-900/0.24', 'black/0.5'],
-  text: ['gray-900', 'gray-100'],
-  'text-secondary': ['gray-600', 'gray-300'],
-  // 550 and 350 sit just inside the 500 and 400 steps so tertiary text keeps 4.5 : 1 on surface-muted and on the pressed and selected fills.
-  'text-tertiary': ['gray-550', 'gray-350'],
-  'text-disabled': ['gray-400', 'gray-500'],
-  'text-inverse': ['gray-50', 'gray-900'],
+  bg: ['gray-light-100', 'gray-dark-50'],
+  'bg-sunken': ['gray-light-200', 'gray-dark-50'],
+  surface: ['gray-light-50', 'gray-dark-100'],
+  'surface-raised': ['gray-light-50', 'gray-dark-200'],
+  'surface-muted': ['gray-light-300', 'gray-dark-300'],
+  'surface-inverse': ['gray-light-800', 'gray-dark-900'],
+  scrim: ['gray-light-950/0.24', 'black/0.5'],
+  text: ['gray-light-950', 'gray-dark-950'],
+  'text-secondary': ['gray-light-700', 'gray-dark-800'],
+  'text-tertiary': ['gray-light-600', 'gray-dark-700'],
+  'text-placeholder': ['gray-light-500', 'gray-dark-600'],
+  'text-disabled': ['gray-light-500', 'gray-dark-600'],
+  'text-inverse': ['gray-light-50', 'gray-dark-50'],
   // Secondary text and a faint fill on an inverse surface (a solid message, a selected solid row): alpha lives here, not in classes.
-  'text-inverse-secondary': ['gray-50/0.75', 'gray-900/0.75'],
-  'fill-inverse': ['gray-50/0.15', 'gray-900/0.15'],
-  // The off track of a subtle switch: the disabled grey, one step darker.
-  'track-off': ['gray-500', 'gray-600'],
-  'border-subtle': ['gray-900/0.05', 'white/0.05'],
-  border: ['gray-900/0.08', 'white/0.08'],
-  'border-strong': ['gray-900/0.12', 'white/0.12'],
-  'fill-hover': ['gray-900/0.05', 'white/0.05'],
-  'fill-pressed': ['gray-900/0.08', 'white/0.08'],
-  'fill-selected': ['gray-900/0.12', 'white/0.12'],
-  'focus-ring': ['gray-900', 'gray-100'],
+  'text-inverse-secondary': ['gray-light-50/0.75', 'gray-dark-50/0.75'],
+  'fill-inverse': ['gray-light-50/0.15', 'gray-dark-50/0.15'],
+  // Off track of a muted control.
+  'track-off': ['gray-light-400', 'gray-dark-500'],
+  'border-subtle': ['gray-light-950/0.05', 'white/0.04'],
+  border: ['gray-light-950/0.08', 'white/0.07'],
+  'border-strong': ['gray-light-950/0.13', 'white/0.11'],
+  'fill-hover': ['gray-light-950/0.05', 'white/0.05'],
+  'fill-pressed': ['gray-light-950/0.08', 'white/0.08'],
+  'fill-selected': ['gray-light-950/0.09', 'white/0.1'],
+  'focus-ring': ['gray-light-950', 'gray-dark-950'],
   ...Object.fromEntries(
     Object.entries(statusTones).flatMap(([tone, h]) => [
       [tone, [`${h}-400`, `${h}-300`]],
@@ -161,7 +175,7 @@ export const semantic = {
       [`${tone}-wash`, [`${h}-50`, `${h}-800`]],
       [`${tone}-edge`, [`${h}-100`, `${h}-600`]],
       [`${tone}-solid`, both(tone === 'danger' ? `${h}-400` : `${h}-300`)],
-      [`${tone}-on`, both(tone === 'danger' ? 'gray-50' : `${h}-900`)],
+      [`${tone}-on`, both(tone === 'danger' ? 'gray-light-50' : `${h}-900`)],
     ]),
   ),
   ...Object.fromEntries(
@@ -178,7 +192,7 @@ export const semantic = {
   'syntax-number': ['orange-500', 'orange-300'],
   'syntax-function': ['cobalt-500', 'cobalt-300'],
   'syntax-type': ['teal-500', 'teal-300'],
-  'syntax-comment': ['gray-550', 'gray-350'],
+  'syntax-comment': ['gray-light-600', 'gray-dark-700'],
   // Fixed colours for media, swatches and the design canvas (reserve tools). They do not follow the theme on purpose:
   // text on a photo stays white, a swatch keeps a black hairline, an artboard is paper.
   'media-on': both('white/1'),
@@ -186,12 +200,12 @@ export const semantic = {
   'media-scrim': both('black/0.55'),
   'media-shade': both('black/1'),
   'swatch-edge': both('black/0.1'),
-  'control-thumb': both('gray-50'),
-  'canvas-handle': both('gray-50'),
+  'control-thumb': both('gray-light-50'),
+  'canvas-handle': both('gray-light-50'),
   'canvas-guide-on': both('pink-900'),
   'canvas-hover': both('blue-400/0.6'),
   'canvas-marquee': both('blue-400/0.14'),
-  'canvas-artboard': both('gray-50'),
+  'canvas-artboard': both('gray-light-50'),
 };
 
 const themeOf = (i) =>
@@ -270,16 +284,20 @@ export const contrastRules = [
 ];
 
 /* ── Dimension & effect scales ───────────────────────────────────── */
-// Space (FOUNDATION.md): names are pixels (p-12 is 12px). 2px steps to 16, 4px to 48, then 8px or more. Tailwind's
-// --spacing is 1px, so a numeric utility (w-260, top-6) is that many pixels; the gateway allows only these steps for
-// padding, margin and gap.
+// Space (FOUNDATION.md): names are pixels (p-12 is 12px). Polar-aligned 10-step canonical ladder
+// (0, 4, 8, 12, 16, 24, 32, 48, 64, 96) is primary; intermediate steps remain in the raw scale for component
+// micro-geometry. Tailwind's --spacing is 1px, and the gateway allows only these steps for padding, margin and gap.
+export const spaceCanonical = [0, 4, 8, 12, 16, 24, 32, 48, 64, 96];
 export const space = Object.fromEntries(
   [0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, 96].map((n) => [
     n,
     n,
   ]),
 );
-// Semantic space: gap-xs … gap-2xl between things, pad-* inside them (Tailwind: gap-gap-sm, p-pad-card, px-pad-control-x).
+// Semantic space: 9 non-zero canonical steps matching Polar Orbit (0 is none) plus unified surface paddings
+// synced 1:1 with inset (pad-card-sm = inset.compact 16, pad-card = inset.regular 24).
+// Tailwind exposes clean short aliases (gap-xs…gap-5xl, p-card-sm, p-card, p-panel, py-section, py-section-lg, px-page);
+// legacy gap-gap-* / p-pad-* / p-inset-* names remain as shims pointing to the same CSS variables.
 export const spaceSemantic = {
   'gap-xs': 4,
   'gap-sm': 8,
@@ -287,27 +305,33 @@ export const spaceSemantic = {
   'gap-lg': 16,
   'gap-xl': 24,
   'gap-2xl': 32,
-  'pad-control-x': 8,
-  'pad-control-y': 4,
-  'pad-card': 12,
-  'pad-panel': 16,
-  'pad-page': 24,
+  'gap-3xl': 48,
+  'gap-4xl': 64,
+  'gap-5xl': 96,
+  'pad-control-x': 12,
+  'pad-control-y': 6,
+  'pad-card-sm': 16,
+  'pad-card': 24,
+  'pad-panel': 24,
+  'pad-section': 48,
+  'pad-section-lg': 64,
+  'pad-page': 48,
 };
 // Line widths only, never spacing.
 export const stroke = { hair: 0.5, 1: 1, '1_5': 1.5, 2: 2 };
 
 // Container insets: compact for nested lists and inline cards, regular for cards, dialogs and panels.
-export const inset = { compact: [12, 12], regular: [16, 16] };
+export const inset = { compact: [16, 16], regular: [24, 24] };
 
-// Radius: integers, scaled by --cs-corner-scale at render time (squircle corners).
-export const radius = { none: 0, xs: 4, sm: 8, md: 14, lg: 20, xl: 24, full: 999 };
+// Radius: smooth Caustic squircle corners, scaled by --cs-corner-scale at render time (squircle corners).
+export const radius = { none: 0, xs: 6, sm: 10, md: 14, lg: 18, xl: 24, full: 999 };
 
 export const size = {
   control: { xs: 20, sm: 24, md: 28, lg: 32, xl: 40, '2xl': 48 },
   'control-compact': { xs: 18, sm: 22, md: 24, lg: 28, xl: 36, '2xl': 44 },
-  // xs is the field of an xs control row (32 = control-lg, so xs fields sit with md buttons by default).
-  field: { xs: 32, sm: 36, md: 40, lg: 44 },
-  'field-compact': { xs: 28, sm: 32, md: 36, lg: 40 },
+  // Polar/Linear 36px default field & button ladder; field-compact steps down one notch (used by compact density and inline SettingsRow).
+  field: { xs: 28, sm: 32, md: 36, lg: 40 },
+  'field-compact': { xs: 24, sm: 28, md: 32, lg: 36 },
   icon: { xs: 12, sm: 14, md: 16, lg: 20, xl: 24 },
   // Fixed component geometry. Every dimension a component uses is a token.
   component: {
@@ -480,9 +504,10 @@ export const size = {
     'pad-box-md': 72,
   },
   'hit-min': 24,
-  // List rows: table rows are row-md.
-  // 2xl 44: the lg option row (menu, select, combobox).
-  row: { sm: 28, md: 32, lg: 36, xl: 40, '2xl': 44 },
+  // List rows: relaxed Polar-aligned default heights matching 14/21 body and 40px Button/Input (table rows are row-md).
+  // Compact density (data-density="compact") steps down 4px via row-compact.
+  row: { sm: 32, md: 36, lg: 40, xl: 44, '2xl': 48 },
+  'row-compact': { sm: 28, md: 32, lg: 36, xl: 40, '2xl': 44 },
 };
 
 // Desktop density (data-density="desktop"): one height scale for every control in a row. Fields
@@ -541,21 +566,30 @@ export const fontFaces = [
   },
 ];
 
-// Type: two groups, eleven styles. [family, size, lineHeight, weight, tracking(em)]. Sizes are odd and 2px apart
-// (12 is the one even size); line heights are even. Weight variants use font-medium / font-semibold.
+// Type: Polar-calibrated serene editorial hierarchy (12px minimum floor). [family, size, lineHeight, weight, tracking(em)].
 export const type = {
-  caption: ['ui', 11, 16, 400, 0.01],
-  small: ['ui', 12, 18, 400, 0.01],
-  body: ['ui', 13, 18, 400, 0.007],
-  prose: ['ui', 15, 24, 400, 0],
-  'title-sm': ['ui', 15, 22, 600, -0.01],
-  title: ['ui', 17, 24, 600, -0.015],
-  'title-lg': ['ui', 21, 28, 600, -0.02],
-  stat: ['ui', 27, 32, 600, -0.02],
-  display: ['ui', 35, 40, 600, -0.02],
-  'code-sm': ['mono', 11, 16, 400, 0],
-  code: ['mono', 13, 20, 400, 0],
+  caption: ['ui', 12, 16, 400, 0.01],
+  small: ['ui', 13, 18, 400, 0.005],
+  body: ['ui', 14, 21, 400, 0],
+  prose: ['ui', 16, 24, 400, 0.005],
+  'title-sm': ['ui', 16, 22, 500, -0.01],
+  title: ['ui', 20, 28, 400, -0.015],
+  'title-lg': ['ui', 24, 33, 400, -0.015],
+  stat: ['ui', 30, 40, 400, -0.02],
+  display: ['ui', 36, 45, 400, -0.02],
+  'display-lg': ['ui', 48, 52, 400, -0.025],
+  'code-sm': ['mono', 12, 18, 400, 0],
+  code: ['mono', 13, 24, 400, 0],
 };
+
+// Uppercase eyebrow/kicker letter-spacing (0em under Korean). Tailwind: tracking-kicker.
+export const tracking = { kicker: 0.05 };
+
+// Reading measure (FOUNDATION.md): maximum line length by reading context (Tailwind: max-w-measure-narrow|body|prose).
+export const measure = { narrow: '45ch', body: '60ch', prose: '68ch' };
+
+// Page container widths: maximum width by page layout (Tailwind: max-w-page-narrow|md|lg|xl).
+export const pageWidth = { narrow: '52rem', md: '64rem', lg: '72rem', xl: '80rem' };
 
 // Korean tracking. The `type` tracking is tuned for Geist; Hangul at those values reads loose (CJK faces carry wide
 // side bearings) and the uppercase spread of `caption` means nothing to Hangul. Under [lang|="ko"] every ui and voice role
@@ -660,7 +694,7 @@ export const motion = {
   stagger: { step: 40, max: 8 },
 };
 
-export const opacity = { disabled: 0.42, muted: 0.64 };
+export const opacity = { disabled: 0.42, muted: 0.64, pressed: 0.8, hover: 0.85 };
 
 export const z = {
   canvas: 0,
@@ -675,6 +709,18 @@ export const z = {
 };
 
 export const breakpoint = { compact: 720, medium: 1100, wide: 1440 };
+
+// Application shell dimensions (Tailwind: h-shell-header-h, top-shell-header-h, w-shell-rail, w-shell-sidebar-sm|md, w-shell-list|list-lg, w-shell-inspector, w-shell-toc).
+export const shell = {
+  'header-h': 48,
+  rail: 60,
+  'sidebar-sm': 220,
+  'sidebar-md': 248,
+  list: 320,
+  'list-lg': 360,
+  inspector: 320,
+  toc: 200,
+};
 
 // Studio shell metrics. Window radius minus inset equals panel radius (concentric).
 export const studio = {

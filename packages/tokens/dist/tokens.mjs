@@ -9,7 +9,8 @@ export default {
     "scrim": "Dim layer behind a modal dialog or sheet. Translucent, so the page stays visible.",
     "text": "Primary text and icons. Use as `text-text`.",
     "text-secondary": "Descriptions, secondary labels and supporting copy. Use as `text-text-secondary`.",
-    "text-tertiary": "Metadata, placeholders and hints. Use as `text-text-tertiary`.",
+    "text-tertiary": "Metadata and hints. Use as `text-text-tertiary`.",
+    "text-placeholder": "Placeholder text inside empty inputs and pickers. It is not measured for contrast.",
     "text-disabled": "Text and icons of a disabled control. It is not measured for contrast.",
     "text-inverse": "Text and icons on `surface-inverse` and other deep fills.",
     "text-inverse-secondary": "Secondary text and icons on `surface-inverse` and other deep fills.",
@@ -121,6 +122,7 @@ export default {
     "text": "text",
     "text-secondary": "text",
     "text-tertiary": "text",
+    "text-placeholder": "text",
     "text-disabled": "text",
     "text-inverse": "text",
     "text-inverse-secondary": "text",
@@ -214,24 +216,47 @@ export default {
   },
   "meta": {
     "name": "Caustic",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "prefix": "cs"
   },
   "gray": {
-    "50": 0.995,
-    "100": 0.975,
-    "200": 0.945,
-    "300": 0.76,
-    "350": 0.68,
-    "400": 0.64,
-    "500": 0.52,
-    "550": 0.5,
-    "600": 0.46,
-    "700": 0.29,
-    "750": 0.225,
-    "800": 0.18,
-    "900": 0.13,
-    "950": 0.09
+    "50": 0.14,
+    "100": 0.175,
+    "200": 0.208,
+    "300": 0.248,
+    "400": 0.281,
+    "500": 0.4,
+    "600": 0.52,
+    "700": 0.65,
+    "800": 0.76,
+    "900": 0.835,
+    "950": 0.996
+  },
+  "grayLight": {
+    "50": 1,
+    "100": 0.976,
+    "200": 0.955,
+    "300": 0.94,
+    "400": 0.87,
+    "500": 0.68,
+    "600": 0.508,
+    "700": 0.425,
+    "800": 0.4,
+    "900": 0.24,
+    "950": 0.18
+  },
+  "grayDark": {
+    "50": 0.14,
+    "100": 0.175,
+    "200": 0.208,
+    "300": 0.248,
+    "400": 0.281,
+    "500": 0.4,
+    "600": 0.52,
+    "700": 0.65,
+    "800": 0.76,
+    "900": 0.835,
+    "950": 0.996
   },
   "hues": {
     "green": [
@@ -239,39 +264,39 @@ export default {
       {
         "50": [
           0.95,
-          0.04
+          0.025
         ],
         "100": [
-          0.86,
-          0.16
+          0.87,
+          0.105
         ],
         "200": [
-          0.82,
-          0.2
+          0.8,
+          0.135
         ],
         "300": [
-          0.76,
-          0.2
+          0.74,
+          0.135
         ],
         "400": [
-          0.62,
-          0.18
+          0.6,
+          0.125
         ],
         "500": [
-          0.5,
-          0.137
+          0.49,
+          0.11
         ],
         "600": [
           0.42,
-          0.116
+          0.09
         ],
         "800": [
-          0.27,
-          0.06
+          0.25,
+          0.042
         ],
         "900": [
-          0.26,
-          0.096
+          0.24,
+          0.068
         ]
       }
     ],
@@ -280,39 +305,39 @@ export default {
       {
         "50": [
           0.95,
-          0.045
+          0.03
         ],
         "100": [
-          0.86,
-          0.16
+          0.87,
+          0.105
         ],
         "200": [
-          0.84,
-          0.17
+          0.83,
+          0.125
         ],
         "300": [
           0.76,
-          0.151
+          0.12
         ],
         "400": [
           0.64,
-          0.13
+          0.105
         ],
         "500": [
-          0.52,
-          0.105
+          0.51,
+          0.09
         ],
         "600": [
           0.42,
-          0.087
+          0.072
         ],
         "800": [
-          0.27,
-          0.05
+          0.25,
+          0.036
         ],
         "900": [
-          0.26,
-          0.072
+          0.24,
+          0.055
         ]
       }
     ],
@@ -321,39 +346,39 @@ export default {
       {
         "50": [
           0.95,
-          0.025
+          0.02
         ],
         "100": [
-          0.8,
-          0.116
+          0.82,
+          0.085
         ],
         "200": [
-          0.7,
-          0.19
+          0.72,
+          0.135
         ],
         "300": [
-          0.64,
-          0.2
+          0.66,
+          0.145
         ],
         "400": [
-          0.58,
-          0.2
+          0.56,
+          0.145
         ],
         "500": [
-          0.54,
-          0.19
+          0.52,
+          0.135
         ],
         "600": [
           0.42,
-          0.148
+          0.105
         ],
         "800": [
-          0.27,
-          0.07
+          0.25,
+          0.05
         ],
         "900": [
           0.22,
-          0.129
+          0.085
         ]
       }
     ],
@@ -362,39 +387,39 @@ export default {
       {
         "50": [
           0.95,
-          0.025
+          0.02
         ],
         "100": [
-          0.86,
-          0.079
+          0.87,
+          0.062
         ],
         "200": [
-          0.77,
-          0.135
+          0.78,
+          0.11
         ],
         "300": [
           0.74,
-          0.152
+          0.12
         ],
         "400": [
-          0.63,
-          0.15
+          0.62,
+          0.115
         ],
         "500": [
-          0.51,
-          0.108
+          0.5,
+          0.095
         ],
         "600": [
           0.42,
-          0.08
+          0.068
         ],
         "800": [
-          0.27,
-          0.045
+          0.25,
+          0.036
         ],
         "900": [
-          0.26,
-          0.074
+          0.24,
+          0.058
         ]
       }
     ],
@@ -509,254 +534,294 @@ export default {
     ]
   },
   "primitives": {
-    "gray-50": [
-      0.995,
+    "gray-light-50": [
+      1,
       0,
       0
     ],
-    "gray-100": [
-      0.975,
+    "gray-light-100": [
+      0.976,
       0,
       0
     ],
-    "gray-200": [
-      0.945,
+    "gray-light-200": [
+      0.955,
       0,
       0
     ],
-    "gray-300": [
-      0.76,
+    "gray-light-300": [
+      0.94,
       0,
       0
     ],
-    "gray-350": [
+    "gray-light-400": [
+      0.87,
+      0,
+      0
+    ],
+    "gray-light-500": [
       0.68,
       0,
       0
     ],
-    "gray-400": [
-      0.64,
+    "gray-light-600": [
+      0.508,
       0,
       0
     ],
-    "gray-500": [
-      0.52,
+    "gray-light-700": [
+      0.425,
       0,
       0
     ],
-    "gray-550": [
-      0.5,
+    "gray-light-800": [
+      0.4,
       0,
       0
     ],
-    "gray-600": [
-      0.46,
+    "gray-light-900": [
+      0.24,
       0,
       0
     ],
-    "gray-700": [
-      0.29,
-      0,
-      0
-    ],
-    "gray-750": [
-      0.225,
-      0,
-      0
-    ],
-    "gray-800": [
+    "gray-light-950": [
       0.18,
       0,
       0
     ],
-    "gray-900": [
-      0.13,
+    "gray-dark-50": [
+      0.14,
       0,
       0
     ],
-    "gray-950": [
-      0.09,
+    "gray-dark-100": [
+      0.175,
+      0,
+      0
+    ],
+    "gray-dark-200": [
+      0.208,
+      0,
+      0
+    ],
+    "gray-dark-300": [
+      0.248,
+      0,
+      0
+    ],
+    "gray-dark-400": [
+      0.281,
+      0,
+      0
+    ],
+    "gray-dark-500": [
+      0.4,
+      0,
+      0
+    ],
+    "gray-dark-600": [
+      0.52,
+      0,
+      0
+    ],
+    "gray-dark-700": [
+      0.65,
+      0,
+      0
+    ],
+    "gray-dark-800": [
+      0.76,
+      0,
+      0
+    ],
+    "gray-dark-900": [
+      0.835,
+      0,
+      0
+    ],
+    "gray-dark-950": [
+      0.996,
       0,
       0
     ],
     "green-50": [
       0.95,
-      0.04,
+      0.025,
       150
     ],
     "green-100": [
-      0.86,
-      0.16,
+      0.87,
+      0.105,
       150
     ],
     "green-200": [
-      0.82,
-      0.2,
+      0.8,
+      0.135,
       150
     ],
     "green-300": [
-      0.76,
-      0.2,
+      0.74,
+      0.135,
       150
     ],
     "green-400": [
-      0.62,
-      0.18,
+      0.6,
+      0.125,
       150
     ],
     "green-500": [
-      0.5,
-      0.137,
+      0.49,
+      0.11,
       150
     ],
     "green-600": [
       0.42,
-      0.116,
+      0.09,
       150
     ],
     "green-800": [
-      0.27,
-      0.06,
+      0.25,
+      0.042,
       150
     ],
     "green-900": [
-      0.26,
-      0.096,
+      0.24,
+      0.068,
       150
     ],
     "yellow-50": [
       0.95,
-      0.045,
+      0.03,
       88
     ],
     "yellow-100": [
-      0.86,
-      0.16,
+      0.87,
+      0.105,
       88
     ],
     "yellow-200": [
-      0.84,
-      0.17,
+      0.83,
+      0.125,
       88
     ],
     "yellow-300": [
       0.76,
-      0.151,
+      0.12,
       88
     ],
     "yellow-400": [
       0.64,
-      0.13,
+      0.105,
       88
     ],
     "yellow-500": [
-      0.52,
-      0.105,
+      0.51,
+      0.09,
       88
     ],
     "yellow-600": [
       0.42,
-      0.087,
+      0.072,
       88
     ],
     "yellow-800": [
-      0.27,
-      0.05,
+      0.25,
+      0.036,
       88
     ],
     "yellow-900": [
-      0.26,
-      0.072,
+      0.24,
+      0.055,
       88
     ],
     "coral-50": [
       0.95,
-      0.025,
+      0.02,
       33
     ],
     "coral-100": [
-      0.8,
-      0.116,
+      0.82,
+      0.085,
       33
     ],
     "coral-200": [
-      0.7,
-      0.19,
+      0.72,
+      0.135,
       33
     ],
     "coral-300": [
-      0.64,
-      0.2,
+      0.66,
+      0.145,
       33
     ],
     "coral-400": [
-      0.58,
-      0.2,
+      0.56,
+      0.145,
       33
     ],
     "coral-500": [
-      0.54,
-      0.19,
+      0.52,
+      0.135,
       33
     ],
     "coral-600": [
       0.42,
-      0.148,
+      0.105,
       33
     ],
     "coral-800": [
-      0.27,
-      0.07,
+      0.25,
+      0.05,
       33
     ],
     "coral-900": [
       0.22,
-      0.129,
+      0.085,
       33
     ],
     "blue-50": [
       0.95,
-      0.025,
+      0.02,
       235
     ],
     "blue-100": [
-      0.86,
-      0.079,
+      0.87,
+      0.062,
       235
     ],
     "blue-200": [
-      0.77,
-      0.135,
+      0.78,
+      0.11,
       235
     ],
     "blue-300": [
       0.74,
-      0.152,
+      0.12,
       235
     ],
     "blue-400": [
-      0.63,
-      0.15,
+      0.62,
+      0.115,
       235
     ],
     "blue-500": [
-      0.51,
-      0.108,
+      0.5,
+      0.095,
       235
     ],
     "blue-600": [
       0.42,
-      0.08,
+      0.068,
       235
     ],
     "blue-800": [
-      0.27,
-      0.045,
+      0.25,
+      0.036,
       235
     ],
     "blue-900": [
-      0.26,
-      0.074,
+      0.24,
+      0.058,
       235
     ],
     "purple-100": [
@@ -866,56 +931,64 @@ export default {
     ]
   },
   "primitiveHex": {
-    "gray-50": "#fdfdfd",
-    "gray-100": "#f7f7f7",
-    "gray-200": "#ededed",
-    "gray-300": "#b1b1b1",
-    "gray-350": "#989898",
-    "gray-400": "#8c8c8c",
-    "gray-500": "#696969",
-    "gray-550": "#636363",
-    "gray-600": "#585858",
-    "gray-700": "#2b2b2b",
-    "gray-750": "#1c1c1c",
-    "gray-800": "#121212",
-    "gray-900": "#070707",
-    "gray-950": "#020202",
-    "green-50": "#dcf7e1",
-    "green-100": "#7bee98",
-    "green-200": "#45e77a",
-    "green-300": "#25d367",
-    "green-400": "#00a149",
-    "green-500": "#027835",
-    "green-600": "#005e28",
-    "green-800": "#0c2e16",
-    "green-900": "#002d0f",
-    "yellow-50": "#fbedcd",
-    "yellow-100": "#fdca3a",
-    "yellow-200": "#f8c20d",
-    "yellow-300": "#d9aa17",
-    "yellow-400": "#ad8604",
-    "yellow-500": "#826404",
-    "yellow-600": "#614900",
-    "yellow-800": "#312504",
-    "yellow-900": "#2f2200",
-    "coral-50": "#ffe9e4",
-    "coral-100": "#ffa28d",
-    "coral-200": "#fe6749",
-    "coral-300": "#ec4e2f",
-    "coral-400": "#d73817",
-    "coral-500": "#c52f0f",
-    "coral-600": "#8c1f07",
-    "coral-800": "#42170e",
+    "gray-light-50": "#ffffff",
+    "gray-light-100": "#f7f7f7",
+    "gray-light-200": "#f0f0f0",
+    "gray-light-300": "#ebebeb",
+    "gray-light-400": "#d4d4d4",
+    "gray-light-500": "#989898",
+    "gray-light-600": "#656565",
+    "gray-light-700": "#4e4e4e",
+    "gray-light-800": "#484848",
+    "gray-light-900": "#1f1f1f",
+    "gray-light-950": "#121212",
+    "gray-dark-50": "#090909",
+    "gray-dark-100": "#101010",
+    "gray-dark-200": "#181818",
+    "gray-dark-300": "#212121",
+    "gray-dark-400": "#292929",
+    "gray-dark-500": "#484848",
+    "gray-dark-600": "#696969",
+    "gray-dark-700": "#8f8f8f",
+    "gray-dark-800": "#b1b1b1",
+    "gray-dark-900": "#c9c9c9",
+    "gray-dark-950": "#fefefe",
+    "green-50": "#e3f4e6",
+    "green-100": "#a2e8b0",
+    "green-200": "#79d68f",
+    "green-300": "#65c27c",
+    "green-400": "#3f9557",
+    "green-500": "#27713d",
+    "green-600": "#225a31",
+    "green-800": "#122717",
+    "green-900": "#00280c",
+    "yellow-50": "#f7eed8",
+    "yellow-100": "#f1d181",
+    "yellow-200": "#e9c260",
+    "yellow-300": "#d1ac4e",
+    "yellow-400": "#a78838",
+    "yellow-500": "#7c631f",
+    "yellow-600": "#5d4a18",
+    "yellow-800": "#29210c",
+    "yellow-900": "#291d00",
+    "coral-50": "#fceae6",
+    "coral-100": "#f6b0a1",
+    "coral-200": "#ed826c",
+    "coral-300": "#dc6c55",
+    "coral-400": "#ba4e38",
+    "coral-500": "#a84532",
+    "coral-600": "#7c3325",
+    "coral-800": "#361811",
     "coral-900": "#380400",
-    "blue-50": "#dff2fd",
-    "blue-100": "#9edafe",
-    "blue-200": "#4bc1fd",
-    "blue-300": "#1cb8fc",
-    "blue-400": "#0094ce",
-    "blue-500": "#016f9b",
-    "blue-600": "#135372",
-    "blue-800": "#0c2a39",
-    "blue-900": "#00283b",
+    "blue-50": "#e2f1fa",
+    "blue-100": "#addcf8",
+    "blue-200": "#6bc3f4",
+    "blue-300": "#53b6eb",
+    "blue-400": "#2d90c1",
+    "blue-500": "#1c6b91",
+    "blue-600": "#22536d",
+    "blue-800": "#0f2430",
+    "blue-900": "#002334",
     "purple-100": "#b4abfd",
     "purple-300": "#8a70fc",
     "purple-500": "#6a5bb8",
@@ -940,92 +1013,96 @@ export default {
   },
   "semantic": {
     "bg": [
-      "gray-100",
-      "gray-900"
+      "gray-light-100",
+      "gray-dark-50"
     ],
     "bg-sunken": [
-      "gray-200",
-      "gray-950"
+      "gray-light-200",
+      "gray-dark-50"
     ],
     "surface": [
-      "gray-50",
-      "gray-800"
+      "gray-light-50",
+      "gray-dark-100"
     ],
     "surface-raised": [
-      "gray-50",
-      "gray-750"
+      "gray-light-50",
+      "gray-dark-200"
     ],
     "surface-muted": [
-      "gray-200",
-      "gray-700"
+      "gray-light-300",
+      "gray-dark-300"
     ],
     "surface-inverse": [
-      "gray-900",
-      "gray-100"
+      "gray-light-800",
+      "gray-dark-900"
     ],
     "scrim": [
-      "gray-900/0.24",
+      "gray-light-950/0.24",
       "black/0.5"
     ],
     "text": [
-      "gray-900",
-      "gray-100"
+      "gray-light-950",
+      "gray-dark-950"
     ],
     "text-secondary": [
-      "gray-600",
-      "gray-300"
+      "gray-light-700",
+      "gray-dark-800"
     ],
     "text-tertiary": [
-      "gray-550",
-      "gray-350"
+      "gray-light-600",
+      "gray-dark-700"
+    ],
+    "text-placeholder": [
+      "gray-light-500",
+      "gray-dark-600"
     ],
     "text-disabled": [
-      "gray-400",
-      "gray-500"
+      "gray-light-500",
+      "gray-dark-600"
     ],
     "text-inverse": [
-      "gray-50",
-      "gray-900"
+      "gray-light-50",
+      "gray-dark-50"
     ],
     "text-inverse-secondary": [
-      "gray-50/0.75",
-      "gray-900/0.75"
+      "gray-light-50/0.75",
+      "gray-dark-50/0.75"
     ],
     "fill-inverse": [
-      "gray-50/0.15",
-      "gray-900/0.15"
+      "gray-light-50/0.15",
+      "gray-dark-50/0.15"
     ],
     "track-off": [
-      "gray-500",
-      "gray-600"
+      "gray-light-400",
+      "gray-dark-500"
     ],
     "border-subtle": [
-      "gray-900/0.05",
-      "white/0.05"
+      "gray-light-950/0.05",
+      "white/0.04"
     ],
     "border": [
-      "gray-900/0.08",
-      "white/0.08"
+      "gray-light-950/0.08",
+      "white/0.07"
     ],
     "border-strong": [
-      "gray-900/0.12",
-      "white/0.12"
+      "gray-light-950/0.13",
+      "white/0.11"
     ],
     "fill-hover": [
-      "gray-900/0.05",
+      "gray-light-950/0.05",
       "white/0.05"
     ],
     "fill-pressed": [
-      "gray-900/0.08",
+      "gray-light-950/0.08",
       "white/0.08"
     ],
     "fill-selected": [
-      "gray-900/0.12",
-      "white/0.12"
+      "gray-light-950/0.09",
+      "white/0.1"
     ],
     "focus-ring": [
-      "gray-900",
-      "gray-100"
+      "gray-light-950",
+      "gray-dark-950"
     ],
     "success": [
       "green-400",
@@ -1096,8 +1173,8 @@ export default {
       "coral-400"
     ],
     "danger-on": [
-      "gray-50",
-      "gray-50"
+      "gray-light-50",
+      "gray-light-50"
     ],
     "info": [
       "blue-400",
@@ -1292,8 +1369,8 @@ export default {
       "teal-300"
     ],
     "syntax-comment": [
-      "gray-550",
-      "gray-350"
+      "gray-light-600",
+      "gray-dark-700"
     ],
     "media-on": [
       "white/1",
@@ -1316,12 +1393,12 @@ export default {
       "black/0.1"
     ],
     "control-thumb": [
-      "gray-50",
-      "gray-50"
+      "gray-light-50",
+      "gray-light-50"
     ],
     "canvas-handle": [
-      "gray-50",
-      "gray-50"
+      "gray-light-50",
+      "gray-light-50"
     ],
     "canvas-guide-on": [
       "pink-900",
@@ -1336,34 +1413,35 @@ export default {
       "blue-400/0.14"
     ],
     "canvas-artboard": [
-      "gray-50",
-      "gray-50"
+      "gray-light-50",
+      "gray-light-50"
     ]
   },
   "themes": {
     "light": {
-      "bg": "gray-100",
-      "bg-sunken": "gray-200",
-      "surface": "gray-50",
-      "surface-raised": "gray-50",
-      "surface-muted": "gray-200",
-      "surface-inverse": "gray-900",
-      "scrim": "gray-900/0.24",
-      "text": "gray-900",
-      "text-secondary": "gray-600",
-      "text-tertiary": "gray-550",
-      "text-disabled": "gray-400",
-      "text-inverse": "gray-50",
-      "text-inverse-secondary": "gray-50/0.75",
-      "fill-inverse": "gray-50/0.15",
-      "track-off": "gray-500",
-      "border-subtle": "gray-900/0.05",
-      "border": "gray-900/0.08",
-      "border-strong": "gray-900/0.12",
-      "fill-hover": "gray-900/0.05",
-      "fill-pressed": "gray-900/0.08",
-      "fill-selected": "gray-900/0.12",
-      "focus-ring": "gray-900",
+      "bg": "gray-light-100",
+      "bg-sunken": "gray-light-200",
+      "surface": "gray-light-50",
+      "surface-raised": "gray-light-50",
+      "surface-muted": "gray-light-300",
+      "surface-inverse": "gray-light-800",
+      "scrim": "gray-light-950/0.24",
+      "text": "gray-light-950",
+      "text-secondary": "gray-light-700",
+      "text-tertiary": "gray-light-600",
+      "text-placeholder": "gray-light-500",
+      "text-disabled": "gray-light-500",
+      "text-inverse": "gray-light-50",
+      "text-inverse-secondary": "gray-light-50/0.75",
+      "fill-inverse": "gray-light-50/0.15",
+      "track-off": "gray-light-400",
+      "border-subtle": "gray-light-950/0.05",
+      "border": "gray-light-950/0.08",
+      "border-strong": "gray-light-950/0.13",
+      "fill-hover": "gray-light-950/0.05",
+      "fill-pressed": "gray-light-950/0.08",
+      "fill-selected": "gray-light-950/0.09",
+      "focus-ring": "gray-light-950",
       "success": "green-400",
       "success-text": "green-500",
       "success-wash": "green-50",
@@ -1381,7 +1459,7 @@ export default {
       "danger-wash": "coral-50",
       "danger-edge": "coral-100",
       "danger-solid": "coral-400",
-      "danger-on": "gray-50",
+      "danger-on": "gray-light-50",
       "info": "blue-400",
       "info-text": "blue-500",
       "info-wash": "blue-50",
@@ -1430,42 +1508,43 @@ export default {
       "syntax-number": "orange-500",
       "syntax-function": "cobalt-500",
       "syntax-type": "teal-500",
-      "syntax-comment": "gray-550",
+      "syntax-comment": "gray-light-600",
       "media-on": "white/1",
       "media-on-muted": "white/0.82",
       "media-scrim": "black/0.55",
       "media-shade": "black/1",
       "swatch-edge": "black/0.1",
-      "control-thumb": "gray-50",
-      "canvas-handle": "gray-50",
+      "control-thumb": "gray-light-50",
+      "canvas-handle": "gray-light-50",
       "canvas-guide-on": "pink-900",
       "canvas-hover": "blue-400/0.6",
       "canvas-marquee": "blue-400/0.14",
-      "canvas-artboard": "gray-50"
+      "canvas-artboard": "gray-light-50"
     },
     "dark": {
-      "bg": "gray-900",
-      "bg-sunken": "gray-950",
-      "surface": "gray-800",
-      "surface-raised": "gray-750",
-      "surface-muted": "gray-700",
-      "surface-inverse": "gray-100",
+      "bg": "gray-dark-50",
+      "bg-sunken": "gray-dark-50",
+      "surface": "gray-dark-100",
+      "surface-raised": "gray-dark-200",
+      "surface-muted": "gray-dark-300",
+      "surface-inverse": "gray-dark-900",
       "scrim": "black/0.5",
-      "text": "gray-100",
-      "text-secondary": "gray-300",
-      "text-tertiary": "gray-350",
-      "text-disabled": "gray-500",
-      "text-inverse": "gray-900",
-      "text-inverse-secondary": "gray-900/0.75",
-      "fill-inverse": "gray-900/0.15",
-      "track-off": "gray-600",
-      "border-subtle": "white/0.05",
-      "border": "white/0.08",
-      "border-strong": "white/0.12",
+      "text": "gray-dark-950",
+      "text-secondary": "gray-dark-800",
+      "text-tertiary": "gray-dark-700",
+      "text-placeholder": "gray-dark-600",
+      "text-disabled": "gray-dark-600",
+      "text-inverse": "gray-dark-50",
+      "text-inverse-secondary": "gray-dark-50/0.75",
+      "fill-inverse": "gray-dark-50/0.15",
+      "track-off": "gray-dark-500",
+      "border-subtle": "white/0.04",
+      "border": "white/0.07",
+      "border-strong": "white/0.11",
       "fill-hover": "white/0.05",
       "fill-pressed": "white/0.08",
-      "fill-selected": "white/0.12",
-      "focus-ring": "gray-100",
+      "fill-selected": "white/0.1",
+      "focus-ring": "gray-dark-950",
       "success": "green-300",
       "success-text": "green-200",
       "success-wash": "green-800",
@@ -1483,7 +1562,7 @@ export default {
       "danger-wash": "coral-800",
       "danger-edge": "coral-600",
       "danger-solid": "coral-400",
-      "danger-on": "gray-50",
+      "danger-on": "gray-light-50",
       "info": "blue-300",
       "info-text": "blue-200",
       "info-wash": "blue-800",
@@ -1532,18 +1611,18 @@ export default {
       "syntax-number": "orange-300",
       "syntax-function": "cobalt-300",
       "syntax-type": "teal-300",
-      "syntax-comment": "gray-350",
+      "syntax-comment": "gray-dark-700",
       "media-on": "white/1",
       "media-on-muted": "white/0.82",
       "media-scrim": "black/0.55",
       "media-shade": "black/1",
       "swatch-edge": "black/0.1",
-      "control-thumb": "gray-50",
-      "canvas-handle": "gray-50",
+      "control-thumb": "gray-light-50",
+      "canvas-handle": "gray-light-50",
       "canvas-guide-on": "pink-900",
       "canvas-hover": "blue-400/0.6",
       "canvas-marquee": "blue-400/0.14",
-      "canvas-artboard": "gray-50"
+      "canvas-artboard": "gray-light-50"
     }
   },
   "resolved": {
@@ -1553,227 +1632,231 @@ export default {
         "alpha": 1
       },
       "bg-sunken": {
-        "hex": "#ededed",
+        "hex": "#f0f0f0",
         "alpha": 1
       },
       "surface": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "surface-raised": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "surface-muted": {
-        "hex": "#ededed",
+        "hex": "#ebebeb",
         "alpha": 1
       },
       "surface-inverse": {
-        "hex": "#070707",
+        "hex": "#484848",
         "alpha": 1
       },
       "scrim": {
-        "hex": "#070707",
+        "hex": "#121212",
         "alpha": 0.24
       },
       "text": {
-        "hex": "#070707",
+        "hex": "#121212",
         "alpha": 1
       },
       "text-secondary": {
-        "hex": "#585858",
+        "hex": "#4e4e4e",
         "alpha": 1
       },
       "text-tertiary": {
-        "hex": "#636363",
+        "hex": "#656565",
+        "alpha": 1
+      },
+      "text-placeholder": {
+        "hex": "#989898",
         "alpha": 1
       },
       "text-disabled": {
-        "hex": "#8c8c8c",
+        "hex": "#989898",
         "alpha": 1
       },
       "text-inverse": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "text-inverse-secondary": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 0.75
       },
       "fill-inverse": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 0.15
       },
       "track-off": {
-        "hex": "#696969",
+        "hex": "#d4d4d4",
         "alpha": 1
       },
       "border-subtle": {
-        "hex": "#070707",
+        "hex": "#121212",
         "alpha": 0.05
       },
       "border": {
-        "hex": "#070707",
+        "hex": "#121212",
         "alpha": 0.08
       },
       "border-strong": {
-        "hex": "#070707",
-        "alpha": 0.12
+        "hex": "#121212",
+        "alpha": 0.13
       },
       "fill-hover": {
-        "hex": "#070707",
+        "hex": "#121212",
         "alpha": 0.05
       },
       "fill-pressed": {
-        "hex": "#070707",
+        "hex": "#121212",
         "alpha": 0.08
       },
       "fill-selected": {
-        "hex": "#070707",
-        "alpha": 0.12
+        "hex": "#121212",
+        "alpha": 0.09
       },
       "focus-ring": {
-        "hex": "#070707",
+        "hex": "#121212",
         "alpha": 1
       },
       "success": {
-        "hex": "#00a149",
+        "hex": "#3f9557",
         "alpha": 1
       },
       "success-text": {
-        "hex": "#027835",
+        "hex": "#27713d",
         "alpha": 1
       },
       "success-wash": {
-        "hex": "#dcf7e1",
+        "hex": "#e3f4e6",
         "alpha": 1
       },
       "success-edge": {
-        "hex": "#7bee98",
+        "hex": "#a2e8b0",
         "alpha": 1
       },
       "success-solid": {
-        "hex": "#25d367",
+        "hex": "#65c27c",
         "alpha": 1
       },
       "success-on": {
-        "hex": "#002d0f",
+        "hex": "#00280c",
         "alpha": 1
       },
       "warning": {
-        "hex": "#ad8604",
+        "hex": "#a78838",
         "alpha": 1
       },
       "warning-text": {
-        "hex": "#826404",
+        "hex": "#7c631f",
         "alpha": 1
       },
       "warning-wash": {
-        "hex": "#fbedcd",
+        "hex": "#f7eed8",
         "alpha": 1
       },
       "warning-edge": {
-        "hex": "#fdca3a",
+        "hex": "#f1d181",
         "alpha": 1
       },
       "warning-solid": {
-        "hex": "#d9aa17",
+        "hex": "#d1ac4e",
         "alpha": 1
       },
       "warning-on": {
-        "hex": "#2f2200",
+        "hex": "#291d00",
         "alpha": 1
       },
       "danger": {
-        "hex": "#d73817",
+        "hex": "#ba4e38",
         "alpha": 1
       },
       "danger-text": {
-        "hex": "#c52f0f",
+        "hex": "#a84532",
         "alpha": 1
       },
       "danger-wash": {
-        "hex": "#ffe9e4",
+        "hex": "#fceae6",
         "alpha": 1
       },
       "danger-edge": {
-        "hex": "#ffa28d",
+        "hex": "#f6b0a1",
         "alpha": 1
       },
       "danger-solid": {
-        "hex": "#d73817",
+        "hex": "#ba4e38",
         "alpha": 1
       },
       "danger-on": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "info": {
-        "hex": "#0094ce",
+        "hex": "#2d90c1",
         "alpha": 1
       },
       "info-text": {
-        "hex": "#016f9b",
+        "hex": "#1c6b91",
         "alpha": 1
       },
       "info-wash": {
-        "hex": "#dff2fd",
+        "hex": "#e2f1fa",
         "alpha": 1
       },
       "info-edge": {
-        "hex": "#9edafe",
+        "hex": "#addcf8",
         "alpha": 1
       },
       "info-solid": {
-        "hex": "#1cb8fc",
+        "hex": "#53b6eb",
         "alpha": 1
       },
       "info-on": {
-        "hex": "#00283b",
+        "hex": "#002334",
         "alpha": 1
       },
       "category-green": {
-        "hex": "#25d367",
+        "hex": "#65c27c",
         "alpha": 1
       },
       "category-green-face": {
-        "hex": "#7bee98",
+        "hex": "#a2e8b0",
         "alpha": 1
       },
       "category-green-edge": {
-        "hex": "#25d367",
+        "hex": "#65c27c",
         "alpha": 0.4
       },
       "category-green-ink": {
-        "hex": "#002d0f",
+        "hex": "#00280c",
         "alpha": 1
       },
       "category-yellow": {
-        "hex": "#d9aa17",
+        "hex": "#d1ac4e",
         "alpha": 1
       },
       "category-yellow-face": {
-        "hex": "#fdca3a",
+        "hex": "#f1d181",
         "alpha": 1
       },
       "category-yellow-edge": {
-        "hex": "#d9aa17",
+        "hex": "#d1ac4e",
         "alpha": 0.4
       },
       "category-yellow-ink": {
-        "hex": "#2f2200",
+        "hex": "#291d00",
         "alpha": 1
       },
       "category-coral": {
-        "hex": "#ec4e2f",
+        "hex": "#dc6c55",
         "alpha": 1
       },
       "category-coral-face": {
-        "hex": "#ffa28d",
+        "hex": "#f6b0a1",
         "alpha": 1
       },
       "category-coral-edge": {
-        "hex": "#ec4e2f",
+        "hex": "#dc6c55",
         "alpha": 0.4
       },
       "category-coral-ink": {
@@ -1781,19 +1864,19 @@ export default {
         "alpha": 1
       },
       "category-blue": {
-        "hex": "#1cb8fc",
+        "hex": "#53b6eb",
         "alpha": 1
       },
       "category-blue-face": {
-        "hex": "#9edafe",
+        "hex": "#addcf8",
         "alpha": 1
       },
       "category-blue-edge": {
-        "hex": "#1cb8fc",
+        "hex": "#53b6eb",
         "alpha": 0.4
       },
       "category-blue-ink": {
-        "hex": "#00283b",
+        "hex": "#002334",
         "alpha": 1
       },
       "category-purple": {
@@ -1881,11 +1964,11 @@ export default {
         "alpha": 1
       },
       "syntax-string": {
-        "hex": "#027835",
+        "hex": "#27713d",
         "alpha": 1
       },
       "syntax-property": {
-        "hex": "#016f9b",
+        "hex": "#1c6b91",
         "alpha": 1
       },
       "syntax-number": {
@@ -1901,7 +1984,7 @@ export default {
         "alpha": 1
       },
       "syntax-comment": {
-        "hex": "#636363",
+        "hex": "#656565",
         "alpha": 1
       },
       "media-on": {
@@ -1925,11 +2008,11 @@ export default {
         "alpha": 0.1
       },
       "control-thumb": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "canvas-handle": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "canvas-guide-on": {
@@ -1937,41 +2020,41 @@ export default {
         "alpha": 1
       },
       "canvas-hover": {
-        "hex": "#0094ce",
+        "hex": "#2d90c1",
         "alpha": 0.6
       },
       "canvas-marquee": {
-        "hex": "#0094ce",
+        "hex": "#2d90c1",
         "alpha": 0.14
       },
       "canvas-artboard": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       }
     },
     "dark": {
       "bg": {
-        "hex": "#070707",
+        "hex": "#090909",
         "alpha": 1
       },
       "bg-sunken": {
-        "hex": "#020202",
+        "hex": "#090909",
         "alpha": 1
       },
       "surface": {
-        "hex": "#121212",
+        "hex": "#101010",
         "alpha": 1
       },
       "surface-raised": {
-        "hex": "#1c1c1c",
+        "hex": "#181818",
         "alpha": 1
       },
       "surface-muted": {
-        "hex": "#2b2b2b",
+        "hex": "#212121",
         "alpha": 1
       },
       "surface-inverse": {
-        "hex": "#f7f7f7",
+        "hex": "#c9c9c9",
         "alpha": 1
       },
       "scrim": {
@@ -1979,7 +2062,7 @@ export default {
         "alpha": 0.5
       },
       "text": {
-        "hex": "#f7f7f7",
+        "hex": "#fefefe",
         "alpha": 1
       },
       "text-secondary": {
@@ -1987,7 +2070,11 @@ export default {
         "alpha": 1
       },
       "text-tertiary": {
-        "hex": "#989898",
+        "hex": "#8f8f8f",
+        "alpha": 1
+      },
+      "text-placeholder": {
+        "hex": "#696969",
         "alpha": 1
       },
       "text-disabled": {
@@ -1995,32 +2082,32 @@ export default {
         "alpha": 1
       },
       "text-inverse": {
-        "hex": "#070707",
+        "hex": "#090909",
         "alpha": 1
       },
       "text-inverse-secondary": {
-        "hex": "#070707",
+        "hex": "#090909",
         "alpha": 0.75
       },
       "fill-inverse": {
-        "hex": "#070707",
+        "hex": "#090909",
         "alpha": 0.15
       },
       "track-off": {
-        "hex": "#585858",
+        "hex": "#484848",
         "alpha": 1
       },
       "border-subtle": {
         "hex": "#ffffff",
-        "alpha": 0.05
+        "alpha": 0.04
       },
       "border": {
         "hex": "#ffffff",
-        "alpha": 0.08
+        "alpha": 0.07
       },
       "border-strong": {
         "hex": "#ffffff",
-        "alpha": 0.12
+        "alpha": 0.11
       },
       "fill-hover": {
         "hex": "#ffffff",
@@ -2032,150 +2119,150 @@ export default {
       },
       "fill-selected": {
         "hex": "#ffffff",
-        "alpha": 0.12
+        "alpha": 0.1
       },
       "focus-ring": {
-        "hex": "#f7f7f7",
+        "hex": "#fefefe",
         "alpha": 1
       },
       "success": {
-        "hex": "#25d367",
+        "hex": "#65c27c",
         "alpha": 1
       },
       "success-text": {
-        "hex": "#45e77a",
+        "hex": "#79d68f",
         "alpha": 1
       },
       "success-wash": {
-        "hex": "#0c2e16",
+        "hex": "#122717",
         "alpha": 1
       },
       "success-edge": {
-        "hex": "#005e28",
+        "hex": "#225a31",
         "alpha": 1
       },
       "success-solid": {
-        "hex": "#25d367",
+        "hex": "#65c27c",
         "alpha": 1
       },
       "success-on": {
-        "hex": "#002d0f",
+        "hex": "#00280c",
         "alpha": 1
       },
       "warning": {
-        "hex": "#d9aa17",
+        "hex": "#d1ac4e",
         "alpha": 1
       },
       "warning-text": {
-        "hex": "#f8c20d",
+        "hex": "#e9c260",
         "alpha": 1
       },
       "warning-wash": {
-        "hex": "#312504",
+        "hex": "#29210c",
         "alpha": 1
       },
       "warning-edge": {
-        "hex": "#614900",
+        "hex": "#5d4a18",
         "alpha": 1
       },
       "warning-solid": {
-        "hex": "#d9aa17",
+        "hex": "#d1ac4e",
         "alpha": 1
       },
       "warning-on": {
-        "hex": "#2f2200",
+        "hex": "#291d00",
         "alpha": 1
       },
       "danger": {
-        "hex": "#ec4e2f",
+        "hex": "#dc6c55",
         "alpha": 1
       },
       "danger-text": {
-        "hex": "#fe6749",
+        "hex": "#ed826c",
         "alpha": 1
       },
       "danger-wash": {
-        "hex": "#42170e",
+        "hex": "#361811",
         "alpha": 1
       },
       "danger-edge": {
-        "hex": "#8c1f07",
+        "hex": "#7c3325",
         "alpha": 1
       },
       "danger-solid": {
-        "hex": "#d73817",
+        "hex": "#ba4e38",
         "alpha": 1
       },
       "danger-on": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "info": {
-        "hex": "#1cb8fc",
+        "hex": "#53b6eb",
         "alpha": 1
       },
       "info-text": {
-        "hex": "#4bc1fd",
+        "hex": "#6bc3f4",
         "alpha": 1
       },
       "info-wash": {
-        "hex": "#0c2a39",
+        "hex": "#0f2430",
         "alpha": 1
       },
       "info-edge": {
-        "hex": "#135372",
+        "hex": "#22536d",
         "alpha": 1
       },
       "info-solid": {
-        "hex": "#1cb8fc",
+        "hex": "#53b6eb",
         "alpha": 1
       },
       "info-on": {
-        "hex": "#00283b",
+        "hex": "#002334",
         "alpha": 1
       },
       "category-green": {
-        "hex": "#25d367",
+        "hex": "#65c27c",
         "alpha": 1
       },
       "category-green-face": {
-        "hex": "#7bee98",
+        "hex": "#a2e8b0",
         "alpha": 1
       },
       "category-green-edge": {
-        "hex": "#25d367",
+        "hex": "#65c27c",
         "alpha": 0.4
       },
       "category-green-ink": {
-        "hex": "#002d0f",
+        "hex": "#00280c",
         "alpha": 1
       },
       "category-yellow": {
-        "hex": "#d9aa17",
+        "hex": "#d1ac4e",
         "alpha": 1
       },
       "category-yellow-face": {
-        "hex": "#fdca3a",
+        "hex": "#f1d181",
         "alpha": 1
       },
       "category-yellow-edge": {
-        "hex": "#d9aa17",
+        "hex": "#d1ac4e",
         "alpha": 0.4
       },
       "category-yellow-ink": {
-        "hex": "#2f2200",
+        "hex": "#291d00",
         "alpha": 1
       },
       "category-coral": {
-        "hex": "#ec4e2f",
+        "hex": "#dc6c55",
         "alpha": 1
       },
       "category-coral-face": {
-        "hex": "#ffa28d",
+        "hex": "#f6b0a1",
         "alpha": 1
       },
       "category-coral-edge": {
-        "hex": "#ec4e2f",
+        "hex": "#dc6c55",
         "alpha": 0.4
       },
       "category-coral-ink": {
@@ -2183,19 +2270,19 @@ export default {
         "alpha": 1
       },
       "category-blue": {
-        "hex": "#1cb8fc",
+        "hex": "#53b6eb",
         "alpha": 1
       },
       "category-blue-face": {
-        "hex": "#9edafe",
+        "hex": "#addcf8",
         "alpha": 1
       },
       "category-blue-edge": {
-        "hex": "#1cb8fc",
+        "hex": "#53b6eb",
         "alpha": 0.4
       },
       "category-blue-ink": {
-        "hex": "#00283b",
+        "hex": "#002334",
         "alpha": 1
       },
       "category-purple": {
@@ -2283,11 +2370,11 @@ export default {
         "alpha": 1
       },
       "syntax-string": {
-        "hex": "#45e77a",
+        "hex": "#79d68f",
         "alpha": 1
       },
       "syntax-property": {
-        "hex": "#4bc1fd",
+        "hex": "#6bc3f4",
         "alpha": 1
       },
       "syntax-number": {
@@ -2303,7 +2390,7 @@ export default {
         "alpha": 1
       },
       "syntax-comment": {
-        "hex": "#989898",
+        "hex": "#8f8f8f",
         "alpha": 1
       },
       "media-on": {
@@ -2327,11 +2414,11 @@ export default {
         "alpha": 0.1
       },
       "control-thumb": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "canvas-handle": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       },
       "canvas-guide-on": {
@@ -2339,15 +2426,15 @@ export default {
         "alpha": 1
       },
       "canvas-hover": {
-        "hex": "#0094ce",
+        "hex": "#2d90c1",
         "alpha": 0.6
       },
       "canvas-marquee": {
-        "hex": "#0094ce",
+        "hex": "#2d90c1",
         "alpha": 0.14
       },
       "canvas-artboard": {
-        "hex": "#fdfdfd",
+        "hex": "#ffffff",
         "alpha": 1
       }
     }
@@ -2375,6 +2462,18 @@ export default {
     "80": 80,
     "96": 96
   },
+  "spaceCanonical": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ],
   "spaceSemantic": {
     "gap-xs": 4,
     "gap-sm": 8,
@@ -2382,11 +2481,17 @@ export default {
     "gap-lg": 16,
     "gap-xl": 24,
     "gap-2xl": 32,
-    "pad-control-x": 8,
-    "pad-control-y": 4,
-    "pad-card": 12,
-    "pad-panel": 16,
-    "pad-page": 24
+    "gap-3xl": 48,
+    "gap-4xl": 64,
+    "gap-5xl": 96,
+    "pad-control-x": 12,
+    "pad-control-y": 6,
+    "pad-card-sm": 16,
+    "pad-card": 24,
+    "pad-panel": 24,
+    "pad-section": 48,
+    "pad-section-lg": 64,
+    "pad-page": 48
   },
   "stroke": {
     "1": 1,
@@ -2396,20 +2501,20 @@ export default {
   },
   "inset": {
     "compact": [
-      12,
-      12
-    ],
-    "regular": [
       16,
       16
+    ],
+    "regular": [
+      24,
+      24
     ]
   },
   "radius": {
     "none": 0,
-    "xs": 4,
-    "sm": 8,
+    "xs": 6,
+    "sm": 10,
     "md": 14,
-    "lg": 20,
+    "lg": 18,
     "xl": 24,
     "full": 999
   },
@@ -2431,16 +2536,16 @@ export default {
       "2xl": 44
     },
     "field": {
-      "xs": 32,
-      "sm": 36,
-      "md": 40,
-      "lg": 44
-    },
-    "field-compact": {
       "xs": 28,
       "sm": 32,
       "md": 36,
       "lg": 40
+    },
+    "field-compact": {
+      "xs": 24,
+      "sm": 28,
+      "md": 32,
+      "lg": 36
     },
     "icon": {
       "xs": 12,
@@ -2607,6 +2712,13 @@ export default {
     },
     "hit-min": 24,
     "row": {
+      "sm": 32,
+      "md": 36,
+      "lg": 40,
+      "xl": 44,
+      "2xl": 48
+    },
+    "row-compact": {
       "sm": 28,
       "md": 32,
       "lg": 36,
@@ -2651,81 +2763,102 @@ export default {
   "type": {
     "caption": [
       "ui",
-      11,
+      12,
       16,
       400,
       0.01
     ],
     "small": [
       "ui",
-      12,
-      18,
-      400,
-      0.01
-    ],
-    "body": [
-      "ui",
       13,
       18,
       400,
-      0.007
+      0.005
     ],
-    "prose": [
+    "body": [
       "ui",
-      15,
-      24,
+      14,
+      21,
       400,
       0
     ],
+    "prose": [
+      "ui",
+      16,
+      24,
+      400,
+      0.005
+    ],
     "title-sm": [
       "ui",
-      15,
+      16,
       22,
-      600,
+      500,
       -0.01
     ],
     "title": [
       "ui",
-      17,
-      24,
-      600,
+      20,
+      28,
+      400,
       -0.015
     ],
     "title-lg": [
       "ui",
-      21,
-      28,
-      600,
-      -0.02
+      24,
+      33,
+      400,
+      -0.015
     ],
     "stat": [
       "ui",
-      27,
-      32,
-      600,
+      30,
+      40,
+      400,
       -0.02
     ],
     "display": [
       "ui",
-      35,
-      40,
-      600,
+      36,
+      45,
+      400,
       -0.02
+    ],
+    "display-lg": [
+      "ui",
+      48,
+      52,
+      400,
+      -0.025
     ],
     "code-sm": [
       "mono",
-      11,
-      16,
+      12,
+      18,
       400,
       0
     ],
     "code": [
       "mono",
       13,
-      20,
+      24,
       400,
       0
     ]
+  },
+  "tracking": {
+    "kicker": 0.05
+  },
+  "measure": {
+    "narrow": "45ch",
+    "body": "60ch",
+    "prose": "68ch"
+  },
+  "pageWidth": {
+    "narrow": "52rem",
+    "md": "64rem",
+    "lg": "72rem",
+    "xl": "80rem"
   },
   "elevation": {
     "light": {
@@ -2835,7 +2968,9 @@ export default {
   },
   "opacity": {
     "disabled": 0.42,
-    "muted": 0.64
+    "muted": 0.64,
+    "pressed": 0.8,
+    "hover": 0.85
   },
   "z": {
     "canvas": 0,
@@ -2852,6 +2987,16 @@ export default {
     "compact": 720,
     "medium": 1100,
     "wide": 1440
+  },
+  "shell": {
+    "header-h": 48,
+    "rail": 60,
+    "sidebar-sm": 220,
+    "sidebar-md": 248,
+    "list": 320,
+    "list-lg": 360,
+    "inspector": 320,
+    "toc": 200
   },
   "studio": {
     "window-radius": 32,

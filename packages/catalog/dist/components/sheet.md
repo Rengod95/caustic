@@ -127,13 +127,13 @@ const Count = ({ children }: { children: ReactNode }) => (
     </Sheet>
   </div>
   <div className="flex flex-wrap items-center gap-8">
-    <Button variant="outline" size="sm" iconStart={<PanelRight />}>
+    <Button variant="soft" size="sm" iconStart={<PanelRight />}>
       Open side sheet
     </Button>
-    <Button variant="outline" size="sm" iconStart={<PanelLeft />}>
+    <Button variant="soft" size="sm" iconStart={<PanelLeft />}>
       Open left sheet
     </Button>
-    <Button variant="outline" size="sm" iconStart={<PanelBottom />}>
+    <Button variant="soft" size="sm" iconStart={<PanelBottom />}>
       Open bottom sheet
     </Button>
   </div>
@@ -192,6 +192,7 @@ More examples: Padding; Bottom. Read them with `npx @caustic-ui/cli show sheet -
 ## Related
 
 Built from [dialog](dialog.md).
+Used by [app-shell](app-shell.md).
 
 ## What to check
 

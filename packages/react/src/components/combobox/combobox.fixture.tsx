@@ -111,7 +111,7 @@ const fontTrigger = (o: ComboboxOptionData | undefined, { mixed }: { mixed: bool
 };
 const fontPicker = {
   mode: 'popup',
-  variant: 'soft',
+  variant: 'outline',
   radius: 'md',
   'aria-label': 'Font',
   triggerLabel: (f: string | undefined) => (f ? `Font: ${f}` : 'Font'),
@@ -220,7 +220,7 @@ export const fixture: Fixture = defineFixture({
     // The popup-mode trigger in every variant with a chosen value: the same faces as Input and Select.
     'trigger-variants': () => (
       <div className="grid w-full max-w-440 grid-cols-2 gap-12">
-        {(['solid', 'subtle', 'soft', 'outline', 'ghost'] as const).map((v) => (
+        {(['outline', 'ghost'] as const).map((v) => (
           <Combobox
             key={v}
             mode="popup"

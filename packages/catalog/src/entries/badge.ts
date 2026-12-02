@@ -54,7 +54,7 @@ export const entry: CatalogEntryInput = defineEntry({
   variants: {
     tone: 'Colour family. neutral is ink (its solid is surface-inverse); the status tones carry their own wash, solid, edge and text. category is one of the nine category hues, chosen with category, for a plugin kind or group, never for a status.',
     variant:
-      'soft = the tone wash and text (neutral = fill-pressed with text-secondary); subtle = the soft face plus a 1px inside tone edge (neutral = border); solid = tone solid with on text (neutral = ink: surface-inverse with text-inverse); outline = no fill, a 1px tone edge (neutral = border); ghost = the tone text alone.',
+      'soft (default) = tone wash and text (neutral = surface-muted with text-secondary); outline = no fill, a 1px tone edge (neutral = border-subtle); solid = tone solid with on text (neutral = surface-inverse with text-inverse).',
     radius:
       'Corner radius; default full (pill). xs is the square tag. Mono and lead default to sm.',
   },

@@ -7,7 +7,14 @@ import { createRequire } from 'node:module';
 import type { Catalog, CatalogComponent, Recipe } from '@caustic-ui/catalog';
 import { closest, parseArgs, str, UsageError, type Parsed } from './args.ts';
 import { find } from './find.ts';
-import { catalogFile, collectInfo, infoLines } from './info.ts';
+import {
+  catalogFile,
+  collectInfo,
+  grammarDomainMarkdown,
+  infoLines,
+  readGrammarJson,
+  readGrammarMarkdown,
+} from './info.ts';
 import { promptCommand } from './prompt.ts';
 import { planFor, planLines } from './plan.ts';
 import { run } from './run.ts';
@@ -15,8 +22,10 @@ import { component, DEPTHS, showData, type Depth } from './show.ts';
 import { MCP_RUN, parseClient, writeClient, type ClientResult } from './client.ts';
 import { valuesCommand } from './values.ts';
 import {
+  AUTH_COMMANDS,
   INIT_FLAGS,
   REGISTRY_COMMANDS,
+  authCommand,
   initProject,
   registryCommand,
 } from './registry/commands.ts';
@@ -40,7 +49,10 @@ const NEXT: readonly (readonly [string, string])[] = [
   [run('list --tree'), 'the whole component set by category and role'],
   [run('find "<need>"'), 'route a need to fitting components'],
   [run('show <id…> --depth api'), 'props, variants, events (full: + example code)'],
-  [run('roles | recipes | tokens'), 'the role taxonomy, screen layouts, token utilities'],
+  [
+    run('roles | recipes | tokens | grammar'),
+    'the role taxonomy, screen layouts, tokens and design grammar',
+  ],
   [run('prompt <id|recipe>'), 'a ready prompt that installs and fits a component or a screen'],
   [run('plan "<requirement>"'), 'a screen composition: recipe, components, install, prompts'],
   [run('info'), 'installed versions, catalog digest, tokens and skill'],
@@ -60,6 +72,10 @@ const USAGE: readonly (readonly [string, string?])[] = [
     '--values: semantic colors with light and dark values',
   ],
   [
+    'grammar [domain]',
+    'the design grammar (markdown, or --json for the typed schema; domain: boundary, spatial, sizing, typography, geometry, composition)',
+  ],
+  [
     'prompt <id|recipe> [--no-source] [--registry dir]',
     'one prompt that installs and fits a component or a screen',
   ],
@@ -67,7 +83,10 @@ const USAGE: readonly (readonly [string, string?])[] = [
     'plan "<requirement>"',
     'a screen composition: recipe, components with roles, install commands, prompts',
   ],
-  ['mcp', 'run the local MCP server on stdio (list, find, info, prompt, tokens, check, plan)'],
+  [
+    'mcp',
+    'run the local MCP server on stdio (list, find, info, prompt, tokens, grammar, check, plan)',
+  ],
   ['info', 'installed versions, catalog digest, tokens and skill'],
   [
     'docs <guide|tokens|design|llms|llms-full>',
@@ -83,8 +102,13 @@ const USAGE: readonly (readonly [string, string?])[] = [
     'write (or refresh) the Caustic block in CLAUDE.md, AGENTS.md or .cursor/rules/caustic.mdc; only the text between the caustic markers is ever replaced; --dry-run prints the diff. claude and cursor also set mcpServers.caustic in .mcp.json or .cursor/mcp.json; other servers stay',
   ],
   [
+    'login <license-key> [--registry url]',
+    'save a Caustic Pro license key (~/.caustic/auth.json) for authenticated pro/* installs',
+  ],
+  ['logout', 'remove saved Caustic Pro credentials'],
+  [
     'add <id…> [--force] [--install] [--registry location]',
-    'copy components (and what they use) from the registry into the app',
+    'copy components (and what they use) from the registry into the app; prefix pro/<id> for Caustic Pro blocks',
   ],
   ['diff [id…]', "show how the app's copies differ from the registry"],
   [
@@ -352,6 +376,45 @@ function docs(p: Parsed, asJson: boolean) {
   const text = readFileSync(path, 'utf8');
   if (asJson) json({ name, file, text });
   else process.stdout.write(text);
+}
+
+function grammarCmd(p: Parsed, asJson: boolean): void {
+  let grammar;
+  try {
+    grammar = readGrammarJson();
+  } catch (e) {
+    throw new CatalogError(e instanceof Error ? e.message : String(e));
+  }
+  const arg = p.positionals[0];
+  if (!arg) {
+    if (asJson) {
+      json(grammar);
+      return;
+    }
+    let md: string;
+    try {
+      md = readGrammarMarkdown();
+    } catch (e) {
+      throw new CatalogError(e instanceof Error ? e.message : String(e));
+    }
+    process.stdout.write(md);
+    return;
+  }
+  const domain = oneOf('grammar domain', arg, Object.keys(grammar.domains));
+  const section = grammar.domains[domain];
+  if (!section) throw new CatalogError(`grammar domain "${domain}" is missing`);
+  if (asJson) {
+    json(section);
+    return;
+  }
+  let md: string;
+  try {
+    md = readGrammarMarkdown();
+  } catch (e) {
+    throw new CatalogError(e instanceof Error ? e.message : String(e));
+  }
+  const title = typeof section.title === 'string' ? section.title : domain;
+  process.stdout.write(grammarDomainMarkdown(md, title));
 }
 
 function showText(c: CatalogComponent, depth: Depth): string[] {
@@ -737,6 +800,7 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   roles: { bools: [], values: [] },
   recipes: { bools: [], values: [] },
   tokens: { bools: ['values'], values: ['theme'] },
+  grammar: { bools: [], values: [] },
   prompt: { bools: ['no-source'], values: ['registry'] },
   plan: { bools: [], values: [] },
   mcp: { bools: [], values: [] },
@@ -747,6 +811,8 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
     bools: ['force', 'dry-run', ...INIT_FLAGS.bools],
     values: ['dir', 'client', ...INIT_FLAGS.values],
   },
+  login: { bools: [...AUTH_COMMANDS.login.bools], values: [...AUTH_COMMANDS.login.values] },
+  logout: { bools: [...AUTH_COMMANDS.logout.bools], values: [...AUTH_COMMANDS.logout.values] },
   add: { bools: [...REGISTRY_COMMANDS.add.bools], values: [...REGISTRY_COMMANDS.add.values] },
   diff: { bools: [...REGISTRY_COMMANDS.diff.bools], values: [...REGISTRY_COMMANDS.diff.values] },
   update: {
@@ -779,10 +845,15 @@ export async function main(argv: string[]): Promise<number> {
       await init(p, asJson);
       return 0;
     }
+    if (name === 'login' || name === 'logout') return authCommand(name, p);
     if (name === 'add' || name === 'diff' || name === 'update')
       return await registryCommand(name, p);
     if (name === 'docs') {
       docs(p, asJson);
+      return 0;
+    }
+    if (name === 'grammar') {
+      grammarCmd(p, asJson);
       return 0;
     }
     const catalog = loadCatalog();

@@ -1,32 +1,25 @@
 import { cva } from 'class-variance-authority';
-import { radiusClass, subtleEdgeClass, type Variant, type Radius } from '../../lib/common-props.ts';
+import { radiusClass, type Radius } from '../../lib/common-props.ts';
 import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 
-// The inline surface is the List surface: a surface fill with a 1px inset border-subtle hairline, no
-// elevation, never glass. The variant is the surface emphasis; there is no status colour axis:
-//   solid    surface, no edge
-//   subtle   soft face with a 1px inside edge (border)
-//   soft     soft face (surface-muted), no edge
-//   outline  surface with the hairline; the default
-//   ghost    no fill or edge; the row dividers stay
+// The inline surface: borderless matte surface container (surface) or bare rows (ghost).
 // size grows the whole row (minimum height and the padding above and below its separator), not only the text.
 
+export type ListDescriptionVariant = 'surface' | 'ghost';
+
 type ListDescriptionVariantAxes = {
-  variant?: Variant;
+  variant?: ListDescriptionVariant;
   termWidth?: 'auto' | 'sm' | 'md' | 'lg';
   flush?: boolean;
 };
 
-/** The surface. Each variant sets one face and at most one edge. */
+/** The surface. surface = borderless matte bg-surface container; ghost = bare key-value rows. */
 export const listDescriptionVariants: VariantFn<ListDescriptionVariantAxes> = cva(
   'm-0 grid w-full overflow-hidden font-ui text-text',
   {
     variants: {
       variant: {
-        solid: 'bg-surface',
-        subtle: ['bg-surface-muted', subtleEdgeClass.neutral],
-        soft: 'bg-surface-muted',
-        outline: 'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
+        surface: 'bg-surface',
         ghost: 'bg-transparent',
       },
       // The term column width (--cs-size-list-term, 140 by default). sm 96, md 128, lg 160, built from the space tokens.
@@ -39,7 +32,7 @@ export const listDescriptionVariants: VariantFn<ListDescriptionVariantAxes> = cv
       // flush: the rows lose their inline padding so the term lines up with the surrounding page content (settings screens).
       flush: { true: '[&_[data-slot=list-description-row]]:px-0', false: '' },
     },
-    defaultVariants: { variant: 'outline', termWidth: 'auto', flush: false },
+    defaultVariants: { variant: 'surface', termWidth: 'auto', flush: false },
   },
 );
 
@@ -58,7 +51,7 @@ type ListDescriptionRowVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
  *  list; the surface clips the band at its corners. */
 export const listDescriptionRow: VariantFn<ListDescriptionRowVariantAxes> = cva(
   [
-    'group grid grid-cols-[var(--cs-size-list-term)_minmax(0,1fr)_auto] items-center gap-12 font-ui text-text',
+    'group grid grid-cols-[var(--cs-size-list-term)_minmax(0,1fr)_auto] items-center gap-x-16 gap-y-4 font-ui text-text',
     'transition-colors duration-quick ease-standard hover:bg-fill-hover',
     'not-first:border-t not-first:border-border-subtle',
     'max-[480px]:grid-cols-[1fr_auto]',
@@ -66,10 +59,10 @@ export const listDescriptionRow: VariantFn<ListDescriptionRowVariantAxes> = cva(
   {
     variants: {
       size: {
-        xs: 'min-h-control-lg px-12 py-4 text-small font-medium',
-        sm: 'min-h-field-sm px-12 py-6 text-body',
-        md: 'min-h-field-lg px-14 py-8 text-body',
-        lg: 'min-h-list-row px-16 py-12 text-body font-medium',
+        xs: 'min-h-control-lg px-12 py-8 text-small font-medium',
+        sm: 'min-h-field-sm px-16 py-8 text-body',
+        md: 'min-h-field-lg px-16 py-12 text-body',
+        lg: 'min-h-list-row px-24 py-16 text-body font-medium',
       },
     },
     defaultVariants: { size: 'md' },
@@ -77,7 +70,7 @@ export const listDescriptionRow: VariantFn<ListDescriptionRowVariantAxes> = cva(
 );
 
 export const listDescriptionTerm: StaticVariantFn = cva(
-  'm-0 font-ui text-text-tertiary max-[480px]:col-span-full',
+  'm-0 font-ui text-balance text-text-tertiary max-[480px]:col-span-full',
 );
 
 type ListDescriptionValueVariantAxes = { code?: boolean };
@@ -90,7 +83,9 @@ export const listDescriptionValue: VariantFn<ListDescriptionValueVariantAxes> = 
   },
 );
 
-export const listDescriptionValueText: StaticVariantFn = cva('block min-w-0 flex-1 truncate');
+export const listDescriptionValueText: StaticVariantFn = cva(
+  'block min-w-0 flex-1 truncate text-pretty',
+);
 
 export const listDescriptionAction: StaticVariantFn = cva(
   'flex flex-none items-center opacity-0 transition-control group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100',

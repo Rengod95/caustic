@@ -14,6 +14,8 @@ import ts from 'typescript';
 import { z } from 'zod';
 import { wordingProblems, wordingSelfCheck } from './wording.ts';
 import { designMd } from './design-md.ts';
+import { DesignGrammar, designGrammar } from './grammar.ts';
+import { renderGrammarMarkdown } from './grammar-md.ts';
 import { extractGuide } from './guide.ts';
 import { markdownFiles } from './markdown.ts';
 import { placements, roles } from './roles.ts';
@@ -1387,11 +1389,18 @@ const TokensSource = z.object({
   font: z.record(z.string(), z.string()),
   type: z.record(z.string(), z.tuple([z.string(), z.number(), z.number(), z.number(), z.number()])),
   radius: z.record(z.string(), z.number()),
+  spaceCanonical: z.array(z.number()).optional(),
   spaceSemantic: z.record(z.string(), z.number()),
   size: z.object({
     control: z.record(z.string(), z.number()),
+    field: z.record(z.string(), z.number()).optional(),
+    'field-compact': z.record(z.string(), z.number()).optional(),
+    row: z.record(z.string(), z.number()).optional(),
+    'row-compact': z.record(z.string(), z.number()).optional(),
     icon: z.record(z.string(), z.number()),
   }),
+  tracking: z.record(z.string(), z.number()).optional(),
+  measure: z.record(z.string(), z.string()).optional(),
   elevation: z.object({
     light: z.record(z.string(), z.string()),
     dark: z.record(z.string(), z.string()),
@@ -1572,12 +1581,39 @@ async function build() {
       Object.fromEntries(Object.entries(catalog.semantic.tokens).map(([k, v]) => [k, v.use])),
     ),
   );
+  const parsedGrammar = DesignGrammar.safeParse(designGrammar);
+  if (!parsedGrammar.success) {
+    problems.invalid.push(
+      `grammar: ${parsedGrammar.error.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`).join('; ')}`,
+    );
+  }
+  const grammar = parsedGrammar.success ? parsedGrammar.data : designGrammar;
+  const grammarMd = renderGrammarMarkdown(grammar);
   const files = markdownFiles(catalog);
-  const design = designMd(catalog, tokensSource);
+  files.set('grammar.md', grammarMd);
+  const llmsText = files.get('llms.txt');
+  if (llmsText !== undefined) {
+    files.set(
+      'llms.txt',
+      llmsText.replace(
+        "- [DESIGN.md](DESIGN.md): the design language with token values, usage, do and don't.\n",
+        "- [DESIGN.md](DESIGN.md): the design language with token values, usage, do and don't.\n- [Design grammar](grammar.md): boundary, spatial, sizing, typography, geometry and composition rules (also `grammar.json`).\n",
+      ),
+    );
+  }
+  const llmsFull = files.get('llms-full.txt');
+  if (llmsFull !== undefined) {
+    const sections = llmsFull.trimEnd().split('\n\n---\n\n');
+    // Insert grammar.md right after indexTop (0), guide.md (1), and tokens.md (2).
+    sections.splice(Math.min(3, sections.length), 0, grammarMd.trimEnd());
+    files.set('llms-full.txt', `${sections.join('\n\n---\n\n')}\n`);
+  }
+  const design = designMd(catalog, tokensSource, grammar);
   problems.invalid.push(...design.problems);
   files.set('DESIGN.md', design.text);
-  // The text the generators add (headers, guide, token tables, DESIGN.md prose) follows the same wording rules as the entries.
+  // The text the generators add (headers, guide, token tables, grammar, DESIGN.md prose) follows the same wording rules as the entries.
   problems.invalid.push(
+    ...wordingProblems('grammar', grammar),
     ...wordingProblems(
       'markdown',
       Object.fromEntries(
@@ -1585,14 +1621,19 @@ async function build() {
       ),
     ),
   );
-  return { catalog, files };
+  return { catalog, grammar, files };
 }
 
 // ---- main ----
 
-const { catalog, files } = await build();
+const { catalog, grammar, files } = await build();
 const json = `${JSON.stringify(catalog, null, 2)}\n`;
-const outputs = new Map<string, string>([['catalog.json', json], ...files]);
+const grammarJson = `${JSON.stringify(grammar, null, 2)}\n`;
+const outputs = new Map<string, string>([
+  ['catalog.json', json],
+  ['grammar.json', grammarJson],
+  ...files,
+]);
 const generatedDirs = ['components', 'roles', 'recipes'];
 const onDisk = (dir: string): string[] =>
   existsSync(dir)

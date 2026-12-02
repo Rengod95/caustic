@@ -47,8 +47,8 @@ export const entry: CatalogEntryInput = defineEntry({
     label: 'Accessible name; rendered as aria-label.',
     tone: 'Status colour of the emphasis. Unset inside a coloured container (Alert, or any ToneScopeContext): the container tone (variant ghost unless set). An explicit tone always wins.',
     variant:
-      'Emphasis: solid (neutral = ink action), subtle, soft, outline edge, or quiet ghost (default).',
-    radius: 'Corner radius token; unset keeps the size radius.',
+      'Emphasis: ghost (default quiet), soft (secondary matte fill), or solid (neutral = ink action).',
+    radius: 'Corner radius token; defaults to full (circle).',
     size: 'Hit target 24, 28, 32, 40; icon 14, 16, 16, 20. Unset is md, or sm for a toggle (pressed or defaultPressed set).',
     pressed:
       'Controlled on state. Setting it (or defaultPressed) makes the button a toggle: aria-pressed and data-state="on" | "off".',
@@ -63,8 +63,8 @@ export const entry: CatalogEntryInput = defineEntry({
   variants: {
     tone: 'Status colour of the emphasis. neutral is ink / text. There is no accent or agent tone.',
     variant:
-      'Emphasis. ghost = quiet, fill-hover on hover; subtle = the soft face with a 1px tone edge (neutral border); soft = the kind-tile face: the category face of the tone with its ink (success green, warning yellow, danger coral, info blue; neutral surface-muted with text-secondary); outline = a 1px tone edge (neutral border-strong); solid = the category fill with its on colour (neutral = ink, the send button). Hover and pressed are the fill-hover and fill-pressed overlays. A toggle that is on inverts in every variant.',
+      'Emphasis. ghost = quiet, fill-hover on hover (default); soft = matte surface-muted / category face with its ink; solid = ink action (neutral) or category fill with its on colour. A toggle that is on inverts in every variant.',
     radius:
-      'Corner radius token. Unset keeps the size radius (xs sm, the others md); full is the circle.',
+      'Corner radius token. Defaults to full (circle); pass sm or md for a squircle override.',
   },
 });

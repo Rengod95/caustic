@@ -2,7 +2,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import {
   blockRadiusClass,
   shadowFlatClass,
-  subtleEdgeClass,
   type Size,
   type BlockRadius,
   type Shadow,
@@ -12,20 +11,12 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 /** Card size: the common scale (xs, sm, md, lg). */
 export type CardSize = Exclude<Size, 'xl'>;
 
-/** The emphasis of the card root, the resting card first. */
-export type CardVariant = 'surface' | 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
-
-/** Solid card: the text parts take the on-colour set on the root (--card-on). Nested controls keep their own colours. */
-const SOLID_PARTS = [
-  '[&_[data-slot=card-title]]:text-(--card-on)',
-  '[&_[data-slot=card-description]]:text-(--card-on)',
-  '[&_[data-slot=card-body]]:text-(--card-on)',
-  '[&_[data-slot=card-meta]]:text-(--card-on)',
-].join(' ');
+/** The emphasis of the card root: borderless matte surface (default) or crisp schematic outline. */
+export type CardVariant = 'surface' | 'outline';
 
 type CardVariantAxes = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
-  variant?: 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost' | 'surface';
+  variant?: CardVariant;
   radius?: BlockRadius;
   shadow?: Shadow;
   flush?: boolean;
@@ -33,33 +24,25 @@ type CardVariantAxes = {
 };
 
 /**
- * The card root: the one inset and the one gap, stepped by size (xs 8 / 6, sm 12 / 8, md 16 / 10, lg 20 / 12), its
- * radius, its elevation and its emphasis (variant). The edge is a 1px inside line (box-shadow inset), so nothing that
- * paints at the card edge may cover it: a flush card keeps 1px of padding and clips its rows inside the line.
- * - surface (default): surface fill with the 1px inside line (shadow-edge).
- * - solid: ink (surface-inverse with text-inverse), the text parts take the on-colour.
- * - subtle: the soft face with the 1px edge (inset ring).
- * - soft: the soft face, no edge.
- * - outline: no fill, a 1px edge (border; border-strong on hover). The text keeps the same steps as every other variant.
- * - ghost: transparent, no edge.
+ * The card root: the one inset and the one gap, stepped by size (xs 12 / 8, sm 16 / 12, md 24 / 16, lg 32 / 24), its
+ * radius, its elevation and its emphasis (variant).
+ * - surface (default): pure borderless matte surface fill (bg-surface); luminance separates it from the page canvas.
+ * - outline: transparent schematic container with a crisp 1px border (inset-ring-border; hover:inset-ring-border-strong).
  */
 export const cardVariants: VariantFn<CardVariantAxes> = cva(
   ['group/card relative flex min-w-0 flex-col font-ui text-text'],
   {
     variants: {
       size: {
-        xs: 'gap-6 p-8',
-        sm: 'gap-8 px-inset-compact-x py-inset-compact-y',
-        md: 'gap-10 px-inset-regular-x py-inset-regular-y',
-        lg: 'gap-12 p-20',
+        xs: 'gap-8 p-12',
+        sm: 'gap-12 p-card-sm',
+        md: 'gap-16 p-card',
+        lg: 'gap-24 p-32',
       },
       variant: {
         surface: 'bg-surface',
-        solid: `bg-surface-inverse text-text-inverse [--card-on:var(--cs-color-text-inverse)] ${SOLID_PARTS}`,
-        subtle: `bg-surface-muted ${subtleEdgeClass.neutral}`,
-        soft: 'bg-surface-muted',
-        outline: `bg-transparent transition-[box-shadow] duration-quick ease-out ${subtleEdgeClass.neutral} hover:inset-ring-border-strong`,
-        ghost: 'bg-transparent',
+        outline:
+          'bg-transparent transition-[box-shadow] duration-quick ease-out inset-ring inset-ring-border hover:inset-ring-border-strong',
       },
       radius: blockRadiusClass,
       shadow: shadowFlatClass,
@@ -67,10 +50,6 @@ export const cardVariants: VariantFn<CardVariantAxes> = cva(
       flush: { true: 'gap-0 overflow-hidden p-px', false: '' },
       divided: { true: '[&>*+*]:border-t [&>*+*]:border-border-subtle', false: '' },
     },
-    compoundVariants: [
-      // surface: the 1px inside line is the resting edge; an explicit shadow replaces the line
-      { variant: 'surface', shadow: 'none', class: 'shadow-edge' },
-    ],
     defaultVariants: {
       size: 'md',
       variant: 'surface',
@@ -82,12 +61,9 @@ export const cardVariants: VariantFn<CardVariantAxes> = cva(
   },
 );
 
-/** The static surface card is for reading: its body reads in text. Every other skin keeps text-secondary. */
-export const cardReadingVariants: StaticVariantFn = cva('[&_[data-slot=card-body]]:text-text');
-
 type CardHeaderVariantAxes = { headerAlign?: 'start' | 'center' };
 
-export const cardHeaderVariants: VariantFn<CardHeaderVariantAxes> = cva('flex gap-12', {
+export const cardHeaderVariants: VariantFn<CardHeaderVariantAxes> = cva('flex gap-16', {
   variants: { headerAlign: { start: 'items-start', center: 'items-center' } },
   defaultVariants: { headerAlign: 'start' },
 });
@@ -97,29 +73,31 @@ export const cardIconVariants: StaticVariantFn = cva(
   'inline-flex size-card-tile flex-none items-center justify-center rounded-md bg-surface-muted text-text [&_svg]:size-card-glyph',
 );
 
-export const cardTitleVariants: StaticVariantFn = cva('block font-ui text-title-sm text-text');
+export const cardTitleVariants: StaticVariantFn = cva(
+  'block font-ui text-title-sm font-medium text-balance text-text',
+);
 
 type CardFooterVariantAxes = { footer?: 'start' | 'end' | 'divided' | 'block' };
 
 /**
- * The footer sits one spacing step further from the content than the section gap (mt-4 on top of the gap, mt-8 when divided). A divided
- * footer bleeds to the card edge with a negative margin equal to the inset of the card size less the 1px edge, so its
- * hairline stops at the inside line and never crosses it.
+ * The footer follows the card's own parent gap (no extra sibling margins). A divided footer bleeds to the card edge with
+ * a negative margin equal to the inset of the card size less the 1px edge, so its hairline stops at the inside line and
+ * never crosses it, with 1:1 vertical symmetry across the hairline (xs 8, sm 12, md 16, lg 24).
  */
 export const cardFooterVariants: VariantFn<CardFooterVariantAxes> = cva(
   'flex flex-wrap items-center gap-8',
   {
     variants: {
       footer: {
-        start: 'mt-4',
-        end: 'mt-4 justify-end',
+        start: '',
+        end: 'justify-end',
         divided: [
-          'mt-8 -mx-[calc(var(--spacing-inset-regular-x)-1px)] -mb-[calc(var(--spacing-inset-regular-y)-1px)] border-t border-border-subtle px-inset-regular-x py-12',
-          'group-data-[size=xs]/card:-mx-card-bleed-xs group-data-[size=xs]/card:-mb-card-bleed-xs group-data-[size=xs]/card:px-8',
-          'group-data-[size=sm]/card:-mx-[calc(var(--spacing-inset-compact-x)-1px)] group-data-[size=sm]/card:-mb-[calc(var(--spacing-inset-compact-y)-1px)] group-data-[size=sm]/card:px-inset-compact-x',
-          'group-data-[size=lg]/card:-mx-card-bleed-lg group-data-[size=lg]/card:-mb-card-bleed-lg group-data-[size=lg]/card:px-20',
+          '-mx-[calc(var(--spacing-card)-1px)] -mb-[calc(var(--spacing-card)-1px)] border-t border-border-subtle px-card py-16',
+          'group-data-[size=xs]/card:-mx-[calc(var(--spacing-gap-md)-1px)] group-data-[size=xs]/card:-mb-[calc(var(--spacing-gap-md)-1px)] group-data-[size=xs]/card:px-12 group-data-[size=xs]/card:py-8',
+          'group-data-[size=sm]/card:-mx-[calc(var(--spacing-card-sm)-1px)] group-data-[size=sm]/card:-mb-[calc(var(--spacing-card-sm)-1px)] group-data-[size=sm]/card:px-card-sm group-data-[size=sm]/card:py-12',
+          'group-data-[size=lg]/card:-mx-[calc(var(--spacing-gap-2xl)-1px)] group-data-[size=lg]/card:-mb-[calc(var(--spacing-gap-2xl)-1px)] group-data-[size=lg]/card:px-32 group-data-[size=lg]/card:py-24',
         ],
-        block: 'mt-4 [&>*]:flex-1',
+        block: '[&>*]:flex-1',
       },
     },
     defaultVariants: { footer: 'start' },

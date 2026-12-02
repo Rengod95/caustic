@@ -294,7 +294,7 @@ export function PaintWell({
             className={paintWellTokenVariants()}
           >
             <Badge
-              variant="ghost"
+              variant="soft"
               size={size === 'xs' ? 'xs' : size === 'sm' ? 'sm' : 'md'}
               icon={<Link2 />}
               className="min-w-0 shrink text-text [&_[data-slot=badge-icon]]:text-text [&_[data-slot=badge-label]]:truncate"

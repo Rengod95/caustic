@@ -73,7 +73,7 @@ Theme gallery:
 <div className="grid gap-14">
   <div className="flex items-center justify-between gap-8">
     <Input
-      variant="soft"
+      variant="outline"
       size="xs"
       containerClassName="max-w-240"
       prefix={<Search />}

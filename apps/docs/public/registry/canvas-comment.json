@@ -3,7 +3,7 @@
   "id": "canvas-comment",
   "kind": "component",
   "title": "canvas-comment",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "files": [
     {
       "path": "components/canvas-comment/canvas-comment.tsx",

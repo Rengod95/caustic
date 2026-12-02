@@ -86,7 +86,7 @@ export function Message({
       {hasMeta && (
         <div
           data-slot="message-meta"
-          className="flex items-start gap-6 text-caption tracking-[var(--cs-text-prose-tracking)] text-text-tertiary group-data-[variant=solid]/message:text-text-inverse-secondary"
+          className="flex items-start gap-8 text-caption tabular-nums tracking-[var(--cs-text-prose-tracking)] text-text-tertiary group-data-[variant=solid]/message:text-text-inverse-secondary"
         >
           {/* The identity mark is the ink DotOrb: it moves while the turn streams and stays still when done. */}
           <span data-slot="message-orb" aria-hidden className={messageOrbVariants()}>
@@ -140,7 +140,7 @@ export function MessageCode({ className, ...props }: MessageCodeProps): JSX.Elem
     <code
       data-slot="message-code"
       className={cn(
-        'rounded-sm bg-fill-pressed px-6 py-2 font-mono text-code group-data-[variant=solid]/message:bg-fill-inverse',
+        'rounded-sm bg-fill-pressed px-4 py-2 font-mono text-code group-data-[variant=solid]/message:bg-fill-inverse',
         className,
       )}
       {...props}

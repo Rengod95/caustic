@@ -1,11 +1,14 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
 
+export type IndicatorShape = 'squircle' | 'full' | 'none';
+
 export interface IndicatorBox {
   x: number;
   y: number;
   w: number;
   h: number;
   r: string;
+  shape: IndicatorShape;
 }
 
 /**
@@ -32,24 +35,44 @@ export function useIndicator(
         setBox(null);
         return;
       }
-      const c = el.getBoundingClientRect(),
-        s = sel.getBoundingClientRect();
-      const x = Math.round(s.left - c.left - el.clientLeft),
-        y = Math.round(s.top - c.top - el.clientTop);
-      const next: IndicatorBox = {
-        x,
-        y,
-        w: Math.round(s.right - c.left - el.clientLeft) - x,
-        h: Math.round(s.bottom - c.top - el.clientTop) - y,
-        r: getComputedStyle(sel).borderTopLeftRadius,
-      };
+      // Prefer untransformed offset geometry when the item is a direct offset child of the container so active press
+      // scaling (scale: 0.98) on the clicked item never shrinks the measured sliding thumb box.
+      const direct = sel.offsetParent === el;
+      const c = direct ? null : el.getBoundingClientRect();
+      const s = direct ? null : sel.getBoundingClientRect();
+      const x = direct
+        ? sel.offsetLeft
+        : Math.round((s?.left ?? 0) - (c?.left ?? 0) - el.clientLeft);
+      const y = direct
+        ? sel.offsetTop
+        : Math.round((s?.top ?? 0) - (c?.top ?? 0) - el.clientTop);
+      const w = direct
+        ? sel.offsetWidth
+        : Math.round((s?.right ?? 0) - (c?.left ?? 0) - el.clientLeft) - x;
+      const h = direct
+        ? sel.offsetHeight
+        : Math.round((s?.bottom ?? 0) - (c?.top ?? 0) - el.clientTop) - y;
+      const cs = getComputedStyle(sel);
+      const r = cs.borderTopLeftRadius;
+      const rPx = Number.parseFloat(r);
+      // Detect pill (rounded-full) and square (rounded-none) items so the sliding thumb omits rounded-(--thumb-r) and
+      // instead applies rounded-full / rounded-none directly — matching base.css's :not([class~="rounded-full"])
+      // corner-shape: squircle exclusion with zero jump between moving and resting states.
+      const shape: IndicatorShape =
+        sel.classList.contains('rounded-full') || (Number.isFinite(rPx) && rPx >= 900)
+          ? 'full'
+          : sel.classList.contains('rounded-none') || rPx === 0
+            ? 'none'
+            : 'squircle';
+      const next: IndicatorBox = { x, y, w, h, r, shape };
       setBox((prev) =>
         prev &&
         prev.x === next.x &&
         prev.y === next.y &&
         prev.w === next.w &&
         prev.h === next.h &&
-        prev.r === next.r
+        prev.r === next.r &&
+        prev.shape === next.shape
           ? prev
           : next,
       );

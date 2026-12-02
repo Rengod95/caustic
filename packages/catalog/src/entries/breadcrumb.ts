@@ -39,7 +39,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'The face of the whole row (the nav): ghost = no face (own); soft = a muted surface; outline = a 1px border; solid = a raised bar (surface, hairline and a small shadow). The row gets 2px padding when it has a face.',
-    radius: 'Item and current-page corner radius; default sm. The row corners sit one step up.',
+      'The face of the whole row (the nav): ghost (default) = bare trail with no face; soft = subtle pill trail on bg-surface.',
+    radius: 'Item and current-page corner radius; default sm on ghost, full on soft.',
   },
 });

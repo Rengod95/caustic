@@ -14,7 +14,7 @@ export interface SeparatorProps extends Omit<ComponentProps<'div'>, 'children'> 
   size?: Exclude<Size, 'xl'> | undefined;
   /** Line strength: solid (default), soft or outline. */
   variant?: 'solid' | 'soft' | 'outline';
-  /** Space kept on both sides across the line (above and below a horizontal rule, beside a vertical one): none (default), xs 4, sm 8, md 12, lg 16, xl 24 px. */
+  /** Space kept on both sides across the line (above and below a horizontal rule, beside a vertical one): none (default), xs 4, sm 8, md 16, lg 24, xl 32 px. */
   spacing?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   /** true (default) removes the separator role; false keeps role="separator" with aria-orientation. */
   decorative?: boolean;

@@ -25,9 +25,8 @@
 
 The default value is marked with *.
 
-- `variant`: solid*, subtle, soft, outline, ghost. Surface emphasis. solid (default) = raised fill with the shadow; subtle = the soft wash with a 1px inside edge in the tone (neutral: border); soft = the tone wash; outline = raised fill with a 1px rim; ghost = raised fill with no shadow (a floating surface is never see-through).
-- `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface. Default md (14). Items keep md.
-- `shadow`: none, sm, md*, lg. Elevation of the surface. Default md; none = flat. A ghost menu defaults to none.
+- `radius`: none, xs, sm, md*, lg, xl. Corner radius of the surface. Default md (14). Items keep sm.
+- `shadow`: none, sm, md*, lg. Elevation of the surface. Default md; none = flat.
 - `size`: xs*, sm, md, lg.
 
 ## Props of `Menu`

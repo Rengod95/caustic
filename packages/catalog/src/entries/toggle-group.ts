@@ -60,7 +60,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Track: soft = inset fill with a border.subtle hairline (the default); outline = transparent with a border.default hairline; solid = neutral.track fill, no edge; ghost = no fill, no edge.',
-    radius: 'Track corner; xl is the built-in radius (the items keep md, track minus padding).',
+      'Track: solid (default) = recessed bg-bg-sunken track with flat matte bg-surface-raised active thumb; ghost = bare trackless row.',
+    radius: 'Track corner; md is the default.',
   },
 });

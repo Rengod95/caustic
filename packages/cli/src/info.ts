@@ -20,6 +20,78 @@ export function catalogFile(): string | undefined {
   }
 }
 
+export type GrammarDoc = {
+  version: string;
+  title: string;
+  summary: string;
+  domains: Record<string, Record<string, unknown>>;
+};
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function isGrammarDoc(v: unknown): v is GrammarDoc {
+  if (!isRecord(v)) return false;
+  if (typeof v.version !== 'string' || typeof v.title !== 'string' || typeof v.summary !== 'string')
+    return false;
+  if (!isRecord(v.domains)) return false;
+  return Object.values(v.domains).every(isRecord);
+}
+
+/** The compiled grammar file (grammar.json or grammar.md) next to catalog.json in @caustic-ui/catalog. */
+export function grammarFile(format: 'json' | 'md'): string | undefined {
+  const file = `grammar.${format}`;
+  const candidates: string[] = [];
+  const primary = catalogFile();
+  if (primary) candidates.push(join(dirname(primary), file));
+  try {
+    const shipped = createRequire(import.meta.url).resolve('@caustic-ui/catalog/catalog.json');
+    const fallback = join(dirname(shipped), file);
+    if (!candidates.includes(fallback)) candidates.push(fallback);
+  } catch {
+    /* @caustic-ui/catalog not resolvable */
+  }
+  return candidates.find((p) => existsSync(p));
+}
+
+/** Reads and validates the compiled grammar.json shipped by @caustic-ui/catalog. */
+export function readGrammarJson(): GrammarDoc {
+  const path = grammarFile('json');
+  if (!path)
+    throw new Error(
+      'grammar.json is missing from the installed @caustic-ui/catalog; in the Caustic repo run `pnpm catalog`, otherwise reinstall @caustic-ui/cli.',
+    );
+  const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  if (!isGrammarDoc(parsed)) throw new Error(`${path} is not a valid Caustic design grammar`);
+  return parsed;
+}
+
+/** Reads the compiled grammar.md shipped by @caustic-ui/catalog. */
+export function readGrammarMarkdown(): string {
+  const path = grammarFile('md');
+  if (!path)
+    throw new Error(
+      'grammar.md is missing from the installed @caustic-ui/catalog; in the Caustic repo run `pnpm catalog`, otherwise reinstall @caustic-ui/cli.',
+    );
+  return readFileSync(path, 'utf8');
+}
+
+/** Extracts one domain's `## ...` section from grammar.md by its title. */
+export function grammarDomainMarkdown(md: string, domainTitle: string): string {
+  const lines = md.split('\n');
+  const start = lines.findIndex((line) => line.startsWith('## ') && line.includes(domainTitle));
+  if (start < 0) return md;
+  let end = lines.length;
+  for (let i = start + 1; i < lines.length; i++) {
+    if (lines[i]?.startsWith('## ')) {
+      end = i;
+      break;
+    }
+  }
+  return `${lines.slice(start, end).join('\n').trimEnd()}\n`;
+}
+
 const PACKAGES = ['react', 'tokens', 'catalog', 'cli'] as const;
 
 type Found = { version: string; path: string; source: 'node_modules' | 'workspace' };

@@ -24,8 +24,7 @@
 
 The default value is marked with *.
 
-- `tone`: neutral*, success, warning, danger, info. Colour family of the on state (track and thumb). neutral is ink, the default; the status tones colour the on state only.
-- `variant`: solid*, subtle, outline. solid = tone solid track when on; the thumb is the same light control thumb on every status tone (neutral: surface-inverse track, text-inverse thumb, so the ink track inverts in both themes); subtle = off: a darker track with a border-strong edge, on: tone wash track with a tone solid thumb and no edge; outline = transparent track with a border-strong edge, tone edge when on, tone solid thumb.
+- `tone`: neutral*, success, warning, danger, info. Colour family of the on state (track and thumb). neutral uses Caustic charcoal text-secondary track with inverted capsule thumb; status tones colour the on track.
 - `size`: xs, sm, md*, lg.
 
 ## Props of `Switch`

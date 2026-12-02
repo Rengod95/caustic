@@ -88,10 +88,10 @@ export const fixture: Fixture = defineFixture({
           <Badge>3 frames</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-8">
-          <Button variant="outline" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>
+          <Button variant="soft" size="xs" iconStart={<AlignHorizontalDistributeCenter />}>
             Distribute H
           </Button>
-          <Button variant="outline" size="xs" iconStart={<AlignVerticalDistributeCenter />}>
+          <Button variant="soft" size="xs" iconStart={<AlignVerticalDistributeCenter />}>
             Distribute V
           </Button>
           <Button variant="ghost" size="xs" iconStart={<Scan />}>

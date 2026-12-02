@@ -1,19 +1,20 @@
 import { cva } from 'class-variance-authority';
-import { fieldDisabledClass, fieldFaceClass, fieldInvalidClass } from '../../lib/field-face.ts';
+import {
+  fieldDisabledClass,
+  fieldFaceClass,
+  fieldInvalidClass,
+  type FieldVariant,
+} from '../../lib/field-face.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
-import type { Variant } from '../../lib/common-props.ts';
 
-type TextareaVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
+type TextareaVariantAxes = { variant?: FieldVariant; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
-// The field family faces of the Input (input.variants.ts): outline is the default field, soft the filled one.
-// Focus never changes the fill and never draws a grey edge (owner 2026-11-27, light mode): the face stays and the focus ring
-// (--cs-focus, the same ring buttons and Select show) is added around it, keeping the resting edge. The native textarea draws
-// nothing. Invalid, readonly and disabled apply only where the field is enabled, so a disabled field drops them.
+// The field family faces of the Input (input.variants.ts): outline is the default field, ghost the bare inline field.
+// Focus never changes the fill: the face stays and the focus ring (--cs-focus) is added around it.
+// Invalid, readonly and disabled apply only where the field is enabled, so a disabled field drops them.
 export const textareaVariants: VariantFn<TextareaVariantAxes> = cva(
   [
     'grid min-w-0 cursor-text rounded-md transition-control',
-    // The subtle edge (inset-ring) paints above these shadows, so invalid and disabled clear it.
-    'data-[invalid]:inset-ring-0 data-[disabled]:inset-ring-0',
     fieldInvalidClass,
     fieldDisabledClass,
     // Forced colours (Windows high contrast): the browser drops the box-shadow edges, so the field draws a system border and
@@ -24,14 +25,9 @@ export const textareaVariants: VariantFn<TextareaVariantAxes> = cva(
     variants: {
       variant: {
         outline: [
-          'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+          fieldFaceClass.outline,
           'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-focus)]',
         ],
-        // solid: the raised face (surface-raised) with the outline's edge and focus.
-        solid:
-          'bg-surface-raised shadow-[inset_0_0_0_1px_var(--cs-color-border)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border-strong)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
-        subtle: fieldFaceClass.subtle,
-        soft: fieldFaceClass.soft,
         // ghost: no face and no edge until hover; focus adds the ring.
         ghost: `${fieldFaceClass.ghost} hover:bg-fill-hover`,
       },
@@ -45,14 +41,14 @@ export const textareaVariants: VariantFn<TextareaVariantAxes> = cva(
 type TextareaControlVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 export const textareaControlVariants: VariantFn<TextareaControlVariantAxes> = cva(
-  'block w-full min-w-0 border-0 bg-transparent text-text outline-none placeholder:text-text-tertiary in-data-[readonly]:not-disabled:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
+  'block w-full min-w-0 border-0 bg-transparent text-text outline-none placeholder:text-text-placeholder in-data-[readonly]:not-disabled:text-text-secondary disabled:text-text-disabled disabled:placeholder:text-text-disabled',
   {
     variants: {
       size: {
-        xs: 'resize-none px-8 py-6 text-small font-medium',
-        sm: 'resize-none px-10 py-8 text-body',
-        md: 'min-h-textarea-min resize-y px-12 py-10 text-body',
-        lg: 'min-h-textarea-min resize-y px-16 py-12 text-body font-medium',
+        xs: 'resize-none px-8 py-8 text-small',
+        sm: 'resize-none px-12 py-8 text-body',
+        md: 'min-h-textarea-min resize-y px-12 py-12 text-body',
+        lg: 'min-h-textarea-min resize-y px-16 py-16 text-prose',
       },
     },
     defaultVariants: { size: 'md' },

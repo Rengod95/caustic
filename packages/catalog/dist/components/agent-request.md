@@ -95,7 +95,7 @@ const Proposal = (props: Record<string, unknown>) => (
   </AgentRequest>
 );
 
-<div className="grid gap-14">
+<div className="grid gap-16">
   <Proposal />
   <ChoiceGroup
     layout="answer"

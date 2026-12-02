@@ -1,24 +1,26 @@
 'use client';
-import { forwardRef, type ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 import { useIconEmphasis } from './emphasis.tsx';
-import type { Icon } from './types.ts';
+import type { Icon, IconProps } from './types.ts';
 
 /**
- * A caustic-drawn stroke glyph on a 24 grid, for shapes Solar does not have. Drawn at 1.5 to sit with Solar linear;
- * selected thickens to 2 (stroke glyphs have no fill form). `children` are the shapes, stroked in currentColor.
+ * Helper for authoring one-off stroke glyphs on the 24x24 Caustic grid with the same
+ * emphasis behavior (`muted` 1.25 / `default` 1.5 / `selected` 2).
  */
 export function customIcon(name: string, children: ReactNode): Icon {
-  const C = forwardRef<SVGSVGElement, Parameters<Icon>[0]>(function CustomIcon(
-    { size = 24, strokeWidth: _strokeWidth, absoluteStrokeWidth: _absolute, emphasis, ...props },
-    ref,
-  ) {
+  const Component: Icon = function CustomIcon({
+    size = 24,
+    strokeWidth: _strokeWidth,
+    absoluteStrokeWidth: _absolute,
+    emphasis,
+    ...props
+  }: IconProps): JSX.Element {
     const e = useIconEmphasis(emphasis);
     const labelled =
       (props['aria-label'] !== null && props['aria-label'] !== undefined) ||
       (props['aria-labelledby'] !== null && props['aria-labelledby'] !== undefined);
     return (
       <svg
-        ref={ref}
         xmlns="http://www.w3.org/2000/svg"
         width={size}
         height={size}
@@ -37,7 +39,7 @@ export function customIcon(name: string, children: ReactNode): Icon {
         {children}
       </svg>
     );
-  });
-  C.displayName = name;
-  return C;
+  };
+  Component.displayName = name;
+  return Component;
 }

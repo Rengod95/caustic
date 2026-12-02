@@ -1,0 +1,36 @@
+name: Feature or enhancement
+description: Propose a new component improvement, icon glyph, CLI rule, or docs addition.
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Core UI / Layout Primitive (@caustic-ui/react)
+        - Icon glyph (@caustic-ui/icons)
+        - Tokens (@caustic-ui/tokens)
+        - CLI / Static checks / MCP (@caustic-ui/cli)
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the product situation or design rule gap.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or design behavior
+      description: Outline expected props, keyboard behavior, or constraints.
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Pre-submission check
+      options:
+        - label: I checked existing components and PRINCIPLES.md before opening this request.
+          required: true

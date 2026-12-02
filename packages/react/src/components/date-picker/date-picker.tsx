@@ -4,7 +4,8 @@ import { Calendar as CalendarIcon } from '../../icons/index.ts';
 import { useRef, type ComponentProps, type KeyboardEvent, type ReactNode, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import type { Radius, Shadow, Size, Variant } from '../../lib/common-props.ts';
+import type { Radius, Shadow, Size } from '../../lib/common-props.ts';
+import type { FieldVariant } from '../../lib/field-face.ts';
 import { formatValue, parseIso, type DateValue } from '../../lib/calendar-date.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
 import { usePresence } from '../../hooks/use-presence.ts';
@@ -46,8 +47,8 @@ export interface DatePickerProps extends Omit<
   inline?: boolean;
   onValueChange?: (value: DateValue) => void;
   onOpenChange?: (open: boolean) => void;
-  /** Emphasis of the trigger (PickerTrigger variant); outline is the field look. */
-  variant?: Variant | undefined;
+  /** Emphasis of the trigger (PickerTrigger variant): outline (default) or ghost. */
+  variant?: FieldVariant | undefined;
   /** Elevation of the calendar panel (the floating popup); unset keeps the panel's own elevation. */
   shadow?: Shadow | undefined;
   /** Corner radius of the trigger; unset keeps the field corner (md). */
@@ -124,7 +125,7 @@ export function DatePicker({
     <PickerTrigger
       ref={triggerRef}
       data-slot="date-picker-trigger"
-      {...defined({ variant, radius, size, placeholder })}
+      {...defined({ variant: variant ?? field?.variant, radius, size, placeholder })}
       leading={<CalendarIcon />}
       trailing={
         <>
@@ -218,7 +219,7 @@ export function DatePicker({
             aria-label={label}
             side="bottom"
             align="start"
-            sideOffset={6}
+            sideOffset={8}
             className="z-60 origin-(--radix-popover-content-transform-origin) outline-none data-[state=open]:animate-enter data-[state=closed]:animate-exit enter-scale enter-from-side"
             onOpenAutoFocus={(e) => {
               e.preventDefault();

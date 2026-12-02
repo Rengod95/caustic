@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "items": [
     {
       "id": "accordion",
@@ -151,6 +151,27 @@
       ]
     },
     {
+      "id": "app-shell",
+      "kind": "component",
+      "title": "app-shell",
+      "files": [
+        "components/app-shell/app-shell.tsx",
+        "components/app-shell/app-shell.variants.ts",
+        "components/app-shell/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "icon-button",
+        "icons",
+        "lib-cn",
+        "lib-cva-types",
+        "sheet"
+      ]
+    },
+    {
       "id": "app-tile",
       "kind": "component",
       "title": "app-tile",
@@ -161,6 +182,40 @@
       ],
       "dependencies": {
         "@radix-ui/react-slot": "1.3.3",
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-cva-types"
+      ]
+    },
+    {
+      "id": "aspect-frame",
+      "kind": "component",
+      "title": "aspect-frame",
+      "files": [
+        "components/aspect-frame/aspect-frame.tsx",
+        "components/aspect-frame/aspect-frame.variants.ts",
+        "components/aspect-frame/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-cva-types"
+      ]
+    },
+    {
+      "id": "auto-grid",
+      "kind": "component",
+      "title": "auto-grid",
+      "files": [
+        "components/auto-grid/auto-grid.tsx",
+        "components/auto-grid/auto-grid.variants.ts",
+        "components/auto-grid/index.ts"
+      ],
+      "dependencies": {
         "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
@@ -234,6 +289,23 @@
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
+        "lib-cva-types"
+      ]
+    },
+    {
+      "id": "bento-grid",
+      "kind": "component",
+      "title": "bento-grid",
+      "files": [
+        "components/bento-grid/bento-grid.tsx",
+        "components/bento-grid/bento-grid.variants.ts",
+        "components/bento-grid/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
         "lib-cva-types"
       ]
     },
@@ -685,6 +757,7 @@
         "lib-common-props",
         "lib-cva-types",
         "lib-defined",
+        "lib-field-face",
         "menu",
         "picker-trigger",
         "select"
@@ -816,6 +889,23 @@
       ]
     },
     {
+      "id": "cover",
+      "kind": "component",
+      "title": "cover",
+      "files": [
+        "components/cover/cover.tsx",
+        "components/cover/cover.variants.ts",
+        "components/cover/index.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-cva-types"
+      ]
+    },
+    {
       "id": "date-picker",
       "kind": "component",
       "title": "date-picker",
@@ -839,6 +929,7 @@
         "lib-common-props",
         "lib-cva-types",
         "lib-defined",
+        "lib-field-face",
         "picker-trigger"
       ]
     },
@@ -948,7 +1039,8 @@
         "icons",
         "lib-cn",
         "lib-common-props",
-        "lib-cva-types"
+        "lib-cva-types",
+        "lib-field-face"
       ]
     },
     {
@@ -1068,6 +1160,7 @@
         "lib-common-props",
         "lib-css-vars",
         "lib-cva-types",
+        "lib-field-face",
         "lib-gradient-math",
         "number-field",
         "segmented-control"
@@ -1225,33 +1318,33 @@
     {
       "id": "icons",
       "kind": "lib",
-      "title": "icons (Solar set with Caustic gaps, drawn check, kind glyph)",
+      "title": "icons (Caustic dedicated icon set, drawn check, kind glyph)",
       "files": [
-        "icons/custom.tsx",
         "icons/drawn-check.css",
         "icons/drawn-check.tsx",
-        "icons/gaps.tsx",
         "icons/index.ts",
         "icons/kind-glyph.tsx",
         "icons/kind-glyph.variants.ts",
         "icons/lib/custom.tsx",
         "icons/lib/emphasis.tsx",
-        "icons/lib/solar.tsx",
         "icons/lib/types.ts",
-        "icons/sets/solar.ts",
+        "icons/sets/caustic.ts",
         "icons/status-tone.ts",
+        "icons/caustic/types.ts",
+        "icons/caustic/emphasis.tsx",
+        "icons/caustic/create-icon.tsx",
+        "icons/caustic/icons.ts",
+        "icons/caustic/index.ts",
         "icons/ICONS-NOTICE.md"
       ],
       "dependencies": {
-        "@solar-icons/react": "2.3.2",
         "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
         "effect-attention-budget",
         "lib-category",
         "lib-cn",
-        "lib-cva-types",
-        "lib-defined"
+        "lib-cva-types"
       ]
     },
     {
@@ -1471,9 +1564,7 @@
         "lib/field-face.ts"
       ],
       "dependencies": {},
-      "registryDependencies": [
-        "lib-common-props"
-      ]
+      "registryDependencies": []
     },
     {
       "id": "lib-gradient-math",
@@ -1633,6 +1724,23 @@
       ]
     },
     {
+      "id": "masonry-grid",
+      "kind": "component",
+      "title": "masonry-grid",
+      "files": [
+        "components/masonry-grid/index.ts",
+        "components/masonry-grid/masonry-grid.tsx",
+        "components/masonry-grid/masonry-grid.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-cva-types"
+      ]
+    },
+    {
       "id": "menu",
       "kind": "component",
       "title": "menu",
@@ -1719,7 +1827,6 @@
         "hook-use-scrub",
         "input",
         "lib-cn",
-        "lib-common-props",
         "lib-cva-types",
         "lib-field-face"
       ]
@@ -1744,7 +1851,6 @@
         "icons",
         "input",
         "lib-cn",
-        "lib-common-props",
         "lib-cva-types",
         "lib-field-face"
       ]
@@ -1766,6 +1872,42 @@
         "hook-use-controllable-state",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types"
+      ]
+    },
+    {
+      "id": "overflow-cluster",
+      "kind": "component",
+      "title": "overflow-cluster",
+      "files": [
+        "components/overflow-cluster/index.ts",
+        "components/overflow-cluster/overflow-cluster.tsx",
+        "components/overflow-cluster/overflow-cluster.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "button",
+        "lib-cn",
+        "lib-cva-types",
+        "popover"
+      ]
+    },
+    {
+      "id": "page-container",
+      "kind": "component",
+      "title": "page-container",
+      "files": [
+        "components/page-container/index.ts",
+        "components/page-container/page-container.tsx",
+        "components/page-container/page-container.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
         "lib-cva-types"
       ]
     },
@@ -2199,6 +2341,26 @@
       ]
     },
     {
+      "id": "resizable-split",
+      "kind": "component",
+      "title": "resizable-split",
+      "files": [
+        "components/resizable-split/index.ts",
+        "components/resizable-split/resizable-split.tsx",
+        "components/resizable-split/resizable-split.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "hook-use-controllable-state",
+        "lib-cn",
+        "lib-css-vars",
+        "lib-cva-types",
+        "resize-handle"
+      ]
+    },
+    {
       "id": "resize-handle",
       "kind": "component",
       "title": "resize-handle",
@@ -2229,6 +2391,25 @@
         "class-variance-authority": "0.7.1"
       },
       "registryDependencies": [
+        "lib-cn",
+        "lib-cva-types"
+      ]
+    },
+    {
+      "id": "scroll-rail",
+      "kind": "component",
+      "title": "scroll-rail",
+      "files": [
+        "components/scroll-rail/index.ts",
+        "components/scroll-rail/scroll-rail.tsx",
+        "components/scroll-rail/scroll-rail.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "icon-button",
+        "icons",
         "lib-cn",
         "lib-cva-types"
       ]
@@ -2423,12 +2604,28 @@
       },
       "registryDependencies": [
         "hook-use-controllable-state",
-        "icons",
         "lib-cn",
         "lib-common-props",
         "lib-css-vars",
         "lib-cva-types",
         "number-field"
+      ]
+    },
+    {
+      "id": "split-layout",
+      "kind": "component",
+      "title": "split-layout",
+      "files": [
+        "components/split-layout/index.ts",
+        "components/split-layout/split-layout.tsx",
+        "components/split-layout/split-layout.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
+        "lib-cva-types"
       ]
     },
     {
@@ -2529,6 +2726,23 @@
         "hook-use-controllable-state",
         "lib-cn",
         "lib-common-props",
+        "lib-cva-types"
+      ]
+    },
+    {
+      "id": "switcher",
+      "kind": "component",
+      "title": "switcher",
+      "files": [
+        "components/switcher/index.ts",
+        "components/switcher/switcher.tsx",
+        "components/switcher/switcher.variants.ts"
+      ],
+      "dependencies": {
+        "class-variance-authority": "0.7.1"
+      },
+      "registryDependencies": [
+        "lib-cn",
         "lib-cva-types"
       ]
     },
@@ -2661,7 +2875,6 @@
         "field",
         "input",
         "lib-cn",
-        "lib-common-props",
         "lib-cva-types",
         "lib-field-face"
       ]

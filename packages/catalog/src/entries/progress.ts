@@ -46,7 +46,7 @@ export const entry: CatalogEntryInput = defineEntry({
     layout: 'Horizontal bar, or compact ring.',
     tone: 'Fill colour. neutral is the ink; status tones fill with the status solid.',
     variant:
-      'Track emphasis: fill-pressed track (with a border-subtle edge on a bar), the tone wash track with a tone edge (subtle), tone wash track, tone edge, or no track.',
+      'Track emphasis: solid (default, crisp hairline bar/ring) or soft (muted status wash track).',
     size: 'Bar height: xs 2px, sm 4px, md size-progress-h (6px), lg 8px. Ring and stroke: xs icon-xs 1.5px, sm icon-sm (14) 1.5px, md icon-lg (20) 2px, lg size-spinner-lg (28) 2px.',
     label: 'Accessible name (aria-label); or use aria-labelledby.',
     decorative:
@@ -56,6 +56,6 @@ export const entry: CatalogEntryInput = defineEntry({
     layout: 'Inner shape. bar = horizontal track (default); ring = compact arc for inline use.',
     tone: 'Status colour of the fill. neutral (default) is the ink: surface-inverse on a bar, the same ink arc on a ring. success = finished, warning = at risk, danger = failed, info = informational; each fills with its status solid.',
     variant:
-      'Track emphasis: solid = fill-pressed track (a bar adds a 1px border-subtle edge); subtle = the soft track with a 1px edge in the tone (border for neutral); soft = the tone wash track (surface-muted for neutral); outline = the tone edge (bar) or edge track (ring), no fill; ghost = no track. The fill keeps the tone solid.',
+      'Track emphasis: solid (default) = crisp hairline surface-muted track; soft = muted status wash track. The fill keeps the tone solid.',
   },
 });

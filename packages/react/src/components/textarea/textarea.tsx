@@ -3,10 +3,11 @@ import { type ComponentProps, type JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useFieldContext } from '../field/field-context.ts';
 import type { FieldSize } from '../input/input.variants.ts';
+import type { FieldVariant } from '../../lib/field-face.ts';
 import { textareaControlVariants, textareaVariants } from './textarea.variants.ts';
 
-/** Field emphasis (2.0): outline (default), solid, subtle (soft with a 1px edge), soft or ghost. */
-type TextareaVariant = 'solid' | 'subtle' | 'soft' | 'outline' | 'ghost';
+/** Field emphasis: outline (default matte field) or ghost (bare inline field). */
+type TextareaVariant = FieldVariant;
 
 export interface TextareaProps extends Omit<
   ComponentProps<'textarea'>,
@@ -14,7 +15,7 @@ export interface TextareaProps extends Omit<
 > {
   /** Field size: md and lg are form fields, sm and xs the inspector size. */
   size?: FieldSize;
-  /** Field emphasis: outline (default), solid, subtle, soft or ghost. */
+  /** Field emphasis: outline (default) or ghost. */
   variant?: TextareaVariant;
   value?: string;
   defaultValue?: string;

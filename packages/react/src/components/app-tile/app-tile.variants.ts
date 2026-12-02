@@ -13,7 +13,7 @@ export const appTileRoot = 'relative min-w-0 font-ui';
 
 /** The tile target: glyph row, name, two-line description. */
 export const appTileFace: StaticVariantFn = cva([
-  'grid h-full min-h-app-tile-min w-full min-w-0 content-start gap-16 rounded-lg bg-surface p-16 text-left no-underline shadow-edge outline-none',
+  'grid h-full min-h-app-tile-min w-full min-w-0 content-start gap-12 rounded-lg bg-surface p-16 text-left no-underline shadow-edge outline-none',
   'cursor-pointer transition-[box-shadow,background-color] duration-quick ease-out focus-visible:shadow-focus',
   OVERLAY_HOVER,
   OVERLAY_PRESSED,
@@ -35,22 +35,22 @@ export const appTileGlyph: VariantFn<AppTileGlyphVariantAxes> = cva(
 
 /** The trailing slot: free content at the top right, as high as the glyph box (36) so an xs control sits on the glyph row's centre. Outside the tile target; the box passes clicks through, its children take them. */
 export const appTileTrailing =
-  'pointer-events-none absolute right-12 top-16 flex h-card-tile items-center gap-8 [&>*]:pointer-events-auto';
+  'pointer-events-none absolute right-16 top-16 flex h-card-tile items-center gap-8 [&>*]:pointer-events-auto';
 
-/** Title and description: a tight 2px stack (CardHeading's gap), well apart from the glyph row above. */
-export const appTileText = 'grid min-w-0 gap-2';
+/** Title and description: a calm 4px stack, well apart from the glyph row above. */
+export const appTileText = 'grid min-w-0 gap-4';
 
 type AppTileTitleVariantAxes = { muted?: boolean };
 
 export const appTileTitle: VariantFn<AppTileTitleVariantAxes> = cva(
-  'block truncate font-ui text-title-sm',
+  'block truncate font-ui text-title-sm font-medium text-balance',
   {
     variants: { muted: { true: 'text-text-secondary', false: 'text-text' } },
     defaultVariants: { muted: false },
   },
 );
 
-export const appTileDescription = 'line-clamp-2 font-ui text-body text-text-secondary';
+export const appTileDescription = 'line-clamp-2 font-ui text-body text-pretty text-text-secondary';
 
 /** The meta slot: a free line under the description, tertiary small text. */
-export const appTileMeta = 'flex min-w-0 items-center gap-6 font-ui text-small text-text-tertiary';
+export const appTileMeta = 'flex min-w-0 items-center gap-4 font-ui text-small text-text-tertiary';

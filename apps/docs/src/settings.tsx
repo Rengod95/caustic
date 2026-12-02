@@ -23,14 +23,14 @@ interface Ctx extends Settings {
   set: (patch: Partial<Settings>) => void;
 }
 
-const KEY = 'caustic-docs-settings';
+const KEY = 'caustic-docs-settings-polar';
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
 function initial(): Settings {
   const base: Settings = {
-    theme: window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    theme: 'dark',
     compact: false,
   };
   try {

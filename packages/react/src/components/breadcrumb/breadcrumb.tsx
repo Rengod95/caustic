@@ -11,7 +11,7 @@ import {
   type JSX,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { BlockRadius, Size, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size } from '../../lib/common-props.ts';
 import { IconButton, type IconButtonProps } from '../icon-button/icon-button.tsx';
 import {
   breadcrumbCurrent,
@@ -19,19 +19,20 @@ import {
   breadcrumbItem,
   breadcrumbSeparator,
   breadcrumbVariants,
+  type BreadcrumbVariant,
 } from './breadcrumb.variants.ts';
 
-type TrailProps = { radius?: BlockRadius | undefined; size?: Exclude<Size, 'xl'> | undefined };
+type TrailProps = { radius?: Radius | undefined; size?: Exclude<Size, 'xl'> | undefined };
 const TrailCtx = createContext<TrailProps>({});
 
-/** Common props: variant styles the whole row (ghost = bare, default), radius the item corners (the row takes one step more), size type and padding. */
+/** Common props: variant styles the whole row (ghost = bare, default; soft = subtle pill trail), radius the item corners, size type and padding. */
 export interface BreadcrumbProps extends Omit<ComponentProps<'nav'>, 'aria-label'> {
   /** Landmark label; supplied by the consumer (no built-in text). */
   'aria-label': string;
-  /** The face of the whole row: ghost (default) = no face; soft = a muted surface; outline = a 1px border; solid = a raised bar. */
-  variant?: Exclude<Variant, 'subtle'> | undefined;
-  /** Corner of the items. Unset keeps sm for the items and md for the row. */
-  radius?: BlockRadius | undefined;
+  /** The face of the whole row: ghost (default, bare) or soft (subtle pill trail). */
+  variant?: BreadcrumbVariant | undefined;
+  /** Corner of the items. Unset keeps sm on ghost and full on soft. */
+  radius?: Radius | undefined;
   /** Type and padding. Unset keeps md. */
   size?: Exclude<Size, 'xl'> | undefined;
   /** The trail: BreadcrumbItem, BreadcrumbEllipsis and one BreadcrumbCurrent. */
@@ -68,13 +69,14 @@ export function Breadcrumb({
 }: BreadcrumbProps): JSX.Element {
   const entries = Children.toArray(children);
   const keyed = trailKeys(entries);
-  const trail = useMemo<TrailProps>(() => ({ radius, size }), [radius, size]);
+  const resolvedRadius = radius ?? (variant === 'soft' ? 'full' : undefined);
+  const trail = useMemo<TrailProps>(() => ({ radius: resolvedRadius, size }), [resolvedRadius, size]);
   return (
     <TrailCtx.Provider value={trail}>
       <nav
         data-slot="breadcrumb"
         aria-label={ariaLabel}
-        className={cn(breadcrumbVariants({ variant, size, radius }), className)}
+        className={cn(breadcrumbVariants({ variant, size, radius: resolvedRadius }), className)}
         {...props}
       >
         <ol data-slot="breadcrumb-list" className="contents">

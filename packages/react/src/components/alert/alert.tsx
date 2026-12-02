@@ -6,7 +6,13 @@ import type { Tone } from '../../lib/common-props.ts';
 import { Button } from '../button/button.tsx';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import { ToneScopeContext } from '../../lib/tone-scope.ts';
-import { alertBody, alertDismiss, alertIcon, alertVariants } from './alert.variants.ts';
+import {
+  alertBody,
+  alertDismiss,
+  alertIcon,
+  alertVariants,
+  type AlertVariant,
+} from './alert.variants.ts';
 
 /** One tone-matched action button rendered by the alert. */
 export interface AlertAction {
@@ -22,11 +28,10 @@ export interface AlertProps extends ComponentProps<'div'> {
   /** Status; also selects the default icon and the live-region role (danger = alert). */
   tone?: Tone | undefined;
   /**
-   * outline (default) = the surface with the status edge, text ink and the status icon; subtle = the status wash fill with
-   * the status text and a 1px status edge; soft = the same wash without the edge; ghost = no fill and no edge, the status
-   * on the icon and text only. Subtle and soft put soft buttons inside.
+   * outline (default) = matte surface with the status edge, text ink and the status icon;
+   * soft = status wash fill with status text, no edge; buttons inside take soft emphasis.
    */
-  variant?: 'outline' | 'subtle' | 'soft' | 'ghost' | undefined;
+  variant?: AlertVariant | undefined;
   /** Height, padding, type and icon: xs 32, sm 40, md 44 (default), lg 48. */
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined;
   /** Replaces the default tone icon. */
@@ -130,7 +135,7 @@ export function Alert({
           {children}
         </div>
         {hasAction && (
-          <div data-slot="alert-action" className="flex flex-none items-center gap-6">
+          <div data-slot="alert-action" className="flex flex-none items-center gap-8">
             {actionKeys(actions).map(({ key, action: a }) => {
               // Tone-matched: primary = tone solid, the rest tone soft.
               const tv = { tone: t, variant: a.primary ? ('solid' as const) : ('soft' as const) };

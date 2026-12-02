@@ -1,63 +1,56 @@
 import { cva } from 'class-variance-authority';
+import type { IndicatorShape } from '../../hooks/use-indicator.ts';
 import {
-  blockRadiusClass,
-  subtleEdgeClass,
-  type BlockRadius,
-  type Variant,
+  concentricInnerRadiusClass,
+  radiusClass,
+  type Radius,
 } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
+/** Track treatment: solid (default, recessed bg-bg-sunken track with matte active thumb) or ghost (bare trackless tabs). */
+export type SegmentedControlVariant = 'solid' | 'ghost';
+
 type SegmentedControlVariantAxes = {
-  variant?: Variant;
+  variant?: SegmentedControlVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   orientation?: 'horizontal' | 'vertical';
-  radius?: BlockRadius;
+  radius?: Radius;
 };
 
 // variant is the track and selection treatment:
-//   solid   sunken bg-sunken track with a border-subtle edge; the checked segment is the raised thumb: surface-raised with
-//           one height shadow (shadow-sm, a single shadow with no hairline)
-//   subtle  soft plus a 1px border edge on the track only; the checked segment is drawn exactly as in soft,
-//           outline and ghost (one active segment look: the flat fill-selected wash, no edge of its own)
-//   soft    sunken bg-sunken track, no edge; the checked segment is the flat fill-selected wash
-//   outline transparent track with a border edge; the checked segment is flat fill-selected
+//   solid   recessed bg-bg-sunken track; the checked segment is the flat matte bg-surface-raised thumb (no shadow)
 //   ghost   no track; the checked segment is flat fill-selected
 // The checked label is ink (text) on the fill. On the solid thumb the thumb stays surface-raised.
-// radius sets the track: md (the default) at every size, segments sm inside its 4px inset. none also carries to the
-// segments. The track has no elevation.
+// radius sets the track (md by default, accepts full for pill tracks); segments step down one concentric notch inside
+// the 4px inset via concentricInnerRadiusClass. The track has no elevation.
 // Forced colours (Windows high contrast): the browser drops the box-shadow edge, so the track gets a system border there.
 export const segmentedControlVariants: VariantFn<SegmentedControlVariantAxes> = cva(
-  'inline-flex gap-2 p-segment-pad bg-bg-sunken shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] rounded-md forced-colors:border forced-colors:border-[ButtonBorder]',
+  'inline-flex gap-2 p-segment-pad bg-bg-sunken forced-colors:border forced-colors:border-[ButtonBorder]',
   {
     variants: {
       variant: {
         solid: '',
-        // subtle's 1px border edge on the track. The track is always painted, so it takes no state gate.
-        subtle: `shadow-none ${subtleEdgeClass.neutral}`,
-        soft: 'shadow-none',
-        outline: 'bg-transparent shadow-[inset_0_0_0_1px_var(--cs-color-border)]',
         ghost: 'bg-transparent shadow-none',
       },
-      size: { xs: 'rounded-md', sm: 'rounded-md', md: '', lg: '' },
+      size: { xs: '', sm: '', md: '', lg: '' },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
-      // After size, so an explicit radius wins over the size's own track radius.
-      radius: blockRadiusClass,
+      radius: radiusClass,
     },
     defaultVariants: { variant: 'solid', radius: 'md', size: 'md', orientation: 'horizontal' },
   },
 );
 
 type SegmentedItemVariantAxes = {
-  variant?: Variant;
+  variant?: SegmentedControlVariant;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   orientation?: 'horizontal' | 'vertical';
-  radius?: BlockRadius;
+  radius?: Radius;
 };
 
 export const segmentedItemVariants: VariantFn<SegmentedItemVariantAxes> = cva(
   [
     // relative: the sliding thumb sits under the segments (it comes first in the track).
-    'relative inline-flex shrink-0 items-center gap-6 whitespace-nowrap font-ui font-medium text-text-secondary',
+    'relative inline-flex shrink-0 items-center gap-8 whitespace-nowrap font-ui font-medium text-text-secondary',
     'transition-control press outline-none',
     'hover:text-text focus-visible:shadow-focus',
     'data-[state=checked]:text-text data-[state=checked]:focus-visible:shadow-focus',
@@ -73,47 +66,41 @@ export const segmentedItemVariants: VariantFn<SegmentedItemVariantAxes> = cva(
   {
     variants: {
       variant: {
-        // Solid: the segment thumb (surface-raised, one height shadow). The others: a flat selection fill.
-        solid: 'data-[state=checked]:bg-surface-raised data-[state=checked]:shadow-sm',
-        subtle: 'data-[state=checked]:bg-fill-selected',
-        soft: 'data-[state=checked]:bg-fill-selected',
-        outline: 'data-[state=checked]:bg-fill-selected',
+        // Solid: matte raised active thumb (no floating shadow-sm). Ghost: flat selection fill.
+        solid: 'data-[state=checked]:bg-surface-raised',
         ghost: 'data-[state=checked]:bg-fill-selected',
       },
       size: {
-        xs: 'h-segment-xs px-8 text-small font-medium rounded-sm',
-        sm: 'h-segment-sm px-8 text-body rounded-sm',
-        md: 'h-segment-md px-10 text-body rounded-sm',
-        lg: 'h-segment-lg px-12 text-body rounded-sm',
+        xs: 'h-segment-xs px-8 text-small font-medium',
+        sm: 'h-segment-sm px-8 text-body',
+        md: 'h-segment-md px-12 text-body',
+        lg: 'h-segment-lg px-16 text-body',
       },
       orientation: {
         horizontal: 'justify-center [&_svg]:size-icon-md',
         vertical: 'justify-start [&_svg]:size-icon-sm',
       },
-      // Segments follow only the extreme (none); other values keep the concentric segment radius.
-      radius: {
-        none: 'rounded-none',
-        xs: '',
-        sm: '',
-        md: '',
-        lg: '',
-        xl: '',
-      },
+      // Concentric inner radius derived from the track's radius (outer minus 4px inset).
+      radius: concentricInnerRadiusClass,
     },
-    defaultVariants: { variant: 'solid', size: 'md', orientation: 'horizontal' },
+    defaultVariants: { variant: 'solid', size: 'md', orientation: 'horizontal', radius: 'md' },
   },
 );
 
-type SegmentedThumbVariantAxes = { variant?: Variant };
+type SegmentedThumbVariantAxes = {
+  variant?: SegmentedControlVariant;
+  shape?: IndicatorShape;
+};
 
 /**
  * The sliding thumb: the checked segment's fill, drawn once under the segments at the checked segment's box (--thumb-*
  * from useIndicator). Invisible at rest, where the segment paints its own fill. While the track has data-moving it is
  * opaque; when the move ends it stays opaque until the segment's fill is back (the opacity delay), so nothing flickers.
+ * shape selects rounded-full / rounded-none explicitly so circular pills and square items skip base.css's squircle rule.
  */
 export const segmentedThumbVariants: VariantFn<SegmentedThumbVariantAxes> = cva(
   [
-    'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) rounded-(--thumb-r) opacity-0',
+    'pointer-events-none absolute top-0 left-0 h-(--thumb-h) w-(--thumb-w) translate-x-(--thumb-x) translate-y-(--thumb-y) opacity-0',
     '[transition-property:translate,width,height,opacity] ease-snappy',
     '[transition-duration:var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-snappy),var(--cs-duration-instant)]',
     '[transition-delay:var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-instant),var(--cs-duration-quick)]',
@@ -123,12 +110,15 @@ export const segmentedThumbVariants: VariantFn<SegmentedThumbVariantAxes> = cva(
   {
     variants: {
       variant: {
-        solid: 'bg-surface-raised shadow-sm',
-        subtle: 'bg-fill-selected',
-        soft: 'bg-fill-selected',
-        outline: 'bg-fill-selected',
+        solid: 'bg-surface-raised',
         ghost: 'bg-fill-selected',
       },
+      shape: {
+        squircle: 'rounded-(--thumb-r)',
+        full: 'rounded-full',
+        none: 'rounded-none',
+      },
     },
+    defaultVariants: { variant: 'solid', shape: 'squircle' },
   },
 );

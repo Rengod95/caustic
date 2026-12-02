@@ -39,7 +39,7 @@ export const codeDiffVariants: VariantFn<CodeDiffVariantAxes> = cva(
  *  left, actions on the right). Its fill would cover the card's inset edge, so it redraws that edge on its top and sides
  *  (--code-diff-edge, set by the card) and inherits the card's top corners. */
 export const codeDiffHeader: StaticVariantFn = cva([
-  'flex h-field-sm items-center gap-8 rounded-t-[inherit] border-b border-border-subtle bg-surface-raised pl-12 pr-6 font-ui text-small text-text',
+  'flex h-field-sm items-center gap-8 rounded-t-[inherit] border-b border-border-subtle bg-surface-raised pl-12 pr-8 font-ui text-small text-text',
   'shadow-[inset_0_1px_0_var(--code-diff-edge,transparent),inset_1px_0_0_var(--code-diff-edge,transparent),inset_-1px_0_0_var(--code-diff-edge,transparent)]',
 ]);
 
@@ -48,7 +48,7 @@ export const codeDiffIcon: StaticVariantFn = cva(
 );
 
 export const codeDiffFilename: StaticVariantFn = cva(
-  'min-w-0 truncate font-mono text-small text-text',
+  'min-w-0 truncate font-mono text-small text-balance text-text',
 );
 
 export const codeDiffStatAdd: StaticVariantFn = cva(
@@ -65,7 +65,7 @@ export const codeDiffActions: StaticVariantFn = cva(
 );
 
 export const codeDiffBody: StaticVariantFn = cva(
-  'm-0 overflow-x-auto py-6 outline-none focus-visible:shadow-focus',
+  'm-0 overflow-x-auto py-8 outline-none focus-visible:shadow-focus',
 );
 
 type CodeDiffLineVariantAxes = {
@@ -95,19 +95,19 @@ export const codeDiffHunk: StaticVariantFn = cva('block');
 
 /** The hunk header: an inset band (bg.sunken) with the hunk range in mono tertiary and the hunk's own review actions at the end. */
 export const codeDiffHunkHeader: StaticVariantFn = cva(
-  'flex min-h-32 flex-wrap items-center gap-x-8 gap-y-4 whitespace-normal bg-bg-sunken py-2 pl-12 pr-8 font-mono text-code-sm text-text-tertiary',
+  'flex min-h-32 flex-wrap items-center gap-x-8 gap-y-4 whitespace-normal bg-bg-sunken py-4 pl-12 pr-8 font-mono text-code-sm text-text-tertiary',
 );
 
 export const codeDiffHunkActions: StaticVariantFn = cva(
-  'ms-auto flex shrink-0 items-center gap-2 font-ui',
+  'ms-auto flex shrink-0 items-center gap-4 font-ui',
 );
 
 /** A review comment under a line: raised, in the interface voice, aligned with the code past the number and sign columns (34 + 16, rounded to 48). */
 export const codeDiffComment: StaticVariantFn = cva(
-  'block whitespace-normal border-y border-border-subtle bg-surface-raised py-8 pl-48 pr-12 font-ui text-small font-medium text-text',
+  'flex items-baseline gap-8 whitespace-normal border-y border-border-subtle bg-surface-raised py-8 pl-48 pr-12 font-ui text-small font-normal text-text-secondary',
 );
 
-export const codeDiffCommentAuthor: StaticVariantFn = cva('me-6 font-medium');
+export const codeDiffCommentAuthor: StaticVariantFn = cva('shrink-0 font-medium text-text');
 
 /** The add-comment button over the line number: hidden until the line is hovered or the button has focus (always shown without hover). */
 export const codeDiffCommentAdd: StaticVariantFn = cva(
@@ -115,19 +115,19 @@ export const codeDiffCommentAdd: StaticVariantFn = cva(
 );
 
 export const codeDiffNumber: StaticVariantFn = cva(
-  'select-none pr-8 text-right text-text-tertiary before:content-[attr(data-line)]',
+  'select-none pr-8 text-right tabular-nums text-text-tertiary before:content-[attr(data-line)]',
 );
 
 type CodeDiffSignVariantAxes = { kind?: 'context' | 'add' | 'remove' };
 
-/** Sign column: on changed lines the + / − are semibold in the status text colour, so a change is found at a glance. The
+/** Sign column: on changed lines the + / − are medium weight in the status text colour, so a change is found at a glance. The
  *  tints are washes, so the sign takes the darker text step of the same status. */
 export const codeDiffSign: VariantFn<CodeDiffSignVariantAxes> = cva('select-none text-center', {
   variants: {
     kind: {
       context: '',
-      add: 'font-semibold text-success-text',
-      remove: 'font-semibold text-danger-text',
+      add: 'font-medium text-success-text',
+      remove: 'font-medium text-danger-text',
     },
   },
   defaultVariants: { kind: 'context' },

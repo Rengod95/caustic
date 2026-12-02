@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "switcher",
+  "kind": "component",
+  "title": "switcher",
+  "version": "1.2.0",
+  "files": [
+    {
+      "path": "components/switcher/index.ts",
+      "content": "export { Switcher, type SwitcherProps } from './switcher.tsx';\nexport {\n  switcherVariants,\n  type SwitcherThreshold,\n  type SwitcherGap,\n  type SwitcherAlign,\n} from './switcher.variants.ts';\n",
+      "sha256": "9638611eca3f8aff597dc06b0fef74f71e1822ae54b53cac7ce8a6d81dd20595"
+    },
+    {
+      "path": "components/switcher/switcher.tsx",
+      "content": "'use client';\n\nimport type { ComponentProps, JSX } from 'react';\nimport { cn } from '../../lib/cn.ts';\nimport {\n  switcherVariants,\n  type SwitcherAlign,\n  type SwitcherGap,\n  type SwitcherThreshold,\n} from './switcher.variants.ts';\n\nexport interface SwitcherProps extends ComponentProps<'div'> {\n  /** Container width at which children switch from stacked column to horizontal row: xs (384px), sm (480px), md (640px, default), or lg (768px). */\n  threshold?: SwitcherThreshold;\n  /** Spacing between items: sm (8px), md (12px), lg (16px, default), or xl (24px). */\n  gap?: SwitcherGap;\n  /** Cross-axis alignment of children: stretch (default), start, or center. */\n  align?: SwitcherAlign;\n  /** Give every child equal flex basis (`flex-1 min-w-0`). Defaults to true. */\n  equalWidth?: boolean;\n}\n\n/**\n * Container-query responsive layout switcher that flips directly between a vertical stack and a\n * horizontal row based on its own container width rather than the viewport.\n */\nexport function Switcher({\n  threshold,\n  gap,\n  align,\n  equalWidth,\n  className,\n  children,\n  ...props\n}: SwitcherProps): JSX.Element {\n  const t = threshold ?? 'md';\n  const g = gap ?? 'lg';\n  const a = align ?? 'stretch';\n  const eq = equalWidth ?? true;\n\n  return (\n    <div\n      data-slot=\"switcher\"\n      data-threshold={t}\n      data-gap={g}\n      data-align={a}\n      data-equal-width={eq ? 'true' : 'false'}\n      className={cn('@container w-full min-w-0', className)}\n      {...props}\n    >\n      <div\n        data-slot=\"switcher-track\"\n        className={switcherVariants({ threshold: t, gap: g, align: a, equalWidth: eq })}\n      >\n        {children}\n      </div>\n    </div>\n  );\n}\n",
+      "sha256": "c2ac5605fd5ad0d4618662274a9fd1c373f009491dc3774970a58c34c232e3f9"
+    },
+    {
+      "path": "components/switcher/switcher.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\nimport type { VariantFn } from '../../lib/cva-types.ts';\n\n/** Container width threshold at which the Switcher flips from vertical column to horizontal row. */\nexport type SwitcherThreshold = 'xs' | 'sm' | 'md' | 'lg';\n\n/** Gap between children on the canonical spacing ladder. */\nexport type SwitcherGap = 'sm' | 'md' | 'lg' | 'xl';\n\n/** Cross-axis alignment applied to children inside the flex track. */\nexport type SwitcherAlign = 'stretch' | 'start' | 'center';\n\ntype SwitcherVariantAxes = {\n  threshold?: SwitcherThreshold;\n  gap?: SwitcherGap;\n  align?: SwitcherAlign;\n  equalWidth?: boolean;\n};\n\n/**\n * Container-query responsive flex track rendered inside a `@container` wrapper.\n * Stacks vertically below the container threshold and lays out horizontally at or above it.\n */\nexport const switcherVariants: VariantFn<SwitcherVariantAxes> = cva(\n  'flex w-full min-w-0 flex-col',\n  {\n    variants: {\n      threshold: {\n        xs: '@min-[384px]:flex-row',\n        sm: '@min-[480px]:flex-row',\n        md: '@min-[640px]:flex-row',\n        lg: '@min-[768px]:flex-row',\n      },\n      gap: {\n        sm: 'gap-8',\n        md: 'gap-12',\n        lg: 'gap-16',\n        xl: 'gap-24',\n      },\n      align: {\n        stretch: 'items-stretch',\n        start: 'items-start',\n        center: 'items-center',\n      },\n      equalWidth: {\n        true: '[&>*]:min-w-0 [&>*]:flex-1',\n        false: '[&>*]:min-w-0',\n      },\n    },\n    defaultVariants: {\n      threshold: 'md',\n      gap: 'lg',\n      align: 'stretch',\n      equalWidth: true,\n    },\n  },\n);\n",
+      "sha256": "cdc087a29a03e063a81ee9efd45a36b1fa5e90d829ca6b40e51e68fa5b90ea28"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "lib-cn",
+    "lib-cva-types"
+  ]
+}

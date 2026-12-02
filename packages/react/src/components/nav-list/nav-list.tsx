@@ -18,7 +18,7 @@ import {
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { useControllableState } from '../../hooks/use-controllable-state.ts';
-import type { BlockRadius, Gap, Variant } from '../../lib/common-props.ts';
+import type { BlockRadius, Gap } from '../../lib/common-props.ts';
 import type { OptionRowSize } from '../menu/menu.variants.ts';
 import { IconButton } from '../icon-button/icon-button.tsx';
 import {
@@ -40,6 +40,7 @@ import {
   navListSub,
   navListSubLink,
   navListVariants,
+  type NavListVariant,
 } from './nav-list.variants.ts';
 
 /** What a column holds: sidebar navigation (default), a project's canvas pages, or agent sessions. */
@@ -51,7 +52,7 @@ export type NavListStatus = 'running' | 'review' | 'failed' | 'done';
 /** The landmark's kind, variant, size and gap, read by its parts. */
 const NavContext = createContext<{
   kind?: NavListKind | undefined;
-  variant?: Variant | undefined;
+  variant?: NavListVariant | undefined;
   size?: OptionRowSize | undefined;
   gap?: Gap | undefined;
 }>({});
@@ -61,7 +62,7 @@ const DepthContext = createContext(1);
 
 /**
  * An expanded row's sub-list. It stays mounted and opens with reveal, so closing animates; closed it is inert and hidden from
- * assistive tech. The 2px lead above the list is the list's own top margin, inside the clip (a gap on the row would hold it open).
+ * assistive tech. The 4px lead above the list is the list's own top padding, inside the clip (a gap on the row would hold it open).
  */
 function NavReveal({ open, children }: { open: boolean; children: ReactNode }) {
   return (
@@ -201,9 +202,9 @@ export interface NavListProps extends ComponentProps<'nav'> {
   kind?: NavListKind;
   /** Root element: a nav landmark (default), or a div with role group for a column that is not site navigation (a session list). */
   as?: 'nav' | 'div';
-  /** Emphasis of the hot counts: solid (default), subtle, soft, outline or ghost. */
-  variant?: Variant;
-  /** Corner radius of the landmark; unset = none. */
+  /** Container style: ghost (default, bare sidebar with bg-surface active item) or soft (subtle bg-surface container). */
+  variant?: NavListVariant;
+  /** Corner radius of the landmark; unset = none on ghost, md on soft. */
   radius?: BlockRadius;
   /** Row scale (optionRowSize): xs 32, sm 36, md 40, lg 44. */
   size?: OptionRowSize;
@@ -232,7 +233,11 @@ export function NavList({
   ref,
   ...props
 }: NavListProps): JSX.Element {
-  const classes = cn(navListVariants({ kind, size }), navListFrameVariants({ radius }), className);
+  const classes = cn(
+    navListVariants({ kind, variant, size }),
+    navListFrameVariants({ radius: radius ?? (variant === 'soft' ? 'md' : undefined) }),
+    className,
+  );
   const navCtx = useMemo(() => ({ kind, variant, size, gap }), [kind, variant, size, gap]);
   // Stable while the caller's ref is, so a callback ref is not called again on every render.
   const divRef = useCallback((node: HTMLElement | null) => attachRef(ref, node), [ref]);
@@ -337,7 +342,7 @@ export function NavListItem({
     'aria-expanded': disclosure ? open : undefined,
     'aria-controls': disclosure && open ? subId : undefined,
     'data-status': status,
-    className: cn(navListLink({ kind, size }), className),
+    className: cn(navListLink({ kind, variant, size }), className),
     onClick: handleClick,
     ...props,
   };
@@ -384,7 +389,7 @@ export function NavListItem({
         <span
           data-slot="nav-list-count"
           data-hot={hot || undefined}
-          className={navListCount({ hot, kind, variant })}
+          className={navListCount({ hot, kind })}
         >
           {count}
         </span>
@@ -456,7 +461,7 @@ export function NavListSubItem({
   children,
   ...props
 }: NavListSubItemProps): JSX.Element {
-  const { size } = useContext(NavContext);
+  const { size, variant } = useContext(NavContext);
   const depth = useContext(DepthContext);
   const subId = useId();
   const disclosure = sub !== null && sub !== undefined && depth < MAX_DEPTH;
@@ -474,7 +479,7 @@ export function NavListSubItem({
     'aria-expanded': disclosure ? open : undefined,
     'aria-controls': disclosure && open ? subId : undefined,
     'data-depth': depth,
-    className: cn(navListSubLink({ size, depth: depth >= MAX_DEPTH ? 3 : 2 }), className),
+    className: cn(navListSubLink({ size, variant, depth: depth >= MAX_DEPTH ? 3 : 2 }), className),
     onClick: handleClick,
     ...props,
   };

@@ -19,11 +19,17 @@ module.exports = {
       to: { path: '^(packages/(?!tokens/)|apps/)' },
     },
     {
+      name: 'icons-imports-nothing-internal',
+      severity: 'error',
+      from: { path: '^packages/icons/' },
+      to: { path: '^(packages/(?!icons/)|apps/)' },
+    },
+    {
       name: 'react-not-upward',
-      comment: 'react must not import catalog, gateway or cli.',
+      comment: 'react must not import catalog, gateway, cli or blocks.',
       severity: 'error',
       from: { path: '^packages/react/', pathNot: '^packages/react/tests/' },
-      to: { path: '^packages/(catalog|gateway|cli)/' },
+      to: { path: '^packages/(catalog|gateway|cli|blocks)/' },
     },
     {
       name: 'catalog-reads-react-only-in-build',

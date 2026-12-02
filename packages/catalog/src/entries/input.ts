@@ -42,7 +42,7 @@ export const entry: CatalogEntryInput = defineEntry({
   props: {
     size: 'Field height 32, 36, 40, 44 (field-xs, sm, md, lg; xs uses small text). Under data-density="desktop" the fields take the control scale (xs 24, sm 28, md 32, lg 40), the same heights as Button.',
     variant:
-      'Field emphasis; solid is the raised face with the edge, ghost has no face until hover; unset inside a Field = the Field variant; subtle is soft with a 1px tone edge.',
+      'Field emphasis: outline (default matte field with quiet border-subtle edge crispening on hover/focus) or ghost (bare inline field). Unset inside a Field = the Field variant.',
     prefix: 'Leading content.',
     suffix: 'Trailing content.',
     addons:
@@ -59,6 +59,6 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   variants: {
     variant:
-      'Emphasis (default = outline). outline = surface fill and a 1px border hairline (the form field); subtle = the soft fill plus a 1px tone edge (border when neutral), for a soft field that needs a boundary; soft = muted grey fill, no edge (the field that reads on a grey panel, which outline cannot do; xs makes it the 32px inspector field).',
+      'Emphasis (default = outline). outline = matte surface fill with a quiet 1px border-subtle resting edge that crisps to border on hover/focus; ghost = bare inline field with fill-hover.',
   },
 });

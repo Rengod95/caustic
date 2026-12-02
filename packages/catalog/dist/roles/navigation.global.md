@@ -4,6 +4,7 @@
 
 ## Components
 
+- [AppShell](../components/app-shell.md): Frame a web or desktop workspace with an optional icon rail, collapsible sidebar, sticky 48px header, fluid main stage and optional trailing aside.
 - [NavList](../components/nav-list.md): A sidebar column of nav items, canvas pages or agent sessions, with groups, counts and nesting.
 - [SidePanel](../components/side-panel.md): The frame of a side region: a header, a scrolling body and a footer, with resize and collapse.
 

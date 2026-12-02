@@ -17,7 +17,8 @@ import {
 } from 'react';
 import { cn } from '../../lib/cn.ts';
 import { defined } from '../../lib/defined.ts';
-import type { Size, Variant } from '../../lib/common-props.ts';
+import type { Size } from '../../lib/common-props.ts';
+import type { FieldVariant } from '../../lib/field-face.ts';
 import type { Variants } from 'motion/react';
 import { AnimatePresence, DUR, EASE, motion, motionStyle, useIsPresent } from '../../lib/motion.ts';
 import { surfaceVariantsOf, useMotionReduced } from '../../lib/motion-presets.tsx';
@@ -39,7 +40,7 @@ import {
 
 /** The field-family sizes: trigger heights xs 32, sm 36, md 40, lg 44 (the control xl is not a field size). */
 type SelectSize = Exclude<Size, 'xl'>;
-type SelectVariant = Variant;
+type SelectVariant = FieldVariant;
 interface SelectContextValue {
   inline: boolean;
   value: string;
@@ -69,7 +70,7 @@ export interface SelectProps extends Omit<
   ComponentProps<'button'>,
   'value' | 'defaultValue' | 'onChange' | 'placeholder' | 'name' | 'children'
 > {
-  /** Field face, as in Input: outline (default), solid, subtle, soft or ghost. Unset inside a Field = the Field's variant. */
+  /** Field face, as in Input: outline (default) or ghost. Unset inside a Field = the Field's variant. */
   variant?: SelectVariant | undefined;
   /** Trigger height: xs 32, sm 36, md 40 (default), lg 44. */
   size?: SelectSize | undefined;
@@ -259,7 +260,7 @@ export function Select({
             {/* forceMount keeps the content mounted while the exit plays. AnimatePresence removes it when the exit ends. */}
             <AnimatePresence>
               {isOpen && (
-                <RS.Content key="select" forceMount asChild position="popper" sideOffset={6}>
+                <RS.Content key="select" forceMount asChild position="popper" sideOffset={8}>
                   <motion.div
                     data-slot="select"
                     variants={listboxVariantsOf(reduced)}
@@ -268,7 +269,7 @@ export function Select({
                     exit="gone"
                     className={cn(
                       surface,
-                      'z-60 min-w-[var(--radix-select-trigger-width)] max-w-modal-sm max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-y-auto',
+                      'z-60 min-w-[var(--radix-select-trigger-width)] max-w-modal-sm max-h-(--radix-select-content-available-height) origin-(--radix-select-content-transform-origin) overflow-y-auto p-4',
                       listboxClassName,
                     )}
                   >
@@ -317,7 +318,7 @@ export function Select({
             aria-label={typeof props['aria-label'] === 'string' ? props['aria-label'] : undefined}
             className={cn(
               surface,
-              'flex flex-col gap-4 data-[state=closed]:pointer-events-none',
+              'flex flex-col gap-4 p-4 data-[state=closed]:pointer-events-none',
               listboxClassName,
             )}
             onKeyDown={onKeyDown}

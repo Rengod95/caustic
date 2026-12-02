@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "bento-grid",
+  "kind": "component",
+  "title": "bento-grid",
+  "version": "1.2.0",
+  "files": [
+    {
+      "path": "components/bento-grid/bento-grid.tsx",
+      "content": "'use client';\n\nimport type { ComponentProps, JSX } from 'react';\nimport { cn } from '../../lib/cn.ts';\nimport {\n  bentoGridVariants,\n  bentoItemVariants,\n  type BentoGridColumns,\n  type BentoGridGap,\n  type BentoGridVariant,\n  type BentoItemColSpan,\n  type BentoItemRowSpan,\n} from './bento-grid.variants.ts';\n\nexport interface BentoGridProps extends ComponentProps<'div'> {\n  /** Shell mode: tray (default, nested sunken bezel with locked 4px gap) or standalone (direct spaced card grid). */\n  variant?: BentoGridVariant;\n  /** Responsive desktop column count: 1, 2, 3 (default), or 4. */\n  columns?: BentoGridColumns;\n  /** Spacing between tiles in standalone mode: sm (8), md (12), lg (16, default), or xl (24). Locked to 4px in tray mode. */\n  gap?: BentoGridGap;\n}\n\n/** Responsive asymmetric grid supporting both nested sunken trays and standalone card layouts. */\nexport function BentoGrid({\n  variant,\n  columns,\n  gap,\n  className,\n  ...props\n}: BentoGridProps): JSX.Element {\n  const v = variant ?? 'tray';\n  const cols = columns ?? 3;\n  const g = gap ?? 'lg';\n\n  return (\n    <div\n      data-slot=\"bento-grid\"\n      data-variant={v}\n      data-columns={cols}\n      data-gap={v === 'tray' ? 'tray' : g}\n      className={cn(bentoGridVariants({ variant: v, columns: cols, gap: g }), className)}\n      {...props}\n    />\n  );\n}\n\nexport interface BentoItemProps extends ComponentProps<'div'> {\n  /** Number of columns spanned on wider viewports: 1 (default), 2, 3, or 4. */\n  colSpan?: BentoItemColSpan;\n  /** Number of rows spanned on wider viewports: 1 (default) or 2. */\n  rowSpan?: BentoItemRowSpan;\n}\n\n/** Spanning cell inside a BentoGrid that stretches a single child surface cleanly across rows and columns. */\nexport function BentoItem({ colSpan, rowSpan, className, ...props }: BentoItemProps): JSX.Element {\n  const c = colSpan ?? 1;\n  const r = rowSpan ?? 1;\n\n  return (\n    <div\n      data-slot=\"bento-grid-item\"\n      data-col-span={c}\n      data-row-span={r}\n      className={cn(bentoItemVariants({ colSpan: c, rowSpan: r }), className)}\n      {...props}\n    />\n  );\n}\n",
+      "sha256": "12fda9f89f3c6401bb48a46f64a1e50c568a510d5d19c3e28fbaa001bdc7926f"
+    },
+    {
+      "path": "components/bento-grid/bento-grid.variants.ts",
+      "content": "import { cva } from 'class-variance-authority';\nimport type { VariantFn } from '../../lib/cva-types.ts';\n\n/** Layout shell mode: tray wraps tiles in a sunken 4px bezel with locked 4px gap; standalone arranges tiles directly. */\nexport type BentoGridVariant = 'tray' | 'standalone';\n\n/** Maximum desktop column count for the responsive bento grid. */\nexport type BentoGridColumns = 1 | 2 | 3 | 4;\n\n/** Tile gap for standalone mode; ignored in tray mode where inner gap locks to 4px. */\nexport type BentoGridGap = 'sm' | 'md' | 'lg' | 'xl';\n\n/** Column span of a BentoItem at wider viewports. */\nexport type BentoItemColSpan = 1 | 2 | 3 | 4;\n\n/** Row span of a BentoItem at wider viewports. */\nexport type BentoItemRowSpan = 1 | 2;\n\ntype BentoGridVariantAxes = {\n  variant?: BentoGridVariant;\n  columns?: BentoGridColumns;\n  gap?: BentoGridGap;\n};\n\nexport const bentoGridVariants: VariantFn<BentoGridVariantAxes> = cva(\n  'grid w-full min-w-0 grid-cols-1',\n  {\n    variants: {\n      variant: {\n        tray: 'rounded-lg border border-border-subtle bg-bg-sunken p-4 gap-4',\n        standalone: '',\n      },\n      columns: {\n        1: '',\n        2: 'min-[720px]:grid-cols-2',\n        3: 'min-[720px]:grid-cols-2 min-[960px]:grid-cols-3',\n        4: 'min-[720px]:grid-cols-2 min-[960px]:grid-cols-4',\n      },\n      gap: {\n        sm: 'gap-8',\n        md: 'gap-12',\n        lg: 'gap-16',\n        xl: 'gap-24',\n      },\n    },\n    compoundVariants: [{ variant: 'tray', className: 'gap-4' }],\n    defaultVariants: {\n      variant: 'tray',\n      columns: 3,\n      gap: 'lg',\n    },\n  },\n);\n\ntype BentoItemVariantAxes = {\n  colSpan?: BentoItemColSpan;\n  rowSpan?: BentoItemRowSpan;\n};\n\nexport const bentoItemVariants: VariantFn<BentoItemVariantAxes> = cva(\n  'flex min-w-0 flex-col [&>*:only-child]:flex-1',\n  {\n    variants: {\n      colSpan: {\n        1: '',\n        2: 'min-[720px]:col-span-2',\n        3: 'min-[720px]:col-span-2 min-[960px]:col-span-3',\n        4: 'min-[720px]:col-span-2 min-[960px]:col-span-4',\n      },\n      rowSpan: {\n        1: '',\n        2: 'min-[720px]:row-span-2',\n      },\n    },\n    defaultVariants: {\n      colSpan: 1,\n      rowSpan: 1,\n    },\n  },\n);\n",
+      "sha256": "2cacb64d7892aa5c9d5e266c2ce126b8ffba3947bac9949bae45e147e216cb95"
+    },
+    {
+      "path": "components/bento-grid/index.ts",
+      "content": "export { BentoGrid, BentoItem, type BentoGridProps, type BentoItemProps } from './bento-grid.tsx';\nexport {\n  bentoGridVariants,\n  bentoItemVariants,\n  type BentoGridVariant,\n  type BentoGridColumns,\n  type BentoGridGap,\n  type BentoItemColSpan,\n  type BentoItemRowSpan,\n} from './bento-grid.variants.ts';\n",
+      "sha256": "2a3d36215baa2b0ead7e13eec155cc80eca4f77d0a2b81652bf6e0d47df2d520"
+    }
+  ],
+  "dependencies": {
+    "class-variance-authority": "0.7.1"
+  },
+  "registryDependencies": [
+    "lib-cn",
+    "lib-cva-types"
+  ]
+}

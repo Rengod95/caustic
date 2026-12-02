@@ -4,24 +4,21 @@ import {
   fieldFaceVarClass,
   fieldHeightClass,
   fieldInvalidClass,
+  type FieldVariant,
 } from '../../lib/field-face.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
-import type { Variant } from '../../lib/common-props.ts';
 
-type NumberStepperVariantAxes = { variant?: Variant; size?: 'xs' | 'sm' | 'md' | 'lg' };
+type NumberStepperVariantAxes = { variant?: FieldVariant; size?: 'xs' | 'sm' | 'md' | 'lg' };
 
 // The form quantity field (− value +).
-// The field family (stepper, tag-input, textarea): variant picks the face, and the --field-* slots hold its edge and fill.
-//   outline  surface face + 1px border edge: the form field
-//   subtle   the soft fill + 1px border edge
-//   soft     the soft fill (fill-pressed), no edge
-//   solid    raised face + border edge: surface-raised with a border
-//   ghost    no face, no edge until focus
+// The field family (stepper, tag-input, textarea): variant picks the face, and --field-edge holds its resting edge.
+//   outline (default)  matte surface face + 1px border-subtle edge crispening on hover/focus
+//   ghost              no face, no edge until focus
 // Focus, invalid and disabled are drawn on top of every variant and never change with it.
 export const numberStepperVariants: VariantFn<NumberStepperVariantAxes> = cva(
   [
     'inline-flex items-stretch overflow-hidden rounded-md text-body transition-control',
-    '[--field-edge:var(--cs-color-border)] [--field-fill:var(--cs-color-fill-pressed)] [--field-raised:var(--cs-color-surface-raised)] [--field-raised-edge:var(--cs-color-border)]',
+    '[--field-edge:var(--cs-color-border-subtle)]',
     // The invalid edge is for an enabled field: disabled drops it, so a disabled invalid field shows the disabled edge.
     fieldInvalidClass,
     fieldDisabledClass,
@@ -30,17 +27,11 @@ export const numberStepperVariants: VariantFn<NumberStepperVariantAxes> = cva(
     variants: {
       variant: {
         outline: fieldFaceVarClass.outline,
-        subtle:
-          'bg-(--field-fill) shadow-[inset_0_0_0_1px_var(--field-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-edge),var(--cs-focus)]',
-        soft: fieldFaceVarClass.soft,
-        solid:
-          'bg-(--field-raised) shadow-[inset_0_0_0_1px_var(--field-raised-edge)] focus-within:shadow-[inset_0_0_0_1px_var(--field-raised-edge),var(--cs-focus)]',
         ghost: fieldFaceVarClass.ghost,
       },
       size: fieldHeightClass,
     },
-    // No variant default here: unset is outline, resolved in number-stepper.tsx (NumberField's default is soft).
-    defaultVariants: { size: 'md' },
+    defaultVariants: { variant: 'outline', size: 'md' },
   },
 );
 
@@ -63,11 +54,11 @@ type NumberStepperControlVariantAxes = { size?: 'xs' | 'sm' | 'md' | 'lg' };
 /** The bare numeric input between the buttons, with a quiet border hairline on each side, so the field reads as one
  *  control with the number in the middle rather than three boxes. */
 export const numberStepperControlVariants: VariantFn<NumberStepperControlVariantAxes> = cva(
-  'h-full min-w-0 border-0 border-x border-border bg-transparent text-center tabular-nums text-text outline-none disabled:text-text-disabled in-data-[disabled]:border-border-subtle',
+  'h-full min-w-0 border-0 border-x border-border-subtle bg-transparent text-center tabular-nums text-text outline-none disabled:text-text-disabled in-data-[disabled]:border-border-subtle',
   {
     variants: {
       size: {
-        xs: 'w-48 text-small font-medium',
+        xs: 'w-48 text-small',
         sm: 'w-64 text-body',
         md: 'w-64 text-body',
         lg: 'w-80 text-prose',

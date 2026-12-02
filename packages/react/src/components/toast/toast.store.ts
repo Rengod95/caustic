@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
-import type { ToastTone } from './toast.variants.ts';
-import type { Variant } from '../../lib/common-props.ts';
+import type { ToastTone, ToastVariant } from './toast.variants.ts';
 
 export interface ToastOptions {
   tone?: ToastTone;
-  variant?: Exclude<Variant, 'ghost'> | undefined;
+  variant?: ToastVariant | undefined;
   title: ReactNode;
   description?: ReactNode;
   actionLabel?: string;

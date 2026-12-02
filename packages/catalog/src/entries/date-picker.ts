@@ -38,7 +38,7 @@ export const entry: CatalogEntryInput = defineEntry({
   },
   props: {
     variant:
-      'Common prop. Forwarded to the PickerTrigger. outline = the field look (translucent fill, border.default hairline). solid, soft and ghost as PickerTrigger defines them.',
+      'Common prop. Forwarded to the PickerTrigger: outline (default matte field) or ghost (bare inline trigger).',
     shadow:
       'Elevation of the calendar panel, the floating popup (elevation token). Unset keeps the Calendar own elevation (4).',
     radius:

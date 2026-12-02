@@ -1,8 +1,8 @@
 # Caustic design language
 
-Caustic is a general-purpose UI component library built with React, Tailwind 4, and Radix. This document is the design language. It defines values (color, typography, spacing, radius, depth, and motion) and the component prop specifications. [PRINCIPLES.md](PRINCIPLES.md) defines how to find, choose, and compose components and the rules for building them, and [CONTRIBUTING.md](CONTRIBUTING.md) defines the procedure for writing code. If the three documents conflict, resolve them in this order: the tokens (`tokens.mjs`), this document, PRINCIPLES, CONTRIBUTING.
+Caustic is a general-purpose UI component library built with React, Tailwind 4, and Radix. This document is the design language. It defines values (color, typography, spacing, radius, depth, and motion), the unified **Design Grammar v2 (`BL / SL / SZ / TL / GL / CG / PL`)**, and the component prop specifications. [PRINCIPLES.md](PRINCIPLES.md) defines how to find, choose, and compose components (including the full Creative Composition Playbook and 32-Component Layout & Shell Selection Guide) and the rules for building them, and [CONTRIBUTING.md](CONTRIBUTING.md) defines the procedure for writing code. If the documents conflict, resolve them in this order: the tokens (`tokens.mjs`) and compiled grammar (`packages/catalog/dist/grammar.json`), this document, PRINCIPLES, CONTRIBUTING.
 
-The system is small on purpose: solid surfaces, ink first, and no translucent materials. The values for color, shadow, spacing, radius, text style, and motion live in `tokens.mjs`.
+The system is small on purpose: solid surfaces, ink first, and no translucent materials. The values for color, shadow, spacing, radius, text style, and motion live in `tokens.mjs`, and the typed generative grammar lives in `packages/catalog/src/grammar.ts` (`dist/grammar.json` / `dist/grammar.md`).
 
 This document does not cover the distribution method or the CSS delivery method. The package is distributed through npm and Caustic's own registry (`npx @caustic-ui/cli add`, `npx @caustic-ui/cli diff`, `npx @caustic-ui/cli update`), and styles come from the consumer's Tailwind 4 setup reading the package's `dist` output.
 
@@ -10,10 +10,12 @@ This document does not cover the distribution method or the CSS delivery method.
 
 | Path | Role |
 |---|---|
-| `packages/tokens/src/tokens.mjs` | The single source. Holds raw values, semantic themes, scales, and contrast rules |
-| `packages/tokens/src/base.css` | The hand-written base layer. Holds the reset, typography styles, and squircle radii |
-| `packages/tokens/src/build.mjs` | Checks contrast, then writes `dist/` |
-| `packages/tokens/dist/` | Generated output. CSS variables, Tailwind theme, JSON, contrast report, G2 allowlist |
+| `packages/tokens/src/tokens.mjs` | The single source for raw values, semantic themes, scales, and contrast rules |
+| `packages/tokens/src/base.css` | The hand-written base layer: reset (`border-box`), typography styles, contextual inline row scaling, and squircle radii |
+| `packages/tokens/src/build.mjs` | Checks contrast, then writes `packages/tokens/dist/` |
+| `packages/tokens/dist/` | Generated output: CSS variables, Tailwind theme, JSON, contrast report, G2 allowlist |
+| `packages/catalog/src/grammar.ts` | The typed single source for Design Grammar v2 (`BL / SL / SZ / TL / GL / CG / PL`) |
+| `packages/catalog/dist/grammar.json` | Compiled Design Grammar v2 JSON (plus human/agent Markdown at `dist/grammar.md`) |
 
 Do not edit `dist/` by hand.
 
@@ -32,17 +34,16 @@ Naming rules:
 
 ### Raw values
 
-**14-step gray scale.** Lightness is in OKLCH, and chroma is 0.
+**11-step symmetric Light and Dark neutral scales.** Lightness is in OKLCH, and chroma is 0. Dedicated `grayLight` (`gray-light-*`) and `grayDark` (`gray-dark-*`) ladders both run symmetrically from background and surfaces (`50`–`300`) to primary ink (`950`), so semantic tokens map cleanly without compressing midtones.
 
-| Step | 50 | 100 | 200 | 300 | 350 | 400 | 500 | 550 | 600 | 700 | 750 | 800 | 900 | 950 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| L | .995 | .975 | .945 | .72 | .68 | .64 | .52 | .50 | .46 | .29 | .225 | .18 | .13 | .09 |
+| Step | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `grayLight` L | 1.00 | .976 | .955 | .94 | .87 | .68 | .508 | .425 | .40 | .24 | .18 |
+| `grayDark` L | .14 | .175 | .208 | .248 | .281 | .40 | .52 | .65 | .76 | .835 | .996 |
 
-Step 350 is the dark-theme ink of `text-tertiary` and `syntax-comment`. Step 550 is the light-theme ink of the same two tokens.
+Steps `50`–`300` hold backgrounds and surfaces (`bg`, `bg-sunken`, `surface`, `surface-raised`, `surface-muted`). Step `500` (`grayLight`, L `.68`, `#979797`) and step `600` (`grayDark`, L `.52`, `#696969`) carry `text-placeholder` and `text-disabled`. Steps `600`/`700` (`grayLight`) and `700`/`800` (`grayDark`) carry `text-tertiary`/`syntax-comment` and `text-secondary`. Steps `800` (`grayLight`) and `900` (`grayDark`) carry the matte charcoal/silver `surface-inverse`, and `950` is primary `text` ink (`#121212` light / `#fefefe` dark) and `focus-ring`. Exact values live in `packages/tokens/src/tokens.mjs`.
 
-The large gaps between 200 and 300, and between 600 and 700, are intentional. No role uses those lightness levels. Add a step only when a role needs one.
-
-**Alpha.** `black-a*` and `white-a*` are set at 5, 8, 12, 24, and 50%. They draw lines, state layers, and scrims. Black alpha uses the text ink (L .13), and only `black-a50` is pure black.
+**Alpha.** `black-a*` and `white-a*` are set at 5, 8, 12, 24, and 50%. They draw lines, state layers, and scrims. Black alpha uses `gray-light-950` (L .18), and only `black-a50` is pure black.
 
 **Colors.** Each step number plays the same role in every color.
 
@@ -67,7 +68,7 @@ In green, yellow, and blue, the dark wash (800, L .27) and the ink (900, L .26) 
 | Group | Tokens |
 |---|---|
 | Backgrounds and surfaces (7) | `bg`, `bg-sunken`, `surface`, `surface-raised`, `surface-muted`, `surface-inverse`, `scrim` |
-| Text (5) | `text`, `text-secondary`, `text-tertiary`, `text-disabled`, `text-inverse` |
+| Text (6) | `text`, `text-secondary`, `text-tertiary`, `text-placeholder`, `text-disabled`, `text-inverse` |
 | Lines and state layers (7) | `border-subtle`, `border`, `border-strong`, `fill-hover`, `fill-pressed`, `fill-selected`, `focus-ring` |
 | State 4 × 6 (24) | `success`, `warning`, `danger`, `info` × (mark, `-text`, `-wash`, `-edge`, `-solid`, `-on`) |
 | Category 9 × 3 (27) | `category-<color>` (mark), `-face`, `-ink` |
@@ -114,80 +115,133 @@ The build checks every pair in `contrastRules` (`packages/tokens/src/tokens.mjs`
 | `syntax-keyword`, `syntax-string`, `syntax-property`, `syntax-number`, `syntax-function`, `syntax-type`, `syntax-comment` | `surface` | 4.5 : 1 | Syntax highlighting on the code surface |
 | `focus-ring` | `surface` | 3 : 1 | Focus indicator |
 
-- `text-disabled` has no threshold and is not measured.
+- `text-placeholder` and `text-disabled` have no contrast threshold and are not measured (placeholders intentionally sit visually quieter than entered values and metadata).
 - Measure alpha tokens after they are composited over the actual background.
 
-## Typography
+## Typography (TL1–TL4)
 
-**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (loaded directly from `@caustic-ui/tokens/fonts.css`). Use Geist Mono only for code (`font-mono`). Numbers, names, and value cells that are not code inherit the parent typeface (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
+**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (self-hosted and unicode-range scoped to Hangul and CJK punctuation via `@caustic-ui/tokens/fonts.css`). Restrict `font-mono` (Geist Mono) strictly to code, diffs, CLI commands, and literal token identifiers; prose numbers, names, and value cells inherit the UI sans (`tabular-nums` aligns digits) (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
 
 Two more family utilities are shipped but are not for general text. `font-voice` is an alias of `font-ui` (the same stack) kept for the agent components; write `font-ui` in new code. `font-serif` (Newsreader, then Noto Serif KR, then system serifs) is only for the display text of `ColorTile`; an app that wants those two faces loads them itself, and without them the stack falls to a system serif.
 
-**Styles.** There are two groups and eleven styles. Weights come in three values: 400, 500, and 600.
+### TL1: 12px-Floor 10-Step UI Scale & Responsive Step-Down
 
-| Group | Style | Size / line height | Weight | Used for |
+There are two groups and twelve styles (`10` UI roles from `12px` to `48px`, plus `2` code roles). **Minimum functional size floor: `12px`** (`caption` 12px is the system floor; the micro-type ladder runs `12 / 13 / 14` across `caption / small / body`). Below `720px` (`breakpoint.compact`), the top four roles (`display-lg`, `display`, `stat`, `title-lg`) automatically step down one tier via CSS custom properties.
+
+| Group | Role | Size / line height | Weight | Tracking (EN / KO) | Below 720px | Used for |
+|---|---|---|---|---|---|---|
+| General | `caption` | 12 / 16 | 400 | +0.01em / -0.01em | same | Meta text, badges, table headers, keyboard shortcuts |
+| General | `small` | 13 / 18 | 400 | +0.005em / -0.01em | same | Secondary labels, second line of a row, KPI eyebrows, footnotes |
+| General | `body` | 14 / 21 | 400 | 0em / -0.01em | same | Default screen text, control labels, table cells |
+| General | `prose` | 16 / 24 | 400 | +0.005em / -0.01em | same | Long-form reading text: agent replies, documents |
+| General | `title-sm` | 16 / 22 | 500 | -0.01em / -0.01em | same | Section, card, and dialog titles |
+| General | `title` | 20 / 28 | 400 | -0.015em / -0.01em | same | Large titles within a screen |
+| General | `title-lg` | 24 / 33 | 400 | -0.015em / -0.01em | 20 / 28 | Screen titles |
+| General | `stat` | 30 / 40 | 400 | -0.02em / -0.01em | 24 / 33 | Metric numbers (always with `tabular-nums`) |
+| General | `display` | 36 / 45 | 400 | -0.02em / -0.01em | 30 / 40 | First-run and cover screens |
+| General | `display-lg` | 48 / 52 | 400 | -0.025em / -0.01em | 36 / 45 | Hero and editorial cover headlines |
+| Code | `code-sm` | 12 / 18 | 400 | 0em | same | Paths and hashes in text |
+| Code | `code` | 13 / 24 | 400 | 0em | same | Code blocks, command lines, comparisons |
+
+### TL2: Weight Governance & 4-Tier Ink Hierarchy
+
+- **Two legal weights only (`400` and `500`):**
+  - **Regular (`400`, `font-normal`):** Display roles, section headings (`title` through `display-lg`), body copy, prose, stat values, and table data cells.
+  - **Medium (`500`, `font-medium`):** Control labels, `title-sm` subheadings, KPI eyebrows, table headers, and interactive row labels.
+  - **Banned weights:** `font-semibold`, `font-bold`, and `font-extrabold` are banned. Establish hierarchy through scale, measure, and ink contrast rather than shouting with heavy weights.
+- **4-tier ink hierarchy (+ disabled):**
+  1. `text`: Primary titles, active labels, values, and primary icons.
+  2. `text-secondary`: Descriptions, supporting subtitles, table headers, and secondary labels.
+  3. `text-tertiary`: Timestamps, counts, footnotes, and quiet metadata.
+  4. `text-placeholder`: Empty input and picker placeholders (`placeholder:text-text-placeholder`).
+  5. `text-disabled`: Disabled controls and non-interactive unavailable labels.
+- **Slot color ownership:** Never override child slot ink from an ancestor via invasive selectors such as `[&_[data-slot=...]]:text-text`; every slot owns its own semantic text token.
+
+### TL3: 4 Canonical Typographic Pairing Formulas
+
+Pair hierarchy through size and ink contrast rather than heavy weights:
+
+| Code | Pairing | Primary slot | Secondary / supporting | Gap rule |
 |---|---|---|---|---|
-| General | `caption` | 11 / 16 | 400 | Meta text, badges, keyboard shortcuts |
-| General | `small` | 12 / 18 | 400 | Secondary labels, second line of a row, footnotes |
-| General | `body` | 13 / 18 | 400 | Default screen text |
-| General | `prose` | 15 / 24 | 400 | Long-form reading text: agent replies, documents |
-| General | `title-sm` | 15 / 22 | 600 | Section, card, and dialog titles |
-| General | `title` | 17 / 24 | 600 | Large titles within a screen |
-| General | `title-lg` | 21 / 28 | 600 | Screen titles |
-| General | `stat` | 27 / 32 | 600 | Metric numbers |
-| General | `display` | 35 / 40 | 600 | First-run and cover screens |
-| Code | `code-sm` | 11 / 16 | 400 | Paths and hashes in text |
-| Code | `code` | 13 / 20 | 400 | Code blocks, command lines, comparisons |
+| `TL3-1` | **Editorial 2-Tone** | `text-display` / `text-title-lg` / `text-title` `font-normal text-text text-balance` | Same or one-step smaller role, `font-normal text-text-secondary text-pretty` | `gap-0` (zero gap; line-height provides the cadence) |
+| `TL3-2` | **Control / Settings Row** | `text-body font-medium text-text` | `text-small font-normal text-text-secondary text-pretty` | `gap-4` lockup (compact: `gap-2`); `gap-16` before stacked controls (`SettingsRow layout="inline"` pairs with compact controls) |
+| `TL3-3` | **KPI / Metric Card** | `text-stat font-normal tabular-nums text-text` | Eyebrow: `text-small font-medium text-text-secondary`; Delta/meta: `text-small font-normal text-text-tertiary` + optional `Badge size="xs"` | `gap-4` eyebrow-to-stat or `gap-16` card internal stack inside `p-card` (`24px`) |
+| `TL3-4` | **Data Table** | Cells: `text-body font-normal text-text` (numeric cells add `tabular-nums`) | Headers: `text-caption font-medium text-text-secondary` on light surface; Sub-labels: `text-small font-normal text-text-tertiary` | Row height `row-md` (`36px`, compact `32px`); `1px border-border-subtle` row dividers; never shade headers with `bg-bg-sunken` |
 
-- Sizes are odd numbers and sit at least 2px apart: 11, 13, 15, 17, 21, 27, and 35. The only even size is `small` (12). All line heights are even.
-- Styles that differed only in weight are merged into one. Set the weight with `font-medium` or `font-semibold`.
-- Do not set functional text smaller than 11px.
+### TL4: Wrapping, Ligatures, Measure, Tracking & Hangul
 
-**Hangul.** Keep `word-break: keep-all`. Do not set Hangul letter spacing per style. Use one value per group instead (General: −0.01em). Keep the rule that draws SUIT at weight 700 when it is set at 600 at 18px or larger.
+- **Heading wrap (`text-balance`):** Apply `text-balance` on multi-word headings and titles (`title-sm` through `display-lg`: `SectionHeader`, `CardTitle`, `DialogTitle`, `EmptyState`, `Alert`).
+- **Ligature suppression (`>= 24px`):** Large display and heading roles (`title-lg`, `stat`, `display`, `display-lg`) disable standard ligatures (`font-variant-ligatures: none; font-feature-settings: "liga" 0, "ss01"`) so tight display tracking renders crisp, evenly spaced letterforms.
+- **Description wrap (`text-pretty`):** Apply `text-pretty` on `prose`, descriptions, subtitles, and agent message bodies (`CardDescription`, `DialogDescription`, `SectionHeader`, `EmptyState`, `Alert`, `Message`) to prevent orphan words.
+- **Reading measure (`measure-*`):** Cap line length using three semantic measure tiers instead of ad-hoc widths:
+
+| Tier | Measure | Utility | Used for |
+|---|---|---|---|
+| `measure-narrow` | `45ch` | `max-w-measure-narrow` | Dialog descriptions, card descriptions, compact callouts |
+| `measure-body` | `60ch` | `max-w-measure-body` | Section descriptions, settings copy, general UI paragraphs |
+| `measure-prose` | `68ch` | `max-w-measure-prose` | Long-form reading, agent responses, documentation prose |
+
+- **Kicker tracking (`tracking-kicker`):** Uppercase kickers and eyebrows use `tracking-kicker` (`0.05em` in Latin/English and `0em` under Korean `[lang|="ko"]`).
+- **Tabular numerals:** Apply `tabular-nums` on `text-stat`, counters, pricing, timestamps, progress readouts, and numeric table columns.
+- **Hangul:** Korean text resolves to self-hosted SUIT Variable (unicode-range scoped to Hangul and CJK punctuation) with `-0.01em` tracking under `[lang|="ko"]`, `0em` kicker tracking, and `word-break: keep-all`.
 
 ## Spacing, lines, radius, and sizes
 
-**Spacing.** The name is the px value (`p-12` is 12px). The scale is 0, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, and 96. Steps are 2px up to 16, 4px up to 48, and 8px or more above that. A value not on the list has no class, so a mismatched value shows up immediately.
+**Canonical 10-step spacing scale.** Caustic aligns its primary spatial rhythm to Polar's 10-step canonical ladder: `0, 4, 8, 12, 16, 24, 32, 48, 64, 96` (`none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `5xl`). Use clean semantic utilities (`gap-xs`..`gap-5xl`, `p-card-sm`, `p-card`, `p-panel`, `py-section`, `py-section-lg`, `px-page`) or numeric px utilities on the canonical ladder (`p-16`, `gap-24`, `p-24`). Intermediate raw pixel steps (`2, 6, 10, 14, 20, 28, 36, 40, 44, 56, 80`) remain available on the raw scale for micro-geometry and component internals; values outside the scale have no utility class so drift shows up immediately. (Legacy `gap-gap-*` and `p-pad-*` names remain emitted only as backwards-compatible shims; prefer the short canonical names in all new code.)
 
-**Semantic spacing.** Each token is a spacing step, so the Tailwind utility is the property prefix followed by the full token name: `gap-gap-md`, `p-pad-card`, `px-pad-control-x`. The repeated word is expected (`gap-` is the property, `gap-md` the token). A component's `gap` prop takes the short names (`xs`, `sm`, and so on) and draws these utilities.
-
-| Token | Value | Utility | Used for |
+| Step | Value (px) | Canonical utility | Used for |
 |---|---|---|---|
-| `gap-xs` | 4 | `gap-gap-xs` | Icon and text |
-| `gap-sm` | 8 | `gap-gap-sm` | Items within a line |
-| `gap-md` | 12 | `gap-gap-md` | Groups within a card |
-| `gap-lg` | 16 | `gap-gap-lg` | Cards and blocks |
-| `gap-xl` | 24 | `gap-gap-xl` | Sections |
-| `gap-2xl` | 32 | `gap-gap-2xl` | Large areas of a screen |
-| `pad-control-x` / `-y` | 8 / 4 | `px-pad-control-x` / `py-pad-control-y` | Buttons, input fields |
-| `pad-card` | 12 | `p-pad-card` | Cards, row groups |
-| `pad-panel` | 16 | `p-pad-panel` | Panels, dialogs |
-| `pad-page` | 24 | `p-pad-page` | Screens such as settings |
+| `none` | 0 | `gap-none` / `p-0` | Flush lockups, collapsed seams |
+| `xs` | 4 | `gap-xs` / `p-4` | T0/T1 lockups, icon-to-text, Nested-Shell Bento bezel & inner tile gap |
+| `sm` | 8 | `gap-sm` / `p-8` | T1/T2 list rows, compact inline control pairs, form field stacks |
+| `md` | 12 | `gap-md` / `p-12` | T2 element groups, control horizontal padding, toolbar actions |
+| `lg` | 16 | `gap-lg` / `p-16` | T3 card inner gaps, section header-to-content, compact card padding |
+| `xl` | 24 | `gap-xl` / `p-24` | T3 card/sheet/panel padding, T4 independent card grid gaps |
+| `2xl` | 32 | `gap-2xl` / `p-32` | T4 large block separation, T5 compact product section gaps |
+| `3xl` | 48 | `gap-3xl` / `p-48` | T5 default product section rhythm, page horizontal gutters |
+| `4xl` | 64 | `gap-4xl` / `p-64` | T5 generous product & cover section rhythm |
+| `5xl` | 96 | `gap-5xl` / `p-96` | Spacious cover & hero macro bands |
+
+**Unified surface paddings.** Container padding tokens align 1:1 with the canonical ladder and component insets (`inset-compact` = `card-sm`, `inset-regular` = `card`):
+
+| Role | Value (px) | Utility | Used for |
+|---|---|---|---|
+| `card-sm` | 16 | `p-card-sm` | Compact cards, nested list frames, tight Bento tiles |
+| `card` | 24 | `p-card` | Default cards, sheets, dialogs (Polar-calm surface breathing) |
+| `panel` | 24 | `p-panel` | Side panels, inspector drawers, modal bodies |
+| `section` | 48 | `py-section` | Standard product section vertical breathing |
+| `section-lg` | 64 | `py-section-lg` | Spacious & cover section vertical breathing |
+| `page` | 48 | `px-page` | Standard page horizontal gutters |
+| `pad-control-x` / `-y` | 12 / 6 | `px-pad-control-x` / `py-pad-control-y` | Buttons, input fields |
 
 **Line widths.** Use 0.5, 1, 1.5, and 2px only as line widths (hairlines, inset lines, icon strokes). Do not use them as spacing. Icon strokes are 1. Markers are shapes, not lines, and are sized on the size scale: severity bars, slider level marks, constraint pins, and dial ticks may be 3 to 5px.
 
-**Radius.** There are seven general tokens: `radius-none` 0, `radius-xs` 4, `radius-sm` 8, `radius-md` 14, `radius-lg` 20, `radius-xl` 24, `radius-full`. Cards use `radius-md`.
+**Geometry & Radius (GL1–GL3).**
+- **GL1 — Squircle Radius Scale:** There are seven general tokens: `radius-none` 0, `radius-xs` 6, `radius-sm` 10, `radius-md` 14, `radius-lg` 18, `radius-xl` 24, `radius-full`. Cards use `radius-md`. Five shell tokens belong to application frames (`rounded-window` 32, `rounded-panel` 22, `rounded-toolbar` 14, `rounded-toolbar-item` 10, `rounded-toast` 22) and are not values of the `radius` prop.
+  - **One vocabulary:** A component's `radius` prop accepts only `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Only single-piece controls (`Button`, `IconButton`, `Badge`, `Chip`, `Input`, `Switch`, `Avatar`, Pill `Tabs`) may use `rounded-full`; multi-child containers cap at block radii (`none` through `xl`).
+  - **Squircle (`1.65x`):** Draw every rounded element with a radius token and `corner-shape: squircle`. Arbitrary radii are blocked by G2. Write tokens as integers and multiply by `--cs-corner-scale`: `1.65` where `corner-shape: squircle` is supported (Chromium 139+, Electron), and `0.941` (`1.65 × 0.57`) circular fallback elsewhere so shadows, hairlines, and focus rings align.
+- **GL2 — Universal Concentric Inner Radius & Sliding Thumb Sync:** `innerRadius = outerRadius - bezel` (step down one radius token per padded nesting layer). `RADII`, `radiusClass`, `blockRadiusClass`, `concentricInnerRadius`, and `concentricInnerRadiusClass` in `lib/common-props.ts` enforce the canonical inner map: `none → none`, `xs → xs`, `sm → xs`, `md → sm`, `lg → md`, `xl → lg`, `full → full`. Sliding indicators and active thumbs (`SegmentedControl`, `ToggleGroup`, `ButtonGroup`, `Tabs`, `Switch`) derive their corner radius from `concentricInnerRadius(outer)` and inherit `corner-shape`. Never nest a larger radius inside a smaller one.
+- **GL3 — Single Depth Cue:** An element carries at most one depth cue in a given state: resting `shadow-edge` (or `inset-ring`) XOR floating `shadow-sm` / `shadow-md` / `shadow-lg`. Never combine a resting hairline with a floating drop shadow on the same element.
 
-Five more tokens belong to application shells and are not values of the `radius` prop: `rounded-window` 32, `rounded-panel` 22, `rounded-toolbar` 14, `rounded-toolbar-item` 10, and `rounded-toast` 22. They are concentric: the window radius minus the window inset (10) is the panel radius, and the toolbar radius minus the toolbar padding (4) is the toolbar item radius.
+**Sizing & Contextual Scale Law (SZ1–SZ3).**
+- **SZ1 — 6-Family Coupled Sizing Table:** Each component family scales height, horizontal padding, text role, and icon size together so sizes stay visually proportional:
 
-- **One vocabulary, which is the token name.** A component's `radius` prop accepts only `none`, `xs`, `sm`, `md`, `lg`, `xl`, and `full`. Do not add new values.
-- **Shared maps.** `RADII`, `radiusClass` and `blockRadiusClass` in `lib/common-props.ts` define the values and their classes; each value draws the token of its own name (`md` draws `rounded-md`). A container or composite uses `BlockRadius` and `blockRadiusClass`. A component writes its own map only for a value that really draws something else, as a spread over the shared one. The exception is a concentric map, where an inner part's corner is derived from the outer radius (the items of `segmented-control`, the rows of `breadcrumb`); it maps each outer value to the inner token and stays separate.
-- `full` is accepted only by single-piece components (buttons, icon buttons, badges, chips, inputs, skeletons). Containers that hold several items and composite components do not accept it.
+| Family | Scale (px) | Default | Compact delta | Notes |
+|---|---|---|---|---|
+| **Field & Button** | `xs` 28, `sm` 32, `md` 36, `lg` 40 | `md` (`36px`) | `-4px` (`24/28/32/36`) | Inputs, buttons, icon buttons, select triggers, and pickers share the `28/32/36/40` ladder so `md` controls sit flush side by side. Large controls step up text and icon together (`text-prose` + `size-icon-lg`). |
+| **Static Badge** | `xs` 20, `sm` 24, `md` 28, `lg` 32 | `sm` (`24px`) | n/a | Non-interactive status, count, and category pills; never used as clickable filters. |
+| **Interactive Chip** | `xs` 24, `sm` 28, `md` 32, `lg` 36 | `sm` (`28px`) | n/a | Interactive filter, toggle, and removable chips; `xs` starts at `24px` to satisfy the interactive hit-target floor. |
+| **Row (List & Table)** | `sm` 32, `md` 36, `lg` 40, `xl` 44, `2xl` 48 | `md` (`36px`) | `-4px` (`28/32/36/40/44`) | Table and list rows default to `row-md` (`36px`) matching `14/21` body text. |
+| **Option Row** | `menu-item` 30, `tab-h` 34, `list-row` 52, `option-tile-h` 54 | `menu-item` | n/a | Selectable menu items, tabs, two-line list rows, and option tiles use fixed named component height tokens. |
+| **Switch Track** | `xs` 16, `sm` 20, `md` 24, `lg` 28 | `md` (`24px`) | n/a | Track widths scale proportionally (`28/34/40/48px`) with a 2px-inset capsule thumb (`12/16/20/24px`) that widens on press. |
 
-**Squircle.** Corner smoothing is a core visual principle.
-- Draw every rounded element with a radius token and `corner-shape: squircle`. Arbitrary radii are not allowed, and G2 blocks them.
-- Write tokens as integers and multiply by `--cs-corner-scale` when drawing. Where `corner-shape` is supported (Chromium 139 or later, Electron), the scale is 1.2. Where it is not, the scale is 0.684. 0.684 is the arc closest to a squircle, and shadows, hairlines, and focus rings still line up with it.
-- Reference images are captured in Chromium, so the squircle shape is the reference.
-- The concentric radius rule still applies. Do not nest a larger radius inside a smaller one.
-
-**Sizes.**
-- Icons: `icon-xs` 12, `-sm` 14, `-md` 16, `-lg` 20, `-xl` 24 (`size-icon-xl` is for large empty-state and picker glyphs).
-- Controls: `control-xs` 20 (chips), `-sm` 24, `-md` 28, `-lg` 32, `-xl` 40, `-2xl` 48. A component's `size` name does not equal the token name: a `md` button is `control-lg` (32). The table in section 5 below lists the pixel heights per family.
-- Fields: `field-xs` 32, `-sm` 36, `-md` 40, `-lg` 44. Under `data-density="desktop"` fields take the control scale (24, 28, 32, 40).
-- Compact variants: `control-compact-*` and `field-compact-*` are the heights under `data-density="compact"`.
-- List rows: `row-sm` 28, `row-md` 32, `row-lg` 36, `row-xl` 40, `row-2xl` 44. Table rows use `row-md`.
-- Minimum pointer target: 24, used as `min-h-hit`, `min-w-hit` or `size-hit` (the token `--cs-hit-min` ships as `--spacing-hit`).
-- Settings rows: height 44, side padding 16, 40 between sections.
+- **SZ2 — Contextual Inline `SettingsRow` Downshift:** Inside a horizontal `SettingsRow` (`layout="inline"`), `base.css` automatically steps nested fields, pickers, and buttons down one notch (`xs 28 → 24`, `sm 32 → 28`, `md 36 → 32`, `lg 40 → 36`) using zero-specificity cycle-free compact field tokens (`:where([data-slot="settings-list-row"][data-layout="inline"] [data-slot="settings-list-row-control"])` remapping `--cs-field-*` and `--spacing-field-*` to `var(--cs-field-compact-*)`). Standalone and `stacked` rows keep full `36px` `md` heights.
+- **SZ3 — Icon Box Alignment, Hit-Target Floor & Box-Sizing:**
+  - Icons: `icon-xs` 12, `-sm` 14, `-md` 16, `-lg` 20, `-xl` 24 (`size-icon-xl` is for large empty-state and picker glyphs).
+  - **1lh icon box:** Wrap leading and trailing icons next to text in a `1lh` box (`h-[1lh]`) so the glyph centers optically on the text cap height. Use `items-start` whenever accompanying text can wrap to multiple lines; reserve `items-center` strictly for single-line controls.
+  - **Hit-target floor:** `>= 24px` (`min-h-hit`, `min-w-hit`, or `size-hit` via `--cs-hit-min` / `--spacing-hit`).
+  - **Box-sizing invariant:** `box-sizing: border-box` globally (`base.css`), so heights and borders never inflate layout boxes.
+- Under `data-density="desktop"`, fields and buttons take the desktop ladder (`24 / 28 / 32 / 40`). Control height primitives (`control-xs` 20, `-sm` 24, `-md` 28, `-lg` 32, `-xl` 40, `-2xl` 48) and compact variants (`control-compact-*`, `field-compact-*`) remain available for density opt-ins. Settings rows keep a minimum height of 48px with 48px between top-level sections.
 
 ## Depth
 
@@ -212,8 +266,103 @@ The hover, pressed, and selected states are translucent layers (`fill-hover`, `f
 
 ## Alignment and spacing rhythm
 
-- **Don't align by line height.** When you place an icon or component on the same line as text, make the icon box height equal to the line height of the adjacent text (for an icon next to `body` 13/18 text, use an 18px box and center the icon in it). If the text can wrap onto several lines, align the icon to the first line (`items-start` with a line-height box). Don't use `items-center` on a multi-line group. Center single-line text inside a control with a fixed height, and make sure the line height doesn't push the control's height out. When text of different sizes shares one line, align it on the baseline; when an icon is mixed in, align it to the first-line box instead.
-- **Spacing and alignment form one system.** Use one semantic spacing step for the gap between sections on a given screen, and don't mix steps. Separate sibling elements with `gap`, and don't attach margin to each element. Align the start line, baseline, and end line of rows of the same kind.
+- **Don't align by line height.** When you place an icon or component on the same line as text, make the icon box height equal to the line height of the adjacent text (for an icon next to `body` text, match the icon box to the text's line height and center the icon in it). If the text can wrap onto several lines, align the icon to the first line (`items-start` with a line-height box). Don't use `items-center` on a multi-line group. Center single-line text inside a control with a fixed height, and make sure the line height doesn't push the control's height out. When text of different sizes shares one line, align it on the baseline; when an icon is mixed in, align it to the first-line box instead.
+- **Spacing and alignment form one system.** Use one semantic spacing step for the gap between sections on a given screen, and don't mix steps. Align the start line, baseline, and end line of rows of the same kind.
+
+## Design Grammar v2 (`BL / SL / SZ / TL / GL / CG / PL`)
+
+Caustic replaces ad-hoc spacing heuristics with a seven-domain typed generative grammar compiled from `packages/catalog/src/grammar.ts` (`dist/grammar.json` and `dist/grammar.md`): **Boundary (`BL`)**, **Spatial (`SL`)**, **Sizing (`SZ`)**, **Typography (`TL`)**, **Geometry (`GL`)**, **Creative Composition (`CG`)**, and **Page Layout & Shell Policies (`PL`)**. Domains `TL`, `GL`, and `SZ` are specified in the Typography, Radius/Depth, and Sizing sections above; `BL`, `SL`, `CG`, and `PL` are defined below (with full composition recipes, the 32-component layout selection guide, and anti-pattern remediation in [PRINCIPLES.md](PRINCIPLES.md)).
+
+### Domain A: Boundary & Surface Law (`BL1`–`BL3`)
+
+- **BL1 — Boundary Escalation (`Space → Surface → 1px Hairline`):** Separate content using the weakest sufficient boundary signal in strict order: `space` → `surface` → `hairline`. Never combine redundant boundaries for the same grouping:
+  - Do not add a default outline border to a resting `bg-surface` sheet sitting on `bg-bg`; surface contrast already defines the boundary.
+  - Do not nest a bordered card inside another card.
+  - Do not combine a resting hairline edge with a floating drop shadow on the same element (`GL3`).
+
+- **BL2 — 3-Mode Surface–Gap Inversion Matrix:** Higher framing tightness inverts external gaps: unframed content breathes with wide gaps, standalone matte cards use medium gaps, and framed bento trays collapse bezel and tile gaps to `4px` while keeping generous `24px` internal sheet padding.
+
+| Mode | Surfaces | Outer Bezel | Gap | Inner Pad | Concentric | Guidance |
+|---|---|---|---|---|---|---|
+| **M1 Unframed** | `bg-bg` | none | `gap-24` (block) / `gap-48` (section) | none | n/a | Content sits directly on `bg-bg` separated by rhythm and optional symmetric 1px hairlines. |
+| **M2 Standalone Matte** | `bg-surface` on `bg-bg` | none | `gap-16` (grid) / `gap-24` (editorial) | `24px` (`p-card`) | `md` (`14px`) | Independent resting matte sheets on `bg-bg` with no outer tray and no default outline border. |
+| **M3 Framed Bento Shell** | `bg-bg-sunken` + `1px border-subtle` tray wrapping `bg-surface` sheets | `4px` (`p-4`) | `gap-4` | `24px` (`p-card`) | `outer - 4px = inner` (`lg 18px → md 14px`, `xl 24px → lg 18px`) | Recessed tray tightly hugs bright matte sheets with `4px` outer bezel and `4px` inter-tile gaps while inner sheet content keeps full `24px` padding. |
+
+- **BL3 — Hairline Governance:**
+  - **Symmetric band divider:** Separate equal vertical bands with `1:1` optical symmetry: `24px` gap before the rule and `24px` top padding after the rule (`gap-24 + border-t border-border-subtle pt-24`).
+  - **Divided footer bleed:** A divided card footer bleeds horizontally to the inner 1px edge using `-mx-[calc(inset-1px)]` with `py-16` vertical symmetry (bleed tokens: `card-bleed-xs` `7px`, `card-bleed-lg` `19px`).
+  - **Resting card borders:** Resting `bg-surface` cards on `bg-bg` carry no default outline border; apply `shadow-edge` only when a resting sheet sits on a same-luminance surface.
+  - **Table headers:** Do not paint table headers with a heavy `bg-bg-sunken` fill; keep the header light and separate it from rows with a single `1px border-border-subtle` bottom rule.
+
+### Domain B: Spatial Decision Matrix & Jump Ratio (`SL1`–`SL4`)
+
+- **SL1 — Role Separation & 4 Legal Margin Exemptions:** Separate sibling elements exclusively with parent `gap` utilities (`flex`/`grid` `gap-*`). Padding belongs to containers. Sibling margin utilities (`mt-*`, `mb-*`, `ml-*`, `ms-*`, `mr-*`, `me-*`, `space-y-*`, `space-x-*`) are forbidden; margin is reserved strictly for four legal exemptions:
+  1. **`reset`** (`m-0`, `mx-0`, `my-0`): Explicitly zero inherited browser or prose element margins.
+  2. **`auto`** (`mx-auto`, `ml-auto`, `ms-auto`, `mr-auto`, `me-auto`, `mt-auto`): Horizontal centering or pushing trailing controls to the opposite rail edge.
+  3. **`negative-bleed`** (`-mx-*`, `-mb-*`, `-mt-*`, `-mr-*`, `-ms-*`, `-me-*`): Optical bleed for divided footers, hairline alignment, and full-bleed dividers.
+  4. **`design-allow`** (documented geometry exceptions in `designAllow`): Audited internal component geometry offsets that cannot be expressed as flex/grid gaps.
+
+- **SL2 — Minimum Jump Ratio:** Every step up in structural hierarchy increases separation by at least `2x` so grouping reads instantaneously; a text lockup stepping to a stacked input or content block jumps `4x` (`gap-4` label + description → `gap-16` stacked input or content block).
+
+- **SL3 — Canonical Relationship-to-Token Decision Table (9 rows):** Choose spacing by structural relationship and density profile rather than guessing raw pixel numbers:
+
+| Relationship | Tier | Product Default | Spacious | Compact |
+|---|---|---|---|---|
+| Editorial 2-Tone title + subtitle | `T0` | `gap-0` | `gap-0` | `gap-0` |
+| Control/row label + description (T0 Lockup) | `T0` | `gap-4` | `gap-4` | `gap-2` |
+| Icon to label / Bento bezel & tile (T1) | `T1` | `gap-4 / p-4` | `gap-8 / p-4` | `gap-4` |
+| Inline action group / filter chips / list item internals (T2) | `T2` | `gap-8` | `gap-12` | `gap-4` |
+| Stacked label+description to input control | `T2-T3` | `gap-16` | `gap-16` | `gap-12` |
+| Section header to section content / card internal stack (T3) | `T3` | `gap-16` | `gap-24` | `gap-12` |
+| Card/sheet/dialog standard internal padding (T3) | `T3` | `p-24 (p-card)` | `p-24 / p-32` | `p-16 (p-card-sm)` |
+| Standalone card grid / form field stack (T4) | `T4` | `gap-16 / gap-24` | `gap-24 / gap-32` | `gap-12` |
+| Top-level page section separation (T5) | `T5` | `gap-32 / gap-48` | `gap-64 / gap-96` | `gap-24` |
+
+- **SL4 — Polar 10-Step Canonical Ladder & Unified Surface Paddings:** Use only the 10-step canonical ladder (`0, 4, 8, 12, 16, 24, 32, 48, 64, 96` — `gap-none`, `gap-xs`..`gap-5xl`) and unified surface paddings (`card-sm 16`, `card 24`, `panel 24`, `section 48`, `section-lg 64`, `page 48`, `pad-control-x 12`, `pad-control-y 6`) defined in the Spacing section above; intermediate steps exist only for audited micro-geometry inside primitives.
+
+### Domain F: Creative Composition Grammar (`CG`)
+
+Within five non-negotiable **Mood Invariants** (monochrome ink first, emphasis budget of at most one solid button per viewport band, opaque 4-step matte surfaces, 1px hairline diagram grammar, and calm 400/500 typography), screens compose freely across **7 Generative Composition Archetypes** (`asymmetric-narrative-chapter`, `concentric-bento-tray`, `borderless-ruled-flow`, `recessed-metric-well`, `pinned-footer-comparison-grid`, `contextual-product-shell`, `centered-reading-rail`) while rejecting **8 Creative Anti-Patterns** (*Card Soup*, *Double Depth*, *Proximity Inversion*, *Margin Drift*, *Flat Size Scaling*, *Multi-Line Centering*, *Multi-Primary Competition*, *Decorative Chromaticity*). See [PRINCIPLES.md](PRINCIPLES.md) section 6.2 for the complete Creative Composition Playbook.
+
+### Domain G: Page Layout & Shell Policies (`PL1`–`PL6`)
+
+Page structure builds on three layered tiers—**App & Workspace Shells (6)**, **SaaS Page Layouts (18)**, and **Core Structural Primitives (8)**—governed by six layout policies (`PL1`–`PL6`) and dedicated `pageWidth` and `shell` tokens in `packages/tokens/src/tokens.mjs`.
+
+- **PL1 — 4-Tier Page Width Tokens (`max-w-page-*`):** Constrain centered page canvases with semantic container tokens via `PageContainer` rather than ad-hoc pixel or rem literals:
+
+| Token | CSS Variable | Utility | Value | Primary use |
+|---|---|---|---|---|
+| `page-narrow` | `--cs-page-narrow` | `max-w-page-narrow` | `52rem` (`832px`) | Focused reading, status pages, settings forms, single-step wizards, feeds |
+| `page-md` | `--cs-page-md` | `max-w-page-md` | `64rem` (`1024px`) | Checkout flows, resource details, split wizards, standard editorial pages |
+| `page-lg` | `--cs-page-lg` | `max-w-page-lg` | `72rem` (`1152px`) | Pricing/comparison grids, documentation pages with outline rail, catalogs |
+| `page-xl` | `--cs-page-xl` | `max-w-page-xl` | `80rem` (`1280px`) | Executive dashboards, telemetry consoles, wide collections, galleries |
+| `full` | — | `max-w-none` | `100%` | Full-viewport shells, Kanban boards, calendars, diff studios, infinite canvases |
+
+- **PL2 — Shell Chrome Proportions (`--cs-shell-*`):** Application chrome uses eight fixed structural dimensions (`48 / 60 / 220 / 248 / 320 / 360 / 320 / 200`) emitted as `--cs-shell-*` and `--spacing-shell-*` (`h-shell-*`, `w-shell-*`, `top-shell-*`):
+
+| Token | CSS Variable | Value (px) | Utility | Structural role |
+|---|---|---|---|---|
+| `shell-header-h` | `--cs-shell-header-h` | `48` | `h-shell-header-h` / `top-shell-header-h` | Sticky top bar and `AppShellSidebarHeader` baseline height |
+| `shell-rail` | `--cs-shell-rail` | `60` | `w-shell-rail` | Optional far-left icon/workspace rail via `AppShellRail` |
+| `shell-sidebar-sm` | `--cs-shell-sidebar-sm` | `220` | `w-shell-sidebar-sm` | Compact `AppShellSidebar` width and secondary nav rail |
+| `shell-sidebar-md` | `--cs-shell-sidebar-md` | `248` | `w-shell-sidebar-md` | Standard `AppShellSidebar` width and `AutoGrid` small card width |
+| `shell-list` | `--cs-shell-list` | `320` | `w-shell-list` | Standard `AutoGrid` medium item width and master list pane (`@caustic-ui/blocks`) |
+| `shell-list-lg` | `--cs-shell-list-lg` | `360` | `w-shell-list-lg` | Wide `AutoGrid` large item width and spacious list pane (`@caustic-ui/blocks`) |
+| `shell-inspector` | `--cs-shell-inspector` | `320` | `w-shell-inspector` | Trailing inspector panel in `AppShellAside` (`width="inspector"`) |
+| `shell-toc` | `--cs-shell-toc` | `200` | `w-shell-toc` | Trailing "On this page" outline rail (`AppShellAside`, `SplitLayout`) |
+
+- **PL3 — Responsive Collapse & Gutters (`<720 / <900 / <1024 / <1280`):** Shells and multi-column layouts degrade progressively at four deterministic breakpoints while scaling page gutters cleanly:
+  - **`<720px` (`breakpoint.compact`):** Top display/heading roles step down one tier (`TL1`); stacked headers and single-column forms.
+  - **`<900px`:** Collapsible shell sidebars (`AppShellSidebar` in `AppShell`, and `DocumentShell` in `@caustic-ui/blocks`) collapse into a `Sheet` drawer; `SplitLayout` (`stackBelow="md"`) and `ResizableSplit` stack vertically; `MasterDetailShell` switches between list and detail views.
+  - **`<1024px`:** Trailing inspector rails collapse or stack cleanly when `SplitLayout` uses `stackBelow="lg"`.
+  - **`<1280px`:** `AppShellAside` outline and inspector rails collapse so the primary stage keeps comfortable reading line length.
+  - **Page gutters:** Product density gutters step from `16px` (`px-16`) on narrow viewports to `32px` (`px-32`) at `>=900px`; editorial/spacious pages step up to `48px` (`px-page`).
+
+- **PL4 — Single Scroll Owner & Sticky Header Offset:** Every independently scrollable column in a contained workspace owns a single scroll container (`min-h-0 flex-1 overflow-y-auto` or `AppShellMain` with `contained`) so multi-pane workspaces never trap nested double scrollbars. All sticky toolbars and `SplitLayout` columns offset cleanly below the `48px` shell header via `var(--cs-shell-header-h, 48px)` (for example `top-shell-header-h` or `top-[calc(var(--cs-shell-header-h)+var(--cs-space-24))]`).
+
+- **PL5 — Core Structure vs. Domain Block Boundary:** Core `@caustic-ui/react` owns ONLY domain-agnostic Layout Primitives (11) and the unified `AppShell` (plus standalone triggers). Domain-composed shells (`MasterDetailShell`, `DocumentShell`) and SaaS page templates belong in the private `@caustic-ui/blocks` workspace package outside the npm Core release.
+
+- **PL6 — Grid-Track vs Page-Width Rule:** Custom CSS grid track templates (`grid-cols-[...]`, `grid-rows-[...]`, `[grid-template-columns:...]`, `[grid-template-rows:...]`, including responsive prefixes) are legitimate structural geometry and are exempt from literal-length checks. By contrast, outer page container max-widths must never use ad-hoc pixel or rem literals (`max-w-[72rem]`); always use `PageContainer` or the `max-w-page-narrow|md|lg|xl` semantic width tokens (`PL1`).
 
 ## Motion
 
@@ -266,8 +415,8 @@ z-index: canvas 0, canvas-overlay 10, chrome 20, sticky 30, popover 40, dialog 6
 
 **Component decisions.**
 - `Alert` is the only inline alert. Its default variant sits on a regular surface with a state `-edge` border, `text` ink, and a state icon. The sub-variant `soft` fills with `-wash`, uses `-text` ink, and its buttons are soft buttons too. `Alert` also owns the bold first sentence, the guidance button, and the action and dismiss buttons. Use `Toast` only for alerts that pop up and then disappear.
-- Don't create a dedicated component for metric values. Put them in the body of a `Card` or `WellCard`. The label uses `body` with `text-tertiary`, and the value uses the `stat` style.
-- Chips come in two sizes: `xs` 20 and `sm` 24.
+- Don't create a dedicated component for metric values. Put them in the body of a `Card` or `WellCard` following `TL3-3`: eyebrow in `text-small font-medium text-text-secondary`, value in `text-stat font-normal tabular-nums text-text`, and delta/meta in `text-small font-normal text-text-tertiary` with an optional `Badge size="xs"`.
+- `Badge` (static status/count pills) runs `xs 20 / sm 24 / md 28 / lg 32` (default `sm`), whereas `Chip` (interactive filter, toggle, and removable pills) runs `xs 24 / sm 28 / md 32 / lg 36` (default `sm`, starting at the 24px interactive hit-target floor).
 - Draw all state dots with `DotOrb`. `DotOrb` is an icon, not a component, and you import it from `@caustic-ui/react/orbs`. There are no filled state dots.
 - Write counts beside titles and labels as text. Don't create a count badge component.
 - Use `text-secondary` for descriptions and `text-tertiary` for metadata. List titles are medium (500).
@@ -320,20 +469,20 @@ If you need an axis that isn't in this table, add it to this table first. Don't 
 
 **4. Merge axes whose meanings overlap with another axis.** Fold the step colors by progress level into `tone`, chip `shape` into `radius`, side-panel `side` into `placement`, and choice-group `appearance` into `layout`. Delete `eyebrowStyle`, `iconTone`, and `selectedFill`, whose meanings were lost when `accent` went away, and the segmented-control `content`, which can be inferred from child content.
 
-**5. Components in the same family share one size scale.** A size name means the same height, padding, text, and icon anywhere in its family.
+**5. Components in the same family share one size scale (`SZ1`).** A size name means the same height, padding, text, and icon anywhere in its family.
 
-| Family | Components | xs | sm | md | lg | Default |
-|---|---|---|---|---|---|---|
-| Control | Buttons, icon buttons | 24 | 28 | 32 | 40 | md |
-| Input | Input, multiline input, select trigger, combobox | 32 | 36 | 40 | 44 | md |
-| Option row | Menu item, select option, combobox option and row | 32 | 36 | 40 | 44 | menu xs; select and combobox use the same name as their trigger |
-| Tag | Chip, badge | 20 | 24 | 28 | 32 | chip sm, badge xs |
-| Table row | Table | `sm` 28 | `md` 32 | `lg` 36 | `xl` 40 | md |
-| Switch track | Switch | 28×16 | 34×20 | 40×24 | 48×28 | md |
+| Family | Components | Scale (px) | Default | Compact delta |
+|---|---|---|---|---|
+| Field & Button | Buttons, icon buttons, inputs, multiline input, select trigger, combobox, pickers | `xs` 28, `sm` 32, `md` 36, `lg` 40 | `md` (`36px`) | `-4px` (`24/28/32/36`, also applied inside inline `SettingsRow` via `SZ2`) |
+| Static Badge | Badge (non-interactive status, count, category pills) | `xs` 20, `sm` 24, `md` 28, `lg` 32 | `sm` (`24px`) | n/a |
+| Interactive Chip | Chip (interactive filter, toggle, removable pills) | `xs` 24, `sm` 28, `md` 32, `lg` 36 | `sm` (`28px`) | n/a |
+| Row (List & Table) | Table rows, list rows | `sm` 32, `md` 36, `lg` 40, `xl` 44, `2xl` 48 | `md` (`36px`) | `-4px` (`28/32/36/40/44`) |
+| Option Row | Menu items, tabs, two-line list rows, option tiles | `menu-item` 30, `tab-h` 34, `list-row` 52, `option-tile-h` 54 | `menu-item` | n/a |
+| Switch Track | Switch | `xs` 28×16, `sm` 34×20, `md` 40×24, `lg` 48×28 | `md` (`24px`) | n/a |
 
-- Option row: horizontal padding 8, 10, 12, 12; gap between icon and text 8, 8, 10, 10; text `body`, icon 16. Don't add a 28px row. Select and combobox have the same height as their trigger when both use the same size name. Item corners are `sm` and concentric inside an `md` panel.
-- Tag: horizontal padding 6, 8, 10, 12; text `caption`, `small`, `body`, `body`; icon 12, 12, 14, 16. The clear (×) button follows the chip's text color (by variant and tone). At rest it is 64%; when pressed or hovered, it is 100% with a 12% background of the same color.
-- Table cell: row height is a minimum. With top and bottom padding of 4, 6, 8, 10, every size keeps a 20px content box. Two-line cells use the same top and bottom padding.
+- Option row: horizontal padding 8, 10, 12, 12; gap between icon and text 8, 8, 10, 10; text `body`, icon 16. Item corners are `sm` and concentric inside an `md` panel (`GL2`).
+- Static Badge & Interactive Chip: horizontal padding scales with size; text scales `caption`, `small`, `body`, `body`; icon `12, 12, 14, 16`. `Chip` `xs` starts at `24px` to satisfy the `SZ3` hit-target floor. The clear (×) button follows the chip's text color (by variant and tone): at rest 64%, hovered/pressed 100% with a 12% background of the same color.
+- Table cell: row height is a minimum (`row-md` `36px`, compact `32px`). With top and bottom padding of 4, 6, 8, 10, every size keeps a 20px content box. Two-line cells use the same top and bottom padding.
 - Text and icons scale proportionally at every size. An icon never grows larger than its text (PRINCIPLES B16).
 
 **6. Icon and text on one line (binding).** Every component follows this. The same rules are set by "Alignment and spacing rhythm" above, section 5.2 of PRINCIPLES, and B17.

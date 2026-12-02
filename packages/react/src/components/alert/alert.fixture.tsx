@@ -50,19 +50,19 @@ export const fixture: Fixture = defineFixture({
         </Alert>
       </>
     ),
-    // ghost: no fill and no edge, the status on the icon and the text. A result or problem line, with an optional retry action.
-    'alert-ghost': () => (
+    // soft: matte tinted status wash without a border.
+    'alert-soft': () => (
       <>
-        <Alert variant="ghost" tone="success">
+        <Alert variant="soft" tone="success">
           Saved to 3 devices.
         </Alert>
-        <Alert variant="ghost" tone="danger" actions={[{ label: 'Retry' }]}>
+        <Alert variant="soft" tone="danger" actions={[{ label: 'Retry' }]}>
           Could not reach the computer.
         </Alert>
-        <Alert variant="ghost" tone="warning" size="sm">
+        <Alert variant="soft" tone="warning" size="sm">
           Key expires in 3 days.
         </Alert>
-        <Alert variant="ghost" tone="neutral" size="xs">
+        <Alert variant="soft" tone="neutral" size="xs">
           Nothing to review yet.
         </Alert>
       </>
@@ -82,10 +82,10 @@ export const fixture: Fixture = defineFixture({
         >
           Your trial ends in 3 days. Projects stay read-only after that.
         </Alert>
-        <Alert tone="success" variant="subtle" size="sm" dismissible dismissLabel="Dismiss">
+        <Alert tone="success" variant="soft" size="sm" dismissible dismissLabel="Dismiss">
           Published v2.4 to orbit-pay.caustic.app.
         </Alert>
-        <Alert tone="danger" variant="ghost" size="xs" dismissible dismissLabel="Dismiss">
+        <Alert tone="danger" variant="outline" size="xs" dismissible dismissLabel="Dismiss">
           Anthropic is not responding.
         </Alert>
         <Alert tone="info" dismissible dismissLabel="Dismiss">

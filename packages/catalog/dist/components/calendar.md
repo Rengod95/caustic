@@ -24,7 +24,7 @@
 
 The default value is marked with *.
 
-- `variant`: solid*, soft, outline, ghost. The panel: solid = thick glass with elevation 4; soft = the tint (neutral.tint or the tone tint); outline = no fill and a 1px tone border; ghost = no panel and no elevation (inline in a host surface).
+- `variant`: solid*, ghost. The panel: solid (default) = matte bg-surface-raised floating panel with quiet border-subtle hairline; ghost = bare inline grid with no panel or elevation.
 - `radius`: none, xs, sm, md*, lg, xl. Panel radius; default 2xl.
 - `shadow`: none, sm, md, lg*. Panel elevation; default 4 (the floating glass).
 - `size`: xs, sm, md*, lg.

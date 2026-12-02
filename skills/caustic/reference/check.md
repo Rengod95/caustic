@@ -208,6 +208,98 @@ has, and drifts from the rest of the screen.
 `Dialog`, `Tabs`. When the raw element is right (a native file input wrapped by your own logic, a form `<button>` in
 a non-Caustic area), suppress the line with a reason.
 
+<a id="compose-multi-primary"></a>
+## compose-multi-primary
+<!-- rule:compose-multi-primary -->
+
+Severity: `warning`.
+
+**Catches** two or more non-danger `solid` `<Button>` elements inside the same band scope (`<section>`, `<header>`,
+`<footer>`, `<CardFooter>`, or `<DialogFooter>`). `<Button>` defaults to `variant="solid"` and `tone="neutral"`, so an
+unqualified `<Button>` counts as primary. Destructive `tone="danger"` buttons, `variant="soft"` / `variant="ghost"`
+buttons, nested scopes, and mutually exclusive branches (`cond ? <Button>Save</Button> : <Button>Edit</Button>`) pass.
+
+**Why.** Every viewport band needs one clear primary action. Multiple solid ink buttons compete for attention and flatten
+the hierarchy of the screen.
+
+**Fix.** Keep at most one non-danger `solid` `<Button>` per band and step secondary actions down to `variant="soft"` or
+`variant="ghost"`.
+
+<a id="layout-sibling-margin"></a>
+## layout-sibling-margin
+<!-- rule:layout-sibling-margin -->
+
+Severity: `warning`.
+
+**Catches** positive sibling margin utilities (`mt-*`, `mb-*`, `ml-*`, `mr-*`, `ms-*`, `me-*`, `m-*`, `mx-*`, `my-*`,
+`space-x-*`, `space-y-*`) on JSX elements in files that use Caustic. Zero resets (`m-0`, `mx-0`, `my-0`), auto alignment
+(`mt-auto`, `ms-auto`, `mx-auto`), negative optical or divider bleeds (`-mx-*`, `-mb-*`, `-mt-*`, `-mr-*`, `-ms-*`), and
+symmetric divider bands (`border-t` paired with matching `pt-X` and `mt-X` on the same element) pass.
+
+**Why.** Sibling spacing belongs to the parent container's flex or grid `gap-*` so every child stays reusable across
+layouts and hierarchy steps stay consistent.
+
+**Fix.** Remove the margin or `space-*` class and set `gap-*` on the enclosing flex or grid container (for example
+`flex flex-col gap-16` or `grid gap-24`).
+
+<a id="layout-card-in-card"></a>
+## layout-card-in-card
+<!-- rule:layout-card-in-card -->
+
+Severity: `error`.
+
+**Catches** a `<Card>` or `<WellCard>` nested anywhere inside another `<Card>` or `<WellCard>` ancestor in JSX.
+
+**Why.** Stacking framed surfaces inside framed surfaces creates visual clutter ("card soup"), shrinks usable content
+width, and breaks the boundary escalation order (Space, then Surface, then 1px Hairline).
+
+**Fix.** Separate groups inside a card with spacing (`gap-16` or `gap-24`) or a symmetric 1px hairline divider
+(`border-t border-border-subtle pt-24`), or place sibling cards side by side inside a recessed tray
+(`bg-bg-sunken border border-border-subtle p-4 gap-4`) instead of nesting one card inside another.
+
+<a id="typo-semibold-banned"></a>
+## typo-semibold-banned
+<!-- rule:typo-semibold-banned -->
+
+Severity: `warning`.
+
+**Catches** `font-semibold` in class strings.
+
+**Why.** Caustic establishes typographic hierarchy through type scale, measure, and four-tier ink contrast using only
+regular (`400`, `font-normal`) and medium (`500`, `font-medium`) weights. Heavy weights crowd headings and controls.
+
+**Fix.** Replace `font-semibold` with `font-medium` (500) for control labels, table headers, and small subheadings, or
+`font-normal` (400) for display titles, section headings, body copy, and stats.
+
+<a id="typo-raw-measure"></a>
+## typo-raw-measure
+<!-- rule:typo-raw-measure -->
+
+Severity: `warning`.
+
+**Catches** raw character-width arbitrary measures such as `max-w-[45ch]`, `max-w-[60ch]`, or `max-w-[65ch]`.
+
+**Why.** Ad-hoc `ch` widths drift across screens and break shared reading line lengths.
+
+**Fix.** Use one of the semantic measure tokens: `max-w-measure-narrow` (45ch), `max-w-measure-body` (60ch), or
+`max-w-measure-prose` (68ch).
+
+<a id="geometry-depth-double"></a>
+## geometry-depth-double
+<!-- rule:geometry-depth-double -->
+
+Severity: `error`.
+
+**Catches** a resting hairline edge (`shadow-edge` or `shadow-edge-strong`) coexisting with a floating elevation shadow
+(`shadow-sm`, `shadow-md`, or `shadow-lg`) in the same unprefixed state on a JSX element. State-prefixed combinations
+(such as `shadow-edge hover:shadow-md`) and mutually exclusive conditional branches pass.
+
+**Why.** Every surface carries at most one depth cue per state: a hairline edge for resting surfaces, or one elevation
+shadow for floating layers. Combining both produces muddy double outlines.
+
+**Fix.** Keep `shadow-edge` (or `shadow-edge-strong`) for resting surfaces, or use a single floating shadow
+(`shadow-sm`, `shadow-md`, or `shadow-lg`) for elevated overlays, never both in the same state.
+
 <a id="motion-literal"></a>
 ## motion-literal
 <!-- rule:motion-literal -->

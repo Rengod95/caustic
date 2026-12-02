@@ -3,10 +3,10 @@ import { Slot, Slottable } from '@radix-ui/react-slot';
 import { LoaderCircle } from '../../icons/index.ts';
 import type { ComponentProps, ReactNode, JSX } from 'react';
 import { cn } from '../../lib/cn.ts';
-import type { Radius, Size, Tone, Variant } from '../../lib/common-props.ts';
+import type { Radius, Size, Tone } from '../../lib/common-props.ts';
 import { TONES } from '../../lib/common-props.ts';
 import { scopedTone, useToneScope } from '../../lib/tone-scope.ts';
-import { buttonFrameVariants, buttonVariants } from './button.variants.ts';
+import { buttonFrameVariants, buttonVariants, type ButtonVariant } from './button.variants.ts';
 
 /** Narrows a scope tone (1.0 union) to a 2.0 tone; accent and agent read as neutral. */
 const tone2 = (t: Tone | undefined): Tone | undefined =>
@@ -15,13 +15,13 @@ const tone2 = (t: Tone | undefined): Tone | undefined =>
 export interface ButtonProps extends Omit<ComponentProps<'button'>, 'children'> {
   /** Status colour. Emphasis is the variant: solid neutral is the ink (primary) button. */
   tone?: Tone;
-  /** Emphasis: solid (default), subtle, soft, outline or ghost. */
-  variant?: Variant;
-  /** Corner radius; unset keeps the size radius (xs sm, the others md). */
+  /** Emphasis: solid (default), soft or ghost. */
+  variant?: ButtonVariant;
+  /** Corner radius; defaults to full (pill). */
   radius?: Radius;
-  /** Control height 24, 28, 32 or 40. */
+  /** Control height 28, 32, 36 or 40. */
   size?: Exclude<Size, 'xl'>;
-  /** Takes the height of the Input of the same size name (32, 36, 40, 44) for a button beside a field; off keeps the control height. */
+  /** Kept for compatibility; default heights already match the Input field scale (28, 32, 36, 40). */
   fieldHeight?: boolean;
   /** Shows a spinner, sets aria-busy and blocks activation. */
   loading?: boolean;
@@ -49,9 +49,9 @@ export function Button({
   ...props
 }: ButtonProps): JSX.Element {
   // Inside a coloured container (Alert) a button without its own tone takes the container's tone (lib/tone-scope.ts).
-  const scoped = scopedTone(useToneScope(), toneProp, variantProp, 'soft');
+  const scoped = scopedTone<ButtonVariant>(useToneScope(), toneProp, variantProp, 'soft');
   const tone: Tone = tone2(scoped.tone) ?? 'neutral';
-  const variant: Variant = scoped.variant ?? 'solid';
+  const variant: ButtonVariant = scoped.variant ?? 'solid';
   const Comp = asChild ? Slot : 'button';
   const inert = disabled || loading;
   return (

@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-// Everything the docs read: the routing catalog (components, categories, usage), fixtures (lazy) and the navigation model.
+// Everything the docs read: the routing catalog (components, functional taxonomy, usage), fixtures (lazy) and the navigation model.
 // The catalog is the generated packages/catalog/dist/catalog.json, read here as plain data.
 import catalogJson from '../../../packages/catalog/dist/catalog.json';
 import type {
@@ -91,54 +91,235 @@ if (!isCatalog(raw))
   );
 export const catalog: Catalog = raw;
 
-// ───────────────────────── Components
+// ───────────────────────── Public Filtering & Functional Taxonomy
 
 export const components: Record<string, CatalogComponent> = catalog.components;
 
-const entries = Object.values(components).toSorted((a, b) =>
-  a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
-);
-export const componentIds: string[] = entries.map((e) => e.id);
-export const categoryNames: string[] = [...new Set(entries.map((e) => e.category))];
+/** Canvas & Design-Editor / Token-Audit components excluded from the public SaaS + Agentic docs catalog. */
+const EXCLUDED_TOKEN_AUDIT_IDS: ReadonlySet<string> = new Set([
+  'color-tile',
+  'alias-chain',
+  'token-diff',
+  'change-detail',
+  'policy-findings',
+  'reading-order',
+]);
 
-const categoryGroup: Record<string, string> = {
-  primitive: 'Components',
-  form: 'Forms',
-  overlay: 'Overlays',
-  navigation: 'Navigation',
-  data: 'Data & feedback',
-  card: 'Cards',
-  list: 'Lists',
-  agent: 'Agent',
-  canvas: 'Canvas',
-  inspector: 'Inspector',
-  structure: 'Structure & tokens',
-};
-const groupOrder: string[] = [
-  'Components',
-  'Cards',
-  'Lists',
-  'Forms',
-  'Overlays',
-  'Navigation',
-  'Data & feedback',
-  'Agent',
-  'Canvas',
-  'Inspector',
-  'Structure & tokens',
-];
+/** General SaaS numeric inputs that stay public even though their catalog category is inspector. */
+const KEEP_INSPECTOR_IDS: ReadonlySet<string> = new Set(['number-field', 'number-stepper']);
 
-/** Nav group of a component: its catalog category. */
-export function groupOf(entry: CatalogComponent): string {
-  return categoryGroup[entry.category] ?? 'Components';
+export function isExcludedPublicComponent(entry: CatalogComponent): boolean {
+  if (EXCLUDED_TOKEN_AUDIT_IDS.has(entry.id)) return true;
+  if (entry.category === 'canvas') return true;
+  if (entry.category === 'inspector' && !KEEP_INSPECTOR_IDS.has(entry.id)) return true;
+  return false;
 }
 
-export const componentGroups: { title: string; items: CatalogComponent[] }[] = groupOrder
-  .map((title) => ({
-    title,
-    items: entries.filter((e) => groupOf(e) === title),
-  }))
-  .filter((g) => g.items.length > 0);
+const allEntries = Object.values(components).toSorted((a, b) =>
+  a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
+);
+const publicEntries = allEntries.filter((e) => !isExcludedPublicComponent(e));
+const publicIdSet: ReadonlySet<string> = new Set(publicEntries.map((e) => e.id));
+
+export function isPublicComponent(id: string): boolean {
+  return publicIdSet.has(id);
+}
+
+export interface ComponentGroup {
+  id: string;
+  title: string;
+  section: 'core' | 'agent';
+  items: CatalogComponent[];
+}
+
+interface TaxonomyDef {
+  id: string;
+  title: string;
+  section: 'core' | 'agent';
+  ids: readonly string[];
+}
+
+const TAXONOMY_DEFS: readonly TaxonomyDef[] = [
+  {
+    id: 'actions',
+    title: 'Actions',
+    section: 'core',
+    ids: ['button', 'icon-button', 'button-group', 'toggle-group', 'copy-line'],
+  },
+  {
+    id: 'text-fields',
+    title: 'Text & Fields',
+    section: 'core',
+    ids: ['field', 'input', 'textarea', 'number-field', 'number-stepper', 'otp-input', 'tag-input'],
+  },
+  {
+    id: 'controls-choices',
+    title: 'Controls & Choices',
+    section: 'core',
+    ids: [
+      'checkbox',
+      'radio-group',
+      'switch',
+      'segmented-control',
+      'slider',
+      'choice-group',
+      'choice-tiles',
+    ],
+  },
+  {
+    id: 'pickers-files',
+    title: 'Pickers & Files',
+    section: 'core',
+    ids: ['select', 'combobox', 'picker-trigger', 'date-picker', 'calendar', 'file-upload'],
+  },
+  {
+    id: 'surfaces-cards',
+    title: 'Surfaces & Cards',
+    section: 'core',
+    ids: ['card', 'well-card', 'app-tile', 'accordion'],
+  },
+  {
+    id: 'layout-chrome',
+    title: 'Layout & Chrome',
+    section: 'core',
+    ids: [
+      'screen-header',
+      'section-header',
+      'caption',
+      'separator',
+      'scroll-area',
+      'side-panel',
+      'resize-handle',
+    ],
+  },
+  {
+    id: 'layout-primitives',
+    title: 'Layout Primitives',
+    section: 'core',
+    ids: [
+      'page-container',
+      'split-layout',
+      'bento-grid',
+      'auto-grid',
+      'resizable-split',
+      'scroll-rail',
+      'cover',
+      'aspect-frame',
+      'masonry-grid',
+      'overflow-cluster',
+      'switcher',
+    ],
+  },
+  {
+    id: 'app-shells',
+    title: 'App & Workspace Shells',
+    section: 'core',
+    ids: ['app-shell'],
+  },
+  {
+    id: 'lists-data',
+    title: 'Lists & Data',
+    section: 'core',
+    ids: ['table', 'list', 'list-row-button', 'list-description', 'settings-list', 'timeline'],
+  },
+  {
+    id: 'navigation',
+    title: 'Navigation',
+    section: 'core',
+    ids: ['tabs', 'breadcrumb', 'pagination', 'stepper', 'nav-list', 'list-navigation'],
+  },
+  {
+    id: 'overlays',
+    title: 'Overlays',
+    section: 'core',
+    ids: ['dialog', 'sheet', 'popover', 'menu', 'tooltip', 'command-palette'],
+  },
+  {
+    id: 'status-display',
+    title: 'Status & Display',
+    section: 'core',
+    ids: ['badge', 'chip', 'avatar', 'kbd', 'shimmer-text'],
+  },
+  {
+    id: 'feedback-loading',
+    title: 'Feedback & Loading',
+    section: 'core',
+    ids: ['alert', 'toast', 'progress', 'loading-indicator', 'skeleton', 'empty-state'],
+  },
+  {
+    id: 'agent-ui',
+    title: 'Agent UI',
+    section: 'agent',
+    ids: [
+      'message',
+      'composer',
+      'thinking',
+      'tool-call',
+      'agent-request',
+      'activity-tree',
+      'code-diff',
+      'context-analytics',
+      'system-row',
+    ],
+  },
+];
+
+const idToGroupDef = new Map<string, TaxonomyDef>();
+for (const def of TAXONOMY_DEFS) {
+  for (const id of def.ids) idToGroupDef.set(id, def);
+}
+
+/** Functional nav group title of a component. */
+export function groupOf(entry: CatalogComponent): string {
+  return idToGroupDef.get(entry.id)?.title ?? 'Other';
+}
+
+export function isAgentComponent(entry: CatalogComponent): boolean {
+  return idToGroupDef.get(entry.id)?.section === 'agent';
+}
+
+const LAYOUT_GROUP_IDS: ReadonlySet<string> = new Set([
+  'layout-primitives',
+  'app-shells',
+]);
+
+/** Whether a catalog entry belongs to the Layout & Shells taxonomy groups. */
+export function isLayoutComponent(entry: CatalogComponent): boolean {
+  return LAYOUT_GROUP_IDS.has(idToGroupDef.get(entry.id)?.id ?? '');
+}
+
+const placed = new Set<string>();
+const builtGroups: ComponentGroup[] = [];
+
+for (const def of TAXONOMY_DEFS) {
+  const items: CatalogComponent[] = [];
+  for (const id of def.ids) {
+    const entry = components[id];
+    if (entry && isPublicComponent(id) && !placed.has(id)) {
+      items.push(entry);
+      placed.add(id);
+    }
+  }
+  if (items.length > 0) {
+    builtGroups.push({ id: def.id, title: def.title, section: def.section, items });
+  }
+}
+
+const unplaced = publicEntries.filter((e) => !placed.has(e.id));
+if (unplaced.length > 0) {
+  builtGroups.push({ id: 'other', title: 'Other', section: 'core', items: unplaced });
+}
+
+export const componentGroups: ComponentGroup[] = builtGroups;
+export const coreComponentGroups: ComponentGroup[] = componentGroups.filter(
+  (g) => g.section === 'core',
+);
+export const agentComponentGroup: ComponentGroup | undefined = componentGroups.find(
+  (g) => g.section === 'agent',
+);
+export const publicComponentOrder: CatalogComponent[] = componentGroups.flatMap((g) => g.items);
+export const componentIds: string[] = publicComponentOrder.map((e) => e.id);
+export const categoryNames: string[] = coreComponentGroups.map((g) => g.title);
 
 // ───────────────────────── Fixtures (lazy)
 

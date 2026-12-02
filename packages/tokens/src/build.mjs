@@ -104,23 +104,26 @@ for (const name of Object.keys(T.themes.light))
 for (const name of Object.keys(T.themes.dark))
   if (!(name in T.themes.light)) throw new Error(`light is missing ${name}`);
 
-/* ── Step order (FOUNDATION.md, Primitive): the lighter the shade, the smaller the number. Gray and every hue must fall
-   in lightness strictly as the step rises, so `<name>-<next>` is always darker than `<name>-<step>`. */
+/* ── Step order (FOUNDATION.md, Primitive): hues and gray-light fall in lightness as step rises (desc);
+   gray-dark rises in lightness as step rises (asc) so both neutral scales run from background (50) to ink (950). */
 const rampOrderErrors = [];
-const rampOrder = (name, steps) => {
+const rampOrder = (name, steps, dir = 'desc') => {
   const sorted = Object.entries(steps)
     .map(([s, L]) => [Number(s), L])
     .toSorted((a, b) => a[0] - b[0]);
   for (let i = 1; i < sorted.length; i++) {
     const [s0, L0] = sorted[i - 1],
       [s1, L1] = sorted[i];
-    if (L1 >= L0)
+    if (dir === 'desc' && L1 >= L0)
       rampOrderErrors.push(`${name}-${s1} (L ${L1}) is not darker than ${name}-${s0} (L ${L0})`);
+    if (dir === 'asc' && L1 <= L0)
+      rampOrderErrors.push(`${name}-${s1} (L ${L1}) is not lighter than ${name}-${s0} (L ${L0})`);
   }
 };
 for (const [name, [, steps]] of Object.entries(T.hues))
-  rampOrder(name, Object.fromEntries(Object.entries(steps).map(([s, [L]]) => [s, L])));
-rampOrder('gray', T.gray);
+  rampOrder(name, Object.fromEntries(Object.entries(steps).map(([s, [L]]) => [s, L])), 'desc');
+rampOrder('gray-light', T.grayLight, 'desc');
+rampOrder('gray-dark', T.grayDark, 'asc');
 if (rampOrderErrors.length) {
   for (const e of rampOrderErrors) console.error(`ramp order: ${e}`);
   console.error(
@@ -264,7 +267,7 @@ root.push(
 root.push('', '  /* primitives: gray, hues and alpha (theme-free) */');
 for (const [name, c] of Object.entries(T.primitives)) root.push(v(name, oklch(c)));
 for (const a of T.alphaSteps) {
-  root.push(v(`black-a${a}`, oklch(a === 50 ? [0, 0, 0] : T.primitives['gray-900'], a / 100)));
+  root.push(v(`black-a${a}`, oklch(a === 50 ? [0, 0, 0] : T.primitives['gray-light-950'], a / 100)));
   root.push(v(`white-a${a}`, oklch([1, 0, 0], a / 100)));
 }
 const SPECTRUM = ['purple', 'cobalt', 'teal'];
@@ -306,6 +309,8 @@ for (const [k, px] of Object.entries(T.size['field-compact']))
 for (const [k, px] of Object.entries(T.size.component)) root.push(v(`size-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.size.icon)) root.push(v(`icon-${k}`, `${px}px`));
 for (const [k, px] of Object.entries(T.size.row)) root.push(v(`row-${k}`, `${px}px`));
+for (const [k, px] of Object.entries(T.size['row-compact']))
+  root.push(v(`row-compact-${k}`, `${px}px`));
 root.push(v('hit-min', `${T.size['hit-min']}px`));
 root.push('', '  /* typography */');
 for (const [k, f] of Object.entries(T.font)) root.push(v(`font-${k}`, f));
@@ -313,6 +318,9 @@ for (const [k, [fam, sz, lh, w, tr]] of Object.entries(T.type)) {
   root.push(v(`text-${k}`, `${w} ${sz}px/${lh}px var(--${P}-font-${fam})`));
   root.push(v(`text-${k}-tracking`, `${tr}em`));
 }
+for (const [k, tr] of Object.entries(T.tracking)) root.push(v(`tracking-${k}`, `${tr}em`));
+for (const [k, ch] of Object.entries(T.measure)) root.push(v(`measure-${k}`, ch));
+for (const [k, rem] of Object.entries(T.pageWidth)) root.push(v(`page-${k}`, rem));
 root.push('', '  /* blur, motion, opacity, z */');
 for (const [k, px] of Object.entries(T.blur)) root.push(v(`blur-${k}`, `${px}px`));
 for (const [k, ms] of Object.entries(T.motion.duration)) root.push(v(`duration-${k}`, `${ms}ms`));
@@ -324,6 +332,8 @@ for (const [k, px] of Object.entries(T.motion.shift)) root.push(v(`shift-${k}`, 
 root.push(v('stagger', `${T.motion.stagger.step}ms`));
 for (const [k, o] of Object.entries(T.opacity)) root.push(v(`opacity-${k}`, o));
 for (const [k, n] of Object.entries(T.z)) root.push(v(`z-${k}`, n));
+root.push('', '  /* shell */');
+for (const [k, px] of Object.entries(T.shell)) root.push(v(`shell-${k}`, `${px}px`));
 root.push('', '  /* studio shell */');
 for (const [k, px] of Object.entries(T.studio)) root.push(v(`studio-${k}`, `${px}px`));
 
@@ -366,7 +376,7 @@ const themeBlock = (theme) => {
 // 0.57 x the squircle's corner size stays within 0.012 x that size of the superellipse (0.17px at the 12px token,
 // measured in WKWebView against Chrome corner-shape). Tokens in that browser are
 // therefore scaled by 1.2 x 0.57 = 0.684; with the nominal radius the arc was up to 0.12 x too round.
-const CORNER_SCALE = 1.2;
+const CORNER_SCALE = 1.65;
 const CORNER_SCALE_FALLBACK = +(CORNER_SCALE * 0.57).toFixed(3);
 const cornerScaled = [
   ...Object.entries(T.radius)
@@ -423,6 +433,23 @@ const SURFACE_RULE = Object.entries(UNDER)
   })
   .join('\n');
 
+/* Responsive compact heading scale (tokens.mjs breakpoint.compact): top 4 large roles step down one tier. */
+const compactTypeDecls = [
+  ['title-lg', 'title'],
+  ['stat', 'title-lg'],
+  ['display', 'stat'],
+  ['display-lg', 'display'],
+]
+  .flatMap(([role, target]) => {
+    const [fam, sz, lh, w] = T.type[target];
+    return [
+      `    --${P}-text-${role}: ${w} ${sz}px/${lh}px var(--${P}-font-${fam});`,
+      `    --text-${role}: ${sz}px;`,
+      `    --text-${role}--line-height: ${lh}px;`,
+    ];
+  })
+  .join('\n');
+
 const css = `/* ${T.meta.name} foundation ${T.meta.version} — tokens. Generated; edit packages/tokens/src/tokens.mjs, then run pnpm tokens. */
 @property --${P}-spin { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 @property --${P}-progress { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
@@ -468,6 +495,9 @@ ${Object.entries(T.size['control-compact'])
 ${Object.entries(T.size['field-compact'])
   .map(([k, px]) => v(`field-${k}`, `${px}px`))
   .join('\n')}
+${Object.entries(T.size['row-compact'])
+  .map(([k, px]) => v(`row-${k}`, `${px}px`))
+  .join('\n')}
 }
 
 /* Desktop density: fields take the control scale (tokens.mjs densityDesktop). */
@@ -480,15 +510,31 @@ ${Object.entries(T.densityDesktop.component)
   .join('\n')}
 }
 
+/* Responsive compact heading scale (tokens.mjs breakpoint.compact): large roles step down one tier. */
+@media (max-width: ${T.breakpoint.compact}px) {
+  :root {
+${compactTypeDecls}
+  }
+}
+
 /* Korean tracking (tokens.mjs hangul). Attribute selectors, so only the elements that carry lang declare these:
    the Korean block on a ko root or subtree, the Latin block on any other lang subtree (an en island inside a ko page).
    Both the --cs- tracking and its Tailwind twin are re-declared, because a custom property inherits its resolved value. */
 :where([lang|="${T.hangul.lang}"]) {
 ${trackingDecls(hangulTracking)}
+${Object.keys(T.tracking)
+  .flatMap((k) => [v(`tracking-${k}`, '0em'), `  --tracking-${k}: var(--${P}-tracking-${k});`])
+  .join('\n')}
 ${weightDecls(hangulWeight)}
 }
 :where([lang]:not([lang|="${T.hangul.lang}"])) {
 ${trackingDecls(([, , , , tr]) => tr)}
+${Object.entries(T.tracking)
+  .flatMap(([k, tr]) => [
+    v(`tracking-${k}`, `${tr}em`),
+    `  --tracking-${k}: var(--${P}-tracking-${k});`,
+  ])
+  .join('\n')}
 ${weightDecls(([, , , w]) => w)}
 }
 
@@ -575,6 +621,24 @@ core.typography = Object.fromEntries(
     },
   ]),
 );
+core.measure = Object.fromEntries(
+  Object.entries(T.measure).map(([k, ch]) => [
+    k,
+    { $type: 'dimension', $value: { value: Number.parseFloat(ch), unit: 'ch' } },
+  ]),
+);
+core.pageWidth = Object.fromEntries(
+  Object.entries(T.pageWidth).map(([k, rem]) => [
+    k,
+    { $type: 'dimension', $value: { value: Number.parseFloat(rem), unit: 'rem' } },
+  ]),
+);
+core.shell = Object.fromEntries(
+  Object.entries(T.shell).map(([k, px]) => [
+    k,
+    { $type: 'dimension', $value: { value: px, unit: 'px' } },
+  ]),
+);
 core.duration = Object.fromEntries(
   Object.entries(T.motion.duration).map(([k, ms]) => [
     k,
@@ -644,11 +708,14 @@ const emit = (name, text) => {
   const {
     meta,
     gray,
+    grayLight,
+    grayDark,
     hues,
     primitives,
     semantic: semanticPairs,
     themes,
     space,
+    spaceCanonical,
     spaceSemantic,
     stroke,
     inset,
@@ -659,12 +726,16 @@ const emit = (name, text) => {
     fontFaces,
     hangul,
     type,
+    tracking,
+    measure,
+    pageWidth,
     elevation,
     blur,
     motion,
     opacity,
     z,
     breakpoint,
+    shell,
     studio,
   } = T;
   const resolved = {};
@@ -687,6 +758,8 @@ const emit = (name, text) => {
     ),
     meta,
     gray,
+    grayLight,
+    grayDark,
     hues,
     primitives,
     primitiveHex,
@@ -694,6 +767,7 @@ const emit = (name, text) => {
     themes,
     resolved,
     space,
+    spaceCanonical,
     spaceSemantic,
     stroke,
     inset,
@@ -704,12 +778,16 @@ const emit = (name, text) => {
     fontFaces,
     hangul,
     type,
+    tracking,
+    measure,
+    pageWidth,
     elevation,
     blur,
     motion,
     opacity,
     z,
     breakpoint,
+    shell,
     studio,
   };
   emit('tokens.js', `window.CS_TOKENS = ${JSON.stringify(source)};\n`);
@@ -792,7 +870,15 @@ function tailwindTheme() {
   L.push('', '  /* spacing: 1px multiplier (names are pixels) + named tokens */');
   add('spacing', '1px');
   for (const k of Object.keys(T.spaceSemantic)) add(`spacing-${k}`, `var(--${P}-${k})`);
+  // Friction-free semantic spacing aliases: gap-xs…gap-5xl and p-card, p-panel, py-section, py-section-lg, px-page.
+  for (const k of Object.keys(T.spaceSemantic)) {
+    if (k.startsWith('gap-')) add(`spacing-${k.slice(4)}`, `var(--${P}-${k})`);
+    else if (k.startsWith('pad-') && !k.startsWith('pad-control-'))
+      add(`spacing-${k.slice(4)}`, `var(--${P}-${k})`);
+  }
   for (const k of Object.keys(T.size.row)) add(`spacing-row-${k}`, `var(--${P}-row-${k})`);
+  for (const k of Object.keys(T.size['row-compact']))
+    add(`spacing-row-compact-${k}`, `var(--${P}-row-compact-${k})`);
   for (const [k] of Object.entries(T.inset)) {
     add(`spacing-inset-${k}-x`, `var(--${P}-inset-${k}-x)`);
     add(`spacing-inset-${k}-y`, `var(--${P}-inset-${k}-y)`);
@@ -807,6 +893,7 @@ function tailwindTheme() {
   for (const k of Object.keys(T.size.icon)) add(`spacing-icon-${k}`, `var(--${P}-icon-${k})`);
   for (const k of Object.keys(T.size.component)) add(`spacing-${k}`, `var(--${P}-size-${k})`);
   add('spacing-hit', `var(--${P}-hit-min)`);
+  for (const k of Object.keys(T.shell)) add(`spacing-shell-${k}`, `var(--${P}-shell-${k})`);
   for (const k of Object.keys(T.studio))
     if (!k.includes('radius')) add(`spacing-studio-${k}`, `var(--${P}-studio-${k})`);
   L.push('', '  /* typography */');
@@ -817,6 +904,9 @@ function tailwindTheme() {
     add(`text-${k}--letter-spacing`, `var(--${P}-text-${k}-tracking)`);
     add(`text-${k}--font-weight`, `${w}`);
   }
+  for (const k of Object.keys(T.tracking)) add(`tracking-${k}`, `var(--${P}-tracking-${k})`);
+  for (const k of Object.keys(T.measure)) add(`container-measure-${k}`, `var(--${P}-measure-${k})`);
+  for (const k of Object.keys(T.pageWidth)) add(`container-page-${k}`, `var(--${P}-page-${k})`);
   L.push('', '  /* depth, blur, motion */');
   for (const k of Object.keys(T.elevation.light)) add(`shadow-${k}`, `var(--${P}-elevation-${k})`);
   add('shadow-focus', `var(--${P}-focus)`);
@@ -1042,7 +1132,7 @@ function allowlist() {
     durations: Object.values(T.motion.duration),
     durationNames: [...UI_DURATIONS, ...Object.keys(T.motion.spring)],
     zIndex: Object.values(T.z),
-    opacity: [0, 100, Math.round(T.opacity.disabled * 100), Math.round(T.opacity.muted * 100)],
+    opacity: [0, 100, ...Object.values(T.opacity).map((o) => Math.round(o * 100))],
     fontWeights: ['normal', 'medium', 'semibold'],
     arbitraryPx: ['0.5px', '1px', '1.5px', '2px'],
     semanticColors: Object.keys(T.themes.light).map(kebab),

@@ -2,14 +2,17 @@
 //   pnpm -s test:check
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from '../../src/args.ts';
 import {
-  REGISTRY_COMMANDS,
+  AUTH_COMMANDS,
   INIT_FLAGS,
+  REGISTRY_COMMANDS,
+  authCommand,
   initProject,
   registryCommand,
 } from '../../src/registry/commands.ts';
@@ -85,6 +88,12 @@ async function run(argv: string[]): Promise<{ code: number; out: string }> {
       const p = parseArgs(rest, ['json', 'force', ...INIT_FLAGS.bools], [...INIT_FLAGS.values]);
       await initProject(p, String(p.flags.cwd));
       return { code: 0, out: '' };
+    }
+    if (name === 'login' || name === 'logout') {
+      const spec = AUTH_COMMANDS[name];
+      const p = parseArgs(rest, ['json', ...spec.bools], [...spec.values]);
+      const code = authCommand(name, p);
+      return { code, out: chunks.join('') };
     }
     if (name !== 'add' && name !== 'diff' && name !== 'update')
       throw new Error(`unknown command ${name}`);
@@ -313,4 +322,124 @@ void describe('add from the built registry', () => {
       }
     },
   );
+});
+
+void describe('authenticated Pro registry (login / add pro/* / logout)', () => {
+  void it('authenticates with Bearer token and resolves Pro + Core dependencies', async () => {
+    const coreDir = tmp();
+    const proDir = tmp();
+    const app = tmp();
+    const authDir = tmp();
+    const authFile = join(authDir, 'auth.json');
+    const prevAuthFile = process.env.CAUSTIC_AUTH_FILE;
+    const prevKey = process.env.CAUSTIC_LICENSE_KEY;
+    const prevProReg = process.env.CAUSTIC_PRO_REGISTRY;
+    delete process.env.CAUSTIC_LICENSE_KEY;
+    delete process.env.CAUSTIC_PRO_REGISTRY;
+    process.env.CAUSTIC_AUTH_FILE = authFile;
+
+    writeRegistry(coreDir, [
+      item('button', { 'components/button/button.tsx': 'export const Button = () => null;\n' }),
+      item('styles', { 'styles.css': '@import "tailwindcss";\n' }),
+    ]);
+    writeRegistry(proDir, [
+      item('_internal', { 'blocks/_internal/cn.ts': 'export const cn = () => "";\n' }),
+      item(
+        'pro-billing',
+        {
+          'blocks/pro-billing/pro-billing.tsx':
+            "import { cn } from '../../_internal/cn.ts';\nexport const ProBilling = () => cn();\n",
+        },
+        ['_internal', 'button'],
+      ),
+    ]);
+
+    const expectedToken = 'test_pro_key_1234';
+    const server = createServer((req, res) => {
+      if (req.headers.authorization !== `Bearer ${expectedToken}`) {
+        res.statusCode = 401;
+        res.setHeader('content-type', 'application/json');
+        res.end(JSON.stringify({ error: 'Unauthorized' }));
+        return;
+      }
+      const name = (req.url ?? '/index.json').replace(/^\//, '');
+      const file = join(proDir, name);
+      if (!existsSync(file)) {
+        res.statusCode = 404;
+        res.end('{}');
+        return;
+      }
+      res.statusCode = 200;
+      res.setHeader('content-type', 'application/json');
+      res.end(readFileSync(file, 'utf8'));
+    });
+
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
+    const address = server.address();
+    const port = typeof address === 'object' && address !== null ? address.port : 0;
+    const proUrl = `http://127.0.0.1:${port}`;
+
+    try {
+      writeFileSync(join(app, 'package.json'), '{}');
+      await run(['init', '--cwd', app, '--registry', coreDir]);
+
+      // 1. Unauthenticated Pro add fails cleanly
+      process.env.CAUSTIC_PRO_REGISTRY = proUrl;
+      const errWrite = process.stderr.write.bind(process.stderr);
+      const errs: string[] = [];
+      process.stderr.write = (chunk: string | Uint8Array) => {
+        errs.push(String(chunk));
+        return true;
+      };
+      let unauthCode = 0;
+      try {
+        unauthCode = (await run(['add', 'pro/pro-billing', '--cwd', app])).code;
+      } finally {
+        process.stderr.write = errWrite;
+      }
+      assert.equal(unauthCode, 2);
+      assert.match(errs.join(''), /401/);
+
+      // 2. Login stores masked token + proRegistry
+      delete process.env.CAUSTIC_PRO_REGISTRY;
+      const loginOut = await run(['login', expectedToken, '--registry', proUrl]);
+      assert.equal(loginOut.code, 0);
+      assert.ok(existsSync(authFile));
+      assert.doesNotMatch(loginOut.out, new RegExp(expectedToken));
+      assert.match(loginOut.out, /1234/);
+
+      // 3. Authenticated add pro/pro-billing installs Pro block, Pro _internal, and Core button
+      const addRes = await run(['add', 'pro/pro-billing', '--cwd', app, '--json']);
+      assert.equal(addRes.code, 0);
+      const parsed = JSON.parse(addRes.out);
+      assert.ok(parsed.items.includes('pro/pro-billing'));
+      assert.ok(parsed.items.includes('pro/_internal'));
+      assert.ok(parsed.items.includes('button'));
+      assert.ok(existsSync(join(app, 'caustic/blocks/pro-billing/pro-billing.tsx')));
+      assert.ok(existsSync(join(app, 'caustic/blocks/_internal/cn.ts')));
+      assert.ok(existsSync(join(app, 'caustic/components/button/button.tsx')));
+
+      // 4. diff matches across both Pro and Core items
+      const diffRes = await run(['diff', '--cwd', app]);
+      assert.equal(diffRes.code, 0);
+      assert.match(diffRes.out, /the app matches the registry/);
+
+      // 5. Logout deletes credentials
+      const logoutRes = await run(['logout']);
+      assert.equal(logoutRes.code, 0);
+      assert.ok(!existsSync(authFile));
+    } finally {
+      server.close();
+      if (prevAuthFile === undefined) delete process.env.CAUSTIC_AUTH_FILE;
+      else process.env.CAUSTIC_AUTH_FILE = prevAuthFile;
+      if (prevKey === undefined) delete process.env.CAUSTIC_LICENSE_KEY;
+      else process.env.CAUSTIC_LICENSE_KEY = prevKey;
+      if (prevProReg === undefined) delete process.env.CAUSTIC_PRO_REGISTRY;
+      else process.env.CAUSTIC_PRO_REGISTRY = prevProReg;
+      rmSync(coreDir, { recursive: true, force: true });
+      rmSync(proDir, { recursive: true, force: true });
+      rmSync(app, { recursive: true, force: true });
+      rmSync(authDir, { recursive: true, force: true });
+    }
+  });
 });
