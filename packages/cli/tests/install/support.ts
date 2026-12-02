@@ -92,9 +92,9 @@ function pinToStore(app: string, extra: Record<string, string> = {}) {
   });
 }
 
-/** Installs the dependencies of an app's package.json without the network (everything comes from the store). */
+/** Installs the dependencies of an app's package.json (strictly offline locally; prefers cache in CI if metadata is absent). */
 export const installOffline = (cwd: string, extra: string[] = []) =>
-  must('pnpm', ['install', '--offline', ...extra], cwd);
+  must('pnpm', ['install', process.env.CI ? '--prefer-offline' : '--offline', ...extra], cwd);
 
 const VITE_DEPS = [
   'react',

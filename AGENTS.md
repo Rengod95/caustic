@@ -4,7 +4,7 @@ Read `.github/CONTRIBUTING.md` first. It defines the roles, the component rules 
 
 ## Commands
 
-Node and pnpm versions come from `package.json` (`engines`, `packageManager`). The commands below are the canonical public ones; `just` aliases and `mise` are optional.
+Node and pnpm versions come from `package.json` (`engines`, `packageManager`). The commands below are the canonical public ones.
 
 - `pnpm install --frozen-lockfile`: install.
 - `pnpm typecheck`: TypeScript check.

@@ -15,7 +15,7 @@
 
 ## Verification checklist
 
-- [ ] Followed `.github/CONTRIBUTING.md`, `FOUNDATION.md`, and `PRINCIPLES.md`
+- [ ] Followed `.github/CONTRIBUTING.md`, `docs/FOUNDATION.md`, and `docs/PRINCIPLES.md`
 - [ ] `pnpm typecheck` and `pnpm lint:strict` pass
 - [ ] `pnpm tokens:check`, `pnpm icons:check`, `pnpm catalog:check`, `pnpm registry:check` pass
 - [ ] `pnpm check:static` and `pnpm test:check` pass

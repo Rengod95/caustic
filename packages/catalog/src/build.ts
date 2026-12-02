@@ -36,7 +36,7 @@ const root = join(pkgDir, '..', '..');
 const componentsDir = join(root, 'packages/react/src/components');
 const tokensDist = join(root, 'packages/tokens/dist');
 const principlesFile = join(root, 'packages/gateway/src/principles.json');
-const principlesDoc = join(root, 'PRINCIPLES.md');
+const principlesDoc = join(root, 'docs/PRINCIPLES.md');
 const distDir = join(pkgDir, 'dist');
 const EXAMPLE_MAX_LINES = 60;
 

@@ -9,7 +9,9 @@ import { hrefFor } from './router.ts';
 const internal: Record<string, string> = {
   'README.md': hrefFor.install,
   'PRINCIPLES.md': hrefFor.principles,
+  'docs/PRINCIPLES.md': hrefFor.principles,
   'FOUNDATION.md': hrefFor.designLanguage,
+  'docs/FOUNDATION.md': hrefFor.designLanguage,
   'CHANGELOG.md': hrefFor.changelog,
 };
 

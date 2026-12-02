@@ -1,8 +1,0 @@
-# Optional. package.json (engines, packageManager) is the canonical source for the Node and pnpm versions;
-# keep these in sync. The tools below are only a convenience for contributors who use mise.
-[tools]
-node = "24.19.0"
-pnpm = "11.19.0"
-gitleaks = "8.30.1"
-lefthook = "2.1.16"
-just = "1.58.0"

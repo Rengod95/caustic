@@ -168,8 +168,8 @@ Follow releases or start a conversation in [GitHub Discussions](https://github.c
 
 For engineering rules, contrast verification methods, motion curves, and contributor checks:
 
-- [Foundation (`FOUNDATION.md`)](./FOUNDATION.md) — color tokens, contrast methodology, spatial/typography/geometry rules, and page layout policies (`PL1`–`PL6`)
-- [Principles (`PRINCIPLES.md`)](./PRINCIPLES.md) — component selection matrix, composition archetypes, and contributor rules
+- [Foundation (`docs/FOUNDATION.md`)](./docs/FOUNDATION.md) — color tokens, contrast methodology, spatial/typography/geometry rules, and page layout policies (`PL1`–`PL6`)
+- [Principles (`docs/PRINCIPLES.md`)](./docs/PRINCIPLES.md) — component selection matrix, composition archetypes, and contributor rules
 - [Design Grammar (`DESIGN.md`)](./DESIGN.md) — compiled Design Grammar v2 reference
 - [Contributing (`CONTRIBUTING.md`)](./.github/CONTRIBUTING.md) — local setup, verification gates, and architecture roles
 - [Changelog (`CHANGELOG.md`)](./CHANGELOG.md) — release history and migration notes

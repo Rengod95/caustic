@@ -2,7 +2,7 @@
 
 Caustic is a general-purpose UI component library built with React, Tailwind 4, and Radix. This document is for people and coding agents who build product screens with Caustic, and they should read it first. Sections 1 through 6 cover how to find the components you need, choose among them, check their design, and assemble them. The rules for anyone creating or modifying Caustic components are collected separately in section 7.
 
-Value definitions (color, typography, spacing, radius, depth, motion) are in [FOUNDATION.md](FOUNDATION.md), and the procedure for writing component code is in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+Value definitions (color, typography, spacing, radius, depth, motion) are in [FOUNDATION.md](FOUNDATION.md), and the procedure for writing component code is in [CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 
 ## Where to start
 

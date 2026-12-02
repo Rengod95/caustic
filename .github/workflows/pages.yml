@@ -9,6 +9,7 @@ on:
       - "packages/icons/**"
       - "packages/tokens/**"
       - "packages/catalog/**"
+      - "docs/*.md"
       - "*.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

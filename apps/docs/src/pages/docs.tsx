@@ -1,6 +1,6 @@
 import type { ReactNode, JSX } from 'react';
-import principlesSource from '../../../../PRINCIPLES.md?raw';
-import foundationSource from '../../../../FOUNDATION.md?raw';
+import principlesSource from '../../../../docs/PRINCIPLES.md?raw';
+import foundationSource from '../../../../docs/FOUNDATION.md?raw';
 import readmeSource from '../../../../README.md?raw';
 import changelogSource from '../../../../CHANGELOG.md?raw';
 import registryIndex from '../../public/registry/index.json';
