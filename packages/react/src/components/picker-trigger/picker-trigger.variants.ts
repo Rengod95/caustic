@@ -26,8 +26,8 @@ export const pickerTriggerVariants: VariantFn<PickerTriggerVariantAxes> = cva(
   [
     // group: the dropdown chevron turns on data-state=open.
     'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none press transition-control',
-    // Invalid is the danger edge; invalid + focus (or open) keeps it and adds the outer focus ring. It is for an enabled trigger.
-    'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)] data-[invalid]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
+    // Invalid is the danger edge; invalid + focus (or open) keeps it and adds the soft focus halo. It is for an enabled trigger.
+    'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),0_0_0_3px_var(--cs-color-focus-field-halo)] data-[invalid]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),0_0_0_3px_var(--cs-color-focus-field-halo)]',
     // Disabled is a colour, not opacity: fill, text and edge from the disabled axis; the glyphs follow.
     'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
     'disabled:[&_[data-slot^=picker-trigger-]]:text-text-disabled',
@@ -37,9 +37,9 @@ export const pickerTriggerVariants: VariantFn<PickerTriggerVariantAxes> = cva(
       // bare: no face and no edge of its own; a wrapper that brings the field look (Select) takes it.
       variant: {
         outline:
-          'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:hover:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+          'bg-surface shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[var(--cs-focus-field)] hover:focus-visible:shadow-[var(--cs-focus-field)] data-[state=open]:shadow-[var(--cs-focus-field)] data-[state=open]:hover:shadow-[var(--cs-focus-field)]',
         ghost:
-          'bg-transparent shadow-none hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus',
+          'bg-transparent shadow-none hover:bg-fill-hover focus-visible:shadow-[var(--cs-focus-field)] data-[state=open]:shadow-[var(--cs-focus-field)]',
         bare: '',
       },
       size: {

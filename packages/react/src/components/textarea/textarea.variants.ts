@@ -26,7 +26,7 @@ export const textareaVariants: VariantFn<TextareaVariantAxes> = cva(
       variant: {
         outline: [
           fieldFaceClass.outline,
-          'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),var(--cs-focus)]',
+          'data-[readonly]:not-data-[disabled]:bg-bg-sunken data-[readonly]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] data-[readonly]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle),0_0_0_3px_var(--cs-color-focus-field-halo)]',
         ],
         // ghost: no face and no edge until hover; focus adds the ring.
         ghost: `${fieldFaceClass.ghost} hover:bg-fill-hover`,

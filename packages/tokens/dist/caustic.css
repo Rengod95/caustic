@@ -491,6 +491,8 @@
   --cs-color-text-inverse-secondary: oklch(1 0 0 / 0.75);
   --cs-color-fill-inverse: oklch(1 0 0 / 0.15);
   --cs-color-track-off: oklch(0.87 0 0);
+  --cs-color-track-surface: oklch(0.94 0 0);
+  --cs-color-track-thumb: oklch(1 0 0);
   --cs-color-border-subtle: oklch(0.18 0 0 / 0.05);
   --cs-color-border: oklch(0.18 0 0 / 0.08);
   --cs-color-border-strong: oklch(0.18 0 0 / 0.13);
@@ -498,6 +500,8 @@
   --cs-color-fill-pressed: var(--cs-color-fill-pressed--on-bg);
   --cs-color-fill-selected: var(--cs-color-fill-selected--on-bg);
   --cs-color-focus-ring: oklch(0.18 0 0);
+  --cs-color-focus-field-border: oklch(0.508 0 0);
+  --cs-color-focus-field-halo: oklch(0.18 0 0 / 0.07);
   --cs-color-success: oklch(0.6 0.125 150);
   --cs-color-success-text: oklch(0.49 0.11 150);
   --cs-color-success-wash: oklch(0.95 0.025 150);
@@ -617,7 +621,7 @@
   --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
   --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
   --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
-  --cs-focus-field: inset 0 0 0 1px var(--cs-color-border);
+  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), 0 0 0 3px var(--cs-color-focus-field-halo);
   --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
 }
 
@@ -677,6 +681,8 @@
     --cs-color-text-inverse-secondary: oklch(0.14 0 0 / 0.75);
     --cs-color-fill-inverse: oklch(0.14 0 0 / 0.15);
     --cs-color-track-off: oklch(0.4 0 0);
+    --cs-color-track-surface: oklch(0.175 0 0);
+    --cs-color-track-thumb: oklch(0.248 0 0);
     --cs-color-border-subtle: oklch(1 0 0 / 0.04);
     --cs-color-border: oklch(1 0 0 / 0.07);
     --cs-color-border-strong: oklch(1 0 0 / 0.11);
@@ -684,6 +690,8 @@
     --cs-color-fill-pressed: var(--cs-color-fill-pressed--on-bg);
     --cs-color-fill-selected: var(--cs-color-fill-selected--on-bg);
     --cs-color-focus-ring: oklch(0.996 0 0);
+    --cs-color-focus-field-border: oklch(0.52 0 0);
+    --cs-color-focus-field-halo: oklch(1 0 0 / 0.09);
     --cs-color-success: oklch(0.74 0.135 150);
     --cs-color-success-text: oklch(0.8 0.135 150);
     --cs-color-success-wash: oklch(0.25 0.042 150);
@@ -803,7 +811,7 @@
     --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
     --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
     --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
-    --cs-focus-field: inset 0 0 0 1px var(--cs-color-border);
+    --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), 0 0 0 3px var(--cs-color-focus-field-halo);
     --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
   }
 }
@@ -831,6 +839,8 @@
   --cs-color-text-inverse-secondary: oklch(0.14 0 0 / 0.75);
   --cs-color-fill-inverse: oklch(0.14 0 0 / 0.15);
   --cs-color-track-off: oklch(0.4 0 0);
+  --cs-color-track-surface: oklch(0.175 0 0);
+  --cs-color-track-thumb: oklch(0.248 0 0);
   --cs-color-border-subtle: oklch(1 0 0 / 0.04);
   --cs-color-border: oklch(1 0 0 / 0.07);
   --cs-color-border-strong: oklch(1 0 0 / 0.11);
@@ -838,6 +848,8 @@
   --cs-color-fill-pressed: var(--cs-color-fill-pressed--on-bg);
   --cs-color-fill-selected: var(--cs-color-fill-selected--on-bg);
   --cs-color-focus-ring: oklch(0.996 0 0);
+  --cs-color-focus-field-border: oklch(0.52 0 0);
+  --cs-color-focus-field-halo: oklch(1 0 0 / 0.09);
   --cs-color-success: oklch(0.74 0.135 150);
   --cs-color-success-text: oklch(0.8 0.135 150);
   --cs-color-success-wash: oklch(0.25 0.042 150);
@@ -957,7 +969,7 @@
   --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
   --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
   --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
-  --cs-focus-field: inset 0 0 0 1px var(--cs-color-border);
+  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), 0 0 0 3px var(--cs-color-focus-field-halo);
   --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
 }
 

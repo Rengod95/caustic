@@ -975,6 +975,54 @@
       "worstHue": null
     },
     {
+      "theme": "light",
+      "fg": "text",
+      "bg": "track-surface",
+      "min": 4.5,
+      "ratio": 15.77,
+      "pass": true,
+      "warn": false,
+      "note": "text on control track",
+      "sweep": false,
+      "worstHue": null
+    },
+    {
+      "theme": "light",
+      "fg": "text-secondary",
+      "bg": "track-surface",
+      "min": 4.5,
+      "ratio": 6.95,
+      "pass": true,
+      "warn": false,
+      "note": "secondary text on control track",
+      "sweep": false,
+      "worstHue": null
+    },
+    {
+      "theme": "light",
+      "fg": "text",
+      "bg": "track-thumb",
+      "min": 4.5,
+      "ratio": 18.81,
+      "pass": true,
+      "warn": false,
+      "note": "active label on control thumb",
+      "sweep": false,
+      "worstHue": null
+    },
+    {
+      "theme": "light",
+      "fg": "focus-field-border",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 5.8,
+      "pass": true,
+      "warn": true,
+      "note": "focused field border",
+      "sweep": false,
+      "worstHue": null
+    },
+    {
       "theme": "dark",
       "fg": "text",
       "bg": "bg",
@@ -1943,6 +1991,54 @@
       "pass": true,
       "warn": true,
       "note": "focus indicator",
+      "sweep": false,
+      "worstHue": null
+    },
+    {
+      "theme": "dark",
+      "fg": "text",
+      "bg": "track-surface",
+      "min": 4.5,
+      "ratio": 18.75,
+      "pass": true,
+      "warn": false,
+      "note": "text on control track",
+      "sweep": false,
+      "worstHue": null
+    },
+    {
+      "theme": "dark",
+      "fg": "text-secondary",
+      "bg": "track-surface",
+      "min": 4.5,
+      "ratio": 8.83,
+      "pass": true,
+      "warn": false,
+      "note": "secondary text on control track",
+      "sweep": false,
+      "worstHue": null
+    },
+    {
+      "theme": "dark",
+      "fg": "text",
+      "bg": "track-thumb",
+      "min": 4.5,
+      "ratio": 15.91,
+      "pass": true,
+      "warn": false,
+      "note": "active label on control thumb",
+      "sweep": false,
+      "worstHue": null
+    },
+    {
+      "theme": "dark",
+      "fg": "focus-field-border",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 3.44,
+      "pass": true,
+      "warn": true,
+      "note": "focused field border",
       "sweep": false,
       "worstHue": null
     }

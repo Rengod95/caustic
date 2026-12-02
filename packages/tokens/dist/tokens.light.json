@@ -159,6 +159,16 @@
       "$type": "color",
       "$value": "{color.gray-light.400}",
       "$description": "Track of a switch that is off."
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{color.gray-light.300}",
+      "$description": "Recessed track behind a segmented control. Use as `bg-track-surface`."
+    },
+    "thumb": {
+      "$type": "color",
+      "$value": "{color.gray-light.50}",
+      "$description": "Active segment thumb sitting inside `track-surface`. Use as `bg-track-thumb`."
     }
   },
   "border": {
@@ -210,6 +220,25 @@
       "$type": "color",
       "$value": "{color.gray-light.950}",
       "$description": "Outer ring of a keyboard-focused control."
+    },
+    "field-border": {
+      "$type": "color",
+      "$value": "{color.gray-light.600}",
+      "$description": "Crisp mid-neutral hairline edge of a focused input field."
+    },
+    "field-halo": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.18,
+          0,
+          0
+        ],
+        "alpha": 0.07,
+        "hex": "#121212"
+      },
+      "$description": "Soft translucent outer halo around a focused input field."
     }
   },
   "success": {

@@ -35,6 +35,8 @@
   --color-text-inverse-secondary: var(--cs-color-text-inverse-secondary);
   --color-fill-inverse: var(--cs-color-fill-inverse);
   --color-track-off: var(--cs-color-track-off);
+  --color-track-surface: var(--cs-color-track-surface);
+  --color-track-thumb: var(--cs-color-track-thumb);
   --color-border-subtle: var(--cs-color-border-subtle);
   --color-border: var(--cs-color-border);
   --color-border-strong: var(--cs-color-border-strong);
@@ -42,6 +44,8 @@
   --color-fill-pressed: var(--cs-color-fill-pressed);
   --color-fill-selected: var(--cs-color-fill-selected);
   --color-focus-ring: var(--cs-color-focus-ring);
+  --color-focus-field-border: var(--cs-color-focus-field-border);
+  --color-focus-field-halo: var(--cs-color-focus-field-halo);
   --color-success: var(--cs-color-success);
   --color-success-text: var(--cs-color-success-text);
   --color-success-wash: var(--cs-color-success-wash);

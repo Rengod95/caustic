@@ -16,6 +16,8 @@ export default {
     "text-inverse-secondary": "Secondary text and icons on `surface-inverse` and other deep fills.",
     "fill-inverse": "Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`.",
     "track-off": "Track of a switch that is off.",
+    "track-surface": "Recessed track behind a segmented control. Use as `bg-track-surface`.",
+    "track-thumb": "Active segment thumb sitting inside `track-surface`. Use as `bg-track-thumb`.",
     "border-subtle": "Faintest line: dividers inside a surface and the resting edge of a card.",
     "border": "Default line: field outlines, table rules and separators.",
     "border-strong": "Emphasized line: a focused edge, a selected outline or a divider that must stay visible.",
@@ -23,6 +25,8 @@ export default {
     "fill-pressed": "Translucent layer over any surface while it is pressed.",
     "fill-selected": "Translucent layer over a selected row, item or tab.",
     "focus-ring": "Outer ring of a keyboard-focused control.",
+    "focus-field-border": "Crisp mid-neutral hairline edge of a focused input field.",
+    "focus-field-halo": "Soft translucent outer halo around a focused input field.",
     "syntax-keyword": "Language keywords in code, such as `if` and `return`.",
     "syntax-string": "String and template literals in code.",
     "syntax-property": "Property names and attributes in code.",
@@ -128,6 +132,8 @@ export default {
     "text-inverse-secondary": "text",
     "fill-inverse": "line",
     "track-off": "line",
+    "track-surface": "line",
+    "track-thumb": "line",
     "border-subtle": "line",
     "border": "line",
     "border-strong": "line",
@@ -135,6 +141,8 @@ export default {
     "fill-pressed": "line",
     "fill-selected": "line",
     "focus-ring": "line",
+    "focus-field-border": "line",
+    "focus-field-halo": "line",
     "success": "status",
     "success-text": "status",
     "success-wash": "status",
@@ -1076,6 +1084,14 @@ export default {
       "gray-light-400",
       "gray-dark-500"
     ],
+    "track-surface": [
+      "gray-light-300",
+      "gray-dark-100"
+    ],
+    "track-thumb": [
+      "gray-light-50",
+      "gray-dark-300"
+    ],
     "border-subtle": [
       "gray-light-950/0.05",
       "white/0.04"
@@ -1103,6 +1119,14 @@ export default {
     "focus-ring": [
       "gray-light-950",
       "gray-dark-950"
+    ],
+    "focus-field-border": [
+      "gray-light-600",
+      "gray-dark-600"
+    ],
+    "focus-field-halo": [
+      "gray-light-950/0.07",
+      "white/0.09"
     ],
     "success": [
       "green-400",
@@ -1435,6 +1459,8 @@ export default {
       "text-inverse-secondary": "gray-light-50/0.75",
       "fill-inverse": "gray-light-50/0.15",
       "track-off": "gray-light-400",
+      "track-surface": "gray-light-300",
+      "track-thumb": "gray-light-50",
       "border-subtle": "gray-light-950/0.05",
       "border": "gray-light-950/0.08",
       "border-strong": "gray-light-950/0.13",
@@ -1442,6 +1468,8 @@ export default {
       "fill-pressed": "gray-light-950/0.08",
       "fill-selected": "gray-light-950/0.09",
       "focus-ring": "gray-light-950",
+      "focus-field-border": "gray-light-600",
+      "focus-field-halo": "gray-light-950/0.07",
       "success": "green-400",
       "success-text": "green-500",
       "success-wash": "green-50",
@@ -1538,6 +1566,8 @@ export default {
       "text-inverse-secondary": "gray-dark-50/0.75",
       "fill-inverse": "gray-dark-50/0.15",
       "track-off": "gray-dark-500",
+      "track-surface": "gray-dark-100",
+      "track-thumb": "gray-dark-300",
       "border-subtle": "white/0.04",
       "border": "white/0.07",
       "border-strong": "white/0.11",
@@ -1545,6 +1575,8 @@ export default {
       "fill-pressed": "white/0.08",
       "fill-selected": "white/0.1",
       "focus-ring": "gray-dark-950",
+      "focus-field-border": "gray-dark-600",
+      "focus-field-halo": "white/0.09",
       "success": "green-300",
       "success-text": "green-200",
       "success-wash": "green-800",
@@ -1691,6 +1723,14 @@ export default {
         "hex": "#d4d4d4",
         "alpha": 1
       },
+      "track-surface": {
+        "hex": "#ebebeb",
+        "alpha": 1
+      },
+      "track-thumb": {
+        "hex": "#ffffff",
+        "alpha": 1
+      },
       "border-subtle": {
         "hex": "#121212",
         "alpha": 0.05
@@ -1718,6 +1758,14 @@ export default {
       "focus-ring": {
         "hex": "#121212",
         "alpha": 1
+      },
+      "focus-field-border": {
+        "hex": "#656565",
+        "alpha": 1
+      },
+      "focus-field-halo": {
+        "hex": "#121212",
+        "alpha": 0.07
       },
       "success": {
         "hex": "#3f9557",
@@ -2097,6 +2145,14 @@ export default {
         "hex": "#484848",
         "alpha": 1
       },
+      "track-surface": {
+        "hex": "#101010",
+        "alpha": 1
+      },
+      "track-thumb": {
+        "hex": "#212121",
+        "alpha": 1
+      },
       "border-subtle": {
         "hex": "#ffffff",
         "alpha": 0.04
@@ -2124,6 +2180,14 @@ export default {
       "focus-ring": {
         "hex": "#fefefe",
         "alpha": 1
+      },
+      "focus-field-border": {
+        "hex": "#696969",
+        "alpha": 1
+      },
+      "focus-field-halo": {
+        "hex": "#ffffff",
+        "alpha": 0.09
       },
       "success": {
         "hex": "#65c27c",
@@ -3545,6 +3609,31 @@ export default {
       "surface",
       3,
       "focus indicator",
+      "warn"
+    ],
+    [
+      "text",
+      "track-surface",
+      4.5,
+      "text on control track"
+    ],
+    [
+      "text-secondary",
+      "track-surface",
+      4.5,
+      "secondary text on control track"
+    ],
+    [
+      "text",
+      "track-thumb",
+      4.5,
+      "active label on control thumb"
+    ],
+    [
+      "focus-field-border",
+      "surface",
+      3,
+      "focused field border",
       "warn"
     ]
   ]

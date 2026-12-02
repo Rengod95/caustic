@@ -25,7 +25,7 @@ export const tagInputVariants: VariantFn<TagInputVariantAxes> = cva(
     'flex min-w-0 cursor-text flex-wrap items-center px-12 text-body text-text transition-control',
     '[--field-edge:var(--cs-color-border-subtle)]',
     'data-[invalid]:not-data-[disabled]:[--field-edge:var(--cs-color-danger-edge)]',
-    'data-[invalid]:not-data-[disabled]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
+    'data-[invalid]:not-data-[disabled]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),0_0_0_3px_var(--cs-color-focus-field-halo)]',
     'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
     // Tags in a disabled field drop their colour with it (the chips are inert, not disabled), the remove glyph included.
     'data-[disabled]:[&_[data-slot=chip]]:text-text-disabled data-[disabled]:[&_[data-slot=chip]]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',

@@ -7,7 +7,7 @@ import {
 } from '../../lib/common-props.ts';
 import type { VariantFn } from '../../lib/cva-types.ts';
 
-/** Track treatment: solid (default, recessed bg-bg-sunken track with matte active thumb) or ghost (bare trackless tabs). */
+/** Track treatment: solid (default, recessed bg-track-surface track with matte active thumb) or ghost (bare trackless tabs). */
 export type SegmentedControlVariant = 'solid' | 'ghost';
 
 type SegmentedControlVariantAxes = {
@@ -18,19 +18,19 @@ type SegmentedControlVariantAxes = {
 };
 
 // variant is the track and selection treatment:
-//   solid   recessed bg-bg-sunken track; the checked segment is the flat matte bg-surface-raised thumb (no shadow)
+//   solid   recessed bg-track-surface track with quiet border inset; the checked segment is the flat matte bg-track-thumb
 //   ghost   no track; the checked segment is flat fill-selected
-// The checked label is ink (text) on the fill. On the solid thumb the thumb stays surface-raised.
+// The checked label is ink (text) on the fill. On the solid thumb the thumb stays track-thumb.
 // radius sets the track (md by default, accepts full for pill tracks); segments step down one concentric notch inside
 // the 4px inset via concentricInnerRadiusClass. The track has no elevation.
 // Forced colours (Windows high contrast): the browser drops the box-shadow edge, so the track gets a system border there.
 export const segmentedControlVariants: VariantFn<SegmentedControlVariantAxes> = cva(
-  'inline-flex gap-2 p-segment-pad bg-bg-sunken forced-colors:border forced-colors:border-[ButtonBorder]',
+  'inline-flex gap-2 p-segment-pad forced-colors:border forced-colors:border-[ButtonBorder]',
   {
     variants: {
       variant: {
-        solid: '',
-        ghost: 'bg-transparent shadow-none',
+        solid: 'bg-track-surface inset-ring inset-ring-border',
+        ghost: 'bg-transparent inset-ring-0 shadow-none',
       },
       size: { xs: '', sm: '', md: '', lg: '' },
       orientation: { horizontal: 'flex-row', vertical: 'flex-col items-stretch' },
@@ -50,7 +50,7 @@ type SegmentedItemVariantAxes = {
 export const segmentedItemVariants: VariantFn<SegmentedItemVariantAxes> = cva(
   [
     // relative: the sliding thumb sits under the segments (it comes first in the track).
-    'relative inline-flex shrink-0 items-center gap-8 whitespace-nowrap font-ui font-medium text-text-secondary',
+    'relative inline-flex shrink-0 items-center gap-8 whitespace-nowrap font-ui font-normal text-text-secondary',
     'transition-control press outline-none',
     'hover:text-text focus-visible:shadow-focus',
     'data-[state=checked]:text-text data-[state=checked]:focus-visible:shadow-focus',
@@ -66,12 +66,12 @@ export const segmentedItemVariants: VariantFn<SegmentedItemVariantAxes> = cva(
   {
     variants: {
       variant: {
-        // Solid: matte raised active thumb (no floating shadow-sm). Ghost: flat selection fill.
-        solid: 'data-[state=checked]:bg-surface-raised',
+        // Solid: matte raised active thumb with subtle hairline rim. Ghost: flat selection fill.
+        solid: 'data-[state=checked]:bg-track-thumb data-[state=checked]:inset-ring data-[state=checked]:inset-ring-border-subtle',
         ghost: 'data-[state=checked]:bg-fill-selected',
       },
       size: {
-        xs: 'h-segment-xs px-8 text-small font-medium',
+        xs: 'h-segment-xs px-8 text-small',
         sm: 'h-segment-sm px-8 text-body',
         md: 'h-segment-md px-12 text-body',
         lg: 'h-segment-lg px-16 text-body',
@@ -110,7 +110,7 @@ export const segmentedThumbVariants: VariantFn<SegmentedThumbVariantAxes> = cva(
   {
     variants: {
       variant: {
-        solid: 'bg-surface-raised',
+        solid: 'bg-track-thumb inset-ring inset-ring-border-subtle',
         ghost: 'bg-fill-selected',
       },
       shape: {

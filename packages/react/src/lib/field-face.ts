@@ -9,21 +9,21 @@ export type FieldVariant = 'outline' | 'ghost';
 const EDGE =
   'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)]';
 const EDGE_FOCUS =
-  'focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] hover:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
+  'focus-within:shadow-[var(--cs-focus-field)] hover:focus-within:shadow-[var(--cs-focus-field)]';
 
-/** The edge ring of an outline field: the resting edge, and the same edge plus the focus ring while focused. */
+/** The edge ring of an outline field: the resting edge, and the calm focus edge + halo while focused. */
 const fieldEdgeClass: string = `${EDGE} ${EDGE_FOCUS}`;
 
 /** Faces by emphasis. outline = surface and border-subtle edge crispening on hover/focus, ghost = no face or edge. */
 export const fieldFaceClass: Readonly<Record<FieldVariant, string>> = {
   outline: `bg-surface ${fieldEdgeClass}`,
-  ghost: 'bg-transparent focus-within:shadow-focus',
+  ghost: 'bg-transparent focus-within:shadow-[var(--cs-focus-field)]',
 } as const;
 
 /** The same faces drawn from the --field-edge custom property, for fields whose root sets it (tag input, number stepper). */
 export const fieldFaceVarClass: Readonly<Record<FieldVariant, string>> = {
   outline:
-    'bg-surface shadow-[inset_0_0_0_1px_var(--field-edge)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]',
+    'bg-surface shadow-[inset_0_0_0_1px_var(--field-edge)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-within:shadow-[var(--cs-focus-field)]',
   ghost: fieldFaceClass.ghost,
 } as const;
 
@@ -50,6 +50,6 @@ export const fieldPadXClass = { xs: 'px-10', sm: 'px-12', md: 'px-14', lg: 'px-1
 export const fieldDisabledClass =
   'data-[disabled]:pointer-events-none data-[disabled]:bg-surface-muted data-[disabled]:text-text-disabled data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]';
 
-/** The danger edge of an enabled invalid field, with the focus ring added while focused. */
+/** The danger edge of an enabled invalid field, with the soft focus halo added while focused. */
 export const fieldInvalidClass =
-  'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]';
+  'data-[invalid]:not-data-[disabled]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-within:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),0_0_0_3px_var(--cs-color-focus-field-halo)]';

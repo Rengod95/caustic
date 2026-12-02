@@ -34,6 +34,8 @@ const fixed = {
   'fill-inverse':
     'Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`.',
   'track-off': 'Track of a switch that is off.',
+  'track-surface': 'Recessed track behind a segmented control. Use as `bg-track-surface`.',
+  'track-thumb': 'Active segment thumb sitting inside `track-surface`. Use as `bg-track-thumb`.',
   'border-subtle': 'Faintest line: dividers inside a surface and the resting edge of a card.',
   border: 'Default line: field outlines, table rules and separators.',
   'border-strong':
@@ -43,6 +45,8 @@ const fixed = {
   'fill-pressed': 'Translucent layer over any surface while it is pressed.',
   'fill-selected': 'Translucent layer over a selected row, item or tab.',
   'focus-ring': 'Outer ring of a keyboard-focused control.',
+  'focus-field-border': 'Crisp mid-neutral hairline edge of a focused input field.',
+  'focus-field-halo': 'Soft translucent outer halo around a focused input field.',
   'syntax-keyword': 'Language keywords in code, such as `if` and `return`.',
   'syntax-string': 'String and template literals in code.',
   'syntax-property': 'Property names and attributes in code.',
@@ -112,7 +116,7 @@ export const semanticGroups = {
 export function semanticGroupOf(name) {
   if (/^(bg|surface|scrim)(-|$)/.test(name)) return 'surface';
   if (name.startsWith('text')) return 'text';
-  if (/^(border|fill|focus-ring|track)/.test(name)) return 'line';
+  if (/^(border|fill|focus|track)/.test(name)) return 'line';
   if (/^(success|warning|danger|info)(-|$)/.test(name)) return 'status';
   if (name.startsWith('category-')) return 'category';
   if (name.startsWith('syntax-')) return 'syntax';

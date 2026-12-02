@@ -159,8 +159,10 @@ export const semantic = {
   // Secondary text and a faint fill on an inverse surface (a solid message, a selected solid row): alpha lives here, not in classes.
   'text-inverse-secondary': ['gray-light-50/0.75', 'gray-dark-50/0.75'],
   'fill-inverse': ['gray-light-50/0.15', 'gray-dark-50/0.15'],
-  // Off track of a muted control.
+  // Off track of a muted control, plus recessed track and active thumb for segmented controls.
   'track-off': ['gray-light-400', 'gray-dark-500'],
+  'track-surface': ['gray-light-300', 'gray-dark-100'],
+  'track-thumb': ['gray-light-50', 'gray-dark-300'],
   'border-subtle': ['gray-light-950/0.05', 'white/0.04'],
   border: ['gray-light-950/0.08', 'white/0.07'],
   'border-strong': ['gray-light-950/0.13', 'white/0.11'],
@@ -168,6 +170,8 @@ export const semantic = {
   'fill-pressed': ['gray-light-950/0.08', 'white/0.08'],
   'fill-selected': ['gray-light-950/0.09', 'white/0.1'],
   'focus-ring': ['gray-light-950', 'gray-dark-950'],
+  'focus-field-border': ['gray-light-600', 'gray-dark-600'],
+  'focus-field-halo': ['gray-light-950/0.07', 'white/0.09'],
   ...Object.fromEntries(
     Object.entries(statusTones).flatMap(([tone, h]) => [
       [tone, [`${h}-400`, `${h}-300`]],
@@ -281,6 +285,10 @@ export const contrastRules = [
     'warn',
   ]),
   ['focus-ring', 'surface', 3, 'focus indicator', 'warn'],
+  ['text', 'track-surface', 4.5, 'text on control track'],
+  ['text-secondary', 'track-surface', 4.5, 'secondary text on control track'],
+  ['text', 'track-thumb', 4.5, 'active label on control thumb'],
+  ['focus-field-border', 'surface', 3, 'focused field border', 'warn'],
 ];
 
 /* ── Dimension & effect scales ───────────────────────────────────── */

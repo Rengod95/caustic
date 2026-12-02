@@ -189,7 +189,7 @@ function InstallStrip({ entry }: { entry: CatalogComponent }) {
   const activeText = tab === 'cli' ? cliCmd : entry.import;
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+    <div className="rounded-lg border border-border-subtle bg-bg-sunken p-4">
       <div className="flex flex-wrap items-center justify-between gap-10 px-12 py-6">
         <SegmentedControl
           size="xs"
@@ -209,7 +209,7 @@ function InstallStrip({ entry }: { entry: CatalogComponent }) {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-lg bg-surface px-16 py-12">
+      <div className="overflow-x-auto rounded-md bg-surface px-16 py-12">
         <code className="font-mono text-code text-text">{activeText}</code>
       </div>
     </div>

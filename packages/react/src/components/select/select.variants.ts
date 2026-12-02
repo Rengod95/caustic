@@ -5,7 +5,7 @@ import type { StaticVariantFn, VariantFn } from '../../lib/cva-types.ts';
 // The trigger wears the Input's faces, state for state (input.variants.ts), so a Select beside an Input in a Field reads as
 // one family: quiet border-subtle resting edge crispening to border on hover/focus/open, focus adds the focus ring.
 const EDGE_RING =
-  'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)] data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-border),var(--cs-focus)]';
+  'shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] hover:shadow-[inset_0_0_0_1px_var(--cs-color-border)] focus-visible:shadow-[var(--cs-focus-field)] data-[state=open]:shadow-[var(--cs-focus-field)]';
 
 /**
  * Option state on top of the menu item anatomy. The chosen option (data-selected; Radix also sets data-state="checked")
@@ -37,7 +37,7 @@ type SelectTriggerVariantAxes = { variant?: FieldVariant; size?: 'xs' | 'sm' | '
 export const selectTriggerVariants: VariantFn<SelectTriggerVariantAxes> = cva(
   [
     'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none transition-control',
-    'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus)]',
+    'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),0_0_0_3px_var(--cs-color-focus-field-halo)]',
     'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
   ],
   {
@@ -45,7 +45,7 @@ export const selectTriggerVariants: VariantFn<SelectTriggerVariantAxes> = cva(
       variant: {
         outline: `bg-surface ${EDGE_RING}`,
         ghost:
-          'bg-transparent hover:bg-fill-hover focus-visible:shadow-focus data-[state=open]:shadow-focus',
+          'bg-transparent hover:bg-fill-hover focus-visible:shadow-[var(--cs-focus-field)] data-[state=open]:shadow-[var(--cs-focus-field)]',
       },
       size: {
         xs: `${fieldHeightClass.xs} px-12 text-body`,

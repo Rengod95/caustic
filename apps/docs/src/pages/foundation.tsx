@@ -10,7 +10,21 @@ import {
 import tokens from '@caustic-ui/tokens/tokens';
 import contrast from '@caustic-ui/tokens/contrast';
 import grammar from '../../../../packages/catalog/dist/grammar.json';
-import { Check, Moon, Play, RotateCw, Sun, TriangleAlert, X } from '@caustic-ui/icons';
+import {
+  Bell,
+  Check,
+  FileText,
+  Folder,
+  Layers,
+  Moon,
+  Play,
+  RotateCw,
+  Search,
+  SlidersHorizontal,
+  Sun,
+  TriangleAlert,
+  X,
+} from '@caustic-ui/icons';
 import {
   Badge,
   Button,
@@ -550,6 +564,8 @@ const COMPACT_SEMANTIC_USE: Record<string, string> = {
   'text-inverse-secondary': 'Muted ink on inverse',
   'fill-inverse': 'Hover/select on inverse',
   'track-off': 'Switch off track',
+  'track-surface': 'Segmented track fill',
+  'track-thumb': 'Active segment thumb',
   'border-subtle': 'Card & inner hairlines',
   border: 'Field & table rules',
   'border-strong': 'Active & focus edges',
@@ -557,6 +573,8 @@ const COMPACT_SEMANTIC_USE: Record<string, string> = {
   'fill-pressed': 'Active press overlay',
   'fill-selected': 'Selected row overlay',
   'focus-ring': 'Keyboard focus ring',
+  'focus-field-border': 'Focused field hairline',
+  'focus-field-halo': 'Focused field outer halo',
 };
 
 function compactSemanticUse(name: string, raw: string | undefined): string {
@@ -1326,6 +1344,17 @@ const SURFACE_PAD_UTILITY: Record<string, string> = {
   'pad-control-y': 'py-pad-control-y',
 };
 
+const SURFACE_PAD_ROLE: Record<string, string> = {
+  'card-sm': 'Dense cards & rows',
+  card: 'Standard card inset',
+  panel: 'Inspector & drawer panel',
+  section: 'Vertical band padding',
+  'section-lg': 'Editorial section band',
+  page: 'Horizontal page gutter',
+  'pad-control-x': 'Control horizontal inset',
+  'pad-control-y': 'Control vertical inset',
+};
+
 const BL2_MODE_COLUMNS: TableColumn[] = [
   { key: 'mode', header: 'Mode' },
   { key: 'surfaces', header: 'Surfaces' },
@@ -1476,23 +1505,27 @@ function SpacePage() {
         title="Spacing scale"
         description="Ten layout steps from 0px to 96px, plus numeric micro-steps for component internals."
       >
-        <div className="grid gap-8">
-          {Object.entries(SL4.semanticGapAliases).map(([alias, px]) => (
-            <div
-              key={alias}
-              className={`${card} grid items-center gap-12 min-[760px]:grid-cols-[12rem_4rem_minmax(0,1fr)]`}
-            >
-              <Mono>
-                gap-{alias} / p-{px}
-              </Mono>
-              <span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span>
-              <span
-                aria-hidden
-                className="h-12 max-w-full rounded-xs bg-border-strong"
-                style={{ width: Math.max(px, 2) }}
-              />
-            </div>
-          ))}
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="overflow-hidden rounded-lg bg-surface">
+            {Object.entries(SL4.semanticGapAliases).map(([alias, px]) => (
+              <div
+                key={alias}
+                className="grid items-center gap-12 border-b border-border-subtle px-16 py-14 last:border-b-0 min-[760px]:grid-cols-[12rem_4.5rem_minmax(0,1fr)]"
+              >
+                <span className="whitespace-nowrap font-mono text-code-sm text-text">
+                  gap-{alias} / p-{px}
+                </span>
+                <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
+                  {px}px
+                </span>
+                <span
+                  aria-hidden
+                  className="h-10 max-w-full rounded-xs bg-border-strong"
+                  style={{ width: Math.max(px, 2) }}
+                />
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="grid gap-8">
@@ -1518,109 +1551,113 @@ function SpacePage() {
       <Section
         id="surface-padding"
         title="Surface & inset padding"
-        description="Separate groups with open space, opaque surface sheets, or 1px hairlines, and apply semantic padding tokens."
+        description="Separate groups with open space first, then opaque surface sheets or 1px hairlines."
       >
         <div className="grid gap-16 min-[900px]:grid-cols-3">
-          <div className="grid content-start gap-12">
+          <div className={`${card} grid content-between gap-14`}>
             <div className="flex items-center justify-between gap-8">
               <span className="font-ui text-body font-medium text-text">Unframed</span>
-              <Mono>gap-24</Mono>
+              <Badge size="xs" variant="soft" className="font-mono">
+                gap-24
+              </Badge>
             </div>
-            <div className="grid gap-24 rounded-lg border border-border-subtle bg-bg p-24">
-              <div className="grid gap-4">
-                <span className="font-ui text-body font-medium text-text">Event metering</span>
-                <p className="m-0 font-ui text-small text-text-secondary text-pretty">
-                  Open 24px whitespace separates peers directly on bg-bg.
-                </p>
-              </div>
-              <div className="grid gap-4 border-t border-border-subtle pt-24">
-                <span className="font-ui text-body font-medium text-text">Automated invoicing</span>
-                <p className="m-0 font-ui text-small text-text-secondary text-pretty">
-                  Symmetric 1:1 hairlines divide equal bands without cards.
-                </p>
+            <div className="grid gap-12 rounded-md border border-dashed border-border bg-bg p-16">
+              <div className="h-20 w-3/4 rounded-xs bg-surface-muted" />
+              <div className="border-t border-border-subtle pt-12">
+                <div className="h-20 w-2/3 rounded-xs bg-surface-muted" />
               </div>
             </div>
+            <span className="font-ui text-small text-text-tertiary">
+              Open canvas spacing and 1px hairlines
+            </span>
           </div>
 
-          <div className="grid content-start gap-12">
+          <div className={`${card} grid content-between gap-14`}>
             <div className="flex items-center justify-between gap-8">
               <span className="font-ui text-body font-medium text-text">Standalone matte</span>
-              <Mono>gap-16 + p-card</Mono>
+              <Badge size="xs" variant="soft" className="font-mono">
+                gap-16 · p-card
+              </Badge>
             </div>
-            <div className="grid gap-16 rounded-lg bg-bg-sunken p-16">
-              <div className="grid gap-4 rounded-md bg-surface p-card">
-                <span className="font-ui text-body font-medium text-text">Active meters</span>
-                <span className="font-ui text-small text-text-secondary">
-                  Opaque bg-surface sheet with 24px p-card padding.
-                </span>
+            <div className="grid gap-10 rounded-md bg-bg-sunken p-12">
+              <div className="h-28 rounded-sm bg-surface px-12 py-8 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
+                <div className="h-12 w-1/2 rounded-xs bg-surface-muted" />
               </div>
-              <div className="grid gap-4 rounded-md bg-surface p-card">
-                <span className="font-ui text-body font-medium text-text">Billing cycles</span>
-                <span className="font-ui text-small text-text-secondary">
-                  Separated by 16px grid gap (24px editorial).
-                </span>
+              <div className="h-28 rounded-sm bg-surface px-12 py-8 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
+                <div className="h-12 w-2/3 rounded-xs bg-surface-muted" />
               </div>
             </div>
+            <span className="font-ui text-small text-text-tertiary">
+              Opaque bg-surface cards separated by grid gap
+            </span>
           </div>
 
-          <div className="grid content-start gap-12">
+          <div className={`${card} grid content-between gap-14`}>
             <div className="flex items-center justify-between gap-8">
-              <span className="font-ui text-body font-medium text-text">Framed bento shell</span>
-              <Mono>p-4 + gap-4</Mono>
+              <span className="font-ui text-body font-medium text-text">Framed bento</span>
+              <Badge size="xs" variant="soft" className="font-mono">
+                p-4 + gap-4
+              </Badge>
             </div>
             <div className="rounded-lg border border-border-subtle bg-bg-sunken p-4">
               <div className="grid grid-cols-2 gap-4">
-                <div className="grid gap-16 rounded-md bg-surface p-card">
-                  <div className="grid gap-4">
-                    <span className="font-ui text-small font-medium text-text-secondary">
-                      Net volume
-                    </span>
-                    <span className="font-ui text-title font-normal text-text tabular-nums">
-                      $18,420
-                    </span>
-                  </div>
-                  <span className="font-ui text-caption text-text-tertiary">p-card (24px)</span>
+                <div className="grid h-64 content-between rounded-md bg-surface p-12">
+                  <div className="h-8 w-1/2 rounded-xs bg-surface-muted" />
+                  <div className="h-16 w-3/4 rounded-xs bg-fill-selected" />
                 </div>
-                <div className="grid gap-16 rounded-md bg-surface p-card">
-                  <div className="grid gap-4">
-                    <span className="font-ui text-small font-medium text-text-secondary">
-                      Events
-                    </span>
-                    <span className="font-ui text-title font-normal text-text tabular-nums">
-                      42.8M
-                    </span>
-                  </div>
-                  <span className="font-ui text-caption text-text-tertiary">lg to md corners</span>
+                <div className="grid h-64 content-between rounded-md bg-surface p-12">
+                  <div className="h-8 w-2/3 rounded-xs bg-surface-muted" />
+                  <div className="h-16 w-1/2 rounded-xs bg-fill-selected" />
                 </div>
               </div>
             </div>
+            <span className="font-ui text-small text-text-tertiary">
+              4px sunken shell framing concentric inner tiles
+            </span>
           </div>
         </div>
 
-        <div className={grid}>
-          {Object.entries(SL4.surfacePaddingsPx).map(([name, px]) => (
-            <div key={name} className={`${card} grid content-start gap-8`}>
-              <div className="flex items-center justify-between gap-8">
-                <Mono>{SURFACE_PAD_UTILITY[name] ?? name}</Mono>
-                <Badge variant="soft">{px}px</Badge>
-              </div>
-              <span className="font-mono text-code-sm text-text-tertiary">{name}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid gap-12 min-[760px]:grid-cols-2">
-          {Object.entries(T.inset).map(([k, [x, y]]) => (
-            <div key={k} className={`${card} grid gap-10`}>
-              <div className="flex items-center justify-between gap-8">
-                <Mono>inset-{k}</Mono>
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="overflow-hidden rounded-lg bg-surface">
+            {Object.entries(SL4.surfacePaddingsPx).map(([name, px]) => (
+              <div
+                key={name}
+                className="grid items-center gap-12 border-b border-border-subtle px-16 py-12 last:border-b-0 min-[760px]:grid-cols-[12rem_4rem_8rem_minmax(0,1fr)]"
+              >
+                <span className="whitespace-nowrap font-mono text-code-sm text-text">
+                  {SURFACE_PAD_UTILITY[name] ?? name}
+                </span>
                 <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
-                  {x}px horizontal, {y}px vertical
+                  {px}px
+                </span>
+                <span
+                  aria-hidden
+                  className="block h-8 rounded-full bg-border-strong"
+                  style={{ width: Math.max(8, Math.round((px / 64) * 112)) }}
+                />
+                <span className="font-ui text-small text-text-secondary">
+                  {SURFACE_PAD_ROLE[name] ?? name}
                 </span>
               </div>
-              <div className="rounded-sm bg-bg-sunken" style={{ padding: `${y}px ${x}px` }}>
-                <div className="rounded-xs bg-surface px-12 py-8 font-ui text-caption text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
-                  Content box inside {x}px × {y}px inset
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-16 min-[760px]:grid-cols-2">
+          {Object.entries(T.inset).map(([k, [x, y]]) => (
+            <div key={k} className={`${card} grid gap-12`}>
+              <div className="flex items-center justify-between gap-8">
+                <span className="font-ui text-body font-medium text-text">inset-{k}</span>
+                <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
+                  {x}px × {y}px
+                </span>
+              </div>
+              <div
+                className="rounded-md border border-dashed border-border-strong bg-bg-sunken"
+                style={{ padding: `${y}px ${x}px` }}
+              >
+                <div className="flex h-36 items-center justify-center rounded-sm bg-surface px-12 font-ui text-small text-text-secondary shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
+                  Inner content ({x}px padding)
                 </div>
               </div>
             </div>
@@ -1633,8 +1670,8 @@ function SpacePage() {
         title="Page widths & shell chrome"
         description="Semantic max-width tiers for centered pages and full-viewport workspaces."
       >
-        <div className={`${card} grid gap-12`}>
-          <div className="flex flex-wrap items-center justify-between gap-12">
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="flex flex-wrap items-center justify-between gap-12 px-14 py-8">
             <SegmentedControl
               aria-label="Preview page width tier"
               size="xs"
@@ -1648,24 +1685,28 @@ function SpacePage() {
               ))}
             </SegmentedControl>
             {activeTier ? (
-              <Mono>
+              <span className="font-mono text-code-sm text-text-secondary tabular-nums">
                 {activeTier.rem === activeTier.px
                   ? activeTier.rem
-                  : `${activeTier.rem} (${activeTier.px})`}
-              </Mono>
+                  : `${activeTier.rem} · ${activeTier.px}`}
+              </span>
             ) : null}
           </div>
-          <div className="rounded-sm bg-bg-sunken p-12">
-            <div
-              className="mx-auto grid gap-4 rounded-sm bg-surface p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)] transition-[width] duration-quick"
-              style={{ width: `${PAGE_WIDTH_BAR_PCT[selectedWidth] ?? 100}%` }}
-            >
-              <span className="font-mono text-code-sm text-text">
-                {selectedWidth === 'full' ? 'max-w-none' : `max-w-${selectedWidth}`}
-              </span>
-              {activeTier ? (
-                <span className="font-ui text-small text-text-secondary">{activeTier.useCase}</span>
-              ) : null}
+          <div className="overflow-hidden rounded-lg bg-bg p-16">
+            <div className="rounded-md bg-bg-sunken p-12 shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
+              <div
+                className="mx-auto grid gap-4 rounded-sm bg-surface px-16 py-16 text-center shadow-[inset_0_0_0_1px_var(--cs-color-border)] transition-[width] duration-quick"
+                style={{ width: `${PAGE_WIDTH_BAR_PCT[selectedWidth] ?? 100}%` }}
+              >
+                <span className="font-mono text-code-sm text-text">
+                  {selectedWidth === 'full' ? 'max-w-none' : `max-w-${selectedWidth}`}
+                </span>
+                {activeTier ? (
+                  <span className="font-ui text-small text-text-secondary text-pretty">
+                    {activeTier.useCase}
+                  </span>
+                ) : null}
+              </div>
             </div>
           </div>
         </div>
@@ -2008,10 +2049,10 @@ const tile = (name: string, px: number, varName: string) => {
     cornerShape: px === 999 ? undefined : 'squircle',
   };
   return (
-    <div key={name} className="grid justify-items-start gap-6">
+    <div key={name} className="grid justify-items-center gap-8 text-center">
       <span aria-hidden className="size-72 bg-fill-selected" style={style} />
-      <Mono>{name}</Mono>
-      <span className="text-code-sm text-text-tertiary tabular-nums">
+      <span className="font-ui text-small font-medium text-text whitespace-nowrap">{name}</span>
+      <span className="font-ui text-caption text-text-tertiary tabular-nums">
         {px === 999 ? 'full' : `${px}px`}
       </span>
     </div>
@@ -2027,9 +2068,9 @@ function RadiusPage() {
       <Section
         id="scale"
         title="Radius scale"
-        description="Seven corner steps from xs to full. Cards default to md (14px)."
+        description="Seven corner steps from none to full. Cards default to md (14px)."
       >
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-16">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-16">
           {scale.map(([k, px]) => tile(`rounded-${k}`, px, `--cs-radius-${k}`))}
         </div>
       </Section>
@@ -2037,21 +2078,47 @@ function RadiusPage() {
       <Section
         id="concentric"
         title="Concentric nesting"
-        description="Nested elements step down their corner radius so borders stay optically parallel."
+        description="Nested surfaces step down one radius notch so inner and outer borders stay parallel."
       >
         <div className="grid gap-16 min-[760px]:grid-cols-2">
-          <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
-            <div className="rounded-lg bg-surface p-16 font-ui text-small text-text-secondary">
-              Outer <Mono>rounded-xl</Mono> bezel + <Mono>p-4</Mono> frames inner{' '}
-              <Mono>rounded-lg</Mono> surface.
+          <div className="grid gap-8">
+            <div className="rounded-lg border border-border-subtle bg-bg-sunken p-4">
+              <div className="flex items-center justify-between gap-8 px-12 py-6">
+                <span className="font-ui text-caption text-text-tertiary">Outer · rounded-lg</span>
+                <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
+                  18px − 4px
+                </span>
+              </div>
+              <div className="flex min-h-80 items-center justify-center rounded-md bg-surface p-20 text-center">
+                <div className="grid gap-2">
+                  <span className="font-ui text-body font-medium text-text">
+                    Inner · rounded-md
+                  </span>
+                  <span className="font-ui text-small text-text-tertiary">Compact trays &amp; cards</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div className="flex flex-wrap content-center gap-8">
-            {Object.entries(GL2.concentricInnerRadius).map(([outer, inner]) => (
-              <Chip key={outer}>
-                {outer} to {inner}
-              </Chip>
-            ))}
+
+          <div className="grid gap-8">
+            <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+              <div className="flex items-center justify-between gap-8 px-12 py-6">
+                <span className="font-ui text-caption text-text-tertiary">Outer · rounded-xl</span>
+                <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
+                  24px − 4px
+                </span>
+              </div>
+              <div className="flex min-h-80 items-center justify-center rounded-lg bg-surface p-20 text-center">
+                <div className="grid gap-2">
+                  <span className="font-ui text-body font-medium text-text">
+                    Inner · rounded-lg
+                  </span>
+                  <span className="font-ui text-small text-text-tertiary">
+                    Playgrounds &amp; multi-row panels
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </Section>
@@ -2061,7 +2128,7 @@ function RadiusPage() {
         title="Shell radii"
         description="Fixed integer radii for window, panel, toolbar, and toast shells."
       >
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-16">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-16">
           {studio.map(([k, px]) => tile(k.replace('-radius', ''), px, `--cs-studio-${k}`))}
         </div>
       </Section>
@@ -2134,6 +2201,33 @@ function renderSz1FamilyCell(row: TableRow, col: TableColumn): ReactNode {
   }
 }
 
+const SHELL_SHORT_ROLE: Record<string, string> = {
+  'shell-header-h': 'Sticky header bar',
+  'shell-rail': 'Icon workspace rail',
+  'shell-sidebar-sm': 'Compact sidebar',
+  'shell-sidebar-md': 'Default sidebar',
+  'shell-list': 'Master list pane',
+  'shell-list-lg': 'Wide list pane',
+  'shell-inspector': 'Trailing inspector',
+  'shell-toc': 'Outline TOC rail',
+};
+
+const ROW_SPECIMENS = [
+  { key: 'sm', px: 32, label: 'Compact menu row', icon: FileText },
+  { key: 'md', px: 36, label: 'Default table row', icon: Folder },
+  { key: 'lg', px: 40, label: 'Standard list row', icon: Layers },
+  { key: 'xl', px: 44, label: 'Spacious list row', icon: Bell },
+  { key: '2xl', px: 48, label: 'Two-line item row', icon: SlidersHorizontal },
+] as const;
+
+const ICON_GLYPHS = {
+  xs: Search,
+  sm: Check,
+  md: FileText,
+  lg: Folder,
+  xl: Layers,
+} as const;
+
 function SizesPage() {
   const { compact } = useSettings();
   const { SZ1, SZ2, SZ3 } = G.sizing;
@@ -2154,55 +2248,60 @@ function SizesPage() {
         title="Control heights"
         description={`Fields, buttons, and pickers share a 28 / 32 / 36 / 40px ladder (md = 36px; current density: ${compact ? 'compact, -4px' : 'regular'}).`}
       >
-        <div className={`${card} grid gap-12`}>
-          {FOUR_SIZES.map((s) => (
-            <div
-              key={s}
-              className="grid items-center gap-12 min-[760px]:grid-cols-[8rem_minmax(0,1fr)_auto]"
-            >
-              <div className="flex items-center gap-8">
-                <Mono>size=&quot;{s}&quot;</Mono>
-                <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
-                  {sz('field')[s]}px
-                </span>
-              </div>
-              <Input
-                size={s}
-                aria-label={`Field size ${s}`}
-                placeholder={`Input ${s} (${sz('field')[s]}px)`}
-              />
-              <Button size={s} variant={s === 'md' ? 'solid' : 'soft'}>
-                Button {s}
-              </Button>
-            </div>
-          ))}
-        </div>
-        <div className={grid}>
-          {groups.map(({ g, keys }) => (
-            <div key={g} className={`${card} grid gap-8`}>
-              <span className="font-ui text-body font-medium">{g}</span>
-              {keys.map((k) => (
-                <div key={k} className="grid grid-cols-[4.5rem_1fr] items-center gap-12">
-                  <span className="text-code-sm text-text-secondary tabular-nums">
-                    {g}-{k}
-                    <br />
-                    <span className="text-text-tertiary">
-                      {sz(g)[k]} / {sz(`${g}-compact`)[k]}
-                    </span>
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="overflow-hidden rounded-lg bg-surface">
+            {FOUR_SIZES.map((s) => (
+              <div
+                key={s}
+                className="grid items-center gap-16 border-b border-border-subtle px-16 py-16 last:border-b-0 min-[760px]:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
+              >
+                <div className="flex items-center gap-8">
+                  <Mono>size=&quot;{s}&quot;</Mono>
+                  <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
+                    {sz('field')[s]}px
                   </span>
-                  <span
-                    aria-hidden
-                    className="block rounded-sm bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-border)]"
-                    style={{ height: `var(--cs-${g}-${k})` }}
-                  />
                 </div>
-              ))}
+                <Input
+                  size={s}
+                  aria-label={`Field size ${s}`}
+                  placeholder={`Input ${s} (${sz('field')[s]}px)`}
+                />
+                <Button size={s} variant={s === 'md' ? 'solid' : 'soft'}>
+                  Button {s}
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="grid gap-16 min-[760px]:grid-cols-2">
+          {groups.map(({ g, keys }) => (
+            <div key={g} className={`${card} grid content-start gap-12 p-16`}>
+              <div className="flex items-center justify-between gap-8">
+                <span className="font-ui text-body font-medium capitalize text-text">{g}</span>
+                <span className="font-ui text-caption text-text-tertiary">Regular / compact</span>
+              </div>
+              <div className="grid gap-10">
+                {keys.map((k) => (
+                  <div key={k} className="grid grid-cols-[5.5rem_1fr] items-center gap-12">
+                    <div className="grid gap-2">
+                      <span className="font-mono text-code-sm text-text">
+                        {g}-{k}
+                      </span>
+                      <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
+                        {sz(g)[k]} / {sz(`${g}-compact`)[k]}px
+                      </span>
+                    </div>
+                    <span
+                      aria-hidden
+                      className="block rounded-sm bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-border)]"
+                      style={{ height: `var(--cs-${g}-${k})` }}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
-        <p className="m-0 font-ui text-small text-text-tertiary">
-          Values shown as regular / compact.
-        </p>
       </Section>
 
       <Section
@@ -2210,73 +2309,61 @@ function SizesPage() {
         title="Badge vs Chip"
         description="Static badges start at 20px; interactive chips start at the 24px hit-target floor."
       >
-        <div className="grid gap-16 min-[760px]:grid-cols-2">
-          <div className={`${card} grid content-start gap-16`}>
-            <div className="flex items-center justify-between gap-8">
-              <span className="font-ui text-body font-medium text-text">
-                {badgeFamily ? badgeFamily.name : 'Static Badge'}
-              </span>
-              <Mono>20 / 24 / 28 / 32px</Mono>
-            </div>
-            <div className="flex flex-wrap items-center gap-12 rounded-md bg-bg p-16">
-              {FOUR_SIZES.map((s) => (
-                <div key={s} className="grid justify-items-center gap-6">
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="hidden grid-cols-[5rem_1fr_1fr] gap-16 px-16 py-8 font-ui text-caption text-text-tertiary min-[680px]:grid">
+            <span>Size</span>
+            <span>Static Badge</span>
+            <span>Interactive Chip (+4px)</span>
+          </div>
+          <div className="overflow-hidden rounded-lg bg-surface">
+            {FOUR_SIZES.map((s) => (
+              <div
+                key={s}
+                className="grid items-center gap-16 border-b border-border-subtle px-16 py-14 last:border-b-0 min-[680px]:grid-cols-[5rem_1fr_1fr]"
+              >
+                <span className="font-mono text-code-sm text-text">{s}</span>
+                <div className="flex items-center justify-between gap-12">
                   <Badge size={s} tone="success" dot>
-                    Active {s}
+                    Active
                   </Badge>
                   <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
-                    {s} ({badgeFamily ? badgeFamily.heightsPx[s] : ''}px)
+                    {badgeFamily ? `${badgeFamily.heightsPx[s]}px` : ''}
                   </span>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className={`${card} grid content-start gap-16`}>
-            <div className="flex items-center justify-between gap-8">
-              <span className="font-ui text-body font-medium text-text">
-                {chipFamily ? chipFamily.name : 'Interactive Chip'}
-              </span>
-              <Mono>24 / 28 / 32 / 36px</Mono>
-            </div>
-            <div className="flex flex-wrap items-center gap-12 rounded-md bg-bg p-16">
-              {FOUR_SIZES.map((s) => (
-                <div key={s} className="grid justify-items-center gap-6">
+                <div className="flex items-center justify-between gap-12">
                   <CausticChip size={s} defaultPressed={s === 'sm'}>
-                    Filter {s}
+                    Filter
                   </CausticChip>
                   <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
-                    {s} ({chipFamily ? chipFamily.heightsPx[s] : ''}px)
+                    {chipFamily ? `${chipFamily.heightsPx[s]}px` : ''}
                   </span>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </Section>
 
       <Section
         id="contextual-scaling"
-        title="Inline row scaling"
-        description='Controls using size="md" automatically step down from 36px to 32px inside inline SettingsRow containers.'
+        title="Contextual row scaling"
+        description="Controls step down one size notch (-4px) inside dense rows and compact density while staying baseline-aligned."
       >
-        <div className="grid gap-16">
-          <div className={`${card} grid gap-12`}>
-            <div className="flex flex-wrap items-center justify-between gap-8">
-              <span className="font-ui text-body font-medium text-text">Standalone (36px)</span>
-              <Badge size="xs" variant="soft">
-                36px default
-              </Badge>
-            </div>
-            <div className="flex flex-wrap items-center gap-12 rounded-md bg-bg p-16">
-              <div className="w-200 max-w-full">
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="grid gap-4 min-[860px]:grid-cols-2">
+            <div className="grid content-start gap-16 rounded-lg bg-surface p-16">
+              <div className="flex items-center justify-between gap-8">
+                <span className="font-ui text-body font-medium text-text">Default surface</span>
+                <Badge size="xs" variant="soft" className="font-mono">
+                  md · 36px
+                </Badge>
+              </div>
+              <div className="grid gap-12">
                 <Input
                   size="md"
                   aria-label="Standalone workspace slug"
                   defaultValue="caustic-prod"
                 />
-              </div>
-              <div className="w-160 max-w-full">
                 <Select
                   size="md"
                   aria-label="Standalone deployment environment"
@@ -2287,62 +2374,50 @@ function SizesPage() {
                   <SelectOption value="staging">Staging</SelectOption>
                   <SelectOption value="preview">Preview</SelectOption>
                 </Select>
+                <div>
+                  <Button size="md" variant="soft">
+                    Rotate key
+                  </Button>
+                </div>
               </div>
-              <Button size="md" variant="soft">
-                Rotate key
-              </Button>
             </div>
-          </div>
 
-          <div className="grid gap-12">
-            <div className="flex flex-wrap items-center justify-between gap-8">
-              <span className="font-ui text-body font-medium text-text">
-                Inside SettingsList + SettingsRow layout=&quot;inline&quot; (32px)
-              </span>
-              <Badge size="xs" tone="info" variant="soft">
-                Auto downshift: 36px to 32px
-              </Badge>
+            <div className="grid content-start gap-12 rounded-lg bg-surface p-16">
+              <div className="flex items-center justify-between gap-8">
+                <span className="font-ui text-body font-medium text-text">Inline row context</span>
+                <Badge size="xs" tone="info" variant="soft" className="font-mono">
+                  md → 32px
+                </Badge>
+              </div>
+              <SettingsList label="Contextual inline scaling demo">
+                <SettingsRow layout="inline" label="Workspace">
+                  <Input
+                    size="md"
+                    aria-label="Inline workspace slug"
+                    defaultValue="caustic-prod"
+                    className="w-160 max-w-full"
+                  />
+                </SettingsRow>
+                <SettingsRow layout="inline" label="Environment">
+                  <Select
+                    size="md"
+                    aria-label="Inline deployment environment"
+                    value={inlineEnv}
+                    onValueChange={setInlineEnv}
+                    className="w-160 max-w-full"
+                  >
+                    <SelectOption value="production">Production</SelectOption>
+                    <SelectOption value="staging">Staging</SelectOption>
+                    <SelectOption value="preview">Preview</SelectOption>
+                  </Select>
+                </SettingsRow>
+                <SettingsRow layout="inline" label="Signing key">
+                  <Button size="md" variant="soft">
+                    Rotate key
+                  </Button>
+                </SettingsRow>
+              </SettingsList>
             </div>
-            <SettingsList label="Contextual inline scaling demo">
-              <SettingsRow
-                layout="inline"
-                label="Workspace slug"
-                description="size='md' Input renders at 32px inside an inline row."
-              >
-                <Input
-                  size="md"
-                  aria-label="Inline workspace slug"
-                  defaultValue="caustic-prod"
-                  className="w-200 max-w-full"
-                />
-              </SettingsRow>
-              <SettingsRow
-                layout="inline"
-                label="Target environment"
-                description="size='md' Select steps down from 36px to 32px automatically."
-              >
-                <Select
-                  size="md"
-                  aria-label="Inline deployment environment"
-                  value={inlineEnv}
-                  onValueChange={setInlineEnv}
-                  className="w-160 max-w-full"
-                >
-                  <SelectOption value="production">Production</SelectOption>
-                  <SelectOption value="staging">Staging</SelectOption>
-                  <SelectOption value="preview">Preview</SelectOption>
-                </Select>
-              </SettingsRow>
-              <SettingsRow
-                layout="inline"
-                label="Signing secret"
-                description="size='md' Button matches the 32px inline row rhythm."
-              >
-                <Button size="md" variant="soft">
-                  Rotate key
-                </Button>
-              </SettingsRow>
-            </SettingsList>
           </div>
         </div>
       </Section>
@@ -2350,43 +2425,68 @@ function SizesPage() {
       <Section
         id="rows"
         title="Rows & icons"
-        description="List row heights and square icon slots aligned to text line height."
+        description="Standard list row heights paired with square icon slots aligned to first-line text."
       >
-        <div className="grid gap-20">
-          <div className="flex flex-wrap items-end gap-20">
-            {Object.entries(sz('row')).map(([k, px]) => (
-              <div key={k} className="grid justify-items-center gap-6">
-                <span
-                  aria-hidden
-                  className="w-48 rounded-sm bg-fill-pressed shadow-[inset_0_0_0_1px_var(--cs-color-border)]"
+        <div className="grid gap-16 min-[860px]:grid-cols-2">
+          <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+            <div className="px-12 py-6 font-ui text-caption text-text-tertiary">Row ladder</div>
+            <div className="overflow-hidden rounded-lg bg-surface">
+              {ROW_SPECIMENS.map(({ key, px, label, icon: Icon }) => (
+                <div
+                  key={key}
+                  className="flex items-center justify-between gap-12 border-b border-border-subtle px-14 last:border-b-0"
                   style={{ height: px }}
-                />
-                <Mono>row-{k}</Mono>
-                <span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span>
-              </div>
-            ))}
+                >
+                  <span className="flex min-w-0 items-center gap-10">
+                    <Icon className="size-icon-sm shrink-0 text-text-tertiary" />
+                    <span className="truncate font-ui text-small text-text">{label}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-code-sm text-text-tertiary tabular-nums">
+                    row-{key} · {px}px
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-end gap-20">
-            {Object.entries(SZ3.iconScalePx).map(([k, px]) => (
-              <div key={k} className="grid justify-items-center gap-6">
-                <span aria-hidden className="rounded-xs bg-text" style={{ width: px, height: px }} />
-                <Mono>icon-{k}</Mono>
-                <span className="text-code-sm text-text-tertiary tabular-nums">{px}px</span>
+          <div className="grid content-between gap-16">
+            <div className={`${card} grid gap-12 p-16`}>
+              <span className="font-ui text-caption text-text-tertiary">Icon scale</span>
+              <div className="flex flex-wrap items-end justify-between gap-12">
+                {Object.entries(SZ3.iconScalePx).map(([k, px]) => {
+                  const Glyph =
+                    k === 'xs' || k === 'sm' || k === 'md' || k === 'lg' || k === 'xl'
+                      ? ICON_GLYPHS[k]
+                      : Search;
+                  return (
+                    <div key={k} className="grid justify-items-center gap-6 text-center">
+                      <span className="flex size-32 items-center justify-center rounded-sm bg-bg text-text shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]">
+                        <Glyph style={{ width: px, height: px }} />
+                      </span>
+                      <span className="font-ui text-caption font-medium text-text">
+                        icon-{k}
+                      </span>
+                      <span className="font-ui text-caption text-text-tertiary tabular-nums">
+                        {px}px
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
-            ))}
-          </div>
+            </div>
 
-          <div className={`${card} grid content-start gap-8`}>
-            <Mono>items-start + h-[1lh]</Mono>
-            <div className="flex items-start gap-8 rounded-sm bg-bg p-12">
-              <span className="inline-flex h-[1lh] shrink-0 items-center justify-center text-text-secondary">
-                <Info size={16} aria-hidden />
+            <div className={`${card} grid content-start gap-8 p-16`}>
+              <span className="font-ui text-caption text-text-tertiary">
+                Optical first-line alignment
               </span>
-              <p className="m-0 font-ui text-body text-text text-pretty">
-                Multi-line copy keeps the leading icon anchored optically to the first line cap
-                height instead of drifting between lines.
-              </p>
+              <div className="flex items-start gap-8 rounded-sm bg-bg p-12">
+                <span className="inline-flex h-[1lh] shrink-0 items-center justify-center text-text-secondary">
+                  <Info size={16} aria-hidden />
+                </span>
+                <p className="m-0 font-ui text-small text-text-secondary text-pretty">
+                  Icons stay anchored to the first line via items-start + h-[1lh].
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -2395,31 +2495,32 @@ function SizesPage() {
       <Section
         id="shell-dimensions"
         title="Shell chrome"
-        description="Fixed chrome widths and header height shared across application shells and panes."
+        description="Shared chrome widths and header height across application shells."
       >
-        <div className="grid gap-8">
-          {PAGE_POLICIES.shellDimensions.map((dim) => (
-            <div
-              key={dim.token}
-              className={`${card} grid items-center gap-12 min-[760px]:grid-cols-[12rem_4rem_minmax(0,1fr)]`}
-            >
-              <div className="grid gap-2">
-                <Mono>{dim.token}</Mono>
-                <span className="font-mono text-code-sm text-text-tertiary">{dim.cssVar}</span>
-              </div>
-              <span className="font-mono text-code-sm text-text tabular-nums">{dim.px}px</span>
-              <div className="grid min-w-0 gap-6">
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="overflow-hidden rounded-lg bg-surface">
+            {PAGE_POLICIES.shellDimensions.map((dim) => (
+              <div
+                key={dim.token}
+                className="grid items-center gap-12 border-b border-border-subtle px-16 py-12 last:border-b-0 min-[760px]:grid-cols-[11rem_4rem_minmax(0,1fr)_10rem]"
+              >
+                <span className="whitespace-nowrap font-mono text-code-sm text-text">
+                  {dim.token}
+                </span>
+                <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
+                  {dim.px}px
+                </span>
                 <span
                   aria-hidden
-                  className="block h-10 max-w-full rounded-xs bg-border-strong"
+                  className="block h-8 max-w-full rounded-full bg-border-strong"
                   style={{ width: `${Math.round((dim.px / 360) * 100)}%` }}
                 />
-                <span className="font-ui text-small text-text-secondary text-pretty">
-                  {dim.role}
+                <span className="font-ui text-small text-text-secondary text-right">
+                  {SHELL_SHORT_ROLE[dim.token] ?? dim.role}
                 </span>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </Section>
 
@@ -2502,15 +2603,15 @@ function SizesPage() {
 
 // ───────────────────────── Elevation & surfaces
 
-/** What each documented shadow is for (FOUNDATION.md, Depth). */
+/** What each documented shadow is for (single-line summaries). */
 const shadowUse: Record<string, string> = {
-  edge: '1px inset line in place of a border (cards)',
-  'edge-strong': 'Emphasized inset line',
-  outline: '1px outer line (selection)',
-  divider: 'Line below a header band',
-  sm: 'Elements raised slightly',
-  md: 'Menus, popovers, floating bars',
-  lg: 'Dialogs, sheets',
+  edge: '1px inset card border',
+  'edge-strong': 'Emphasized 1px inset line',
+  outline: '1px outer selection ring',
+  divider: 'Header band bottom rule',
+  sm: 'Slightly raised elements',
+  md: 'Menus, popovers & bars',
+  lg: 'Modal dialogs & sheets',
 };
 
 function ElevationPage() {
@@ -2524,18 +2625,18 @@ function ElevationPage() {
         title="Elevation levels"
         description={`Resolved values for the ${theme} theme. Switch theme in the header to compare.`}
       >
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-20 rounded-lg bg-bg-sunken p-20">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-16">
           {levels.map((k) => (
             <div key={k} className="grid gap-8">
               <div
+                title={T.elevation[theme][k]}
                 className="grid h-80 place-items-center rounded-md bg-surface font-mono text-code text-text-secondary"
                 style={{ boxShadow: `var(--cs-elevation-${k})` }}
               >
                 shadow-{k}
               </div>
-              <span className="font-ui text-small text-text-secondary">{shadowUse[k]}</span>
-              <span className="break-words font-mono text-code-sm text-text-tertiary">
-                {T.elevation[theme][k]}
+              <span className="truncate font-ui text-small text-text-secondary">
+                {shadowUse[k]}
               </span>
             </div>
           ))}
@@ -2737,26 +2838,32 @@ function MotionPage() {
         title="Durations"
         description="Six transition timings from instant to slow, plus loop intervals."
       >
-        <div className="grid gap-12">
-          {Object.entries(T.motion.duration).map(([k, ms]) => (
-            <div
-              key={k}
-              className="grid grid-cols-[9rem_4rem_1fr] items-start gap-12 max-[520px]:grid-cols-[7rem_3.5rem_1fr]"
-            >
-              <Mono>duration-{k}</Mono>
-              <span className="text-code-sm text-text-tertiary tabular-nums">{ms}ms</span>
-              <span className="grid min-w-0 gap-4">
-                <span
-                  aria-hidden
-                  className="block h-8 rounded-full bg-surface-inverse"
-                  style={{ width: `${Math.min(100, (ms / maxFinite) * 100)}%`, minWidth: 2 }}
-                />
-                {durationUse[k] ? (
-                  <span className="font-ui text-small text-text-tertiary">{durationUse[k]}</span>
-                ) : null}
-              </span>
-            </div>
-          ))}
+        <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
+          <div className="overflow-hidden rounded-lg bg-surface">
+            {Object.entries(T.motion.duration).map(([k, ms]) => (
+              <div
+                key={k}
+                className="grid items-center gap-x-20 gap-y-6 border-b border-border-subtle px-16 py-14 last:border-b-0 min-[700px]:grid-cols-[12.5rem_4.5rem_minmax(0,1fr)]"
+              >
+                <span className="whitespace-nowrap font-mono text-code-sm text-text">
+                  duration-{k}
+                </span>
+                <span className="font-mono text-code-sm text-text-tertiary tabular-nums">
+                  {ms}ms
+                </span>
+                <span className="grid min-w-0 gap-4">
+                  <span
+                    aria-hidden
+                    className="block h-8 rounded-full bg-surface-inverse"
+                    style={{ width: `${Math.min(100, (ms / maxFinite) * 100)}%`, minWidth: 2 }}
+                  />
+                  {durationUse[k] ? (
+                    <span className="font-ui text-small text-text-secondary">{durationUse[k]}</span>
+                  ) : null}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </Section>
 

@@ -20,6 +20,8 @@ colors:
     text-inverse-secondary: "#ffffffbf"
     fill-inverse: "#ffffff26"
     track-off: "#d4d4d4"
+    track-surface: "#ebebeb"
+    track-thumb: "#ffffff"
     border-subtle: "#1212120d"
     border: "#12121214"
     border-strong: "#12121221"
@@ -27,6 +29,8 @@ colors:
     fill-pressed: "#12121214"
     fill-selected: "#12121217"
     focus-ring: "#121212"
+    focus-field-border: "#656565"
+    focus-field-halo: "#12121212"
     success: "#3f9557"
     success-text: "#27713d"
     success-wash: "#e3f4e6"
@@ -123,6 +127,8 @@ colors:
     text-inverse-secondary: "#090909bf"
     fill-inverse: "#09090926"
     track-off: "#484848"
+    track-surface: "#101010"
+    track-thumb: "#212121"
     border-subtle: "#ffffff0a"
     border: "#ffffff12"
     border-strong: "#ffffff1c"
@@ -130,6 +136,8 @@ colors:
     fill-pressed: "#ffffff14"
     fill-selected: "#ffffff1a"
     focus-ring: "#fefefe"
+    focus-field-border: "#696969"
+    focus-field-halo: "#ffffff17"
     success: "#65c27c"
     success-text: "#79d68f"
     success-wash: "#122717"
@@ -366,7 +374,7 @@ Every color is a semantic token with a light and a dark value (Caustic 1.2.0). C
 
 - **Surfaces.** Four opaque matte depths: `bg-sunken` below `bg` below `surface`, below floating `surface-raised`. Two fills: the pale `surface-muted` and the deep `surface-inverse`.
 - **Text (4-tier ink hierarchy).** `text`, `text-secondary`, `text-tertiary`, `text-placeholder`, `text-disabled`, `text-inverse`, `text-inverse-secondary`. Step cleanly from `text` (primary) -> `text-secondary` (descriptions, subtitles, table headers) -> `text-tertiary` (metadata, timestamps) -> `text-placeholder` (empty field placeholders) -> `text-disabled`. Containers never override a child slot's ink color through descendant selectors.
-- **Lines and states.** `fill-inverse`, `track-off`, `border-subtle`, `border`, `border-strong`, `fill-hover`, `fill-pressed`, `fill-selected`, `focus-ring`. Hover, pressed and selected resolve to surface-relative opaque fills; never define a separate hover color per surface.
+- **Lines and states.** `fill-inverse`, `track-off`, `track-surface`, `track-thumb`, `border-subtle`, `border`, `border-strong`, `fill-hover`, `fill-pressed`, `fill-selected`, `focus-ring`, `focus-field-border`, `focus-field-halo`. Hover, pressed and selected resolve to surface-relative opaque fills; never define a separate hover color per surface.
 - **Status.** `success`, `warning`, `danger` and `info`, each with a mark, `-text`, `-wash`, `-edge`, `-solid` and `-on` token. Status colors show state and nothing else.
 - **Category.** Nine hues, each with a mark, `-face` and `-ink` token, for dots, tiles and chips that name a category. The name beside a dot is set in `text`.
 - **Primary.** `primary` is the ink fill, the same value as `surface-inverse` in each theme.
@@ -401,6 +409,8 @@ Every color is a semantic token with a light and a dark value (Caustic 1.2.0). C
 |---|---|---|---|
 | `fill-inverse` | `#ffffff26` | `#09090926` | Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`. |
 | `track-off` | `#d4d4d4` | `#484848` | Track of a switch that is off. |
+| `track-surface` | `#ebebeb` | `#101010` | Recessed track behind a segmented control. Use as `bg-track-surface`. |
+| `track-thumb` | `#ffffff` | `#212121` | Active segment thumb sitting inside `track-surface`. Use as `bg-track-thumb`. |
 | `border-subtle` | `#1212120d` | `#ffffff0a` | Faintest line: dividers inside a surface and the resting edge of a card. |
 | `border` | `#12121214` | `#ffffff12` | Default line: field outlines, table rules and separators. |
 | `border-strong` | `#12121221` | `#ffffff1c` | Emphasized line: a focused edge, a selected outline or a divider that must stay visible. |
@@ -408,6 +418,8 @@ Every color is a semantic token with a light and a dark value (Caustic 1.2.0). C
 | `fill-pressed` | `#12121214` | `#ffffff14` | Translucent layer over any surface while it is pressed. |
 | `fill-selected` | `#12121217` | `#ffffff1a` | Translucent layer over a selected row, item or tab. |
 | `focus-ring` | `#121212` | `#fefefe` | Outer ring of a keyboard-focused control. |
+| `focus-field-border` | `#656565` | `#696969` | Crisp mid-neutral hairline edge of a focused input field. |
+| `focus-field-halo` | `#12121212` | `#ffffff17` | Soft translucent outer halo around a focused input field. |
 
 ### Status
 

@@ -128,6 +128,8 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 |---|---|---|---|
 | `fill-inverse` | `#ffffff26` | `#09090926` | Faint translucent layer on a deep fill, such as a hovered or selected row on `surface-inverse`. |
 | `track-off` | `#d4d4d4` | `#484848` | Track of a switch that is off. |
+| `track-surface` | `#ebebeb` | `#101010` | Recessed track behind a segmented control. Use as `bg-track-surface`. |
+| `track-thumb` | `#ffffff` | `#212121` | Active segment thumb sitting inside `track-surface`. Use as `bg-track-thumb`. |
 | `border-subtle` | `#1212120d` | `#ffffff0a` | Faintest line: dividers inside a surface and the resting edge of a card. |
 | `border` | `#12121214` | `#ffffff12` | Default line: field outlines, table rules and separators. |
 | `border-strong` | `#12121221` | `#ffffff1c` | Emphasized line: a focused edge, a selected outline or a divider that must stay visible. |
@@ -135,6 +137,8 @@ Exit code 0 means pass. Exit code 1 means there is something to fix. Exit code 2
 | `fill-pressed` | `#12121214` | `#ffffff14` | Translucent layer over any surface while it is pressed. |
 | `fill-selected` | `#12121217` | `#ffffff1a` | Translucent layer over a selected row, item or tab. |
 | `focus-ring` | `#121212` | `#fefefe` | Outer ring of a keyboard-focused control. |
+| `focus-field-border` | `#656565` | `#696969` | Crisp mid-neutral hairline edge of a focused input field. |
+| `focus-field-halo` | `#12121212` | `#ffffff17` | Soft translucent outer halo around a focused input field. |
 
 ## Status
 

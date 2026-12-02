@@ -556,21 +556,22 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
 
         <div className="ml-auto flex items-center gap-10">
           <Button
-            size="xs"
+            size="sm"
             variant="soft"
             radius="full"
             iconStart={<Search />}
             onClick={() => setPaletteOpen(true)}
             aria-label="Quick search documentation"
+            className="ps-12 pe-6 text-text-secondary hover:text-text"
           >
             <span className="max-[640px]:hidden">Search {componentIds.length} components</span>
-            <Kbd size="xs" className="max-[640px]:hidden">
+            <Kbd size="xs" radius="full" className="max-[640px]:hidden">
               ⌘K
             </Kbd>
           </Button>
 
           <Button
-            size="xs"
+            size="sm"
             variant="soft"
             radius="full"
             iconStart={theme === 'dark' ? <Sun /> : <Moon />}

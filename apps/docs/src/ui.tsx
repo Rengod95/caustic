@@ -115,7 +115,7 @@ export function Section({
     <section
       id={id}
       data-section={id}
-      className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-20 border-t border-border-subtle pt-32"
+      className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-20 pt-16"
     >
       <div className="flex flex-wrap items-end justify-between gap-12">
         <div className="grid gap-6">
@@ -565,9 +565,9 @@ export function GovernanceSpec({
     <details
       id="governance-spec"
       data-section="governance-spec"
-      className="group rounded-xl border border-border-subtle bg-bg-sunken p-4"
+      className="group rounded-lg border border-border-subtle bg-bg-sunken p-4"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-12 rounded-lg px-14 py-10 font-ui text-small font-medium text-text-secondary transition-colors duration-quick hover:bg-surface hover:text-text [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-12 rounded-md px-14 py-10 font-ui text-small font-medium text-text-secondary transition-colors duration-quick hover:bg-surface hover:text-text [&::-webkit-details-marker]:hidden">
         <span className="flex min-w-0 items-center gap-8">
           <ChevronRight className="size-icon-sm flex-none text-text-tertiary transition-transform duration-quick group-open:rotate-90" />
           <span className="truncate">{title}</span>
@@ -583,7 +583,7 @@ export function GovernanceSpec({
           </span>
         ) : null}
       </summary>
-      <div className="mt-4 grid min-w-0 gap-20 rounded-lg bg-surface p-20">{children}</div>
+      <div className="mt-4 grid min-w-0 gap-20 rounded-md bg-surface p-20">{children}</div>
     </details>
   );
 }

@@ -36,14 +36,14 @@ export const buttonVariants: VariantFn<ButtonVariantAxes> = cva(
   {
     variants: {
       tone: { neutral: '', success: '', warning: '', danger: '', info: '' },
-      variant: { solid: '', soft: '', ghost: '' },
+      variant: { solid: 'font-medium', soft: 'font-normal', ghost: 'font-normal' },
       // Kept for compatibility; default heights already match the Input field scale (xs 28, sm 32, md 36, lg 40).
       fieldHeight: { true: '', false: '' },
       size: {
-        xs: 'h-field-xs gap-4 px-12 text-small font-medium [&_svg]:size-icon-sm',
-        sm: 'h-field-sm gap-8 px-16 text-body font-medium [&_svg]:size-icon-md',
-        md: 'h-field-md gap-8 px-16 text-body font-medium [&_svg]:size-icon-md',
-        lg: 'h-field-lg gap-8 px-24 text-prose font-medium [&_svg]:size-icon-lg',
+        xs: 'h-field-xs gap-4 px-12 text-small [&_svg]:size-icon-sm',
+        sm: 'h-field-sm gap-8 px-16 text-body [&_svg]:size-icon-md',
+        md: 'h-field-md gap-8 px-16 text-body [&_svg]:size-icon-md',
+        lg: 'h-field-lg gap-8 px-24 text-prose [&_svg]:size-icon-lg',
       },
     },
     compoundVariants: [
