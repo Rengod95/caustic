@@ -10,6 +10,7 @@ import type {
 } from '../../../packages/catalog/src/schema.ts';
 import type { SourceFile } from '../../../packages/catalog/src/prompt.ts';
 import type { Fixture } from '../../../packages/react/src/lib/fixture.ts';
+import { isChunkLoadError, triggerChunkReload } from './chunk-recovery.ts';
 
 export type { Catalog, CatalogComponent, CatalogProp, CatalogSlot };
 type CatalogEvent = CatalogComponent['events'][string];
@@ -321,20 +322,32 @@ export const publicComponentOrder: CatalogComponent[] = componentGroups.flatMap(
 export const componentIds: string[] = publicComponentOrder.map((e) => e.id);
 export const categoryNames: string[] = coreComponentGroups.map((g) => g.title);
 
-// ───────────────────────── Fixtures (lazy)
+// ───────────────────────── Fixtures (lazy single chunk)
 
-const loaders = import.meta.glob<{ fixture: Fixture }>(
-  '../../../packages/react/src/components/*/*.fixture.tsx',
-);
-const cache = new Map<string, Promise<Fixture | undefined>>();
-export function loadFixture(id: string): Promise<Fixture | undefined> {
-  let p = cache.get(id);
-  if (!p) {
-    const load = loaders[`../../../packages/react/src/components/${id}/${id}.fixture.tsx`];
-    p = load ? load().then((m) => m.fixture) : Promise.resolve(undefined);
-    cache.set(id, p);
+let fixturesPromise: Promise<Record<string, Fixture>> | undefined;
+
+function loadFixturesMap(): Promise<Record<string, Fixture>> {
+  if (!fixturesPromise) {
+    fixturesPromise = import('./fixtures.ts')
+      .then((m) => m.fixturesById)
+      .catch((error: unknown) => {
+        fixturesPromise = undefined;
+        throw error;
+      });
   }
-  return p;
+  return fixturesPromise;
+}
+
+export async function loadFixture(id: string): Promise<Fixture | undefined> {
+  try {
+    const map = await loadFixturesMap();
+    return map[id];
+  } catch (error: unknown) {
+    if (isChunkLoadError(error) && triggerChunkReload()) {
+      return new Promise<Fixture | undefined>(() => {});
+    }
+    throw error;
+  }
 }
 
 export const foundationPages = [
@@ -354,7 +367,11 @@ export const foundationPages = [
 // ───────────────────────── Component source (lazy), for the prompt
 
 const sourceLoaders = import.meta.glob<string>(
-  '../../../packages/react/src/components/*/*.{ts,tsx}',
+  [
+    '../../../packages/react/src/components/*/*.{ts,tsx}',
+    '!../../../packages/react/src/components/*/*.fixture.{ts,tsx}',
+    '!../../../packages/react/src/components/*/*.test.{ts,tsx}',
+  ],
   { query: '?raw', import: 'default' },
 );
 
@@ -364,10 +381,17 @@ export async function loadSource(id: string): Promise<SourceFile[]> {
   const names = Object.keys(sourceLoaders)
     .filter((k) => k.startsWith(prefix) && !/\.(fixture|test)\./.test(k))
     .toSorted();
-  return Promise.all(
-    names.map(async (k) => ({
-      path: `src/components/${id}/${k.slice(prefix.length)}`,
-      content: (await sourceLoaders[k]?.()) ?? '',
-    })),
-  );
+  try {
+    return await Promise.all(
+      names.map(async (k) => ({
+        path: `src/components/${id}/${k.slice(prefix.length)}`,
+        content: (await sourceLoaders[k]?.()) ?? '',
+      })),
+    );
+  } catch (error: unknown) {
+    if (isChunkLoadError(error)) {
+      triggerChunkReload();
+    }
+    throw error;
+  }
 }

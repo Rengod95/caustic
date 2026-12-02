@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type JSX, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -925,8 +925,10 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
   const entry = components[id];
   const [fx, setFx] = useState<Fixture | undefined | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const mountedRef = useRef(true);
 
   useEffect(() => {
+    mountedRef.current = true;
     let live = true;
     const load = async () => {
       try {
@@ -942,8 +944,25 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
     void load();
     return () => {
       live = false;
+      mountedRef.current = false;
     };
   }, [id]);
+
+  const handleRetry = () => {
+    setFx(null);
+    setLoadError(null);
+    void (async () => {
+      try {
+        const fixture = await loadFixture(id);
+        if (mountedRef.current) setFx(fixture);
+      } catch (e) {
+        if (mountedRef.current) {
+          setLoadError(String(e));
+          setFx(undefined);
+        }
+      }
+    })();
+  };
 
   if (!entry) {
     return (
@@ -1037,10 +1056,35 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
           </div>
         ) : fx ? (
           <Playground key={entry.id} entry={entry} fx={fx} />
+        ) : loadError ? (
+          <div role="alert" className="grid gap-12 rounded-lg bg-surface p-20">
+            <div className="grid gap-4">
+              <p className="m-0 font-ui text-body font-medium text-text">
+                Failed to load specimen for {entry.name}.
+              </p>
+              <p className="m-0 font-ui text-small text-text-secondary">
+                A newer version of the docs may have been deployed, or the network request was interrupted.
+              </p>
+              <p className="m-0 font-mono text-caption text-text-tertiary">{loadError}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-8">
+              <Button
+                variant="solid"
+                size="sm"
+                onClick={() => {
+                  window.location.reload();
+                }}
+              >
+                Reload page
+              </Button>
+              <Button variant="soft" size="sm" onClick={handleRetry}>
+                Retry
+              </Button>
+            </div>
+          </div>
         ) : (
           <p role="alert" className="m-0 font-ui text-body text-danger-text">
-            No fixture found for {id}
-            {loadError ? `: ${loadError}` : ''}.
+            No fixture found for {id}.
           </p>
         )}
       </Section>
