@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <style>
+    .bg { fill: #FAFAFA; stroke: #E4E4E7; }
+    .fg { stroke: #09090B; }
+    .node { fill: #FAFAFA; stroke: #09090B; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #09090B; stroke: #27272A; }
+      .fg { stroke: #FAFAFA; }
+      .node { fill: #09090B; stroke: #FAFAFA; }
+    }
+  </style>
+  <rect class="bg" x="1" y="1" width="30" height="30" rx="8" stroke-width="1" />
+  <g transform="translate(4 4)">
+    <path class="fg" d="M5 5.5C9.2 7.8 9.2 16.2 5 18.5" stroke-width="1.75" stroke-linecap="round" />
+    <path class="fg" d="M19 5.5C14.8 7.8 14.8 16.2 19 18.5" stroke-width="1.75" stroke-linecap="round" />
+    <line class="fg" x1="12" y1="4.5" x2="12" y2="19.5" stroke-width="1.75" stroke-linecap="round" />
+    <circle class="node" cx="12" cy="12" r="2.2" stroke-width="1.5" />
+  </g>
+</svg>
