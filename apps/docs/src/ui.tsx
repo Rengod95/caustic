@@ -7,8 +7,9 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { Maximize2, Minimize2, Moon, Sun } from '@caustic-ui/icons';
+import { Check, ChevronRight, Copy, FileText, Maximize2, Minimize2, Moon, Sun } from '@caustic-ui/icons';
 import { Badge, Button, SegmentedControl, SegmentedControlItem } from '@caustic-ui/react';
+import { assetHref } from './router.ts';
 import { useSettings, type Theme } from './settings.tsx';
 
 /** Catches a failing live example so one broken specimen never blanks the page. */
@@ -459,5 +460,130 @@ export function Bullets({ items }: { items: ReactNode[] }): JSX.Element {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function CopyButton({
+  text,
+  label = 'Copy',
+  copiedLabel = 'Copied',
+  size = 'xs',
+  variant = 'soft',
+}: {
+  text: string;
+  label?: string;
+  copiedLabel?: string;
+  size?: 'xs' | 'sm';
+  variant?: 'solid' | 'soft' | 'ghost';
+}): JSX.Element {
+  const [copied, setCopied] = useState(false);
+  const onCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
+  return (
+    <Button
+      size={size}
+      variant={variant}
+      onClick={() => {
+        void onCopy();
+      }}
+    >
+      {copied ? <Check /> : <Copy />}
+      <span>{copied ? copiedLabel : label}</span>
+    </Button>
+  );
+}
+
+export function SpecActions({
+  mdPath,
+  copyLabel = 'Copy spec',
+  viewLabel = 'View .md',
+}: {
+  mdPath: string;
+  copyLabel?: string;
+  viewLabel?: string;
+}): JSX.Element {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const href = assetHref(mdPath);
+
+  const onCopy = async () => {
+    try {
+      const res = await fetch(href);
+      if (!res.ok) throw new Error(String(res.status));
+      const text = await res.text();
+      await navigator.clipboard.writeText(text);
+      setState('copied');
+      window.setTimeout(() => setState('idle'), 1800);
+    } catch {
+      setState('failed');
+      window.setTimeout(() => setState('idle'), 2000);
+    }
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-8">
+      <Button
+        size="xs"
+        variant="soft"
+        onClick={() => {
+          void onCopy();
+        }}
+      >
+        {state === 'copied' ? <Check /> : <Copy />}
+        <span>{state === 'copied' ? 'Copied' : state === 'failed' ? 'Failed' : copyLabel}</span>
+      </Button>
+      <a
+        href={href}
+        className="inline-flex h-control-xs items-center gap-6 rounded-full bg-surface px-10 font-mono text-caption text-text-secondary no-underline transition-colors duration-quick hover:bg-surface-raised hover:text-text"
+      >
+        <FileText className="size-icon-xs" />
+        <span>{viewLabel}</span>
+      </a>
+    </div>
+  );
+}
+
+/** Collapsible agent & governance specification rendered in static DOM for SEO/GEO/AEO while folded for humans. */
+export function GovernanceSpec({
+  title = 'Governance & agent spec',
+  badge,
+  summary,
+  children,
+}: {
+  title?: string;
+  badge?: string;
+  summary?: string;
+  children: ReactNode;
+}): JSX.Element {
+  return (
+    <details
+      id="governance-spec"
+      data-section="governance-spec"
+      className="group rounded-xl border border-border-subtle bg-bg-sunken p-4"
+    >
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-12 rounded-lg px-14 py-10 font-ui text-small font-medium text-text-secondary transition-colors duration-quick hover:bg-surface hover:text-text [&::-webkit-details-marker]:hidden">
+        <span className="flex min-w-0 items-center gap-8">
+          <ChevronRight className="size-icon-sm flex-none text-text-tertiary transition-transform duration-quick group-open:rotate-90" />
+          <span className="truncate">{title}</span>
+          {badge ? (
+            <Badge size="xs" variant="soft" className="font-mono">
+              {badge}
+            </Badge>
+          ) : null}
+        </span>
+        {summary ? (
+          <span className="hidden truncate font-mono text-code-sm font-normal text-text-tertiary min-[720px]:inline">
+            {summary}
+          </span>
+        ) : null}
+      </summary>
+      <div className="mt-4 grid min-w-0 gap-20 rounded-lg bg-surface p-20">{children}</div>
+    </details>
   );
 }

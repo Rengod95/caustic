@@ -3,22 +3,31 @@ import {
   BookOpen,
   ChevronDown,
   ChevronRight,
+  Contrast,
   Download,
+  Eye,
   History,
   House,
   Layers,
   LayoutGrid,
+  Maximize,
   Menu,
   Moon,
   Palette,
   Scale,
   Search,
+  SlidersHorizontal,
   Sparkles,
+  Square,
   Sun,
   Terminal,
+  Type,
   X,
+  Zap,
 } from '@caustic-ui/icons';
 import {
+  Badge,
+  Button,
   CommandPalette,
   IconButton,
   Input,
@@ -33,7 +42,7 @@ import {
   foundationPages,
   type ComponentGroup,
 } from './data.ts';
-import { hrefFor, type Route } from './router.ts';
+import { hrefFor, navigate, type Route } from './router.ts';
 import { useSettings } from './settings.tsx';
 
 /** Minimal Polar-inspired geometric optical refraction mark for Caustic. */
@@ -167,20 +176,49 @@ function CollapsibleSection({
   );
 }
 
-const GUIDE_LINKS = [
-  { key: 'principles', label: 'Principles', href: hrefFor.principles, Icon: Scale },
+const AGENT_LINKS = [
+  { key: 'agents', label: 'CLI & setup', href: hrefFor.agents, Icon: Terminal },
   { key: 'design-language', label: 'Design language', href: hrefFor.designLanguage, Icon: BookOpen },
-  { key: 'changelog', label: 'Changelog', href: hrefFor.changelog, Icon: History },
+  { key: 'principles', label: 'Principles', href: hrefFor.principles, Icon: Scale },
 ] as const;
+
+function foundationIcon(slug: string): JSX.Element {
+  switch (slug) {
+    case 'color':
+      return <Palette />;
+    case 'semantic':
+      return <Contrast />;
+    case 'contrast':
+      return <Eye />;
+    case 'typography':
+      return <Type />;
+    case 'space':
+      return <LayoutGrid />;
+    case 'radius':
+      return <Square />;
+    case 'sizes':
+      return <Maximize />;
+    case 'elevation':
+      return <Layers />;
+    case 'surfaces':
+      return <SlidersHorizontal />;
+    case 'motion':
+      return <Zap />;
+    case 'icons':
+      return <Sparkles />;
+    default:
+      return <Palette />;
+  }
+}
 
 function activeGroupIdOf(route: Route): string | null {
   if (route.page === 'foundation') return 'foundation';
   if (
-    route.page === 'principles' ||
+    route.page === 'agents' ||
     route.page === 'design-language' ||
-    route.page === 'changelog'
+    route.page === 'principles'
   ) {
-    return 'guides';
+    return 'agents';
   }
   if (route.page === 'component') {
     const found = componentGroups.find((g) => g.items.some((i) => i.id === route.id));
@@ -210,7 +248,7 @@ function Nav({ route, query }: { route: Route; query: string }) {
   const activeGroup = activeGroupIdOf(route);
 
   const [expanded, setExpanded] = useState<Record<string, boolean>>(() => ({
-    guides: activeGroup === 'guides',
+    agents: activeGroup === 'agents',
     foundation: activeGroup === 'foundation',
     actions: true,
     'text-fields': true,
@@ -245,13 +283,13 @@ function Nav({ route, query }: { route: Route; query: string }) {
         : foundationPages,
     [q],
   );
-  const filteredGuides = useMemo(
+  const filteredAgentLinks = useMemo(
     () =>
       q
-        ? GUIDE_LINKS.filter(
-            (g) => g.label.toLowerCase().includes(q) || 'guides'.includes(q),
+        ? AGENT_LINKS.filter(
+            (g) => g.label.toLowerCase().includes(q) || 'agents & grammar'.includes(q),
           )
-        : GUIDE_LINKS,
+        : AGENT_LINKS,
     [q],
   );
 
@@ -260,7 +298,7 @@ function Nav({ route, query }: { route: Route; query: string }) {
     filteredCore.length > 0 ||
     filteredAgent !== undefined ||
     filteredFoundation.length > 0 ||
-    filteredGuides.length > 0;
+    filteredAgentLinks.length > 0;
 
   return (
     <nav aria-label="Documentation" className="grid gap-12">
@@ -268,6 +306,14 @@ function Nav({ route, query }: { route: Route; query: string }) {
         <div className="grid gap-2">
           <SidebarLink topLevel href={hrefFor.home} current={isCurrent(route, 'home')} icon={<House />}>
             Overview
+          </SidebarLink>
+          <SidebarLink
+            topLevel
+            href={hrefFor.install}
+            current={isCurrent(route, 'install')}
+            icon={<Download />}
+          >
+            Install
           </SidebarLink>
           <SidebarLink
             topLevel
@@ -293,35 +339,19 @@ function Nav({ route, query }: { route: Route; query: string }) {
           >
             Blocks
           </SidebarLink>
-          <SidebarLink
-            topLevel
-            href={hrefFor.install}
-            current={isCurrent(route, 'install')}
-            icon={<Download />}
-          >
-            Install
-          </SidebarLink>
-          <SidebarLink
-            topLevel
-            href={hrefFor.agents}
-            current={isCurrent(route, 'agents')}
-            icon={<Terminal />}
-          >
-            For agents
-          </SidebarLink>
         </div>
       ) : null}
 
-      {filteredGuides.length > 0 || filteredFoundation.length > 0 ? (
+      {filteredAgentLinks.length > 0 || filteredFoundation.length > 0 ? (
         <div className="grid gap-2 border-t border-border-subtle pt-12">
-          {filteredGuides.length > 0 ? (
+          {filteredAgentLinks.length > 0 ? (
             <CollapsibleSection
-              title="Guides"
-              count={filteredGuides.length}
-              open={Boolean(q) || Boolean(expanded['guides'])}
-              onToggle={() => toggle('guides')}
+              title="Agents & Grammar"
+              count={filteredAgentLinks.length}
+              open={Boolean(q) || Boolean(expanded['agents'])}
+              onToggle={() => toggle('agents')}
             >
-              {filteredGuides.map((g) => {
+              {filteredAgentLinks.map((g) => {
                 const Icon = g.Icon;
                 return (
                   <SidebarLink
@@ -349,7 +379,7 @@ function Nav({ route, query }: { route: Route; query: string }) {
                   key={p.slug}
                   href={hrefFor.foundation(p.slug)}
                   current={isCurrent(route, `f:${p.slug}`)}
-                  icon={<Palette />}
+                  icon={foundationIcon(p.slug)}
                 >
                   {p.title}
                 </SidebarLink>
@@ -444,17 +474,21 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
   const commandGroups = useMemo<CommandPaletteGroup[]>(() => {
     const groups: CommandPaletteGroup[] = [
       {
-        label: 'Start & Guides',
+        label: 'Start',
         items: [
           { value: hrefFor.home, label: 'Overview', description: 'Docs home and component directory', icon: <House /> },
+          { value: hrefFor.install, label: 'Install', description: 'Setup tokens, Tailwind v4 and CLI', icon: <Download /> },
           { value: hrefFor.showcase, label: 'Showcase', description: '4 production SaaS sample screens built with Caustic', icon: <LayoutGrid /> },
           { value: hrefFor.icons, label: 'Icons', description: 'Caustic dedicated G2 squircle icon catalog', icon: <Sparkles /> },
           { value: hrefFor.blocks, label: 'Blocks', description: 'Private domain shells and SaaS page templates', icon: <Layers /> },
-          { value: hrefFor.install, label: 'Install', description: 'Setup tokens, Tailwind v4 and CLI', icon: <Download /> },
-          { value: hrefFor.agents, label: 'For agents', description: 'Routing catalog, CLI and checks', icon: <Terminal /> },
-          { value: hrefFor.principles, label: 'Principles', description: 'Component rules and usage guide', icon: <Scale /> },
+        ],
+      },
+      {
+        label: 'Agents & Grammar',
+        items: [
+          { value: hrefFor.agents, label: 'CLI & setup', description: 'Routing catalog, CLI and checks', icon: <Terminal /> },
           { value: hrefFor.designLanguage, label: 'Design language', description: 'Foundation tokens and decisions', icon: <BookOpen /> },
-          { value: hrefFor.changelog, label: 'Changelog', description: 'Release history', icon: <History /> },
+          { value: hrefFor.principles, label: 'Principles', description: 'Component rules and usage guide', icon: <Scale /> },
         ],
       },
       {
@@ -463,8 +497,14 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
           value: hrefFor.foundation(p.slug),
           label: p.title,
           description: `Foundation / ${p.slug}`,
-          icon: <Palette />,
+          icon: foundationIcon(p.slug),
         })),
+      },
+      {
+        label: 'Releases',
+        items: [
+          { value: hrefFor.changelog, label: 'Changelog', description: 'Release history', icon: <History /> },
+        ],
       },
       ...componentGroups.map((g) => ({
         label: g.section === 'agent' ? `${g.title} (Preview)` : g.title,
@@ -494,50 +534,51 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
           </IconButton>
         </div>
 
-        <a
-          href={hrefFor.home}
-          className="inline-flex items-center gap-8 font-ui text-body font-medium tracking-[-0.01em] text-text no-underline"
-        >
-          <CausticMark size={16} />
-          <span>Caustic</span>
-          <span className="font-normal text-text-secondary max-[520px]:hidden">Docs</span>
-          <span className="rounded-full bg-surface px-8 py-2 font-mono text-caption font-normal text-text-tertiary max-[640px]:hidden">
-            v1.2
-          </span>
-        </a>
+        <div className="flex items-center gap-8">
+          <a
+            href={hrefFor.home}
+            className="inline-flex items-center gap-8 font-ui text-body font-medium tracking-[-0.01em] text-text no-underline"
+          >
+            <CausticMark size={16} />
+            <span>Caustic</span>
+            <span className="font-normal text-text-secondary max-[520px]:hidden">Docs</span>
+          </a>
+          <a
+            href={hrefFor.changelog}
+            aria-label="View changelog"
+            className="no-underline max-[640px]:hidden"
+          >
+            <Badge size="xs" variant="soft" className="font-mono">
+              v1.2
+            </Badge>
+          </a>
+        </div>
 
         <div className="ml-auto flex items-center gap-10">
-          <button
-            type="button"
+          <Button
+            size="xs"
+            variant="soft"
+            radius="full"
+            iconStart={<Search />}
             onClick={() => setPaletteOpen(true)}
             aria-label="Quick search documentation"
-            className="inline-flex h-28 cursor-pointer items-center gap-10 rounded-full bg-surface px-12 font-ui text-small text-text-secondary transition-colors duration-quick hover:bg-surface-raised hover:text-text"
           >
-            <Search className="size-icon-sm flex-none text-text-tertiary" />
             <span className="max-[640px]:hidden">Search {componentIds.length} components</span>
             <Kbd size="xs" className="max-[640px]:hidden">
               ⌘K
             </Kbd>
-          </button>
+          </Button>
 
-          <button
-            type="button"
+          <Button
+            size="xs"
+            variant="soft"
+            radius="full"
+            iconStart={theme === 'dark' ? <Sun /> : <Moon />}
             aria-label="Toggle color theme"
             onClick={() => set({ theme: theme === 'dark' ? 'light' : 'dark' })}
-            className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface px-10 font-ui text-small text-text-secondary transition-colors duration-quick hover:bg-surface-raised hover:text-text"
           >
-            {theme === 'dark' ? (
-              <>
-                <Sun className="size-icon-sm" />
-                <span className="max-[520px]:hidden">Light</span>
-              </>
-            ) : (
-              <>
-                <Moon className="size-icon-sm" />
-                <span className="max-[520px]:hidden">Dark</span>
-              </>
-            )}
-          </button>
+            <span className="max-[520px]:hidden">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </Button>
         </div>
       </header>
 
@@ -549,9 +590,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
         placeholder="Jump to component, foundation or guide…"
         groups={commandGroups}
         emptyMessage="No matching page."
-        onSelect={(href) => {
-          window.location.hash = href;
-        }}
+        onSelect={(href) => navigate(href)}
       />
 
       {open ? (
@@ -583,9 +622,19 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
             onValueChange={setQuery}
           />
           <Nav route={route} query={query} />
-          <p className="m-0 border-t border-border-subtle px-8 pt-10 font-ui text-caption text-text-tertiary">
-            {componentIds.length} public components
-          </p>
+          <div className="flex items-center justify-between gap-8 border-t border-border-subtle px-8 pt-10 font-ui text-caption text-text-tertiary">
+            <span className="tabular-nums">{componentIds.length} components</span>
+            <a
+              href={hrefFor.changelog}
+              aria-current={isCurrent(route, 'changelog') ? 'page' : undefined}
+              className={`inline-flex items-center gap-4 no-underline transition-colors duration-quick hover:text-text ${
+                isCurrent(route, 'changelog') ? 'font-medium text-text' : 'text-text-tertiary'
+              }`}
+            >
+              <History className="size-icon-xs" />
+              <span>Changelog</span>
+            </a>
+          </div>
         </aside>
         <main className="min-w-0 bg-bg">{children}</main>
       </div>

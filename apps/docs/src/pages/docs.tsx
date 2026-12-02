@@ -7,7 +7,7 @@ import registryIndex from '../../public/registry/index.json';
 import { foundationPages } from '../data.ts';
 import { Markdown, slugify, splitSections } from '../markdown.tsx';
 import { hrefFor } from '../router.ts';
-import { Mono, Page, PageHeader, Section, TocRail, type TocItem } from '../ui.tsx';
+import { Mono, Page, PageHeader, Section, SpecActions, TocRail, type TocItem } from '../ui.tsx';
 
 // Guide pages. Each one renders a markdown file from the repository root, so the text has one source.
 
@@ -34,12 +34,14 @@ function MarkdownPage({
   source,
   title,
   eyebrow,
+  actions,
   extraToc,
   children,
 }: {
   source: string;
   title: string;
   eyebrow?: ReactNode;
+  actions?: ReactNode;
   extraToc?: readonly TocItem[];
   children?: ReactNode;
 }) {
@@ -50,7 +52,12 @@ function MarkdownPage({
   const tocItems: TocItem[] = [...(extraToc ?? []), ...toTocItems(titles)];
   return (
     <Page aside={tocItems.length > 1 ? <TocRail items={tocItems} /> : undefined}>
-      <PageHeader eyebrow={eyebrow} title={title} lead={<Markdown source={doc.lead} inline />} />
+      <PageHeader
+        eyebrow={eyebrow}
+        title={title}
+        lead={<Markdown source={doc.lead} inline />}
+        actions={actions}
+      />
       {children}
       <Markdown source={doc.rest} />
     </Page>
@@ -58,7 +65,24 @@ function MarkdownPage({
 }
 
 export function PrinciplesPage(): JSX.Element {
-  return <MarkdownPage source={principlesSource} title="Principles" eyebrow="Guide" />;
+  return (
+    <MarkdownPage
+      source={principlesSource}
+      title="Principles"
+      eyebrow="Agents & Grammar"
+      actions={<SpecActions mdPath="principles.md" />}
+    >
+      <div className="flex flex-wrap items-center gap-x-16 gap-y-6 border-b border-border-subtle pb-12 font-ui text-small text-text-secondary">
+        <span className="text-text-tertiary">Related specs:</span>
+        <a href={hrefFor.agents} className="text-text-secondary hover:text-text">
+          CLI &amp; setup
+        </a>
+        <a href={hrefFor.designLanguage} className="text-text-secondary hover:text-text">
+          Design language
+        </a>
+      </div>
+    </MarkdownPage>
+  );
 }
 
 export function DesignLanguagePage(): JSX.Element {
@@ -66,7 +90,8 @@ export function DesignLanguagePage(): JSX.Element {
     <MarkdownPage
       source={foundationSource}
       title="Design language"
-      eyebrow="Guide"
+      eyebrow="Agents & Grammar"
+      actions={<SpecActions mdPath="design-language.md" />}
       extraToc={[{ id: 'specimens', title: 'Live specimens' }]}
     >
       <Section
@@ -112,21 +137,25 @@ export function InstallPage(): JSX.Element {
   const sections = splitSections(doc.rest).filter((s) => installSections.has(s.title));
   const tocItems: TocItem[] = [
     ...toTocItems(sections.map((s) => s.title)),
-    { id: 'registry-contents', title: 'What the registry holds' },
+    { id: 'registry-contents', title: 'Registry contents' },
   ];
   return (
     <Page aside={<TocRail items={tocItems} />}>
-      <PageHeader eyebrow="Getting started" title="Install" lead={<Markdown source={doc.lead} inline />} />
+      <PageHeader
+        eyebrow="Getting started"
+        title="Install"
+        lead="Install the package or copy primitives from the registry, load the Tailwind v4 token stylesheet, and initialize the CLI."
+      />
       {sections.map((s) => (
         <Markdown key={s.title} source={s.body} />
       ))}
-      <Section id="registry-contents" title="What the registry holds">
+      <Section id="registry-contents" title="Registry contents">
         <p className="m-0 max-w-measure-prose font-ui text-body text-text-secondary text-pretty">
           Registry version <Mono>{registryIndex.version}</Mono>:{' '}
           {Object.entries(kindCounts)
             .map(([kind, n]) => `${n} ${kindLabels[kind] ?? kind}`)
             .join(', ')}
-          . Adding an item also adds the items it depends on.
+          . Dependencies resolve automatically on install.
         </p>
       </Section>
     </Page>

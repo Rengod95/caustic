@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type JSX } from 'react';
 import {
   ChevronRight,
   ChevronsUpDown,
+  Compass,
   CreditCard,
   Layers,
   Maximize2,
@@ -66,15 +67,7 @@ function LumenMark(): JSX.Element {
       aria-hidden="true"
       className="inline-flex size-24 flex-none items-center justify-center rounded-xs bg-surface-inverse text-text-inverse"
     >
-      <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-        <path
-          d="M8 1.75L13.5 5V11L8 14.25L2.5 11V5L8 1.75Z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <circle cx="8" cy="8" r="2" fill="currentColor" />
-      </svg>
+      <Compass className="size-icon-sm" />
     </span>
   );
 }

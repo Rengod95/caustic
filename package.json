@@ -16,7 +16,7 @@
     "check:selftest": "tsx packages/gateway/src/selftest.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "docs:dev": "vite --config apps/docs/vite.config.ts",
-    "docs:build": "vite build --config apps/docs/vite.config.ts",
+    "docs:build": "vite build --config apps/docs/vite.config.ts && vite build --config apps/docs/vite.config.ts --ssr src/entry-server.tsx --outDir .ssr && tsx apps/docs/prerender.ts",
     "catalog": "tsx packages/catalog/src/build.ts",
     "catalog:check": "tsx packages/catalog/src/build.ts --check",
     "caustic": "tsx packages/cli/src/bin.ts",

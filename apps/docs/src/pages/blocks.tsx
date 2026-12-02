@@ -1,5 +1,7 @@
 import { useState, type JSX } from 'react';
+import { ExternalLink } from '@caustic-ui/icons';
 import { Badge, Button, WellCard, WellCardHeader, WellCardPanel } from '@caustic-ui/react';
+import { hrefFor, navigate } from '../router.ts';
 import { Page, PageHeader, Section } from '../ui.tsx';
 
 interface ProBlockCatalogEntry {
@@ -154,14 +156,13 @@ export function BlocksPage(): JSX.Element {
             variant="solid"
             onClick={() => window.open('https://github.com/Rengod95/caustic/discussions', '_blank')}
           >
-            Open Pro &amp; Bespoke Inquiry
+            <span>Open Pro &amp; Bespoke Inquiry</span>
+            <ExternalLink className="size-icon-xs" />
           </Button>
           <Button
             size="sm"
             variant="soft"
-            onClick={() => {
-              window.location.hash = '#/showcase';
-            }}
+            onClick={() => navigate(hrefFor.showcase)}
           >
             Explore Live SaaS Showcase
           </Button>

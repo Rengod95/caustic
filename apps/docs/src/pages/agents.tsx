@@ -1,8 +1,9 @@
 import type { ReactNode, JSX } from 'react';
 import { Fragment } from 'react';
-import { Badge, Table, type TableColumn, type TableRow } from '@caustic-ui/react';
+import { Table, type TableColumn, type TableRow } from '@caustic-ui/react';
 import { catalog, categoryNames, componentIds } from '../data.ts';
-import { Bullets, Mono, Page, PageHeader, Section } from '../ui.tsx';
+import { assetHref, hrefFor } from '../router.ts';
+import { Bullets, Mono, Page, PageHeader, Section, SpecActions } from '../ui.tsx';
 
 // "For agents": how a coding agent builds with Caustic. Consumer-facing; it describes the CLI and the skill, never
 // the internal authoring process.
@@ -200,65 +201,115 @@ export function AgentsPage(): JSX.Element {
   return (
     <Page>
       <PageHeader
-        eyebrow={<Badge>For agents</Badge>}
-        title="Building with Caustic as an agent"
-        lead="Coding agents build Caustic screens through a CLI and a skill. The CLI shows the whole component set, routes a need to the components that fit, expands their API only when asked, and checks the code the agent wrote. The skill holds the workflow."
+        eyebrow="Agents & Grammar"
+        title="Building with Caustic"
+        lead="Route UI requirements to components, expand props on demand, and verify tokens and component APIs offline with the CLI and MCP server."
+        actions={<SpecActions mdPath="llms.txt" copyLabel="Copy llms.txt" viewLabel="llms.txt" />}
       />
 
       <Section
         id="setup"
         title="Setup"
-        description="Install the CLI next to the components, and give the agent the skill."
+        description="Install the CLI beside @caustic-ui/react and install the skill."
       >
         <Code label="Install">{`pnpm add @caustic-ui/react
 pnpm add -D @caustic-ui/cli
-npx @caustic-ui/cli        # status and the next commands
-npx @caustic-ui/cli init   # install the skill and write caustic.json`}</Code>
+npx @caustic-ui/cli        # status and next commands
+npx @caustic-ui/cli init   # install skill and write caustic.json`}</Code>
         <Bullets
           items={[
             <Fragment key="skill">
-              The skill lives in <Mono>skills/caustic/</Mono>: a short <Mono>SKILL.md</Mono> with
-              the workflow and the command map, and references the agent loads only when a step
-              needs them (routing, composition, tokens, check rules, critique, recipes).
+              The skill lives in <Mono>skills/caustic/</Mono>: <Mono>SKILL.md</Mono> holds the
+              workflow and command map, with references loaded per step (routing, composition,
+              tokens, check rules, critique, recipes).
             </Fragment>,
             <Fragment key="init">
-              <Mono>npx @caustic-ui/cli init</Mono> copies that folder into{' '}
-              <Mono>.claude/skills/caustic/</Mono> (pass <Mono>--dir</Mono> for another agent's
-              skills folder). <Mono>npx @caustic-ui/cli init --client claude</Mono> (or{' '}
-              <Mono>agents</Mono>, <Mono>cursor</Mono>) also writes the Caustic block into{' '}
-              <Mono>CLAUDE.md</Mono>, <Mono>AGENTS.md</Mono> or a Cursor rule.{' '}
-              <Mono>@caustic-ui/react</Mono> ships an <Mono>AGENTS.md</Mono> that points agents to
-              the skill and the CLI.
+              <Mono>npx @caustic-ui/cli init</Mono> installs into{' '}
+              <Mono>.claude/skills/caustic/</Mono> (use <Mono>--dir</Mono> for another skills
+              folder). <Mono>npx @caustic-ui/cli init --client claude</Mono> (or{' '}
+              <Mono>agents</Mono>, <Mono>cursor</Mono>) writes the Caustic block into{' '}
+              <Mono>CLAUDE.md</Mono>, <Mono>AGENTS.md</Mono>, or <Mono>.cursor/rules/caustic.mdc</Mono>.{' '}
+              <Mono>@caustic-ui/react</Mono> also ships <Mono>AGENTS.md</Mono>.
             </Fragment>,
             <Fragment key="plain-text">
-              For tools that read plain text, this site serves{' '}
-              <a href="./llms.txt">
+              Plain-text endpoints served by this site:{' '}
+              <a href={assetHref('llms.txt')}>
                 <Mono>/llms.txt</Mono>
-              </a>{' '}
-              (index and agent guide),{' '}
-              <a href="./llms-full.txt">
+              </a>
+              ,{' '}
+              <a href={assetHref('llms-full.txt')}>
                 <Mono>/llms-full.txt</Mono>
-              </a>{' '}
-              (everything in one file),{' '}
-              <a href="./guide.md">
+              </a>
+              ,{' '}
+              <a href={assetHref('guide.md')}>
                 <Mono>/guide.md</Mono>
               </a>
               ,{' '}
-              <a href="./tokens.md">
+              <a href={assetHref('tokens.md')}>
                 <Mono>/tokens.md</Mono>
               </a>
               ,{' '}
-              <a href="./DESIGN.md">
+              <a href={assetHref('DESIGN.md')}>
                 <Mono>/DESIGN.md</Mono>
-              </a>{' '}
-              and one file per component, role and recipe (<Mono>/components/&lt;id&gt;.md</Mono>).
-              A request with <Mono>Accept: text/markdown</Mono> to{' '}
-              <Mono>/components/&lt;id&gt;</Mono> gets the markdown when the server supports it; a
-              static copy has only the <Mono>.md</Mono> URLs. The same files are in{' '}
-              <Mono>@caustic-ui/catalog</Mono>, and the data is in <Mono>catalog.json</Mono>.
+              </a>
+              ,{' '}
+              <a href={assetHref('grammar.md')}>
+                <Mono>/grammar.md</Mono>
+              </a>
+              ,{' '}
+              <a href={assetHref('design-language.md')}>
+                <Mono>/design-language.md</Mono>
+              </a>
+              ,{' '}
+              <a href={assetHref('principles.md')}>
+                <Mono>/principles.md</Mono>
+              </a>
+              ,{' '}
+              <a href={assetHref('foundation/space.md')}>
+                <Mono>/foundation/&lt;slug&gt;.md</Mono>
+              </a>
+              , and <Mono>/components/&lt;id&gt;.md</Mono> (or <Mono>Accept: text/markdown</Mono>{' '}
+              on <Mono>/components/&lt;id&gt;</Mono> when supported). The same data is packaged in{' '}
+              <Mono>@caustic-ui/catalog</Mono> and <Mono>catalog.json</Mono>.
             </Fragment>,
           ]}
         />
+      </Section>
+
+      <Section
+        id="grammar"
+        title="Design grammar & principles"
+        description="Authoritative specifications for tokens, composition rules, and live scale specimens."
+      >
+        <div className="grid grid-cols-1 gap-12 min-[640px]:grid-cols-3">
+          <a
+            href={hrefFor.designLanguage}
+            className="grid gap-6 rounded-lg bg-surface p-16 no-underline transition-colors duration-quick hover:bg-surface-raised"
+          >
+            <span className="font-ui text-title-sm font-medium text-text">Design language</span>
+            <span className="font-ui text-small text-text-secondary">
+              Ink hierarchy, typography, spacing, and surface grammar.
+            </span>
+          </a>
+          <a
+            href={hrefFor.principles}
+            className="grid gap-6 rounded-lg bg-surface p-16 no-underline transition-colors duration-quick hover:bg-surface-raised"
+          >
+            <span className="font-ui text-title-sm font-medium text-text">Principles</span>
+            <span className="font-ui text-small text-text-secondary">
+              Component composition rules, variant contracts, and review checks.
+            </span>
+          </a>
+          <a
+            href={hrefFor.foundation('space')}
+            className="grid gap-6 rounded-lg bg-surface p-16 no-underline transition-colors duration-quick hover:bg-surface-raised"
+          >
+            <span className="font-ui text-title-sm font-medium text-text">Foundations</span>
+            <span className="font-ui text-small text-text-secondary">
+              Live token specimens for spacing, color, typography, and motion.
+            </span>
+          </a>
+        </div>
       </Section>
 
       <Section id="cli" title="The CLI" description="Every command also prints JSON with --json.">
@@ -273,7 +324,7 @@ npx @caustic-ui/cli init   # install the skill and write caustic.json`}</Code>
       <Section
         id="workflow"
         title="The workflow"
-        description={`${workflow.length} steps. The agent expands context one step at a time, only for what it will use.`}
+        description={`${workflow.length} steps. Expand context one step at a time for only the components in use.`}
       >
         <ol className="m-0 grid list-decimal gap-8 pl-20 font-ui text-body text-text-secondary">
           {workflow.map((step) => (
@@ -287,14 +338,14 @@ npx @caustic-ui/cli init   # install the skill and write caustic.json`}</Code>
       <Section
         id="routing"
         title="Fit, not prohibition"
-        description="Roles guide the choice; they do not forbid one."
+        description="Roles guide component selection without blocking valid overrides."
       >
         <Bullets
           items={[
-            'Every component has one or two primary roles (choice.single, agent.request, property.editor) and roles it also fits in applied design.',
-            '“Also consider” points to a sibling that may fit a nearby need better. It is a suggestion to read, not a rule.',
-            'A brief may stretch a component into another role. The agent keeps its accessibility contract and says why.',
-            'Generic layouts, such as a page made only of cards and buttons, are defaults to question, not errors.',
+            'Every component defines primary roles (choice.single, agent.request, property.editor) plus secondary applied roles.',
+            '“Also consider” highlights sibling components for adjacent use cases.',
+            'A brief may adapt a component to another role while preserving its accessibility contract and documenting why.',
+            'Flag uniform card-and-button layouts during critique rather than treating them as defaults.',
           ]}
         />
       </Section>

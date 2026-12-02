@@ -8,13 +8,16 @@ const here = import.meta.dirname;
 const repo = resolve(here, '../..');
 const pkg = (p: string) => resolve(repo, 'packages', p);
 
+const rawBase = process.env.DOCS_BASE ?? '/';
+const withLead = rawBase.startsWith('/') ? rawBase : `/${rawBase}`;
+const base = withLead.endsWith('/') ? withLead : `${withLead}/`;
+
 // apps/docs is not a workspace package with its own node_modules, so the workspace packages
 // are aliased to their sources (the same files the gateway renders).
 export default defineConfig({
   root: here,
-  // Relative asset paths, so the built site works under any path (GitHub Pages serves it at /caustic/).
-  base: './',
-  plugins: [react(), tailwindcss(), catalogMarkdown(resolve(repo, 'packages/catalog/dist'))],
+  base,
+  plugins: [react(), tailwindcss(), catalogMarkdown(resolve(repo, 'packages/catalog/dist'), repo)],
   resolve: {
     alias: [
       { find: /^@caustic-ui\/icons$/, replacement: pkg('icons/src/index.ts') },

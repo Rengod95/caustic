@@ -19,6 +19,9 @@ import {
   SegmentedControl,
   SegmentedControlItem,
   Switch,
+  Table,
+  type TableColumn,
+  type TableRow,
 } from '@caustic-ui/react';
 import type { Fixture } from '../../../../packages/react/src/lib/fixture.ts';
 import { promptFor } from '../../../../packages/catalog/src/prompt.ts';
@@ -36,12 +39,13 @@ import {
   type CatalogProp,
   type CatalogSlot,
 } from '../data.ts';
-import { hrefFor } from '../router.ts';
+import { assetHref, hrefFor } from '../router.ts';
 import { useSettings, type Theme } from '../settings.tsx';
 import {
   Boundary,
   Bullets,
   Chip,
+  CopyButton,
   FullscreenOverlay,
   Mono,
   Page,
@@ -64,38 +68,7 @@ const frameOf = (fx: Fixture) => fx.frame ?? ((n: ReactNode) => n);
 /** The playground state "no value": the prop is left out, so the component's own default applies. */
 const UNSET = '(unset)';
 
-// ───────────────────────── Shared Copy Button & Polar Code Block
-
-function CopyButton({
-  text,
-  label = 'Copy',
-}: {
-  text: string;
-  label?: string;
-}) {
-  const [copied, setCopied] = useState(false);
-  const onCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* clipboard blocked */
-    }
-  };
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        void onCopy();
-      }}
-      className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
-    >
-      {copied ? <Check className="size-icon-xs" /> : <Copy className="size-icon-xs" />}
-      <span>{copied ? 'Copied' : label}</span>
-    </button>
-  );
-}
+// ───────────────────────── Polar Code Block
 
 /** Polar-style line-numbered Geist Mono 13px/24px code block. */
 function CodeBlock({ code }: { code: string }) {
@@ -405,13 +378,9 @@ function Playground({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
           <div className="flex items-center justify-between">
             <span className="font-ui text-caption text-text-tertiary">Events</span>
             {log.length > 0 ? (
-              <button
-                type="button"
-                onClick={() => setLog([])}
-                className="cursor-pointer font-ui text-caption text-text-tertiary hover:text-text"
-              >
+              <Button size="xs" variant="ghost" onClick={() => setLog([])}>
                 Clear
-              </button>
+              </Button>
             ) : null}
           </div>
           <ol
@@ -434,35 +403,31 @@ function Playground({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
   ) : null;
 
   const themeToggleBtn = (
-    <button
-      type="button"
+    <Button
+      size="xs"
+      variant="soft"
       aria-label="Toggle preview stage theme"
       onClick={() => setStageTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-      className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
     >
       {stageTheme === 'dark' ? (
         <>
-          <Sun className="size-icon-xs" />
+          <Sun />
           <span>Light stage</span>
         </>
       ) : (
         <>
-          <Moon className="size-icon-xs" />
+          <Moon />
           <span>Dark stage</span>
         </>
       )}
-    </button>
+    </Button>
   );
 
   const resetBtn = hasControls ? (
-    <button
-      type="button"
-      onClick={reset}
-      className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
-    >
-      <RotateCcw className="size-icon-xs" />
+    <Button size="xs" variant="soft" onClick={reset}>
+      <RotateCcw />
       <span>Reset</span>
-    </button>
+    </Button>
   ) : null;
 
   return (
@@ -713,6 +678,19 @@ function Examples({ entry, fx }: { entry: CatalogComponent; fx: Fixture }) {
 
 // ───────────────────────── Band 5: API Reference (Props & Events)
 
+const propColumns: TableColumn[] = [
+  { key: 'prop', header: 'Prop' },
+  { key: 'type', header: 'Type' },
+  { key: 'default', header: 'Default' },
+  { key: 'description', header: 'Description' },
+];
+
+const eventColumns: TableColumn[] = [
+  { key: 'event', header: 'Event' },
+  { key: 'payload', header: 'Payload' },
+  { key: 'when', header: 'When' },
+];
+
 function ApiReference({ entry }: { entry: CatalogComponent }) {
   const [showDeprecated, setShowDeprecated] = useState(false);
   const allProps = Object.entries(entry.props);
@@ -720,6 +698,66 @@ function ApiReference({ entry }: { entry: CatalogComponent }) {
   const deprecatedCount = allProps.length - activeProps.length;
   const visibleProps = showDeprecated ? allProps : activeProps;
   const events = Object.entries(entry.events);
+
+  const propMap = new Map(visibleProps);
+  const propRows: TableRow[] = visibleProps.map(([name]) => ({ id: name }));
+  const renderPropCell = (row: TableRow, column: TableColumn): ReactNode => {
+    const prop = propMap.get(row.id);
+    if (!prop) return null;
+    switch (column.key) {
+      case 'prop':
+        return (
+          <span className="inline-flex items-center gap-6 whitespace-nowrap font-mono text-code-sm text-text">
+            {row.id}
+            {prop.required ? (
+              <span title="Required" className="inline-block size-6 rounded-full bg-text" />
+            ) : null}
+            {prop.deprecated ? (
+              <Badge size="xs" variant="soft">
+                deprecated
+              </Badge>
+            ) : null}
+          </span>
+        );
+      case 'type':
+        return (
+          <span className="break-words font-mono text-code-sm text-text-secondary">
+            {prop.type}
+          </span>
+        );
+      case 'default':
+        return (
+          <span className="whitespace-nowrap font-mono text-code-sm text-text-tertiary">
+            {formatDefault(prop.default)}
+          </span>
+        );
+      case 'description':
+        return (
+          <span className="block min-w-224 text-body text-text-secondary">
+            {prop.description || '—'}
+          </span>
+        );
+      default:
+        return null;
+    }
+  };
+
+  const eventMap = new Map(events);
+  const eventRows: TableRow[] = events.map(([name]) => ({ id: name }));
+  const renderEventCell = (row: TableRow, column: TableColumn): ReactNode => {
+    const ev = eventMap.get(row.id);
+    if (!ev) return null;
+    switch (column.key) {
+      case 'event':
+        return <span className="whitespace-nowrap font-mono text-code-sm text-text">{row.id}</span>;
+      case 'payload':
+        return <span className="font-mono text-code-sm text-text-secondary">{ev.payload}</span>;
+      case 'when':
+        return <span className="block min-w-224 text-body text-text-secondary">{ev.when}</span>;
+      default:
+        return null;
+    }
+  };
 
   return (
     <div className="grid min-w-0 gap-24">
@@ -729,58 +767,18 @@ function ApiReference({ entry }: { entry: CatalogComponent }) {
             Props ({visibleProps.length})
           </span>
           {deprecatedCount > 0 ? (
-            <button
-              type="button"
-              onClick={() => setShowDeprecated((s) => !s)}
-              className="cursor-pointer font-ui text-caption text-text-tertiary hover:text-text"
-            >
+            <Button size="xs" variant="ghost" onClick={() => setShowDeprecated((s) => !s)}>
               {showDeprecated ? 'Hide deprecated' : `Show ${deprecatedCount} deprecated`}
-            </button>
+            </Button>
           ) : null}
         </div>
-        <div className="overflow-x-auto rounded-lg bg-surface">
-          <table className="w-full border-collapse text-left font-ui text-body">
-            <thead>
-              <tr className="border-b border-border-subtle text-small text-text-tertiary">
-                <th className="whitespace-nowrap px-16 py-10 font-normal">Prop</th>
-                <th className="whitespace-nowrap px-16 py-10 font-normal">Type</th>
-                <th className="whitespace-nowrap px-16 py-10 font-normal">Default</th>
-                <th className="px-16 py-10 font-normal">Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visibleProps.map(([name, prop]) => (
-                <tr key={name} className="border-b border-border-subtle last:border-b-0">
-                  <td className="whitespace-nowrap px-16 py-12 align-top">
-                    <span className="inline-flex items-center gap-6 font-mono text-code-sm text-text">
-                      {name}
-                      {prop.required ? (
-                        <span
-                          title="Required"
-                          className="inline-block size-6 rounded-full bg-text"
-                        />
-                      ) : null}
-                      {prop.deprecated ? (
-                        <Badge size="xs" variant="soft">
-                          deprecated
-                        </Badge>
-                      ) : null}
-                    </span>
-                  </td>
-                  <td className="px-16 py-12 align-top font-mono text-code-sm text-text-secondary">
-                    <span className="break-words">{prop.type}</span>
-                  </td>
-                  <td className="whitespace-nowrap px-16 py-12 align-top font-mono text-code-sm text-text-tertiary">
-                    {formatDefault(prop.default)}
-                  </td>
-                  <td className="min-w-224 px-16 py-12 align-top text-body text-text-secondary">
-                    {prop.description || '—'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Table
+          aria-label="Component props"
+          radius="lg"
+          columns={propColumns}
+          rows={propRows}
+          renderCell={renderPropCell}
+        />
       </div>
 
       {events.length > 0 ? (
@@ -790,32 +788,13 @@ function ApiReference({ entry }: { entry: CatalogComponent }) {
               Events ({events.length})
             </span>
           </div>
-          <div className="overflow-x-auto rounded-lg bg-surface">
-            <table className="w-full border-collapse text-left font-ui text-body">
-              <thead>
-                <tr className="border-b border-border-subtle text-small text-text-tertiary">
-                  <th className="whitespace-nowrap px-16 py-10 font-normal">Event</th>
-                  <th className="whitespace-nowrap px-16 py-10 font-normal">Payload</th>
-                  <th className="px-16 py-10 font-normal">When</th>
-                </tr>
-              </thead>
-              <tbody>
-                {events.map(([name, ev]) => (
-                  <tr key={name} className="border-b border-border-subtle last:border-b-0">
-                    <td className="whitespace-nowrap px-16 py-12 align-top font-mono text-code-sm text-text">
-                      {name}
-                    </td>
-                    <td className="px-16 py-12 align-top font-mono text-code-sm text-text-secondary">
-                      {ev.payload}
-                    </td>
-                    <td className="min-w-224 px-16 py-12 align-top text-body text-text-secondary">
-                      {ev.when}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table
+            aria-label="Component events"
+            radius="lg"
+            columns={eventColumns}
+            rows={eventRows}
+            renderCell={renderEventCell}
+          />
         </div>
       ) : null}
     </div>
@@ -884,16 +863,16 @@ function CopyPrompt({ id, compact = false }: { id: string; compact?: boolean }) 
 
   if (compact) {
     return (
-      <button
-        type="button"
+      <Button
+        size="xs"
+        variant="soft"
         onClick={() => {
           void copy();
         }}
-        className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
       >
-        {state === 'copied' ? <Check className="size-icon-xs" /> : <Copy className="size-icon-xs" />}
+        {state === 'copied' ? <Check /> : <Copy />}
         <span>{state === 'copied' ? 'Prompt copied' : state === 'failed' ? 'Failed' : 'Copy prompt'}</span>
-      </button>
+      </Button>
     );
   }
 
@@ -910,7 +889,7 @@ function CopyPrompt({ id, compact = false }: { id: string; compact?: boolean }) 
         {state === 'copied' ? 'Copied prompt' : state === 'failed' ? 'Copy failed' : 'Copy prompt'}
       </Button>
       <a
-        href={`./components/${id}.md`}
+        href={assetHref(`components/${id}.md`)}
         className="font-mono text-code-sm text-text-secondary no-underline hover:text-text"
       >
         components/{id}.md
@@ -1101,7 +1080,7 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
         <Section
           id="api"
           title="API Reference"
-          description="Root props and events derived directly from the component source."
+          description="Root props and events from the component source."
         >
           <ApiReference entry={entry} />
         </Section>
@@ -1191,14 +1170,14 @@ export function ComponentPage({ id }: { id: string }): JSX.Element {
       <Section
         id="agents"
         title="For agents"
-        description="Usage guidance and agent context injected by the Caustic CLI."
+        description="Usage guidance and context provided by the Caustic CLI."
       >
         <CopyPrompt id={id} />
 
         {entry.guidance.length > 0 ? (
           <Bullets items={entry.guidance} />
         ) : (
-          <p className="m-0 font-ui text-body text-text-tertiary">No guidance written yet.</p>
+          <p className="m-0 font-ui text-body text-text-tertiary">No guidance yet.</p>
         )}
 
         {details.map((p) => (

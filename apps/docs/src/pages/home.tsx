@@ -1,5 +1,5 @@
-import { useState, type JSX } from 'react';
-import { ArrowRight, Check, Copy } from '@caustic-ui/icons';
+import type { JSX } from 'react';
+import { ArrowRight } from '@caustic-ui/icons';
 import { Button } from '@caustic-ui/react';
 import {
   agentComponentGroup,
@@ -7,9 +7,9 @@ import {
   coreComponentGroups,
   foundationPages,
 } from '../data.ts';
-import { hrefFor } from '../router.ts';
+import { hrefFor, navigate } from '../router.ts';
 import { CausticMark } from '../shell.tsx';
-import { Page, Section } from '../ui.tsx';
+import { CopyButton, Page, Section } from '../ui.tsx';
 
 const QUICK_START_LINES = [
   { num: 1, kind: 'comment', text: '# Initialize tokens, Tailwind v4 theme and agent catalog' },
@@ -41,36 +41,24 @@ const GUIDE_CARDS = [
   },
   {
     title: 'Design language',
-    desc: 'Quiet ink hierarchy, bilingual typography, and disciplined layout rules.',
+    desc: 'Ink hierarchy, bilingual typography and layout rules.',
     href: hrefFor.designLanguage,
   },
   {
-    title: 'For agents',
+    title: 'CLI & setup',
     desc: 'Offline routing catalog, CLI prompts and static checks.',
     href: hrefFor.agents,
   },
 ] as const;
 
 export function Home(): JSX.Element {
-  const [copied, setCopied] = useState(false);
-
-  const copyQuickStart = async () => {
-    try {
-      await navigator.clipboard.writeText(QUICK_START_COPY);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* clipboard unavailable */
-    }
-  };
-
   return (
     <Page>
-      {/* Editorial two-tone Polar header */}
+      {/* Hero header */}
       <header className="grid gap-24">
         <div className="grid gap-4">
           <h1 className="m-0 font-ui text-display font-normal text-text text-balance max-[899px]:text-stat">
-            The UI system built for real SaaS
+            The UI system built for SaaS
           </h1>
           <p className="m-0 font-ui text-display font-normal text-text-secondary text-balance max-[899px]:text-stat">
             and the coding agents building it.
@@ -78,9 +66,8 @@ export function Home(): JSX.Element {
         </div>
 
         <p className="m-0 max-w-measure-body font-ui text-prose text-text-secondary text-pretty">
-          Beyond AI slop and generic templates. {componentIds.length} production-grade React 19
-          components paired with an explicit design language, agent guides, and a static linter so
-          your interface never drifts.
+          {componentIds.length} React 19 components paired with an explicit design language, agent
+          routing catalog, and static token linter.
         </p>
 
         <div className="flex flex-wrap items-center gap-10">
@@ -89,11 +76,9 @@ export function Home(): JSX.Element {
             variant="solid"
             radius="full"
             className="h-40 px-18 text-body font-medium"
-            onClick={() => {
-              window.location.hash = hrefFor.showcase;
-            }}
+            onClick={() => navigate(hrefFor.showcase)}
           >
-            <span>Explore Live Showcase</span>
+            <span>Explore showcase</span>
             <ArrowRight className="size-icon-sm" />
           </Button>
           <Button
@@ -101,20 +86,18 @@ export function Home(): JSX.Element {
             variant="soft"
             radius="full"
             className="h-40 px-18 text-body font-medium"
-            onClick={() => {
-              window.location.hash = hrefFor.install;
-            }}
+            onClick={() => navigate(hrefFor.install)}
           >
-            Verify with MIT Core
+            Install MIT Core
           </Button>
         </div>
       </header>
 
-      {/* Compact Double-Bezel Quick Start CLI */}
+      {/* Quick Start CLI */}
       <Section
         id="quick-start"
         title="Quick start"
-        description="Three commands from token setup to verified production components."
+        description="Initialize tokens, add primitives, and verify usage offline."
       >
         <div className="rounded-xl border border-border-subtle bg-bg-sunken p-4">
           <div className="flex items-center justify-between gap-12 px-16 py-8">
@@ -125,16 +108,7 @@ export function Home(): JSX.Element {
 
             <div className="flex items-center gap-10">
               <span className="font-mono text-code-sm text-text-tertiary">zsh</span>
-              <button
-                type="button"
-                onClick={() => {
-                  void copyQuickStart();
-                }}
-                className="inline-flex h-28 cursor-pointer items-center gap-6 rounded-full bg-surface-raised px-10 font-ui text-caption text-text-secondary transition-colors duration-quick hover:text-text"
-              >
-                {copied ? <Check className="size-icon-xs" /> : <Copy className="size-icon-xs" />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
+              <CopyButton text={QUICK_START_COPY} label="Copy quick start commands" />
             </div>
           </div>
 
@@ -167,11 +141,11 @@ export function Home(): JSX.Element {
         </div>
       </Section>
 
-      {/* Core Primitives Directory (11 functional groups) */}
+      {/* Core Primitives Directory */}
       <Section
         id="directory"
         title="Core Primitives"
-        description="Organized by UI function across 11 groups. Click any component to open its live playground and API."
+        description={`Organized by UI function across ${coreComponentGroups.length} groups. Open any component for its playground and API.`}
       >
         <div className="grid grid-cols-1 gap-12 min-[640px]:grid-cols-2 min-[1024px]:grid-cols-3">
           {coreComponentGroups.map((group) => (
@@ -203,11 +177,11 @@ export function Home(): JSX.Element {
         </div>
       </Section>
 
-      {/* Foundation & Guides */}
+      {/* Foundation & Specs */}
       <Section
         id="foundation"
-        title="Foundation & guides"
-        description="Tokens, typography, spacing, contrast rules and architecture guides."
+        title="Foundation & specs"
+        description="Tokens, typography, spacing, contrast rules and agent specs."
       >
         <div className="grid grid-cols-1 gap-12 min-[640px]:grid-cols-2">
           {GUIDE_CARDS.map((card) => (
@@ -221,7 +195,7 @@ export function Home(): JSX.Element {
                 <span className="font-ui text-body text-text-secondary">{card.desc}</span>
               </div>
               <span className="inline-flex items-center gap-6 font-ui text-small text-text-tertiary group-hover:text-text">
-                <span>Read guide</span>
+                <span>Read</span>
                 <ArrowRight className="size-icon-xs" />
               </span>
             </a>

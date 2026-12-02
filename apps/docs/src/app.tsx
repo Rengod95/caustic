@@ -1,7 +1,8 @@
 import { useEffect, type JSX } from 'react';
 import { Toaster } from '@caustic-ui/react';
 import { SettingsProvider } from './settings.tsx';
-import { useRoute } from './router.ts';
+import { RouterProvider, useRoute, type Route } from './router.ts';
+import { metaForRoute } from './seo.ts';
 import { Shell } from './shell.tsx';
 import { Home } from './pages/home.tsx';
 import { ShowcasePage } from './pages/showcase.tsx';
@@ -11,29 +12,11 @@ import { AgentsPage } from './pages/agents.tsx';
 import { FoundationPage } from './pages/foundation.tsx';
 import { ChangelogPage, DesignLanguagePage, InstallPage, PrinciplesPage } from './pages/docs.tsx';
 import { ComponentPage } from './pages/component.tsx';
-import { components } from './data.ts';
 
-export function App(): JSX.Element {
+function AppShell(): JSX.Element {
   const route = useRoute();
   useEffect(() => {
-    const titles: Record<string, string> = {
-      showcase: 'Showcase',
-      icons: 'Icons',
-      blocks: 'Blocks',
-      agents: 'For agents',
-      install: 'Install',
-      principles: 'Principles',
-      'design-language': 'Design language',
-      changelog: 'Changelog',
-    };
-    document.title =
-      route.page === 'component'
-        ? `${components[route.id]?.name ?? route.id} - Caustic docs`
-        : route.page === 'foundation'
-          ? `${route.slug} - Caustic docs`
-          : titles[route.page]
-            ? `${titles[route.page]} - Caustic docs`
-            : 'Caustic docs';
+    document.title = metaForRoute(route).title;
   }, [route]);
   return (
     <SettingsProvider>
@@ -64,5 +47,13 @@ export function App(): JSX.Element {
       </Shell>
       <Toaster label="Notifications" />
     </SettingsProvider>
+  );
+}
+
+export function App({ initialRoute }: { initialRoute?: Route | undefined } = {}): JSX.Element {
+  return (
+    <RouterProvider initialRoute={initialRoute}>
+      <AppShell />
+    </RouterProvider>
   );
 }

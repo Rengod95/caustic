@@ -36,6 +36,9 @@ jobs:
       - run: pnpm catalog:check
       - run: pnpm registry:check
       - run: pnpm docs:build
+        env:
+          DOCS_BASE: /caustic/
+          DOCS_ORIGIN: https://rengod95.github.io
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-docs
