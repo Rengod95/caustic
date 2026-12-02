@@ -1,5 +1,10 @@
+<p align="center">
+  <a href="https://rengod95.github.io/caustic/">
+    <img src="./docs/assets/social-preview.png" alt="Caustic — UI that stays disciplined even when AI writes the code." width="100%" />
+  </a>
+</p>
+
 <div align="center">
-  <h1>Caustic</h1>
   <p><strong>The UI system built for real SaaS — and the coding agents building it.</strong></p>
   <p>
     Beyond AI slop and generic templates. Production-grade React 19 primitives paired with an explicit design language, agent guides, and a static linter (<code>caustic check</code>) so your interface never drifts.
@@ -166,9 +171,9 @@ For engineering rules, contrast verification methods, motion curves, and contrib
 - [Foundation (`FOUNDATION.md`)](./FOUNDATION.md) — color tokens, contrast methodology, spatial/typography/geometry rules, and page layout policies (`PL1`–`PL6`)
 - [Principles (`PRINCIPLES.md`)](./PRINCIPLES.md) — component selection matrix, composition archetypes, and contributor rules
 - [Design Grammar (`DESIGN.md`)](./DESIGN.md) — compiled Design Grammar v2 reference
-- [Contributing (`CONTRIBUTING.md`)](./CONTRIBUTING.md) — local setup, verification gates, and architecture roles
+- [Contributing (`CONTRIBUTING.md`)](./.github/CONTRIBUTING.md) — local setup, verification gates, and architecture roles
 - [Changelog (`CHANGELOG.md`)](./CHANGELOG.md) — release history and migration notes
-- [Security (`SECURITY.md`)](./SECURITY.md) — vulnerability reporting policy
+- [Security (`SECURITY.md`)](./.github/SECURITY.md) — vulnerability reporting policy
 
 ## License
 

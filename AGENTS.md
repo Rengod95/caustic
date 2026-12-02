@@ -1,6 +1,6 @@
 # Caustic: instructions for agents working in this repository
 
-Read `CONTRIBUTING.md` first. It defines the roles, the component rules and the review checks.
+Read `.github/CONTRIBUTING.md` first. It defines the roles, the component rules and the review checks.
 
 ## Commands
 

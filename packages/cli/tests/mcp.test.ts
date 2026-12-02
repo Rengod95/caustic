@@ -150,10 +150,14 @@ void describe('caustic mcp', () => {
 void describe('caustic mcp without the MCP SDK', () => {
   void it('exits 2 and says how to run the server, on one line', () => {
     const register = join(here, 'support/no-mcp-sdk.register.mjs');
-    const r = spawnSync(process.execPath, ['--import', 'tsx', '--import', register, bin, 'mcp'], {
-      encoding: 'utf8',
-      cwd: repo,
-    });
+    const r = spawnSync(
+      process.execPath,
+      ['--no-deprecation', '--import', 'tsx', '--import', register, bin, 'mcp'],
+      {
+        encoding: 'utf8',
+        cwd: repo,
+      },
+    );
     assert.equal(r.status, 2, r.stderr);
     assert.equal(r.stdout, '');
     const lines = r.stderr.trim().split('\n');
