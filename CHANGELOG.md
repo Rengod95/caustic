@@ -4,7 +4,7 @@ Each package keeps its own CHANGELOG.md; the five published packages ([@caustic-
 
 ## 1.2.0
 
-Introduces `@caustic-ui/icons` (330 custom icons paired with semantic icon size tokens), upgrades `AppShell` with Electron-friendly dual-rail & connected header support, expands layout primitives (`Cluster`, `Grid`, `Inline`, `Stack`, `BentoGrid`, `SplitLayout`, `PageContainer`, `Section`), redesigns the docs & showcase site in Obsidian/Paper monochrome, and adds `caustic grammar` plus expanded `catalog` metadata.
+Introduces `@caustic-ui/icons` (330 custom MIT icons paired with semantic icon size tokens), upgrades `AppShell` with Electron-friendly dual-rail & connected header support, consolidates 11 core layout primitives (`PageContainer`, `BentoGrid`, `SplitLayout`, `AutoGrid`, `ResizableSplit`, `ScrollRail`, `Cover`, `AspectFrame`, `MasonryGrid`, `OverflowCluster`, `Switcher`), switches all five packages to a zero-redistribution 100% pure-MIT font architecture (`fontHref`/`suitFontHref`/`hangulUnicodeRange` + `caustic fonts` CLI/MCP helper), redesigns the docs & showcase site in Polar monochrome, and adds `caustic grammar` plus expanded `catalog` metadata.
 
 ## 1.1.0
 

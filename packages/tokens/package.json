@@ -24,6 +24,7 @@
       "types": "./dist/tokens.d.mts",
       "default": "./dist/tokens.mjs"
     },
+    "./contrast": "./dist/contrast.json",
     "./tw-merge.json": "./dist/tw-merge.json",
     "./tokens.core.json": "./dist/tokens.core.json",
     "./tokens.light.json": "./dist/tokens.light.json",
@@ -39,6 +40,7 @@
         "types": "./dist/tokens.d.mts",
         "default": "./dist/tokens.mjs"
       },
+      "./contrast": "./dist/contrast.json",
       "./tw-merge.json": "./dist/tw-merge.json",
       "./tokens.core.json": "./dist/tokens.core.json",
       "./tokens.light.json": "./dist/tokens.light.json",

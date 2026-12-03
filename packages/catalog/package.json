@@ -17,6 +17,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./catalog.json": "./dist/catalog.json",
+    "./grammar.json": "./dist/grammar.json",
+    "./grammar.md": "./dist/grammar.md",
     "./llms.txt": "./dist/llms.txt",
     "./llms-full.txt": "./dist/llms-full.txt",
     "./DESIGN.md": "./dist/DESIGN.md",
@@ -33,6 +35,8 @@
         "default": "./dist/lib/index.js"
       },
       "./catalog.json": "./dist/catalog.json",
+      "./grammar.json": "./dist/grammar.json",
+      "./grammar.md": "./dist/grammar.md",
       "./llms.txt": "./dist/llms.txt",
       "./llms-full.txt": "./dist/llms-full.txt",
       "./DESIGN.md": "./dist/DESIGN.md",

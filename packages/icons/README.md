@@ -28,3 +28,7 @@ export function NavRow({ active }: { active: boolean }) {
 - `@caustic-ui/icons`: tree-shakeable React 19 icon components and `IconEmphasisProvider`.
 - `@caustic-ui/icons/meta`: icon catalog metadata (`iconMeta`, `ICON_CATEGORIES`, `ICON_DOMAINS`, `iconCount`).
 - `@caustic-ui/icons/svg`: `renderIconSvg(name, { size, emphasis })` for static SVG export.
+
+## License
+
+MIT
