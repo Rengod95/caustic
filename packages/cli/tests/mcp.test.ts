@@ -98,6 +98,12 @@ void describe('caustic mcp', () => {
     assert.equal(field(prompt.data, 'kind'), 'recipe');
     const names = await call('tokens', { group: 'radius' });
     assert.ok(list(field(names.data, 'names')).length > 0);
+    const fontTokens = await call('tokens', { group: 'font' });
+    const fontSetup = record(field(fontTokens.data, 'setup'));
+    const fontModes = record(fontSetup.modes);
+    for (const m of ['cdn', 'next', 'local', 'system']) assert.ok(isRecord(fontModes[m]), m);
+    assert.ok(isRecord(fontSetup.urls));
+    assert.equal(typeof fontSetup.hangulUnicodeRange, 'string');
     const values = await call('tokens', { values: true, group: 'text', theme: 'dark' });
     assert.ok(
       Object.values(record(field(values.data, 'tokens'))).every(
@@ -121,6 +127,9 @@ void describe('caustic mcp', () => {
 
     const domain = await call('grammar', { domain: 'typography' });
     assert.equal(field(domain.data, 'id'), 'typography');
+    const tl4 = record(field(domain.data, 'TL4'));
+    const tl4Modes = record(field(tl4.fontSetup, 'modes'));
+    for (const m of ['cdn', 'next', 'local', 'system']) assert.equal(typeof tl4Modes[m], 'string', m);
 
     const md = await call('grammar', { domain: 'geometry', format: 'markdown' });
     assert.match(text(field(md.data, 'text')), /^## Domain E: Geometry/);

@@ -36,6 +36,9 @@ declare module '@caustic-ui/tokens/tokens' {
     size: Record<string, Record<string, number>>;
     type: Record<string, Role>;
     font: Record<string, string>;
+    fontHref: string;
+    suitFontHref: string;
+    hangulUnicodeRange: string;
     elevation: { light: Record<string, string>; dark: Record<string, string> };
     blur: Record<string, number>;
     motion: {

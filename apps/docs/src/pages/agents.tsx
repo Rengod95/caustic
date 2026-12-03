@@ -79,6 +79,12 @@ const commandRows: TableRow[] = [
     gives: 'Semantic colors with light and dark values and where to use each.',
   },
   {
+    id: 'fonts',
+    command: 'npx @caustic-ui/cli fonts [cdn|local|next|system]',
+    gives:
+      'Configures Geist, Geist Mono, and SUIT Variable fonts (auto-detects Electron, Next.js, or web; local downloads SHA-256-verified SUIT).',
+  },
+  {
     id: 'plan',
     command: 'npx @caustic-ui/cli plan "<requirement>"',
     gives:

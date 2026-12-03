@@ -1,7 +1,7 @@
 {
   "name": "@caustic-ui/tokens",
   "version": "1.2.0",
-  "description": "Caustic design tokens: CSS variables, a Tailwind CSS 4 theme, self-hosted fonts and DTCG token files.",
+  "description": "Caustic design tokens: CSS variables, a Tailwind CSS 4 theme, font URLs and DTCG token files.",
   "homepage": "https://caustic-ui.github.io/caustic/",
   "bugs": "https://github.com/caustic-ui/caustic/issues",
   "license": "MIT",
@@ -13,14 +13,12 @@
   "files": [
     "dist",
     "!dist/tokens.js",
-    "!dist/contrast.js",
-    "fonts"
+    "!dist/contrast.js"
   ],
   "type": "module",
   "exports": {
     "./caustic.css": "./dist/caustic.css",
     "./theme.css": "./dist/theme.css",
-    "./fonts.css": "./dist/fonts.css",
     "./tokens.css": "./dist/caustic.tokens.css",
     "./tokens": {
       "types": "./dist/tokens.d.mts",
@@ -36,7 +34,6 @@
     "exports": {
       "./caustic.css": "./dist/caustic.css",
       "./theme.css": "./dist/theme.css",
-      "./fonts.css": "./dist/fonts.css",
       "./tokens.css": "./dist/caustic.tokens.css",
       "./tokens": {
         "types": "./dist/tokens.d.mts",

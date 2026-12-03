@@ -120,7 +120,7 @@ The build checks every pair in `contrastRules` (`packages/tokens/src/tokens.mjs`
 
 ## Typography (TL1–TL4)
 
-**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable handles Hangul (self-hosted and unicode-range scoped to Hangul and CJK punctuation via `@caustic-ui/tokens/fonts.css`). Restrict `font-mono` (Geist Mono) strictly to code, diffs, CLI commands, and literal token identifiers; prose numbers, names, and value cells inherit the UI sans (`tabular-nums` aligns digits) (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
+**Typeface.** Set all human-readable text in one sans-serif. Geist comes first, and SUIT Variable (v2.0.5, unicode-range scoped to Hangul and CJK punctuation) handles Hangul, falling back to `Apple SD Gothic Neo` and `Malgun Gothic` when SUIT is omitted. `@caustic-ui/tokens` bundles zero font binaries (100% pure MIT) and emits zero remote `@import` calls in `caustic.css` or `styles.css` (safe for Electron CSP and offline apps); configure runtime fonts with `npx @caustic-ui/cli fonts` (`cdn`, `next`, `local`, or `system`). Restrict `font-mono` (Geist Mono) strictly to code, diffs, CLI commands, and literal token identifiers; prose numbers, names, and value cells inherit the UI sans (`tabular-nums` aligns digits) (PRINCIPLES B15). Set agent replies in the sans-serif `prose` style.
 
 Two more family utilities are shipped but are not for general text. `font-voice` is an alias of `font-ui` (the same stack) kept for the agent components; write `font-ui` in new code. `font-serif` (Newsreader, then Noto Serif KR, then system serifs) is only for the display text of `ColorTile`; an app that wants those two faces loads them itself, and without them the stack falls to a system serif.
 
@@ -183,7 +183,7 @@ Pair hierarchy through size and ink contrast rather than heavy weights:
 
 - **Kicker tracking (`tracking-kicker`):** Uppercase kickers and eyebrows use `tracking-kicker` (`0.05em` in Latin/English and `0em` under Korean `[lang|="ko"]`).
 - **Tabular numerals:** Apply `tabular-nums` on `text-stat`, counters, pricing, timestamps, progress readouts, and numeric table columns.
-- **Hangul:** Korean text resolves to self-hosted SUIT Variable (unicode-range scoped to Hangul and CJK punctuation) with `-0.01em` tracking under `[lang|="ko"]`, `0em` kicker tracking, and `word-break: keep-all`.
+- **Hangul:** Korean text resolves to SUIT Variable (v2.0.5, unicode-range scoped to Hangul and CJK punctuation, or OS fallbacks `Apple SD Gothic Neo` / `Malgun Gothic` when omitted) with `-0.01em` tracking under `[lang|="ko"]`, `0em` kicker tracking, and `word-break: keep-all`.
 
 ## Spacing, lines, radius, and sizes
 

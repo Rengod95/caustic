@@ -986,6 +986,34 @@ function TypographyPage() {
             </div>
           ))}
         </div>
+        <div className={`${card} grid gap-12`}>
+          <div className="flex flex-wrap items-center justify-between gap-8">
+            <span className="font-ui text-body font-medium text-text">
+              Zero-redistribution runtime fonts
+            </span>
+            <Mono>npx @caustic-ui/cli fonts [cdn|local|next|system]</Mono>
+          </div>
+          <p className="m-0 max-w-measure-prose font-ui text-small text-text-secondary text-pretty">
+            All five packages stay 100% pure MIT with zero bundled font binaries and zero remote{' '}
+            <Mono>@import</Mono> calls in CSS. Configure Geist, Geist Mono, and SUIT Variable for
+            your target runtime:
+          </p>
+          <div className="grid gap-8 min-[760px]:grid-cols-2">
+            {(
+              [
+                ['cdn', TL4.fontSetup.modes.cdn],
+                ['next', TL4.fontSetup.modes.next],
+                ['local', TL4.fontSetup.modes.local],
+                ['system', TL4.fontSetup.modes.system],
+              ] as const
+            ).map(([mode, desc]) => (
+              <div key={mode} className="grid content-start gap-4 rounded-md bg-bg p-12">
+                <Mono>{mode}</Mono>
+                <span className="font-ui text-small text-text-secondary text-pretty">{desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </Section>
 
       {scaleGroups.map((group) => (

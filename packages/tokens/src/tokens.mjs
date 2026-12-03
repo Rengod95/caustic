@@ -536,12 +536,11 @@ export const densityDesktop = {
   },
 };
 
-// Hangul: Geist has no Hangul, so Korean takes the next face in the stack: SUIT Variable, self-hosted rather than a
-// Google font. caustic ships it (fonts/suit, SIL OFL 1.1) with an @font-face in
-// @caustic-ui/tokens/fonts.css limited to Hangul and CJK punctuation, so Latin and digits stay Geist. It is variable 100–900,
-// so 400/500/600/700 are real weights on every machine; a system face (Noto Sans CJK on Linux, Malgun Gothic on Windows)
-// has only Regular and Bold, where 500 renders as 400 and 600 as 700. Apple SD Gothic Neo and Malgun Gothic are the
-// fallbacks for a page that does not load fonts.css.
+// Hangul: Geist has no Hangul, so Korean takes the next face in the stack: SUIT Variable. To keep @caustic-ui/tokens
+// 100% pure MIT with zero font binary redistribution and zero remote @import calls in caustic.css (safe for Electron CSP
+// and offline apps), apps load Geist and SUIT via `npx @caustic-ui/cli fonts` (`cdn`, `next`, `local`, or `system`).
+// SUIT is variable 100–900, so 400/500/600/700 are real weights; Apple SD Gothic Neo and Malgun Gothic are the OS
+// fallbacks when SUIT is not loaded.
 export const font = {
   ui: '"Geist", "SUIT Variable", "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   // There is one sans for everything people read; voice is an alias of ui, kept for the agent components.
@@ -553,26 +552,16 @@ export const font = {
   mono: '"Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace',
 };
 
-// The web fonts: import @caustic-ui/tokens/fonts.css before any other stylesheet. It declares only the self-hosted faces (fontFaces) and
-// makes no remote request. fontHref is the Google Fonts URL for Geist and Geist Mono; an app that wants
-// those faces puts it in a <link>, fonts.css never imports it.
+// Official web font URLs & Hangul unicode-range. caustic.css and styles.css never emit remote @import calls;
+// apps wire these via `npx @caustic-ui/cli fonts` (<link>, next/font/google, or local SHA-256-verified self-hosting).
 export const fontHref =
   'https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap';
-// Self-hosted faces. `src` is relative to dist/fonts.css; Vite and other bundlers resolve and copy the file. The
-// unicode-range is Hangul (jamo, compatibility jamo, extended A/B, syllables), CJK symbols and punctuation and the
-// full-width forms, so the browser fetches SUIT only for a page with Korean text and never uses it for Latin.
-export const fontFaces = [
-  {
-    family: 'SUIT Variable',
-    src: '../fonts/suit/SUIT-Variable.woff2',
-    format: 'woff2',
-    weight: '100 900',
-    license: 'SIL OFL 1.1, fonts/suit/OFL.txt',
-    version: 'SUIT v2.0.5 (github.com/sun-typeface/SUIT)',
-    unicodeRange:
-      'U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF',
-  },
-];
+export const suitFontHref =
+  'https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css';
+// Hangul (jamo, compatibility jamo, extended A/B, syllables), CJK symbols and punctuation, and full-width forms,
+// so local SUIT Variable @font-face declarations apply only to Korean text and keep Latin/digits on Geist.
+export const hangulUnicodeRange =
+  'U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF';
 
 // Type: Polar-calibrated serene editorial hierarchy (12px minimum floor). [family, size, lineHeight, weight, tracking(em)].
 export const type = {

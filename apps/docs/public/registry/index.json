@@ -3023,18 +3023,6 @@
       "registryDependencies": []
     },
     {
-      "id": "tokens-fonts",
-      "kind": "tokens",
-      "title": "self-hosted web fonts and fonts.css",
-      "files": [
-        "tokens/fonts.css",
-        "fonts/suit/OFL.txt",
-        "fonts/suit/SUIT-Variable.woff2"
-      ],
-      "dependencies": {},
-      "registryDependencies": []
-    },
-    {
       "id": "tool-call",
       "kind": "component",
       "title": "tool-call",

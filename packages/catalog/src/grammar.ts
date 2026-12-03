@@ -229,6 +229,22 @@ const TypographyDomain = z.object({
     tabularNumeralsRule: z.string(),
     monospaceRule: z.string(),
     hangulRule: z.string(),
+    fontSetup: z.object({
+      policy: z.string(),
+      command: z.string(),
+      urls: z.object({
+        geist: z.string(),
+        suit: z.string(),
+        suitWoff2: z.string(),
+      }),
+      hangulUnicodeRange: z.string(),
+      modes: z.object({
+        cdn: z.string(),
+        next: z.string(),
+        local: z.string(),
+        system: z.string(),
+      }),
+    }),
   }),
 });
 
@@ -523,6 +539,22 @@ export interface TypographyDomainGrammar {
     tabularNumeralsRule: string;
     monospaceRule: string;
     hangulRule: string;
+    fontSetup: {
+      policy: string;
+      command: string;
+      urls: {
+        geist: string;
+        suit: string;
+        suitWoff2: string;
+      };
+      hangulUnicodeRange: string;
+      modes: {
+        cdn: string;
+        next: string;
+        local: string;
+        system: string;
+      };
+    };
   };
 }
 
@@ -1125,7 +1157,29 @@ export const designGrammar: DesignGrammar = DesignGrammar.parse({
         monospaceRule:
           'Restrict font-mono (Geist Mono) strictly to code, diffs, CLI commands, and literal token identifiers; prose numbers inherit the UI sans.',
         hangulRule:
-          'Korean text resolves to self-hosted SUIT Variable (unicode-range scoped to Hangul and CJK punctuation) with -0.01em tracking under [lang|="ko"], 0em kicker tracking, and word-break: keep-all.',
+          'Korean text resolves to SUIT Variable (v2.0.5, unicode-range scoped to Hangul and CJK punctuation) with -0.01em tracking under [lang|="ko"], 0em kicker tracking, and word-break: keep-all; when SUIT is not loaded, the stack falls back to Apple SD Gothic Neo and Malgun Gothic.',
+        fontSetup: {
+          policy:
+            'Zero font redistribution: @caustic-ui/tokens ships font stacks and URL constants only (pure MIT) and never emits remote @import calls in caustic.css or styles.css.',
+          command: 'npx @caustic-ui/cli fonts [cdn|local|next|system]',
+          urls: {
+            geist:
+              'https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap',
+            suit: 'https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css',
+            suitWoff2:
+              'https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.woff2',
+          },
+          hangulUnicodeRange:
+            'U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF',
+          modes: {
+            cdn: 'Standard web apps: add Google Fonts <link> for Geist and Geist Mono plus jsDelivr <link> for SUIT Variable v2.0.5.',
+            next: 'Next.js apps: load Geist and Geist_Mono via next/font/google, bind --cs-font-ui and --cs-font-mono to their CSS variables, and load SUIT Variable via <link> or local self-hosting.',
+            local:
+              'Electron, offline, or strict-CSP apps: run npx @caustic-ui/cli fonts local to download SUIT-Variable.woff2 (SHA-256 verified) and OFL.txt, write local fonts.css, and install geist or @fontsource-variable/geist locally.',
+            system:
+              'Zero external font requests: rely on OS native fallbacks (Apple SD Gothic Neo, Malgun Gothic, system-ui, ui-monospace) with Hangul tracking intact.',
+          },
+        },
       },
     },
 

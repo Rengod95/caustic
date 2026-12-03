@@ -92,6 +92,7 @@ export function causticBlock(links: BlockLinks = 'files'): string {
     '',
     `- \`${run('prompt <id|recipe>')}\`: one prompt that installs a component or builds a screen, with the rules and the source.`,
     `- \`${run('info')}\`: installed versions, catalog digest, tokens and skill. Run it first.`,
+    `- \`${run('fonts [cdn|local|next|system]')}\`: configure Geist and SUIT Variable fonts for web, Next.js, Electron/offline, or system fallback.`,
     `- \`${run('find "<need>"')}\`: route a need in words to fitting components.`,
     `- \`${run('plan "<requirement>"')}\`: a screen composition with components, install commands and prompts.`,
     `- \`${MCP_RUN}\`: the same lookups as a local MCP server on stdio.`,

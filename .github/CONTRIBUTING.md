@@ -180,7 +180,7 @@ Node and pnpm versions come from `package.json` (`engines`, `packageManager`); `
 
 `pnpm registry:build` writes the registry the docs site serves at `/registry/`: `apps/docs/public/registry/index.json` and one `<id>.json` per item. The files are committed; `pnpm registry:check` fails when they are stale, so run the build after you change a component, a lib, a hook, an icon, the tokens or the package version. The builder is `packages/gateway/src/registry-build.ts`.
 
-Items: one per component (`<id>`), one per shared file (`lib-<name>`, `hook-<name>`, `effect-<name>`), `icons`, `tokens`, `tokens-fonts` and `styles` (the stylesheet entry). Fixtures are not part of any item.
+Items: one per component (`<id>`), one per shared file (`lib-<name>`, `hook-<name>`, `effect-<name>`), `icons`, `tokens` and `styles` (the stylesheet entry). Fixtures are not part of any item.
 
 ### Item format (`formatVersion: 1`)
 

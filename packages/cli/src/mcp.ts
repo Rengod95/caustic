@@ -14,6 +14,7 @@ import { closest, UsageError } from './args.ts';
 import { component, DEPTHS, showData, type Depth } from './show.ts';
 import { InputError, run as runCheck } from './check/index.ts';
 import { find } from './find.ts';
+import { fontSetupGuidance } from './fonts.ts';
 import { grammarDomainMarkdown, readGrammarJson, readGrammarMarkdown } from './info.ts';
 import { planFor } from './plan.ts';
 import { readComponentSource } from './prompt.ts';
@@ -79,7 +80,7 @@ export const TOOLS: Tool[] = [
   {
     name: 'tokens',
     description:
-      'Token utility names by group, or with values=true the semantic colors with light and dark values and their use.',
+      'Token utility names by group (including Geist & SUIT Variable font setup guidance for cdn, next, local/Electron, and system on group="font" or unfiltered), or with values=true the semantic colors with light and dark values and their use.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -241,14 +242,21 @@ export async function callTool(
       }
       if (!group)
         return Object.fromEntries(
-          Object.entries(catalog.tokens).map(([g, names]) => [g, { count: names.length, names }]),
+          Object.entries(catalog.tokens).map(([g, names]) => [
+            g,
+            g === 'font'
+              ? { count: names.length, names, setup: fontSetupGuidance() }
+              : { count: names.length, names },
+          ]),
         );
       const names = catalog.tokens[group];
       if (!names)
         throw new UsageError(
           `unknown token group "${group}"; groups: ${Object.keys(catalog.tokens).join(', ')}`,
         );
-      return { group, names };
+      return group === 'font'
+        ? { group, names, setup: fontSetupGuidance() }
+        : { group, names };
     }
     case 'check': {
       const rules = strings(a.rules);

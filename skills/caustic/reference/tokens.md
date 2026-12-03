@@ -42,6 +42,15 @@ Surfaces are opaque: no translucent fills and no `backdrop-blur`. Two families o
 and `font-mono` for real code (a diff, a copy line, inline code, a command line). Agent replies use the `prose` style
 in the sans family.
 
+### Runtime fonts (Geist & SUIT Variable)
+
+`caustic.css` and `styles.css` never emit remote `@import` calls or bundle font binaries. Configure **Geist**, **Geist Mono**, and **SUIT Variable** (Hangul) for the target runtime with `npx @caustic-ui/cli fonts [cdn|local|next|system]`:
+
+- `cdn`: `<link>` tags for Google Fonts (Geist/Geist Mono) and jsDelivr (SUIT Variable v2.0.5).
+- `next`: `next/font/google` + `--cs-font-ui`/`--cs-font-mono` CSS variable binding + SUIT.
+- `local`: downloads SHA-256-verified `SUIT-Variable.woff2` + `OFL.txt` locally with `fonts.css` and guides local `geist` install (Electron / offline / strict CSP).
+- `system`: OS native fallbacks (`Apple SD Gothic Neo`, `Malgun Gothic`) with zero network calls.
+
 ## Depth, agent utilities and emphasis
 
 - **One depth cue per surface.** A resting card, list or input has the 1px edge line (`shadow-edge`) and no shadow. A

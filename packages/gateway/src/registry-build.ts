@@ -30,7 +30,6 @@ const reactDir = join(root, 'packages/react');
 const reactPkg: { version: string; dependencies: Record<string, string> } = JSON.parse(
   readFileSync(join(reactDir, 'package.json'), 'utf8'),
 );
-const tokensDir = join(root, 'packages/tokens');
 const iconsPkgSrc = join(root, 'packages/icons/src');
 
 const BINARY = /\.(woff2?|ttf|otf|png|jpg|jpeg|gif|webp)$/;
@@ -136,18 +135,6 @@ function collectDrafts(): Draft[] {
     files: ['caustic.css', 'theme.css', 'tw-merge.json'].map((f) =>
       draftFile(join(tokensDist, f), `tokens/${f}`),
     ),
-  });
-  const fonts = join(tokensDir, 'fonts');
-  drafts.push({
-    id: 'tokens-fonts',
-    kind: 'tokens',
-    title: 'self-hosted web fonts and fonts.css',
-    files: [
-      draftFile(join(tokensDist, 'fonts.css'), 'tokens/fonts.css'),
-      ...listFiles(fonts).map((f) =>
-        draftFile(f, `fonts/${relative(fonts, f).split('\\').join('/')}`),
-      ),
-    ],
   });
   // The stylesheet entry: the package's styles.css with the token imports pointed at the copied token files.
   const styles = readFileSync(join(reactSrc, 'styles.css'), 'utf8')

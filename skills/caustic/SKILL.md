@@ -28,6 +28,15 @@ If a command exits with 2, the catalog could not be read: report that, do not gu
 The catalog is also written as plain markdown: `llms.txt` (index), `components/<id>.md`, `recipes/<id>.md`,
 `guide.md`, `tokens.md` and `DESIGN.md` in `@caustic-ui/catalog`. Read those when you cannot run the CLI.
 
+### Fonts
+
+`@caustic-ui/tokens` is 100% pure MIT: it ships zero font binaries and emits zero remote `@import` calls in `caustic.css` or `styles.css` (safe for Electron CSP and offline apps). Run `npx @caustic-ui/cli fonts [cdn|local|next|system]` (or pass `--fonts <mode>` to `npx @caustic-ui/cli init`) to set up **Geist**, **Geist Mono**, and **SUIT Variable** (Hangul):
+
+- `cdn`: Google Fonts + jsDelivr `<link>` tags for standard web apps.
+- `next`: `next/font/google` (`Geist`, `Geist_Mono`) + `--cs-font-*` CSS wiring + SUIT Variable.
+- `local`: downloads `SUIT-Variable.woff2` (v2.0.5, SHA-256 verified) + `OFL.txt` locally, writes `fonts.css`, and guides local `geist` / `@fontsource-variable/geist` install for Electron/offline apps.
+- `system`: zero external requests, using OS native fallbacks (`Apple SD Gothic Neo`, `Malgun Gothic`, `system-ui`).
+
 Read a reference only when the step below sends you to it.
 
 ## Workflow
@@ -64,6 +73,7 @@ Keep the loop small: route and expand only what the current region needs, and ch
 | `npx @caustic-ui/cli recipes [id]` | Screen recipes: regions, roles and suggested components | [recipes](reference/recipes.md) |
 | `npx @caustic-ui/cli tokens [group]` | The token utilities you may use, by group | [tokens](reference/tokens.md) |
 | `npx @caustic-ui/cli tokens --values [group]` | Semantic colors with light and dark values and where to use each | [tokens](reference/tokens.md) |
+| `npx @caustic-ui/cli fonts [cdn\|local\|next\|system] [--dir path]` | Configure Geist, Geist Mono, and SUIT Variable (auto-detects Electron, Next.js, or web) | [tokens](reference/tokens.md) |
 | `npx @caustic-ui/cli prompt <id\|recipe>` | A ready prompt: install paths, fit rules, what not to change, checks and the source | this file |
 | `npx @caustic-ui/cli plan "<requirement>" [--json]` | A screen composition: matched recipe, regions with components and roles, install commands, prompts to run | this file |
 | `npx @caustic-ui/cli mcp` | The same lookups as a local MCP server on stdio (list, find, info, prompt, tokens, check, plan). Run it as `npx -y -p @caustic-ui/cli -p @modelcontextprotocol/sdk@1.32.2 npx @caustic-ui/cli mcp`; the MCP SDK is an optional peer | this file |

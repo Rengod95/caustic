@@ -2797,17 +2797,8 @@ export default {
     "mono": "\"Geist Mono\", ui-monospace, \"SF Mono\", \"Cascadia Code\", Consolas, monospace"
   },
   "fontHref": "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap",
-  "fontFaces": [
-    {
-      "family": "SUIT Variable",
-      "src": "../fonts/suit/SUIT-Variable.woff2",
-      "format": "woff2",
-      "weight": "100 900",
-      "license": "SIL OFL 1.1, fonts/suit/OFL.txt",
-      "version": "SUIT v2.0.5 (github.com/sun-typeface/SUIT)",
-      "unicodeRange": "U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF"
-    }
-  ],
+  "suitFontHref": "https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css",
+  "hangulUnicodeRange": "U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF, U+FF00-FFEF",
   "hangul": {
     "lang": "ko",
     "tracking": [

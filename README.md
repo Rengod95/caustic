@@ -100,8 +100,12 @@ Import the stylesheet once in your Tailwind CSS v4 entry file (replaces `@import
 ```css
 /* src/index.css */
 @import "@caustic-ui/react/styles.css";
-/* Optional self-hosted Hangul / CJK punctuation font (SUIT): */
-@import "@caustic-ui/tokens/fonts.css";
+```
+
+Configure **Geist**, **Geist Mono**, and **SUIT Variable** (Hangul) for your runtime (`cdn`, `next`, `local` for Electron/offline, or `system` fallback) — `styles.css` never makes hidden CDN calls:
+
+```bash
+npx @caustic-ui/cli fonts
 ```
 
 ```tsx
@@ -149,9 +153,9 @@ Five lockstep-versioned MIT packages — auditable line by line before you ever 
 |---|---|---|
 | [`@caustic-ui/react`](./packages/react/README.md) | React 19 UI primitives, 11 layout primitives, unified `AppShell`, and Agent UI | `npm install @caustic-ui/react` |
 | [`@caustic-ui/icons`](./packages/icons/README.md) | 330 dedicated MIT icons with `muted` / `default` / `selected` emphasis | `npm install @caustic-ui/icons` |
-| [`@caustic-ui/tokens`](./packages/tokens/README.md) | Semantic light/dark/compact tokens, Tailwind v4 `@theme`, Hangul (`SUIT`) tracking | `npm install @caustic-ui/tokens` |
+| [`@caustic-ui/tokens`](./packages/tokens/README.md) | Semantic light/dark/compact tokens, Tailwind v4 `@theme`, Hangul tracking & font URLs | `npm install @caustic-ui/tokens` |
 | [`@caustic-ui/catalog`](./packages/catalog/README.md) | Compiled catalog JSON, Design Grammar v2, and `llms.txt` agent specs | `npm install @caustic-ui/catalog` |
-| [`@caustic-ui/cli`](./packages/cli/README.md) | Registry CLI (`add`/`diff`/`update`), planner (`plan`), linter (`check`), MCP server | `npx @caustic-ui/cli init` |
+| [`@caustic-ui/cli`](./packages/cli/README.md) | Registry CLI (`add`/`diff`/`update`), font helper (`fonts`), planner (`plan`), linter (`check`), MCP server | `npx @caustic-ui/cli init` |
 
 ---
 
@@ -173,4 +177,4 @@ Follow progress or start a thread in [GitHub Discussions](https://github.com/cau
 
 ## License
 
-[MIT](./LICENSE) — see [ICONS-NOTICE.md](./packages/react/ICONS-NOTICE.md) for status orb & font attribution notes.
+[MIT](./LICENSE) — all five `@caustic-ui/*` packages are 100% pure MIT with zero third-party font or icon redistribution (see [ICONS-NOTICE.md](./packages/react/ICONS-NOTICE.md)).

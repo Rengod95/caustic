@@ -160,6 +160,11 @@ export function renderGrammarMarkdown(g: DesignGrammar): string {
     `- **Tabular numerals:** ${typography.TL4.tabularNumeralsRule}`,
     `- **Monospace:** ${typography.TL4.monospaceRule}`,
     `- **Hangul:** ${typography.TL4.hangulRule}`,
+    `- **Font setup:** ${typography.TL4.fontSetup.policy} Run ${code(typography.TL4.fontSetup.command)}.`,
+    `  - ${code('cdn')}: ${typography.TL4.fontSetup.modes.cdn}`,
+    `  - ${code('next')}: ${typography.TL4.fontSetup.modes.next}`,
+    `  - ${code('local')}: ${typography.TL4.fontSetup.modes.local}`,
+    `  - ${code('system')}: ${typography.TL4.fontSetup.modes.system}`,
     '',
 
     // ---- Domain E ----

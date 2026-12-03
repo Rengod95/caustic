@@ -20,6 +20,13 @@ import { planFor, planLines } from './plan.ts';
 import { run } from './run.ts';
 import { component, DEPTHS, showData, type Depth } from './show.ts';
 import { MCP_RUN, parseClient, writeClient, type ClientResult } from './client.ts';
+import {
+  FontError,
+  detectFontMode,
+  formatFontsLines,
+  parseFontMode,
+  runFonts,
+} from './fonts.ts';
 import { valuesCommand } from './values.ts';
 import {
   AUTH_COMMANDS,
@@ -87,6 +94,10 @@ const USAGE: readonly (readonly [string, string?])[] = [
     'mcp',
     'run the local MCP server on stdio (list, find, info, prompt, tokens, grammar, check, plan)',
   ],
+  [
+    'fonts [cdn|local|next|system] [--dir path] [--force]',
+    'configure Geist and SUIT Variable fonts (auto-detects Electron, Next.js, or web)',
+  ],
   ['info', 'installed versions, catalog digest, tokens and skill'],
   [
     'docs <guide|tokens|design|llms|llms-full>',
@@ -94,7 +105,7 @@ const USAGE: readonly (readonly [string, string?])[] = [
   ],
   ['check <files…> [--rules a,b] [--github] [--advisory] [--list-rules]'],
   [
-    'init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url]',
+    'init [--dir path] [--force] [--no-skill] [--target dir] [--alias a] [--css file] [--registry url] [--fonts cdn|local|next|system]',
     'install the caustic skill (default .claude/skills/caustic) and write caustic.json',
   ],
   [
@@ -670,7 +681,12 @@ function tokensCmd(catalog: Catalog, p: Parsed, asJson: boolean) {
   const names = catalog.tokens[group];
   if (!names) throw new Error(`token group "${group}" is listed in the catalog but has no names`);
   if (asJson) return json({ group, use: TOKEN_USE[group] ?? '', names });
-  return out([`${group} (${names.length}): ${TOKEN_USE[group] ?? ''}`, names.join('  ')]);
+  const lines = [`${group} (${names.length}): ${TOKEN_USE[group] ?? ''}`, names.join('  ')];
+  if (group === 'font')
+    lines.push(
+      `next: ${run('fonts')}   (configure Geist and SUIT Variable for web, Next.js, Electron/offline, or system)`,
+    );
+  return out(lines);
 }
 
 async function checkCmd(catalog: Catalog, p: Parsed, asJson: boolean): Promise<number> {
@@ -719,6 +735,8 @@ function clientFileLines(r: ClientResult): string[] {
 async function init(p: Parsed, asJson: boolean) {
   const clientArg = str(p.flags.client);
   const client = clientArg ? parseClient(clientArg) : undefined;
+  const fontsArg = str(p.flags.fonts);
+  const fontMode = fontsArg ? parseFontMode(fontsArg) : undefined;
   if (p.flags['dry-run'] && !client)
     throw new UsageError(`--dry-run needs --client: ${run('init --client claude --dry-run')}`);
   const cwd = resolve(str(p.flags.cwd) ?? '.');
@@ -741,10 +759,19 @@ async function init(p: Parsed, asJson: boolean) {
   // With --client, an existing caustic.json (and skill) is kept so the command can be run again to refresh the block.
   if (client && existsSync(join(cwd, 'caustic.json')) && !p.flags.force) {
     const r = writeClient(cwd, client);
-    if (asJson) return json({ kept: ['caustic.json'], ...r });
+    const fontResult = fontMode
+      ? await runFonts({ mode: fontMode, cwd, force: Boolean(p.flags.force) })
+      : undefined;
+    if (asJson)
+      return json({
+        kept: ['caustic.json'],
+        ...r,
+        ...(fontResult ? { fonts: fontResult } : {}),
+      });
     return out([
       ...clientFileLines(r),
       'caustic.json already exists and was kept (pass --force to rewrite it)',
+      ...(fontResult ? formatFontsLines(fontResult) : []),
     ]);
   }
   const target = resolve(str(p.flags.dir) ?? '.claude/skills/caustic');
@@ -759,17 +786,39 @@ async function init(p: Parsed, asJson: boolean) {
   const project = await initProject(p, cwd);
   const { dir, alias, css, registry } = project.config;
   const written = client ? writeClient(cwd, client) : undefined;
+  const fontResult = fontMode
+    ? await runFonts({ mode: fontMode, cwd, force: Boolean(p.flags.force) })
+    : undefined;
+  const recommended = fontMode ? undefined : detectFontMode(cwd);
   if (asJson)
     return json({
       installed: skill ? target : undefined,
       file: project.path,
       config: project.config,
       ...(written ? { client: written } : {}),
+      ...(fontResult
+        ? { fonts: fontResult }
+        : recommended
+          ? {
+              recommendedFonts: {
+                mode: recommended.mode,
+                reason: recommended.reason,
+                command: run(`fonts ${recommended.mode}`),
+              },
+            }
+          : {}),
     });
   return out([
     ...(written ? clientFileLines(written) : []),
     ...(skill ? [`installed the caustic skill in ${relative('.', target)}`] : []),
     `wrote caustic.json (folder ${dir}, ${alias ? `alias ${alias}` : 'relative imports'}, css ${css}, registry ${registry})`,
+    ...(fontResult
+      ? formatFontsLines(fontResult)
+      : recommended
+        ? [
+            `fonts: ${recommended.mode} recommended (${recommended.reason}) — run \`${run(`fonts ${recommended.mode}`)}\``,
+          ]
+        : []),
     `next: ${run('add <id…>')}   (copy components into the app)   or   ${run('').trimEnd()}   (status and the commands to run)`,
   ]);
 }
@@ -804,12 +853,13 @@ const COMMANDS: Record<string, { bools: string[]; values: string[] }> = {
   prompt: { bools: ['no-source'], values: ['registry'] },
   plan: { bools: [], values: [] },
   mcp: { bools: [], values: [] },
+  fonts: { bools: ['force'], values: ['dir', 'cwd'] },
   docs: { bools: [], values: [] },
   info: { bools: [], values: [] },
   check: { bools: ['github', 'advisory', 'list-rules'], values: ['rules'] },
   init: {
     bools: ['force', 'dry-run', ...INIT_FLAGS.bools],
-    values: ['dir', 'client', ...INIT_FLAGS.values],
+    values: ['dir', 'client', 'fonts', ...INIT_FLAGS.values],
   },
   login: { bools: [...AUTH_COMMANDS.login.bools], values: [...AUTH_COMMANDS.login.values] },
   logout: { bools: [...AUTH_COMMANDS.logout.bools], values: [...AUTH_COMMANDS.logout.values] },
@@ -843,6 +893,21 @@ export async function main(argv: string[]): Promise<number> {
     }
     if (name === 'init') {
       await init(p, asJson);
+      return 0;
+    }
+    if (name === 'fonts') {
+      if (p.positionals.length > 1)
+        throw new UsageError(`unexpected "${p.positionals[1]}"`, ['cdn', 'local', 'next', 'system']);
+      const modeArg = p.positionals[0];
+      const mode = modeArg ? parseFontMode(modeArg) : undefined;
+      const result = await runFonts({
+        mode,
+        cwd: resolve(str(p.flags.cwd) ?? '.'),
+        dir: str(p.flags.dir),
+        force: Boolean(p.flags.force),
+      });
+      if (asJson) json(result);
+      else out(formatFontsLines(result));
       return 0;
     }
     if (name === 'login' || name === 'logout') return authCommand(name, p);
@@ -911,7 +976,7 @@ export async function main(argv: string[]): Promise<number> {
         );
       return 1;
     }
-    if (e instanceof CatalogError) {
+    if (e instanceof CatalogError || e instanceof FontError) {
       if (asJson) json({ error: e.message });
       else console.error(`caustic: ${e.message}`);
       return 2;

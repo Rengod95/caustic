@@ -137,6 +137,7 @@ export function InstallPage(): JSX.Element {
   const sections = splitSections(doc.rest).filter((s) => installSections.has(s.title));
   const tocItems: TocItem[] = [
     ...toTocItems(sections.map((s) => s.title)),
+    { id: 'fonts', title: 'Fonts' },
     { id: 'registry-contents', title: 'Registry contents' },
   ];
   return (
@@ -149,6 +150,38 @@ export function InstallPage(): JSX.Element {
       {sections.map((s) => (
         <Markdown key={s.title} source={s.body} />
       ))}
+      <Section
+        id="fonts"
+        title="Fonts"
+        description="Zero-redistribution setup for Geist, Geist Mono, and SUIT Variable (Hangul)."
+      >
+        <p className="m-0 max-w-measure-prose font-ui text-body text-text-secondary text-pretty">
+          <Mono>@caustic-ui/tokens</Mono> ships zero font binaries (100% pure MIT) and emits zero
+          remote <Mono>@import</Mono> calls in <Mono>caustic.css</Mono> or <Mono>styles.css</Mono>.
+          Run <Mono>npx @caustic-ui/cli fonts</Mono> (or pass <Mono>--fonts</Mono> to{' '}
+          <Mono>init</Mono>) to configure your runtime:
+        </p>
+        <ul className="m-0 grid gap-6 pl-20 font-ui text-body text-text-secondary">
+          <li>
+            <Mono>cdn</Mono>: HTML <Mono>&lt;link&gt;</Mono> snippets for Geist / Geist Mono (Google
+            Fonts) and SUIT Variable v2.0.5 (jsDelivr).
+          </li>
+          <li>
+            <Mono>next</Mono>: <Mono>next/font/google</Mono> (<Mono>Geist</Mono>,{' '}
+            <Mono>Geist_Mono</Mono>) bound to <Mono>--cs-font-ui</Mono> /{' '}
+            <Mono>--cs-font-mono</Mono> plus SUIT Variable.
+          </li>
+          <li>
+            <Mono>local</Mono>: Downloads SHA-256-verified <Mono>SUIT-Variable.woff2</Mono> and{' '}
+            <Mono>OFL.txt</Mono> locally, writes <Mono>fonts.css</Mono>, and guides local{' '}
+            <Mono>geist</Mono> setup for Electron or offline apps.
+          </li>
+          <li>
+            <Mono>system</Mono>: OS native fallbacks (<Mono>Apple SD Gothic Neo</Mono>,{' '}
+            <Mono>Malgun Gothic</Mono>) with zero network requests.
+          </li>
+        </ul>
+      </Section>
       <Section id="registry-contents" title="Registry contents">
         <p className="m-0 max-w-measure-prose font-ui text-body text-text-secondary text-pretty">
           Registry version <Mono>{registryIndex.version}</Mono>:{' '}

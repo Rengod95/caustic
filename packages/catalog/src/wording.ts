@@ -4,7 +4,7 @@
 const wordingRules: { pattern: RegExp; message: string }[] = [
   { pattern: /\bK\d+[a-z]?\b/, message: 'internal step code such as "K2e"' },
   // Old decision codes D1 to D12 as standalone tokens (D65 and D50 are illuminants), and the phrase "decision D<n>".
-  { pattern: /\bD(?:1[0-2]|[1-9])(?!\d)/, message: 'internal decision number such as "D8"' },
+  { pattern: /\bD(?:1[0-2]|[1-9])\b/, message: 'internal decision number such as "D8"' },
   { pattern: /\bdecision D\d+\b/i, message: 'internal decision number such as "decision D8"' },
   { pattern: /·/, message: 'middle dot (use a comma, a colon or two sentences)' },
   { pattern: /[ᄀ-ᇿ㄰-㆏가-힣]/, message: 'Korean text (write English only)' },
@@ -36,6 +36,7 @@ const selfCases: [string, boolean][] = [
   ['Keep the previously selected item focused.', true],
   ['Show a type specimen in the preview.', true],
   ['The D65 white point is the default.', true],
+  ['Unicode range U+AC00-D7A3 covers Hangul syllables.', true],
   ['K2e: one field commits', false],
   ['the D6 default look', false],
   ['decision D8 applies', false],

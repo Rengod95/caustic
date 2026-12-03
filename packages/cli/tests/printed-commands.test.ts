@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const bin = fileURLToPath(new URL('../src/bin.ts', import.meta.url));
 const SUBCOMMANDS =
-  'list|find|show|roles|recipes|tokens|grammar|prompt|plan|mcp|info|docs|check|init|login|logout|add|diff|update|help';
+  'list|find|show|roles|recipes|tokens|grammar|fonts|prompt|plan|mcp|info|docs|check|init|login|logout|add|diff|update|help';
 // A bare `caustic <subcommand>` that is not preceded by `@` or `/` (as in `@caustic-ui/cli`) nor part of `caustic.json`.
 const BARE = new RegExp(`(^|[^@/\\w-])caustic (${SUBCOMMANDS})\\b`, 'm');
 
@@ -27,6 +27,10 @@ void test('printed hints never start a command with the bare bin name', () => {
     ['recipes'],
     ['tokens'],
     ['grammar'],
+    ['fonts'],
+    ['fonts', 'cdn'],
+    ['fonts', 'next'],
+    ['fonts', 'system'],
     ['plan', 'a settings screen'],
     ['check'],
   ];
