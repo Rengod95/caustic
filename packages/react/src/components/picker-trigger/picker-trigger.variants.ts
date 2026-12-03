@@ -27,7 +27,7 @@ export const pickerTriggerVariants: VariantFn<PickerTriggerVariantAxes> = cva(
     // group: the dropdown chevron turns on data-state=open.
     'group flex w-full min-w-0 cursor-pointer items-center gap-8 rounded-md text-left text-text outline-none press transition-control',
     // Invalid is the danger edge; invalid + focus (or open) keeps it and adds the soft focus halo. It is for an enabled trigger.
-    'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),0_0_0_3px_var(--cs-color-focus-field-halo)] data-[invalid]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),0_0_0_3px_var(--cs-color-focus-field-halo)]',
+    'data-[invalid]:not-disabled:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge)] data-[invalid]:focus-visible:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus-field-halo)] data-[invalid]:data-[state=open]:shadow-[inset_0_0_0_1px_var(--cs-color-danger-edge),var(--cs-focus-field-halo)]',
     // Disabled is a colour, not opacity: fill, text and edge from the disabled axis; the glyphs follow.
     'disabled:pointer-events-none disabled:bg-surface-muted disabled:text-text-disabled disabled:shadow-[inset_0_0_0_1px_var(--cs-color-border-subtle)]',
     'disabled:[&_[data-slot^=picker-trigger-]]:text-text-disabled',

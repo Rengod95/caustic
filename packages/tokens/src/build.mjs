@@ -360,10 +360,11 @@ const themeBlock = (theme) => {
     for (const u of Object.keys(UNDER)) out.push(`  --${onVar(f, u)}: ${opaqueOver(theme, f, u)};`);
   for (const [k, s] of Object.entries(T.elevation[theme])) out.push(v(`elevation-${k}`, s));
   // A focused text field uses a calm mid-neutral edge plus a soft halo instead of the heavy keyboard focus ring.
+  out.push(v('focus-field-halo', `0 0 0 3px var(--${P}-color-focus-field-halo)`));
   out.push(
     v(
       'focus-field',
-      `inset 0 0 0 1px var(--${P}-color-focus-field-border), 0 0 0 3px var(--${P}-color-focus-field-halo)`,
+      `inset 0 0 0 1px var(--${P}-color-focus-field-border), var(--${P}-focus-field-halo)`,
     ),
   );
   out.push(

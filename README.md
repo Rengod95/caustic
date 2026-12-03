@@ -5,9 +5,15 @@
 </p>
 
 <div align="center">
-  <p><strong>The UI system built for real SaaS — and the coding agents building it.</strong></p>
+  <p><strong>Most UI kits hand you files and hope your codebase survives.</strong></p>
   <p>
-    Beyond AI slop and generic templates. Production-grade React 19 primitives paired with an explicit design language, agent guides, and a static linter (<code>caustic check</code>) so your interface never drifts.
+    Caustic extracts craft into a compiled design language, exposes it natively over CLI and MCP, and enforces every spacing, hierarchy, and color rule statically before code merges.
+  </p>
+  <p>
+    <a href="https://caustic-ui.github.io/caustic/"><strong>Explore the Docs</strong></a> ·
+    <a href="https://caustic-ui.github.io/caustic/showcase"><strong>Live SaaS Showcase</strong></a> ·
+    <a href="https://caustic-ui.github.io/caustic/design-language"><strong>Design Language</strong></a> ·
+    <a href="https://caustic-ui.github.io/caustic/agents"><strong>Agent Harness &amp; MCP</strong></a>
   </p>
   <p>
     <a href="https://www.npmjs.com/package/@caustic-ui/react"><img src="https://img.shields.io/npm/v/@caustic-ui/react?color=18181b&label=npm" alt="npm version" /></a>
@@ -16,83 +22,80 @@
   </p>
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/preview-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/preview-light.png" />
-  <img src="./docs/assets/preview-light.png" alt="Caustic Lumen Cloud interactive showcase in light and dark themes" width="100%" />
-</picture>
+---
 
-> **Documentation & Live Previews:** [caustic-ui.github.io/caustic](https://caustic-ui.github.io/caustic/) — includes the interactive SaaS showcase, full API & exception-state previews, `llms.txt`, `llms-full.txt`, and the CLI registry.
+## Why Teams Outgrow Copy-Paste Component Kits
+
+Every prompt and every starter template now looks the same: loud gradients, cards stacked inside cards, guessed spacing, and generic aesthetics that instantly signal disposable software.
+
+Worse, once your codebase goes past a handful of screens — or once Cursor, Claude Code, and Codex start shipping changes — plain copy-paste kits give you zero architectural resistance. Props get hallucinated, spacing drifts, contrast silently breaks, and every new page erodes product trust.
+
+Caustic is built on a different premise: **taste is not magic — it can be extracted, codified, and verified.**
+
+1. **Extract** — Structural patterns, spatial ratios, surface contrast rules, and 6-state edge cases distilled from real B2B software rather than decorative galleries.
+2. **Codify** — Locked into a machine-readable design language (`DESIGN.md`, `grammar.json`, `@caustic-ui/catalog`, and `/llms.txt`) instead of forgotten prose wikis.
+3. **Verify** — Enforced offline and in CI with `caustic check` — stopping nested cards, raw literal colors, off-scale gaps, banned font weights, and unlabelled controls before review.
 
 ---
 
-## Why Caustic
+## Static Governance in Practice
 
-**Other kits ship files. Caustic ships the harness.**
+`caustic check` parses your React/JSX AST alongside your built `@caustic-ui/react` theme and reports exact rule violations with actionable fixes:
 
-- **Agent-ready design governance**: When Claude Code, Cursor, or Codex modifies most UI kits, spacing breaks, cards nest inside cards, and visual hierarchy dissolves. Caustic embeds design principles, an offline component catalog, workflow rules, an MCP server (`caustic mcp`), and a static linter (`caustic check`) so agent-written UI stays on-brand before code reaches review.
-- **Production SaaS density — not marketing toys**: Built for real B2B applications, workspace frames, tables, settings rows, billing workflows, and AI approval panels across light, dark, and compact modes, including an Electron-ready `AppShell` and 11 layout primitives (`PageContainer`, `BentoGrid`, `SplitLayout`, `AutoGrid`, `ResizableSplit`, `ScrollRail`, `Cover`, `AspectFrame`, `MasonryGrid`, `OverflowCluster`, `Switcher`).
-- **Discerning monochrome craft & bilingual precision**: Color is earned strictly by semantic meaning rather than decorative noise, backed by balanced English and Korean (`SUIT`) typography and a dedicated **330-icon MIT set** (`@caustic-ui/icons`) with built-in emphasis states.
-- **MIT Core to verify free — clean boundaries for brand adaptation**: Every line of Core is MIT-licensed so your team can audit the code and run static checks in your own app first. Semantic token contracts sit cleanly at the boundary, letting teams adapt brand tone and density without fighting the system.
+```text
+$ npx @caustic-ui/cli check src/
+ERR  layout-card-in-card   src/billing/panel.tsx:18     Flatten nested Card -> separate groups with space, surface contrast, or a 1px hairline
+ERR  token-literal         src/billing/panel.tsx:24     Replace hardcoded fill with a semantic surface or status token
+ERR  typo-semibold-banned  src/settings/row.tsx:11      Drop font-semibold -> use 400 (body) or 500 (label/title-sm) hierarchy
+ERR  prop-missing-label    src/agent/toolbar.tsx:9      Icon-only IconButton requires a readable label
+```
+
+You get proof that the interface held together — not optimism that an LLM remembered your style guide.
 
 ---
 
-## Stop AI UI Drift Before Merge
+## Native Agent Harness: CLI + MCP Server
 
-Wire Caustic into your repo once so both developers and coding agents build from the same spec and lint every change before merge:
+`@caustic-ui/cli` treats coding agents as first-class operators inside your repository rather than pasting prompt snippets from a browser:
+
+- **One-command repo wiring**: `npx @caustic-ui/cli init --client claude` (also supports `cursor`, `agents`, or generic `.mcp.json` + skills) configures rules, workflows, and local catalog access in one step.
+- **Built-in MCP server (`npx @caustic-ui/cli mcp`)**: Exposes **8 structured tools** (`list_components`, `find_components`, `component_info`, `tokens`, `plan`, `prompt`, `check`, `grammar`) plus live `caustic://grammar` resources over stdio — so agents query exact props, tokens, composition recipes, and static rules before writing a line of JSX.
+- **Intent-to-layout planner (`caustic plan`)**: Maps a natural-language brief to canonical screen recipes, slot roles, and install commands instead of improvised grids.
+- **Diffable source ownership (`caustic add / diff / update`)**: Install components as packages or pull editable source directly into your app with hash tracking so upstream fixes merge cleanly without clobbering local adaptations.
 
 ```bash
-# 1. Install agent catalog, skills, and project configuration
-npx @caustic-ui/cli init --client claude   # or: cursor | agents
-
-# 2. Plan a screen layout from roles & recipes before writing JSX
-npx @caustic-ui/cli plan "workspace billing settings with invoice table"
-
-# 3. Catch nested cards, raw literal colors, unlabelled controls, and spacing drift offline
+npx @caustic-ui/cli init --client claude
+npx @caustic-ui/cli plan "workspace billing settings with metered usage and invoice table"
 npx @caustic-ui/cli check src/
 ```
 
-Example static harness check on agent-generated JSX:
-
-```text
-$ npx @caustic-ui/cli check src/billing-panel.tsx
-ERR  layout-card-in-card  src/billing-panel.tsx:18  Flatten nested Card -> use hairline divider or surface contrast
-ERR  token-literal        src/billing-panel.tsx:24  Replace hardcoded fill with semantic surface/intent token
-```
-
 ---
 
-## Packages (MIT Core — Free to Verify)
+## Start From the Live Docs
 
-Caustic Core ships **5 public MIT packages** versioned in lockstep:
+Inspect the system interactively before installing anything:
 
-| Package | Role | Install |
+| Destination | What You Can Inspect | Link |
 |---|---|---|
-| [`@caustic-ui/react`](./packages/react/README.md) | React 19 SaaS primitives, 11 layout primitives, unified `AppShell`, and Agent UI | `npm install @caustic-ui/react` |
-| [`@caustic-ui/icons`](./packages/icons/README.md) | 330 dedicated MIT icons with `muted` / `default` / `selected` emphasis states | `npm install @caustic-ui/icons` |
-| [`@caustic-ui/tokens`](./packages/tokens/README.md) | Semantic light, dark, and compact density tokens, Tailwind v4 `@theme`, and Hangul typography (`SUIT`) | `npm install @caustic-ui/tokens` |
-| [`@caustic-ui/catalog`](./packages/catalog/README.md) | Machine-readable component catalog, Design Grammar v2, and `llms.txt` specs for coding agents | `npm install @caustic-ui/catalog` |
-| [`@caustic-ui/cli`](./packages/cli/README.md) | Source registry CLI (`add` / `diff` / `update`), static linter (`check`), planner (`plan`), and MCP server | `npx @caustic-ui/cli init` |
-
----
-
-## Requirements
-
-- **React 19** (`^19`)
-- **Tailwind CSS 4** (Vite plugin, PostCSS, or Tailwind CLI)
-- **Node.js ≥ 24.19** (or Node 20+ when invoking `@caustic-ui/cli`)
+| **Live Documentation** | Full component specs, keyboard behavior, and API tables | [caustic-ui.github.io/caustic](https://caustic-ui.github.io/caustic/) |
+| **SaaS Showcase** | Multi-screen workflows (Overview, Billing, Onboarding, Team) in light & dark | [Explore Showcase](https://caustic-ui.github.io/caustic/showcase) |
+| **Design Language** | Orthogonal grammar rules (`CL` / `SL` / `TL` / `GL` / `PL`), boundaries, and layout archetypes | [Read Design Language](https://caustic-ui.github.io/caustic/design-language) |
+| **Agent Grammar & Principles** | Component selection rules, machine specs (`llms.txt` / `.md`), and CLI + MCP workflow | [Explore Agents Guide](https://caustic-ui.github.io/caustic/agents) |
+| **Caustic Icons** | 330 dedicated MIT icons with optical weight states and SVG / JSX copy | [Browse 330 Icons](https://caustic-ui.github.io/caustic/icons) |
 
 ---
 
 ## Quick Start
 
-### Option A — Install packages from npm
+Requirements: **React 19** (`^19`), **Tailwind CSS 4** (`^4`), and **Node.js ≥ 24.19** (Node 20+ for CLI).
+
+### Option A — Install packages
 
 ```bash
 npm install @caustic-ui/react
 ```
 
-Import Caustic's stylesheet once in your Tailwind CSS entry file (do not duplicate `@import "tailwindcss";`):
+Import the stylesheet once in your Tailwind CSS v4 entry file (replaces `@import "tailwindcss";`):
 
 ```css
 /* src/index.css */
@@ -100,8 +103,6 @@ Import Caustic's stylesheet once in your Tailwind CSS entry file (do not duplica
 /* Optional self-hosted Hangul / CJK punctuation font (SUIT): */
 @import "@caustic-ui/tokens/fonts.css";
 ```
-
-Build a connected workspace shell (web or Electron):
 
 ```tsx
 import {
@@ -130,50 +131,45 @@ export function WorkspaceApp() {
 }
 ```
 
-### Option B — Own editable source files via CLI
-
-Copy components directly into your codebase with diffable hash tracking:
+### Option B — Pull editable component source via CLI
 
 ```bash
 npx @caustic-ui/cli init
-npx @caustic-ui/cli add button card dialog app-shell
+npx @caustic-ui/cli add button field segmented-control app-shell
 npx @caustic-ui/cli check src/
 ```
 
-Common agent and maintenance commands:
+---
 
-```bash
-npx @caustic-ui/cli diff [id]     # inspect local edits against upstream registry
-npx @caustic-ui/cli update [id]   # pull registry improvements without overwriting customizations
-npx @caustic-ui/cli plan <brief>  # generate layout roles and component plan
-npx @caustic-ui/cli mcp           # start offline MCP server for Cursor / Claude Code / Codex
-```
+## Packages (MIT Core)
+
+Five lockstep-versioned MIT packages — auditable line by line before you ever touch commercial blocks:
+
+| Package | Role | Install |
+|---|---|---|
+| [`@caustic-ui/react`](./packages/react/README.md) | React 19 UI primitives, 11 layout primitives, unified `AppShell`, and Agent UI | `npm install @caustic-ui/react` |
+| [`@caustic-ui/icons`](./packages/icons/README.md) | 330 dedicated MIT icons with `muted` / `default` / `selected` emphasis | `npm install @caustic-ui/icons` |
+| [`@caustic-ui/tokens`](./packages/tokens/README.md) | Semantic light/dark/compact tokens, Tailwind v4 `@theme`, Hangul (`SUIT`) tracking | `npm install @caustic-ui/tokens` |
+| [`@caustic-ui/catalog`](./packages/catalog/README.md) | Compiled catalog JSON, Design Grammar v2, and `llms.txt` agent specs | `npm install @caustic-ui/catalog` |
+| [`@caustic-ui/cli`](./packages/cli/README.md) | Registry CLI (`add`/`diff`/`update`), planner (`plan`), linter (`check`), MCP server | `npx @caustic-ui/cli init` |
 
 ---
 
 ## Beyond Core: Pro Blocks & Bespoke Brand Adaptation
 
-Caustic Core is complete, free under the MIT license, and production-ready on its own.
+Caustic Core stays MIT-licensed and complete for standalone product engineering. Teams who want production-hardened domain screens out of the box or tailored brand expression can build on top cleanly:
 
-For teams shipping faster on recurring SaaS surfaces or needing a distinct brand identity on top of Caustic's architecture:
+- **Pro SaaS & Agentic Blocks**: Multi-component workflow modules (agent approvals, billing/usage, RBAC, high-density tables, observability) shipped with all exception states via private registry alongside Core.
+- **Bespoke Brand Adaptation**: Dedicated token presets, domain-specific workflow blocks, and custom `caustic check` rule suites tailored to your brand without breaking structural boundaries.
 
-- **Pro SaaS & Agentic Blocks**: Multi-component domain packs with complete empty, loading, error, compact, and dark states for agent workflows, billing, RBAC, and data workbenches (distributable via private registry alongside Core).
-- **Bespoke Brand Adaptation**: Custom brand token presets, domain-specific workflow blocks, and team-tailored `caustic check` / `catalog` harnesses built without breaking system consistency.
-
-Follow releases or start a conversation in [GitHub Discussions](https://github.com/caustic-ui/caustic/discussions).
+Follow progress or start a thread in [GitHub Discussions](https://github.com/caustic-ui/caustic/discussions).
 
 ---
 
-## Architecture & Technical Specs
+## Specifications & Contributing
 
-For engineering rules, contrast verification methods, motion curves, and contributor checks:
-
-- [Foundation (`docs/FOUNDATION.md`)](./docs/FOUNDATION.md) — color tokens, contrast methodology, spatial/typography/geometry rules, and page layout policies (`PL1`–`PL6`)
-- [Principles (`docs/PRINCIPLES.md`)](./docs/PRINCIPLES.md) — component selection matrix, composition archetypes, and contributor rules
-- [Design Grammar (`DESIGN.md`)](./DESIGN.md) — compiled Design Grammar v2 reference
-- [Contributing (`CONTRIBUTING.md`)](./.github/CONTRIBUTING.md) — local setup, verification gates, and architecture roles
-- [Changelog (`CHANGELOG.md`)](./CHANGELOG.md) — release history and migration notes
-- [Security (`SECURITY.md`)](./.github/SECURITY.md) — vulnerability reporting policy
+- [Foundation (`docs/FOUNDATION.md`)](./docs/FOUNDATION.md) · [Principles (`docs/PRINCIPLES.md`)](./docs/PRINCIPLES.md) · [Design Grammar (`DESIGN.md`)](./DESIGN.md)
+- [Contributing (`CONTRIBUTING.md`)](./.github/CONTRIBUTING.md) · [Changelog (`CHANGELOG.md`)](./CHANGELOG.md) · [Security (`SECURITY.md`)](./.github/SECURITY.md)
 
 ## License
 

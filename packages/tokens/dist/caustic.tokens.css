@@ -621,7 +621,8 @@
   --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
   --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
   --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
-  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), 0 0 0 3px var(--cs-color-focus-field-halo);
+  --cs-focus-field-halo: 0 0 0 3px var(--cs-color-focus-field-halo);
+  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), var(--cs-focus-field-halo);
   --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
 }
 
@@ -811,7 +812,8 @@
     --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
     --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
     --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
-    --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), 0 0 0 3px var(--cs-color-focus-field-halo);
+    --cs-focus-field-halo: 0 0 0 3px var(--cs-color-focus-field-halo);
+    --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), var(--cs-focus-field-halo);
     --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
   }
 }
@@ -969,7 +971,8 @@
   --cs-elevation-thumb: 0 1px 2px oklch(0 0 0 / 0.16), 0 3px 8px oklch(0 0 0 / 0.12);
   --cs-elevation-thumb-sm: 0 2px 6px oklch(0 0 0 / 0.2);
   --cs-elevation-thumb-swatch: inset 0 0 0 1px var(--cs-color-swatch-edge), var(--cs-elevation-thumb), var(--cs-elevation-thumb-sm);
-  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), 0 0 0 3px var(--cs-color-focus-field-halo);
+  --cs-focus-field-halo: 0 0 0 3px var(--cs-color-focus-field-halo);
+  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), var(--cs-focus-field-halo);
   --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
 }
 

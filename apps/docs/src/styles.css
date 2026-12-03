@@ -104,7 +104,8 @@ body [data-theme="light"] {
   --cs-elevation-edge-strong: inset 0 0 0 1px var(--cs-color-border-strong);
   --cs-elevation-outline: 0 0 0 1px var(--cs-color-border-strong);
   --cs-elevation-divider: 0 1px 0 var(--cs-color-border-subtle);
-  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), 0 0 0 3px var(--cs-color-focus-field-halo);
+  --cs-focus-field-halo: 0 0 0 3px var(--cs-color-focus-field-halo);
+  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), var(--cs-focus-field-halo);
   --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
 }
 
@@ -196,7 +197,8 @@ body [data-theme="dark"] {
   --cs-elevation-edge-strong: inset 0 0 0 1px var(--cs-color-border-strong);
   --cs-elevation-outline: 0 0 0 1px var(--cs-color-border-strong);
   --cs-elevation-divider: 0 1px 0 var(--cs-color-border-subtle);
-  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), 0 0 0 3px var(--cs-color-focus-field-halo);
+  --cs-focus-field-halo: 0 0 0 3px var(--cs-color-focus-field-halo);
+  --cs-focus-field: inset 0 0 0 1px var(--cs-color-focus-field-border), var(--cs-focus-field-halo);
   --cs-focus: 0 0 0 1px var(--cs-color-surface), 0 0 0 3px var(--cs-color-focus-ring);
 }
 
